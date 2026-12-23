@@ -1,0 +1,3 @@
+mov r4, [0xF912]
+movb [r4], [0xFBF4]
+rets

@@ -1,0 +1,35 @@
+mov r4, r12
+mov r5, r13
+mov r10, [r15]
+mov r11, [r15+#0x0002]
+sub r4, r10
+subc r5, r11
+jmpr cc_ULT, _L1
+mov r4, r14
+mov r5, #0
+mov r10, r12
+mov r11, r13
+add r10, r4
+addc r11, r5
+sub r10, #1
+subc r11, #0
+mov r4, [r15+#0x0004]
+mov r5, [r15+#0x0006]
+sub r10, r4
+subc r11, r5
+jmpr cc_UGT, _L1
+movb rl4, [r15+#0x0008]
+movb [0x8100], rl4
+_L1:
+rets
+mov r4, [0x8102]
+mov r5, #0
+mov r10, [r12]
+mov r11, [r12+#0x0002]
+sub r4, r10
+subc r5, r11
+jmpr cc_ULE, _L1
+movb rl4, [r12+#0x0004]
+movb [0x8100], rl4
+_L1:
+rets

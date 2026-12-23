@@ -1,0 +1,7 @@
+mov r4, #0x818C
+movbz r5, [0x8088]
+add r4, r5
+movb rl5, [r4]
+subb rl5, #1
+movb [r4], rl5
+rets

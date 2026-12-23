@@ -1,0 +1,5 @@
+=== t_redecl
+; t_redecl
+    mov [0x8DAC], ZEROS
+    movb [0x8F50], ZEROS
+    rets

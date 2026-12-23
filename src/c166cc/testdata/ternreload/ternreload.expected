@@ -1,0 +1,12 @@
+mov r4, [0x85AE]
+cmp r4, [0x85B0]
+jmpr cc_UGE, _L1
+mov r12, [0x85AE]
+jmpr cc_UC, _K2
+_L1:
+mov r12, [0x85B0]
+_K2:
+mov r13, #0x0842
+calls 0x0D:0x1BFE
+mov [0xE148], r4
+rets

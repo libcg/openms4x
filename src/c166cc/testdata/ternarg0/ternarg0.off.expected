@@ -1,0 +1,25 @@
+mov r12, #0x16D4
+mov r13, #0x001D
+jb 0xFDC2.10, _L3
+_L4:
+jb 0xFD1C.3, _L1
+_L3:
+mov r14, [0xFF1C]
+jmpr cc_UC, _K2
+_L1:
+mov r14, [0xE13A]
+_K2:
+calls 0x0D:0x0E00
+mov r12, #0x083A
+mov r13, #0x001D
+jb 0xFDC0.7, _L7
+jb 0xFD1C.2, _L5
+_L7:
+movb rl4, [0xFF1C]
+jmpr cc_UC, _K6
+_L5:
+movb rl4, [0x8121]
+_K6:
+movbz r14, rl4
+calls 0x0D:0x0E10
+rets

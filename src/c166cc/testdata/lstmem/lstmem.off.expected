@@ -1,0 +1,4 @@
+ERROR lstmem.c f_40100: assemble: no form of 'mov' takes these operands: mov [r65536], r4
+ERROR lstmem.c f_40200: assemble: no form of 'mov' takes these operands: mov [r65536], r4
+err no form of 'mov' takes these operands: mov [r65536], r4
+err no form of 'mov' takes these operands: mov [r65536], r4

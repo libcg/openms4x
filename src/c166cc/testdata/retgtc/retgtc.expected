@@ -1,0 +1,42 @@
+sub r0, #2
+mov r12, r0
+calls 0x09:0x0100
+movbz r4, [0x8402]
+mov r5, #0x0036
+mulu r4, r5
+mov r4, [0xFE0E]
+mov r2, [r4+#0x4B1C]
+movb rl4, [r0]
+movbz r4, rl4
+cmp r4, [r2]
+jmpr cc_UGT, _L1
+movbz r4, [0x8402]
+mulu r4, r5
+mov r4, [0xFE0E]
+mov r5, [r4+#0x4B1E]
+mov r2, [r5]
+mov [0x8C20], r2
+_L1:
+add r0, #2
+rets
+movbz r4, [0x8402]
+mov r5, #0x0036
+mulu r4, r5
+mov r4, [0xFE0E]
+mov r5, [r4+#0x4B1C]
+mov r12, [r5]
+movbz r5, [0x8402]
+mov r2, #0x0036
+mulu r5, r2
+mov r5, [0xFE0E]
+mov r4, [r5+#0x4B1E]
+mov r13, [r4]
+movbz r4, [0x8402]
+mulu r4, r2
+mov r4, [0xFE0E]
+mov r2, [r4+#0x4B20]
+add r13, [r2]
+shr r13, #1
+calls 0x0D:0x1B8E
+mov [0x8C20], r4
+rets

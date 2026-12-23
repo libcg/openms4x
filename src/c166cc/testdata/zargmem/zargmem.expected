@@ -1,0 +1,9 @@
+mov r12, [0xE166]
+mov r13, #3
+calls 0x0A:0xFFEE
+mov r12, r4
+mov r13, [0xFF1C]
+mov r14, [0x098A]
+calls 0x0D:0x1480
+mov [0xE156], r4
+rets

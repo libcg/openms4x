@@ -1,0 +1,4 @@
+; FILE cddp.c
+.obj pc_6FDBE data table align=2    ; 430069: 0x6FDBE
+    .dp @__mon0_start
+    .dp @__mon0_end

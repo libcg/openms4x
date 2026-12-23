@@ -1,0 +1,20 @@
+jnb 0xFD3C.10, _L1
+movb rl4, [0x83DB]
+jmpr cc_EQ, _L3
+cmpb rl4, #1
+jmpr cc_EQ, _L4
+rets
+_L3:
+movb rl4, #1
+movb [0x8D0F], rl4
+rets
+_L4:
+movb rl4, #2
+movb [0x8D0F], rl4
+_L2:
+_W2:
+rets
+_L1:
+movb [0x8D0F], ZEROS
+_L5:
+rets

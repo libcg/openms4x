@@ -1,0 +1,32 @@
+mov [-r0], r6
+jnb 0xFD1E.2, _L2
+jnb 0xFD1C.15, _L1
+_L2:
+jb 0xFD9C.0, _L3
+jb 0xFD20.8, _L3
+mov r4, [0xEF10]
+and r4, #0x0300
+cmp r4, #0x0200
+jmpr cc_NE, _L4
+bset 0xFD9C.0
+movb rl4, [0x0B1A]
+cmpb rl4, #2
+jmpr cc_NE, _L5
+movb rl5, [0x0B10]
+movb [0x81F3], rl5
+movbz r4, rl5
+shl r4, #8
+mov [0x890C], r4
+movbz r5, rl5
+mov r2, #0x0708
+mulu r5, r2
+mov r5, [0xFE0C]
+mov [0x88FC], MDL
+mov r4, [0xFE0E]
+mov [0x88FE], r5
+_L5:
+_L4:
+_L3:
+_L1:
+mov r6, [r0+]
+rets

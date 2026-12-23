@@ -1,0 +1,11 @@
+mov r12, #1
+calls 0x0B:0xFC24
+cmp r4, #0
+jmpr cc_EQ, _L1
+_L3:
+bset 0xFD4A.14
+rets
+_L1:
+bclr 0xFD4A.14
+_L2:
+rets

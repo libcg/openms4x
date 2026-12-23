@@ -1,0 +1,23 @@
+extp #0x03B, #2
+mov r4, [0x3FF0]
+mov r5, [0x3FF2]
+cmp r4, #0x4890
+jmpr cc_NE, _L1
+cmp r5, #0x4224
+jmpr cc_NE, _L1
+_L3:
+movb rl4, #1
+jmpr cc_UC, _K2
+_L1:
+cmp r4, #0xFFFF
+jmpr cc_NE, _L4
+cmp r5, #0xFFFF
+jmpr cc_NE, _L4
+_L6:
+movb rl4, #2
+jmpr cc_UC, _K5
+_L4:
+movb rl4, #0
+_K5:
+_K2:
+ret

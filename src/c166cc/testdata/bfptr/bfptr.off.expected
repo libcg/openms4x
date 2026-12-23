@@ -1,0 +1,7 @@
+mov r4, [r12]
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0xE100], r4
+_L1:
+mov [0xE102], [r12]
+rets

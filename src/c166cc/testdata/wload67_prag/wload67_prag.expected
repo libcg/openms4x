@@ -1,0 +1,22 @@
+mov [-r0], r6
+mov [-r0], r7
+mov [-r0], r8
+mov [-r0], r9
+mov r9, [0xF902]
+movb rl4, [r9]
+movbz r7, rl4
+movb rl4, [r9+#0x0002]
+movbz r8, rl4
+movb rl4, [r9+#0x0003]
+movbz r6, rl4
+mov r12, r7
+mov r13, r6
+calla cc_UC, 0x08D20
+mov r12, r8
+mov r13, r6
+calla cc_UC, 0x08D20
+mov r9, [r0+]
+mov r8, [r0+]
+mov r7, [r0+]
+mov r6, [r0+]
+ret

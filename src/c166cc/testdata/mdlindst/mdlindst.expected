@@ -1,0 +1,35 @@
+movb rl4, #0
+movbz r5, [0x8402]
+mov r2, #0x0036
+mulu r5, r2
+mov r5, [0xFE0E]
+mov r2, [r5+#0x4B1C]
+movb [r2], rl4
+movbz r5, [0x8402]
+mov r2, #0x0036
+mulu r5, r2
+mov r5, [0xFE0E]
+mov r2, [r5+#0x4B1E]
+movb [r2], rl4
+movbz r4, [0x8402]
+mov r5, #0x0036
+mulu r4, r5
+mov r4, [0xFE0E]
+mov r5, [r4+#0x4B20]
+movb rl4, [r5]
+cmpb rl4, #5
+jmpr cc_NE, _L1
+bclr 0xFD3E.4
+movbz r4, [0x8402]
+mov r5, #0x0036
+mulu r4, r5
+mov r4, [0xFE0E]
+mov r5, [r4+#0x4B20]
+movbz r2, [0x8402]
+mov r3, #0x0036
+mulu r2, r3
+mov r2, [0xFE0E]
+mov r4, [r2+#0x4B1C]
+movb [r4], [r5]
+_L1:
+rets

@@ -1,0 +1,4 @@
+movb rl4, [0xE37A]
+movb rl4, [0xE378]
+movb [0xF754], rl4
+rets

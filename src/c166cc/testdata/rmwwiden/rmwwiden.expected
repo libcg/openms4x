@@ -1,0 +1,20 @@
+mov r4, r12
+shl r4, #1
+mov r5, [r4+#0x4A84]
+or [0x8C1E], r5
+movb rl4, [r12+#0x4A72]
+movbz r4, rl4
+or [0x8C1E], r4
+rets
+movb rl4, [r12+#0x4A72]
+movbz r4, rl4
+or [0x8C1E], r4
+rets
+mov [-r0], r12
+calls 0x0A:0xFFEE
+mov r4, [r0]
+movb rl5, [r4+#0x4A72]
+movbz r5, rl5
+or [0x8C1E], r5
+add r0, #2
+rets

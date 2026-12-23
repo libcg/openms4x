@@ -1,0 +1,42 @@
+=== t_truth
+; t_truth
+    mov r4, [0x8DAE]
+    jmpr cc_NE, _L1
+    mov r5, [0x8DAC]
+    jmpr cc_NE, _L1
+    mov r2, [0x8F1C]
+    jmpr cc_NE, _L1
+    mov r3, [0x8F1A]
+    jmpr cc_NE, _L1
+    movb [0x8F50], ZEROS
+_L1:
+    rets
+=== t_false
+; t_false
+    mov r4, [0x8DAE]
+    jmpr cc_NE, _L1
+    mov r5, [0x8DAC]
+    jmpr cc_NE, _L1
+    movb [0x8F50], ZEROS
+_L1:
+    rets
+=== t_eq0
+; t_eq0
+    mov r4, [0x8DAC]
+    mov r5, [0x8DAE]
+    mov r2, r4
+    or r2, r5
+    jmpr cc_NE, _L1
+    movb [0x8F50], ZEROS
+_L1:
+    rets
+=== t_ne0
+; t_ne0
+    mov r4, [0x8DAC]
+    mov r5, [0x8DAE]
+    mov r2, r4
+    or r2, r5
+    jmpr cc_EQ, _L1
+    movb [0x8F50], ZEROS
+_L1:
+    rets

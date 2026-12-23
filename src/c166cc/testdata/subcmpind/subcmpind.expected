@@ -1,0 +1,9 @@
+mov r2, [0xF914]
+movb rl4, [0xFBF4]
+subb rl4, [r2]
+cmpb rl4, [r2]
+jmpr cc_NE, _L1
+movb rl4, #1
+movb [0xFBF3], rl4
+_L1:
+rets

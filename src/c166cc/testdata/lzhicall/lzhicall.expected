@@ -1,0 +1,23 @@
+mov [-r0], r9
+mov [-r0], r8
+mov r12, #1
+calls 0x0D:0x1BD0
+mov r5, #0
+mov r8, r4
+mov r9, r5
+mov r12, #2
+calls 0x0D:0x1BFE
+mov r5, #0
+add r8, r4
+addc r9, r5
+mov r4, r8
+mov r5, r9
+mov r2, r5
+shr r4, #2
+ashr r5, #2
+shl r2, #14
+or r4, r2
+mov [0xE100], r4
+mov r8, [r0+]
+mov r9, [r0+]
+rets

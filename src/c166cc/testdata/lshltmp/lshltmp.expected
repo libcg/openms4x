@@ -1,0 +1,67 @@
+mov r12, [0xE09E]
+mov r13, #0
+mov r4, r12
+shl r12, #13
+shl r13, #13
+shr r4, #3
+or r13, r4
+mov r14, [0xE05C]
+calls 0x0D:0x1480
+mov [0xE0A0], r4
+rets
+mov r4, [0xE09E]
+mov r5, #0
+mov r2, r4
+shl r4, #13
+shl r5, #13
+shr r2, #3
+or r5, r2
+mov [0x8100], r4
+mov [0x8102], r5
+rets
+mov r12, [0x09B0]
+movbz r13, [0xFB5A]
+shl r13, #8
+calls 0x0D:0x1838
+mov [0xE0BA], r4
+mov r12, [0x09B0]
+movbz r13, [0xFB5D]
+shl r13, #8
+calls 0x0D:0x1838
+cmp r4, [0xE0BA]
+jmpr cc_ULE, _L1
+mov r12, [0x09B0]
+movbz r13, [0xFB5D]
+shl r13, #8
+calls 0x0D:0x1838
+jmpr cc_UC, _K2
+_L1:
+mov r4, [0xE0BA]
+_K2:
+mov [0xE0BC], r4
+mov r12, [0xE0BA]
+mov r13, #0
+mov r5, r12
+shl r12, #13
+shl r13, #13
+shr r5, #3
+or r13, r5
+mov r14, [0xE05C]
+calls 0x0D:0x1480
+cmp r4, [0x09B0]
+jmpr cc_UGE, _L3
+mov r12, [0xE0BA]
+mov r13, #0
+mov r4, r12
+shl r12, #13
+shl r13, #13
+shr r4, #3
+or r13, r4
+mov r14, [0xE05C]
+calls 0x0D:0x1480
+jmpr cc_UC, _K4
+_L3:
+mov r4, [0x09B0]
+_K4:
+mov [0xE0BE], r4
+rets

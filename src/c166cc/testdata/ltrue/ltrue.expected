@@ -1,0 +1,142 @@
+calls 0x0D:0xF09A
+add r4, [0xE37C]
+addc r5, [0xE37E]
+mov r2, r4
+or r2, r5
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets
+calls 0x0D:0xF09A
+mov r10, [0xE378]
+mov r11, [0xE37A]
+and r10, r4
+and r11, r5
+mov r4, r10
+or r4, r11
+jmpr cc_NE, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets
+jmpr cc_UC, _L2
+_L1:
+mov r4, #1
+mov [0x870C], r4
+_L2:
+calls 0x0D:0xF09A
+mov r10, [0xE378]
+mov r11, [0xE37A]
+sub r10, r4
+subc r11, r5
+mov r4, r10
+or r4, r11
+jmpr cc_NE, _L1
+_L3:
+rets
+calls 0x0D:0xF09A
+mov r2, r4
+or r2, r5
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets
+mov [-r0], r9
+mov [-r0], r8
+calls 0x0D:0xF09A
+mov r8, r4
+mov r9, r5
+mov r4, r8
+mov r5, r9
+mov r2, r4
+or r2, r5
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+mov r8, [r0+]
+mov r9, [r0+]
+rets
+mov r4, r12
+mov r5, r13
+mov r2, r4
+or r2, r5
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets
+calls 0x0D:0xF09A
+mov r10, [0xE378]
+mov r11, [0xE37A]
+or r10, r4
+or r11, r5
+mov r4, r10
+or r4, r11
+jmpr cc_EQ, _L1
+mov r4, #1
+jmpr cc_UC, _K2
+_L1:
+mov r4, #2
+_K2:
+mov [0x870C], r4
+rets
+calls 0x0D:0xF09A
+mov r10, [0xE378]
+mov r11, [0xE37A]
+xor r10, r4
+xor r11, r5
+mov r4, r10
+or r4, r11
+jmpr cc_EQ, _L1
+movb rl4, [0x8100]
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets
+mov r4, [0xE37A]
+jmpr cc_NE, _L2
+mov r5, [0xE378]
+jmpr cc_NE, _L2
+calls 0x0D:0xF09A
+mov r2, r4
+or r2, r5
+jmpr cc_EQ, _L1
+_L2:
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets
+mov r4, [0xE37A]
+jmpr cc_NE, _L2
+mov r5, [0xE378]
+jmpr cc_EQ, _L1
+_L2:
+mov r2, #1
+mov [0x870C], r2
+_L1:
+rets
+mov r4, [0xE378]
+mov r5, [0xE37A]
+mov [-r0], r4
+mov [-r0], r5
+calls 0x0D:0xF09A
+mov r11, [r0+]
+mov r10, [r0+]
+add r10, r4
+cmp r10, #0
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets
+calls 0x0D:0xF09A
+and r4, #255
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0x870C], r4
+_L1:
+rets

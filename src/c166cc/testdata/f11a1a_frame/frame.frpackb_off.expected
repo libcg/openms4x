@@ -1,0 +1,50 @@
+mov [-r0], r9
+mov [-r0], r8
+sub r0, #6
+movb [r0], [0x8064]
+movb rl4, [0x8065]
+movb [r0+#0x0002], rl4
+mov r4, [0x84FE]
+mov [r0+#0x0004], r4
+mov r9, r4
+movbz r8, [0x8064]
+movbz r4, [0x8065]
+add r8, r4
+mov r12, [r0+#0x0004]
+mov r13, r9
+calls 0x0D:0x1BFE
+mov [r0+#0x0004], r4
+movb rl4, [r0]
+movbz r4, rl4
+shl r4, #8
+mov r5, [r0+#0x0004]
+cmp r5, r4
+jmpr cc_UGE, _L1
+movb rl4, [r0]
+movbz r4, rl4
+shl r4, #8
+mov [r0+#0x0004], r4
+_L1:
+movb rl4, [r0+#0x0002]
+mov r5, r8
+cmpb rl5, rl4
+jmpr cc_ULE, _L2
+movb rl5, #0
+movb [r0+#0x0002], rl5
+jmpr cc_UC, _L3
+_L2:
+movb rl4, [r0+#0x0002]
+mov r5, r8
+subb rl4, rl5
+movb [r0+#0x0002], rl4
+_L3:
+movb rl4, [r0]
+movb [0x8074], rl4
+movb rl5, [r0+#0x0002]
+movb [0x8075], rl5
+mov r4, [r0+#0x0004]
+mov [0x84FE], r4
+add r0, #6
+mov r8, [r0+]
+mov r9, [r0+]
+rets

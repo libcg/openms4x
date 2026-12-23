@@ -1,0 +1,17 @@
+mov [-r0], r12
+extp #0x003, #2
+mov r12, [0x245A]
+mov r13, [0x245C]
+mov r4, r12
+mov r5, r13
+shl r5, #14
+or r4, r5
+mov r5, r13
+shr r5, #2
+mov r12, r4
+mov r13, r5
+mov r14, [r0]
+mov r15, #2
+calls 0x0B:0xFAD8
+add r0, #2
+rets

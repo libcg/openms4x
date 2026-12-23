@@ -1,0 +1,11 @@
+mov r4, [0x9AE4]
+mov r5, #1
+add [0x9AE4], r5
+movb [r4], [0x9B86]
+rets
+mov r4, [0x9AE4]
+mov r5, #1
+add [0x9AE4], r5
+mov r5, r12
+movb [r4], rl5
+rets

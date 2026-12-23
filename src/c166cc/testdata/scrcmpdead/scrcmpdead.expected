@@ -1,0 +1,13 @@
+mov r4, [0x8524]
+mov r5, [0x081C]
+cmp r4, r5
+jmpr cc_NE, _L1
+movb rl4, #0x80
+movb [0xE605], rl4
+jmpr cc_UC, _L2
+_L1:
+movb [0xE605], ZEROS
+_L2:
+movb rl4, #1
+orb [0xE605], rl4
+rets

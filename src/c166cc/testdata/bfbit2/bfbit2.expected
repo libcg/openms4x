@@ -1,0 +1,17 @@
+mov r4, #0
+bmov r4.0, 0xFD3E.3
+and r4, #1
+shl r4, #4
+mov r5, [0x8C6A]
+and r5, #0xFFEF
+or r5, r4
+mov [0x8C6A], r5
+mov r4, #0
+bmov r4.0, 0xFD3E.4
+and r4, #1
+shl r4, #6
+mov r2, [0x8C6A]
+and r2, #0xFFBF
+or r2, r4
+mov [0x8C6A], r2
+rets

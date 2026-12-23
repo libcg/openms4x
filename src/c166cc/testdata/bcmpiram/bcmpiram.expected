@@ -1,0 +1,36 @@
+jnb 0xFD20.11, _L1
+movb rl4, [0x84E5]
+cmpb rl4, [0xFB5A]
+jmpr cc_NE, _L2
+bclr 0xFD20.11
+movb rl4, [0xFB5A]
+movb [0xFB5D], rl4
+rets
+_L2:
+movb rl4, [0x84E5]
+movb [0xFB5D], rl4
+_L3:
+rets
+_L1:
+movb rl4, [0xFB5A]
+movb [0xFB5D], rl4
+_L4:
+rets
+jnb 0xFD20.11, _L1
+movb rl4, [0x84E5]
+cmpb rl4, [0xFB5A]
+jmpr cc_NE, _L2
+bclr 0xFD20.11
+movb rl5, [0xFB5A]
+movb [0xFB5D], rl5
+rets
+_L2:
+movb rl4, [0x84E5]
+movb [0xFB5D], rl4
+_L3:
+rets
+_L1:
+movb rl4, [0xFB5A]
+movb [0xFB5D], rl4
+_L4:
+rets

@@ -1,0 +1,6 @@
+mov r4, [r13]
+mov r10, #0xA0F2
+mov r11, r12
+exts r11, #1
+mov [r10], r4
+ret

@@ -1,0 +1,14 @@
+mov r4, [r12]
+shr r4, #4
+mov [r12+#0x0002], r4
+rets
+mov r4, [0x8100]
+shr r4, #4
+mov [r12], r4
+rets
+mov [r12], [0x8100]
+rets
+movb rl4, [0x8100]
+addb rl4, #3
+mov [r12], r4
+rets

@@ -1,0 +1,48 @@
+mov [-r0], r9
+mov [-r0], r8
+mov [-r0], r6
+mov r8, r12
+mov r9, #0
+mov r4, [r8]
+bfldl r4, #0x01, #0x01
+mov [r8], r4
+movb rl6, #0
+_L1:
+mov r4, r8
+add r4, #2
+mov r5, [r4]
+mov r2, r8
+add r2, #4
+movbz r3, rl6
+shl r3, #1
+add r2, r3
+mov r3, [r2]
+add r5, r3
+mov [r4], r5
+addb rl6, #1
+_L2:
+cmpb rl6, #4
+jmpr cc_ULT, _L1
+_L3:
+movb rl6, #0
+_L4:
+mov r4, r8
+add r4, #4
+movbz r5, rl6
+shl r5, #1
+add r4, r5
+mov r12, [r4]
+calls 0x0A:0xFFEE
+add r9, r4
+addb rl6, #1
+_L5:
+cmpb rl6, #4
+jmpr cc_ULT, _L4
+_L6:
+mov r4, [r8]
+and r4, #0xFFFE
+mov [r8], r4
+mov r6, [r0+]
+mov r8, [r0+]
+mov r9, [r0+]
+rets

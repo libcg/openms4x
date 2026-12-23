@@ -1,0 +1,8 @@
+mov [-r0], r6
+movb rl6, #0
+movb [0x8006], rl6
+movbz r12, rl6
+calls 0x09:0x0010
+movb [0x8004], rl4
+mov r6, [r0+]
+rets

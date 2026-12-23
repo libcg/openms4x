@@ -1,0 +1,34 @@
+mov [-r0], r6
+cmp r12, #0x8C6A
+jmpr cc_NE, _L1
+movb rl6, #0
+bmov r6.0, 0xFDB2.14
+jmpr cc_UC, _L2
+_L1:
+movb rl6, #0
+bmov r6.0, 0xFDB4.2
+_L2:
+cmpb rl6, #0
+jmpr cc_NE, _L3
+mov [r12], [0xFF1C]
+_L3:
+mov r6, [r0+]
+rets
+mov [-r0], r6
+cmp r12, #0x8C6A
+jmpr cc_NE, _L1
+movb rl4, #0
+bmov r4.0, 0xFDB2.14
+movb rl6, rl4
+jmpr cc_UC, _L2
+_L1:
+movb rl4, #0
+bmov r4.0, 0xFDB4.2
+movb rl6, rl4
+_L2:
+cmpb rl6, #0
+jmpr cc_NE, _L3
+mov [r12], [0xFF1C]
+_L3:
+mov r6, [r0+]
+rets

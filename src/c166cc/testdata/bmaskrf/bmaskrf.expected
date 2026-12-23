@@ -1,0 +1,9 @@
+movbz r4, [0x9050]
+and r4, #2
+movbz r5, [0x80FE]
+and r5, #7
+cmp r5, r4
+jmpr cc_NE, _L1
+calls 0x0A:0x0000
+_L1:
+rets

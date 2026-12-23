@@ -1,0 +1,19 @@
+movb rl4, [0x8108]
+cmpb rl4, #1
+jmpr cc_NE, _L1
+movb rl5, [0x8107]
+cmpb rl5, #3
+jmpr cc_NE, _L1
+movb rl3, #8
+orb [0x81AF], rl3
+movb rl2, [0x81AF]
+jmpr cc_NE, _L2
+bset 0xFDCE.5
+jmpr cc_UC, _L3
+_L2:
+bclr 0xFDCE.5
+_L3:
+movb rl4, #2
+movb [0x80FD], rl4
+_L1:
+rets

@@ -1,0 +1,7 @@
+mov r13, [0xE000]
+mov r4, #0x0010
+add r4, r12
+movb rl5, [r13]
+addb rl4, rl5
+movb [r13], rl4
+rets

@@ -1,0 +1,15 @@
+mov r12, #0x1234
+movb rl4, [0x0B1B]
+jmpr cc_NE, _L1
+movb rl5, [0x8101]
+addb rl5, #0x80
+jmpr cc_UC, _K2
+_L1:
+movb rl4, [0x0B1C]
+addb rl4, #0x80
+movb rl5, rl4
+_K2:
+movbz r13, rl5
+calls 0x0D:0x1C00
+movb [0x8098], rl4
+rets

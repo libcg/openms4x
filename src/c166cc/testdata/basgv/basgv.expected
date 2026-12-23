@@ -1,0 +1,73 @@
+jb 0xFD14.3, _L4
+_L7:
+jb 0xFD14.14, _L4
+jmpr cc_UC, _F5
+_L4:
+bset PSW.6
+jmpr cc_UC, _L6
+_F5:
+bclr PSW.6
+_L6:
+bmov 0xFD0C.10, PSW.6
+jmpr cc_N, _L1
+_L8:
+jb 0xFD14.2, _L1
+_L9:
+jb 0xFD7E.10, _L1
+_L10:
+jb 0xFD7E.11, _L1
+_L11:
+jb 0xFD12.10, _L1
+_L12:
+bmovn PSW.6, 0xFD14.5
+bcmp 0xFD2C.7, PSW.6
+bmov 0xFD0E.0, PSW.1
+mov r4, #0
+bmov r4.0, 0xFD0E.0
+movb rl5, [0x0DF0]
+cmpb rl5, #1
+jmpr cc_EQ, _L13
+mov r5, #1
+jmpr cc_UC, _K14
+_L13:
+mov r5, #0
+_K14:
+and r4, r5
+movb rl5, [0xF900]
+cmpb rl5, #4
+jmpr cc_EQ, _L15
+mov r5, #1
+jmpr cc_UC, _K16
+_L15:
+mov r5, #0
+_K16:
+and r4, r5
+bmovn PSW.6, 0xFD8C.13
+mov r5, #0
+bmov r5.0, PSW.6
+and r4, r5
+jmpr cc_EQ, _F2
+_L1:
+bset PSW.6
+jmpr cc_UC, _L3
+_F2:
+bclr PSW.6
+_L3:
+bmov 0xFD0C.9, PSW.6
+rets
+mov r4, [0xE0C8]
+cmp r4, #0
+jmpr cc_SGE, _L2
+mov r4, #1
+jmpr cc_UC, _K3
+_L2:
+mov r4, #0
+_K3:
+mov r5, #0
+bmov r5.0, 0xFD82.11
+cmp r4, r5
+jmpr cc_EQ, _L1
+mov r4, #1
+mov [0xE0D2], r4
+_L1:
+rets

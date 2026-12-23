@@ -1,0 +1,31 @@
+mov [-r0], r9
+mov r12, #0x3B4C
+mov r13, #0x001D
+calls 0x0D:0x1184
+mov r9, r4
+mov r12, #0x3BAC
+mov r13, #0x001D
+calls 0x0D:0x1184
+mov r12, r4
+shl r12, #8
+mov r4, r9
+movbz r4, rl4
+shl r4, #7
+mov r13, r4
+calls 0x0D:0x1200
+mov [0x8F30], r4
+mov [0x8F9A], r9
+mov r9, [r0+]
+rets
+movbz r4, [0x8415]
+mov r5, r4
+ashr r5, #15
+mov r12, r4
+mov r13, r5
+mov r4, r12
+shl r12, #12
+shl r13, #12
+shr r4, #4
+or r13, r4
+calls 0x0D:0x1240
+rets

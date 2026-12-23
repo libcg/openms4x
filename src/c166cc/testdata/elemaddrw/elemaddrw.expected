@@ -1,0 +1,12 @@
+mov [-r0], r12
+mov r12, #1
+mov r4, [r0]
+mov r5, r4
+shl r5, #3
+add r5, r4
+shl r5, #2
+mov r13, #0xF900
+add r13, r5
+calls 0x09:0x0100
+add r0, #2
+rets

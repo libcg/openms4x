@@ -1,0 +1,9 @@
+mov r4, #0xFFCF
+and [0x8C6A], r4
+mov r4, #0xFFCF
+and [0x8DD8], r4
+mov r4, #0xFF3F
+and [0x8C6A], r4
+mov r4, #0xFF3F
+and [0x8DD8], r4
+rets

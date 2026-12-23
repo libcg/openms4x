@@ -1,0 +1,26 @@
+movb rl4, #0
+mov r5, r12
+movbz r5, rl5
+shl r5, #3
+movb [r5+#0xA83A], rl4
+mov r4, #0
+mov r5, r12
+movbz r5, rl5
+shl r5, #3
+mov [r5+#0xA840], r4
+mov r5, r12
+movbz r5, rl5
+shl r5, #3
+mov [r5+#0xA83E], r4
+movb rl4, #0
+mov r5, r12
+movbz r5, rl5
+shl r5, #3
+movb [r5+#0xA83C], rl4
+mov r5, r12
+movbz r5, rl5
+shl r5, #3
+movb [r5+#0xA83B], rl4
+movb rl4, #3
+movb [0x808F], rl4
+rets

@@ -1,0 +1,24 @@
+calls 0x0D:0x029A
+movbz r4, rl4
+movbz r5, [0x8089]
+shl r5, #1
+mov r2, r5
+add r2, #0xE284
+mov r5, [r2]
+add r5, r4
+mov [r2], r5
+movbz r4, [0x8089]
+shl r4, #1
+mov r5, #0xE290
+add r5, r4
+mov r4, [r5]
+add r4, #1
+mov [r5], r4
+mov r4, [0xE270]
+shl r4, #1
+mov r5, #0xE290
+add r5, r4
+mov r4, [r5]
+add r4, #1
+mov [r5], r4
+rets

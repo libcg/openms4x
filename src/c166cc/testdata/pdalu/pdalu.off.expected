@@ -1,0 +1,15 @@
+movbz r4, [0x8402]
+mov r5, #0x0036
+mulu r4, r5
+mov r4, [0xFE0E]
+mov r5, [r4+#0x4B1C]
+mov r2, [r5]
+movbz r5, [0x8402]
+mov r3, #0x0036
+mulu r5, r3
+mov r5, [0xFE0E]
+mov r4, [r5+#0x4B1E]
+mov r3, [r4]
+add r2, r3
+mov [0x8C20], r2
+rets

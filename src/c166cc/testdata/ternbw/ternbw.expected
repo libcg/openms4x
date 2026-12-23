@@ -1,0 +1,18 @@
+mov r4, [0xE536]
+and r4, #0x03FF
+shr r4, #2
+movbz r12, rl4
+mov r4, [0x86A0]
+shr r4, #2
+cmpb rl4, [0x1311]
+jmpr cc_ULE, _L1
+movbz r13, [0x1311]
+jmpr cc_UC, _K2
+_L1:
+mov r4, [0x86A0]
+shr r4, #2
+movbz r13, rl4
+_K2:
+calls 0x0D:0x1BFE
+movb [0x8057], rl4
+rets

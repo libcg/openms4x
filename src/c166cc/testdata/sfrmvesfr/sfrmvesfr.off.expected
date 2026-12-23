@@ -1,0 +1,3 @@
+mov r4, [0xF050]
+mov [0xFE74], r4
+rets

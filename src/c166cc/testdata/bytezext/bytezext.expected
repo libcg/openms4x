@@ -1,0 +1,54 @@
+mov r12, #0x4A20
+calls 0x0A:0x0000
+movbz r4, rl4
+movbz r5, [0x0B09]
+sub r5, r4
+movb rl4, [0x0B53]
+movbz r4, rl4
+mul r5, r4
+mov r5, [0xFE0E]
+shr r5, #8
+movb rl4, [0x0B09]
+subb rl4, rl5
+movbz r4, rl4
+mov [-r0], r4
+mov r12, #0x4A0A
+calls 0x0A:0x0000
+movbz r12, rl4
+movbz r14, [0x8208]
+mov r13, [r0+]
+calls 0x0A:0x0100
+movb [0x8215], rl4
+mov r12, #0x4A20
+calls 0x0A:0x0000
+movbz r4, rl4
+movbz r5, [0x0B08]
+sub r5, r4
+movbz r4, [0x0B53]
+mul r5, r4
+mov r5, [0xFE0E]
+shr r5, #8
+movb rl4, [0x0B08]
+subb rl4, rl5
+movbz r4, rl4
+mov [-r0], r4
+mov r12, #0x4A0A
+calls 0x0A:0x0000
+movbz r12, rl4
+movbz r14, [0x8208]
+mov r13, [r0+]
+calls 0x0A:0x0100
+movb [0x8213], rl4
+rets
+movb rl4, [0xFDDA]
+movbz r4, rl4
+xor r4, [0xFFD4]
+and r4, #0x0040
+xor r4, [0xFDDA]
+mov [0xFDDA], r4
+movbz r5, [0xFDDA]
+xor r5, [0xFFD4]
+and r5, #0x0040
+xor r5, [0xFDDA]
+mov [0xFDDA], r5
+rets

@@ -1,0 +1,11 @@
+mov r12, [0x8840]
+movbz r4, [0x8089]
+shl r4, #1
+mov r13, [r4+#0xE0EA]
+movb rl4, #5
+subb rl4, [0x8425]
+movbz r4, rl4
+shr r13, r4
+calls 0x09:0x1184
+mov [0x8840], r4
+rets

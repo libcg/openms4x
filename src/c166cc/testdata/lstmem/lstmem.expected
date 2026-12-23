@@ -1,0 +1,25 @@
+sub r0, #4
+mov r4, #0x195C
+mov r5, #0x001D
+mov [r0], r4
+mov [r0+#0x0002], r5
+mov r4, [r0]
+mov [0xE4AE], r4
+mov r5, [r0+#0x0002]
+mov [0xE4B0], r5
+add r0, #4
+rets
+sub r0, #6
+mov r4, [0xE4C0]
+mov r5, [0xE4C2]
+mov [r0], r4
+mov [r0+#0x0002], r5
+mov r4, #1
+mov [r0+#0x0004], r4
+mov r4, [r0]
+mov r5, [r0+#0x0002]
+mov r5, [r0+#0x0004]
+add r4, r5
+mov [0xE4AE], r4
+add r0, #6
+rets

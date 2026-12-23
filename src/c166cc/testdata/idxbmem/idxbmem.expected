@@ -1,0 +1,7 @@
+mov r4, r12
+add r4, #2
+movbz r5, [0xE101]
+add r4, r5
+movb rl5, [r4]
+movb [0xE102], rl5
+rets

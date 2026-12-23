@@ -1,0 +1,40 @@
+movbz r0, rl3
+add r0, r0
+mov r0, [r0+#0x6040]
+jmpi cc_UC, [r0]
+t_6E00A:
+mov r1, #0xE014 ; IMMCODE t_6E014 6E014
+reti
+t_6E010:
+mov r1, #0xE00A ; IMMCODE t_6E00A 6E00A
+t_6E014:
+reti
+mov r3, #0xE07E ; IMMCODE t_6E07E 6E07E
+jmps 0x0E:0xE014
+calls 0x0E:0xE07E
+calls 0x0B:0xFC62
+TAB 6E040 0 t_6E00A E00A
+TAB 6E040 1 t_6E010 E010
+TAB 6E040 2 t_6E014 E014
+mov r4, [0x6040]
+movb rl0, [r4+#0x6041]
+mov r2, #0xE010 ; IMMCODE t_6E010 6E010
+ret
+mov r0, [0xE46A]
+mov [0xE470], r0
+add r0, [0xFE52]
+movb rl0, [0xFB96]
+mov r1, [r0+#0xE5EC]
+bset 0xFD70.12
+bmov 0xFD72.8, 0xFD70.7
+jnb 0xFDD4.0, t_6E07E
+t_6E07E:
+mov r2, #0xFE9E
+movb rl3, [0xFE0F]
+extp #0x003B, #2
+mov r4, [r4+#0x2040]
+mov r5, #0x6040
+mov r5, #0x6040
+bfldh 0xFDDE, #0x7A, #0x53
+bfldl 0xFD70, #0x0F, #0x01
+ret

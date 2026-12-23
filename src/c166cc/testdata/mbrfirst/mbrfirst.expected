@@ -1,0 +1,19 @@
+movbz r4, [0x0A80]
+shr r4, #1
+add r4, #1
+movbz r5, [0x8152]
+cmp r5, r4
+jmpr cc_SGE, _L1
+movb rl4, #1
+movb [0x8001], rl4
+_L1:
+rets
+movbz r4, [0x81E3]
+add r4, #2
+movbz r5, [0x807F]
+cmp r5, r4
+jmpr cc_SLE, _L1
+movb rl4, #2
+movb [0x8001], rl4
+_L1:
+rets

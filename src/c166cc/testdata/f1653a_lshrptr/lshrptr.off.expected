@@ -1,0 +1,10 @@
+mov r4, [0xE378]
+mov r5, [0xE37A]
+mov r2, r5
+shr r4, #2
+shr r5, #2
+shl r2, #14
+or r4, r2
+mov [0xE378], r4
+mov [0xE37A], r5
+rets

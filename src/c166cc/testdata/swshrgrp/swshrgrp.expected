@@ -1,0 +1,53 @@
+movb rl4, [0x81E2]
+cmpb rl4, #2
+jmpr cc_EQ, _L2
+cmpb rl4, #1
+jmpr cc_EQ, _L2
+cmpb rl4, #0x5A
+jmpr cc_EQ, _L3
+cmpb rl4, #0xA5
+jmpr cc_EQ, _L4
+jmpr cc_UC, _W1
+_L2:
+movb rl4, #1
+movb [0x8001], rl4
+rets
+_L3:
+movb rl4, #2
+movb [0x8001], rl4
+rets
+_L4:
+movb rl4, #3
+movb [0x8001], rl4
+_L1:
+_W1:
+rets
+movb rl4, [0x80F7]
+cmpb rl4, #6
+jmpr cc_EQ, _L3
+cmpb rl4, #7
+jmpr cc_EQ, _L2
+cmpb rl4, #0x09
+jmpr cc_NE, _W1
+_L2:
+calls 0x09:0x0010
+calls 0x09:0x0020
+rets
+_L3:
+calls 0x09:0x0000
+calls 0x09:0x0010
+calls 0x09:0x0020
+_L1:
+_W1:
+rets
+movb rl4, [0x81E2]
+cmpb rl4, #4
+jmpr cc_EQ, _L2
+cmpb rl4, #2
+jmpr cc_NE, _W1
+_L2:
+movb rl4, #1
+movb [0x8001], rl4
+_L1:
+_W1:
+rets

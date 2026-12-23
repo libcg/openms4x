@@ -1,0 +1,5 @@
+and r14, r12
+and r15, r13
+mov r4, r14
+mov r5, r15
+ret

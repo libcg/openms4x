@@ -1,0 +1,4 @@
+mov [r12], r14
+sub r14, #0x6393
+mov [r13], r14
+rets

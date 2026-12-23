@@ -1,0 +1,16 @@
+mov r12, [0x8300]
+movbz r4, [0x8088]
+shl r4, #1
+mov r5, [r4+#0x8800]
+neg r5
+mov r13, r5
+calls 0x0D:0x1308
+mov [0x8300], r4
+mov r12, r4
+mov r5, [0x8302]
+mov r2, [r5+#0x0106]
+neg r2
+mov r13, r2
+calls 0x0D:0x1308
+mov [0x8300], r4
+rets

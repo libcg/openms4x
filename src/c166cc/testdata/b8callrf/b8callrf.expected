@@ -1,0 +1,18 @@
+mov r12, #0x0A00
+calls 0x0D:0x029A
+movbz r4, rl4
+movbz r5, [0x0B09]
+sub r5, r4
+movbz r4, [0x0B53]
+mul r5, r4
+mov r5, [0xFE0E]
+shr r5, #8
+movb rl4, [0x0B09]
+subb rl4, rl5
+movb [0xE000], rl4
+mov r12, #0x0A00
+calls 0x0D:0x029A
+movb rl5, [0x0B09]
+addb rl5, rl4
+movb [0xE002], rl5
+rets

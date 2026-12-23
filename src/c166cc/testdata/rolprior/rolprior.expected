@@ -1,0 +1,11 @@
+movbz r12, [0xE000]
+prior r4, r12
+mov r5, r12
+rol r5, r4
+shl r5, #1
+jmpr cc_NE, _L1
+mov r4, #1
+rets
+_L1:
+mov r4, r12
+rets

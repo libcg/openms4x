@@ -1,0 +1,12 @@
+mov r4, [0x08A6]
+mov [0xE3C4], r4
+mov r5, #0x186A
+mov [0xE580], r5
+mov r2, #0x0014
+mulu r2, r5
+mov r3, [0xFE0C]
+mov [0xE582], MDL
+mov r2, [0xFE0E]
+mov [0xE584], r3
+mov [0xE586], ZEROS
+rets

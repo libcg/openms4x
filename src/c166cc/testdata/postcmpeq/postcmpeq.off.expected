@@ -1,0 +1,10 @@
+mov r12, #0
+_L1:
+mov [0xF900], r12
+_L3:
+mov r4, r12
+add r12, #1
+cmp r4, #0x003F
+jmpr cc_NE, _L1
+_L2:
+ret

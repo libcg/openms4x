@@ -1,0 +1,27 @@
+mov r13, #0
+mov r12, #0
+_L1:
+mov r4, r12
+shl r4, #1
+mov r5, [r4+#0x83A2]
+add r13, r5
+add r12, #1
+_L2:
+cmp r12, #6
+jmpr cc_ULT, _L1
+_L3:
+mov r4, #6
+mov r5, r13
+mov [0xFE0E], r5
+divu r4
+mov r5, [0xFE0E]
+movbz r4, rl5
+mov r13, r4
+movb [0x821F], rl4
+cmp r13, #0x0080
+jmpr cc_ULE, _L4
+mov r13, #0x0080
+_L4:
+mov r4, r13
+movb [0x83B6], rl4
+rets

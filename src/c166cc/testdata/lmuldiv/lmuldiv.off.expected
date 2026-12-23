@@ -1,0 +1,10 @@
+movbz r4, [0xF603]
+mov r2, #0x12C0
+mulu r4, r2
+mov r5, [0xFE0C]
+mov r4, [0xFE0E]
+mov r10, #0x00FF
+mov r11, #0
+calls 0x0B:0xFC48
+mov [0xFE36], r4
+ret

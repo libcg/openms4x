@@ -1,0 +1,15 @@
+mov r4, #0x0064
+mov r2, #0x1900
+mulu r4, r2
+mov r5, [0xFE0C]
+mov r4, [0xFE0E]
+mov [0x87E8], MDH
+rets
+mov r4, #0x0014
+mov r2, #0x186A
+mulu r4, r2
+mov r5, [0xFE0C]
+mov [0xE582], MDL
+mov r4, [0xFE0E]
+mov [0xE584], r5
+rets

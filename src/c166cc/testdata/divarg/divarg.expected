@@ -1,0 +1,12 @@
+mov [-r0], r9
+mov r9, [0x8C72]
+mov r12, [r9+#0x0002]
+mov r4, #0x0064
+mov [0xFE0E], r12
+divu r4
+mov r12, [0xFE0E]
+movbz r13, [0x0B70]
+calls 0x0D:0x1840
+mov [0x8C70], r4
+mov r9, [r0+]
+rets

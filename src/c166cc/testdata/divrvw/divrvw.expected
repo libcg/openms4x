@@ -1,0 +1,16 @@
+mov [-r0], r9
+mov [-r0], r8
+mov r12, [0xE1F2]
+calls 0x0D:0x1480
+mov r9, r4
+mov r4, #6
+mov [0xFE0E], r9
+div r4
+mov r8, [0xFE0E]
+mov r12, r8
+calls 0x0D:0x1480
+mov [0xE270], r4
+mov [0xE1F2], r9
+mov r8, [r0+]
+mov r9, [r0+]
+rets

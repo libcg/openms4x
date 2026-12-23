@@ -1,0 +1,5 @@
+mov r4, r12
+movb [0xFBEE], rl4
+movb rl4, #1
+movb [0xFBED], rl4
+rets

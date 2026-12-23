@@ -1,0 +1,42 @@
+sub r0, #4
+movb rl4, [0x808C]
+cmpb rl4, #0x08
+jmpr cc_ULT, _L1
+movb rl5, [0x8086]
+cmpb rl5, #1
+jmpr cc_UGT, _L2
+movb rl3, [0x8087]
+jmpr cc_NE, _L2
+movb rl2, [0x808B]
+movb [r0+#0x0003], rl2
+movb rl4, [0x808A]
+movb [r0+#0x0002], rl4
+movb rl5, [0x8089]
+movb [r0+#0x0001], rl5
+movb [r0], [0x8088]
+movb rl3, [0x8086]
+jmpr cc_EQ, _L4
+cmpb rl3, #1
+jmpr cc_EQ, _L5
+jmpr cc_UC, _L7
+_L4:
+mov r4, [r0]
+mov [0x80E4], r4
+jmpr cc_UC, _L7
+_L5:
+mov r4, [r0]
+mov [0x80E6], r4
+_L3:
+_W3:
+jmpr cc_UC, _L7
+_L2:
+movb rl4, #0x32
+movb [0x808F], rl4
+_L6:
+jmpr cc_UC, _L7
+_L1:
+movb rl4, #0x31
+movb [0x808F], rl4
+_L7:
+add r0, #4
+rets

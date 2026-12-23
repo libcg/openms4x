@@ -1,0 +1,12 @@
+movb rl4, [0x8153]
+jmpr cc_NE, _L1
+jnb 0xFD28.3, _L2
+movb rl4, [0xFBDC]
+cmpb rl4, #0x1F
+jmpr cc_UGE, _L3
+movb rl4, #8
+movb [0x81BD], rl4
+_L3:
+_L2:
+_L1:
+rets

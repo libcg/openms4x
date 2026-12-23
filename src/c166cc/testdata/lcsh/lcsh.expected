@@ -1,0 +1,36 @@
+mov r4, [r12]
+mov r5, [r12+#0x0002]
+movb rl4, rh4
+movb rh4, rl5
+shr r5, #8
+mov [r12+#0x0002], r5
+mov [r12], r4
+rets
+mov r4, [r12+#0x0004]
+mov r5, [r12+#0x0006]
+movb rl4, rh4
+movb rh4, rl5
+ashr r5, #8
+mov [r12+#0x0006], r5
+mov [r12+#0x0004], r4
+rets
+mov r4, [r12]
+mov r5, [r12+#0x0002]
+mov r2, r4
+shl r4, #3
+shl r5, #3
+shr r2, #13
+or r5, r2
+mov [r12], r4
+mov [r12+#0x0002], r5
+rets
+mov r4, [0xE100]
+mov r5, [0xE102]
+mov r2, r5
+shr r4, #8
+shr r5, #8
+shl r2, #8
+or r4, r2
+mov [0xE100], r4
+mov [0xE102], r5
+rets

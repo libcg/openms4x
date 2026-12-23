@@ -1,0 +1,21 @@
+mov [-r0], r8
+mov r12, [0x9192]
+calls 0x0D:0x0E20
+mov r9, r4
+mov r12, r9
+calls 0x0D:0x0E20
+add r4, r9
+mov [0x9194], r4
+mov r9, [r0+]
+rets
+mov [-r0], r9
+mov r12, [0x9192]
+calls 0x0D:0x0E20
+mov r9, r4
+mov r12, r9
+calls 0x0D:0x0E20
+add r4, r9
+mov [0x9194], r4
+mov r9, [r0+]
+rets
+err CCError: asmpro: 2 pushes for 1 saved registers

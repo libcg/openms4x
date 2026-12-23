@@ -1,0 +1,23 @@
+mov r12, [0xE590]
+mov r13, [0xE592]
+calls 0x0A:0x0000
+shr r4, #12
+movbz r5, [0xFBDC]
+shl r5, #4
+add r5, r4
+mov r12, r5
+mov r13, [0x894A]
+calls 0x0A:0x0010
+mov [0x894A], r4
+mov r12, [0xE590]
+mov r13, [0xE592]
+calls 0x0A:0x0000
+shr r4, #12
+movbz r5, [0xFBDC]
+shl r5, #4
+add r5, r4
+mov r12, r5
+mov r13, [0x894A]
+calls 0x0A:0x0010
+mov [0x894A], r4
+rets

@@ -1,0 +1,21 @@
+mov r4, [0xE1F2]
+cmp r4, #0xFFFF
+jmpr cc_EQ, _L1
+movbz r5, [0x8186]
+movb rl4, [r5+#0x4690]
+movbz r4, rl4
+shl r4, #1
+mov r5, [r4+#0x46A8]
+or [0x8300], r5
+mov r12, [0xE1F2]
+add [0x8300], r12
+_L1:
+mov r4, [0x8824]
+cmp r4, #0x000A
+jmpr cc_UGT, _L2
+mov r4, [0xE2DA]
+cmp r4, #0xFFFF
+jmpr cc_EQ, _L2
+mov [0x8300], ZEROS
+_L2:
+rets

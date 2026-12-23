@@ -1,0 +1,4 @@
+movbz r4, [0x883F]
+sub r4, #0x0080
+mov [0x8842], r4
+rets

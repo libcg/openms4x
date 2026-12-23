@@ -1,0 +1,16 @@
+movbz r4, [0x0CA5]
+mov [0xE416], r4
+mov [0x919C], ZEROS
+mov r5, [0x0912]
+mov [0xE3D0], r5
+mov r2, [0xE33A]
+mov [0xE32A], r2
+mov r3, [0xE33A]
+mov [0xE32C], r3
+bclr 0xFD42.7
+jnb 0xFD1C.2, _L1
+mov r1, [0x0970]
+mov [0xE406], r1
+_L1:
+mov [0xE29E], ZEROS
+rets

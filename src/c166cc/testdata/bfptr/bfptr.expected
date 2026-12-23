@@ -1,0 +1,9 @@
+mov r4, [r12]
+jnb r4.8, _L1
+mov r4, #1
+mov [0xE100], r4
+_L1:
+mov r4, [r12]
+shr r4, #9
+mov [0xE102], r4
+rets

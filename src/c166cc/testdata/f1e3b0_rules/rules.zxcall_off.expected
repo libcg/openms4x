@@ -1,0 +1,18 @@
+mov r4, #0
+mov [r12], r4
+mov r5, #0
+mov [r12+#0x0002], r4
+mov [r12+#0x0004], r5
+rets
+mov [-r0], r13
+mov [-r0], r12
+mov r12, [r0]
+mov r13, [r0+#0x0002]
+calls 0x0D:0x1840
+mov r12, r4
+mov r13, #0
+mov r14, #0x0050
+calls 0x0D:0x1480
+_L1:
+add r0, #4
+rets

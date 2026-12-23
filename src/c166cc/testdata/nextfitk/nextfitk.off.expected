@@ -1,0 +1,11 @@
+sub [0x9FEE], ONES
+mov r4, [0x9FEE]
+cmp r4, [0xE5AA]
+jmpr cc_EQ, _L1
+mov r5, [0xE5AA]
+sub r5, [0x9FEE]
+add [0x9FEA], r5
+mov r2, [0xE5AA]
+mov [0x9FEE], r2
+_L1:
+rets

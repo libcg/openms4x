@@ -1,0 +1,30 @@
+mov r4, [0x820D]
+jmpr cc_EQ, _L2
+cmp r4, #1
+jmpr cc_EQ, _L3
+jmpr cc_UC, _W1
+_L2:
+movbz r4, [0x8A79]
+shl r4, #8
+mov r2, #0x0753
+mulu r4, r2
+mov r5, [0xFE0C]
+mov r4, r5
+mov r5, [0xFF1C]
+mov [0xFE30], r4
+mov r5, [0xFF22]
+and r5, #0xFF0F
+or r5, #0
+mov [0xFF22], r5
+extr #1
+bfldl 0xF162, #0xFF, #0x00
+mov r5, [0xF052]
+add r5, [0x8900]
+mov [0xFE62], r5
+rets
+_L3:
+mov r4, #1
+mov [0x8900], r4
+_L1:
+_W1:
+rets

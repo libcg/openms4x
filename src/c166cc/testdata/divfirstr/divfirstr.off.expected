@@ -1,0 +1,70 @@
+mov [-r0], r9
+mov [-r0], r8
+mov r8, #0
+mov r9, #0
+_L1:
+mov r4, r9
+shl r4, #1
+mov r5, [r4+#0x83A2]
+add r8, r5
+add r9, #1
+_L2:
+cmp r9, #6
+jmpr cc_ULT, _L1
+_L3:
+mov r9, r8
+shl r9, #7
+mov r12, #0x001D
+mov r13, #0x3CBB
+calls 0x0D:0x0262
+movbz r4, rl4
+mov [0xFE0E], r9
+divu r4
+mov [0x8C1C], MDL
+mov r9, [0xFE0E]
+mov r4, r8
+mov r5, #6
+mov [0xFE0E], r4
+divu r5
+mov r4, [0xFE0E]
+mov r8, r4
+mov [0x8C1E], r8
+mov r8, [r0+]
+mov r9, [r0+]
+rets
+mov [-r0], r9
+mov [-r0], r8
+mov [-r0], r7
+mov [-r0], r6
+mov r12, #0
+mov r13, #0
+calls 0x0D:0x0262
+movbz r9, rl4
+mov r8, [0x8C1E]
+mov r7, #0
+mov r6, #0
+_L1:
+mov r4, r6
+shl r4, #1
+mov r5, [r4+#0x83A2]
+add r7, r5
+add r6, #1
+_L2:
+cmp r6, #6
+jmpr cc_ULT, _L1
+_L3:
+mov r4, r7
+mov r5, #12
+mov [0xFE0E], r4
+divu r5
+mov r4, [0xFE0E]
+cpl r4
+movb [0x83B4], rl4
+mov r5, r9
+add r5, r8
+mov [0x8C1C], r5
+mov r6, [r0+]
+mov r7, [r0+]
+mov r8, [r0+]
+mov r9, [r0+]
+rets

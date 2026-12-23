@@ -1,0 +1,14 @@
+mov r4, [0x9AEC]
+jmpr cc_EQ, _L1
+prior r12, r4
+calls 0x0C:0x6C5A
+cmpb rl4, #0
+jmpr cc_EQ, _L1
+mov r5, [0x9AEC]
+prior r4, r5
+mov r2, #0x8000
+shr r2, r4
+cpl r2
+and [0x9AEC], r2
+_L1:
+rets

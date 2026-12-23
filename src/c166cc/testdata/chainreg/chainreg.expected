@@ -1,0 +1,22 @@
+mov [-r0], r8
+mov [-r0], r7
+mov [-r0], r6
+calls 0x0D:0x029A
+movb rl7, rl4
+calls 0x0D:0x029A
+mov r8, r4
+calls 0x0D:0x029A
+movb rl6, rl4
+movb [0x80AE], rl4
+mov r4, r8
+movbz r12, rl4
+movbz r13, rl6
+calls 0x0D:0x1174
+mov r8, r4
+mov r4, r8
+movb [0x80B0], rl4
+movb [0x80B0], rl7
+mov r6, [r0+]
+mov r7, [r0+]
+mov r8, [r0+]
+rets

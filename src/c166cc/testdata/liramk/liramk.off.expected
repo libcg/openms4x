@@ -1,0 +1,4 @@
+mov [0xF8DE], ZEROS
+mov r4, #7
+mov [0xF8E0], r4
+rets

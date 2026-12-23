@@ -1,0 +1,12 @@
+mov r12, [0xE040]
+movbz r13, [0x09B0]
+calls 0x0D:0x1434
+movb [0xEFEC], rl4
+mov [0xFDAE], ZEROS
+movb rl5, [0xFB54]
+cmpb rl5, #3
+jmpr cc_NE, _L1
+movb rl3, #1
+movb [0xEFEC], rl3
+_L1:
+rets

@@ -1,0 +1,21 @@
+mov r12, [0x88FC]
+mov r13, [0x88FE]
+mov r14, [0x8900]
+mov r15, r14
+ashr r15, #15
+calls 0x0D:0x10EC
+mov [0x88FC], r4
+mov [0x88FE], r5
+movbz r2, [0x0B12]
+mov r1, #0x0708
+mulu r2, r1
+mov r3, [0xFE0C]
+mov [0xE378], MDL
+mov [0xE37A], r3
+movbz r2, [0x0B11]
+mulu r2, r1
+mov r3, [0xFE0C]
+mov [0xE37C], MDL
+mov r2, [0xFE0E]
+mov [0xE37E], r3
+rets

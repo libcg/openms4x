@@ -1,0 +1,11 @@
+mov [-r0], r9
+movbz r9, [0x8088]
+mov r12, [0xE234]
+mov r13, [0xE266]
+calls 0x0D:0x1480
+mov r5, r9
+shl r5, #1
+mov [r5+#0xE228], r4
+mov [0xE234], r4
+mov r9, [r0+]
+rets

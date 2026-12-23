@@ -1,0 +1,13 @@
+mov [-r0], r9
+mov r9, r12
+movb rl4, [r9+#0xF92A]
+jmpr cc_EQ, _L1
+mov r4, #0
+jmpr cc_UC, _K2
+_L1:
+mov r12, r9
+calla cc_UC, 0x08D20
+_K2:
+movb [0xF900], rl4
+mov r9, [r0+]
+ret

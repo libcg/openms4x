@@ -1,0 +1,15 @@
+mov r4, [r12]
+shr r4, #8
+mov [r12], r4
+rets
+mov r4, r12
+add r4, #4
+mov r5, [r4]
+ashr r5, #8
+mov [r4], r5
+rets
+mov r4, [r12]
+shl r4, #3
+mov [r12], r4
+rets
+err CCError: unsupported compound assignment

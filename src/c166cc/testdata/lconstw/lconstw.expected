@@ -1,0 +1,19 @@
+mov r4, #0x1000
+mov [0xE4AA], r4
+mov r10, #0x195C
+mov r11, #0x001D
+mov r5, r10
+mov [0xE4AE], r5
+mov r4, #0x195C
+mov r5, #0x001D
+mov r2, r5
+mov [0xE4B0], r2
+mov r4, #0x194C
+mov r5, #0x001D
+mov r3, r4
+mov [0xE4B2], r3
+mov r4, #0x194C
+mov r5, #0x001D
+mov r1, r5
+mov [0xE4B4], r1
+rets

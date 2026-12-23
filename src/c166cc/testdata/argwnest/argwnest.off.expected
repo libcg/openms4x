@@ -1,0 +1,12 @@
+mov r12, #0x4F9C
+mov r13, [0x88DE]
+add r13, #0x8000
+calls 0x0D:0x0E22
+addb rl4, #0x80
+movbs r4, rl4
+shl r4, #4
+mov r13, r4
+mov r12, [0x91B0]
+calls 0x0D:0x114A
+mov [0x91B0], r4
+rets

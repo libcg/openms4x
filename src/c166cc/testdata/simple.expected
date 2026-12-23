@@ -1,0 +1,27 @@
+=== f_3D6B0
+; f_3D6B0
+    rets
+=== f_244C0
+; f_244C0
+    mov r4, #3
+    mov [0xE424], r4
+    rets
+=== f_2BE88
+; f_2BE88
+    movb rl4, #0x1E
+    movb [0x81CF], rl4
+    rets
+=== f_45470
+; f_45470
+    bset 0xFD4C.13
+    rets
+=== f_41E28
+; f_41E28
+    movb [0x841A], ZEROS
+    movb [0x841B], ZEROS
+    rets
+=== f_3F938
+; f_3F938
+    movb rl4, [0x8101]
+    movb [0x84C0], rl4
+    rets

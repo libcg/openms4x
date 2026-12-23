@@ -1,0 +1,13 @@
+mov r4, [0xE0E4]
+shl r4, #3
+mov r2, #0xCCCC
+mulu r4, r2
+mov r5, [0xFE0C]
+mov [0xE378], MDL
+mov r4, [0xFE0E]
+mov [0xE37A], r5
+mov r2, [0xE584]
+mov [0x8F58], r2
+movb rl4, [0x0A3F]
+movb [0x83F6], rl4
+rets

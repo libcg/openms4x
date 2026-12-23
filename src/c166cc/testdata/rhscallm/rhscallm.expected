@@ -1,0 +1,20 @@
+mov [-r0], r13
+mov [-r0], r9
+mov r9, r12
+mov r12, [r0+#0x0002]
+calls 0x0A:0xFFEE
+mov r5, r9
+add r5, #2
+mov r2, [r5]
+add r2, r4
+mov [r5], r2
+mov r12, [r9]
+calls 0x0A:0xFFEE
+mov r5, r9
+add r5, #4
+mov r2, [r5]
+sub r2, r4
+mov [r5], r2
+mov r9, [r0+]
+add r0, #2
+rets

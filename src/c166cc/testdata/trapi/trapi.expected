@@ -1,0 +1,13 @@
+calls 0x0C:0x9A78
+movb rl4, [0xFC4D]
+jmpr cc_EQ, _L1
+trap #0x68
+trap #0x69
+movb rl5, #5
+movb [0xF900], rl5
+rets
+_L1:
+calls 0x0D:0xEED2
+movb [0xF900], ZEROS
+_L2:
+rets

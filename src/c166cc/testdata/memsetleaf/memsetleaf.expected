@@ -1,0 +1,25 @@
+movbz r12, [0xF603]
+sub r12, #1
+movbz r13, [0xF604]
+sub r13, #1
+mov r4, r12
+shl r4, #1
+mov r5, #0xE6B0
+add r5, r4
+mov [0xF900], r5
+mov r4, r13
+shl r4, #1
+mov r2, #0xE6B0
+add r2, r4
+mov [0xF904], r2
+mov r4, #0xF92A
+movb rl5, #0
+mov r3, #0x0080
+jmpr cc_UC, _L2
+_L1:
+movb [r4], rl5
+add r4, #1
+_L2:
+cmpd1 r3, #0
+jmpr cc_NE, _L1
+ret

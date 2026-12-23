@@ -1,0 +1,8 @@
+movb rl4, [0x80B3]
+movb rl4, [0x80B4]
+cplb rl4
+cmpb rl4, [0x80B3]
+jmpr cc_EQ, _L1
+bset 0xFD80.1
+_L1:
+rets

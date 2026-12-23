@@ -1,0 +1,18 @@
+mov r4, [0x8C6E]
+mov r5, #0
+mov [-r0], r4
+mov [-r0], r5
+mov r12, #5
+mov r13, #0
+mov r14, #0x0842
+mov r15, #0
+calls 0x0D:0x1BDA
+mov r11, [r0+]
+mov r10, [r0+]
+sub r10, r4
+subc r11, r5
+jmpr cc_ULE, _L1
+movb rl4, #1
+movb [0x8C70], rl4
+_L1:
+rets

@@ -1,0 +1,19 @@
+mov r4, [0x9174]
+mov r5, [0x095C]
+cmp r4, r5
+jmpr cc_SGT, _L1
+mov r2, [0x0E84]
+cmp r4, r2
+jmpr cc_SLT, _L2
+movb [0x8423], ZEROS
+rets
+_L2:
+movb rl4, #11
+movb [0x8423], rl4
+_L3:
+rets
+_L1:
+movb rl4, #10
+movb [0x8423], rl4
+_L4:
+rets

@@ -1,0 +1,47 @@
+mov r4, [0xE0C4]
+sub r4, #0x8000
+mov [0xE0CE], r4
+mov r12, [0xE0C6]
+mov r13, r12
+ashr r13, #15
+mov r5, r4
+ashr r5, #15
+mov r14, r4
+mov r15, r5
+add r14, r14
+addc r15, r15
+add r14, r14
+addc r15, r15
+calls 0x0D:0x10EC
+rets
+mov r12, [0xE0C4]
+mov r13, #0x0100
+calls 0x0D:0x18BA
+mov r12, r4
+calls 0x0A:0xFFEE
+mov r12, r4
+mov r13, [0xE0DE]
+calls 0x0D:0x1BFE
+mov [-r0], r4
+mov r12, [0xE0C8]
+calls 0x0A:0xFFEE
+mov r5, [r0+]
+cmp r4, r5
+jmpr cc_ULT, _L1
+sub [0xE0DE], ONES
+_L1:
+rets
+mov r4, [0xE37A]
+mov r4, [0xE378]
+mov [0xE0C8], r4
+rets
+mov r4, [0xE0C8]
+shl r4, #1
+mov r2, #0xEA60
+mulu r4, r2
+mov r5, [0xFE0C]
+mov r4, r5
+mov r5, [0xFF1C]
+mov r12, r4
+mov [0xFE34], r12
+rets

@@ -1,0 +1,20 @@
+mov r4, [0x8208]
+and r4, #0x0020
+jmpr cc_NE, _L1
+mov r4, #0xFFDF
+and [0x8210], r4
+jmpa cc_UC, _L2
+_L1:
+movb [0x8100], ZEROS
+_L2:
+mov r4, [0x8208]
+and r4, #0x0020
+jmpr cc_NE, _L3
+mov r4, #0xFFDF
+and [0x8210], r4
+rets
+_L3:
+movb rl4, #1
+movb [0x8100], rl4
+_L4:
+rets

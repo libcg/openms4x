@@ -1,0 +1,73 @@
+calls 0x0D:0xF09A
+mov [-r0], r4
+mov [-r0], r5
+mov r12, #0x22C4
+mov r13, #0x001E
+calls 0x0D:0x022A
+mov r12, r4
+movbs r4, [0x8175]
+add r4, #0x0400
+mulu r12, r4
+mov r13, [0xFE0C]
+mov r12, [0xFE0E]
+mov r14, #0x0400
+calls 0x0D:0x1480
+mov r11, [r0+]
+mov r10, [r0+]
+mulu r10, r4
+mov r11, [0xFE0C]
+mov r10, [0xFE0E]
+mov r4, [0x870C]
+mov r5, #0
+add r10, r4
+addc r11, r5
+mov [0xE378], r10
+mov [0xE37A], r11
+mov r2, [0xE37A]
+add [0x870A], r2
+mov r2, [0xE378]
+mov [0x870C], r2
+mov r3, [0x870A]
+mov [0xEFC8], r3
+mov r1, [0xE37A]
+mov r4, r1
+add [0x8700], r4
+addc [0x8702], r5
+mov [0xFDAE], ZEROS
+rets
+calls 0x0D:0xF09A
+mov [-r0], r4
+mov [-r0], r5
+mov r12, #0x22C4
+mov r13, #0x001E
+calls 0x0D:0x022A
+mov r12, r4
+movbs r4, [0x8175]
+add r4, #0x0400
+mulu r12, r4
+mov r13, [0xFE0C]
+mov r12, [0xFE0E]
+mov r14, #0x0400
+calls 0x0D:0x1480
+mov r11, [r0+]
+mov r10, [r0+]
+mulu r10, r4
+mov r11, [0xFE0C]
+mov r10, [0xFE0E]
+mov r4, [0x870C]
+mov r5, #0
+add r10, r4
+addc r11, r5
+mov [0xE378], r10
+mov [0xE37A], r11
+mov r2, [0xE37A]
+add [0x870A], r2
+mov r4, [0xE37A]
+add [0x8700], r4
+addc [0x8702], r5
+mov r2, [0xE378]
+mov [0x870C], r2
+mov r3, [0x870A]
+mov [0xEFC8], r3
+mov [0xFDAE], ZEROS
+rets

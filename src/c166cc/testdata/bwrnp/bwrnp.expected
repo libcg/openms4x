@@ -1,0 +1,15 @@
+mov r4, [0xE400]
+mov [0xFDAE], r4
+mov r5, [0xE402]
+mov [0xFDB0], r5
+rets
+mov r4, [r12+#0x0004]
+mov [0xFDAE], r4
+mov r4, [r12+#0x0006]
+mov [0xFDB0], r4
+rets
+mov r4, [r12+#0x0004]
+mov [0xE404], r4
+mov r5, [r12+#0x0006]
+mov [0xE406], r5
+rets

@@ -1,0 +1,25 @@
+mov [-r0], r8
+mov [-r0], r7
+mov [-r0], r6
+calls 0x0D:0x029A
+movb rl6, rl4
+calls 0x0D:0x029A
+movb rl7, rl4
+calls 0x0D:0x029A
+mov r8, r4
+mov r4, r8
+movb [0x80B3], rl4
+mov r5, r8
+cplb rl5
+movb [0x80B4], rl5
+mov r4, r8
+cmpb rl4, [0x80B3]
+jmpr cc_EQ, _L1
+bset 0xFD80.1
+_L1:
+movb [0x80B3], rl6
+movb [0x80B3], rl7
+mov r6, [r0+]
+mov r7, [r0+]
+mov r8, [r0+]
+rets

@@ -1,0 +1,21 @@
+mov [-r0], r9
+mov r9, r12
+mov r12, [r9]
+mov r13, [r9+#0x0002]
+mov r4, [r9+#0x0004]
+mov r5, [r9+#0x0006]
+sub r12, r4
+subc r13, r5
+mov r4, r13
+shr r12, #2
+shr r13, #2
+shl r4, #14
+or r12, r4
+mov r14, #0x0075
+calls 0x0D:0x1480
+mov r12, r4
+mov r13, [r9+#0x0008]
+calls 0x0A:0xFFEE
+mov [r9+#0x0008], r4
+mov r9, [r0+]
+rets

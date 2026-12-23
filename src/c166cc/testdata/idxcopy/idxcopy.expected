@@ -1,0 +1,13 @@
+mov r12, #0x0100
+_L1:
+movb rl4, [0x8970]
+sub r12, #1
+mov r5, r12
+movb [r5+#0x8928], rl4
+movb rl4, [0x8ADE]
+movb [r12+#0x8A96], rl4
+_L3:
+cmp r12, #0
+jmpr cc_NE, _L1
+_L2:
+rets

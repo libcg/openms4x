@@ -1,0 +1,38 @@
+mov [-r0], r9
+mov [-r0], r8
+mov [-r0], r7
+mov [-r0], r6
+movb rl4, [0x802D]
+mov r9, r4
+movb rl4, [0x8043]
+cplb rl4
+cmpb rl4, [0x802D]
+jmpr cc_EQ, _L1
+bset 0xFD80.1
+bclr 0xFDFE.9
+_L1:
+mov r4, r9
+movbz r12, rl4
+movbz r13, [0x802E]
+calls 0x0D:0x18F6
+mov r8, r4
+mov r4, r8
+movbz r12, rl4
+mov r4, r9
+movbz r13, rl4
+calls 0x0D:0x18F6
+movb rl7, rl4
+movbz r12, rl7
+mov r4, r8
+movbz r13, rl4
+calls 0x0D:0x18F6
+movb rl6, rl4
+movbz r12, rl6
+movbz r13, rl7
+calls 0x0D:0x18F6
+movb [0x802E], rl4
+mov r6, [r0+]
+mov r7, [r0+]
+mov r8, [r0+]
+mov r9, [r0+]
+rets

@@ -1,0 +1,16 @@
+movb rl4, [0x9B86]
+mov r10, [0x9AE4]
+mov r11, [0x9AE6]
+sub [0x9AE4], ONES
+subc [0x9AE6], ONES
+exts r11, #1
+movb [r10], rl4
+rets
+mov r4, r12
+mov r10, [0x9AE4]
+mov r11, [0x9AE6]
+sub [0x9AE4], ONES
+subc [0x9AE6], ONES
+exts r11, #1
+movb [r10], rl4
+rets

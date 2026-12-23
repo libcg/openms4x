@@ -1,0 +1,10 @@
+movb rl4, [r14]
+bmovn PSW.6, PSW.3
+bmov 0xFD52.5, PSW.6
+mov r4, r12
+mov r5, r13
+mov [0x8104], r4
+mov [0x8106], r5
+mov r2, r12
+movb [0x8100], rl2
+rets

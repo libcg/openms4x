@@ -1,0 +1,37 @@
+mov [-r0], r9
+mov [-r0], r8
+mov [-r0], r7
+mov [-r0], r6
+calls 0x0A:0xFFEE
+movbz r9, rl4
+calls 0x0A:0xFFEE
+movbz r8, rl4
+calls 0x0A:0xFFEE
+movbz r7, rl4
+calls 0x0A:0xFFEE
+movbz r6, rl4
+cmpb rl6, [0x0BEB]
+jmpr cc_ULT, _L1
+movb rl4, #1
+movb [0x83B8], rl4
+_L1:
+cmpb rl7, [0x83D6]
+jmpr cc_UGE, _L2
+movbz r7, [0x83D6]
+_L2:
+movb [0x83C2], rl6
+calls 0x0A:0xFFEE
+cmpb rl6, rl4
+jmpr cc_ULT, _L3
+movb [0x83C2], rl7
+_L3:
+mov r4, r9
+add r4, r8
+addb rl4, rl7
+addb rl4, rl6
+movb [0x83C2], rl4
+mov r6, [r0+]
+mov r7, [r0+]
+mov r8, [r0+]
+mov r9, [r0+]
+rets

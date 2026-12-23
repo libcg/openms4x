@@ -1,0 +1,24 @@
+mov r4, [0x8100]
+sub r4, #0x8000
+mov r5, r4
+ashr r5, #15
+mov r2, [0x8102]
+sub r2, #0x8000
+mov r3, #0
+add r4, r2
+addc r5, r3
+mov [0xE37C], r4
+mov [0xE37E], r5
+rets
+mov r4, [0x8100]
+mov r5, r4
+ashr r5, #15
+mov r2, [0x8104]
+sub r2, #5
+mov r3, r2
+ashr r3, #15
+add r4, r2
+addc r5, r3
+mov [0xE37C], r4
+mov [0xE37E], r5
+rets

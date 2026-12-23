@@ -1,0 +1,16 @@
+movb rl4, [0xFB58]
+movb [0xFB63], rl4
+movb rl5, [0xFB59]
+cmpb rl5, #0
+jmpr cc_ULE, _L1
+cmpb rl5, #0x30
+jmpr cc_UGE, _L1
+movb rl3, [0x0A73]
+addb [0xFB65], rl3
+movb rl2, [0xFB65]
+cmpb rl2, [0x0A73]
+jmpr cc_UGE, _L2
+movb [0xFB65], ONES
+_L2:
+_L1:
+rets

@@ -1,0 +1,22 @@
+mov r12, [0x9022]
+mov r13, [0x8FF6]
+mov r4, [0x902C]
+cmp r4, #0
+jmpr cc_ULE, _L1
+mov r4, [0x07E2]
+cmp r4, [0x902C]
+jmpr cc_ULT, _L1
+jb 0xFD2E.6, _L1
+cmp r12, [0x8FF6]
+jmpr cc_UGE, _L1
+mov r5, [0x8FF6]
+cmp r5, [0x07F6]
+jmpr cc_UGT, _L1
+mov r2, [0x9020]
+jmpr cc_NE, _L1
+bset 0xFD44.9
+mov [0x9020], r13
+mov r2, [0x9020]
+mov [0x9022], r2
+_L1:
+rets

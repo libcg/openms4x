@@ -1,0 +1,34 @@
+movb rl4, [0xE33B]
+cmpb rl4, [0x0BCC]
+jmpr cc_UGE, _L3
+_L4:
+movb rl4, [0x807F]
+cmpb rl4, [0x0BF7]
+jmpr cc_ULT, _L1
+_L3:
+bset 0xFD10.12
+jmpr cc_UC, _L2
+_L1:
+bclr 0xFD10.12
+_L2:
+movbz r4, [0x8091]
+mov r5, r4
+shl r5, #3
+sub r5, r4
+shl r5, #1
+mov r2, [r5+#0x4174]
+sub [0xE12E], ONES
+mov r4, [0xE12E]
+cmp r4, [r2]
+jmpr cc_UGE, _L5
+movb rl4, [0xE33B]
+movb [0x807F], rl4
+_L5:
+movbz r4, [0x8091]
+mov r5, r4
+shl r5, #3
+sub r5, r4
+shl r5, #1
+mov r4, [r5+#0x417A]
+mov [0xE3F4], [r4]
+rets

@@ -1,0 +1,4 @@
+mov r10, #2
+mov r4, #0xE378
+calls 0x0B:0xFB78
+rets

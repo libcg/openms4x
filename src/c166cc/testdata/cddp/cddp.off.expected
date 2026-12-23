@@ -1,0 +1,2 @@
+ERROR testdata/cddp/cddp.c: global __mon0_start has no address suffix
+; FILE cddp.c

@@ -1,0 +1,10 @@
+cmp r12, #0x8C6A
+jmpr cc_NE, _L1
+mov r4, #1
+mov [r12], r4
+rets
+_L1:
+mov r4, #1
+mov [r12+#0x0002], r4
+_L2:
+rets

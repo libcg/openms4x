@@ -1,0 +1,14 @@
+mov r4, [0x884A]
+jmpr cc_NE, _L1
+mov r5, [0x8840]
+cmp r5, #0x8000
+jmpr cc_UGE, _L2
+mov r12, r5
+mov r13, [0x06B4]
+movbz r5, [0x8425]
+shl r13, r5
+calls 0x09:0x1184
+mov [0x8840], r4
+_L2:
+_L1:
+rets

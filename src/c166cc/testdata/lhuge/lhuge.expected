@@ -1,0 +1,10 @@
+exts r13, #2
+mov [r12], r14
+mov [r12+#0x0002], r15
+rets
+mov r4, #5
+mov r5, #0
+exts r13, #2
+mov [r12], r4
+mov [r12+#0x0002], r5
+rets

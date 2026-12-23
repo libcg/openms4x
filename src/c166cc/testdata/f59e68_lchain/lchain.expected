@@ -1,0 +1,8 @@
+mov r4, #0
+mov [r12+#0x0054], r4
+mov r5, r4
+ashr r5, #15
+mov [r12+#0x0050], r4
+mov [r12+#0x0052], r5
+mov [r12+#0x004E], r4
+rets

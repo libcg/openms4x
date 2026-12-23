@@ -1,0 +1,7 @@
+movb rl4, [0x0B43]
+movb [0x81EF], rl4
+jmpr cc_NE, _L1
+movb rl5, #1
+movb [0x81EF], rl5
+_L1:
+rets

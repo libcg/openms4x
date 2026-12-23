@@ -1,0 +1,32 @@
+mov r4, r14
+addb rl4, #1
+mov r14, r4
+jmpr cc_UC, _L2
+_L1:
+mov r4, r14
+movbz r4, rl4
+mov r5, r12
+add r5, r4
+mov r4, r14
+movbz r4, rl4
+mov r2, r12
+add r2, r4
+sub r2, #1
+movb [r2], [r5]
+mov r4, r14
+addb rl4, #1
+mov r14, r4
+_L2:
+mov r4, r14
+mov r5, r13
+cmpb rl4, rl5
+jmpr cc_ULT, _L1
+_L3:
+movb rl4, #0
+mov r5, r13
+movbz r5, rl5
+mov r2, r12
+add r2, r5
+sub r2, #1
+movb [r2], rl4
+rets

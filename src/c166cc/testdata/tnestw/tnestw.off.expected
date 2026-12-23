@@ -1,0 +1,19 @@
+movb rl4, [0x81F0]
+jmpr cc_EQ, _L1
+movbz r4, [0x80D6]
+shl r4, #8
+add r4, [0xE63A]
+mov r12, r4
+jmpr cc_UC, _K2
+_L1:
+movb rl4, [0x81EF]
+jmpr cc_EQ, _L3
+mov r4, [0x06D4]
+jmpr cc_UC, _K4
+_L3:
+mov r4, [0xFF1C]
+_K4:
+mov r12, r4
+_K2:
+mov [0x886E], r12
+rets

@@ -1,0 +1,5 @@
+sub r0, #2
+movb [r0], [0xE000]
+movb [0xE002], [r0]
+add r0, #2
+rets

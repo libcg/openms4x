@@ -1,0 +1,22 @@
+mov r12, [0xE32C]
+mov r13, [0x8F30]
+neg r13
+calls 0x0D:0x1216
+mov [0x8F24], r4
+mov r4, [0x8F32]
+cmp r4, #0
+jmpr cc_SLT, _L1
+mov r4, [0xE32C]
+cmp r4, [0x8F24]
+jmpr cc_ULT, _L1
+mov r4, [0xE32C]
+mov [0x8F24], r4
+mov [0x8F30], ZEROS
+_L1:
+mov r4, [0x8F4E]
+cmp r4, #1
+jmpr cc_ULT, _L2
+sub r4, #1
+mov [0x8F4E], r4
+_L2:
+rets

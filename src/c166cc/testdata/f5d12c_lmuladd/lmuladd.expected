@@ -1,0 +1,14 @@
+mov r4, [0x91BE]
+mov r5, #0
+mov r12, [0x91C6]
+mov r2, #0x03E8
+mulu r12, r2
+mov r13, [0xFE0C]
+mov r12, [0xFE0E]
+add r12, r4
+addc r13, r5
+mov r14, [0x0A1A]
+calls 0x0D:0xD73E
+mov [0xE378], r4
+mov [0xE37A], r5
+rets

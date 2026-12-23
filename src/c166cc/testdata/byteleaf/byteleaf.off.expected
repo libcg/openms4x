@@ -1,0 +1,16 @@
+mov [-r0], r8
+mov [-r0], r7
+mov [-r0], r6
+movb rl6, [0x8000]
+movb rl7, [0x8001]
+movb rl4, [0x8002]
+mov r8, r4
+movb rl4, rl6
+addb rl4, rl7
+mov r5, r8
+addb rl4, rl5
+movb [0x8003], rl4
+mov r6, [r0+]
+mov r7, [r0+]
+mov r8, [r0+]
+rets

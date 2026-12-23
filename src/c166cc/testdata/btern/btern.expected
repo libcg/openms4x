@@ -1,0 +1,13 @@
+mov r4, [0xE102]
+cmp r4, #3
+jmpr cc_NE, _L2
+bmovn PSW.6, 0xFD00.1
+jmpr cc_UC, _L3
+_L2:
+bmovn PSW.6, 0xFD00.2
+_L3:
+jnb PSW.6, _L1
+mov r4, #1
+mov [0xE100], r4
+_L1:
+rets

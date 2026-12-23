@@ -1,0 +1,2 @@
+err CCError: expr BinaryOp != is not ported
+err CCError: expr BinaryOp < is not ported

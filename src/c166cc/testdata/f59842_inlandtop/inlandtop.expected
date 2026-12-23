@@ -1,0 +1,14 @@
+jnb 0xFDAE.0, _F2
+_L5:
+jb 0xFDAE.2, _F2
+_L4:
+jnb 0xFDAE.14, _L1
+jmpr cc_UC, _F2
+_L1:
+bset PSW.6
+jmpr cc_UC, _L3
+_F2:
+bclr PSW.6
+_L3:
+bmov 0xFDAE.3, PSW.6
+rets
