@@ -67,12 +67,25 @@ def zerocal(code, version):
     return bytes(img)
 
 
+def write_atomic(path, data):
+    tmp = '%s.tmp.%d' % (path, os.getpid())
+    try:
+        with open(tmp, 'wb') as f:
+            f.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
     version = VER
     if '--version' in argv:
         version = int(argv[argv.index('--version') + 1])
+    ci_mode = '--ci' in argv
     os.environ['SW_VERSION'] = str(version)
     if not os.path.isfile(CC):
         sys.stderr.write('c166cc is not built (%s)\n' % CC)
@@ -81,10 +94,15 @@ def main(argv=None):
     os.makedirs(outdir, exist_ok=True)
     code_path = os.path.join(outdir, 'ms43_%d_code.bin' % version)
     zero_path = os.path.join(outdir, 'ms43_%d_zerocal.bin' % version)
-    r = subprocess.run([CC, '--image', code_path, SRC], cwd=ROOT)
-    if r.returncode != 0:
-        return r.returncode
-    code = open(code_path, 'rb').read()
+    raw_tmp = '%s.cc.tmp.%d' % (code_path, os.getpid())
+    try:
+        r = subprocess.run([CC, '--image', raw_tmp, SRC], cwd=ROOT)
+        if r.returncode != 0:
+            return r.returncode
+        code = open(raw_tmp, 'rb').read()
+    finally:
+        if os.path.exists(raw_tmp):
+            os.unlink(raw_tmp)
     # the source-only link of this SW_VERSION (no local data sources): boot sector, program-area C tables and every
     # compiled function in place.  c166cc --image must agree with it wherever the image has a byte.
     import json
@@ -103,7 +121,6 @@ def main(argv=None):
         return 1
     boot = linked[:0x10000]
     code = linked
-    open(code_path, 'wb').write(code)
     r = subprocess.run([sys.executable, os.path.join(HERE, 'ms43_link.py'), 'boot', '--out', os.devnull], cwd=ROOT,
                        env=dict(os.environ, SW_VERSION=str(version), MS43_DATA='0'), capture_output=True, text=True)
     if r.returncode != 0:
@@ -113,22 +130,30 @@ def main(argv=None):
     print('boot     %d / %d B from src/ms43/boot (%.2f%%), reserved %s' % (bc['built'], bc['denom'], bc['pct'],
           ', '.join('%s 0x%05X+%d' % (nm, a, n) for a, n, nm in bc['reserved'])))
     zc = zerocal(code, version)
-    open(zero_path, 'wb').write(zc)
-    print('code    ', code_path, C.sha256(code))
-    print('zerocal ', zero_path, C.sha256(zc))
     import ms43_hashes as H
     h = H.of(version)
+    prefix = 'ci_source_' if ci_mode else 'source_'
+    checks = [
+        (prefix + 'code', 'code', C.sha256(code)),
+        (prefix + 'boot', 'boot sector', C.sha256(boot)),
+        (prefix + 'zerocal', 'zerocal', C.sha256(zc)),
+    ]
     ok = True
-    if h.get('source_code') and C.sha256(code) != h['source_code']:
-        print('ERROR: code sha256 does not match published source_code', file=sys.stderr)
-        ok = False
-    if h.get('source_boot') and C.sha256(boot) != h['source_boot']:
-        print('ERROR: boot sector sha256 does not match published source_boot', file=sys.stderr)
-        ok = False
-    if h.get('source_zerocal') and C.sha256(zc) != h['source_zerocal']:
-        print('ERROR: zerocal sha256 does not match published source_zerocal', file=sys.stderr)
-        ok = False
-    return 0 if ok else 1
+    for key, label, got in checks:
+        exp = h.get(key)
+        if not exp:
+            print('ERROR: missing published %s hash in link/hashes.json' % key, file=sys.stderr)
+            ok = False
+        elif got != exp:
+            print('ERROR: %s sha256 (%s) does not match published %s (%s)' % (label, got, key, exp), file=sys.stderr)
+            ok = False
+    if not ok:
+        return 1
+    write_atomic(code_path, code)
+    write_atomic(zero_path, zc)
+    print('code    ', code_path, C.sha256(code))
+    print('zerocal ', zero_path, C.sha256(zc))
+    return 0
 
 
 if __name__ == '__main__':

@@ -44,25 +44,24 @@ def main(argv):
             sys.stderr.write(p.stdout + p.stderr)
     print('harness %s: %d / %d C functions match link/hashes.json' % (ver, len(c_rows) - len(c_bad), len(c_rows)))
 
-    p = subprocess.run([sys.executable, os.path.join(HERE, 'ms43_build.py'), '--version', ver], cwd=ROOT, env=env,
+    p = subprocess.run([sys.executable, os.path.join(HERE, 'ms43_build.py'), '--version', ver, '--ci'], cwd=ROOT, env=env,
                        capture_output=True, text=True)
-    out = p.stdout + p.stderr
-    hard = [ln for ln in out.splitlines() if ('ERROR' in ln and 'does not match published source_' not in ln)
-            or 'Traceback' in ln or 'disagree' in ln]
-    if hard or (p.returncode != 0 and not any('does not match published source_' in ln for ln in out.splitlines())):
+    if p.returncode != 0:
         bad = 1
-        sys.stderr.write(out)
+        sys.stderr.write(p.stdout + p.stderr)
+        print('image %s: FAIL (ms43_build.py --ci exited %d)' % (ver, p.returncode))
+        return 1
     h = H.of(int(ver))
     code_p = os.path.join(ROOT, 'images', 'ms43_%s_code.bin' % ver)
     zero_p = os.path.join(ROOT, 'images', 'ms43_%s_zerocal.bin' % ver)
-    if not (os.path.isfile(code_p) and os.path.isfile(zero_p)) or hard:
+    if not (os.path.isfile(code_p) and os.path.isfile(zero_p)):
         print('image %s: FAIL (build did not produce images)' % ver)
         return 1
     code = open(code_p, 'rb').read()
     got = {'ci_source_code': sha(code), 'ci_source_boot': sha(code[:0x10000]),
            'ci_source_zerocal': sha(open(zero_p, 'rb').read())}
     for k, v in got.items():
-        ok = h.get(k) == v
+        ok = bool(h.get(k)) and h.get(k) == v
         bad |= not ok
         print('image %s %s: %s %s' % (ver, k, v, 'OK' if ok else 'MISMATCH (expected %s)' % h.get(k)))
     return 1 if bad else 0

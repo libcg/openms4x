@@ -17,8 +17,8 @@ Subcommands
   selftest    link + relocatability tests (padding inserted before objects, negative controls, overflow, DPP pages)
 
 Verification is against published hashes, not against a stock image.  The default build does not read roms/ or any
-stock dump.  When src/ms43/data is present the link includes those objects and is checked against the stock_zerocal
-(and, with a donor, stock_exact) hashes; otherwise against the source-only hashes.
+stock dump.  When src/ms43/data is present the link includes those objects and is checked against stock_zerocal;
+otherwise against source_link and source_link_zerocal (stock_exact is checked on stock ROMs by the extractors).
 
 The sources may change while this runs, so every run first copies src/ms43/ and the assembler into
 link/snap/ and works on the copy.  Compiled results are cached in link/cache, keyed by the copy, the c166cc binary,
@@ -1417,38 +1417,53 @@ def verify(res, outdir=OUT, build_images=True, log=print):
         kind = 'source-only link'
     zc = zerocal_from_code(img)
     out['zerocal_sha'] = H.sha256(zc)
-    if build_images:
-        imgdir = os.path.join(outdir, 'images')
-        os.makedirs(imgdir, exist_ok=True)
-        open(os.path.join(imgdir, 'ms43_%d_code.bin' % VER), 'wb').write(img)
-        open(os.path.join(imgdir, 'ms43_%d_zerocal.bin' % VER), 'wb').write(zc)
-        # also copy to repo images/ so `make` outputs and `make link` agree when run in sequence
-        dest = os.path.join(ROOT, 'images')
-        os.makedirs(dest, exist_ok=True)
-        open(os.path.join(dest, 'ms43_%d_code.bin' % VER), 'wb').write(img)
-        open(os.path.join(dest, 'ms43_%d_zerocal.bin' % VER), 'wb').write(zc)
     if has_ds:
         zexp = Hdoc.get('stock_zerocal')
-        ok_z = out['zerocal_sha'] == zexp
+        if not zexp:
+            log('ERROR: missing published stock_zerocal in link/hashes.json')
+            ok_z = False
+        else:
+            ok_z = out['zerocal_sha'] == zexp
+            log('zerocal sha256 %s  == published stock_zerocal: %s' % (out['zerocal_sha'], 'YES' if ok_z else 'NO'))
         out['zerocal_ok'] = ok_z
-        # code region of a complete link should yield the known stock zerocal (code + zero cal)
-        log('zerocal sha256 %s  == published stock_zerocal: %s' % (out['zerocal_sha'], 'YES' if ok_z else 'NO'))
         out['ok'] = ok_z
-        out['exact_ok'] = True  # exact image is an optional donor merge, not part of the default link
     else:
         exp = expected or ''
         zexp = Hdoc.get('source_link_zerocal') or ''
-        ok_c = (not exp) or sha_code == exp
-        ok_z = (not zexp) or out['zerocal_sha'] == zexp
         if not exp:
-            log('source-only link hash not yet recorded in link/hashes.json (sha256 %s)' % sha_code)
+            log('ERROR: missing published source_link in link/hashes.json (sha256 %s)' % sha_code)
+            ok_c = False
         else:
+            ok_c = sha_code == exp
             log('code sha256 == published source_link: %s' % ('YES' if ok_c else 'NO (expected %s)' % exp))
-        if zexp:
+        if not zexp:
+            log('ERROR: missing published source_link_zerocal in link/hashes.json (sha256 %s)' % out['zerocal_sha'])
+            ok_z = False
+        else:
+            ok_z = out['zerocal_sha'] == zexp
             log('zerocal sha256 == published source_link_zerocal: %s' % ('YES' if ok_z else 'NO'))
         out['ok'] = ok_c and ok_z
         out['zerocal_ok'] = ok_z
-        out['exact_ok'] = True
+    if build_images and out['ok']:
+        def _write_atomic(path, data):
+            tmp = '%s.tmp.%d' % (path, os.getpid())
+            try:
+                with open(tmp, 'wb') as f:
+                    f.write(data)
+                os.replace(tmp, path)
+            except BaseException:
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
+                raise
+        imgdir = os.path.join(outdir, 'images')
+        os.makedirs(imgdir, exist_ok=True)
+        _write_atomic(os.path.join(imgdir, 'ms43_%d_code.bin' % VER), img)
+        _write_atomic(os.path.join(imgdir, 'ms43_%d_zerocal.bin' % VER), zc)
+        # also copy to repo images/ so `make` outputs and `make link` agree when run in sequence
+        dest = os.path.join(ROOT, 'images')
+        os.makedirs(dest, exist_ok=True)
+        _write_atomic(os.path.join(dest, 'ms43_%d_code.bin' % VER), img)
+        _write_atomic(os.path.join(dest, 'ms43_%d_zerocal.bin' % VER), zc)
     out['kind'] = kind
     return out
 
