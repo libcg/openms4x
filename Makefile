@@ -38,7 +38,7 @@ merge: build
 	@test -n "$(DONOR)" || (echo "usage: make merge DONOR=file.bin [MERGE_FLAGS=--fix-checksums]"; exit 2)
 	$(PY) tools/ms43_merge_cal.py --base $(IMG)_zerocal.bin --donor "$(DONOR)" -o $(IMG)_merged.bin $(MERGE_FLAGS)
 
-test: extract
+test: c166cc extract
 	$(PY) tools/test_cal.py
 
 harness: c166cc extract
