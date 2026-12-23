@@ -21,6 +21,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, HERE)
+import ms43_hashes as H
 CARVE_DIR = os.path.join(ROOT, 'link', 'asm_carve')
 BOOT_OUT = os.path.join(ROOT, 'src', 'ms43', 'boot', 'asm')
 APP_OUT = os.path.join(ROOT, 'src', 'ms43', 'asm')
@@ -403,16 +405,51 @@ def all_carve_inputs():
     return paths
 
 
-def is_up_to_date(req_vers):
+def validate_stock(ver, path, data):
+    if len(data) != 0x80000:
+        sys.stderr.write('ERROR: stock image %s has wrong size (%d bytes; expected 524288-byte 512 KB dump)\n' % (path, len(data)))
+        return False
+    expected = H.of(int(ver)).get('stock_exact')
+    if not expected:
+        sys.stderr.write('ERROR: missing stock_exact hash for SW_VERSION %s in link/hashes.json\n' % ver)
+        return False
+    got = H.sha256(data)
+    if got != expected:
+        sys.stderr.write('ERROR: stock image %s sha256 %s does not match published stock_exact for SW_VERSION %s (%s)\n' % (
+            path, got, ver, expected))
+        return False
+    return True
+
+
+def is_up_to_date(req_vers, overrides):
     app_stamp = os.path.join(APP_OUT, '.extracted')
     boot_stamp = os.path.join(BOOT_OUT, '.extracted')
     if not (os.path.isfile(app_stamp) and os.path.isfile(boot_stamp)):
         return False
-    newest_dep = max(os.path.getmtime(p) for p in all_carve_inputs())
+    deps = all_carve_inputs()
+    rom_shas = {}
+    for v in ('430069', '430037'):
+        p = find_stock(v, overrides.get(v))
+        if p:
+            deps.append(p)
+            rom_shas[v] = H.sha256(open(p, 'rb').read())
+        elif v in req_vers:
+            return False
+    newest_dep = max(os.path.getmtime(p) for p in deps)
     if os.path.getmtime(app_stamp) < newest_dep or os.path.getmtime(boot_stamp) < newest_dep:
         return False
-    have = set(open(app_stamp).read().split())
-    return all(v in have for v in req_vers)
+    have = {}
+    for tok in open(app_stamp).read().split():
+        if '=' in tok:
+            k, val = tok.split('=', 1)
+            have[k] = val
+    for v in req_vers:
+        if v not in have:
+            return False
+    for v, sha in rom_shas.items():
+        if have.get(v) != sha:
+            return False
+    return True
 
 
 def generate(imgs):
@@ -427,7 +464,8 @@ def generate(imgs):
         fname = os.path.basename(cv).replace('.carve', '.asm')
         txt = gen_boot_file(c166, any_img, open(cv).read().splitlines())
         open(os.path.join(BOOT_OUT, fname), 'w').write(txt)
-    open(os.path.join(BOOT_OUT, '.extracted'), 'w').write(' '.join(sorted(imgs)) + '\n')
+    stamp_txt = ' '.join('%s=%s' % (v, H.sha256(imgs[v][1])) for v in sorted(imgs)) + '\n'
+    open(os.path.join(BOOT_OUT, '.extracted'), 'w').write(stamp_txt)
 
     # 2. App assembly (.s)
     os.makedirs(APP_OUT, exist_ok=True)
@@ -455,7 +493,7 @@ def generate(imgs):
             parts.append('#endif')
         parts.append('')
         open(os.path.join(APP_OUT, sname), 'w').write('\n'.join(parts))
-    open(os.path.join(APP_OUT, '.extracted'), 'w').write(' '.join(sorted(imgs)) + '\n')
+    open(os.path.join(APP_OUT, '.extracted'), 'w').write(stamp_txt)
 
     vers_str = ', '.join('%s (%s)' % (v, os.path.relpath(imgs[v][0], ROOT)) for v in sorted(imgs))
     print('ms43_extract_asm: generated %d boot + %d app assembly files for %s' % (len(boot_carves) + 1, len(all_s_names), vers_str))
@@ -471,17 +509,16 @@ def main():
     args = ap.parse_args()
 
     req_vers = ['430069', '430037'] if (args.version == 'all' or args.extract) else [args.version]
-    if not args.extract and not args.force and is_up_to_date(req_vers):
+    overrides = {'430069': args.stock_430069, '430037': args.stock_430037}
+    if not args.extract and not args.force and is_up_to_date(req_vers, overrides):
         return 0
 
     imgs = {}
-    overrides = {'430069': args.stock_430069, '430037': args.stock_430037}
     for v in ('430069', '430037'):
         p = find_stock(v, overrides[v])
         if p:
             data = open(p, 'rb').read()
-            if len(data) < 0x70000:
-                sys.stderr.write('ERROR: stock image %s is too small (%d bytes; expected 512 KB dump)\n' % (p, len(data)))
+            if not validate_stock(v, p, data):
                 return 1
             imgs[v] = (p, data)
 

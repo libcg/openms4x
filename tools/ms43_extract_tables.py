@@ -15,6 +15,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, HERE)
+import ms43_hashes as H
 MANIFEST = os.path.join(ROOT, 'link', 'tables_manifest.json')
 OUT_DIR = os.path.join(ROOT, 'src', 'ms43', 'generated')
 
@@ -99,8 +101,32 @@ def fmt_value(fmt, raw):
     raise ValueError('unknown format: %s' % fmt)
 
 
-def is_up_to_date(manifest, req_vers):
+def validate_stock(ver, path, data):
+    if len(data) != 0x80000:
+        sys.stderr.write('ERROR: stock image %s has wrong size (%d bytes; expected 524288-byte 512 KB dump)\n' % (path, len(data)))
+        return False
+    expected = H.of(int(ver)).get('stock_exact')
+    if not expected:
+        sys.stderr.write('ERROR: missing stock_exact hash for SW_VERSION %s in link/hashes.json\n' % ver)
+        return False
+    got = H.sha256(data)
+    if got != expected:
+        sys.stderr.write('ERROR: stock image %s sha256 %s does not match published stock_exact for SW_VERSION %s (%s)\n' % (
+            path, got, ver, expected))
+        return False
+    return True
+
+
+def is_up_to_date(manifest, req_vers, overrides):
     deps = [MANIFEST, os.path.abspath(__file__)]
+    rom_shas = {}
+    for v in ('430069', '430037'):
+        p = find_stock(v, overrides.get(v))
+        if p:
+            deps.append(p)
+            rom_shas[v] = H.sha256(open(p, 'rb').read())
+        elif v in req_vers:
+            return False
     newest_dep = max(os.path.getmtime(p) for p in deps)
     for hdr in manifest:
         p = os.path.join(OUT_DIR, hdr)
@@ -111,6 +137,9 @@ def is_up_to_date(manifest, req_vers):
         txt = open(p).read()
         for v in req_vers:
             if ('#define MS43_GEN_HAS_%s 1' % v) not in txt:
+                return False
+        for v, sha in rom_shas.items():
+            if ('/* stock_sha256 %s %s */' % (v, sha)) not in txt:
                 return False
     return True
 
@@ -125,18 +154,17 @@ def main():
 
     manifest = json.load(open(MANIFEST))
     req_vers = ['430069', '430037'] if args.version == 'all' else [args.version]
+    overrides = {'430069': args.stock_430069, '430037': args.stock_430037}
 
-    if not args.force and is_up_to_date(manifest, req_vers):
+    if not args.force and is_up_to_date(manifest, req_vers, overrides):
         return 0
 
     imgs = {}
-    overrides = {'430069': args.stock_430069, '430037': args.stock_430037}
     for v in ('430069', '430037'):
         p = find_stock(v, overrides[v])
         if p:
             data = open(p, 'rb').read()
-            if len(data) < 0x70000:
-                sys.stderr.write('ERROR: stock image %s is too small (%d bytes; expected 512 KB dump)\n' % (p, len(data)))
+            if not validate_stock(v, p, data):
                 return 1
             imgs[v] = (p, data)
 
@@ -159,6 +187,7 @@ def main():
             '/* Auto-generated locally by tools/ms43_extract_tables.py from stock .bin. Do not commit. */',
         ]
         for v in sorted(imgs):
+            lines.append('/* stock_sha256 %s %s */' % (v, H.sha256(imgs[v][1])))
             lines.append('#define MS43_GEN_HAS_%s 1' % v)
         lines.append('')
         first = True
