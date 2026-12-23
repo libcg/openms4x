@@ -1,0 +1,19 @@
+openms4x
+Copyright 2026 Clément Guérin (libcg)
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party attributions:
+
+- C166 assembler and core utilities (third-party/therudywolf-MS4X):
+  MS4X, Copyright 2026 rudywolf (WOLF4X)
+  Licensed under the Apache License, Version 2.0 (code) and CC BY-SA 4.0 (docs)
+  Credit: rudywolf, https://github.com/therudywolf/MS4X
+  See third-party/therudywolf-MS4X/NOTICE for full third-party attribution terms.
+
+Notice regarding firmware and trademarks:
+  Stock Siemens/BMW firmware binaries, calibration maps, stock data tables,
+  identification strings, and stock C166 assembly modules are NOT part of this
+  repository and are not covered by this license. BMW, Siemens, Continental, and
+  VDO are trademarks of their respective owners; this project is independent and
+  not affiliated with them.

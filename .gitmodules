@@ -1,0 +1,4 @@
+[submodule "third-party/therudywolf-MS4X"]
+	path = third-party/therudywolf-MS4X
+	url = https://github.com/therudywolf/MS4X.git
+	branch = main

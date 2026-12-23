@@ -1,0 +1,62 @@
+# Stock firmware and build outputs — never commit these.
+*.bin
+*.hex
+*.obj
+roms/
+images/
+link/out/
+link/reports/
+link/cache/
+link/snap/
+link/snap430037/
+link/import/
+cal/stock/
+cal/xdf/
+cal/evidence/
+
+# Stock-derived data objects (const tables, ident strings, carved data).
+# Regenerate locally from your own stock image; do not check in.
+src/data/
+src/ms43/data/
+src/ms43/generated/
+src/ms43/asm/
+src/ms43/boot/asm/
+
+# Disassembly listings and reference dumps
+disasm/
+ghidra/
+harness_output.txt
+
+# Third-party / local toolchains and archives
+toolchain/
+tools/ghidra*/
+tools/*.zip
+refs/
+*.tgz
+*.zip
+*.tar.gz
+
+# c166cc build outputs
+src/c166cc/*.o
+src/c166cc/c166cc
+src/c166cc/c166cc-asm
+
+# Python / caches
+__pycache__/
+*.pyc
+.cache/
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Disassembly-derived cal ref scans; src_refs_*.json (from our C) may be committed.
+cal/items/disasm_refs_*.json
+
+# Do not commit raw community definition files
+*.xdf
+*logger*.xml
+
+# Internal working notes and scratch (kept locally, not part of the repo)
+docs/parked/
+attic/

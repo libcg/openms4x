@@ -1,0 +1,143 @@
+# openms4x
+
+Matching C decompilation of Siemens MS43 engine-control firmware for the C167CR.
+It supports **MS430069** and **MS430037**; `SW_VERSION` selects the version
+(default `430069`).
+
+The C sources in `src/ms43/` and `src/ms43/boot/` are written so the included
+C166 compiler (`src/c166cc`) produces bytes that match the stock firmware.
+
+**This repository contains no stock firmware.** It has no binaries, calibration
+maps, data tables, identification strings or stock C166 assembly. To build, you
+provide your own legally obtained 512 KB stock dump. `make extract` then
+extracts the tables, ident strings and assembly from it locally.
+
+## Status
+
+The boot sector (`0x00000-0x0FFFF`, excluding the per-ECU area) and the whole
+program area (`0x10000-0x6FFFF`) are built from source:
+
+| Version | Functions matching stock |
+|---|---|
+| MS430069 | 1,420 / 1,420 |
+| MS430037 | 1,358 / 1,358 |
+
+Reference hashes are in `link/hashes.json` (hashes only).
+
+## Flash layout
+
+Layout as documented on [ms4x.net](https://www.ms4x.net/index.php?title=Siemens_MS43#Memory_Layout):
+
+| Range | Part | Sources | Linker script |
+|---|---|---|---|
+| `0x00000-0x0FFFF` | Boot loader and identification | `src/ms43/boot` (+ local `boot/asm/`) | `link/boot.ld` |
+| `0x10000-0x6FFFF` | Program | `src/ms43` (+ local `asm/`) | `link/ms430069.ld`, `link/ms430037.ld` |
+| `0x70000-0x7FFFF` | Calibration | Layout and checksums only (`cal/layout/`) | `tools/ms43cal.py` |
+
+The boot sources build both versions; only three loader routines differ
+(`#if SW_VERSION`). The per-ECU area `0x03C40-0x03FD9` is reserved in
+`link/boot.ld`, is never stored in the repository, and is left erased (`0xFF`)
+by the default build.
+
+## Setup
+
+Requirements: a C compiler (`gcc` or `clang`), `make`, Python 3.
+
+```bash
+git clone https://github.com/libcg/openms4x.git
+cd openms4x
+git submodule update --init
+```
+
+Put your own 512 KB stock dump(s) in the gitignored `roms/` directory:
+
+- `roms/MS430069.bin` for `SW_VERSION=430069` (default)
+- `roms/MS430037.bin` for `SW_VERSION=430037`
+
+`make extract` runs `tools/ms43_extract_tables.py` and
+`tools/ms43_extract_asm.py`, which extract the constant tables, ident strings
+and assembly-only routines into the gitignored `src/ms43/generated/`,
+`src/ms43/asm/` and `src/ms43/boot/asm/`. `make` runs it automatically.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `make` / `make build` | Build `images/ms43_<ver>_{code,zerocal}.bin` |
+| `make extract` | Extract local tables, ident strings and assembly from `roms/` |
+| `make link` | Relocatable link, hash check and relocatability tests |
+| `make link-test` | Link-script, relocatability and address-map tests |
+| `make harness` | Compare per-function SHA-256 with `link/hashes.json` |
+| `make harness STOCK=1` | Also byte-compare each function with `roms/MS43<ver>.bin` |
+| `make test` | Calibration tests with synthetic data |
+| `make merge DONOR=file.bin` | Merge a calibration (512 KB or 64 KB dump) into the build |
+| `make carve` | Regenerate local `src/ms43/data/` from `roms/` |
+| `make carve-check` | Check the local `src/ms43/data/` files and link both versions |
+| `make clean` | Remove build outputs |
+| `make distclean` | Also remove locally extracted files and `src/ms43/data/` |
+| `make -C src/c166cc check` | Compiler test suite |
+
+Add `SW_VERSION=430037` to build 430037.
+
+### Reference SHA-256 hashes
+
+| Version | Local dump | `stock_zerocal` (code area + zeroed calibration) |
+|---|---|---|
+| MS430069 | `roms/MS430069.bin` | `285292054962b98d0680c9a5e9c9d81d559ee1b3953fd11a7227a5c23343b92a` |
+| MS430037 | `roms/MS430037.bin` | `8114070ac015e1ff5680af702e4b1ee556252c9d6fb35dcdcfd233ca7d98d8d6` |
+
+## Not included
+
+- Stock firmware (`roms/`, `*.bin`) and build outputs (`images/`, `link/out/`).
+- Locally extracted tables and ident strings (`src/ms43/generated/`), stock
+  assembly (`src/ms43/asm/`, `src/ms43/boot/asm/`) and data files (`src/ms43/data/`).
+- Per-ECU identification and immobilizer data (`0x03C40-0x03FD9`).
+- Calibration definition files (`*.xdf`, logger XMLs), disassembly listings and
+  third-party toolchains or documentation.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/ms43/boot/` | Boot sector C sources; `boot/asm/` is extracted locally |
+| `src/ms43/*.c`, `*.h` | Program sources by subsystem, and shared headers |
+| `src/c166cc/` | Matching C166 compiler |
+| `link/` | Linker scripts, extraction manifest (`tables_manifest.json`), hashes, 430037 address maps |
+| `link/asm_carve/` | Structural manifests (addresses, labels, symbolic operands only) for `make extract` |
+| `link/carve/` | Layout lists for `make carve` |
+| `tools/` | Extractors, image builder, linker, calibration merger, verification harness |
+| `cal/layout/` | Calibration layout and checksum rules |
+| `roms/` | Your local stock dumps (gitignored) |
+| `docs/` | [Firmware architecture](docs/architecture.md), [compiler rules](docs/compiler-rules.md) |
+
+Named functions and globals carry their 430069 address in a comment, e.g.
+`void maf_diag(void) /* 430069: 0x3B518 */`. For `SW_VERSION=430037`,
+`c166cc` maps these addresses using the maps in `link/`.
+
+## Third-party components
+
+- **Assembler:** the linker uses `tools/c166.py` from the
+  [therudywolf/MS4X](https://github.com/therudywolf/MS4X) submodule at
+  `third-party/therudywolf-MS4X` (Apache-2.0, credit rudywolf). Documentation in
+  that submodule is licensed CC BY-SA 4.0.
+- **Names:** calibration and RAM symbol names follow public MS43 community
+  naming conventions. No definition files or third-party descriptions are included.
+
+## Disclaimer
+
+This is an independent project. It is **not affiliated with, endorsed by or
+sponsored by** BMW AG, Siemens AG, Continental AG or VDO. All trademarks, part
+numbers and product names belong to their respective owners.
+
+**Safety, emissions and warranty:** ECU firmware controls fuel delivery, ignition
+timing, throttle and emissions systems. Flashing modified or experimental
+firmware can cause engine or property damage and safety hazards, void the
+manufacturer warranty, and violate emissions or road-legality laws. The software
+is provided **"as is", without warranty of any kind**, express or implied. Use it
+at your own risk and only in compliance with applicable laws.
+
+## License
+
+Apache License, Version 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). The
+submodule `third-party/therudywolf-MS4X` is a separate project and keeps its own
+licenses.
