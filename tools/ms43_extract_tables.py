@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""ms43_extract_tables: generate local C header initializers in src/ms43/generated/
+from the user's own stock MS430069 / MS430037 512 KB firmware dumps and the tracked
+layout manifest link/tables_manifest.json (which stores only addresses, lengths, and
+types — zero stock firmware bytes).
+
+Usage:
+  python3 tools/ms43_extract_tables.py [--version 430069|430037|all] [--force]
+"""
+import argparse
+import json
+import os
+import struct
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..'))
+MANIFEST = os.path.join(ROOT, 'link', 'tables_manifest.json')
+OUT_DIR = os.path.join(ROOT, 'src', 'ms43', 'generated')
+
+STOCK_CANDIDATES = {
+    '430069': ('roms/MS430069.bin',),
+    '430037': ('roms/MS430037.bin',),
+}
+
+
+def find_stock(ver, override=None):
+    if override:
+        return override if os.path.isfile(override) else None
+    env = os.environ.get('STOCK_' + ver)
+    if env and os.path.isfile(env):
+        return env
+    for rel in STOCK_CANDIDATES[ver]:
+        p = os.path.join(ROOT, rel)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def c_escape(raw):
+    out = []
+    for b in raw:
+        if b == 0x22:
+            out.append('\\"')
+        elif b == 0x5C:
+            out.append('\\\\')
+        elif 0x20 <= b < 0x7F:
+            out.append(chr(b))
+        else:
+            out.append('\\x%02X' % b)
+    return '"' + ''.join(out) + '"'
+
+
+def fmt_value(fmt, raw):
+    n = len(raw)
+    if fmt == 'u8':
+        return ', '.join('0x%02X' % b for b in raw)
+    if fmt == 'u16':
+        assert n % 2 == 0, 'u16 length %d not even' % n
+        return ', '.join('0x%04X' % struct.unpack_from('<H', raw, i)[0] for i in range(0, n, 2))
+    if fmt == 'u32':
+        assert n % 4 == 0, 'u32 length %d not multiple of 4' % n
+        return ', '.join('0x%08XUL' % struct.unpack_from('<I', raw, i)[0] for i in range(0, n, 4))
+    if fmt == 'str':
+        return c_escape(raw)
+    if fmt == 'cstr':
+        if n > 0 and raw[-1] == 0:
+            return c_escape(raw[:-1])
+        return c_escape(raw)
+    if fmt == 'u8_2d':
+        assert n % 2 == 0
+        return ', '.join('{ 0x%02X, 0x%02X }' % (raw[i], raw[i + 1]) for i in range(0, n, 2))
+    if fmt == 'boot_ident':
+        assert n == 16
+        return '{ 0x%02X, 0x%02X }, 0x%02X, 0x%02X, %s' % (
+            raw[0], raw[1], raw[2], raw[3], c_escape(raw[4:16])
+        )
+    if fmt == 'tab_ccp':
+        assert n % 6 == 0
+        items = []
+        for i in range(0, n, 6):
+            addr, seg, idx, flags = struct.unpack_from('<HBBH', raw, i)
+            items.append('{ 0x%04X, 0x%02X, 0x%02X, 0x%04X }' % (addr, seg, idx, flags))
+        return ', '.join(items)
+    if fmt == 'romchk_seed':
+        assert n % 6 == 0
+        items = []
+        for i in range(0, n, 6):
+            seed, k = struct.unpack_from('<IH', raw, i)
+            items.append('{ 0x%08XUL, 0x%04X }' % (seed, k))
+        return ', '.join(items)
+    if fmt == 'romchk_range':
+        assert n % 8 == 0
+        items = []
+        for i in range(0, n, 8):
+            a, b = struct.unpack_from('<II', raw, i)
+            items.append('{ 0x%08XUL, 0x%08XUL }' % (a, b))
+        return ', '.join(items)
+    raise ValueError('unknown format: %s' % fmt)
+
+
+def is_up_to_date(manifest, req_vers):
+    deps = [MANIFEST, os.path.abspath(__file__)]
+    newest_dep = max(os.path.getmtime(p) for p in deps)
+    for hdr in manifest:
+        p = os.path.join(OUT_DIR, hdr)
+        if not os.path.isfile(p):
+            return False
+        if os.path.getmtime(p) < newest_dep:
+            return False
+        txt = open(p).read()
+        for v in req_vers:
+            if ('#define MS43_GEN_HAS_%s 1' % v) not in txt:
+                return False
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Extract local MS43 stock data tables into src/ms43/generated/')
+    ap.add_argument('--version', default='all', choices=['430069', '430037', 'all'])
+    ap.add_argument('--force', action='store_true')
+    ap.add_argument('--stock-430069', default=None)
+    ap.add_argument('--stock-430037', default=None)
+    args = ap.parse_args()
+
+    manifest = json.load(open(MANIFEST))
+    req_vers = ['430069', '430037'] if args.version == 'all' else [args.version]
+
+    if not args.force and is_up_to_date(manifest, req_vers):
+        return 0
+
+    imgs = {}
+    overrides = {'430069': args.stock_430069, '430037': args.stock_430037}
+    for v in ('430069', '430037'):
+        p = find_stock(v, overrides[v])
+        if p:
+            data = open(p, 'rb').read()
+            if len(data) < 0x70000:
+                sys.stderr.write('ERROR: stock image %s is too small (%d bytes; expected 512 KB dump)\n' % (p, len(data)))
+                return 1
+            imgs[v] = (p, data)
+
+    missing = [v for v in req_vers if v not in imgs]
+    if missing:
+        sys.stderr.write(
+            'ERROR: missing local stock firmware image for SW_VERSION %s.\n'
+            'This repository does not include stock Siemens/BMW firmware bytes.\n'
+            'Place your own 512 KB stock dump(s) at:\n'
+            '  roms/MS430069.bin  (for SW_VERSION=430069)\n'
+            '  roms/MS430037.bin  (for SW_VERSION=430037)\n'
+            'and re-run `make` (or `make extract`). See README.md for setup instructions.\n'
+            % ', '.join(missing)
+        )
+        return 1
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for hdr, entries in manifest.items():
+        lines = [
+            '/* Auto-generated locally by tools/ms43_extract_tables.py from stock .bin. Do not commit. */',
+        ]
+        for v in sorted(imgs):
+            lines.append('#define MS43_GEN_HAS_%s 1' % v)
+        lines.append('')
+        first = True
+        for v in ('430069', '430037'):
+            if v not in imgs:
+                continue
+            lines.append(('#if' if first else '#elif') + ' SW_VERSION == ' + v)
+            first = False
+            _, data = imgs[v]
+            for e in entries:
+                spec = e.get(v)
+                if not spec:
+                    continue
+                addr, length = spec
+                val = fmt_value(e['fmt'], data[addr:addr + length])
+                lines.append('#define %s %s' % (e['macro'], val))
+        lines.append('#else')
+        lines.append('#error "Missing locally extracted stock tables for this SW_VERSION. Place your stock .bin in roms/ and run make extract. See README.md."')
+        lines.append('#endif')
+        lines.append('')
+        open(os.path.join(OUT_DIR, hdr), 'w').write('\n'.join(lines))
+
+    vers_str = ', '.join('%s (%s)' % (v, os.path.relpath(imgs[v][0], ROOT)) for v in sorted(imgs))
+    print('ms43_extract_tables: generated %d headers in src/ms43/generated/ for %s' % (len(manifest), vers_str))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
