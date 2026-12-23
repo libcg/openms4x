@@ -714,17 +714,28 @@ def run_link(doc, pack, S, mode='verified', insert=None, quiet=False, no_relocs=
     if not has_ds:
         # No data sources: place each compiled object at its bind address and leave the rest 0xFF.
         # Selftest padding shifts the named object and everything after it in address order.
+        # A jump table's legacy is its 430069 address (the compiler's table id), which is not its 430037
+        # address.  Jump tables directly follow the object before them in link order, so bind each one at the
+        # end of that object (its own bind address plus its size).
+        bind = {o.name: o.legacy for o in objs.values()}
+        prev = None
+        for e in order:
+            if e.get('op') != 'obj' or e['name'] not in objs:
+                continue
+            if e['kind'] == 'table' and prev is not None:
+                bind[e['name']] = bind[prev] + objs[prev].size
+            prev = e['name']
         extra = 0
         pin_log = [(p['name'], p['addr'], p['why']) for p in doc['pins']]
-        for o in sorted(objs.values(), key=lambda o: (o.legacy, o.name)):
+        for o in sorted(objs.values(), key=lambda o: (bind[o.name], o.name)):
             if insert and o.name in insert:
                 n = insert[o.name]
-                tgt0 = o.legacy + extra
+                tgt0 = bind[o.name] + extra
                 if cursor < tgt0:
                     items.append(('pad', 'unfilled before %s' % o.name, cursor, tgt0 - cursor, fill)); cursor = tgt0
                 items.append(('pad', 'TEST padding before %s' % o.name, cursor, n, 0xEE)); cursor += n
                 extra += n
-            tgt = o.legacy + extra
+            tgt = bind[o.name] + extra
             if cursor < tgt:
                 items.append(('pad', 'unfilled before %s' % o.name, cursor, tgt - cursor, fill)); cursor = tgt
             elif cursor > tgt:

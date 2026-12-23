@@ -263,6 +263,10 @@ class SymTab:
                 t = lookup(fa)
                 if t is not None:
                     return fa if attr == 'legacy' else getattr(objs[t[0]], attr) + t[1]
+            if m and not L.data_enabled():
+                # address symbol of a carved object (e.g. 430037-only code) whose local data source is absent:
+                # the name is its stock address, and the source-only link places every object at its stock address
+                return int(m.group(1), 16)
             raise L.LinkError('undefined symbol %s' % sym)
         return f
 

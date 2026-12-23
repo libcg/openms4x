@@ -6,6 +6,9 @@
     "source_link": "68ada0847214b5e692128b58f0b184f91f3e64aa449b23a208658fe8b5143cd4",
     "source_link_zerocal": "8734a1a53432e2d09d2bb2c862355e86b7bdd6b755017b20081f44387fb37560",
     "source_boot": "2ae39b59fb23b3be7823fe62616bfe093d87b133a339e8dc57386f6d2bd2ee97",
+    "ci_source_code": "b55a33a41463ac7212fec57cc7d7f33c8f0aef223d84003cac3e1d05ec8cfb22",
+    "ci_source_boot": "0836aa52e1186c04214a796976d8bb38c93ebdf18de80a13fe7005687ae58f56",
+    "ci_source_zerocal": "dec12c903af1b7ee25c26fb80f6f830b9988f2fe2c1836971082cd3c4e2bd1d6",
     "stock_exact": "a728f30aec2582863e273404d175f7bd7570101307ad8cddd31a0747b6b83fbf",
     "stock_zerocal": "285292054962b98d0680c9a5e9c9d81d559ee1b3953fd11a7227a5c23343b92a",
     "functions": {
@@ -8521,6 +8524,9 @@
     "source_link": "00ee332dda244af3d9c3ac817ad846f102a8b9aaa122486166e88fe8e7ea76f1",
     "source_link_zerocal": "8114070ac015e1ff5680af702e4b1ee556252c9d6fb35dcdcfd233ca7d98d8d6",
     "source_boot": "4127111141f625fe8c5bac03a4d94fee587f2b15ef76154ef62386a9caf2fa0c",
+    "ci_source_code": "10f1ec4a352b865d7909428bbab03c8213df26068a7e4a625b2d44b2e13739e7",
+    "ci_source_boot": "f136849eac5108c885824801b90afa248df726ffecbf147290915efb1578b63d",
+    "ci_source_zerocal": "641dd14c08ae8fbf3269b5f411ded038e4dab3919071733af327d443b0f8c4d2",
     "stock_exact": "3368c12eacc7eda6eac1ba50f95721269a7a4280af3c788906d910d6ef850bd2",
     "stock_zerocal": "8114070ac015e1ff5680af702e4b1ee556252c9d6fb35dcdcfd233ca7d98d8d6",
     "functions": {

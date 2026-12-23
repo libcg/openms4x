@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: c166cc compiler checks
+        run: make -C src/c166cc check
+
+      - name: Map and declaration checks
+        run: |
+          python3 tools/ms43_mapchk.py
+          python3 tools/ms43_declchk.py
+
+      - name: ROM-free stubs (no stock bytes)
+        run: python3 tools/ms43_ci_stubs.py
+
+      - name: MS430069 C function digests and source-only image hashes
+        run: python3 tools/ms43_ci_check.py --version 430069
+
+      - name: MS430037 C function digests and source-only image hashes
+        run: python3 tools/ms43_ci_check.py --version 430037
