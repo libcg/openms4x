@@ -1,0 +1,25 @@
+; Structural layout for src/ms43/asm/isr_bank_FADA.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x6BD3A f_6BD3A:    ; 430069: 0x6BD3A
+I 1=!#i_FADA
+I 1=!cc12int_6BD60
+I 1=![x_E63A]
+I 1=![CC12]
+I 0=![CC12]
+I
+I 1=![T1]
+I
+I 1=!cc12int_6BD7E
+I*2
+I 1=!cc12int_6BD7E
+L cc12int_6BD60
+I*2
+I 1=![CC12]
+I 0=![CC12]
+I
+I 1=![T1]
+I
+I 1=!cc12int_6BD7E
+I*2
+L cc12int_6BD7E
+I*2

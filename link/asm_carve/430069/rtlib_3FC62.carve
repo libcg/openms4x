@@ -1,0 +1,18 @@
+; Structural layout for src/ms43/asm/rtlib_3FC62.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x3FC62 rt_ldivu_long:    ; 430069: 0x3FC62
+I*4
+L M3FC6A
+I*7
+I 1=!M3FC6A
+I*11
+I 1=!M3FCB2
+I*2
+I 1=!M3FCB2
+I 1=!M3FCB4
+I*2
+I 1=!M3FCB4
+L M3FCB2
+I
+L M3FCB4
+I*3

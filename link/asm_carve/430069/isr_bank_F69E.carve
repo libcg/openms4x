@@ -1,0 +1,404 @@
+; Structural layout for src/ms43/asm/isr_bank_F69E.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x65062 f_65062:    ; 430069: 0x65062
+I 1=!#i_F69E
+I
+I 0=!b_FD00_7 1=!s0tint_65096
+I*4
+I 0=!b_FD00_1
+I 0=!b_FD00_3
+I 0=!b_FD00_6
+I 0=!b_FD00_2
+I 0=!b_FD00_7
+I 1=![S0RBUF]*2
+I*5
+I 1=!s0tint_6509A
+L s0tint_65096
+I 0=!b_FD00_7
+I 1=!s0tint_6509A
+L s0tint_6509A
+I*2
+F 0x6509E f_6509E:    ; 430069: 0x6509E
+I 1=!#i_F69E
+I
+I 1=![S0RBUF]
+I 0=!b_FD80_9 1=!s0rint_650B0
+I 1=!s0rint_65338
+L s0rint_650B0
+I 1=![i_FBF5]
+I
+I 1=!s0rint_650C8
+I
+I 1=!s0rint_650C8
+I
+I 1=!s0rint_6521E
+L s0rint_650C8
+I 0=!b_FD80_10 1=!s0rint_65124
+I 1=![i_F902]
+I
+I 1=!s0rint_6510C
+I 1=![i_FBF2]
+I
+I 1=!s0rint_6510C
+I 1=![i_FBF1]
+I
+I 1=!s0rint_650FA
+I 0=![i_F914]
+I 1=![i_F914]
+I
+I 0=![i_FBF4]
+I 0=![i_FBF1]
+L s0rint_650FA
+I
+I 0=![x_E5FE]
+I 0=!b_FD80_12
+I
+I 0=![i_FBF5]
+I 1=!s0rint_65332
+L s0rint_6510C
+I
+I 0=![i_FBF2]
+I
+I 0=![x_E5FE]
+I 0=!b_FD80_12
+I
+I 0=![i_FBF5]
+I 1=!s0rint_65332
+L s0rint_65124
+I 1=![i_FBF2]
+I
+I 1=!s0rint_651BC
+I 1=![i_FBF5]
+I
+I 1=!s0rint_651AE*3
+I 1=![i_F912]
+I
+I 1=!s0rint_65180
+I 1=![i_FBF1]
+I 1=!s0rint_65158
+I
+I 0=![x_E5FE]
+I 0=![i_F912]
+I 1=!s0rint_65214
+L s0rint_65158
+I
+I 0=![i_FBF2]
+I 1=![i_FBF3]
+I
+I 1=!s0rint_65170
+I
+I 0=![x_E5FE]
+I 0=!b_FD80_11
+I 1=!s0rint_65214
+L s0rint_65170
+I
+I 0=![x_E5FE]
+I
+I 0=![i_FBF5]
+I 1=!s0rint_65214
+L s0rint_65180
+I
+I 0=![i_FBF2]
+I 0=![i_FBF6]
+I 1=![i_FBF6]
+I
+I 1=!s0rint_6519A
+I
+I 0=![x_E5FE]
+I 1=!s0rint_65214
+L s0rint_6519A
+I
+I 0=![i_FBF5]
+I 0=!b_FD80_10
+I 0=!b_FD80_11
+I
+I 0=![x_E5FE]
+I 1=!s0rint_65214
+L s0rint_651AE
+I
+I 0=![i_FBF2]
+I
+I 0=![x_E5FE]
+I 1=!s0rint_65214
+L s0rint_651BC
+I 1=![i_FBF5]
+I
+I 1=!s0rint_651CE
+I
+I 0=![x_E5FE]
+I 1=!s0rint_65214
+L s0rint_651CE
+I 1=![i_F902]
+I
+I 1=!s0rint_65204
+I 0=!b_FD80_10
+I
+I 0=![i_FBF2]
+I 1=!#x_E60E
+I 0=![i_F914]
+I
+I 0=![i_FBF1]*2
+I 0=![i_FBF4]
+I
+I 0=![i_FBF5]
+I
+I 0=![x_E5FE]
+I 1=!s0rint_65214
+L s0rint_65204
+I 0=!b_FD80_10
+I
+I 0=![i_FBF5]
+I
+I 0=![x_E5FE]
+L s0rint_65214
+I*2
+I 0=!b_FD80_12
+I 1=!s0rint_65332
+L s0rint_6521E
+I 1=![i_FBF5]
+I
+I 1=!s0rint_6523A
+I
+I 1=!s0rint_65268
+I
+I 1=!s0rint_6528A
+I
+I 1=!s0rint_652A0
+I
+I 1=!s0rint_652C2
+I 1=!s0rint_65332
+L s0rint_6523A
+I
+I 1=!s0rint_652E2
+I 1=![i_FBF2]
+I
+I 1=!s0rint_65252
+I
+I 0=![i_FBF2]
+I
+I 1=!s0rint_6525A
+L s0rint_65252
+I
+I 0=![i_FBF2]
+I
+L s0rint_6525A
+I 0=![x_E5FE]
+I
+I 0=![i_FBF5]
+I 0=!b_FD80_12
+I 1=!s0rint_65332
+L s0rint_65268
+I
+I 1=!s0rint_652E2
+I 1=![i_FBF2]
+I
+I 1=!s0rint_6527A
+I
+I 1=!s0rint_6527C
+L s0rint_6527A
+I
+L s0rint_6527C
+I 0=![x_E5FE]
+I
+I 0=![i_FBF5]
+I 0=!b_FD80_12
+I 1=!s0rint_65332
+L s0rint_6528A
+I
+I 1=!s0rint_652E2
+I
+I 0=![x_E5FE]
+I
+I 0=![i_FBF5]
+I 0=!b_FD80_12
+I 1=!s0rint_65332
+L s0rint_652A0
+I
+I 1=!s0rint_652E2
+I 1=![i_FBF2]
+I
+I 1=!s0rint_652B2
+I
+I 1=!s0rint_652B4
+L s0rint_652B2
+I
+L s0rint_652B4
+I 0=![x_E5FE]
+I
+I 0=![i_FBF5]
+I 0=!b_FD80_12
+I 1=!s0rint_65332
+L s0rint_652C2
+I
+I 1=!s0rint_652E2
+I
+I 0=![i_FBF2]
+I 0=!b_FD80_10
+I
+I 0=![x_E5FE]
+I
+I 0=![i_FBF5]
+I 0=!b_FD80_12
+I 1=!s0rint_65332
+L s0rint_652E2
+I 0=!b_FD80_9
+I 0=!b_FD80_12
+I 0=!b_FD80_11
+I 0=!b_FD80_10
+I
+I 0=![i_FBF5]
+I
+I 0=![i_FBF2]
+I 0=![i_FBF6]
+I*7
+I 0=!b_FD00_1
+I 0=!b_FD00_3
+I 0=!b_FD00_6
+I 0=!b_FD00_2
+I 0=!b_FD00_7
+I 1=![S0RBUF]*2
+I*5
+L s0rint_65332
+I 0=![i_F902]
+I 1=!s0rint_6541A
+L s0rint_65338
+I 0=!b_FD00_1 1=!s0rint_65414
+I 1=![i_F902]
+I
+I 1=!s0rint_653CA
+I 0=!b_FD00_2 1=!s0rint_65414
+I 1=![i_F7CF]
+I
+I 1=!s0rint_6537A
+I*2
+I 0=!b_FD00_1
+I 0=!b_FD00_3
+I 0=!b_FD00_6
+I 0=!b_FD00_2
+I 0=!b_FD00_7
+I 1=![S0RBUF]*2
+I*5
+I 1=!s0rint_65414
+L s0rint_6537A
+I 1=![x_E61C]
+I*2
+I 0=![x_E61C]
+I 0=![i_F7CE]
+I 0=![i_F7CF]
+I 1=![i_F7CF]
+I 1=![i_F6CE]
+I 1=!s0rint_65414
+I 1=![i_F7CE]
+I 1=!s0rint_653A2
+I 0=!b_FD00_1
+I 1=!s0rint_65418
+L s0rint_653A2
+I*2
+I 0=!b_FD00_1
+I 0=!b_FD00_3
+I 0=!b_FD00_6
+I 0=!b_FD00_2
+I 0=!b_FD00_7
+I 1=![S0RBUF]*2
+I*5
+I 1=!s0rint_65414
+L s0rint_653C8
+I 1=!s0rint_65414
+L s0rint_653CA
+I
+I 1=!s0rint_653F0
+I
+I 1=!s0rint_653F0
+I 0=!b_FD00_2
+I 1=!#i_F6CD
+I*2
+I 0=![x_E61C]
+I 0=![i_F7CE]
+I
+I 0=![i_F7CF]
+I 1=!s0rint_65414
+L s0rint_653F0
+I*2
+I 0=!b_FD00_1
+I 0=!b_FD00_3
+I 0=!b_FD00_6
+I 0=!b_FD00_2
+I 0=!b_FD00_7
+I 1=![S0RBUF]*2
+I*5
+L s0rint_65414
+I 0=![i_F902]
+L s0rint_65418
+I 1=!s0rint_6541A
+L s0rint_6541A
+I*2
+F 0x6541E f_6541E:    ; 430069: 0x6541E
+I*2
+I 0=!b_FD00_1
+I 0=!b_FD00_3
+I 0=!b_FD00_6
+I 0=!b_FD00_2
+I 0=!b_FD00_7
+I 1=![S0RBUF]*2
+I*5
+I 0=!b_FD80_9 1=!s0eint_654F2
+I 1=!#i_F69E
+I
+I 1=![i_FBF5]
+I
+I 1=!s0eint_6546C
+I
+I 1=!s0eint_6549E
+I
+I 1=!s0eint_6549E
+I
+I 1=!s0eint_6549E
+I
+I 1=!s0eint_6549E
+I
+I 1=!s0eint_6549E
+I 1=!s0eint_654F0
+L s0eint_6546C
+I
+I 0=![i_FBF2]
+I 0=![i_FBF6]
+I 1=![i_FBF6]
+I
+I 1=!s0eint_65486
+I
+I 0=![x_E5FE]
+I 1=!s0eint_6549A
+L s0eint_65486
+I
+I 0=![i_FBF5]
+I 0=!b_FD80_10
+I 0=!b_FD80_11
+I
+I 0=![x_E5FE]
+I 1=!s0eint_6549A
+L s0eint_6549A
+I 0=!b_FD80_12
+I 1=!s0eint_654F0
+L s0eint_6549E
+I 0=!b_FD80_9
+I 0=!b_FD80_12
+I 0=!b_FD80_11
+I 0=!b_FD80_10
+I
+I 0=![i_FBF5]
+I
+I 0=![i_FBF2]
+I 0=![i_FBF6]
+I*7
+I 0=!b_FD00_1
+I 0=!b_FD00_3
+I 0=!b_FD00_6
+I 0=!b_FD00_2
+I 0=!b_FD00_7
+I 1=![S0RBUF]*2
+I*5
+I 1=!s0eint_654F0
+L s0eint_654F0
+I
+L s0eint_654F2
+I

@@ -1,0 +1,79 @@
+; Structural layout for src/ms43/asm/isr_bank_F968.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x6BA34 f_6BA34:    ; 430069: 0x6BA34
+I 1=!#i_F968
+I*2
+I 1=![i_FB94]
+I*2
+I 1=!cc26int_6BA62
+I 0=![i_FB92]
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!cc26int_6BA62
+I
+L cc26int_6BA62
+I
+I 1=!cc26int_6BA80
+I 0=![i_FB93]
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!cc26int_6BA80
+I
+L cc26int_6BA80
+I
+I 0=![i_FB94]
+I 0=![i_FB95]
+L cc26int_6BA8A
+I 1=![r0+#d_6C000]
+I 1=![r0+#i_FB8C]
+I*3
+I 1=!cc26int_6BAA0
+I
+L cc26int_6BAA0
+I 1=![CC26]
+I 1=!cc26int_6BACC
+I
+I 1=!cc26int_6BAAE
+I
+L cc26int_6BAAE
+I 1=![i_FB95]
+I 1=!cc26int_6BACC
+I 1=!cc26int_6BAC0
+I*2
+I 0=![i_FB94]
+I 1=!cc26int_6BACC
+L cc26int_6BAC0
+I*2
+I 0=![i_FB94]
+I 0=![i_FB95]
+L cc26int_6BACC
+I
+I 1=!cc26int_6BA8A
+I
+I 1=![i_FB95]
+I 1=!cc26int_6BAE4
+I
+I 0=![i_FB94]
+I 1=!cc26int_6BB12
+L cc26int_6BAE4
+I 1=![CC26]
+I 1=![i_FB95]
+I 0=![CC26]
+I
+I 1=!cc26int_6BAFA
+I
+L cc26int_6BAFA
+I 1=![T7]
+I*2
+I 1=!cc26int_6BB08
+I
+L cc26int_6BB08
+I
+I 1=!cc26int_6BB12
+I*2
+L cc26int_6BB12
+I*2

@@ -1,0 +1,422 @@
+; Structural layout for src/ms43/asm/isr_bank_F960.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x6B58C f_6B58C:    ; 430069: 0x6B58C
+I 1=!#i_F960
+I
+I 1=![x_E51E]
+I*2
+I 1=![x_E55E]
+I 1=![x_E560]
+I*2
+I 0=!b_FD78_11 1=!t4int_6B5BC
+I 0=![x_E562]
+I 0=![x_E564]
+I 0=![x_E56A]
+I 1=!t4int_6B5C8
+L t4int_6B5BC
+I 0=![x_E566]
+I 0=![x_E568]
+I 0=![x_E56C]
+L t4int_6B5C8
+I 1=![x_E530]
+I*2
+I 1=![x_E50E]
+I 1=![x_E510]
+I*2
+I 0=!b_FD78_4 1=!t4int_6B5F0
+I 0=![x_E512]
+I 0=![x_E514]
+I 0=![x_E51A]
+I 1=!t4int_6B5FC
+L t4int_6B5F0
+I 0=![x_E516]
+I 0=![x_E518]
+I 0=![x_E51C]
+L t4int_6B5FC
+I 0=![i_FCB4]
+I 1=!t4int_6B60A
+I 0=!b_FD84_9
+I
+I 0=![i_FCB4]
+L t4int_6B60A
+I 1=![x_E520]
+I
+I 0=!b_FD78_14 1=!t4int_6B636
+I
+I 1=!t4int_6B62C
+I 0=![i_FBDA]
+I 1=!t4int_6B654
+I 0=!b_FD78_14
+I
+I 0=![i_FBDA]
+I 1=!t4int_6B654
+L t4int_6B62C
+I 0=!b_FD78_10
+I
+I 0=![i_FBDA]
+I 1=!t4int_6B654
+L t4int_6B636
+I
+I 1=!t4int_6B64E
+I 0=!b_FD78_10
+I 0=![i_FBDA]
+I 1=!t4int_6B654
+I 0=!b_FD78_14
+I
+I 0=![i_FBDA]
+I 1=!t4int_6B654
+L t4int_6B64E
+I
+I 0=![i_FBDA]
+L t4int_6B654
+I 1=![i_FBDB]
+I 1=!t4int_6B66E
+I 0=!b_FD84_9 1=!t4int_6B698
+I
+I 0=![i_FBDB]
+I 0=![x_E574]
+I 0=![x_E576]
+I 1=!t4int_6B698
+L t4int_6B66E
+I 0=![x_E574]
+I 1=![x_E528]
+I
+I 0=![x_E576]
+I 0=![i_FBDB]
+I 1=!t4int_6B698
+I 1=![x_E574]
+I
+I 0=![x_E570]
+I 1=![x_E576]
+I
+I 0=![x_E572]
+L t4int_6B698
+I 1=![x_E520]
+I*2
+I 1=!t4int_6B6CE
+I 0=![i_FBD9]
+I 1=![i_FBD9]
+I
+I 1=!t4int_6B6DA
+I
+I 0=![x_E7FC]
+I 1=![ONES]
+I 0=![x_E7FE]
+I*2
+L t4int_6B6CC
+I 1=!t4int_6B6CC
+L t4int_6B6CE
+I 0=![i_FBD9]
+I
+I 0=![x_E520]
+L t4int_6B6DA
+I
+I 1=![i_FCB4]
+I 1=!t4int_6B6FE
+I 0=!b_FD78_5 1=!t4int_6B6FA
+I
+I 0=!b_FD78_5
+I 0=![i_FBD8]
+I 1=!t4int_6B6F8
+I
+I 0=![i_FBD8]
+I
+L t4int_6B6F8
+I 1=!t4int_6B700
+L t4int_6B6FA
+I
+I 1=!t4int_6B700
+L t4int_6B6FE
+I
+L t4int_6B700
+I 0=![i_FBD7]
+I
+I 0=!b_FD78_12 1=!t4int_6B70C
+I
+L t4int_6B70C
+I 0=!b_FD80_3 1=!t4int_6B714
+I 0=![x_E014]
+L t4int_6B714
+I 0=![i_F902]
+I 0=![i_FC4C]
+I 0=!b_FD78_0 1=!t4int_6B722
+I 1=!t4int_6B7D0
+L t4int_6B722
+I 1=![i_FBC0]
+I 1=![r0+#d_6E840]
+I
+L t4int_seq0_st0
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B740
+I
+L t4int_6B740
+I
+I 0=![i_FBC0]
+I 1=!t4int_6B7D0
+L t4int_seq0_st2
+I 1=![x_E522]
+I
+I 0=![x_E4FE]
+I 1=![i_FBC2]
+I 0=![i_FBC1]
+I*2
+I 0=![i_FBC0]
+I 1=!t4int_6B7D0
+L t4int_seq0_st4
+I 0=![i_FBC1]
+I 1=!t4int_6B7D0
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B780
+I
+L t4int_6B780
+I
+I 0=![i_FBC0]
+I 1=!t4int_6B7D0
+L t4int_seq0_st6
+I 1=![x_E522]
+I
+I 0=![x_E500]
+I 1=![i_FBC3]
+I 0=![i_FBC1]
+I*2
+I 0=![i_FBC0]
+I 1=!t4int_6B7D0
+L t4int_seq0_st8
+I 0=![i_FBC1]
+I 1=!t4int_6B7D0
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B7C0
+I
+L t4int_6B7C0
+I
+I 0=![i_FBC0]
+I 1=!t4int_6B7D0
+L t4int_seq0_st10
+I 0=!b_FD78_0
+I
+I 0=![i_FBC0]
+L t4int_6B7D0
+I 0=!b_FD78_1 1=!t4int_6B7D6
+I 1=!t4int_6B884
+L t4int_6B7D6
+I 1=![i_FBC4]
+I 1=![r0+#d_6E84C]
+I
+L t4int_seq1_st0
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B7F4
+I
+L t4int_6B7F4
+I
+I 0=![i_FBC4]
+I 1=!t4int_6B884
+L t4int_seq1_st2
+I 1=![x_E52E]
+I
+I 0=![x_E502]
+I 1=![i_FBC6]
+I 0=![i_FBC5]
+I*2
+I 0=![i_FBC4]
+I 1=!t4int_6B884
+L t4int_seq1_st4
+I 0=![i_FBC5]
+I 1=!t4int_6B884
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B834
+I
+L t4int_6B834
+I
+I 0=![i_FBC4]
+I 1=!t4int_6B884
+L t4int_seq1_st6
+I 1=![x_E52E]
+I
+I 0=![x_E504]
+I 1=![i_FBC7]
+I 0=![i_FBC5]
+I*2
+I 0=![i_FBC4]
+I 1=!t4int_6B884
+L t4int_seq1_st8
+I 0=![i_FBC5]
+I 1=!t4int_6B884
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B874
+I
+L t4int_6B874
+I
+I 0=![i_FBC4]
+I 1=!t4int_6B884
+L t4int_seq1_st10
+I 0=!b_FD78_1
+I
+I 0=![i_FBC4]
+L t4int_6B884
+I 0=!b_FD78_2 1=!t4int_6B88A
+I 1=!t4int_6B938
+L t4int_6B88A
+I 1=![i_FBC8]
+I 1=![r0+#d_6E858]
+I
+L t4int_seq2_st0
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B8A8
+I
+L t4int_6B8A8
+I
+I 0=![i_FBC8]
+I 1=!t4int_6B938
+L t4int_seq2_st2
+I 1=![x_E524]
+I
+I 0=![x_E506]
+I 1=![i_FBCA]
+I 0=![i_FBC9]
+I*2
+I 0=![i_FBC8]
+I 1=!t4int_6B938
+L t4int_seq2_st4
+I 0=![i_FBC9]
+I 1=!t4int_6B938
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B8E8
+I
+L t4int_6B8E8
+I
+I 0=![i_FBC8]
+I 1=!t4int_6B938
+L t4int_seq2_st6
+I 1=![x_E524]
+I
+I 0=![x_E508]
+I 1=![i_FBCB]
+I 0=![i_FBC9]
+I*2
+I 0=![i_FBC8]
+I 1=!t4int_6B938
+L t4int_seq2_st8
+I 0=![i_FBC9]
+I 1=!t4int_6B938
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B928
+I
+L t4int_6B928
+I
+I 0=![i_FBC8]
+I 1=!t4int_6B938
+L t4int_seq2_st10
+I 0=!b_FD78_2
+I
+I 0=![i_FBC8]
+L t4int_6B938
+I 0=!b_FD78_3 1=!t4int_6B93E
+I 1=!t4int_exit
+L t4int_6B93E
+I 1=![i_FBCC]
+I 1=![r0+#d_6E864]
+I
+L t4int_seq3_st0
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B95C
+I
+L t4int_6B95C
+I
+I 0=![i_FBCC]
+I 1=!t4int_exit
+L t4int_seq3_st2
+I 1=![x_E52C]
+I
+I 0=![x_E50A]
+I 1=![i_FBCE]
+I 0=![i_FBCD]
+I*2
+I 0=![i_FBCC]
+I 1=!t4int_exit
+L t4int_seq3_st4
+I 0=![i_FBCD]
+I 1=!t4int_exit
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B99C
+I
+L t4int_6B99C
+I
+I 0=![i_FBCC]
+I 1=!t4int_exit
+L t4int_seq3_st6
+I 1=![x_E52C]
+I
+I 0=![x_E50C]
+I 1=![i_FBCF]
+I 0=![i_FBCD]
+I*2
+I 0=![i_FBCC]
+I 1=!t4int_exit
+L t4int_seq3_st8
+I 0=![i_FBCD]
+I 1=!t4int_exit
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!t4int_6B9DC
+I
+L t4int_6B9DC
+I
+I 0=![i_FBCC]
+I 1=!t4int_exit
+L t4int_seq3_st10
+I 0=!b_FD78_3
+I
+I 0=![i_FBCC]
+L t4int_exit
+I*2
+S d_6E840
+W t4int_seq0_st0, t4int_seq0_st2, t4int_seq0_st4, t4int_seq0_st6
+W t4int_seq0_st8, t4int_seq0_st10
+E
+S d_6E84C
+W t4int_seq1_st0, t4int_seq1_st2, t4int_seq1_st4, t4int_seq1_st6
+W t4int_seq1_st8, t4int_seq1_st10
+E
+S d_6E858
+W t4int_seq2_st0, t4int_seq2_st2, t4int_seq2_st4, t4int_seq2_st6
+W t4int_seq2_st8, t4int_seq2_st10
+E
+S d_6E864
+W t4int_seq3_st0, t4int_seq3_st2, t4int_seq3_st4, t4int_seq3_st6
+W t4int_seq3_st8, t4int_seq3_st10
+E

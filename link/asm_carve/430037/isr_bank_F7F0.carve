@@ -1,0 +1,134 @@
+; Structural layout for src/ms43/asm/isr_bank_F7F0.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x5A9A8 f_654F4:    ; 430069: 0x654F4
+I 1=!#i_F7F0
+I
+I 1=![x_E53C]
+I*2
+I 0=!b_FD84_0
+I*2
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I
+I 0=!b_FD78_12 1=!cc21int_6551A
+I
+L cc21int_6551A
+I
+I 1=!cc21int_65526
+I*3
+I 1=!cc21int_65536
+L cc21int_65526
+I
+I 1=!cc21int_65530
+I*2
+I 1=!cc21int_65536
+L cc21int_65530
+I
+I 1=!cc21int_65536
+I
+L cc21int_65536
+I*3
+I 0=!b_FD82_15 1=!cc21int_6557A
+I*2
+I 1=!cc21int_6554E
+I
+L cc21int_6554E
+I
+I 1=!cc21int_65556
+I
+I 1=!cc21int_65560
+L cc21int_65556
+I*5
+L cc21int_65560
+I 1=![i_FC4B]
+I 1=![r1+#d_6E5D0]
+I 0=![r1+#i_FC39]
+I 1=![ZEROS]*3
+I 0=!b_FD82_15
+L cc21int_6557A
+I*2
+F 0x5AA32 f_6557E:    ; 430069: 0x6557E
+I 1=!#i_F7F0
+I*2
+I 0=!b_FD82_14 1=!cc31int_65642
+I 1=!cc31int_655FE
+I*4
+I 0=!b_FD82_15
+I 1=![i_FC4B]
+I 1=![r0+#d_6E664]
+I 1=![r0+#d_6E5D2]
+I 0=![i_FC4B]
+I 1=![r0+#i_FC45]
+I*3
+I 1=![r0+#d_6E664]
+I*3
+I 1=!cc31int_655CC
+I
+L cc31int_655CC
+I 0=![CC31]
+I*3
+I 1=![T7]
+I*2
+I 1=!cc31int_655E8
+I
+L cc31int_655E8
+I
+I 1=!cc31int_655F0
+I*2
+L cc31int_655F0
+I*3
+I 0=!b_FD82_14
+I 1=!cc31int_656CE
+L cc31int_655FE
+I*3
+I 1=![i_FCFE]
+I*4
+I 1=!cc31int_65620
+I 1=![x_E5D8]
+I 1=!cc31int_65624
+L cc31int_65620
+I 0=![x_E5D8]
+L cc31int_65624
+I*3
+I 1=![MDH]
+I 1=![T8]
+I 0=![CC31]
+I*4
+I 1=!cc31int_656CE
+L cc31int_65642
+I*3
+I 1=![i_FCFE]
+I*4
+I 1=!cc31int_65664
+I 1=![x_E5D8]
+I 1=!cc31int_65668
+L cc31int_65664
+I 0=![x_E5D8]
+L cc31int_65668
+I*5
+I 1=![MDH]
+I 0=![CC21]
+I 1=![T8]
+I
+I 1=![i_FC4B]
+I 1=![r0+#i_FC3F]
+I*4
+I 1=![r0+#d_6E664]
+I*2
+I 1=!cc31int_656A6
+I
+L cc31int_656A6
+I 0=![CC31]
+I*2
+I 1=![T7]
+I*2
+I 1=!cc31int_656C0
+I
+L cc31int_656C0
+I
+I 1=!cc31int_656C8
+I*2
+L cc31int_656C8
+I*3
+L cc31int_656CE
+I*2

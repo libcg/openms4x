@@ -1,0 +1,42 @@
+; Structural layout for src/ms43/asm/isr_bank_F620.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x5A452 f_64FD8:    ; 430069: 0x64FD8
+I 1=!#i_F620
+I 0=![x_E5E0]
+I 0=!b_FD7C_12 1=!t5int_65054
+I 1=![T7]
+I 1=![x_E5DE]
+I 1=!t5int_65054
+I 0=![x_E5DC]
+I 0=!b_FD7A_4 1=!t5int_65006
+I 0=!b_FD7C_1 1=!t5int_65000
+I 1=![x_E586]
+I 1=!t5int_65012
+L t5int_65000
+I
+I 1=!t5int_65012
+L t5int_65006
+I 0=!b_FD7E_1 1=!t5int_6500E
+I
+I 1=!t5int_65012
+L t5int_6500E
+I
+L t5int_65012
+I 1=![x_E5DC]
+I 1=!t5int_6505E
+I*11
+I 0=!b_FD7A_5
+I 0=!b_FD7A_2
+I 0=!b_FD7E_1
+I 0=![x_E578]
+I 0=![x_E57A]
+I 0=!b_FD7C_4
+I 0=![x_E5E6]
+I 0=![x_E59C]
+I 1=!t5int_6505E
+L t5int_65054
+I
+I 0=![x_E5DE]
+I 0=![x_E5DC]
+L t5int_6505E
+I*2

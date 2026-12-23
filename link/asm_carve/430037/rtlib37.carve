@@ -1,0 +1,154 @@
+; Structural layout for src/ms43/asm/rtlib37.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x1F852 add_u32_sat_v37:    ; 430037: 0x1F852
+I*2
+I 1=!M1F85E
+I*2
+I 1=!M1F866
+L M1F85E
+I*2
+L M1F866
+I
+F 0x2DDA0 mul_u16_sat_v37:    ; 430037: 0x2DDA0
+I*2
+I 1=!M2DDAE
+I
+I 1=!M2DDB2
+L M2DDAE
+I
+L M2DDB2
+I
+F 0x504D6 tab_curve_u16_idx_v37:    ; 430037: 0x504D6
+I*7
+F 0x504EA tab_curve_u8_idx_v37:    ; 430037: 0x504EA
+I*6
+F 0x51610 mul_s16_shr11_sat_v37:    ; 430037: 0x51610
+I
+I 1=!M51632
+I*3
+I 1=!M5162C
+I
+I 1=!M5162C
+I*2
+L M5162C
+I*2
+L M51632
+I*2
+I 1=!M51642
+I
+I 1=!M51642
+I
+L M51642
+I*2
+F 0x51676 mul_s16_shr13_sat_v37:    ; 430037: 0x51676
+I
+I 1=!M51698
+I*3
+I 1=!M51692
+I
+I 1=!M51692
+I*2
+L M51692
+I*2
+L M51698
+I*2
+I 1=!M516A8
+I
+I 1=!M516A8
+I
+L M516A8
+I*2
+F 0x517B2 mul_s16_shr8_sat_v37:    ; 430037: 0x517B2
+I 1=!M517D8
+I*5
+I 1=!M517D2*2
+I*4
+L M517D2
+I*2
+L M517D8
+I*4
+I 1=!M517F0*2
+I*3
+L M517F0
+I*2
+F 0x517F6 mul_s16_shr15_sat_v37:    ; 430037: 0x517F6
+I
+I 1=!M51818
+I*3
+I 1=!M51812
+I
+I 1=!M51812
+I*2
+L M51812
+I*2
+L M51818
+I*2
+I 1=!M51828
+I
+I 1=!M51828
+I
+L M51828
+I*2
+F 0x518B4 mul_s16_shr14_sat_v37:    ; 430037: 0x518B4
+I
+I 1=!M518D6
+I*3
+I 1=!M518D0
+I
+I 1=!M518D0
+I*2
+L M518D0
+I*2
+L M518D6
+I*2
+I 1=!M518E6
+I
+I 1=!M518E6
+I
+L M518E6
+I*2
+F 0x51924 mul_s16_shr12_sat_v37:    ; 430037: 0x51924
+I
+I 1=!M51946
+I*3
+I 1=!M51940
+I
+I 1=!M51940
+I*2
+L M51940
+I*2
+L M51946
+I*2
+I 1=!M51956
+I
+I 1=!M51956
+I
+L M51956
+I*2
+F 0x51A04 lerp_s16_q15_v37:    ; 430037: 0x51A04
+I
+I 1=!M51A0C
+I 1=!M51A16
+I 1=!M51A0E
+L M51A0C
+I 1=!M51A16
+L M51A0E
+I 1=!M51A1E
+I
+I 1=!M51A3C
+L M51A16
+I
+I 1=!M51A3C
+I
+L M51A1E
+I*7
+I 1=!M51A36
+I
+L M51A36
+I*2
+L M51A3C
+I*8
+I 1=!M51A56
+I
+L M51A56
+I*2

@@ -1,0 +1,34 @@
+; Structural layout for src/ms43/asm/rtlib_3FBB4.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x2FFE0 rt_lload_far:    ; 430069: 0x3FBB4
+I*7
+F 0x3FF6C rt_lmul:    ; 430069: 0x3FBC2
+I
+I 1=!L3FBCC
+I*2
+L L3FBCC
+I
+I 1=!L3FBD6
+I*2
+L L3FBD6
+I*4
+F 0x3FF8C rt_ldivu:    ; 430069: 0x3FC48
+I
+I 1=!L3FC62
+I*7
+L L3FC62
+I*4
+L L3FC6A
+I*7
+I 1=!L3FC6A
+I*11
+I 1=!L3FCB2
+I*2
+I 1=!L3FCB2
+I 1=!L3FCB4
+I*2
+I 1=!L3FCB4
+L L3FCB2
+I
+L L3FCB4
+I*3

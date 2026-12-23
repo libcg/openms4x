@@ -1,0 +1,4 @@
+; Structural layout for src/ms43/asm/immo_code.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x32214 immo_code_next:    ; 430069: 0x2E326
+I*17

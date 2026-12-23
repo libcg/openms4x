@@ -1,0 +1,35 @@
+; Structural layout for src/ms43/asm/isr_bank_F7FA.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x6B52C f_6B52C:    ; 430069: 0x6B52C
+I 1=!#i_F7FA
+I
+I 0=!b_FD82_13 1=!cc18int_6B560
+I 0=!b_FD82_13
+I 1=![x_E63C]
+I 1=![CC18]
+I 0=![CC18]
+I*2
+I 1=![T8]
+I
+I 1=!cc18int_6B55C
+I*2
+I 1=!cc18int_6B588
+L cc18int_6B55C
+I
+I 1=!cc18int_6B588
+L cc18int_6B560
+I 0=!b_FD82_13
+I
+I 1=![x_E63E]
+I 1=![CC18]
+I 0=![CC18]
+I*2
+I 1=![T8]
+I
+I 1=!cc18int_6B586
+I*2
+I 1=!cc18int_6B588
+L cc18int_6B586
+I
+L cc18int_6B588
+I*2

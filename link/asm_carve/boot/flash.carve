@@ -1,0 +1,124 @@
+; Structural layout for src/ms43/boot/asm/flash.asm (zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+INC boot.inc
+O 0x01C04 flash_write_ram code asm    ; 430069: 0x01C04
+I*17
+L L_1
+I
+I 1=!L_14
+I*5
+I 1=!L_2
+I*3
+I 1=!L_3
+L L_2
+I 1=!L_3
+I
+I 1=!L_3
+I*3
+L L_3
+I*8
+I 1=!L_4
+I
+I 1=!L_6
+L L_4
+I*2
+I 1=!L_5
+I
+I 1=!L_6
+L L_5
+I*2
+I 1=!L_6
+I*2
+I 1=!L_7
+L L_6
+I*3
+I 1=!L_13
+L L_7
+I*5
+L L_8
+I*3
+I 1=!L_9
+I*3
+L L_9
+I*3
+I 1=!L_10
+I*3
+I 1=!L_10
+I
+L L_10
+I*5
+I 1=!L_11
+I 1=!L_12
+I*3
+I 1=!L_15
+L L_11
+I*3
+I 1=!L_13
+I
+L L_12
+I 1=!L_8
+I*4
+I 1=!L_1
+L L_13
+I*2
+L L_14
+I*5
+L L_15
+I*9
+I 1=!L_13
+O 0x01D56 flash_erase_ram code asm    ; 430069: 0x01D56
+I*24
+I 1=!L_1
+I
+I 1=!L_3
+L L_1
+I*2
+I 1=!L_2
+I
+I 1=!L_3
+L L_2
+I*2
+I 1=!L_3
+I*2
+I 1=!L_4
+L L_3
+I*3
+I 1=!L_12
+L L_4
+I*12
+I 1=!L_12
+I*3
+L L_5
+I*5
+I 1=!L_6
+I*3
+L L_6
+I*3
+I 1=!L_9
+I*4
+I 1=!L_8
+I
+I 1=!L_7
+I*8
+I 1=!L_7
+I*6
+L L_7
+I*3
+I 1=!L_8
+I
+L L_8
+I
+I 1=!L_9
+I
+L L_9
+I*2
+I 1=!L_10
+I 1=!L_11
+L L_10
+I 1=!L_5
+I*2
+I 1=!L_12
+L L_11
+I
+L L_12
+I*5

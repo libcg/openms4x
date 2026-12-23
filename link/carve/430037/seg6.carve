@@ -1,0 +1,2421 @@
+; src/data/430037/seg6.ds -- data / asm sources of the MS430037 code area that are not compiled C (generated once by tools/ms43_dataconv.py from the
+; 430037 reference image sha256 3368c12eacc7eda6eac1ba50f95721269a7a4280af3c788906d910d6ef850bd2; regenerated locally from the user's stock image and the zero-byte layout list in link/carve).  See link/README.md.
+; Every address value is a symbol reference (@sym+k); nothing here pins a location.  `legacy=` is only the naming key of the stock image.
+O f37_60000 code asm_carved legacy=0x60000
+I*8
+I 1=@w1:d_6E318
+I
+O f37_60022 code asm_carved legacy=0x60022
+I*5
+I 1=!l37_6003C
+I
+I 1=!l37_60040
+L l37_6003C
+I
+L l37_60040
+I*5
+I 1=!l37_60062
+I 1=!l37_6005A
+I
+I 1=!l37_60062
+L l37_6005A
+I*2
+L l37_60062
+I
+I 1=!l37_60072
+I*2
+I 1=!l37_60076
+L l37_60072
+I
+L l37_60076
+I 1=!l37_60080
+I*2
+I 1=!l37_60084
+L l37_60080
+I*2
+L l37_60084
+I*3
+I 1=!l37_60092
+I
+L l37_60092
+I
+I 1=!l37_600A0
+I
+I 1=!l37_600A4
+L l37_600A0
+I
+L l37_600A4
+I
+I 1=!l37_600AC
+I
+L l37_600AC
+I
+I 1=!l37_600B4
+I 1=!@l37_601DA
+L l37_600B4
+I*4
+I 1=!l37_600E2
+I 1=!l37_600D4
+I*4
+I 1=!l37_600E8
+L l37_600D4
+I*4
+I 1=!l37_600E8
+L l37_600E2
+I*2
+L l37_600E8
+I
+I 1=!l37_600F2
+I
+L l37_600F2
+I*5
+I 1=!l37_60108
+I
+L l37_60108
+I
+I 1=!l37_60110
+I
+L l37_60110
+I 1=!@l37_60728
+L f37_60114
+I*5
+I 1=!l37_6012E
+I
+I 1=!l37_60132
+L l37_6012E
+I
+L l37_60132
+I*5
+I 1=!l37_60154
+I 1=!l37_6014C
+I
+I 1=!l37_60154
+L l37_6014C
+I*2
+L l37_60154
+I
+I 1=!l37_60164
+I*2
+I 1=!l37_60168
+L l37_60164
+I
+L l37_60168
+I
+I 1=!l37_60176
+I
+I 1=!l37_6017A
+L l37_60176
+I
+L l37_6017A
+I
+I 1=!l37_60182
+I
+L l37_60182
+I 1=!l37_6018C
+I*2
+I 1=!l37_60190
+L l37_6018C
+I*2
+L l37_60190
+I*3
+I 1=!l37_6019E
+I
+L l37_6019E
+I
+I 1=!l37_601A4
+I 1=!l37_601DA
+L l37_601A4
+I*4
+I 1=!l37_601B8
+I
+L l37_601B8
+I*5
+I 1=!l37_601CE
+I
+L l37_601CE
+I
+I 1=!l37_601D6
+I
+L l37_601D6
+I 1=!@l37_60728
+L l37_601DA
+I*3
+I 1=!l37_601DA
+I
+I 1=!l37_601F6
+I
+I 1=!l37_601FA
+L l37_601F6
+I
+L l37_601FA
+I
+I 1=!l37_60202
+I
+L l37_60202
+I 1=!l37_6020C
+I*2
+I 1=!l37_60210
+L l37_6020C
+I*2
+L l37_60210
+I*3
+I 1=!l37_6021E
+I
+L l37_6021E
+I*5
+I 1=!l37_60238
+I
+I 1=!l37_6023C
+L l37_60238
+I
+L l37_6023C
+I*2
+I 1=!l37_6024A
+I
+I 1=!l37_60252
+L l37_6024A
+I*2
+L l37_60252
+I*3
+I 1=!l37_60264
+I
+I 1=!l37_6026C
+L l37_60264
+I*2
+L l37_6026C
+I
+I 1=!l37_6027C
+I
+I 1=!l37_6027C
+I
+L l37_6027C
+I*5
+I 1=!l37_60292
+I
+L l37_60292
+I
+I 1=!l37_60298
+I
+L l37_60298
+I
+I 1=!l37_6029E
+I
+L l37_6029E
+I*5
+I 1=!l37_602B8
+I*2
+I 1=!l37_602BC
+L l37_602B8
+I
+L l37_602BC
+I
+I 1=!l37_602C6
+I 1=!@l37_60728
+L l37_602C6
+I
+I 1=!@l37_60728
+L f37_602CE
+I 1=!l37_602D6
+I*2
+L l37_602D6
+I*5
+I 1=!l37_602EC
+I
+L l37_602EC
+I*5
+L l37_602FE
+I
+I 1=!l37_60336
+I*5
+I 1=!l37_6034C
+I*8
+I 1=!l37_602FE
+L l37_60336
+I*3
+I 1=!l37_60346
+I 1=!l37_6034C
+L l37_60346
+I*2
+L l37_6034C
+I*5
+I 1=!l37_60368
+I
+I 1=!l37_6036C
+L l37_60368
+I
+L l37_6036C
+I
+I 1=!l37_60374
+I
+L l37_60374
+I
+I 1=!l37_6037C
+I 1=!l37_603BC
+L l37_6037C
+I*2
+I 1=!l37_60390
+I*2
+I 1=!l37_60398
+L l37_60390
+I*2
+L l37_60398
+I*5
+I 1=!l37_603AE
+I
+L l37_603AE
+I
+I 1=!l37_603B8
+I
+L l37_603B8
+I 1=!@l37_60728
+L l37_603BC
+I 1=!l37_603D6
+I*7
+I 1=!l37_603EA
+L l37_603D6
+I*7
+L l37_603EA
+I
+I 1=!l37_603F4
+I
+L l37_603F4
+I*5
+I 1=!l37_6040A
+I
+L l37_6040A
+I
+I 1=!l37_60412
+I
+L l37_60412
+I*2
+I 1=!@l37_60728
+L f37_6041C
+I*5
+I 1=!l37_60436
+I
+I 1=!l37_6043A
+L l37_60436
+I
+L l37_6043A
+I 1=!l37_604E8
+I*2
+I 1=!l37_60454
+I*2
+I 1=!l37_6046C
+I
+I 1=!l37_6046C
+L l37_60454
+I*2
+I 1=!l37_6046C
+I
+I 1=!l37_60466
+I 1=!l37_6046C
+L l37_60466
+I*2
+L l37_6046C
+I*4
+I 1=!l37_60488
+I
+I 1=!l37_60490
+I
+I 1=!l37_60490
+L l37_60488
+I*2
+I 1=!l37_60498
+L l37_60490
+I*3
+L l37_60498
+I
+I 1=!l37_604AA
+I
+I 1=!l37_604AA
+I
+I 1=!l37_604AE
+L l37_604AA
+I
+L l37_604AE
+I 1=!l37_604B8
+I
+I 1=!l37_604BC
+L l37_604B8
+I
+L l37_604BC
+I*2
+I 1=!l37_604CC
+I
+I 1=!l37_604D0
+L l37_604CC
+I
+L l37_604D0
+I 1=!l37_604E6
+I*6
+L l37_604E6
+I 1=!l37_604E8
+L l37_604E8
+I*3
+I 1=!l37_604E8
+I
+I 1=!l37_604FE
+I
+L l37_604FE
+I
+I 1=!l37_6051E
+I
+I 1=!l37_6050C
+I
+L l37_6050C
+I
+I 1=!l37_60514
+I
+I 1=!l37_60526
+L l37_60514
+I*3
+I 1=!l37_60526
+L l37_6051E
+I*3
+L l37_60526
+I
+I 1=!l37_6053C
+I*3
+I 1=!l37_6053C
+I*2
+L l37_6053C
+I
+I 1=!l37_6054A
+I
+I 1=!l37_6054E
+L l37_6054A
+I
+L l37_6054E
+I
+I 1=!l37_60556
+I 1=!l37_6055A
+L l37_60556
+I
+L l37_6055A
+I*2
+I 1=!@l37_60728
+L f37_60564
+I*4
+I 1=!l37_605BC
+I*4
+I 1=!l37_605AE
+I
+L l37_60582
+I*11
+I 1=!l37_60582
+L l37_605AE
+I*4
+L l37_605BC
+I 1=!l37_605CE*2
+I*2
+I 1=!l37_6063A
+L l37_605CE
+I 1=!l37_60616
+I*5
+I 1=!l37_605F2
+I*2
+I 1=!l37_6060A
+I
+I 1=!l37_6060A
+L l37_605F2
+I*2
+I 1=!l37_6060A
+I
+I 1=!l37_60604
+I 1=!l37_6060A
+L l37_60604
+I*2
+L l37_6060A
+I*3
+L l37_60616
+I 1=!l37_60618
+L l37_60618
+I*2
+I 1=!l37_60628
+I
+I 1=!l37_6062C
+L l37_60628
+I
+L l37_6062C
+I*3
+I 1=!@l37_60728
+L l37_6063A
+I
+I 1=!l37_60694
+I*3
+I 1=!l37_60694
+I*3
+I 1=!l37_60694
+I 1=@w1:d_6E3A4
+I
+I 1=!l37_6067E
+I*4
+I 1=!l37_60678
+I
+L l37_60678
+I
+I 1=!l37_60696
+I 1=!l37_60694
+L l37_6067E
+I*4
+I 1=!l37_60690
+I
+L l37_60690
+I
+I 1=!l37_60696
+L l37_60694
+I 1=!l37_60618
+L l37_60696
+I*6
+I 1=!l37_606B2
+I 1=!l37_606B6
+L l37_606B2
+I
+L l37_606B6
+I 1=!l37_60728
+L l37_606B8
+I 1=!l37_60702
+I*3
+I 1=!l37_60702
+I 1=@w1:d_6E3A4
+I
+I 1=!l37_606EC
+I*4
+I 1=!l37_606E6
+I
+L l37_606E6
+I
+I 1=!l37_60706
+I 1=!l37_60702
+L l37_606EC
+I*4
+I 1=!l37_606FE
+I
+L l37_606FE
+I
+I 1=!l37_60706
+L l37_60702
+I
+I 1=!l37_60618
+L l37_60706
+I*6
+I 1=!l37_6071E
+I 1=!l37_60722
+L l37_6071E
+I
+L l37_60722
+I 1=!l37_60728
+L l37_60724
+I
+I 1=!l37_60728
+L l37_60728
+I*5
+O f37_60732 code asm_carved legacy=0x60732
+I*2
+I 1=!@l37_609B2
+I*2
+I 1=!@l37_609B2
+I*3
+I 1=@w1:d_6E352
+I
+L f37_60756
+I*11
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*4
+I 1=!l37_607B4
+I*6
+I 1=!l37_607AE
+I*2
+I 1=!l37_607B4
+L l37_607AE
+I*2
+I 1=!l37_607B6
+L l37_607B4
+I
+L l37_607B6
+I*11
+I 1=!@l37_609B2
+L f37_607E0
+I*11
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*18
+I 1=!@l37_609B2
+L f37_6084C
+I*11
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*7
+I 1=!@l37_609B2
+L f37_60892
+I 1=!l37_60912
+I*28
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*6
+I 1=!l37_609B2
+L l37_60912
+I*12
+I 1=!l37_609B2
+I*11
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*3
+L l37_60974
+I*3
+I 1=!l37_60974
+I 1=!l37_609A4
+I*3
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*5
+I 1=!l37_609B0
+L l37_609A4
+I*4
+L l37_609B0
+I 1=!l37_609B2
+L l37_609B2
+I*2
+O f37_609B6 code asm_carved legacy=0x609B6
+I*2
+I 1=@w1:d_6E35C
+I
+O f37_609C2 code asm_carved legacy=0x609C2
+I*3
+I 1=!l37_60A0E
+I
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*4
+I 1=!l37_60A06
+I*8
+I 1=!l37_60A14
+L l37_60A06
+I*2
+I 1=!l37_60A14
+L l37_60A0E
+I*2
+L l37_60A14
+I 1=!@l37_60B28
+L f37_60A18
+I*3
+I 1=!l37_60A44
+I
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*6
+I 1=!l37_60A4A
+L l37_60A44
+I*2
+L l37_60A4A
+I 1=!l37_60B28
+L f37_60A4C
+I*3
+I 1=!l37_60A78
+I
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*6
+I 1=!l37_60A7C
+L l37_60A78
+I
+L l37_60A7C
+I 1=!l37_60B28
+L f37_60A7E
+I 1=!l37_60ABE
+I 1=!l37_60A88
+I
+L l37_60A88
+I*11
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*5
+I 1=!l37_60B28
+L l37_60ABE
+I*9
+I 1=!l37_60B28
+I*2
+I 1=!l37_60B06
+I*2
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*5
+I 1=!l37_60B26
+L l37_60B06
+I 1=!l37_60B20
+I*10
+L l37_60B20
+I*2
+L l37_60B26
+I 1=!l37_60B28
+L l37_60B28
+I*2
+O f37_60B2C code asm_carved legacy=0x60B2C
+I*2
+I 1=@w1:d_6E366
+I
+O f37_60B38 code asm_carved legacy=0x60B38
+I
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*7
+I 1=!l37_60BDA
+L f37_60B5A
+I
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*7
+I 1=!l37_60BDA
+L f37_60B7C
+I
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*7
+I 1=!l37_60BDA
+L f37_60B9E
+I*7
+I 1=!l37_60BDA
+I
+I 0=@hi:.vectors
+I*2
+I 0=@hi:.vectors
+I*7
+I 1=!l37_60BDA
+L l37_60BDA
+I*3
+O f37_60BE2 code asm_carved legacy=0x60BE2
+I*2
+O f37_60BE8 code asm_carved legacy=0x60BE8
+I*9
+I 1=!l37_60C18
+I*3
+I 1=!l37_60C24
+L l37_60C18
+I*3
+L l37_60C24
+I*7
+I 1=!l37_60C4C
+I*3
+I 1=!l37_60C58
+L l37_60C4C
+I*3
+L l37_60C58
+I
+I 1=!l37_60C66
+I*3
+L l37_60C66
+I*2
+I 1=!l37_60C92
+I
+I 1=!l37_60C88
+I
+I 1=!l37_60CB0
+I*3
+I 1=!l37_60CB0
+L l37_60C88
+I*3
+I 1=!l37_60CB0
+L l37_60C92
+I
+I 1=!l37_60CAA
+I*2
+I 1=!l37_60CB0
+I*3
+I 1=!l37_60CB0
+L l37_60CAA
+I*2
+L l37_60CB0
+I
+I 1=!l37_60CCA
+I 1=!l37_60CF4
+I*4
+I 1=!l37_60CF4
+L l37_60CCA
+I*5
+I 1=!l37_60CF4
+I*6
+L l37_60CF4
+I*3
+I 1=!l37_60D2A
+I*3
+I 1=!l37_60D36
+I*6
+L l37_60D28
+I 1=!l37_60D28
+L l37_60D2A
+I*3
+L l37_60D36
+I*2
+I 1=!l37_60D5A
+I 1=!l37_60D56
+I*3
+I 1=!l37_60D54
+I*3
+L l37_60D54
+I 1=!l37_60D5C
+L l37_60D56
+I
+I 1=!l37_60D5C
+L l37_60D5A
+I
+L l37_60D5C
+I*2
+I 1=!l37_60D68
+I
+L l37_60D68
+I 1=!l37_60D70
+I
+L l37_60D70
+I*2
+I 1=!l37_60D7E
+I 1=!l37_60E2C
+L l37_60D7E
+I
+I 1=@w1:d_6E370
+I
+L f37_60D88
+I*5
+I 1=!l37_60D9C
+I
+L l37_60D9C
+I*2
+I 1=!l37_60E2C
+L f37_60DA4
+I*8
+I 1=!l37_60E2C
+L f37_60DC2
+I
+I 1=!l37_60E2C
+I*5
+I 1=!l37_60DDC
+I
+L l37_60DDC
+I*2
+I 1=!l37_60E2C
+B 16*4
+B 8
+L l37_60E2C
+I 1=!l37_60E32
+I 1=!l37_60EE0
+L l37_60E32
+I
+I 1=@w1:d_6E37C
+I
+L f37_60E3C
+I*5
+I 1=!l37_60E50
+I
+L l37_60E50
+I*2
+I 1=!l37_60EE0
+L f37_60E58
+I*8
+I 1=!l37_60EE0
+L f37_60E76
+I
+I 1=!l37_60EE0
+I*5
+I 1=!l37_60E90
+I
+L l37_60E90
+I*2
+I 1=!l37_60EE0
+B 16*4
+B 8
+L l37_60EE0
+I 1=!l37_60EE6
+I 1=!l37_60F94
+L l37_60EE6
+I
+I 1=@w1:d_6E388
+I
+L f37_60EF0
+I*5
+I 1=!l37_60F04
+I
+L l37_60F04
+I*2
+I 1=!l37_60F94
+L f37_60F0C
+I*8
+I 1=!l37_60F94
+L f37_60F2A
+I
+I 1=!l37_60F94
+I*5
+I 1=!l37_60F44
+I
+L l37_60F44
+I*2
+I 1=!l37_60F94
+B 16*4
+B 8
+L l37_60F94
+I 1=!l37_60F9A
+I 1=!l37_61048
+L l37_60F9A
+I
+I 1=@w1:d_6E394
+I
+L f37_60FA4
+I*5
+I 1=!l37_60FB8
+I
+L l37_60FB8
+I*2
+I 1=!l37_61048
+L f37_60FC0
+I*8
+I 1=!l37_61048
+L f37_60FDE
+I
+I 1=!l37_61048
+I*5
+I 1=!l37_60FF8
+I
+L l37_60FF8
+I*2
+I 1=!l37_61048
+B 16*4
+B 8
+L l37_61048
+I*2
+O f37_6104C code asm_carved legacy=0x6104C
+I
+I 1=!l37_61074
+I*6
+I 1=!l37_61094
+I*3
+I 1=!l37_61094
+L l37_61074
+I*7
+I 1=!l37_61094
+I*3
+L l37_61094
+I*2
+O f37_61098 code asm_carved legacy=0x61098
+I*8
+I 1=!l37_610C0
+I*2
+I 1=!l37_610D8
+I
+I 1=!l37_610D8
+L l37_610C0
+I*2
+I 1=!l37_610D8
+I
+I 1=!l37_610D2
+I 1=!l37_610D8
+L l37_610D2
+I*2
+L l37_610D8
+I*5
+O f37_610E6 code asm_carved legacy=0x610E6
+I*8
+I 1=!l37_6110E
+I*2
+I 1=!l37_61126
+I
+I 1=!l37_61126
+L l37_6110E
+I*2
+I 1=!l37_61126
+I
+I 1=!l37_61120
+I 1=!l37_61126
+L l37_61120
+I*2
+L l37_61126
+I*5
+O f37_61134 code asm_carved legacy=0x61134
+I*4
+I 1=!l37_61208
+I*2
+I 1=!l37_61206
+I 1=!l37_6115A
+I*2
+L l37_6115A
+I*3
+I 1=!l37_6116C
+I
+I 1=!l37_611F6
+L l37_6116C
+I*2
+L f37_61170
+I 1=!l37_6117A
+I
+I 1=!l37_61188
+L l37_6117A
+I*5
+L l37_61188
+I 1=!l37_6123C
+L f37_6118A
+I*3
+I 1=!l37_6123C
+L f37_61198
+I 1=!l37_611A0
+I
+L l37_611A0
+I*2
+I 1=!l37_611C8*2
+I*4
+I 1=!l37_611C8
+B 14
+L l37_611C8
+I 1=!l37_6123C
+L f37_611CA
+I*2
+I 1=!l37_611E2
+I*5
+I 1=!l37_611F4
+L l37_611E2
+I
+I 1=!l37_611F4
+I*5
+L l37_611F4
+I 1=!l37_6123C
+L l37_611F6
+I*5
+I 1=!l37_6123C
+L l37_61206
+I 1=!l37_6123C
+L l37_61208
+I
+I 1=!l37_6122A
+I 1=!l37_6121C
+I*2
+I 1=!l37_6123C
+L l37_6121C
+I*4
+I 1=!l37_6123C
+L l37_6122A
+I 1=!l37_6123C
+I*5
+L l37_6123C
+I*2
+O f37_61240 code asm_carved legacy=0x61240
+I
+I 1=!l37_61266
+I*6
+I 1=!l37_61284
+I*2
+I 1=!l37_61284
+L l37_61266
+I*7
+I 1=!l37_61284
+I*2
+L l37_61284
+I*2
+O f37_61288 code asm_carved legacy=0x61288
+I*3
+L l37_61290
+I
+I 1=!l37_61378
+I
+I 1=!l37_612C2
+I*2
+I 1=!l37_61290
+I*4
+I 1=!l37_612BA
+I*2
+I 1=!l37_61290
+L l37_612BA
+I*2
+I 1=!l37_61290
+L l37_612C2
+I*3
+I 1=!l37_612CE
+I
+L l37_612CE
+I*8
+I 1=!l37_6136A
+I*3
+I 1=!l37_6135C
+I*3
+I 1=!l37_6130E
+I*4
+L l37_6130E
+I*2
+I 1=!l37_61368
+I*18
+I 1=!l37_61354
+I*4
+L l37_61354
+I*2
+I 1=!l37_61368
+L l37_6135C
+I*4
+L l37_61368
+I 1=!l37_61290
+L l37_6136A
+I*4
+I 1=!l37_61290
+L l37_61378
+I 1=!l37_61384
+I*2
+L l37_61384
+I*2
+O f37_61388 code asm_carved legacy=0x61388
+I*3
+L l37_61390
+I
+I 1=!l37_6146C
+I
+I 1=!l37_613BC
+I*2
+I 1=!l37_61390
+I*2
+I 1=!l37_613B4
+I*2
+I 1=!l37_61390
+L l37_613B4
+I*2
+I 1=!l37_61390
+L l37_613BC
+I
+I 1=!l37_613C2
+I
+L l37_613C2
+I*8
+I 1=!l37_6145E
+I*3
+I 1=!l37_61450
+I*3
+I 1=!l37_61402
+I*4
+L l37_61402
+I*2
+I 1=!l37_6145C
+I*18
+I 1=!l37_61448
+I*4
+L l37_61448
+I*2
+I 1=!l37_6145C
+L l37_61450
+I*4
+L l37_6145C
+I 1=!l37_61390
+L l37_6145E
+I*4
+I 1=!l37_61390
+L l37_6146C
+I 1=!l37_6147E
+I*4
+L l37_6147E
+I*2
+O fill_61482 data fill legacy=0x61482
+X 27519
+O d_6C000 data const_u8 legacy=0x6C000
+B 16*17
+B 14
+O d_6C11E data const_u8 legacy=0x6C11E
+B 16
+O d_6C12E data const_u8 legacy=0x6C12E
+B 16
+O d_6C13E data const_u16 legacy=0x6C13E
+W .
+O d_6C140 data const_u16 legacy=0x6C140
+W .,.,.,.,.,.,.,.
+W .
+O d_6C152 data const_u16 legacy=0x6C152
+W .,.,.,.,.
+O s_6C15C data string legacy=0x6C15C
+A 8
+O d_6C164 data const_u8 legacy=0x6C164
+B 9
+O s_6C16D data string legacy=0x6C16D
+A 7
+O d_6C174 data const_u8 legacy=0x6C174
+B 2
+O d_6C1C0 data const_u8 legacy=0x6C1C0
+B 2
+O d_6C1C2 data const_u8 legacy=0x6C1C2
+B 4
+O d_6C1C6 data const_u8 legacy=0x6C1C6
+B 4
+O d_6C1CA data const_u8 legacy=0x6C1CA
+B 9
+O d_6C1D3 data const_u8 legacy=0x6C1D3
+B 2
+O d_6C1D5 data const_u8 legacy=0x6C1D5
+B 1
+O d_6C1D6 data const_u8 legacy=0x6C1D6
+B 1
+O d_6C1D7 data const_u8 legacy=0x6C1D7
+B 1
+O d_6C1D8 data const_u8 legacy=0x6C1D8
+B 1
+O d_6C1D9 data const_u8 legacy=0x6C1D9
+B 1
+O d_6C202 data const_u8 legacy=0x6C202
+B 16
+O d_6C212 data const_u8 legacy=0x6C212
+B 16*11
+B 8
+O d_6C2DC data const_u8 legacy=0x6C2DC
+B 16*2
+O d_6C310 data const_u8 legacy=0x6C310
+B 16*16
+B 2
+O d_6C412 data const_u8 legacy=0x6C412
+B 10
+O d_6C41C data const_u8 legacy=0x6C41C
+B 16*5
+B 5
+O s_6C471 data string legacy=0x6C471
+A 7
+O d_6C4E6 data const_u8 legacy=0x6C4E6
+B 10
+O d_6C4F0 data const_u8 legacy=0x6C4F0
+B 12
+O d_6C4FC data const_u8 legacy=0x6C4FC
+B 12
+O d_6C508 data const_u8 legacy=0x6C508
+B 12
+O d_6C514 data const_u8 legacy=0x6C514
+B 12
+O d_6C520 data const_u8 legacy=0x6C520
+B 12
+O d_6C52C data const_u8 legacy=0x6C52C
+B 2
+O d_6C52E data const_u8 legacy=0x6C52E
+B 2
+O fp_6C530 data farptr legacy=0x6C530
+F @hi:.vectors+0x4
+O d_6C534 data const_u8 legacy=0x6C534
+B 2
+O d_6C536 data const_u8 legacy=0x6C536
+B 16*47
+B 6
+O d_6C82C data const_u8 legacy=0x6C82C
+B 12
+O d_6C838 data const_u8 legacy=0x6C838
+B 6
+O d_6C83E data const_u16 legacy=0x6C83E
+W .,.,.,.,.,.
+O d_6C84A data const_u16 legacy=0x6C84A
+W .,.,.,.,.,.
+O d_6C856 data const_u16 legacy=0x6C856
+W .,.,.,.,.,.
+O d_6C862 data const_u16 legacy=0x6C862
+W .,.
+O fp_6C866 data farptr legacy=0x6C866
+F @hi:.vectors+0x4
+O d_6C86A data const_u8 legacy=0x6C86A
+B 4
+O d_6C86E data const_u16 legacy=0x6C86E
+W .,.,.,.,.,.
+O d_6C87A data const_u16 legacy=0x6C87A
+W .
+O d_6C87C data const_u16 legacy=0x6C87C
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6C892 data const_u16 legacy=0x6C892
+W .
+O d_6C894 data const_u16 legacy=0x6C894
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6C8AA data const_u16 legacy=0x6C8AA
+W .
+O d_6C8AC data const_u16 legacy=0x6C8AC
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6C8C2 data const_u16 legacy=0x6C8C2
+W .
+O d_6C8C4 data const_u16 legacy=0x6C8C4
+W .
+O d_6C8C6 data const_u16 legacy=0x6C8C6
+W .
+O d_6C8C8 data const_u16 legacy=0x6C8C8
+W .
+O d_6C8CA data const_u16 legacy=0x6C8CA
+W .
+O d_6C8CC data const_u16 legacy=0x6C8CC
+W .
+O d_6C8CE data const_u16 legacy=0x6C8CE
+W .
+O d_6C8D0 data const_u16 legacy=0x6C8D0
+W .
+O d_6C8D2 data const_u16 legacy=0x6C8D2
+W .
+O d_6C8D4 data const_u16 legacy=0x6C8D4
+W .
+O d_6C8D6 data const_u16 legacy=0x6C8D6
+W .
+O d_6C8D8 data const_u16 legacy=0x6C8D8
+W .
+O d_6C8DA data const_u16 legacy=0x6C8DA
+W .
+O d_6C8DC data const_u16 legacy=0x6C8DC
+W .
+O d_6C8DE data const_u16 legacy=0x6C8DE
+W .
+O d_6C8E0 data const_u16 legacy=0x6C8E0
+W .
+O d_6C8E2 data const_u16 legacy=0x6C8E2
+W .
+O d_6C8E4 data const_u16 legacy=0x6C8E4
+W .
+O d_6C8E6 data const_u16 legacy=0x6C8E6
+W .
+O d_6C8E8 data const_u16 legacy=0x6C8E8
+W .
+O d_6C8EA data const_u16 legacy=0x6C8EA
+W .
+O d_6C8EC data const_u16 legacy=0x6C8EC
+W .
+O d_6C8EE data const_u16 legacy=0x6C8EE
+W .
+O d_6C8F0 data const_u16 legacy=0x6C8F0
+W .
+O d_6C8F2 data const_u16 legacy=0x6C8F2
+W .
+O d_6C8F4 data const_u16 legacy=0x6C8F4
+W .
+O d_6C8F6 data const_u16 legacy=0x6C8F6
+W .,.,.,.,.,.,.
+O d_6C904 data const_u16 legacy=0x6C904
+W .,.,.,.,.,.,.,.
+O d_6C914 data const_u16 legacy=0x6C914
+W .
+O d_6C916 data const_u16 legacy=0x6C916
+W .
+O d_6C918 data const_u16 legacy=0x6C918
+W .,.
+O d_6C91C data const_u16 legacy=0x6C91C
+W .,.,.
+O d_6C922 data const_u16 legacy=0x6C922
+W .
+O d_6C924 data const_u16 legacy=0x6C924
+W .
+O d_6C926 data const_u16 legacy=0x6C926
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6C93A data const_u16 legacy=0x6C93A
+W .,.,.,.,.,.,.,.
+O d_6C94A data const_u16 legacy=0x6C94A
+W .
+O d_6C94C data const_u16 legacy=0x6C94C
+W .
+O d_6C94E data const_u16 legacy=0x6C94E
+W .,.
+O d_6C952 data const_u16 legacy=0x6C952
+W .,.,.
+O d_6C958 data const_u16 legacy=0x6C958
+W .
+O d_6C95A data const_u16 legacy=0x6C95A
+W .
+O d_6C95C data const_u16 legacy=0x6C95C
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6C970 data const_u16 legacy=0x6C970
+W .,.,.,.,.,.,.,.
+O d_6C980 data const_u16 legacy=0x6C980
+W .
+O d_6C982 data const_u16 legacy=0x6C982
+W .
+O d_6C984 data const_u16 legacy=0x6C984
+W .,.
+O d_6C988 data const_u16 legacy=0x6C988
+W .,.,.
+O d_6C98E data const_u16 legacy=0x6C98E
+W .
+O d_6C990 data const_u16 legacy=0x6C990
+W .
+O d_6C992 data const_u16 legacy=0x6C992
+W .,.,.,.
+O d_6C99A data const_u16 legacy=0x6C99A
+W .,.,.,.,.,.
+O d_6C9A6 data const_u16 legacy=0x6C9A6
+W .,.,.,.,.
+O d_6C9B0 data const_u16 legacy=0x6C9B0
+W .
+O d_6C9B2 data const_u16 legacy=0x6C9B2
+W .
+O d_6C9B4 data const_u16 legacy=0x6C9B4
+W .,.,.
+O d_6C9BA data const_u16 legacy=0x6C9BA
+W .,.,.,.,.,.,.,.*2
+W .,.,.
+O d_6C9FC data const_u16 legacy=0x6C9FC
+W .,.,.,.,.,.,.,.*8
+W .,.
+O d_6CA80 data const_u16 legacy=0x6CA80
+W .,.,.,.,.,.,.,.
+O d_6CA90 data const_u16 legacy=0x6CA90
+W .,.,.,.,.,.,.,.*7
+W .,.,.,.,.
+O d_6CB0A data const_u16 legacy=0x6CB0A
+W .,.,.,.,.
+O s_6CB14 data string legacy=0x6CB14
+A 6
+O d_6CB1A data const_u8 legacy=0x6CB1A
+B 16*2
+B 4
+O d_6CB48 data const_u8 legacy=0x6CB48
+B 16*23
+B 8
+O d_6CCC0 data const_u8 legacy=0x6CCC0
+B 6
+O d_6CCDA data const_u8 legacy=0x6CCDA
+B 16
+O d_6CCEA data const_u8 legacy=0x6CCEA
+B 1
+O d_6CCEB data const_u8 legacy=0x6CCEB
+B 1
+O d_6CCEC data const_u16 legacy=0x6CCEC
+W .
+O d_6CCEE data const_u16 legacy=0x6CCEE
+W .
+O d_6CCF0 data const_u16 legacy=0x6CCF0
+W .
+O d_6CCF2 data const_u16 legacy=0x6CCF2
+W .,.,.,.,.
+O d_6CCFC data const_u16 legacy=0x6CCFC
+W .
+O d_6CCFE data const_u16 legacy=0x6CCFE
+W .,.,.,.,.,.,.,.*13
+W .,.,.,.,.
+O fp_6CDD8 data farptr legacy=0x6CDD8
+F @f37_3ADAE
+O d_6CDDC data const_u8 legacy=0x6CDDC
+B 16*5
+B 4
+O fp_6CE30 data farptr legacy=0x6CE30
+F @f37_3ADB8
+O d_6CE34 data const_u8 legacy=0x6CE34
+B 16*3
+B 14
+O fp_6CE72 data farptr legacy=0x6CE72
+F @l37_3ADC2
+O d_6CE76 data const_u8 legacy=0x6CE76
+B 16*2
+B 8
+O fp_6CE9E data farptr legacy=0x6CE9E
+F @l37_3ADC4
+O d_6CEA2 data const_u8 legacy=0x6CEA2
+B 16*2
+B 8
+O fp_6CECA data farptr legacy=0x6CECA
+F @l37_3ADC6
+O d_6CECE data const_u8 legacy=0x6CECE
+B 16*2
+B 8
+O fp_6CEF6 data farptr legacy=0x6CEF6
+F @l37_3ADC8
+O d_6CEFA data const_u8 legacy=0x6CEFA
+B 16*2
+B 8
+O fp_6CF22 data farptr legacy=0x6CF22
+F @f37_3ADA2
+O d_6CF26 data const_u8 legacy=0x6CF26
+B 16*9
+B 6
+O fp_6CFBC data farptr legacy=0x6CFBC
+F @l37_3ADCA
+O d_6CFC0 data const_u8 legacy=0x6CFC0
+B 16
+B 2
+O fp_6CFD2 data farptr legacy=0x6CFD2
+F @l37_3ADCC
+O d_6CFD6 data const_u8 legacy=0x6CFD6
+B 16*2
+B 8
+O fp_6CFFE data farptr legacy=0x6CFFE
+F @f37_3ADA8
+O d_6D002 data const_u8 legacy=0x6D002
+B 16*46
+B 13
+O d_6D2EF data const_u8 legacy=0x6D2EF
+B 9
+O d_6D2F8 data const_u16 legacy=0x6D2F8
+W .
+O d_6D2FA data const_u16 legacy=0x6D2FA
+W .,.,.
+O fp_6D300 data farptr legacy=0x6D300
+F @f37_248EE
+O d_6D304 data const_u8 legacy=0x6D304
+B 16*28
+B 10
+O fp_6D4CE data farptr legacy=0x6D4CE
+F @f37_24968
+O d_6D4D2 data const_u8 legacy=0x6D4D2
+B 16
+B 2
+O fp_6D4E4 data farptr legacy=0x6D4E4
+F @f37_1367A
+O d_6D4E8 data const_u8 legacy=0x6D4E8
+B 16
+B 2
+O fp_6D4FA data farptr legacy=0x6D4FA
+F @f37_136A6
+O d_6D4FE data const_u8 legacy=0x6D4FE
+B 16
+B 2
+O fp_6D510 data farptr legacy=0x6D510
+F @f_1386E
+O d_6D514 data const_u8 legacy=0x6D514
+B 16*6
+B 10
+O fp_6D57E data farptr legacy=0x6D57E
+F @f_13868
+O d_6D582 data const_u8 legacy=0x6D582
+B 16
+B 2
+O fp_6D594 data farptr legacy=0x6D594
+F @f37_136D2
+O d_6D598 data const_u8 legacy=0x6D598
+B 16
+B 2
+O fp_6D5AA data farptr legacy=0x6D5AA
+F @f_13864
+O d_6D5AE data const_u8 legacy=0x6D5AE
+B 16*2
+B 8
+O fp_6D5D6 data farptr legacy=0x6D5D6
+F @f37_190DE
+O d_6D5DA data const_u8 legacy=0x6D5DA
+B 16
+B 2
+O fp_6D5EC data farptr legacy=0x6D5EC
+F @f37_190DE
+O d_6D5F0 data const_u8 legacy=0x6D5F0
+B 16
+B 2
+O fp_6D602 data farptr legacy=0x6D602
+F @f37_120F0
+O d_6D606 data const_u8 legacy=0x6D606
+B 16
+B 2
+O fp_6D618 data farptr legacy=0x6D618
+F @f37_120F8
+O d_6D61C data const_u8 legacy=0x6D61C
+B 16
+B 2
+O fp_6D62E data farptr legacy=0x6D62E
+F @f37_12100
+O d_6D632 data const_u8 legacy=0x6D632
+B 16
+B 2
+O fp_6D644 data farptr legacy=0x6D644
+F @f37_190DE
+O d_6D648 data const_u8 legacy=0x6D648
+B 16
+B 2
+O fp_6D65A data farptr legacy=0x6D65A
+F @f37_115D4
+O d_6D65E data const_u8 legacy=0x6D65E
+B 16
+B 2
+O fp_6D670 data farptr legacy=0x6D670
+F @f37_3E0FA
+O d_6D674 data const_u8 legacy=0x6D674
+B 16*14
+B 14
+O fp_6D762 data farptr legacy=0x6D762
+F @l37_3E65C
+O d_6D766 data const_u8 legacy=0x6D766
+B 16
+B 2
+O fp_6D778 data farptr legacy=0x6D778
+F @l37_3E65E
+O d_6D77C data const_u8 legacy=0x6D77C
+B 16
+B 2
+O fp_6D78E data farptr legacy=0x6D78E
+F @l37_3E660
+O d_6D792 data const_u8 legacy=0x6D792
+B 16
+B 2
+O fp_6D7A4 data farptr legacy=0x6D7A4
+F @l37_3E662
+O d_6D7A8 data const_u8 legacy=0x6D7A8
+B 16
+B 2
+O fp_6D7BA data farptr legacy=0x6D7BA
+F @l37_3E664
+O d_6D7BE data const_u8 legacy=0x6D7BE
+B 16
+B 2
+O fp_6D7D0 data farptr legacy=0x6D7D0
+F @l37_3E66A
+O d_6D7D4 data const_u8 legacy=0x6D7D4
+B 16*8
+O fp_6D854 data farptr legacy=0x6D854
+F @f37_13F70
+O d_6D858 data const_u8 legacy=0x6D858
+B 16
+B 2
+O fp_6D86A data farptr legacy=0x6D86A
+F @l37_13F72
+O d_6D86E data const_u8 legacy=0x6D86E
+B 16
+B 2
+O fp_6D880 data farptr legacy=0x6D880
+F @l37_13F74
+O d_6D884 data const_u8 legacy=0x6D884
+B 16
+B 2
+O fp_6D896 data farptr legacy=0x6D896
+F @l37_13F76
+O d_6D89A data const_u8 legacy=0x6D89A
+B 16
+B 2
+O fp_6D8AC data farptr legacy=0x6D8AC
+F @l37_13F78
+O d_6D8B0 data const_u8 legacy=0x6D8B0
+B 16
+B 2
+O fp_6D8C2 data farptr legacy=0x6D8C2
+F @l37_13F7A
+O d_6D8C6 data const_u8 legacy=0x6D8C6
+B 16*6
+B 10
+O fp_6D930 data farptr legacy=0x6D930
+F @f_53554
+O d_6D934 data const_u8 legacy=0x6D934
+B 16
+B 2
+O fp_6D946 data farptr legacy=0x6D946
+F @f_53554
+O d_6D94A data const_u8 legacy=0x6D94A
+B 16
+B 2
+O fp_6D95C data farptr legacy=0x6D95C
+F @f_53554
+O d_6D960 data const_u8 legacy=0x6D960
+B 16
+B 2
+O fp_6D972 data farptr legacy=0x6D972
+F @f37_52F02
+O d_6D976 data const_u8 legacy=0x6D976
+B 16*5
+B 4
+O fp_6D9CA data farptr legacy=0x6D9CA
+F @f37_4E890
+O d_6D9CE data const_u16 legacy=0x6D9CE
+W .,.,.,.,.,.,.,.
+W .,.,.,.,.
+O fp_6D9E8 data farptr legacy=0x6D9E8
+F @hi:.vectors
+O d_6D9EC data const_u8 legacy=0x6D9EC
+B 16*6
+B 6
+O d_6DA52 data const_u8 legacy=0x6DA52
+B 16*17
+B 9
+O s_6DB6B data string legacy=0x6DB6B
+A 7
+O d_6DB72 data const_u8 legacy=0x6DB72
+B 16*3
+B 8
+O s_6DBAA data string legacy=0x6DBAA
+A 6
+O d_6DBB0 data const_u8 legacy=0x6DBB0
+B 16*5
+B 2
+O s_6DC02 data string legacy=0x6DC02
+A 6
+O d_6DC08 data const_u8 legacy=0x6DC08
+B 16*3
+B 11
+O s_6DC43 data string legacy=0x6DC43
+A 7
+O d_6DC4A data const_u8 legacy=0x6DC4A
+B 8
+O d_6DC52 data const_u16 legacy=0x6DC52
+W .
+O d_6DC54 data const_u8 legacy=0x6DC54
+B 1
+O d_6DC55 data const_u8 legacy=0x6DC55
+B 16*2
+B 3
+O fp_6DC78 data farptr legacy=0x6DC78
+F @l37_2600A
+O d_6DC7C data const_u16 legacy=0x6DC7C
+W .,.,.,.,.,.,.,.*3
+W .,.,.
+O d_6DCB2 data const_u8 legacy=0x6DCB2
+B 16*10
+B 6
+O d_6DD8A data const_u8 legacy=0x6DD8A
+B 11
+O s_6DD95 data string legacy=0x6DD95
+A 13
+O d_6DDBA data const_u16 legacy=0x6DDBA
+W .,.,.,.,.,.
+O fp_6DDC6 data farptr legacy=0x6DDC6
+F @f37_3F4E2
+F @f37_3F7F6
+F @f37_2D51A
+F @f37_35A08
+F @f37_35A44
+F @f37_35A48
+F @f37_41846
+F @f37_1C808
+F @f37_1C828
+F @f37_47054
+F @f37_1FD12
+F @f37_2BAB0
+F @f37_1CD04
+F @f37_1CD50
+F @f37_1CDD8
+F @f37_1CDDC
+F @l37_11724
+F @f37_18EFE
+F @f37_3197E
+F @f_13870
+F @f37_4A390
+F @f37_2D2FA
+F @f37_4BE24
+F @f37_20754
+F @f37_1C806
+F @f37_1C83C
+F @f37_4BE1A
+F @f37_48502
+F @f_441B4
+F @f37_2F9D8
+F @f37_4BF72
+F @f37_4C03C
+F @f37_4C040
+F @f37_31AEE
+F @f37_34C06
+F @f37_419BC
+F @f37_41420
+F @f37_3C142
+F @f37_46FF8
+F @f37_46F14
+F @f37_47046
+F @f37_47050
+F @f37_47070
+F @f37_470B4
+F @f37_470E0
+F @f_13872
+F @f37_34A6C
+F @f37_1CDD4
+F @f37_37C56
+F @f37_37C5A
+F @f37_1809E
+F @f37_2BA7E
+O d_6DE96 data const_u8 legacy=0x6DE96
+B 4
+O fp_6DE9A data farptr legacy=0x6DE9A
+F @f37_1F8A6
+F @f37_47B80
+F @f37_21748
+O d_6DEA6 data const_u8 legacy=0x6DEA6
+B 4
+O fp_6DEAA data farptr legacy=0x6DEAA
+F @f37_35A7A
+F @f37_2D710
+F @f37_3D1E8
+F @f37_3D1F2
+F @f37_49B32
+F @f37_20716
+F @f37_1C86E
+F @f37_4141A
+O d_6DECA data const_u8 legacy=0x6DECA
+B 4
+O fp_6DECE data farptr legacy=0x6DECE
+F @f37_245E4
+F @f37_4A91E
+F @f37_249FA
+F @f37_3F2BE
+F @f37_3D1FC
+O d_6DEE2 data const_u8 legacy=0x6DEE2
+B 4
+O fp_6DEE6 data farptr legacy=0x6DEE6
+F @f37_1FDA2
+F @f37_41950
+F @f37_41964
+F @f37_1FC74
+O fp_6DEF6 data farptr legacy=0x6DEF6
+F @f37_2EEFC
+O d_6DEFA data const_u8 legacy=0x6DEFA
+B 4
+O fp_6DEFE data farptr legacy=0x6DEFE
+F @f_433D8
+F @f37_354A2
+F @f37_34BF8
+F @f37_2D73C
+F @f37_2DA3C
+F @f37_2DCB6
+F @f37_2DCDC
+F @f37_2D31A
+F @f37_4049C
+F @f37_201AC
+F @f37_56BEE
+F @f37_2FDBA
+F @f37_12868
+F @f37_307DC
+F @f37_21B8C
+F @f37_4893A
+F @f37_1D140
+F @f37_22A9C
+F @f37_2FF32
+F @f_3F53E
+F @f37_1C7CA
+F @f37_4878E
+F @f37_2F8F0
+F @f37_3E7BE
+F @f37_2FF84
+F @f37_1A9C8
+F @f37_4028A
+F @f37_40A5E
+F @f37_40F60
+O d_6DF72 data const_u8 legacy=0x6DF72
+B 4
+O fp_6DF76 data farptr legacy=0x6DF76
+F @f37_22AC4
+F @f37_34AA8
+F @f37_118DA
+O d_6DF82 data const_u8 legacy=0x6DF82
+B 4
+O fp_6DF86 data farptr legacy=0x6DF86
+F @f37_559F8
+O d_6DF8A data const_u8 legacy=0x6DF8A
+B 4
+O fp_6DF8E data farptr legacy=0x6DF8E
+F @f37_563D0
+F @f_1E1B8
+F @f37_1E5B4
+F @f37_3E190
+F @f37_3FA8C
+F @f37_35D66
+F @f37_1FD12
+F @f37_1FDA2
+F @f37_1D336
+F @f37_46708
+F @f37_1F8DE
+F @f37_215C4
+F @f37_115DA
+O d_6DFC2 data const_u8 legacy=0x6DFC2
+B 4
+O fp_6DFC6 data farptr legacy=0x6DFC6
+F @f37_2DD90
+F @f37_2DD96
+F @f37_12A36
+F @f37_10DF4
+F @f37_57EDA
+F @f37_4A9EA
+F @f37_58046
+F @f37_4B9CA
+F @f_46D24
+F @f_46D38
+F @f37_4BA4A
+F @f_3D88E
+F @f37_3F724
+O fp_6DFFA data farptr legacy=0x6DFFA
+F @f37_2DD86
+F @f37_2FB3E
+F @f37_2FD8A
+F @f37_56F80
+F @f37_4B8AE
+O d_6E00E data const_u16 legacy=0x6E00E
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E022 data const_u16 legacy=0x6E022
+W .,.,.,.,.,.
+O d_6E02E data const_u16 legacy=0x6E02E
+W .
+O d_6E030 data const_u16 legacy=0x6E030
+W .,.,.,.,.,.,.,.*5
+W .,.,.
+O fp_6E086 data farptr legacy=0x6E086
+F @f37_57FD2
+O d_6E08A data const_u8 legacy=0x6E08A
+B 2
+O d_6E08C data const_u16 legacy=0x6E08C
+W .,.,.,.,.,.,.,.
+W .
+O fp_6E09E data farptr legacy=0x6E09E
+F @f37_5803A
+O d_6E0A2 data const_u8 legacy=0x6E0A2
+B 8
+O fp_6E0AA data farptr legacy=0x6E0AA
+F @f37_5803A
+O d_6E0AE data const_u8 legacy=0x6E0AE
+B 8
+O fp_6E0B6 data farptr legacy=0x6E0B6
+F @f37_5803A
+O d_6E0BA data const_u8 legacy=0x6E0BA
+B 4
+O wt_6E0BE data ptrtab_w16 legacy=0x6E0BE
+W @f37_60000*4
+O d_6E0C6 data const_u8 legacy=0x6E0C6
+B 1
+O d_6E0C7 data const_u8 legacy=0x6E0C7
+B 1
+O d_6E0C8 data const_u8 legacy=0x6E0C8
+B 1
+O d_6E0C9 data const_u8 legacy=0x6E0C9
+B 1
+O d_6E0CA data const_u8 legacy=0x6E0CA
+B 2
+O d_6E0CC data const_u16 legacy=0x6E0CC
+W .
+O d_6E0CE data const_u8 legacy=0x6E0CE
+B 1
+O d_6E0CF data const_u8 legacy=0x6E0CF
+B 1
+O d_6E0D0 data const_u8 legacy=0x6E0D0
+B 16*3
+O d_6E100 data const_u8 legacy=0x6E100
+B 2
+O d_6E102 data const_u8 legacy=0x6E102
+B 1
+O d_6E103 data const_u8 legacy=0x6E103
+B 1
+O d_6E104 data const_u8 legacy=0x6E104
+B 1
+O d_6E105 data const_u8 legacy=0x6E105
+B 1
+O d_6E106 data const_u8 legacy=0x6E106
+B 16
+O fp_6E116 data farptr legacy=0x6E116
+F @l37_4A22E
+O d_6E11A data const_u8 legacy=0x6E11A
+B 16*7
+B 10
+O d_6E194 data const_u8 legacy=0x6E194
+B 5
+O d_6E199 data const_u8 legacy=0x6E199
+B 16
+B 1
+O d_6E1AA data const_u8 legacy=0x6E1AA
+B 6
+O wt_6E1B0 data ptrtab_w16 legacy=0x6E1B0
+W @f37_60000*5
+O d_6E1BA data const_u16 legacy=0x6E1BA
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E1CE data const_u16 legacy=0x6E1CE
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E1E2 data const_u16 legacy=0x6E1E2
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E1F6 data const_u16 legacy=0x6E1F6
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E20A data const_u16 legacy=0x6E20A
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E21E data const_u16 legacy=0x6E21E
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E232 data const_u16 legacy=0x6E232
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E246 data const_u16 legacy=0x6E246
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E25A data const_u16 legacy=0x6E25A
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E26E data const_u16 legacy=0x6E26E
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E282 data const_u16 legacy=0x6E282
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E296 data const_u16 legacy=0x6E296
+W .,.,.,.,.,.,.,.
+W .,.
+O d_6E2AA data const_u16 legacy=0x6E2AA
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6E2C0 data const_u16 legacy=0x6E2C0
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6E2D6 data const_u16 legacy=0x6E2D6
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6E2EC data const_u16 legacy=0x6E2EC
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6E302 data const_u16 legacy=0x6E302
+W .,.,.,.,.,.,.,.
+W .,.,.
+O d_6E318 data const_u16 legacy=0x6E318
+W .,.
+O wt_6E31C data ptrtab_w16 legacy=0x6E31C
+W @f37_602CE
+W @l37_603BC
+W @f37_6041C
+W @f37_60564
+W @l37_6063A
+W @l37_60618
+W @l37_606B8
+W @f37_60114
+W @l37_60724
+O d_6E32E data const_u16 legacy=0x6E32E
+W .,.,.,.,.,.,.,.
+W .,.,.,.
+O d_6E346 data const_u16 legacy=0x6E346
+W .,.,.,.,.,.
+O d_6E352 data const_u16 legacy=0x6E352
+W .,.,.,.,.
+O d_6E35C data const_u16 legacy=0x6E35C
+W .,.,.,.,.
+O d_6E366 data const_u16 legacy=0x6E366
+W .,.,.,.,.
+O d_6E370 data const_u16 legacy=0x6E370
+W .
+O wt_6E372 data ptrtab_w16 legacy=0x6E372
+W @f37_60DA4
+W @f37_60DC2
+O d_6E376 data const_u8 legacy=0x6E376
+B 6
+O d_6E37C data const_u16 legacy=0x6E37C
+W .,.,.,.,.,.
+O d_6E388 data const_u16 legacy=0x6E388
+W .,.,.,.,.,.
+O d_6E394 data const_u16 legacy=0x6E394
+W .,.,.,.,.,.
+O d_6E3A0 data const_u8 legacy=0x6E3A0
+B 4
+O d_6E3A4 data const_u8 legacy=0x6E3A4
+B 2
+O d_6E3A6 data const_u8 legacy=0x6E3A6
+B 2
+O d_6E3A8 data const_u8 legacy=0x6E3A8
+B 2
+O d_6E3AA data const_u16 legacy=0x6E3AA
+W .,.,.,.,.,.,.,.*32
+O fill_6E5AA data fill legacy=0x6E5AA
+X 716
+O fill_6E876 data fill legacy=0x6E876
+X 2
+O fill_6E878 data fill legacy=0x6E878
+X 1160
+O d_6ED00 data const_u16 legacy=0x6ED00
+W .
+O d_6ED02 data const_u16 legacy=0x6ED02
+W .
+O d_6ED04 data const_u16 legacy=0x6ED04
+W .
+O fp_6ED06 data farptr legacy=0x6ED06
+F @f37_58A6E
+O d_6ED0A data const_u8 legacy=0x6ED0A
+B 4
+O fp_6ED0E data farptr legacy=0x6ED0E
+F @f37_3FF68
+O fp_6ED12 data farptr legacy=0x6ED12
+F @l37_3FF6A
+F @f37_4F73A
+O fp_6ED1A data farptr legacy=0x6ED1A
+F @f37_58C52
+O fp_6ED1E data farptr legacy=0x6ED1E
+F @f_6387A
+O fp_6ED22 data farptr legacy=0x6ED22
+F @f_5E444
+F @f_61156
+O d_6ED2A data const_u8 legacy=0x6ED2A
+B 12
+O fp_6ED36 data farptr legacy=0x6ED36
+F @d_6FEAA
+O fp_6ED3A data farptr legacy=0x6ED3A
+F @d_6FE80
+O d_6ED3E data const_u16 legacy=0x6ED3E
+W .
+O d_6ED40 data const_u16 legacy=0x6ED40
+W .
+O d_6ED42 data const_u16 legacy=0x6ED42
+W .
+O d_6ED44 data const_u16 legacy=0x6ED44
+W .
+O fp_6ED46 data farptr legacy=0x6ED46
+F @s_6FFCC
+O fill_6ED4A data fill legacy=0x6ED4A
+X 12
+O d_6ED56 data const_u8 legacy=0x6ED56
+B 4
+O d_6ED5A data const_u16 legacy=0x6ED5A
+W .
+O d_6ED5C data const_u16 legacy=0x6ED5C
+W .
+O d_6ED5E data const_u16 legacy=0x6ED5E
+W .
+O d_6ED60 data const_u16 legacy=0x6ED60
+W .
+O fill_6ED62 data fill legacy=0x6ED62
+X 158
+O d_6EE00 data const_u8 legacy=0x6EE00
+B 4
+O f37_6EE04 code asm_carved legacy=0x6EE04
+I 0=!@f37_6EE04
+O d_6EE08 data const_u8 legacy=0x6EE08
+B 4
+O f37_6EE0C code asm_carved legacy=0x6EE0C
+I 0=!@f37_6EE0C
+O d_6EE10 data const_u8 legacy=0x6EE10
+B 4
+O f37_6EE14 code asm_carved legacy=0x6EE14
+I 0=!@f37_6EE14
+O d_6EE18 data const_u8 legacy=0x6EE18
+B 4
+O f37_6EE1C code asm_carved legacy=0x6EE1C
+I 0=!@f37_6EE1C
+O f37_6EE20 code asm_carved legacy=0x6EE20
+I 0=!@f37_6EE20
+O f37_6EE24 code asm_carved legacy=0x6EE24
+I 0=!@f37_6EE24
+O d_6EE28 data const_u8 legacy=0x6EE28
+B 4
+O f37_6EE2C code asm_carved legacy=0x6EE2C
+I 0=!@f37_6EE2C
+O f37_6EE30 code asm_carved legacy=0x6EE30
+I 0=!@f37_6EE30
+O f37_6EE34 code asm_carved legacy=0x6EE34
+I 0=!@f37_6EE34
+O f37_6EE38 code asm_carved legacy=0x6EE38
+I 0=!@f37_6EE38
+O f37_6EE3C code asm_carved legacy=0x6EE3C
+I 0=!@f37_6EE3C
+O f37_6EE40 code asm_carved legacy=0x6EE40
+I 0=!@f37_5ACB8
+O f37_6EE44 code asm_carved legacy=0x6EE44
+I 0=!@f37_5B704
+O f37_6EE48 code asm_carved legacy=0x6EE48
+I 0=!@f37_5B1E0
+O f37_6EE4C code asm_carved legacy=0x6EE4C
+I 0=!@f37_5B998
+O f37_6EE50 code asm_carved legacy=0x6EE50
+I 0=!@f37_5AF4C
+O f37_6EE54 code asm_carved legacy=0x6EE54
+I 0=!@f37_5B470
+O f37_6EE58 code asm_carved legacy=0x6EE58
+I 0=!@f37_5D890
+O f37_6EE5C code asm_carved legacy=0x6EE5C
+I 0=!@f37_5F536
+O f37_6EE60 code asm_carved legacy=0x6EE60
+I 0=!@f37_5E6E2
+O f37_6EE64 code asm_carved legacy=0x6EE64
+I 0=!@f37_60000
+O f37_6EE68 code asm_carved legacy=0x6EE68
+I 0=!@f37_5DFB6
+O f37_6EE6C code asm_carved legacy=0x6EE6C
+I 0=!@f37_5EE10
+O f37_6EE70 code asm_carved legacy=0x6EE70
+I 0=!@f37_61240
+O f37_6EE74 code asm_carved legacy=0x6EE74
+I 0=!@f37_5914C
+O f37_6EE78 code asm_carved legacy=0x6EE78
+I 0=!@f37_58CFC
+O f37_6EE7C code asm_carved legacy=0x6EE7C
+I 0=!@f37_5A4DC
+O f37_6EE80 code asm_carved legacy=0x6EE80
+I 0=!@f37_6EE80
+O f37_6EE84 code asm_carved legacy=0x6EE84
+I 0=!@f37_5FE6E
+O f37_6EE88 code asm_carved legacy=0x6EE88
+I 0=!@f37_6EE88
+O f37_6EE8C code asm_carved legacy=0x6EE8C
+I 0=!@f37_6EE8C
+O f37_6EE90 code asm_carved legacy=0x6EE90
+I 0=!@f37_60BE8
+O f37_6EE94 code asm_carved legacy=0x6EE94
+I 0=!@f37_5A452
+O f37_6EE98 code asm_carved legacy=0x6EE98
+I 0=!@f37_5A254
+O f37_6EE9C code asm_carved legacy=0x6EE9C
+I 0=!@f37_5A39C
+O f37_6EEA0 code asm_carved legacy=0x6EEA0
+I 0=!@f37_5ABF8
+O f37_6EEA4 code asm_carved legacy=0x6EEA4
+I 0=!@f37_6EEA4
+O f37_6EEA8 code asm_carved legacy=0x6EEA8
+I 0=!@f37_5A516
+O f37_6EEAC code asm_carved legacy=0x6EEAC
+I 0=!@f37_5A552
+O f37_6EEB0 code asm_carved legacy=0x6EEB0
+I 0=!@f37_5A8D2
+O f37_6EEB4 code asm_carved legacy=0x6EEB4
+I 0=!@f37_60BE2
+O f37_6EEB8 code asm_carved legacy=0x6EEB8
+I 0=!@f37_609B6
+O f37_6EEBC code asm_carved legacy=0x6EEBC
+I 0=!@f37_60B2C
+O f37_6EEC0 code asm_carved legacy=0x6EEC0
+I 0=!@f37_5FFA0
+O f37_6EEC4 code asm_carved legacy=0x6EEC4
+I 0=!@f37_61098
+O f37_6EEC8 code asm_carved legacy=0x6EEC8
+I 0=!@f37_5FE0E
+O f37_6EECC code asm_carved legacy=0x6EECC
+I 0=!@f37_61388
+O f37_6EED0 code asm_carved legacy=0x6EED0
+I 0=!@f37_610E6
+O f37_6EED4 code asm_carved legacy=0x6EED4
+I 0=!@f37_5A9A8
+O f37_6EED8 code asm_carved legacy=0x6EED8
+I 0=!@f37_5FFD0
+O f37_6EEDC code asm_carved legacy=0x6EEDC
+I 0=!@f37_6104C
+O f37_6EEE0 code asm_carved legacy=0x6EEE0
+I 0=!@f37_591E4
+O f37_6EEE4 code asm_carved legacy=0x6EEE4
+I 0=!@f37_5BC2E
+O f37_6EEE8 code asm_carved legacy=0x6EEE8
+I 0=!@f37_5FEBE
+O f37_6EEEC code asm_carved legacy=0x6EEEC
+I 0=!@f37_5FD06
+O f37_6EEF0 code asm_carved legacy=0x6EEF0
+I 0=!@f37_5AB86
+O f37_6EEF4 code asm_carved legacy=0x6EEF4
+I 0=!@f37_6EEF4
+O f37_6EEF8 code asm_carved legacy=0x6EEF8
+I 0=!@f37_5FE74
+O f37_6EEFC code asm_carved legacy=0x6EEFC
+I 0=!@f37_5FFB4
+O f37_6EF00 code asm_carved legacy=0x6EF00
+I 0=!@f37_60732
+O f37_6EF04 code asm_carved legacy=0x6EF04
+I 0=!@f37_61288
+O f37_6EF08 code asm_carved legacy=0x6EF08
+I 0=!@f37_5CCCE
+O f37_6EF0C code asm_carved legacy=0x6EF0C
+I 0=!@f37_5FC66
+O f37_6EF10 code asm_carved legacy=0x6EF10
+I 0=!@f37_61134
+O f37_6EF14 code asm_carved legacy=0x6EF14
+I 0=!@f37_5FE7A
+O f37_6EF18 code asm_carved legacy=0x6EF18
+I 0=!@f37_5AA32
+O f37_6EF1C code asm_carved legacy=0x6EF1C
+I 0=!@f37_6EF1C
+O f37_6EF20 code asm_carved legacy=0x6EF20
+I 0=!@f37_6EF20
+O f37_6EF24 code asm_carved legacy=0x6EF24
+I 0=!@f37_6EF24
+O f37_6EF28 code asm_carved legacy=0x6EF28
+I 0=!@f37_6EF28
+O f37_6EF2C code asm_carved legacy=0x6EF2C
+I 0=!@f37_6EF2C
+O f37_6EF30 code asm_carved legacy=0x6EF30
+I 0=!@f37_6EF30
+O f37_6EF34 code asm_carved legacy=0x6EF34
+I 0=!@f37_6EF34
+O f37_6EF38 code asm_carved legacy=0x6EF38
+I 0=!@f37_6EF38
+O f37_6EF3C code asm_carved legacy=0x6EF3C
+I 0=!@f37_6EF3C
+O f37_6EF40 code asm_carved legacy=0x6EF40
+I 0=!@f37_6EF40
+O f37_6EF44 code asm_carved legacy=0x6EF44
+I 0=!@f37_6EF44
+O f37_6EF48 code asm_carved legacy=0x6EF48
+I 0=!@f37_6EF48
+O f37_6EF4C code asm_carved legacy=0x6EF4C
+I 0=!@f37_6EF4C
+O f37_6EF50 code asm_carved legacy=0x6EF50
+I 0=!@f37_6EF50
+O f37_6EF54 code asm_carved legacy=0x6EF54
+I 0=!@f37_6EF54
+O f37_6EF58 code asm_carved legacy=0x6EF58
+I 0=!@f37_6EF58
+O f37_6EF5C code asm_carved legacy=0x6EF5C
+I 0=!@f37_6EF5C
+O f37_6EF60 code asm_carved legacy=0x6EF60
+I 0=!@f37_6EF60
+O f37_6EF64 code asm_carved legacy=0x6EF64
+I 0=!@f37_6EF64
+O f37_6EF68 code asm_carved legacy=0x6EF68
+I 0=!@f37_6EF68
+O f37_6EF6C code asm_carved legacy=0x6EF6C
+I 0=!@f37_6EF6C
+O f37_6EF70 code asm_carved legacy=0x6EF70
+I 0=!@f37_6EF70
+O f37_6EF74 code asm_carved legacy=0x6EF74
+I 0=!@f37_6EF74
+O f37_6EF78 code asm_carved legacy=0x6EF78
+I 0=!@f37_6EF78
+O f37_6EF7C code asm_carved legacy=0x6EF7C
+I 0=!@f37_6EF7C
+O f37_6EF80 code asm_carved legacy=0x6EF80
+I 0=!@f37_5A500
+O f37_6EF84 code asm_carved legacy=0x6EF84
+I 0=!@f37_6EF84
+O f37_6EF88 code asm_carved legacy=0x6EF88
+I 0=!@f37_6EF88
+O f37_6EF8C code asm_carved legacy=0x6EF8C
+I 0=!@f37_6EF8C
+O f37_6EF90 code asm_carved legacy=0x6EF90
+I 0=!@f37_6EF90
+O f37_6EF94 code asm_carved legacy=0x6EF94
+I 0=!@f37_6EF94
+O f37_6EF98 code asm_carved legacy=0x6EF98
+I 0=!@f37_6EF98
+O f37_6EF9C code asm_carved legacy=0x6EF9C
+I 0=!@f37_5C0BC
+O f37_6EFA0 code asm_carved legacy=0x6EFA0
+I 0=!@f37_5D87A
+O f37_6EFA4 code asm_carved legacy=0x6EFA4
+I 0=!@f37_5FDE8
+O f37_6EFA8 code asm_carved legacy=0x6EFA8
+I 0=!@f37_6EFA8
+O f37_6EFAC code asm_carved legacy=0x6EFAC
+I 0=!@f37_6EFAC
+O f37_6EFB0 code asm_carved legacy=0x6EFB0
+I 0=!@f37_6EFB0
+O f37_6EFB4 code asm_carved legacy=0x6EFB4
+I 0=!@f37_6EFB4
+O f37_6EFB8 code asm_carved legacy=0x6EFB8
+I 0=!@f37_6EFB8
+O f37_6EFBC code asm_carved legacy=0x6EFBC
+I 0=!@f37_6EFBC
+O f37_6EFC0 code asm_carved legacy=0x6EFC0
+I 0=!@f37_6EFC0
+O f37_6EFC4 code asm_carved legacy=0x6EFC4
+I 0=!@f37_6EFC4
+O f37_6EFC8 code asm_carved legacy=0x6EFC8
+I 0=!@f37_6EFC8
+O f37_6EFCC code asm_carved legacy=0x6EFCC
+I 0=!@f37_6EFCC
+O f37_6EFD0 code asm_carved legacy=0x6EFD0
+I 0=!@f37_6EFD0
+O f37_6EFD4 code asm_carved legacy=0x6EFD4
+I 0=!@f37_6EFD4
+O f37_6EFD8 code asm_carved legacy=0x6EFD8
+I 0=!@f37_6EFD8
+O f37_6EFDC code asm_carved legacy=0x6EFDC
+I 0=!@f37_6EFDC
+O f37_6EFE0 code asm_carved legacy=0x6EFE0
+I 0=!@f37_6EFE0
+O f37_6EFE4 code asm_carved legacy=0x6EFE4
+I 0=!@f37_6EFE4
+O f37_6EFE8 code asm_carved legacy=0x6EFE8
+I 0=!@f37_6EFE8
+O f37_6EFEC code asm_carved legacy=0x6EFEC
+I 0=!@f37_6EFEC
+O f37_6EFF0 code asm_carved legacy=0x6EFF0
+I 0=!@f37_6EFF0
+O f37_6EFF4 code asm_carved legacy=0x6EFF4
+I 0=!@f37_6EFF4
+O f37_6EFF8 code asm_carved legacy=0x6EFF8
+I 0=!@f37_6EFF8
+O f37_6EFFC code asm_carved legacy=0x6EFFC
+I 0=!@f37_6EFFC
+O .trailer data generated legacy=0x6FDAE
+R 4	    .dd 0                      ; code monitor sum: filled at link time (fixup mon_sum)
+O romchk_mon_seed data ident legacy=0x6FDB2
+D .
+W .
+D .
+W .
+O romchk_mon_ranges data generated legacy=0x6FDBE
+P @__mon0_start
+P @__mon0_end
+P @__mon1_start
+P @__mon1_end
+O romchk_cal_ranges data generated legacy=0x6FDCE
+P @lo:__cal+0x11A0
+P @lo:__cal+0x11E2
+P @lo:__cal+0xDE48
+P @lo:__cal+0xE0CA
+O d_6FDDE data const_u8 legacy=0x6FDDE
+B 2
+O romchk_prog data generated legacy=0x6FDE0
+R 2	    .dw 0                      ; program CRC16: filled at link time (fixup prog_crc)
+W d
+P @__prg0_start
+P @__prg0_end
+P @__prg1_start
+P @__prg1_end
+P @__prg2_start
+P @__prg2_end
+P @__prg3_start
+P @__prg3_end
+P @__prg4_start
+P @__prg4_end
+P @__prg5_start
+P @__prg5_end
+O fill_6FE14 data fill legacy=0x6FE14
+X 108
+O d_6FE80 data const_u8 legacy=0x6FE80
+B 1
+O d_6FE81 data const_u8 legacy=0x6FE81
+B 1
+O d_6FE82 data const_u8 legacy=0x6FE82
+B 1
+O d_6FE83 data const_u8 legacy=0x6FE83
+B 1
+O d_6FE84 data const_u8 legacy=0x6FE84
+B 1
+O d_6FE85 data const_u8 legacy=0x6FE85
+B 1
+O s_6FE86 data string legacy=0x6FE86
+A 36
+O d_6FEAA data const_u8 legacy=0x6FEAA
+B 1
+O d_6FEAB data const_u8 legacy=0x6FEAB
+B 1
+O d_6FEAC data const_u8 legacy=0x6FEAC
+B 1
+O d_6FEAD data const_u8 legacy=0x6FEAD
+B 1
+O d_6FEAE data const_u8 legacy=0x6FEAE
+B 1
+O d_6FEAF data const_u8 legacy=0x6FEAF
+B 1
+O d_6FEB0 data const_u8 legacy=0x6FEB0
+B 1
+O d_6FEB1 data const_u8 legacy=0x6FEB1
+B 1
+O d_6FEB2 data const_u8 legacy=0x6FEB2
+B 1
+O d_6FEB3 data const_u8 legacy=0x6FEB3
+B 1
+O fill_6FEB4 data fill legacy=0x6FEB4
+X 252
+O d_6FFB0 data const_u8 legacy=0x6FFB0
+B 2
+O d_6FFB2 data const_u8 legacy=0x6FFB2
+B 4
+O romchk_seed_prog data ident legacy=0x6FFB6
+A 2
+O d_6FFB8 data const_u8 legacy=0x6FFB8
+B 2
+O d_6FFBA data const_u8 legacy=0x6FFBA
+B 1
+O d_6FFBB data const_u8 legacy=0x6FFBB
+B 1
+O d_6FFBC data const_u8 legacy=0x6FFBC
+B 1
+O d_6FFBD data const_u8 legacy=0x6FFBD
+B 1
+O d_6FFBE data const_u8 legacy=0x6FFBE
+B 1
+O s_6FFBF data string legacy=0x6FFBF
+A 13
+O s_6FFCC data string legacy=0x6FFCC
+A 12
+O s_6FFD8 data string legacy=0x6FFD8
+A 12
+O s_6FFE4 data string legacy=0x6FFE4
+A 12
+O d_6FFF0 data const_u16 legacy=0x6FFF0
+W .
+O d_6FFF2 data const_u16 legacy=0x6FFF2
+W .
+O fill_6FFF4 data fill legacy=0x6FFF4
+X 12
+E

@@ -1,0 +1,25 @@
+; Structural layout for src/ms43/boot/asm/loader.asm (zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+INC boot.inc
+O 0x08000 loader_header code asm    ; 430069: 0x08000
+W .,.
+L loader_start
+I 0=!@loader_entry
+O 0x08008 loader_services code asm    ; 430069: 0x08008
+W @loader_header,0
+W LOADER_REQUEST
+W @loader_block_table+8
+L svc_make_sfr_access
+I 1=!@loader_make_sfr_access
+L svc_ssc_select
+I 1=!@loader_ssc_select
+L svc_ssc_transfer
+I 1=!@loader_ssc_transfer
+L svc_ssc_block
+I 1=!@loader_ssc_block
+O 0x080F2 loader_entry code asm    ; 430069: 0x080F2
+I*29
+I 0=![ldr_baud_reload]
+I*6
+I 1=!@boot_loader_main
+I

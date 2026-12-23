@@ -1,0 +1,216 @@
+; Structural layout for src/ms43/boot/asm/reset.asm (zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+INC boot.inc
+O 0x02D06 boot_reset code asm    ; 430069: 0x02D06
+I*2
+I 1=!#@lo:CAL_START
+I 1=!#@PROG_DATA_PAGE
+I*4
+I 1=!L_1
+I*4
+I 1=!L_2
+L L_1
+I*2
+L L_2
+I 1=!L_3
+I*2
+I 1=!L_4
+L L_3
+I*2
+L L_4
+I*12
+I 1=!L_5
+I*2
+L L_5
+I*6
+I 0=!#@hi:FLASH_START
+I 0=![@hi:FLASH_START]
+I*35
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_6
+I
+I 1=!L_7
+L L_6
+I 1=!L_6
+L L_7
+I*7
+I 1=!L_8
+I*5
+I 1=!L_8
+I 0=!@loader_start
+L L_8
+I 1=!L_9
+I
+I 1=!L_9
+L L_9
+I*7
+I 1=!L_10
+I 1=!@boot_prog_marker_state
+L L_10
+I
+I 1=!L_11
+I
+L L_11
+I*5
+I 1=![@w1:PROG_RAMTEST_1]
+I*2
+I 1=!@L_29
+L L_12
+I*2
+I 1=![@w1:PROG_RAMTEST_2]
+I*2
+I 1=!@L_29
+L L_13
+I*2
+I 1=![@w1:PROG_RAMTEST_3]
+I*2
+I 1=!@L_29
+L L_14
+I*6
+I 1=!L_29
+L L_15
+I 1=!L_16
+I
+L L_16
+I*3
+I 1=!L_17
+I
+I 1=!L_18
+L L_17
+I
+L L_18
+I*3
+L L_19
+I*2
+I 1=!L_20
+I
+L L_20
+I
+I 1=!L_28
+I*5
+L L_21
+I*2
+I 1=!L_21
+I*2
+L L_22
+I*5
+I 1=!L_22
+I*2
+L L_23
+I*4
+I 1=!L_25
+I*2
+I 1=!L_23
+I*2
+L L_24
+I*5
+I 1=!L_25
+I*2
+I 1=!L_24
+I 1=!L_19
+L L_25
+I*2
+L L_26
+I*2
+I 1=!L_28
+I*6
+L L_27
+I*2
+I 1=!L_27
+I 1=!L_26
+L L_28
+I*18
+I 1=!@boot_select
+L L_29
+I*2
+I 1=!L_30
+I*2
+I 1=!L_30
+I
+I 1=!L_31
+L L_30
+I
+L L_31
+I
+L L_32
+I*3
+I 1=!L_36
+I
+I 1=!L_32
+I
+L L_33
+I*3
+I 1=!L_36
+I
+I 1=!L_33
+I*2
+L L_34
+I*2
+I 1=!L_34
+I
+L L_35
+I*4
+I 1=!L_36
+I*5
+I 1=!L_36
+I
+I 1=!L_38
+I
+I 1=!L_35
+I 1=!L_38
+L L_36
+I*4
+L L_37
+I*2
+I 1=!L_37
+L L_38
+I
+O 0x03040 jump_far code asm    ; 430069: 0x03040
+I*3
+O 0x03046 read_far_long code asm    ; 430069: 0x03046
+I*7
+O 0x03054 boot_trap code asm    ; 430069: 0x03054
+I 1=!L_1
+I
+L boot_trap_stkov
+I 1=!L_1
+I
+L boot_trap_stkun
+I 1=!L_1
+I
+L boot_trap_classb
+I 1=!L_1
+I
+L L_1
+I*8
+L L_2
+I
+I 1=!L_2
+I

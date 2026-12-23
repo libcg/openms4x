@@ -1,0 +1,142 @@
+; Structural layout for src/ms43/asm/isr_bank_FAE0.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x61288 f_6BD82:    ; 430069: 0x6BD82
+I 1=!#i_FAE0
+I*2
+L xp1int_6BD8A
+I 1=![x_EE02]
+I 1=!xp1int_6BE72
+I
+I 1=!xp1int_6BDBC
+I 1=![x_EE00]
+I
+I 1=!xp1int_6BD8A
+I*2
+I 0=![x_E436]
+I
+I 1=!xp1int_6BDB4
+I
+I 0=![x_E438]
+I 1=!xp1int_6BD8A
+L xp1int_6BDB4
+I
+I 0=![x_E438]
+I 1=!xp1int_6BD8A
+L xp1int_6BDBC
+I
+I 0=![x_E436]
+I
+I 1=!xp1int_6BDC8
+I
+L xp1int_6BDC8
+I*4
+I 1=!#x_EE10
+I*3
+I 1=!xp1int_6BE64
+I*2
+I 1=![r0+#x_E654]
+I 1=!xp1int_6BE56
+I*3
+I 1=!xp1int_6BE08
+I
+I 0=![x_E438]
+I 0=![x_E43A]
+I
+L xp1int_6BE08
+I
+I 0=![r0+#x_E654]
+I 1=!xp1int_6BE62
+I*18
+I 1=!xp1int_6BE4E
+I*4
+L xp1int_6BE4E
+I*2
+I 1=!xp1int_6BE62
+L xp1int_6BE56
+I
+I 0=![x_E438]
+I 0=![x_E43A]
+I
+L xp1int_6BE62
+I 1=!xp1int_6BD8A
+L xp1int_6BE64
+I
+I 0=![x_E438]
+I 0=![x_E43C]
+I
+I 1=!xp1int_6BD8A
+L xp1int_6BE72
+I 1=!xp1int_6BE7E
+I 0=!b_FDF2_12 1=!b_FDEE_12
+I 0=!b_FDEE_12 1=!b_FDF0_12
+L xp1int_6BE7E
+I*2
+F 0x61388 f_6BE82:    ; 430069: 0x6BE82
+I 1=!#i_FAE0
+I*2
+L cc19int_6BE8A
+I 1=![x_EE5F]
+I 1=!cc19int_6BF66
+I
+I 1=!cc19int_6BEB6
+I 1=![x_EE00]
+I
+I 1=!cc19int_6BE8A
+I*2
+I 1=!cc19int_6BEAE
+I
+I 0=![x_E438]
+I 1=!cc19int_6BE8A
+L cc19int_6BEAE
+I
+I 0=![x_E438]
+I 1=!cc19int_6BE8A
+L cc19int_6BEB6
+I
+I 1=!cc19int_6BEBC
+I
+L cc19int_6BEBC
+I*2
+I 1=!#x_EE10
+I*5
+I 1=!cc19int_6BF58
+I*2
+I 1=![r0+#x_E654]
+I 1=!cc19int_6BF4A
+I*3
+I 1=!cc19int_6BEFC
+I
+I 0=![x_E438]
+I 0=![x_E43A]
+I
+L cc19int_6BEFC
+I
+I 0=![r0+#x_E654]
+I 1=!cc19int_6BF56
+I*18
+I 1=!cc19int_6BF42
+I*4
+L cc19int_6BF42
+I*2
+I 1=!cc19int_6BF56
+L cc19int_6BF4A
+I
+I 0=![x_E438]
+I 0=![x_E43A]
+I
+L cc19int_6BF56
+I 1=!cc19int_6BE8A
+L cc19int_6BF58
+I
+I 0=![x_E438]
+I 0=![x_E43C]
+I
+I 1=!cc19int_6BE8A
+L cc19int_6BF66
+I 1=!cc19int_6BF78
+I
+I 0=![x_E436]
+I 0=!b_FDF2_12 1=!b_FDEE_12
+I 0=!b_FDEE_12 1=!b_FDF0_12
+L cc19int_6BF78
+I*2

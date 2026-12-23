@@ -1,0 +1,62 @@
+; Structural layout for src/ms43/asm/isr_bank_F91A.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x5ABF8 f_65744:    ; 430069: 0x65744
+I 1=!#i_F91A
+I
+I 1=![ADDAT]
+I*2
+I 0=!b_FD78_12 1=!adcint_65766
+I
+I 0=!b_FD7A_0
+I
+I 0=!b_FD7A_1
+L adcint_65766
+I 0=!b_FD78_15 1=!adcint_657B4
+I 0=!b_FD78_15
+I
+I 1=!adcint_65784
+I
+I 1=!adcint_657B4
+I 0=!b_FD78_0 1=!adcint_657B4
+I
+I 1=![i_FB92]
+I 0=![i_FB92]
+I 1=!adcint_65792
+L adcint_65784
+I 0=!b_FD78_2 1=!adcint_657B4
+I
+I 1=![i_FB93]
+I 0=![i_FB93]
+L adcint_65792
+I
+I 1=!adcint_657B4
+I*7
+I 1=![ADDAT]
+I
+I 0=![r2+#x_E45E]
+I 1=!adcint_65792
+L adcint_657B4
+I 1=!#x_E51E
+I 1=![ADDAT]
+I 0=!b_FD78_13 1=!adcint_657E4
+I 1=![x_E56E]
+I*5
+I 0=![x_E56E]
+I 0=!b_FD78_13
+I 0=!b_FD78_15
+I 1=![r0+#d_6E67A]
+I 1=!adcint_657F6
+L adcint_657E4
+I 1=![i_FBD7]
+I 1=!adcint_657EE
+I 0=!b_FD78_12
+I 1=!adcint_65800
+L adcint_657EE
+I 1=![r0+#d_6E669]
+I 0=![i_FBD7]
+L adcint_657F6
+I
+I 0=![ADCON]
+I 0=!b_FD78_12
+L adcint_65800
+I*2
