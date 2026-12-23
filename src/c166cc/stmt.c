@@ -1136,7 +1136,7 @@ void g_stmt(Gen *g, Node *s) {
         char *w[8];
         int nw, i;
         char buf[64], *text = s->pragma ? s->pragma : "";
-        for (i = 0; text[i]; i++) buf[i] = text[i];
+        for (i = 0; i < (int)(sizeof buf - 1) && text[i]; i++) buf[i] = text[i];
         buf[i] = 0;
         nw = 0;
         {

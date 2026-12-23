@@ -17,9 +17,7 @@ extern char *sym_cpp_include(void);
 extern void sym_root_of(const char *dir, char *root, size_t cap);
 
 static int sw_version(void) {
-    const char *e = getenv("SW_VERSION");
-    if (!e || !e[0]) return 430069;
-    return atoi(e);
+    return F.SW_VERSION ? F.SW_VERSION : 430069;
 }
 
 static char *read_pipe(const char *cmd) {
@@ -363,7 +361,11 @@ FileResult cc_compile_file(const char *path, const char *only) {
                     int k;
                     for (k = 2; k < nw; k++) set_add(&isr_calls, w[k]);
                 } else if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0) {
-                    DPP[atoi(w[2])] = (int)strtol(w[3], NULL, 16);
+                    char *ep = NULL;
+                    long idx = strtol(w[2], &ep, 10);
+                    if (!w[2][0] || *ep || idx < 0 || idx > 3)
+                        cc_raise("invalid DPP index '%s' in #pragma c166cc dpp (expected 0..3)", w[2]);
+                    DPP[idx] = (int)strtol(w[3], NULL, 16);
                 } else if (nw >= 3 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "asmpro") == 0) {
                     /* ASMPRO (support): '#pragma c166cc asmpro INSN [; INSN...]' gives the following functions a
                        hand-written register-save prologue; '#pragma c166cc asmpro off' ends it */
@@ -825,8 +827,13 @@ int cc_data_file(const char *path, FILE *out) {
             if (nk(ext, NK_Pragma)) {
                 char *w[16];
                 int nw = split_words(ext->pragma ? ext->pragma : "", w, 16);
-                if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0)
-                    DPP[atoi(w[2])] = (int)strtol(w[3], NULL, 16);
+                if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0) {
+                    char *ep = NULL;
+                    long idx = strtol(w[2], &ep, 10);
+                    if (!w[2][0] || *ep || idx < 0 || idx > 3)
+                        cc_raise("invalid DPP index '%s' in #pragma c166cc dpp (expected 0..3)", w[2]);
+                    DPP[idx] = (int)strtol(w[3], NULL, 16);
+                }
                 continue;
             }
             if (!nk(ext, NK_Decl)) continue;

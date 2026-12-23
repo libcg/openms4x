@@ -77,6 +77,7 @@ static char *read_all(const char *path) {
 
 static int place(const char *name, int off, const unsigned char *data, int len) {
     int i;
+    if (emit_units) return 1;
     if (len < 0 || off < 0 || (long)off + len > CODE_END) {
         fprintf(stderr, "ERROR %s: %d bytes at 0x%05X fall outside the code region\n", name, len, off);
         nerr++;
@@ -788,15 +789,13 @@ static void compile_c(const char *dir, int ver) {
 static void compile_asm(const char *dir, int ver) {
     char sub[1024];
     snprintf(sub, sizeof sub, "%s/asm", dir);
-    compile_asm_in(dir, sub, ver, 0);
+    compile_asm_in(dir, sub, ver, emit_units);
     snprintf(sub, sizeof sub, "%s/boot/asm", dir);
     compile_asm_in(dir, sub, ver, 1);
 }
 
 static int ver_now(void) {
-    const char *ev = getenv("SW_VERSION");
-    if (!ev || !ev[0]) return 430069;
-    return atoi(ev);
+    return F.SW_VERSION ? F.SW_VERSION : 430069;
 }
 
 static void build_reset(void) {

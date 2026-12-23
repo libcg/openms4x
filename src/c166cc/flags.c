@@ -1,9 +1,15 @@
 #include "flags.h"
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 Flags F;
 static int env_on(const char *n, int def) {
     const char *v = getenv(n);
-    return v ? v[0]=='1' && v[1]==0 : def;
+    if (!v) return def;
+    if (v[0] == '1' && v[1] == 0) return 1;
+    if (v[0] == '0' && v[1] == 0) return 0;
+    fprintf(stderr, "c166cc: invalid boolean switch %s=%s (expected 0 or 1)\n", n, v);
+    exit(2);
 }
 static int env_int(const char *n, int def) {
     const char *v = getenv(n);
@@ -647,7 +653,16 @@ void flags_load(void) {
     F.LTRARG = env_on("C166CC_LTRARG", 1);
     F.PSTOREMEM = env_on("C166CC_PSTOREMEM", 1);
     F.V37_LOOSE = env_on("V37_LOOSE", 0);
-    { const char *v = getenv("SW_VERSION"); F.SW_VERSION = v ? atoi(v) : 430069; }
+    {
+        const char *v = getenv("SW_VERSION");
+        if (!v) F.SW_VERSION = 430069;
+        else if (strcmp(v, "430069") == 0) F.SW_VERSION = 430069;
+        else if (strcmp(v, "430037") == 0) F.SW_VERSION = 430037;
+        else {
+            fprintf(stderr, "c166cc: invalid SW_VERSION=%s (expected 430069 or 430037)\n", v);
+            exit(2);
+        }
+    }
     F.CHAINBK = env_on("C166CC_CHAINBK", 1);
     F.BYTE8SR = env_on("C166CC_BYTE8SR", 1);
     F.LIRAMK = env_on("C166CC_LIRAMK", 1);

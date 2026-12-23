@@ -283,6 +283,8 @@ void cc_vmap_load(int ver) {
     maps_reset();
     on = 0;
     if (ver == 430069) return;
+    if (ver != 430037)
+        cc_raise("unsupported SW_VERSION %d (expected 430069 or 430037)", ver);
     load_one("link/v37-addrs.json", 0, 1);
     load_one("link/v37-derived.json", 1, 0);
     on = 1;
@@ -336,6 +338,8 @@ int cc_vmap_swtab_to(int toff) {
     if (!map_has(&imm_m, key))
         cc_raise("NoCounterpart: jump table %05X has no learned counterpart", toff);
     n = map_int(&imm_m, key, 0);
+    if (n < 0 || (n >> 14) > 3)
+        cc_raise("NoCounterpart: jump table %05X maps to out-of-range near address 0x%X", toff, n);
     return ((DPP[n >> 14] << 14) | (n & 0x3FFF)) - 0x80000;
 }
 

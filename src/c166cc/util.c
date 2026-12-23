@@ -428,6 +428,8 @@ static int parse_int_lit(const char *s, int *out) {
         v = strtol(buf + 2, &end, 2);
     else if (buf[0] == '0' && (buf[1] == 'o' || buf[1] == 'O'))
         v = strtol(buf + 2, &end, 8);
+    else if (buf[0] == '0' && buf[1] != 0)
+        v = strtol(buf, &end, 8);
     else
         v = strtol(buf, &end, 10);
     if (!end || *end) return 0;

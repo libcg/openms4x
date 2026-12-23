@@ -12,6 +12,7 @@ int main(int argc, char **argv) {
     const char *path = NULL, *only = NULL;
     FileResult fr;
     int i, a;
+    flags_load();
     if (argc >= 3 && strcmp(argv[1], "--image") == 0)
         return cc_build_image(argv[2], argc >= 4 ? argv[3] : "src/ms43");
     if (argc >= 2 && strcmp(argv[1], "--units") == 0)

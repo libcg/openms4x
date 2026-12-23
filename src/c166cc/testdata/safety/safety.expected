@@ -1,0 +1,3 @@
+mov r4, #8
+mov [0xE424], r4
+rets
