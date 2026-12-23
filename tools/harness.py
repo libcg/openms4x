@@ -82,18 +82,31 @@ if __name__ == '__main__':
         import ms43_funcs
         fun = ms43_funcs.functions_of(img)
     rows = run(only, img, fun)
-    nm = nd = ntry = 0
+    ERR_STATES = ('ABSENT', 'UNGUARDED', 'ERROR', 'CCERR', 'ASMERR', 'FILEERR')
+    nm = nd = ntry = nerr = 0
+    seen = set()
     for f, n, st, m, t, why in rows:
         print('%-18s %-24s %-10s %5d  %s' % (f, n, st, t, why))
-        if st in ('ABSENT', 'UNGUARDED', 'ERROR', 'CCERR', 'ASMERR'):
+        if st in ERR_STATES:
+            nerr += 1
             continue
+        seen.add(n)
         ntry += 1
         if st == 'MATCH':
             nm += 1
         else:
             nd += 1
-    print('digests: %d / %d source functions match link/hashes.json; %d differ' % (nm, ntry, nd))
-    rc = 0 if nd == 0 else 1
+    digest = H.of(VER).get('functions') or {}
+    missing = sorted(set(digest.keys()) - seen) if only is None else []
+    extra = ''
+    if nerr:
+        extra += '; %d errors' % nerr
+    if missing:
+        extra += '; %d published digests missing' % len(missing)
+        sys.stderr.write('ERROR: %d published digest(s) in link/hashes.json were not seen: %s%s\n' % (
+            len(missing), ', '.join(missing[:10]), ' ...' if len(missing) > 10 else ''))
+    print('digests: %d / %d source functions match link/hashes.json; %d differ%s' % (nm, ntry, nd, extra))
+    rc = 0 if (nd == 0 and nerr == 0 and not missing) else 1
     if fun is not None:
         PROG_BYTES = sum(v['end'] - v['start'] for v in fun.values() if v['start'] >= 0x10000)
         nprog = sum(1 for v in fun.values() if v['start'] >= 0x10000)
