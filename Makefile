@@ -47,7 +47,7 @@ harness: c166cc extract
 clean:
 	$(MAKE) -C src/c166cc clean
 	rm -f images/ms43_*.bin
-	rm -rf link/out link/cache link/snap link/snap430037
+	rm -rf link/out link/cache link/snap link/snap430037 link/snap*.tmp
 
 distclean: clean
 	rm -rf src/ms43/generated src/ms43/asm src/ms43/boot/asm src/ms43/data

@@ -81,10 +81,13 @@ Add `SW_VERSION=430037` to build 430037.
 
 ### Reference SHA-256 hashes
 
-| Version | Local dump | `stock_zerocal` (code area + zeroed calibration) |
-|---|---|---|
-| MS430069 | `roms/MS430069.bin` | `285292054962b98d0680c9a5e9c9d81d559ee1b3953fd11a7227a5c23343b92a` |
-| MS430037 | `roms/MS430037.bin` | `8114070ac015e1ff5680af702e4b1ee556252c9d6fb35dcdcfd233ca7d98d8d6` |
+`make` builds the source-only image (`MS43_DATA=0`, leaving per-ECU and `src/ms43/data/` regions erased as `0xFF`) and checks `images/ms43_<ver>_zerocal.bin` against `source_zerocal`.
+`make link` includes local `src/ms43/data/` when present and checks against `stock_zerocal` (reaching `stock_zerocal` also requires a local `src/ms43/data/boot_ecu.ds` for the per-ECU area `0x03C40-0x03FD9`, which `make carve` intentionally does not generate).
+
+| Version | Local dump | `source_zerocal` (`make`) | `stock_zerocal` (`make link` with local data) |
+|---|---|---|---|
+| MS430069 | `roms/MS430069.bin` | `a94b9b23e98a5605ac44554e1bd11f3ab33d0222c0b98845598ca64e3b08a53d` | `285292054962b98d0680c9a5e9c9d81d559ee1b3953fd11a7227a5c23343b92a` |
+| MS430037 | `roms/MS430037.bin` | `170a9025f3d5a582e4860dcb926b3740b798d32d163b216b6caaabcc66be456d` | `8114070ac015e1ff5680af702e4b1ee556252c9d6fb35dcdcfd233ca7d98d8d6` |
 
 ## Not included
 
