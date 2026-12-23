@@ -91,20 +91,23 @@ def cal_crc16(img, L, cal_hdr=None):
     return u16(img, c['addr']), crc16_arc_seeded(data, seed), rs, notes
 
 
-def cal_monitor_sum(img, L, ranges_src=None):
+def cal_monitor_sum(img, L, ranges_src=None, use_layout_only=False):
     """Return (stored, computed, ranges, notes). Ranges + seed come from the CODE-region table in
     `ranges_src` (default: img itself; the merge tool passes the built image because the donor 64 KB
     file has no code region). Falls back to the layout when the table is not plausible."""
     m = L['cal_monitor_sum']
-    src = ranges_src if ranges_src is not None else img
     notes = []
-    rs = [tuple(struct.unpack_from('<II', src, m['ranges_addr'] + 8 * i)) for i in range(m['range_count'])]
-    seed = u32(src, m['seed_addr'])
     exp = [tuple(x) for x in m['expected_ranges']]
-    if rs != exp or seed != 0xA5A5A5A5:
-        notes.append('code-region monitor table (ranges %s, seed 0x%08X) does not match the layout; using the layout'
-                     % ([(hex(a), hex(b)) for a, b in rs], seed))
+    if use_layout_only:
         rs, seed = exp, 0xA5A5A5A5
+    else:
+        src = ranges_src if ranges_src is not None else img
+        rs = [tuple(struct.unpack_from('<II', src, m['ranges_addr'] + 8 * i)) for i in range(m['range_count'])]
+        seed = u32(src, m['seed_addr'])
+        if rs != exp or seed != 0xA5A5A5A5:
+            notes.append('code-region monitor table (ranges %s, seed 0x%08X) does not match the layout; using the layout'
+                         % ([(hex(a), hex(b)) for a, b in rs], seed))
+            rs, seed = exp, 0xA5A5A5A5
     t = seed
     for s, e in rs:
         t += sum(struct.unpack_from('<%dH' % ((e - s) // 2), img, s))
@@ -164,7 +167,7 @@ def donor_tail_changed(cal64, L):
     return [i + L['tail_sector']['start'] for i in range(len(t)) if t[i] != base[i]]
 
 
-def merge(base, cal64, L, *, fix_checksums=False, copy_tail=False, force=False):
+def merge(base, cal64, L, *, fix_checksums=False, copy_tail=False, force=False, check_only=False):
     """Merge the donor cal window into `base` (a 512 KB zero-cal image). Returns (image, report dict)."""
     if len(base) != IMG_SIZE:
         raise CalError('base image must be 512 KB')
@@ -178,7 +181,7 @@ def merge(base, cal64, L, *, fix_checksums=False, copy_tail=False, force=False):
             rep['errors'] += errs
             return None, rep
     cs, ce = L['cal_region']['start'], L['cal_region']['end']
-    if any(base[cs:ce + 1]):
+    if not check_only and any(base[cs:ce + 1]):
         rep['warnings'].append('base cal region (0x%X-0x%X) is not zeroed; it is overwritten by the donor' % (cs, ce))
     out = bytearray(base)
     out[cs:ce + 1] = cal64[:ce + 1 - CAL_BASE]
@@ -196,7 +199,7 @@ def merge(base, cal64, L, *, fix_checksums=False, copy_tail=False, force=False):
     st, cm, rs, notes = cal_crc16(out, L)
     rep['warnings'] += notes
     rep['info']['crc16'] = {'stored': st, 'computed': cm, 'ranges': [(hex(a), hex(b)) for a, b in rs]}
-    mst, mcm, mrs, mnotes = cal_monitor_sum(out, L, ranges_src=base if _table_ok(base, L) else None)
+    mst, mcm, mrs, mnotes = cal_monitor_sum(out, L, ranges_src=base if _table_ok(base, L) else None, use_layout_only=check_only)
     rep['warnings'] += mnotes
     rep['info']['monitor_sum'] = {'stored': mst, 'computed': mcm, 'ranges': [(hex(a), hex(b)) for a, b in mrs]}
     sw = L['cal_monitor_sum']['disable_switch']
@@ -231,3 +234,18 @@ def _table_ok(base, L):
     except struct.error:
         return False
     return rs == exp and u32(base, m['seed_addr']) == 0xA5A5A5A5
+
+
+def detect_base_version(base):
+    """Detect SW_VERSION (430069 or 430037) from a 512 KB base image's code-region monitor table."""
+    if len(base) != IMG_SIZE:
+        return None
+    matches = []
+    for v in (430069, 430037):
+        try:
+            L = load_layout(v)
+        except CalError:
+            continue
+        if _table_ok(base, L):
+            matches.append(v)
+    return matches[0] if len(matches) == 1 else None

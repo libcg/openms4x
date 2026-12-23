@@ -35,25 +35,39 @@ def main(argv=None):
     ap.add_argument('--strict', action='store_true', help='exit 1 when there are warnings')
     ap.add_argument('-q', '--quiet', action='store_true')
     a = ap.parse_args(argv)
-    ver = a.version
-    if ver is None:
-        ver = 430069
-        if a.base:
-            for v in (430037, 430069):
-                if str(v) in os.path.basename(a.base):
-                    ver = v
+    if not a.check_only:
+        if not a.base:
+            ap.error('--base is required unless --check-only')
+        if not a.out:
+            ap.error('-o/--out is required unless --check-only')
     try:
+        has_base = bool(a.base)
+        base = open(a.base, 'rb').read() if has_base else (b'\x00' * C.IMG_SIZE)
+        detected = C.detect_base_version(base) if has_base else None
+        ver = a.version
+        if ver is None:
+            if detected is not None:
+                ver = detected
+            elif os.environ.get('SW_VERSION'):
+                try:
+                    ver = int(os.environ['SW_VERSION'])
+                except ValueError:
+                    raise C.CalError('invalid SW_VERSION environment variable: %r' % os.environ['SW_VERSION'])
+            else:
+                ver = 430069
+                if a.base:
+                    for v in (430037, 430069):
+                        if str(v) in os.path.basename(a.base):
+                            ver = v
+        elif detected is not None and detected != ver and not a.force:
+            raise C.CalError('base image %s is SW_VERSION %d but --version %d was requested (use --force to override)' % (
+                a.base, detected, ver))
         L = C.load_layout(ver)
         data = open(a.donor, 'rb').read()
         kind, cal64 = C.donor_to_cal64(data)
         print('donor: %s (%d bytes) -> %s, maps onto flash 0x70000-0x7FFFF  sha256 %s' % (a.donor, len(data), kind, C.sha256(data)[:16]))
-        if a.check_only or not a.base:
-            base = b'\x00' * C.CAL_BASE + b'\xff' * (C.IMG_SIZE - C.CAL_BASE)
-            if not a.check_only:
-                ap.error('--base is required unless --check-only')
-        else:
-            base = open(a.base, 'rb').read()
-        out, rep = C.merge(base, cal64, L, fix_checksums=a.fix_checksums, copy_tail=a.copy_tail, force=a.force)
+        out, rep = C.merge(base, cal64, L, fix_checksums=a.fix_checksums, copy_tail=a.copy_tail, force=a.force,
+                           check_only=(a.check_only and not has_base))
     except (C.CalError, OSError) as e:
         print('ERROR:', e, file=sys.stderr); return 2
     if kind == 'full-512K' and a.base and not a.check_only and not rep['errors']:
