@@ -1,0 +1,51 @@
+/* MS43 (430069 / 430037) reconstruction: common types, macros, and version-selection helpers.
+   Unnamed globals use <prefix>_<HEX> (430069 RAM physical or flash file offset) and bit flags use
+   b_<WORD>_<bit>; named globals bind their 430069 address via `430069: 0x...` address comments in globals.h.
+   `bit` is the TASKING _bit type (returned in PSW.6 / USR0). */
+typedef unsigned char uint8;
+typedef signed char sint8;
+typedef unsigned int uint16;
+typedef signed int sint16;
+typedef unsigned long uint32;
+typedef signed long sint32;
+/* target types of _far pointers : "const far_uint16 *p" is a "const uint16 _far *p" */
+typedef unsigned char far_uint8;
+typedef signed char far_sint8;
+typedef unsigned int far_uint16;
+typedef signed int far_sint16;
+typedef unsigned long far_uint32;
+/* target types of _huge pointers: 24-bit linear address, accessed with EXTS */
+typedef unsigned char huge_uint8;
+typedef unsigned int huge_uint16;
+/* i_FD9C bits 0-5 as a 6-bit field */
+struct fd9c { uint16 lo6 : 6; uint16 : 10; };
+/* One tree, two programs.  The build passes -DSW_VERSION=430069 (default) or 430037 (the 430037 reference image).
+   Real differences are guarded with #if SW_VERSION == ...; a literal that differs between the programs (EEPROM
+   address, calibration far pointer, flag mask, ...) is written VSEL(<430069 value>, <430037 value>). */
+#ifndef SW_VERSION
+#define SW_VERSION 430069
+#endif
+#if SW_VERSION == 430037
+#define VSEL(v69, v37) (v37)
+#else
+#define VSEL(v69, v37) (v69)
+#endif
+/* byte halves of a word variable (little-endian: byte 1 is the high byte) */
+#define LO_BYTE(w)  (((uint8 *)&(w))[0])
+#define HI_BYTE(w)  (((uint8 *)&(w))[1])
+#define BYTE(v, n)  (((uint8 *)&(v))[n])   /* byte n of a word or long, low byte first */
+/* byte-half masks of a word (for _bfld and masks) */
+#define MASK_LO8    0x00FF
+#define MASK_HI8    0xFF00
+/* common limits (saturation / "no value" markers) */
+#define S16_MAX 0x7FFF
+#define S16_MIN 0x8000
+#define U16_MAX 0xFFFF
+#define U8_MAX  0xFF
+#define S8_MAX  0x7F
+/* offset-binary encodings: the stored value is the signed value + OFS16_ZERO (OFS8_ZERO for bytes) */
+#define OFS16_ZERO  0x8000
+#define OFS8_ZERO   0x80
+/* a word whose high or low byte is also read on its own (bank records, v_40C2A) */
+union w16b { uint16 w; struct { uint8 lo, hi; } b; };
+#include "views.h"
