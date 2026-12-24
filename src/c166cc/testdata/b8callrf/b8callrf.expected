@@ -3,7 +3,8 @@ calls 0x0D:0x029A
 movbz r4, rl4
 movbz r5, [0x0B09]
 sub r5, r4
-movbz r4, [0x0B53]
+movb rl4, [0x0B53]
+movbz r4, rl4
 mul r5, r4
 mov r5, [0xFE0E]
 shr r5, #8

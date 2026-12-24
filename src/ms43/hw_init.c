@@ -1620,7 +1620,6 @@ void hw_digital_inputs_debounce(void) /* 430069: 0x5F3E8 */
     uint8 d4, d8;
     d3 = (P3_FFC4 ^ i_FDD6 ^ 0x1000) & 0x1822;
     d4 = (uint8)(uint16)(((uint8)((sint16)i_FDD8 >> 8) ^ P4_FFC8 ^ 0x0030) & 0x0030);
-    #pragma c166cc bytezext
     d8 = (uint8)(uint16)(((uint8)i_FDDA ^ P8_FFD4) & 0x0040);
     t = T1_FE52;
     do {
@@ -1630,7 +1629,6 @@ void hw_digital_inputs_debounce(void) /* 430069: 0x5F3E8 */
     if (d4 != 0)
         i_FDD8 = ((((uint8)((sint16)i_FDD8 >> 8) ^ P4_FFC8 ^ 0x0030) & d4 & 0x0030) << 8) ^ i_FDD8;
     if (d8 != 0) {
-        #pragma c166cc bytezext
         i_FDDA = (((uint8)i_FDDA ^ P8_FFD4) & d8 & 0x0040) ^ i_FDDA;
     }
     if ((x_E552 & 0x03FF) > 0x0332)

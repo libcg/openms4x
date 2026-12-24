@@ -24,7 +24,8 @@ calls 0x0A:0x0000
 movbz r4, rl4
 movbz r5, [0x0B08]
 sub r5, r4
-movbz r4, [0x0B53]
+movb rl4, [0x0B53]
+movbz r4, rl4
 mul r5, r4
 mov r5, [0xFE0E]
 shr r5, #8
@@ -46,7 +47,8 @@ xor r4, [0xFFD4]
 and r4, #0x0040
 xor r4, [0xFDDA]
 mov [0xFDDA], r4
-movbz r5, [0xFDDA]
+movb rl5, [0xFDDA]
+movbz r5, rl5
 xor r5, [0xFFD4]
 and r5, #0x0040
 xor r5, [0xFDDA]

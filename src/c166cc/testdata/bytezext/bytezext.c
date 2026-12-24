@@ -11,12 +11,10 @@ uint8 f_20100(uint8 a, uint16 b, uint8 c);
 #define TB_A 0x4A0A
 #define TB_B 0x4A20
 void f_10000(void) {
-#pragma c166cc bytezext
 	v_40215 = f_20100(f_20000(TB_A), (uint16)(uint8)(c_70B09 - ((uint16)((c_70B09 - f_20000(TB_B)) * c_70B53) >> 8)), v_40208);
 	v_40213 = f_20100(f_20000(TB_A), (uint16)(uint8)(c_70B08 - ((uint16)((c_70B08 - f_20000(TB_B)) * c_70B53) >> 8)), v_40208);
 }
 void f_10100(void) {
-#pragma c166cc bytezext
 	i_FDDA = (((uint8)i_FDDA ^ P8_FFD4) & 0x0040) ^ i_FDDA;
 	i_FDDA = (((uint8)i_FDDA ^ P8_FFD4) & 0x0040) ^ i_FDDA;
 }

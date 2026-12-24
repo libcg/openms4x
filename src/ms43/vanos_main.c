@@ -539,9 +539,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         v_40215 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3B), tab_map_u8(TB_f32C92_M3A), v_40209);
                         v_40213 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3D), tab_map_u8(TB_f32C92_M3C), v_40208);
                     } else {
-                        #pragma c166cc bytezext
                         v_40215 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3B), (uint16)(uint8)(c_70B09 - ((uint16)((c_70B09 - tab_map_u8(TB_f32C92_M3A)) * c_70B53) >> 8)), v_40209);
-                        #pragma c166cc bytezext
                         v_40213 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3D), (uint16)(uint8)(c_70B08 - ((uint16)((c_70B08 - tab_map_u8(TB_f32C92_M3C)) * c_70B53) >> 8)), v_40208);
                     }
                     if (b_FD52_13) {

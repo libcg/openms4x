@@ -217,38 +217,33 @@ static void scoped_markers(Lines *L) {
                 }
             }
         }
-        if (!strcmp(t, "; BYTEZEXT")) {
-            int k;
-            lines_del(L, i);
-            if (F.BYTEZEXT) {
-                for (k = i; k + 1 < L->n && k < i + 12; k++) {
-                    char b[512], c[512];
-                    int dd = -1, e1 = 0, d2 = -1, ss = -1, e2 = 0;
-                    strip_copy(L->s[k], b, sizeof b);
-                    strip_copy(L->s[k + 1], c, sizeof c);
-                    if (!strcmp(b, "; BYTEZEXT")) break;
-                    int hit = 0;
-                    sscanf(b, "movbz r%d, [0x%*x]%n", &dd, &e1);
-                    if (dd >= 0 && dd < 8 && e1 > 0 && b[e1] == 0) {
-                        sscanf(c, "mul r%d, r%d%n", &d2, &ss, &e2);
-                        if (e2 > 0 && c[e2] == 0 && ss == dd) hit = 1;
-                        else {
-                            e2 = 0; d2 = -1;
-                            sscanf(c, "xor r%d, [0x%*x]%n", &d2, &e2);
-                            if (e2 > 0 && c[e2] == 0 && d2 == dd) hit = 1;
-                        }
-                    }
-                    if (hit) {
-                        char *mem = strchr(b, '[');
-                        lines_ins(L, k, sdupf("    movb rl%d, %s", dd, mem));
-                        free(L->s[k + 1]);
-                        L->s[k + 1] = sdupf("    movbz r%d, rl%d", dd, dd);
-                        break;
-                    }
+        if (F.BYTEZEXT && i + 1 < L->n) {
+            char c[512];
+            int dd = -1, e1 = 0, d2 = -1, ss = -1, e2 = 0, hit = 0;
+            sscanf(t, "movbz r%d, [0x%*x]%n", &dd, &e1);
+            if (dd >= 0 && dd < 8 && e1 > 0 && t[e1] == 0) {
+                strip_copy(L->s[i + 1], c, sizeof c);
+                sscanf(c, "mul r%d, r%d%n", &d2, &ss, &e2);
+                if (e2 > 0 && c[e2] == 0 && ss == dd && d2 >= 0 && d2 < 8 && i >= 1) {
+                    char p[512];
+                    int pd = -1, ps = -1, ep = 0;
+                    strip_copy(L->s[i - 1], p, sizeof p);
+                    sscanf(p, "sub r%d, r%d%n", &pd, &ps, &ep);
+                    if (ep > 0 && p[ep] == 0 && pd == d2 && ps == dd) hit = 1;
+                } else {
+                    e2 = 0; d2 = -1;
+                    sscanf(c, "xor r%d, [0x%*x]%n", &d2, &e2);
+                    if (e2 > 0 && c[e2] == 0 && d2 == dd) hit = 1;
                 }
             }
-            i--;
-            continue;
+            if (hit) {
+                char *mem = strchr(t, '[');
+                lines_ins(L, i, sdupf("    movb rl%d, %s", dd, mem));
+                free(L->s[i + 1]);
+                L->s[i + 1] = sdupf("    movbz r%d, rl%d", dd, dd);
+                i++;
+                continue;
+            }
         }
     }
 }
