@@ -900,9 +900,6 @@ void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
                         v_4074E[cyl_idx_misfire] = x_u16_E37C;
 
                     tab_axis_x_u16(TB_215D2_AX, x_E0E4);
-#if SW_VERSION != 430037
-                    #pragma c166cc ifreload
-#endif
                     if (tab_curve_u8(TB_215D2_C4) < x_E33B
                         && tab_curve_u8(TB_215D2_C2) > x_E33B
                         && v_40719 < c_70B58)
@@ -986,9 +983,6 @@ void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
                         v_4074E[cyl_idx_misfire] = x_u16_E37C;
 
                     tab_axis_x_u16(TB_215D2_AX, x_E0E4);
-#if SW_VERSION != 430037
-                    #pragma c166cc ifreload
-#endif
                     if (tab_curve_u8(TB_215D2_C4) < x_E33B
                         && tab_curve_u8(TB_215D2_C2) > x_E33B
                         && v_40719 < c_70B58)

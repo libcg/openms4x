@@ -1158,7 +1158,6 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
     if ((c_70E00 != 0 && flag_clutch_pressed && (opst_overrun || opst_puc)) ||
         ((sint16)v_41004 >= 0 && x_E34C >= v_40FF6)) {
 #else
-    #pragma c166cc ifreload
     if ((sint16)v_41004 >= 0 && x_E34C >= v_40FF6) {
 #endif
         v_40FF6 = x_E34C;

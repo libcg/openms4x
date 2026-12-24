@@ -324,7 +324,6 @@ struct Gen {
     int has_div_k, div_k_r, div_k_v, div_k_stmt;
     int stmt_no;
     int lastv_on[16]; int lastv_addr[16];
-    int ifreload_next;
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
     int noepi;         /* NOEPI scoped pragma: omit unreachable epilogue after trailing unconditional jump */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */

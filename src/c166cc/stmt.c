@@ -602,18 +602,20 @@ static void s_if(Gen *g, Node *s) {
     }
     g_cond(g, s->cond, lf, 0, NULL);
     if (g->lbrclr && F.LBRCLR) { g->lbrclr = 0; cache_clear(g); }
-    /* IFRELOAD (scoped pragma, next if only): after an if whose last condition term compares two plain
-     * variables with <, >, <= or >=, the left operand is forgotten, so the body reads it again */
-    if (g->ifreload_next) {
+    /* IFRELOAD: after a compound && if whose last term compares two plain variables with <, >, <= or >=,
+     * and either the right operand is volatile or the body is a nested if, the left operand is forgotten */
+    if (F.IFRELOAD && nk(s->cond, NK_BinaryOp) && s->cond->op && !strcmp(s->cond->op, "&&")) {
         Node *cc_ = s->cond;
-        g->ifreload_next = 0;
         while (nk(cc_, NK_BinaryOp) && cc_->op && (!strcmp(cc_->op, "&&") || !strcmp(cc_->op, "||"))) cc_ = cc_->right;
         if (nk(cc_, NK_BinaryOp) && cc_->op && (!strcmp(cc_->op, "<") || !strcmp(cc_->op, ">") || !strcmp(cc_->op, "<=") || !strcmp(cc_->op, ">=")) && nk(cc_->right, NK_ID) && nk(cc_->left, NK_ID)) {
-            int rr;
-            for (rr = 0; rr < 16; rr++) {
-                Cache *c_ = cache_get(g, rr);
-                if (c_ && strcmp(c_->kind, "var") == 0 && !c_->key_int && !strcmp(c_->name, cc_->left->name))
-                    cache_del(g, rr);
+            Var *rv_ = g_lookup(g, cc_->right->name);
+            if ((rv_ && rv_->ty && rv_->ty->is_vol) || nk(s->iftrue, NK_If)) {
+                int rr;
+                for (rr = 0; rr < 16; rr++) {
+                    Cache *c_ = cache_get(g, rr);
+                    if (c_ && strcmp(c_->kind, "var") == 0 && !c_->key_int && !strcmp(c_->name, cc_->left->name))
+                        cache_del(g, rr);
+                }
             }
         }
     }
@@ -1167,8 +1169,6 @@ void g_stmt(Gen *g, Node *s) {
         /* IDXCOPY / BYTEZEXT (support): scoped markers consumed by the peephole */
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "bytezext"))
             g_out_raw(g, "; BYTEZEXT");
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "ifreload"))
-            g->ifreload_next = F.IFRELOAD;
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "rvstore"))
             g->rvstore = F.RVSTORE && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noepi"))

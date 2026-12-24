@@ -12,9 +12,6 @@ void f_20008(void)
 #else
     v_40FF6 = f_51210(x_E34C, -v_41002);
 #endif
-#if SW_VERSION == 430037
-#pragma c166cc ifreload
-#endif
     if ((sint16)v_41004 >= 0 && x_E34C >= v_40FF6) {
         v_40FF6 = x_E34C;
         v_41002 = 0;
