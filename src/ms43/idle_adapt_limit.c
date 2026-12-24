@@ -5,8 +5,6 @@
 #include "globals.h"
 #include "protos.h"
 
-extern uint16 c_isapwm_accin_max_ad_is, c_isapwm_ad_max_is, c_isapwm_accin_min_ad_is, c_isapwm_min_ad_is;
-extern uint8 c_tco_accin_ad_min_is, c_tco_ad_min_is;
 
 extern sint16 add_s16_sat(uint16 a, uint16 b);
 extern sint16 isa_tco_cor(uint16 a, uint16 b, uint16 c, uint8 d);

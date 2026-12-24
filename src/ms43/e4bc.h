@@ -5,13 +5,11 @@
 #include "globals.h"
 #include "calobj.h"
 
-extern bit b_FDB2_2;
 extern const uint8 c_tco_min_ign_mpl_st; /* 430069: 0x70D03 */
 extern const uint8 c_tco_max_ign_mpl_st; /* 430069: 0x70CF3 */
 extern const uint8 c_tco_min_ign_mpl_is; /* 430069: 0x70D02 */
 extern const uint8 c_tco_max_ign_mpl_is; /* 430069: 0x70CF2 */
 extern const uint8 c_n_max_ign_mpl;      /* 430069: 0x70C05 */
-extern uint8 tco;
 
 #define E4BC_FULL        0xFF
 

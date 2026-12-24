@@ -37,7 +37,7 @@ extern const uint8 c_lshpwm_min_diag;   /* 430069: 0x70BC3 */
 extern const uint8 c_nr_r_fac_max;      /* 430069: 0x70C30 */
 extern const uint8 c_r_fac_max;         /* 430069: 0x70C4B */
 extern const uint8 c_sum_r_ls_mes_diag; /* 430069: 0x70C69 */
-extern uint16 x_u16_E37C, i_FD94;
+extern uint16 x_u16_E37C;
 
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern uint16 limit_s16_signed(sint16 a, uint16 b);

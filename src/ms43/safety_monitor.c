@@ -3,9 +3,7 @@
 #include "globals.h"
 
 #include "protos.h"
-extern bit b_FD7E_13;
 extern bit b_FD80_0;
-extern bit b_FDDA_6;
 
 typedef union {
     uint16 w;

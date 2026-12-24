@@ -93,8 +93,7 @@ extern struct ch v_ch_40C6A, v_ch_40DD8;
 extern struct ch * v_40C68;
 extern uint16 x_E38C, v_u16_4074E;
 extern uint32 scratch_u32;
-extern uint8 v_u8_400E0, v_400EC, v_40A85[], v_40BF3[];
-extern volatile uint16 s_FE30, s_FE32;
+extern uint8 v_u8_400E0, v_400EC;
 
 extern uint8 add_u8_sat(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);

@@ -707,10 +707,9 @@ void sys_io_diag_init(void) /* 430069: 0x5E772; name inferred */
    USR0 tests, the same flag and trace-ring code and the same watchdog division. 037 does not copy c_70B2B /
    c_70C2D / c_70C2C and does not call fmon_crank_flag_sync / ee_cal_cb5_latch. The ecu_diag_mode_flags test is a byte AND, spelled with the
    (uint8) cast as in diag_timers_floor_if_ok. */
-extern uint8 c_70D8F, c_70D90, c_70D8B, c_70B2B, c_70C2D, c_70C2C;
 extern uint16 x_E7F0, x_E7F2;
 extern volatile uint16 BUSCON4_FF1A, WDT_FEAE;
-extern volatile bit PSW_FF10_6, b_FD84_9;
+extern volatile bit PSW_FF10_6;
 extern void can_clear_phase_check(void), sys_chain_comm_init(void), f_5F4F2(void), sfr_t1_t8_start(void), f_5E516(void), f_5E272(void), f_5F58C(void), sfr_ssc_irq_init(void), hw_cc16_stop_reload(void), sys_io_diag_init(void), hw_pec2_pec3_spi_init(void), f_5F746(void), hw_ram_mirror_zero_all(void), f_53234(void), ee_startup_restore_all(void), sfr_cc30_p76_arm(uint16 n), sfr_cc22_p86_init(void), hw_p7_io_and_cc_init(void), sfr_cc28_p74_reset(void), fmon_crank_flag_sync(void), ee_cal_cb5_latch(void), ram_mirror_u16_store(uint16 *a, uint16 *b, uint16 k);
 extern bit hw_ram_mirror_pair_a(void), hw_ram_mirror_pair_b(void), ram_mirror_u16_mismatch(uint16 *a, uint16 *b);
 void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */

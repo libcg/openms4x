@@ -13,7 +13,6 @@ extern uint8 i_F759, i_F75A, i_F75B, i_F75C, i_F75D, i_F75E, i_F75F, i_F760, i_F
 extern uint8 i_F906;
 extern uint8 x_u8_E378;
 extern uint32 x_u32_E378;
-extern uint8 obd_tx_more;
 
 #pragma c166cc swtab 6C260
 /* Decode base-36 VIN from fc_0021C and build OBD-II Mode 09 VIN response. */

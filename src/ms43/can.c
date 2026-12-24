@@ -75,8 +75,8 @@ extern bit e_F166_6, e_F18E_6;
 extern struct can_msg * v_can_msg_ptr_arr_428C0[CAN_OBJECTS];
 extern struct cmsg * v_cmsg_ptr_arr_428C0[15];
 extern struct e8 v_4283A[8];
-extern uint16 x_E2F8, CCM4_FF22;
-extern uint8 e_F166, e_F18E, v_403A2, v_4200E[5];
+extern uint16 x_E2F8;
+extern uint8 e_F166, e_F18E, v_403A2;
 
 extern void byte_copy(uint8 *dst, const uint8 *src, uint16 n);
 

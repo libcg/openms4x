@@ -140,7 +140,7 @@ extern const uint8 fc_EFFCC[];
 extern huge_uint8 * i_huge_uint8_ptr_F906;
 extern struct fd9c i_FD9C;
 extern uint16 x_u16_arr_E20E[];
-extern uint16 i_u16_FD9C, CCM4_FF22;
+extern uint16 i_u16_FD9C;
 extern uint16 v_40CBE;
 extern uint16 v_40E2C;
 extern uint32 scratch_u32; /* 430069: 0xE378; name inferred */
@@ -158,7 +158,7 @@ extern uint8 v_40361[];
 extern uint8 tia; /* 430069: 0x40432 */
 extern uint8 v_u8_404C8, v_u8_404E6, v_u8_404E8, v_u8_404EA, v_u8_404EC, v_u8_404EE, v_u8_40508, v_u8_40530;
 extern uint8 v_u8_406A0, v_u8_406A2, v_u8_406B2, v_u8_406B4, v_u8_40766, v_u8_40862, v_u8_40882, v_u8_40888;
-extern uint8 v_u8_4088C, v_u8_40894, v_40A85[6], v_40BF3[6], v_u8_40C0A, v_u8_40C0C, v_u8_40C6A;
+extern uint8 v_u8_4088C, v_u8_40894, v_u8_40C0A, v_u8_40C0C, v_u8_40C6A;
 extern uint8 v_u8_40C72, v_u8_40C7C, v_u8_40C82, v_u8_40DAA, v_u8_40DC8, v_u8_40DCA, v_u8_40DD8, v_u8_40DE0;
 extern uint8 v_u8_40DEA, v_u8_40DF0, v_u8_40F36, v_u8_40F38, v_u8_40F58, v_u8_40F5A, v_u8_40F5C, v_u8_40F5E;
 extern uint8 v_u8_40F60, v_u8_40F62, v_u8_40F64, v_40F66, v_40F7E, v_40FA6, v_40FBE;

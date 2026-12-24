@@ -79,7 +79,7 @@ extern const uint8 lc_diag_actchk_vls_down_ready; /* 430069: 0x70E01 */
 extern struct fmon v_41552;
 extern uint16 i_F9C0[];
 extern uint16 v_411C4;
-extern uint8 x_u8_E378, v_4019A[], v_40588[14], v_40596[14], v_u8_40F50, v_u8_arr_4102E[];
+extern uint8 x_u8_E378, v_40588[14], v_40596[14], v_u8_40F50;
 extern uint8 v_411E4[];
 
 extern void flagrec_load(uint16 *p);
@@ -671,7 +671,7 @@ void fmem_v4041a_clear(void) /* 430069: 0x41E28 */ { v_4041A = 0; v_4041B = 0; }
  * calls, v_4041A those with x_E0E4 outside v_40878 -c_70BE6..+c_70BE5; after c_70C65 calls error type 8 when
  * v_4041A exceeds c_70C66, the report into b_FDC0_14, and both counters restart. */
 extern uint8 x_E33B;
-extern const uint8 c_tco_ad_min_is, c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
+extern const uint8 c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
 extern const uint16 c_700E0;
 sint16 n_425EC(void);
 extern bit b_FDC0_14;

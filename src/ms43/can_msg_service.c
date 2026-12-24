@@ -61,7 +61,6 @@ extern const uint16 c_6E128;
 extern struct buf10 v_428F2[];
 extern struct tgt * v_428E4;
 extern uint16 * v_428E0;
-extern uint8 v_4200E[];
 
 extern void byte_copy(uint8 *dst, const uint8 *src, uint16 n);
 

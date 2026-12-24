@@ -38,7 +38,6 @@ extern const uint8 c_tia_n_sp_add_heat;      /* 430069: 0x70D49 */
 extern const uint8 c_tia_n_sp_add_heat_hys;  /* 430069: 0x70D4A */
 extern const uint8 c_vs_max_accin;           /* 430069: 0x70DCE */
 extern sint16 v_s16_40856, v_s16_40884;
-extern uint16 CCM4_FF22;
 extern uint16 v_40884;
 extern uint8 tia;
 extern uint8 v_40F66[], v_40F7E[], v_40FA6[], v_40FBE[];

@@ -9,7 +9,6 @@ extern volatile uint8 obd_tx_d0, obd_tx_d1, obd_tx_d2, obd_tx_d3, obd_tx_d4;
 extern uint8 i_F906;
 extern uint8 x_u8_E378;
 extern volatile uint32 x_u32_E378;
-extern uint8 obd_tx_more;
 
 #pragma c166cc swtab 6C250
 /* Build OBD-II Mode 09 Calibration ID (CALID) response from fc_0021C. */

@@ -11,7 +11,6 @@
 
 
 #include "calapi.h"
-extern bit b_FD7E_13;
 extern uint8 tia;
 
 extern void fmon_report(uint8 *p, uint16 k), flagrec_load(uint8 *p);

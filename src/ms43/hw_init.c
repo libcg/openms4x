@@ -39,8 +39,8 @@ extern bit P2_FFC0_10, P2_FFC0_11, P2_FFC0_12, DP2_FFC2_0, DP2_FFC2_1, DP2_FFC2_
 extern bit DP2_FFC2_6, DP2_FFC2_7, DP2_FFC2_8, DP2_FFC2_9, DP2_FFC2_10, DP2_FFC2_11, P3_FFC4_3, P3_FFC4_9, P3_FFC4_13;
 extern bit DP3_FFC6_8, DP3_FFC6_9, DP3_FFC6_13, P4_FFC8_7, P7_FFD0_2, P7_FFD0_3;
 extern bit P8_FFD4_3, P8_FFD4_7;
-extern uint16 x_u16_arr_E53E[8], x_E54E[8], x_E57A, e_F052, e_F1C2, e_F1C6, e_F1CE;
-extern uint16 e_F1D2, e_F1D6, i_FD94, i_FD98, s_FE30, s_FE32, S0BG_FEB4, CCM4_FF22;
+extern uint16 x_E54E[8], x_E57A, e_F1C2, e_F1C6, e_F1CE;
+extern uint16 e_F1D2, e_F1D6;
 extern uint16 PWMCON0_FF30, PWMCON1_FF32, CCM0_FF52, CCM1_FF54, CCM2_FF56, CCM3_FF58, P3_FFC4, DP3_FFC6, P4_FFC8;
 extern uint16 DP4_FFCA, P6_FFCC, DP6_FFCE, P7_FFD0, DP7_FFD2, P8_FFD4, DP8_FFD6;
 extern uint8 x_E1E4, x_E1E8, e_F170, e_F172, e_F176, e_F17E, CC7IC_u8_F186;
@@ -48,10 +48,9 @@ extern uint8 XP0IC_F186, e_F196, e_F19E, T3CON_FF42, T3IC_FF62, T5IC_FF66;
 extern uint8 T6IC_FF68, CRIC_FF6A, S0TIC_FF6C, S0RIC_FF6E, S0EIC_FF70, SSCTIC_FF72, SSCRIC_FF74, SSCEIC_FF76;
 extern uint8 CC0IC_FF78, CC1IC_FF7A, CC2IC_FF7C, CC3IC_FF7E, CC4IC_FF80, CC5IC_FF82, CC6IC_FF84, CC7IC_FF86;
 extern uint8 CC8IC_FF88, CC9IC_FF8A, CC10IC_FF8C, CC11IC_FF8E, CC13IC_FF92, CC14IC_FF94, CC15IC_FF96, v_40101;
-extern uint8 v_4019A[6], v_404C0;
-extern volatile bit b_FD7E_13;
+extern uint8 v_404C0;
 extern volatile uint16 i_FDCC, i_FDEA, i_FDEC, T4_FE44, S0RBUF_vol_u16_FEB2;
-extern volatile uint16 CCM5_FF24, CCM7_FF28, T4CON_vol_u16_FF44, T4IC_vol_u16_FF64;
+extern volatile uint16 T4CON_vol_u16_FF44, T4IC_vol_u16_FF64;
 
 extern uint8 add_u8_sat(uint8 a, uint8 b);
 extern void flagrec_load(uint8 *o);
@@ -1254,8 +1253,7 @@ extern const uint8 c_70A3F, c_70A84;
 extern const uint8 c37_70A4B;
 #endif
 extern volatile uint16 SRCP7_FCFC, DSTP7_FCFE;   /* PEC channel 7 pointers, read by the PEC hardware */
-extern uint16 PECC7_FECE, CC24_FE70, T5CON_FF46, T5_FE46, T6CON_FF48, T0_FE50, T7_F050,
-    T01CON_FF50, T78CON_FF20;
+extern uint16 PECC7_FECE, CC24_FE70, T5CON_FF46, T5_FE46, T6CON_FF48, T0_FE50, T7_F050;
 void adc_pec7_scan_init(void) /* 430069: 0x5E538 */
 {
     b_FD7A_2 = 0;
@@ -1861,7 +1859,6 @@ void hw_pec2_pec3_spi_init(void) /* 430069: 0x5F952 */
 /* hw_ssc_spi_init: SSC disabled (SSCCON.15), its receive / transmit interrupts (levels 0x69 / 0x2A) and XP0IC (0x6A) set under
    one atomic sequence, bit 6 of the external port hw_port_shadow_fdca set, x_E634 = 0x1000, x_E014 cleared, b_FD80_3 / b_FD82_10
    cleared, b_FD80_7 set */
-extern uint16 x_E634;
 extern bit b_FD80_7;
 /* Configure synchronous serial interface (SSC/SPI) baud rate and interrupts. */
 void hw_ssc_spi_init(void) /* 430069: 0x5F9BE */
@@ -2104,7 +2101,7 @@ void hw_ign_dwell_schedule(void) /* 430069: 0x5EED2 */
 extern bit b_FDEE_15;
 /* Interrupt handlers that keep the interrupted code's register bank and return with a bare reti (R15.2), as in
  * tick_isr.c and port_isr.c. SSCTINT (vector 0x0B4), CC16INT (0x0C0) and PWMINT (0x0FC). */
-extern volatile uint16 CCM4_FF22, CC16IC_F160;
+extern volatile uint16 CC16IC_F160;
 extern volatile bit PWMCON0_FF30_14, P6_FFCC_5;
 extern bit b_FD82_12, b_FDF2_15;
 

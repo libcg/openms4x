@@ -6,7 +6,7 @@
 
 extern bit b_FD0C_11, b_FD0C_14, b_FD0C_15;
 extern bit b_FD0E_0;
-extern bit b_FD6C_6, b_FD7E_13, b_FDD8_7;
+extern bit b_FD6C_6, b_FDD8_7;
 extern volatile bit P6_FFCC_7, PWMCON0_FF30_2;
 
 extern volatile uint16 e_F034, s_FE34;

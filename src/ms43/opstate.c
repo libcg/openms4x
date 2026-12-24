@@ -41,8 +41,8 @@
 #define TB_f2A3EC_26    VSEL(0x001E35D4, 0x001E3088)
 
 extern uint8 v_4012B, v_401A5, v_401A6, v_401A7, v_401AB, v_401F5, v_40A93, v_40C01, v_40D2F, v_40D30, v_40E9D, v_40E9E, x_E321, x_E323;
-extern uint16 i_FD94, i_FD98, v_40858, v_408E0, v_4090E, v_40910, v_40912, v_40C2C, v_40C2E, v_40C5E, v_40D36, v_40EA2, x_E3C2, x_E406, x_E40C, x_E580, x_E582, x_E584;
-extern const uint8 c_70ACA, c_70B2B, c_70B44, c_70B52, c_70B54, c_70B6C, c_70BC5, c_70BE8, c_70BE9, c_70BF2, c_70C16, c_70C18, c_70C19, c_70C25, c_70C2C, c_70C2D, c_70CA5, c_70CB6, c_70CC8, c_70D06, c_70D08, c_70DD4, c_70DE7;
+extern uint16 v_40858, v_408E0, v_4090E, v_40910, v_40912, v_40C2C, v_40C2E, v_40C5E, v_40D36, v_40EA2, x_E3C2, x_E406, x_E40C, x_E580, x_E582, x_E584;
+extern const uint8 c_70ACA, c_70B44, c_70B52, c_70B54, c_70B6C, c_70BC5, c_70BE8, c_70BE9, c_70BF2, c_70C16, c_70C18, c_70C19, c_70C25, c_70CA5, c_70CB6, c_70CC8, c_70D06, c_70D08, c_70DD4, c_70DE7;
 extern const uint16 c_70122, c_7069E, c_706A0, c_7075A, c_70846, c_70850, c_70882, c_70892, c_708EE, c_70912, c_70970;
 extern bit b_FD36_6, b_FD36_7, b_FD38_2, b_FD38_4, b_FD38_5, b_FD38_8, b_FD44_0;
 /* mixed byte/word use:  */

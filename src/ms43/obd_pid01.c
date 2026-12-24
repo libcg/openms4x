@@ -24,7 +24,6 @@ struct s12b { uint8 a; uint8 b; uint8 pad[10]; };
 extern const struct t22p c_6D08E[];
 extern const uint8 c_6C206[], c_6C208[], c_6C20E[], c_6C212[], c_6C21B[], c_6C21E, c_6C21F, c_6C220, c_6C221, c_6C222;
 extern struct s12b v_411E4[0xA2];
-extern uint16 v_40502[OBD_EXTRA_MAX];
 
 /* obd_pid01_monitor_status: OBD mode 1 PID 01 (monitor status) reply bytes obd_tx_d0-obd_tx_d3 */
 void obd_pid01_monitor_status(void) /* 430069: 0x14C58 */

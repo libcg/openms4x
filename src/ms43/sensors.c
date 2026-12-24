@@ -128,7 +128,7 @@ extern bit ADCON_FFA0_7, ADCON_FFA0_8;
 extern sint32 x_s32_E378;
 extern sint8 v_s8_404C0;
 extern struct s12b v_411E4[0xA2];
-extern uint16 x_E2F8, x_E51E, x_u16_arr_E51E[], x_u16_arr_E53E[];
+extern uint16 x_E2F8, x_E51E, x_u16_arr_E51E[];
 extern uint16 x_E54E[];
 extern uint8 v_403A2;
 extern volatile uint16 x_E57A, ADDAT2_F0A0, ADDAT_FEA0;

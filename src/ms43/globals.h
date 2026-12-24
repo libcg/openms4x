@@ -1374,4 +1374,48 @@ extern uint8 v_40171, v_401B3, v_40404, v_40405, v_40409, v_4040A, v_40425, v_40
 extern uint8 v_40433, v_40450, x_E00D, x_E00E, x_E010, x_E011, x_E012, x_E014;
 extern uint8 x_E1A9, x_E7DE, x_u8_E379, x_u8_E37A, x_u8_E37B;
 extern volatile uint16 WDTCON_FFAE;
+extern bit b_FDDA_6;
+extern uint16 CCM4_FF22;
+extern volatile uint16 CCM5_FF24;
+extern uint16 CCM7_FF28;
+extern uint16 S0BG_FEB4;
+extern uint16 T01CON_FF50;
+extern uint16 T78CON_FF20;
+extern bit b_FD0A_13;
+extern bit b_FD0A_14;
+extern bit b_FD0A_15;
+extern bit b_FD0C_0;
+extern bit b_FD0C_3;
+extern bit b_FD7E_13;
+extern bit b_FD84_9;
+extern const uint16 c_700CC;
+extern const uint8 c_70B2B;
+extern const uint8 c_70C2C;
+extern const uint8 c_70C2D;
+extern const uint8 c_70D8B;
+extern const uint8 c_70D8F;
+extern const uint8 c_70D90;
+extern const uint16 c_isapwm_accin_max_ad_is; /* 430069: 0x706CA */
+extern const uint16 c_isapwm_accin_min_ad_is; /* 430069: 0x70E4C */
+extern const uint16 c_isapwm_ad_max_is; /* 430069: 0x706CE */
+extern const uint16 c_isapwm_min_ad_is; /* 430069: 0x70E5C */
+extern const uint8 c_tco_accin_ad_min_is; /* 430069: 0x70CD4 */
+extern const uint8 c_tco_ad_min_is; /* 430069: 0x70CD6 */
+extern uint16 e_F052;
+extern uint16 i_FD94;
+extern uint16 i_FD98;
+extern volatile uint16 s_FE30;
+extern volatile uint16 s_FE32;
+extern uint8 v_40009;
+extern uint8 v_4000A;
+extern uint8 v_4019A[6];
+extern uint16 v_40502[OBD_EXTRA_MAX];
+extern uint16 v_4074E[6];
+extern uint8 v_40A85[6];
+extern uint8 v_40BF3[6];
+extern uint8 v_4200E[5];
+extern uint8 v_u8_arr_4102E[36];
+extern uint16 x_E634;
+extern uint16 x_u16_arr_E53E[8];
+extern uint8 x_u8_EF01;
 #endif

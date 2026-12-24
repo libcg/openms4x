@@ -19,7 +19,6 @@ struct s12 { uint8 a; uint8 b; uint8 pad[10]; };
 extern const struct t22 c_6D08E[];
 extern struct s12 v_411E4[0xA2];
 extern uint16 v_411C4;
-extern uint8 v_4019A[6];
 
 extern void fmon_confirm(struct fmon *o, const struct t22 *t);
 

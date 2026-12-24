@@ -74,10 +74,8 @@ extern const uint8 c_abc_max_pvs_ratio_mon; /* 430069: 0x712EC */
 extern const uint8 c_pvs_lih_max_mon;       /* 430069: 0x712F8 */
 extern const uint8 c_v_pvs_slop_1_mon;      /* 430069: 0x7130F */
 extern const uint8 c_v_pvs_slop_2_mon;      /* 430069: 0x71310 */
-extern bit b_FD0A_13, b_FD0A_14, b_FD0A_15, b_FD0C_0, b_FD0C_3, b_FD7E_13;
 extern uint16 v_41246[1];
 extern uint8 v_u8_arr_4000B[], v_u8_arr_4000C[], tia;
-extern volatile uint8 v_40009, v_4000A;
 
 extern void flagrec_load(uint16 a);
 extern uint8 sub_u8_sat(uint8 a, uint8 b);

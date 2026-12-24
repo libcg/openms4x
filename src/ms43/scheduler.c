@@ -24,8 +24,7 @@ extern const uint8 c_tco_max_diag_sa;   /* 430069: 0x70CF1 */
 extern const uint8 c_tco_min_cat;       /* 430069: 0x70CF7 */
 extern const uint8 c_tco_min_fl;        /* 430069: 0x70CFE */
 extern const uint8 c_vs_min_fl; /* 430069: 0x70DE5 */
-extern uint8 v_40009, v_4000A, v_4000B, v_4000C, tia;
-extern volatile bit b_FD0A_13, b_FD0A_14, b_FD0A_15, b_FD0C_0, b_FD0C_3;
+extern uint8 v_4000B, v_4000C, tia;
 extern volatile uint8 v_4004E, v_40051;
 
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
@@ -307,7 +306,6 @@ void mon_l2_fd08_123_init(void) /* 430069: 0x51D68 */
 /* mon_l2_fd08_123_check: monitor step for the complement-checked flags b_FD08_1..4 / b_FD80_2 (twins b_FDFC_1..5): a broken pair
    fails the copy check; then, by the request bits, each flag is set (or, in the last branch, cleared) together with its
    twin and read back. x_E007 marks entry (+0x4F) and exit (<<4) */
-extern bit b_FD7E_13;
 #define SET_CHK(b, f) { b = 1; f = 0; if (!b) COPY_CHECK_FAIL(); }
 void mon_l2_fd08_123_check(void) /* 430069: 0x51DA6 */
 {
@@ -1115,7 +1113,6 @@ void task_queue_lo_push_21(void) /* 430069: 0x3179C; name inferred */
 	b_FD36_1 = 1;
 }
 
-extern uint16 v_4074E[];
 extern const uint8 c_70BF6;
 extern void sfr_cc26_t7_arm(void), sfr_cc26_disable(void), fmon_cam_pulse_count(void);
 
@@ -1211,7 +1208,6 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
    resets v_4047D, b_FD9A_14, the low six bits of i_FDAC, x_E422 and b_FDAC_6. Then the b_FD48_0/1 toggle with
    hysteresis 0x8C..0x92 on v_4007F, the b_FD44_1 path, the x_E2A2 count-down and the cfg_sa_diag_dis calls. */
 extern const uint8 c_70C09, c_70B23, c_70B24;
-extern uint16 i_FD98;
 extern bit opst_start, opst_part_load, cfg_sa_diag_dis;
 extern void fmon_crank_req_latch(void), sched_init_step_gate(void), opstate_rpm_window_fsm(void), isa_speed_err_update(void), opstate_ac_load_fsm(void), opstate_mode_update(void),
 	load_model_airmass_calc(void), fuel_wall_film_trans_step(void), flt_env_box_update(uint8 *p), teg_model_update(void), sa_diag_flow_fsm(void);
@@ -1623,7 +1619,6 @@ void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
    Then the six-state machine ecu_sys_state (case order as the stock table at 0x6E4F2: 5 first); a state that fails goes
    to 5 through the two traps 0x68 / 0x69.  The 430037 twin differs only in bit addresses. */
 extern uint16 x_E572, x_E570, x_E64C;
-extern const uint8 c_70D8B, c_70D8F, c_70D90;
 extern void f_49BEE(void), diag_timers_floor_if_ok(void), cb_i_fbd5_thresh_check_b(void), sys_state_crank_entry(void), sched_chain_5f3d2_5f3bc(void), hw_ign_dwell_schedule(void), hw_t3_timer_init(void), adc_pec7_scan_init(void), sys_state_vb_gate_check(void), sched_chain_5f3d2_5fdde(void), sys_state_afterrun_seed(void), sys_state_main_relay_on(void), sys_state_crank_warmup(void), cb_i_fbd5_thresh_check_full(void), sys_state_run_step(void), sys_state_hw_reinit(void), sys_state_crank_reinit(void), sys_state_start_defaults(void), sys_state_afterrun_clear(void), sys_state_afterrun_enter(void), cb_i_fbd5_thresh_check_a(void), sys_state_afterrun_exit(void), hw_shutdown_outputs_seq(void);
 #pragma c166cc swtab 6E4F2
 void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */

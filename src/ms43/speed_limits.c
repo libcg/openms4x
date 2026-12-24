@@ -51,7 +51,6 @@ extern const uint8 c_n_max_etc_lih_mon;      /* 430069: 0x712F3 */
 extern const uint8 c_t_cru_inh_mon;          /* 430069: 0x712FA */
 extern const uint8 c_t_max_ctr_amt_diag_mon; /* 430069: 0x712FB */
 extern const uint8 c_vs_min_cru_mon;         /* 430069: 0x71315 */
-extern bit b_FD0A_13, b_FD0A_14, b_FD0A_15, b_FD0C_0, b_FD0C_3;
 extern uint16 i_FDAE;
 extern uint8 v_u8_arr_4004E[], v_u8_arr_40051[], v_40101;
 
@@ -288,7 +287,6 @@ void amt_ctr_mon(void) /* 430069: 0x525BE; name inferred */
    machine (part 2: the selector i_FB58 against its last value v_4002F, the error code v_40030/v_40046, the debounce
    counters v_40031..v_40035) and a third debounce (b_FD0A_6, mon_l2_ctr_inc_check over v_4003E/v_4003F).  x_E006 marks entry
    (+7) and exit (doubled). */
-extern volatile uint8 x_u8_EF01;
 extern bit b_FD0A_8;
 extern const uint8 c_7130C, c_71301, c_712F0, c_712E0, c_712EA;
 #if SW_VERSION == 430069

@@ -43,8 +43,8 @@ extern const uint8 c_tq_conv_can; /* 430069: 0x70D67 */
 extern const uint8 c_tam_sub;
 extern uint16 i_u16_F8DE, v_40CC0, v_40E2E;
 extern uint16 * x_E35C;
-extern uint8 v_40101, tia, v_u8_arr_4102E[36];
-extern volatile uint16 S0BG_FEB4, S0TIC_vol_u16_FF6C, S0RIC_vol_u16_FF6E, S0EIC_vol_u16_FF70;
+extern uint8 v_40101, tia;
+extern volatile uint16 S0TIC_vol_u16_FF6C, S0RIC_vol_u16_FF6E, S0EIC_vol_u16_FF70;
 
 extern void flagrec_load(uint8 *p);
 extern uint16 tab_axis_x_u8(uint16 a, uint16 b, uint8 c);
@@ -251,7 +251,6 @@ void fmon_misfire_delay_init(void) /* 430069: 0x2BE88 */ { v_401CF = 0x1E; }
    (fmon_fault_type 1/2/4, v_401DD bit), its fault FLT_052 + cylinder reported, and FLT_059 reported with type 8
    when three or more of the six per-cylinder flags are set. */
 extern uint8 v_401DD;
-extern volatile uint8 maf_hi8;
 extern bit b_FD32_9;
 extern const uint8 c_70B40, c_70D01, c_70C04, c_70A58, c_70AA3, c_70A47, c_70A8E;
 extern const uint8 c_6D08E[];

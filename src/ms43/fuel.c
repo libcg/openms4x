@@ -88,9 +88,8 @@ extern const uint8 c_v_fuc_h;           /* 430069: 0x70D6C */
 extern const uint8 c_v_fuc_l;           /* 430069: 0x70D6D */
 extern const uint8 c_t_tqi_mon;         /* 430069: 0x71303 */
 extern sint8 v_s8_400EC;
-extern uint16 i_F9C0[0x42], CCM4_FF22;
+extern uint16 i_F9C0[0x42];
 extern uint8 x_u8_E000, v_40101, tia, v_404C0;
-extern volatile uint16 e_F052, i_FD98;
 
 extern uint8 sub_u8_sat(uint16 v, uint16 n);
 extern uint8 tab_dcurve_b_u8(const uint8 *t, uint16 x);

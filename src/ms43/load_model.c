@@ -6,13 +6,11 @@
 
 extern uint8 v_40403, v_40406;
 extern sint16 v_40FD8, v_40FDA, v_40FE4;
-extern uint16 cyl_period_ticks[];
 extern volatile uint16 x_E31E, x_E330;
 extern uint16 x_E31A, x_E322, x_E32E;
 extern uint16 x_E332, x_E338, x_E33E, x_E340, x_E342, x_E344, x_E346;
 extern sint16 x_E33C;
 extern uint8 x_u8_E31C, x_E31D, x_E31F, x_E33B;
-extern uint16 i_FD98;
 
 extern const uint16 c_7072C, c_70734, c_70736, c_70738, c_70782;
 extern const uint8 c_70B33, c_70BD5, c_70BD6;

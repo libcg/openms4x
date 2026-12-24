@@ -15,8 +15,6 @@ typedef void (*sched_fn_t)(void);
 #define ENQ_MID(code) { task_q_med_buf[task_q_med_wr] = (code); task_q_med_wr = (task_q_med_wr + 1) & 0x1F; if (task_q_med_wr == task_q_med_rd) { b_FD84_7 = 1; task_q_med_rd = (task_q_med_rd + 1) & 0x1F; } }
 #define ENQ_LO(code) { task_q_lo_buf[task_q_lo_wr] = (code); task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F; if (task_q_lo_wr == task_q_lo_rd) { b_FD84_8 = 1; task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F; } }
 
-extern bit b_FD84_9;
-extern bit b_FDDA_6;
 #if SW_VERSION == 430037
 extern uint8 c37_70A48;
 #endif

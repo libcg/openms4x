@@ -8,7 +8,7 @@
 #include "fltrep.h"
 #include "globals.h"
 #include "protos.h"
-extern bit b_FD08_12, b_FD08_13, b_FD0A_5, b_FD0A_6, b_FD20_10, b_FD20_9, b_FD7E_13;
+extern bit b_FD08_12, b_FD08_13, b_FD20_10, b_FD20_9;
 
 extern uint8 v_40020, v_40021, v_40022, v_40025;
 extern uint8 v_4042E;

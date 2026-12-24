@@ -10,9 +10,6 @@
 extern volatile uint16 CC28IC_F178;   /* CAPCOM2 CC28 interrupt control (ESFR) */
 extern volatile uint16 CC30IC_F18C;   /* CAPCOM2 CC30 interrupt control (ESFR) */
 extern volatile uint16 T8IC_F17C;     /* GPT2 T8 interrupt control (ESFR) */
-extern uint16 CCM7_FF28;              /* CAPCOM2 mode register 7 */
-extern volatile uint16 T01CON_FF50;   /* GPT1 T0/T1 control */
-extern volatile uint16 T78CON_FF20;   /* CAPCOM2 T7/T8 control */
 extern volatile uint16 T1IC_FF9E;     /* GPT1 T1 interrupt control */
 
 /* Disable CC28 interrupt and clear CCM7 channel-0 mode. */
@@ -55,8 +52,6 @@ void sfr_t1_t8_start(void) /* 430069: 0x5F7BC */
 
 extern volatile uint16 CC26IC_F174;   /* CAPCOM2 CC26 interrupt control (ESFR) */
 extern volatile uint16 CC22IC_F16C;   /* CAPCOM2 CC22 interrupt control (ESFR) */
-extern volatile uint16 CCM5_FF24;     /* CAPCOM2 mode register 5 */
-extern uint16 CCM4_FF22;   /* CAPCOM mode registers 4 and 6 */
 extern bit b_FDE8_12, ODP8_F1D6_6, DP8_FFD6_6;
 
 /* Enable CC7 capture/compare interrupt and update b_FDE8 flags. */
@@ -69,7 +64,6 @@ void sfr_cc7_irq_enable(void) /* 430069: 0x61212, 430037: 0x56238 */
 
 extern bit e_F1D2_6, DP7_FFD2_6;
 extern uint8 i_FBEE, i_FBED;
-extern volatile uint16 CCM7_FF28;
 
 /* sfr_cc30_p76_arm (037 f37_54CAA): configure P7.6 input, arm i_FBEE/i_FBED, enable CC30IC and CCM7 ch2 */
 void sfr_cc30_p76_arm(uint16 n) /* 430069: 0x5F6EC */
@@ -125,7 +119,7 @@ void sfr_cc22_p86_init(void) /* 430069: 0x5F934, 430037: 0x558CC */
 }
 
 extern volatile uint16 SSCRIC_FF74, SSCEIC_FF76;   /* SSC receive / error interrupt control */
-extern volatile uint16 x_E636, x_E634;
+extern volatile uint16 x_E636;
 extern bit DP7_FFD2_4, P7_FFD0_4, b_FD7E_6, b_FD7E_7;
 
 /* Initialize SSC masks x_E634/x_E636 and enable SSCRIC/SSCEIC interrupts. */

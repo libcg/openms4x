@@ -23,7 +23,7 @@ extern const uint8 c_lam_mv_crlc;        /* 430069: 0x70BB9 */
 extern const uint8 c_lam_sum_mv_mmv_clc; /* 430069: 0x70BC0 */
 extern sint16 v_s16_40714;
 extern struct ctx * v_4071A;
-extern volatile uint16 i_FD94, v_40732, v_40734;
+extern volatile uint16 v_40732, v_40734;
 
 extern uint16 limit_s16_signed(uint16 a, uint16 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);

@@ -11,7 +11,6 @@ struct rec16 {
 };
 
 extern uint8 ZEROS_FF1C;
-extern uint8 x_EE15E[];
 void ccp_odt_init(struct rec16 *p, uint16 count, uint16 idx) /* 430069: 0x46DAC; name inferred */
 {
 	while (count-- != 0) {

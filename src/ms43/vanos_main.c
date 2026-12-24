@@ -115,7 +115,6 @@ extern uint8 v_40AD2, v_40AD3, v_40AD4, v_40AD5, v_40AD7, v_40AD8, v_40ADF, v_40
 extern sint8 v_40C02;
 extern uint8 v_40A7B, v_40A7C, v_40A7D, v_40A7E, v_40BE9, v_40BEA, v_40BEB, v_40BEC;
 extern uint8 v_40953, v_40955, v_40AC1, v_40AC3;
-extern uint8 v_40A85[], v_40BF3[];
 extern uint32 v_4092C, v_40930, v_40A9A, v_40A9E, v_40938, v_40AA6, v_40C16;
 extern uint32 x_E61E, x_E622;
 extern uint8 x_E329, x_E33B;
@@ -123,7 +122,6 @@ extern uint8 x_E329, x_E33B;
 extern bit b_FD3A_6, b_FD3A_7, b_FD3A_8, b_FD3A_9, b_FD3A_10;
 extern bit b_FDA2_1, b_FDA2_4, b_FDA2_6, b_FDA2_7, b_FDA2_12;
 extern bit b_FDA4_1, b_FDA4_4, b_FDA4_6, b_FDA4_7, b_FDA4_12;
-extern volatile uint16 CCM4_FF22, CCM5_FF24, s_FE30, s_FE32;
 extern volatile uint16 CC6_FE62, CC8_FE68;
 extern volatile uint16 T3IC_FF62, T6IC_FF68;
 

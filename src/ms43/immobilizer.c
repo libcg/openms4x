@@ -21,7 +21,7 @@ struct ecode { uint32 a; uint32 b; uint32 c; uint8 n; };
 inline bit any4(bit a, bit b, bit c, bit d) { return a || b || c || d; }
 
 extern struct ecode i_F9C0;
-extern uint16 xa_E2EA[1], xw_E2EE, xw_E378, xw_E37A, xw_E37C, xw_E37E, CCM4_FF22, CCM5_FF24, CCM7_FF28;
+extern uint16 xa_E2EA[1], xw_E2EE, xw_E378, xw_E37A, xw_E37C, xw_E37E;
 extern uint32 scratch_u32, x_E37C;
 extern bit b_FD34_8;
 extern uint8 xb_E2D3, xb_E2D4, xb_E2E6, xb_E2E8, xb_E2EC, xb_E2ED, xb_E2EE, xb_E2EF, xb_E2F1, xb_E2F2;

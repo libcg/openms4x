@@ -217,7 +217,6 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
    with b_FD0A_13 the byte from the maps over mon_l2_rpm_cmp/v_40059, less the mean of iga_cyl_1_u8_arr, its limit c_712F1 and
    countdown v_404C2; x_E007 marks entry (+5) and exit (<<1). */
 extern const uint8 c_712F1;
-extern bit b_FD0A_13;
 void mon_l2_ign_tq_limit(void) /* 430069: 0x523AE; name inferred */
 {
 	uint16 n;
@@ -358,12 +357,12 @@ void mon_l2_init_mirrors(void) /* 430069: 0x5353A; name inferred */
    fault reports, reports faults 148..150, then checks every safety bit against its inverted marker in i_FDFE
    (mon_l2_fault_latch / mon_l2_fault_latch_inv on a mismatch), recomputes b_FD0C_3, b_FD0A_12..15, b_FD0C_0..2 with their markers, refreshes
    v_4007D and its inverted copy v_4007E, and ORs the fault-inhibit bytes into cyl_fuel_cut_mask. */
-extern uint8 v_40079, v_4007A, v_4007B, v_4007C, v_4007D, v_4007E, v_4004D, v_40036, mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_40013, v_40009, x_E59D;
+extern uint8 v_4007D, v_4004D, v_40036, mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_40013, x_E59D;
 extern sint16 i_FDD4;
 extern const uint16 c_712D6, c_712D8;
 extern const uint8 c_712F7;
 extern const uint8 c_6DD46[], c_6DD5C[], c_6DD72[];
-extern bit b_FD0A_12, b_FD0A_14, b_FD0A_15, b_FD0A_5, b_FD0A_6, b_FD0C_0, b_FD0C_1, b_FD0C_2, b_FD0C_3, b_FD16_5;
+extern bit b_FD16_5;
 void mon_l2_fault_env_check(void) /* 430069: 0x535D8; name inferred */
 {
 	uint8 v;

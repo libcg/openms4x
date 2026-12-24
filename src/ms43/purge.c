@@ -62,7 +62,6 @@ extern struct ax * v_ax_ptr_4071A;
 extern struct ctx * v_4071A;
 extern uint16 v_40714, v_u16_4071A, v_40732, v_40734;
 extern uint16 * v_u16_ptr_4071A;
-extern volatile uint16 i_FD94;
 
 extern uint16 abs_s16_to_u16(uint16 a);
 extern uint16 limit_s16_signed(uint16 a, uint16 b);

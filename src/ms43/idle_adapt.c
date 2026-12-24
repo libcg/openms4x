@@ -10,17 +10,11 @@
 #include "globals.h"
 #include "protos.h"
 
-extern const uint16 c_isapwm_accin_max_ad_is; /* 430069: 0x706CA */
-extern const uint16 c_isapwm_ad_max_is;       /* 430069: 0x706CE */
 extern const uint16 c_isapwm_dyw_is;          /* 430069: 0x706D2 */
 extern const uint16 c_thr_is;                 /* 430069: 0x70946 */
-extern const uint16 c_isapwm_accin_min_ad_is; /* 430069: 0x70E4C */
-extern const uint16 c_isapwm_min_ad_is;       /* 430069: 0x70E5C */
 extern const uint8 c_dyw_cycnr_is;            /* 430069: 0x70B48 */
 extern const uint8 c_isapwm_crlc_is;          /* 430069: 0x70BAB */
 extern const uint8 c_n_ad_dyw_is;             /* 430069: 0x70BE1 */
-extern const uint8 c_tco_accin_ad_min_is;     /* 430069: 0x70CD4 */
-extern const uint8 c_tco_ad_min_is;           /* 430069: 0x70CD6 */
 
 extern uint16 abs_s16_to_u16(uint16 a);
 extern sint16 isa_tco_cor(uint16 a, uint16 b, uint16 c, uint16 d);

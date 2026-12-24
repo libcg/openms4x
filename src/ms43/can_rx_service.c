@@ -15,7 +15,6 @@
 #include "protos.h"
 extern uint32 vl_40700;
 extern sint32 x_E378;
-extern const uint16 c_700CC;
 /* volatile (file-local): stock reloads the low byte after storing i_FDAE (069 "mov [0xFDAE], r4; movb rl4, [0xFDAE];
    movb [0xEFDA], rl4"), and the store keeps rl4 busy for the following loads of the message data (069 0xFDAE <- x_E1A8).
    Without volatile: the reload is dropped and rl5/rl4 are swapped (both versions differ from stock). */
@@ -30,7 +29,6 @@ extern uint8 x37_E19F;
 #define RX_E1A9 x37_E19F
 #define RX_E1A6 x37_E19C
 #endif
-extern uint8 x_u8_EF01;
 
 extern void can_rx_amt_timeout_reset(void);
 extern void can_rx_amt_state_reset(void);
@@ -63,12 +61,11 @@ extern volatile uint16 x_EF12, x_EF16, x_EF20, x_EF30, x_EF40, x_EF42, x_EF46, x
 extern uint16 x_EFC0, x_EFCC, x_EFDE, x_EFD0, x_EFE0;
 extern uint8 x_EFC6, x_EFC7, x_EFCA, x_EFCB, x_EFCE, x_EFCF, x_EFD7, x_EFD8, x_EFD9, x_EFDA, x_EFDB,
     x_EFDC, x_EFDD, x_EFE6, x_EFE7, x_EFE8, x_EFE9, x_EFEA, x_EFEB, x_EFEC, x_EFED, x_EFEE, x_EFEF;
-extern uint16 c_700CC;
 
 extern const uint16 c_708D8, c_708DA, c_708DC, c_708DE, c_708E0, c_708E2, c_709B8, c_709BA, c_70A1C;
 extern const uint8 c_70A3D, c_70A68, c_70A69, c_70A6A, c_70A6B, c_70A6F, c_70A73, c_70A82, c_70AB3, c_70AB4, c_70AB5, c_70AB6, c_70ABA, c_70ABE, c_70AF8, c_70AF9, c_70AFA, c_70B10, c_70B4E, c_70BF0, c_70BF1, c_70C3D, c_70C4F, c_70C50, c_70C52, c_70C53, c_70C95, c_70CA9, c_70D22, c_70D28, c_70D52, c_70D63, c_70D68, c_70D88, c_70E0D, c_70E0F, c_70E10;
 
-extern bit b_FD0A_6, b_FD0A_7, b_FD1E_15, b_FD20_3, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b_FD22_2, b_FD22_4, b_FD22_5, b_FD22_6, b_FD22_7, b_FD22_8, b_FD22_11, b_FD24_1, b_FD24_2, flag_clutch_pressed, flt_maf_sensor, fmon_obd_cycle_en, flag_igk_on, cfg_trans_auto, fmon_fault_active, b_FDBA_11, b_FDBC_0, b_FDBC_2;
+extern bit b_FD1E_15, b_FD20_3, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b_FD22_2, b_FD22_4, b_FD22_5, b_FD22_6, b_FD22_7, b_FD22_8, b_FD22_11, b_FD24_1, b_FD24_2, flag_clutch_pressed, flt_maf_sensor, fmon_obd_cycle_en, flag_igk_on, cfg_trans_auto, fmon_fault_active, b_FDBA_11, b_FDBC_0, b_FDBC_2;
 
 
 /* fault numbers of this function: 430037 numbers are 4 lower (fltrep.h records, faults.h neighbours) */

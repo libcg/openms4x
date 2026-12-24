@@ -84,11 +84,11 @@ extern const uint8 c_iga_inc_ad;          /* 430069: 0x70B9B */
 extern struct init20 v_init20_40508, v_init20_40530;
 extern struct init24 v_init24_40558;
 extern uint16 x_u16_arr_E1D4[2];
-extern uint16 i_F9C0[24], v_4074E[6];
+extern uint16 i_F9C0[24];
 extern uint16 v_u16_arr_4075A[6], v_40830;
 extern uint16 v_41B5C, v_41B62;
 extern uint32 x_u32_E1E0;
-extern uint8 v_40508[40], v_40530[40], v_40558[48], v_40588[14], v_40596[14], v_40A85[6], v_40BF3[6];
+extern uint8 v_40508[40], v_40530[40], v_40558[48], v_40588[14], v_40596[14];
 extern uint8 v_410DA[6];
 
 extern uint16 tab_curve_near_u16(const uint16 *tbl, uint8 x);
