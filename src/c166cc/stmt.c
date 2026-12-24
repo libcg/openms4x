@@ -199,14 +199,15 @@ void g_expr_stmt(Gen *g, Node *e) {
             }
         }
         if (nk(nm, NK_ID) && nm->name && strcmp(nm->name, "_srst") == 0) {
-            if (F.SRSTLONG && opt_true(g, "srstlong")) {
-                /* SRSTLONG: a conditional jump forward over the software reset is long (jmpa) */
-                int i, j;
+            if (F.SRSTLONG) {
+                /* SRSTLONG: a conditional jump forward over a software reset block with a call is long (jmpa) */
+                int i, j, has_call = 0;
                 for (i = g->nout - 1; i >= 0; i--) {
                     char lab[64];
                     const char *t = g->out[i];
                     const char *c = strstr(t, "jmpr cc_");
                     int defined = 0;
+                    if (strstr(t, "call")) has_call = 1;
                     if (!c || strstr(t, "cc_UC")) continue;
                     if (sscanf(strchr(c, ',') ? strchr(c, ',') + 1 : "", " %63s", lab) != 1) continue;
                     for (j = 0; j < g->nout; j++) {
@@ -214,6 +215,7 @@ void g_expr_stmt(Gen *g, Node *e) {
                         if (!strncmp(g->out[j], lab, n) && g->out[j][n] == ':') defined = 1;
                     }
                     if (!defined) {
+                        if (!has_call) break;
                         char *s = cc_strdup(t);
                         char *q = strstr(s, "jmpr");
                         memcpy(q, "jmpa", 4);

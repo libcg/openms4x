@@ -10,7 +10,6 @@
 #pragma c166cc iramld on
 #pragma c166cc nozob on
 #pragma c166cc nofark2 on
-#pragma c166cc srstlong on
 #pragma c166cc hugeld on
 #pragma c166cc andbyte on
 #pragma c166cc nouclim on
