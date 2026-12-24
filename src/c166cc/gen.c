@@ -1897,8 +1897,8 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
             if (has0 && hasm && !(F.ZOWONLY && zs[i].nv != 2)) set_add(&g->zo_vars, zs[i].n);
         }
     }
-    if (F.ZOB && !opt_true(g, "nozob")) {
-        typedef struct { char *n; int v[8]; int nv; int bad; } ZB;
+    if (F.ZOB) {
+        typedef struct { char *n; int v[8]; int nv; int nw; int bad; } ZB;
         ZB zb[64];
         int nz = 0, k;
         for (i = 0; i < asg.n; i++) {
@@ -1906,8 +1906,9 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
             int c = 0;
             if (!nk(a->lvalue, NK_ID)) continue;
             for (k = 0; k < nz; k++) if (strcmp(zb[k].n, a->lvalue->name) == 0) break;
-            if (k == nz && nz < 64) { zb[nz].n = a->lvalue->name; zb[nz].nv = 0; zb[nz].bad = 0; nz++; }
+            if (k == nz && nz < 64) { zb[nz].n = a->lvalue->name; zb[nz].nv = 0; zb[nz].nw = 0; zb[nz].bad = 0; nz++; }
             if (k >= nz) continue;
+            zb[k].nw++;
             if (a->op && strcmp(a->op, "=") == 0 && cval(a->rvalue, &c)) {
                 c &= 0xFF;
                 if (zb[k].nv < 8) {
@@ -1930,7 +1931,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 if (zb[i].v[t] == 0) ok0 = 1;
                 if (zb[i].v[t] == 0xFF) okf = 1;
             }
-            if (!zb[i].bad && zb[i].nv == 2 && ok0 && okf) set_add(&g->zo_bvars, zb[i].n);
+            if (!zb[i].bad && zb[i].nv == 2 && ok0 && okf && map_int(&g->id_count, zb[i].n, 0) - zb[i].nw <= 1) set_add(&g->zo_bvars, zb[i].n);
         }
     }
     {
