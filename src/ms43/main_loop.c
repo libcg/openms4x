@@ -7,6 +7,7 @@
  * ring-queued tasks (-> c_6E3BE), and runs the idle counter/hook f_23F00.
  */
 #include "ms43.h"
+#include "globals.h"
 
 typedef void (*sched_fn_t)(void);
 
@@ -14,24 +15,18 @@ typedef void (*sched_fn_t)(void);
 #define ENQ_MID(code) { task_q_med_buf[task_q_med_wr] = (code); task_q_med_wr = (task_q_med_wr + 1) & 0x1F; if (task_q_med_wr == task_q_med_rd) { b_FD84_7 = 1; task_q_med_rd = (task_q_med_rd + 1) & 0x1F; } }
 #define ENQ_LO(code) { task_q_lo_buf[task_q_lo_wr] = (code); task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F; if (task_q_lo_wr == task_q_lo_rd) { b_FD84_8 = 1; task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F; } }
 
-extern bit b_FD1C_5, b_FD2C_7, b_FD2C_8, b_FD34_0, b_FD34_9, b_FD6E_1;
-extern bit b_FD78_5, b_FD7A_5, b_FD80_12, b_FD84_4, b_FD84_6, b_FD84_7, b_FD84_8, b_FD84_9;
-extern bit b_FD96_10, b_FDDA_6;
+extern bit b_FD84_9;
+extern bit b_FDDA_6;
 #if SW_VERSION == 430037
-extern bit b37_FD4A_8, b37_FD4A_12;
 extern uint8 c37_70A48;
 #endif
 
-extern uint8 vb_adc_raw, igk_adc_raw, task_q_hi_rd, task_q_hi_wr, task_q_med_rd, task_q_med_wr, task_q_lo_rd, task_q_lo_wr;
-extern uint8 task_q_hi_buf[32], task_q_med_buf[32], task_q_lo_buf[32], i_FCB5, i_FCB6;
-extern uint8 v_40171, eol_test_mode, x_E7DE, x_E7E9, fv_41CEA;
 /* x_E7DD and x_E378 are shared across task/ISR boundaries, matching stock's fresh reloads */
 extern volatile uint8 x_E7DD;
 extern volatile uint16 x_E378;
-extern uint16 v_40C68, v_40C94, v_40E02, v_411C6, v_411C8;
-extern uint16 x_E29E, main_loop_tick, x_E39A[2], x_E39E[0x13], x_E3BA, x_E3C4[0x26], x_E410[0x13];
-extern uint16 x_E5EA, x_E5FE, x_E64E, x_E650, x_E652, i_FDEE;
-extern volatile uint16 WDTCON_FFAE;
+extern uint16 v_40C68, v_40C94, v_40E02, v_411C8;
+extern uint16 x_u16_arr_E39A[2], x_E39E[0x13], x_u16_arr_E3C4[0x26], x_u16_arr_E410[0x13];
+extern uint16 x_E5EA, x_E5FE, x_E64E, x_E650, i_FDEE;
 extern sched_fn_t c_6E286[], c_6E28E[], c_6E2DA[], c_6E372[], c_6E3BE[], c_6E4BE[];
 
 extern void cal_blk_chk_bank0(void), cal_blk_chk_bank1(void), cal_blk_chk_next_slot(void), f_23F00(void);
@@ -59,15 +54,15 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                 adc_mux_sample_update();
             }
             for (i = 0; i < 2; i++) {
-                n = x_E39A[i];
+                n = x_u16_arr_E39A[i];
                 if (n != 0) {
                     if (--n == 0) {
-                        x_E39A[i] = n;
+                        x_u16_arr_E39A[i] = n;
 #pragma c166cc hugefpc
                         c_6E286[i]();
 #pragma c166cc hugefpc off
                     } else {
-                        x_E39A[i] = n;
+                        x_u16_arr_E39A[i] = n;
                     }
                 }
             }
@@ -178,15 +173,15 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     f_2EAD8();
                 }
                 for (i = 0; i < VSEL(0x26, 0x25); i++) {
-                    n = x_E3C4[i];
+                    n = x_u16_arr_E3C4[i];
                     if (n != 0) {
                         if (--n == 0) {
-                            x_E3C4[i] = n;
+                            x_u16_arr_E3C4[i] = n;
 #pragma c166cc hugefpc
                             c_6E2DA[i]();
 #pragma c166cc hugefpc off
                         } else {
-                            x_E3C4[i] = n;
+                            x_u16_arr_E3C4[i] = n;
                         }
                     }
                 }
@@ -207,15 +202,15 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     ENQ_LO(0x1E);
                 }
                 for (i = 0; i < VSEL(0x13, 0x12); i++) {
-                    n = x_E410[i];
+                    n = x_u16_arr_E410[i];
                     if (n != 0) {
                         if (--n == 0) {
-                            x_E410[i] = n;
+                            x_u16_arr_E410[i] = n;
 #pragma c166cc hugefpc
                             c_6E372[i]();
 #pragma c166cc hugefpc off
                         } else {
-                            x_E410[i] = n;
+                            x_u16_arr_E410[i] = n;
                         }
                     }
                 }

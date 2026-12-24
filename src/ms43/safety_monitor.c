@@ -1,30 +1,27 @@
 /* Monitoring controller (watchdog / SPI Q&A) protocol state machine. */
 #include "ms43.h"
+#include "globals.h"
 
 #include "protos.h"
-extern bit b_FD7E_8, b_FD7E_10, b_FD7E_11, b_FD7E_12, b_FD7E_13, b_FD7E_14, b_FD7E_15;
-extern bit b_FD80_0, b_FD80_1, b_FD80_2, b_FD80_3, b_FD80_4, b_FD80_6;
-extern bit b_FD82_8, b_FD84_6, b_FDDA_6, b_FDE8_4, b_FDFE_9;
+extern bit b_FD7E_13;
+extern bit b_FD80_0;
+extern bit b_FDDA_6;
 
 typedef union {
     uint16 w;
     struct { uint8 lo, hi; } b;
 } u16_bytes_t;
 
-extern uint8 x_E00B, x_E00C, x_E00D, x_E00E, x_E00F, x_E010, x_E011, x_E012, x_E013, x_E014;
+extern uint8 x_E00B, x_E00C, x_E00F, x_E013;
 extern uint8 x_E015, x_E016, x_E017, x_E018, x_E019;
 extern uint8 x_E01A, x_E01B, x_E01C, x_E01D, x_E01E, x_E01F, x_E020;
-extern uint8 x_E021, x_E022, x_E023, x_E024, x_E025, x_E026, mon_l2_wdg_state, x_E028;
-extern uint8 x_E7E9, sw_reset_cnt, x_E7EE;
-extern uint16 x_E68A;
+extern uint8 x_E021, x_E022, x_E023, x_E024, x_E025, x_E026;
 extern u16_bytes_t x_E68C, x_E68E;
 extern uint16 x_F8DC, x_F8F4, x_F8F6;
-extern uint8 i_FBD1, i_FBD2, i_FBD3, i_FBD4;
+extern uint8 i_FBD1, i_FBD3, i_FBD4;
 extern volatile uint8 i_FC27, i_FC28, i_FC29, i_FC2A, i_FC2B, i_FC2C, i_FC2D, i_FC2E, i_FC2F;
 extern volatile uint8 i_FC30, i_FC31, i_FC32, i_FC33, i_FC34, i_FC35, i_FC36, i_FC37, i_FC38;
-extern uint8 task_q_hi_rd, task_q_hi_wr, task_q_hi_buf[32];
-extern volatile sint16 i_FDD2;
-extern uint16 i_FDDC;
+extern volatile sint16 i_vol_s16_FDD2;
 extern const uint16 c_6E4D2[];
 
 extern void hw_ssc_spi_init(void);
@@ -80,8 +77,8 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                             i_FC31 = 0;
                             i_FC32 = 0;
                             i_FC33 = 0;
-                            i_FC34 = (uint8)i_FDD2;
-                            i_FC35 = (uint8)(i_FDD2 >> 8);
+                            i_FC34 = (uint8)i_vol_s16_FDD2;
+                            i_FC35 = (uint8)(i_vol_s16_FDD2 >> 8);
                             i_FC36 = 0;
                             i_FC37 = 0;
                             mon_l2_wdg_state = 0xCF;
@@ -116,8 +113,8 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                         i_FDDC = x_E68E.w;
                         i_FC33 = q;
                         x_E01F = q;
-                        i_FC34 = (uint8)i_FDD2;
-                        i_FC35 = (uint8)(i_FDD2 >> 8);
+                        i_FC34 = (uint8)i_vol_s16_FDD2;
+                        i_FC35 = (uint8)(i_vol_s16_FDD2 >> 8);
                         i_FC36 = x_E00B;
                         x_E00B = 0;
                         i_FC37 = x_E00C;
@@ -221,8 +218,8 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                             } else {
                                 x_E020++;
                             }
-                            i_FC34 = (uint8)i_FDD2;
-                            i_FC35 = (uint8)(i_FDD2 >> 8);
+                            i_FC34 = (uint8)i_vol_s16_FDD2;
+                            i_FC35 = (uint8)(i_vol_s16_FDD2 >> 8);
                             i_FC36 = x_E00B;
                             x_E00B = 0;
                             i_FC37 = x_E00C;
@@ -310,8 +307,8 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
             i_FC36 = 0;
             i_FC37 = 0;
         } else {
-            i_FC34 = (uint8)i_FDD2;
-            i_FC35 = (uint8)(i_FDD2 >> 8);
+            i_FC34 = (uint8)i_vol_s16_FDD2;
+            i_FC35 = (uint8)(i_vol_s16_FDD2 >> 8);
             i_FC36 = x_E00B;
             x_E00B = 0;
             i_FC37 = x_E00C;

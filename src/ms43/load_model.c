@@ -1,21 +1,17 @@
 /* Intake manifold pressure / air-mass load model and cam-phase map interpolation (load_model_airmass_calc; 037 f37_3D7EC). */
 #include "ms43.h"
+#include "globals.h"
 
 #include "protos.h"
-extern bit b_FD14_9, b_FD14_10, b_FD2A_12, b_FD2C_9, b_FD2C_11;
-extern bit b_FD42_6, b_FD42_7, b_FD42_8, b_FD42_9, b_FD42_10;
-extern bit b_FD48_0, b_FD98_0, b_FD98_2;
 
-extern uint8 v_4007F, cyl_idx_cur, v_40189, v_40403, v_40404, v_40405, v_40406, v_40425, v_40432;
-extern uint16 v_404C8, v_406AA;
-extern uint16 v_40FD6, v_40FDC, v_40FDE, v_40FE0, v_40FE2;
+extern uint8 v_40403, v_40406;
 extern sint16 v_40FD8, v_40FDA, v_40FE4;
-extern uint16 x_E05A, x_E0E4, cyl_period_ticks[], x_E15E, x_E2F6;
+extern uint16 cyl_period_ticks[];
 extern volatile uint16 x_E31E, x_E330;
-extern uint16 x_E31A, load_airmass_filt, x_E322, x_E324, x_E328, x_E32A, x_E32C, x_E32E;
-extern uint16 x_E332, x_E334, x_E338, x_E33A, x_E33E, x_E340, x_E342, x_E344, x_E346, ac_load_delay_tmr;
+extern uint16 x_E31A, x_E322, x_E32E;
+extern uint16 x_E332, x_E338, x_E33E, x_E340, x_E342, x_E344, x_E346;
 extern sint16 x_E33C;
-extern uint8 x_E31C, x_E31D, x_E31F, x_E33B;
+extern uint8 x_u8_E31C, x_E31D, x_E31F, x_E33B;
 extern uint16 i_FD98;
 
 extern const uint16 c_7072C, c_70734, c_70736, c_70738, c_70782;
@@ -70,8 +66,8 @@ extern uint16 f_5191A(uint16 a, uint16 b);
 
 #define INTERP_MAP(m_lo, m_hi) \
     (x_E33A = f_51184( \
-        f_51900(f_50168(m_hi), x_E31C * v_40403), \
-        f_51900(f_50168(m_lo), (0xFF - x_E31C) * v_40403)))
+        f_51900(f_50168(m_hi), x_u8_E31C * v_40403), \
+        f_51900(f_50168(m_lo), (0xFF - x_u8_E31C) * v_40403)))
 
 #pragma c166cc swtab 6CCE4
 /* Main engine load and cylinder air-mass model calculation. */

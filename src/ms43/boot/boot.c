@@ -20,21 +20,18 @@ struct blkent {
     uint16 sum;
 };
 
-uint8 boot_rx_byte(void);
 
 void boot_tx_frame(uint8 *p, sint16 n);
 
-uint8 boot_rx_frame(void);
 
 void boot_run_blocks(void);
 
 extern struct blkent loader_block_table[];   /* boot_tables.c */
 extern uint8 x_E000[], i_F700[], i_F74D[];
 extern void * i_F800;
-extern volatile uint16 T5_FE46, S0TBUF_FEB0, S0BG_FEB4, S0CON_FFB0;
+extern volatile uint16 T5_FE46, S0TBUF_FEB0, S0BG_FEB4;
 extern volatile uint8 S0RBUF_FEB2;
 
-extern uint16 boot_frame_cks(uint8 *p, sint16 n);
 extern uint16 boot_block_sum(uint8 *p, sint16 n);
 
 #pragma c166cc isr FC40

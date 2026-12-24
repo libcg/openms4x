@@ -104,8 +104,6 @@ void tps_flagrec_update(void) /* 430069: 0x1A884; name inferred */
  * the deviation flags b_FD16_10/11 (430069 also b_FD16_12) and their OR b_FD16_8. 430069 counts the hold time x_E19A
  * down at the start and blocks on v_40896; 430037 counts it down in the decay branch and keeps its state in b_FD18_1. */
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
-extern void tab_axis_y_u8(uint32 p, uint16 v), tab_axis_x_u16(uint32 p, uint16 v);
-extern uint16 tab_map_u16(uint32 p);
 extern uint16 x_E190, x_E192, x_E194, x_E196, x_E198, x_E19A, x_E19C, x_E19E, x_E1A0, x_E0FE;
 extern uint16 x_E34A;
 extern uint16 v_40902;

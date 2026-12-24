@@ -1,15 +1,12 @@
 /* tabcalc_load_torque_step (037 f37_168C8): table-driven correction calculations. */
 #include "ms43.h"
 #include "globals.h"
+#include "protos.h"
 #include "calapi.h"
 
 extern uint16 muldiv_s16_rnd_sat(uint16 a, uint16 b, uint16 c);
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
-extern uint16 add_u16_sat(uint16 a, uint16 b);
 extern uint16 abs_s16(sint16 a);
-extern uint16 div_frac_u16_sat(uint16 a, uint16 b);
-extern uint16 mul_u16_shr8_sat_b(uint16 a, uint16 b);
 
 extern uint8 v_400A3, v_400A7;
 extern sint8 v_40101;
@@ -215,21 +212,12 @@ extern sint32 x_s32_E378;
 #define CAL_1F101C VSEL(0x001F101C, 0x001F04B0)
 #define CAL_1F10DC VSEL(0x001F10DC, 0x001F0570)
 #define CAL_1F113C VSEL(0x001F113C, 0x001F05D0)
-extern uint16 absdiff_u16(uint16 a, uint16 b);
 extern sint16 add_s16_sat_hi(uint16 a0, uint16 a1);
-extern uint16 add_u16_s16_sat(uint16 a, uint16 b);
-extern uint8 add_u8_s16_sat(uint16 a, sint16 b);
 extern uint16 div_frac_s16_rnd_sat(uint16 a0, uint16 a1);
 extern uint16 scale_u16_knee_0842(uint16 a0, uint16 a1);
 extern uint16 scale_u32_knee_0842(sint32 a, uint16 b);
-extern uint16 lerp_u16(uint16 a, uint16 b, uint16 c);
-extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
-extern uint16 mul_u16_shr12_sat(uint16 a, uint16 b);
-extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 extern uint16 mul_u16_shr5_sat(uint16 a0, uint16 a1);
 extern sint16 mulfrac_s16(sint16 a, uint16 b);
-extern uint16 mulfrac_u16(uint16 a, uint16 b);
-extern uint8 tab_dcurve_w_u8(const uint8 *t, uint16 x);
 
 extern const uint8 c_6C2DE[];
 extern const uint8 c_6C2E6[];

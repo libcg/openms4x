@@ -11,14 +11,11 @@
 
 #pragma c166cc dpp 2 2
 
-uint8 boot_rx_byte(void);
 
-uint8 boot_rx_frame(void);
 
 extern volatile uint16 T5_FE46, S0TBUF_FEB0, S0BG_FEB4;
 
 extern uint16 boot_poll_irqs(void);
-extern uint16 boot_frame_cks(uint8 *p, sint16 n);
 
 uint8 boot_rx_byte(void) /* 430069: 0x081B4 */
 {

@@ -504,4 +504,7 @@ extern void flash_rom_call_4arg(huge_uint16 *dst, uint16 *src, uint16 n);
 extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
 extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
+extern uint16 boot_frame_cks(uint8 *p, sint16 n);
+extern uint8 boot_rx_byte(void);
+extern uint8 boot_rx_frame(void);
 #endif
