@@ -323,7 +323,6 @@ typedef struct Flags {
     int VOLREAD;
     int FARALU;
     int FARCMPB;
-    int IRAMLD;
     int DIVFIRSTB;
     int LHOMEREG;
     int LCMPRF;

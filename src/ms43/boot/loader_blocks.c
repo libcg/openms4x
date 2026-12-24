@@ -2242,7 +2242,6 @@ void ldr_115_unlock(uint16 cmd);
 uint16 ldr_115_erase_ifx(volatile huge_uint16 *a);
 void ldr_115_ifx_cmd(sint16 cmd, uint16 seg);
 
-#pragma c166cc iramld on
 #pragma c166cc nofark on
 #pragma c166cc lcallst on
 #pragma c166cc lstdirect on
@@ -2406,7 +2405,6 @@ huge_uint8 *ldr_fl_area_addr(huge_uint16 *q);
 huge_uint8 *ldr_fl_addr(const uint8 *p, uint16 mode);
 uint16 ldr_fl_kind(huge_uint8 *a);
 
-#pragma c166cc iramld on
 #pragma c166cc nofark on
 #pragma c166cc lcallst on
 #pragma c166cc run E000
@@ -2885,7 +2883,6 @@ struct ldr_fl_state ldr_fl = {          /* 430069: 0x0B4A8; name inferred */
 const uint16 ldr_fl_basis[8] = {        /* 430069: 0x0B4B2; name inferred */
     GEN_ldr_fl_basis
 };
-#pragma c166cc iramld off
 #pragma c166cc nofark off
 #pragma c166cc lcallst off
 

@@ -1272,10 +1272,6 @@ char *g_cond_leaf(Gen *g, Node *e) {
                            (!F.CMPZONCEI || (gv && gv->has_addr && !gv->has_page && gv->addr >= 0xF600 && gv->addr < 0xFE00));
                 int keep = gv && (size == 1 || (F.CMPZW && 0) ||
                                    (F.CMPZD2 && gv->addr >= 0x8000 && gv->addr < 0xC000));
-                /* IRAMLD units: a variable read only for this one zero test is not held (R1.2p) */
-                if (keep && once && F.IRAMLD && opt_true(g, "iramld") &&
-                    !(F.CACHEPREFB && size == 1 && opt_true(g, "cachepref")))
-                    cache_del(g, l.val);
                 if (keep && !once) {
                     cache_set_how(g, l.val, "st");
                     if (F.CMPZD2 && size == 2 && gv->addr >= 0x8000 && gv->addr < 0xC000) {

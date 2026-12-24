@@ -794,13 +794,6 @@ int g_protected(Gen *g, int r, int size) {
         snprintf(pat_, sizeof pat_, "cmp r%d, #", r);
         for (i_ = g->nout - 1; i_ >= 0; i_--) { const char *t_ = lstrip(g->out[i_]); if (starts(t_, pat_)) return 1; if (strchr(t_, ':')) break; }
     }
-    /* IRAMLD: a loaded internal-RAM variable keeps its register against the load of another internal-RAM variable */
-    if (F.IRAMLD && opt_true(g, "iramld") && c && strcmp(c->kind, "var") == 0 && c->size == size && cache_how_is(c, "ld") &&
-        !g->has_req_class && !c->key_int && g->has_req_op && strcmp(g->req_op.kind, "mem") == 0 &&
-        g->req_op.val >= 0xF600 && g->req_op.val < 0xFE00) {
-        Var *gv = map_get(g->globals, c->name);
-        if (gv && gv->has_addr && !gv->has_page && gv->addr >= 0xF600 && gv->addr < 0xFE00) return 1;
-    }
     if (F.FRPROT && c && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") && g->has_req_class &&
         strcmp(g->req_class, "frame") == 0 && g->has_frame_names && !c->key_int &&
         map_has(&g->frame_names, c->name) && !(F.FRPW && c->size != size))

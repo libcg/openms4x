@@ -7,7 +7,6 @@
 
 /* The boot sector code was generated in a different mode from the program's; these per-unit options of
  * c166cc select it (docs/compiler-rules.md, "Boot sector code generation"). */
-#pragma c166cc iramld on
 #pragma c166cc nozob on
 #pragma c166cc nofark2 on
 #pragma c166cc hugeld on

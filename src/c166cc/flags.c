@@ -352,7 +352,6 @@ void flags_load(void) {
     F.VOLREAD = env_on("C166CC_VOLREAD", 1);
     F.FARALU = env_on("C166CC_FARALU", 1);
     F.FARCMPB = env_on("C166CC_FARCMPB", 1);
-    F.IRAMLD = env_on("C166CC_IRAMLD", 1);
     F.DIVFIRSTB = env_on("C166CC_DIVFIRSTB", 1);
     F.LHOMEREG = env_on("C166CC_LHOMEREG", 1);
     F.LCMPRF = env_on("C166CC_LCMPRF", 1);
