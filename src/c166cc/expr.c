@@ -380,7 +380,7 @@ int g_to_owned_reg(Gen *g, Op op, int size, int want, int zo) {
         g_free(g, op);
         return want;
     }
-    if (strcmp(op.kind, "reg") == 0 && !reg_has(g, op.val) && !(g->kcmpany && want >= 6 && reg_has(g, want) && g_protected(g, op.val, size))) return op.val;
+    if (strcmp(op.kind, "reg") == 0 && !reg_has(g, op.val) && !(F.KCMPANY && want >= 6 && reg_has(g, want) && g_protected(g, op.val, size))) return op.val;
     if (strcmp(op.kind, "reg") == 0 && want >= 0 && op.val == want) return op.val;
     if (strcmp(op.kind, "reg") == 0 && op.last && !(size == 1 && op.val >= 8) && want < 0) return op.val;
     if (want >= 0 && (!busy_has(g, want) || reg_has(g, want)) &&

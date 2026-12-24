@@ -492,7 +492,6 @@ void immo_flash_record_program(void) /* 430069: 0x2EF40 */
     huge_uint16 *p;
     uint16 k;
     p = fc_00250;
-#pragma c166cc kcmpany
     if (immo_code_word == 0xFFFF && *p != 0xFFFF) {
         immo_flash_prog_sig = 0xFEFE;
         flash_unlock_key0 = 0x65;
@@ -534,7 +533,6 @@ void immo_flash_record_program(void) /* 430069: 0x2EF40 */
         k = 6;
     else
         k = 0xAA55;
-#pragma c166cc kcmpany off
     if (k == 0x55AA) {
         immo_auth_magic = 0x55AA;
         return;

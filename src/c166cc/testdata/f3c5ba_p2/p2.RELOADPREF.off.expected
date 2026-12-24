@@ -16,7 +16,7 @@ mov r3, [0x9020]
 jmpr cc_NE, _L1
 bset 0xFD44.9
 mov [0x9020], r13
-mov r4, [0x9020]
-mov [0x9022], r4
+mov r3, [0x9020]
+mov [0x9022], r3
 _L1:
 rets

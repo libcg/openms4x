@@ -521,7 +521,6 @@ void idle_air_flow_ctrl_step(void) /* 430069: 0x30560 */
     uint16 w9;
     sint16 s8;
     uint16 w7, w6;
-    #pragma c166cc kcmpany
 
     if (!opst_start) {
         switch (i_FD9C & 0x0141) {

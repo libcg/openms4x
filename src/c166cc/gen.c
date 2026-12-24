@@ -789,7 +789,7 @@ int g_protected(Gen *g, int r, int size) {
         return 1;
     /* KCMPANY (scoped pragma): a word variable loaded and compared with an immediate keeps its register
      * against later loads until a label, beyond the 4-line window of KCMPLDW */
-    if (g->kcmpany && size == 2 && c && strcmp(c->kind, "var") == 0 && c->size == 2 && (cache_how_is(c, "ld") || (cache_how_is(c, "st") && g->cmpz_on[r])) && !c->key_int) {
+    if (F.KCMPANY && !g->has_req_class && size == 2 && c && strcmp(c->kind, "var") == 0 && c->size == 2 && (cache_how_is(c, "ld") || (cache_how_is(c, "st") && g->cmpz_on[r])) && !c->key_int) {
         int i_; char pat_[32];
         snprintf(pat_, sizeof pat_, "cmp r%d, #", r);
         for (i_ = g->nout - 1; i_ >= 0; i_--) { const char *t_ = lstrip(g->out[i_]); if (starts(t_, pat_)) return 1; if (strchr(t_, ':')) break; }

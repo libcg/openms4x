@@ -12,7 +12,6 @@ void f_30560(void)
 {
 	uint16 w9;
 	sint16 s8;
-	#pragma c166cc kcmpany
 	w9 = f_51584((((uint16)v_40432 * 3) >> 2) - 0x30, -0x30, 0x7F);
 	if (v_408BA != 0) {
 		if (v_408BA > 0) {

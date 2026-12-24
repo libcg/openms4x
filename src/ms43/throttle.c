@@ -855,9 +855,6 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
 #endif
 
     #pragma c166cc callstkeep
-#if SW_VERSION == 430037
-    #pragma c166cc kcmpany
-#endif
     b_FD44_1 = 1;
     v_40FFC = v_4100E;
     v_4100E = v_4100C;

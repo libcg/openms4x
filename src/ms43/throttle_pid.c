@@ -187,9 +187,7 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
         x_E0C8 = c_70A32;
 
     pwm = ((uint32)(uint16)(x_E0C8 << 1) * (uint16)0xEA60) >> 16;
-    #pragma c166cc kcmpany
     if (e_F034 < s_FE34 && (x_E0C8 < 0) != b_FD82_11) {
-    #pragma c166cc kcmpany off
         PWMCON0_FF30_2 = 0;
         s_FE34 = pwm;
         PWMCON0_FF30_2 = 1;

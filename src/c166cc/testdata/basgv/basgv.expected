@@ -58,14 +58,14 @@ rets
 mov r4, [0xE0C8]
 cmp r4, #0
 jmpr cc_SGE, _L2
-mov r4, #1
+mov r5, #1
 jmpr cc_UC, _K3
 _L2:
-mov r4, #0
-_K3:
 mov r5, #0
-bmov r5.0, 0xFD82.11
-cmp r4, r5
+_K3:
+mov r4, #0
+bmov r4.0, 0xFD82.11
+cmp r5, r4
 jmpr cc_EQ, _L1
 mov r4, #1
 mov [0xE0D2], r4

@@ -1159,8 +1159,6 @@ void g_stmt(Gen *g, Node *s) {
             g_out_raw(g, "; BYTEZEXT");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "ifreload"))
             g->ifreload_next = F.IFRELOAD;
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "kcmpany"))
-            g->kcmpany = F.KCMPANY && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "callstkeep"))
             g->callstkeep = F.CALLSTKEEP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "bcmpiram"))

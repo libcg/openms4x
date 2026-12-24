@@ -325,7 +325,7 @@ struct Gen {
     int stmt_no;
     int swloop_scope;  /* SWLOOP scoped pragma region */
     int lastv_on[16]; int lastv_addr[16];
-    int ifreload_next; int kcmpany;
+    int ifreload_next;
     int callstkeep;    /* CALLSTKEEP scoped pragma: a stored byte call result keeps its st descriptor */
     int bcmpiram;      /* BCMPIRAM scoped pragma: a byte compared with internal-RAM memory is not held */
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
