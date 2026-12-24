@@ -1397,7 +1397,11 @@ char *g_cond_leaf(Gen *g, Node *e) {
                 Cache *c = cache_get(g, l.val);
                 if (c && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") &&
                     (strcmp(c->name, "@vld") != 0 || rhs.val < 0x8000) &&
-                    !(g->bcmpiram && size == 1 && rhs.val >= 0xF600 && rhs.val < 0xFE00)) {
+                    !(F.BCMPIRAM && size == 1 && e->op && !strcmp(e->op, "==") &&
+                      rhs.val >= 0xF600 && rhs.val < 0xFE00 &&
+                      !(map_get(g->globals, c->name) &&
+                        ((Var *)map_get(g->globals, c->name))->has_addr &&
+                        ((Var *)map_get(g->globals, c->name))->addr >= 0xF600))) {
                     cache_set_how(g, l.val, "st");
                     if (F.CMPROMX && (size == 2 || (F.CMPROMXB && size == 1)) && e->op &&
                         (!strcmp(e->op, "<") || !strcmp(e->op, ">") || !strcmp(e->op, "<=") ||

@@ -64,7 +64,6 @@ extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
 void tq_limit_init_step(void) /* 430069: 0x10000 */
 {
 #pragma c166cc callstkeep
-#pragma c166cc bcmpiram
     uint16 w9, w8;
     uint8 hi;
 

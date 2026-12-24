@@ -21,8 +21,8 @@ movb rl4, [0x84E5]
 cmpb rl4, [0xFB5A]
 jmpr cc_NE, _L2
 bclr 0xFD20.11
-movb rl5, [0xFB5A]
-movb [0xFB5D], rl5
+movb rl4, [0xFB5A]
+movb [0xFB5D], rl4
 rets
 _L2:
 movb rl4, [0x84E5]
