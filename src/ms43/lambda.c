@@ -2156,7 +2156,6 @@ tail:
 
 /* lam_bank_ctrl_step copies the bank flag words i_FDAE/i_FDB0 in and out of each bank record. Stock does not keep the
    register just stored to i_FDAE (the next load reuses r4), as for an address-taken variable: */
-#pragma c166cc aliased i_FDAE
 extern bit b_FD40_2;
 extern const uint8 c_70BBF;
 extern void lam_bank_ctrl_init_step(struct bank_b *p), lam_ctrl_map_a(struct bank_b *p), lam_ctrl_map_b(struct bank_b *p);

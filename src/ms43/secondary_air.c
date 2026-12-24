@@ -785,7 +785,6 @@ extern uint8 v_4041E, v_4041F, v_40423, v_40424;
 extern uint16 v_u16_4051C, v_4051E, v_u16_40544, v_40546;
 extern uint16 x_E3F0, x_E3F2;
 extern uint16 i_FDAE;
-#pragma c166cc aliased i_FDAE
 extern struct bank_b *x_E35C;
 
 

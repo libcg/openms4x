@@ -695,7 +695,6 @@ void sys_io_diag_init(void) /* 430069: 0x5E772; name inferred */
 	i_FC22 = 0x96;
 }
 
-#pragma c166cc isrpsw on
 /* sys_prog_startup_main: program start-up after the boot hand-over (037 twin f37_58A6E). Runs the init chain of the modules,
    then sets IEN. hw_ram_mirror_pair_a / hw_ram_mirror_pair_b report in USR0 whether hw_ram_mirror_zero_all must run. The two A/D results x_E528 / x_E520
    (top 8 of 10 bits) set the supply-voltage flags b_FD78_8/9 (low) and flag_vb_low_supply (high) against the constants, or
@@ -810,4 +809,3 @@ void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */
 	main_loop_tick = (uint16)(WDT_FEAE - 0x9200) / 0x03A9 >> 1;
 	task_dispatcher_loop();
 }
-#pragma c166cc isrpsw off

@@ -414,9 +414,6 @@ void cp_lam_tra(uint8 en) /* 430069: 0x209E0; name inferred */
     }
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s on
-#endif
 void cp_lam_cor(void) /* 430069: 0x20BD8; name inferred */
 {
     uint16 t, a;
@@ -460,9 +457,6 @@ void cp_lam_cor(void) /* 430069: 0x20BD8; name inferred */
     cppwm = cp_flow_scale_clamp(v_40724);
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s off
-#endif
 /* Clear canister-purge adaptation state v_40714/v_40716/v_4012D. */
 void cp_adapt_state_clear(void) /* 430069: 0x20D96 */
 {

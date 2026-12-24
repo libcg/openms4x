@@ -52,7 +52,6 @@ struct camctl_cal {
 #pragma c166cc lstdirect on
 
 extern uint16 i_FDAE;
-#pragma c166cc aliased i_FDAE
 extern uint32 v_u32_40C16;
 extern const uint8 c_70B02, c_70B06, c_70B50, c_70B51, c_70B66, c_70B73, c_70B74, c_70C6E;
 extern uint16 abs_s16_to_u16(sint16 x);

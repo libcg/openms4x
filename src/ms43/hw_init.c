@@ -2189,7 +2189,6 @@ void hw_ram_mirror_zero_all(void) /* 430069: 0x5FA34; name inferred */
 	ram_mirror_u8_store(&sw_reset_cnt, &x_E7EE, 0);
 }
 
-#pragma c166cc isrpsw on
 
 /* hw_ram_mirror_pair_a / hw_ram_mirror_pair_b: ram_mirror_u8_mismatch on the pair x_E7EC / x_E7ED, and on x_E7E9 / x_E7EB or sw_reset_cnt / x_E7EE */
 extern bit ram_mirror_u8_mismatch(uint8 *a, uint8 *b);
@@ -2206,4 +2205,3 @@ bit hw_ram_mirror_pair_b(void) /* 430069: 0x5FA0C; name inferred */
 		return 1;
 	return 0;
 }
-#pragma c166cc isrpsw off
