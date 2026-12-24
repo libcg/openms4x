@@ -3639,7 +3639,6 @@ void ds2_status_bits_latch(void) /* 430069: 0x62C36 */
    SWSHRGRP would emit 0,4,0x14,0x24,5,...; a global source-order rule breaks matched lam_ch_bank_reset_sel.
    Census over both images: SBLG at 1FB76/1FDD6 only (one family). */
 extern void ds2_reply_v40172_3b(void), ds2_cmd_reset_ack(void);
-#pragma c166cc swsrc_exact on
 /* Top-level DS2 diagnostic command dispatcher (switches on command byte i_F7CD). */
 void ds2_cmd_dispatch(void) /* 430069: 0x1FB76 */
 {
@@ -3674,7 +3673,6 @@ void ds2_cmd_dispatch(void) /* 430069: 0x1FB76 */
 	default: ds2_reply_nak(); break;
 	}
 }
-#pragma c166cc swsrc_exact off
 
 /* ds2_read_fault_memory (069 0x1FD16 / 037 0x24DB8): DS2 fault memory reply (requests 0x04, 0x14, 0x24). */
 extern uint8 v_411DB[];

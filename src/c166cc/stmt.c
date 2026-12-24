@@ -998,12 +998,9 @@ static void s_switch(Gen *g, Node *s) {
             if (empty[k]) em[nempty++] = k;
             else code[ncode++] = k;
         }
-        /* SWSRC_EXACT (support pragma): pure source order of every case value, including shared labels.
-         * One-site stock quirk: f_1FB76 / f37_1FDD6 compare 0,5,4,0x14,0x24,... (#5 before the {4,0x14,0x24}
-         * group). Shape census (over full 430069 and 430037 switch chains): SBLG
-         * (singleton before a lower multi-value group) at those two sites only (one family). A global
-         * source-order rule changes matched f_3AFA6. #pragma c166cc swsrc_exact on|off. */
-        if (opt_true(g, "swsrc_exact")) {
+        /* SWSRC_EXACT: when a switch has both shared case labels and a default branch, emit case tests
+         * in pure source order (f_1FB76 / f37_1FDD6 compare 0,5,4,0x14,0x24,...). */
+        if (F.SWSRC && any_shared && dflt) {
             int a;
             for (a = 0; a < ncode; a++) order[a] = code[a];
             sort_cases(em, nempty, cs, 1);
