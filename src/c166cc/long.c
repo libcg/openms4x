@@ -1752,8 +1752,8 @@ void g_lassign(Gen *g, Var *v, Node *e) {
         busy_add(g, v->reg + 1);
         return;
     }
-    if (F.HADRK && opt_true(g, "hadrk") && strcmp(v->where, "reg") == 0 && v->ty && ty_is_ptr(v->ty) && v->ty->is_huge && nk(e, NK_Cast) &&
-        lcval(e, &k)) {
+    if (F.HADRK && strcmp(v->where, "reg") == 0 && v->ty && ty_is_ptr(v->ty) && v->ty->is_huge && nk(e, NK_Cast) &&
+        lcval(e, &k) && ((k >> 16) & 0xFFFF) == 0) {
         /* HADRK: a huge pointer set to a constant address is loaded with its segment word as a 16-bit immediate
            (an address, like the array of HADRDEST); the offset word takes the short form when it fits */
         if ((k & 0xFFFF) <= 15) g_emitf(g, "mov r%d, #%u", v->reg, (unsigned)(k & 0xFFFF));

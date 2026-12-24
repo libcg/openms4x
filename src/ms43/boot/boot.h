@@ -16,7 +16,6 @@
 #pragma c166cc lhomereg on
 #pragma c166cc lcmpne on
 #pragma c166cc lstdirect on
-#pragma c166cc hadrk on
 #pragma c166cc hugekrf on
 #pragma c166cc icall 03040
 
