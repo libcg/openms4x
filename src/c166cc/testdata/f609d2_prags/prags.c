@@ -18,12 +18,10 @@ void f_60900(void) {
 }
 
 void f_60920(void) {
-#pragma c166cc novolb
     i_FC35 = (uint8)(i_FDD2 >> 8);
     i_FC36 = x_E00B;
     x_E00B = 0;
     i_FC37 = x_E00C;
-#pragma c166cc novolb off
 }
 
 void f_60940(void) {

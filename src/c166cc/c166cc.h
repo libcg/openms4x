@@ -334,7 +334,6 @@ struct Gen {
     int noepi;         /* NOEPI scoped pragma: omit unreachable epilogue after trailing unconditional jump */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
-    int novolb;        /* NOVOLB scoped pragma: do not set @vol descriptor on 1-byte volatile store from reg */
     int cmpwreg;       /* CMPWREG scoped pragma: load memory word RHS of word compare into a scratch register */
     int swsort;        /* SWSORT scoped pragma: sort switch case tests ascending (bypass F.SWSRC) */
     int swdefjmp;      /* SWDEFJMP scoped pragma: keep switch default jump to return label as jmpr/jmpa */

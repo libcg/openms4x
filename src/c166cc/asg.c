@@ -2098,7 +2098,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
        cmpb after every byte store; hs is empty in both images) */
     if (F.STCMPB && size == 1) clr_flags(g);
     g_invalidate_var(g, v->name);
-    if (v->ty && v->ty->is_vol && kind_is(op, "reg") && !(g->novolb && F.NOVOLB && size == 1) && !(F.VOLCALL && nk(rhs, NK_FuncCall)) &&
+    if (v->ty && v->ty->is_vol && kind_is(op, "reg") && !(F.NOVOLB && size == 1 && v->addr >= 0xE000 && v->addr < 0xFE00 && (nk(rhs, NK_BinaryOp) || (nk(rhs, NK_Cast) && nk(rhs->expr, NK_BinaryOp)))) && !(F.VOLCALL && nk(rhs, NK_FuncCall)) &&
         !(F.VOLCALLW && size == 2 && ((v->addr >= 0xE000 && v->addr < 0xE800) || (v->addr >= 0x8000 && v->addr < 0xC000)) && nk(rhs, NK_FuncCall))) {
         g_setdesc(g, r, "@vol", size, "st", NULL);
         g->vol_at_on[r] = 1;

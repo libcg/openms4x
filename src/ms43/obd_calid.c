@@ -22,9 +22,7 @@ void obd_mode9_calid_reply(void) /* 430069: 0x1614C */
 
     switch (v_40096) {
     case 0:
-#pragma c166cc novolb
         obd_tx_d0 = v_40096 + 1;
-#pragma c166cc novolb off
         obd_tx_d1 = c_6FE80[0];
         obd_tx_d2 = c_6FE80[1];
         obd_tx_d3 = c_6FE80[2];
@@ -33,9 +31,7 @@ void obd_mode9_calid_reply(void) /* 430069: 0x1614C */
         v_40096++;
         break;
     case 1:
-#pragma c166cc novolb
         obd_tx_d0 = v_40096 + 1;
-#pragma c166cc novolb off
         obd_tx_d1 = c_6FE80[4];
         obd_tx_d2 = c_6FE80[5];
         obd_tx_d3 = c_6FE80[6];
@@ -45,9 +41,7 @@ void obd_mode9_calid_reply(void) /* 430069: 0x1614C */
         break;
     case 2:
     case 3:
-#pragma c166cc novolb
         obd_tx_d0 = v_40096 + 1;
-#pragma c166cc novolb off
         obd_tx_d1 = 0;
         obd_tx_d2 = 0;
         obd_tx_d3 = 0;
@@ -127,9 +121,7 @@ void obd_mode9_calid_reply(void) /* 430069: 0x1614C */
         break;
     case 6:
     case 7:
-#pragma c166cc novolb
         obd_tx_d0 = v_40096 + 1;
-#pragma c166cc novolb off
         obd_tx_d1 = 0;
         obd_tx_d2 = 0;
         obd_tx_d3 = 0;
