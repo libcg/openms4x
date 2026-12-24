@@ -11,7 +11,6 @@
 #pragma c166cc nofark2 on
 #pragma c166cc hugeld on
 #pragma c166cc andbyte on
-#pragma c166cc lstdirect on
 #pragma c166cc icall 03040
 
 /* ---- C167 serial channel ASC0 (C167CR user's manual: S0CON, S0xIC interrupt control) */

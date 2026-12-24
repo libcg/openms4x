@@ -21,8 +21,8 @@ shl r4, #3
 shl r5, #3
 shr r2, #13
 or r5, r2
-mov [r12], r4
 mov [r12+#0x0002], r5
+mov [r12], r4
 rets
 mov r10, #8
 mov r4, #0xE100

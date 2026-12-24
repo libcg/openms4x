@@ -2244,7 +2244,6 @@ void ldr_115_ifx_cmd(sint16 cmd, uint16 seg);
 
 #pragma c166cc nofark on
 #pragma c166cc lcallst on
-#pragma c166cc lstdirect on
 #pragma c166cc run E000
 /* routine 115: erase a flash sector (address mode in byte 3, address in bytes 4-6) */
 void ldr_flash_sector_erase(void) /* 430069: 0x0AA94; name inferred */
@@ -2383,7 +2382,6 @@ void *const ldr_115_ops[3] = { /* 430069: 0x0ACDA; name inferred */
     0,
     ldr_115_erase_am
 };
-#pragma c166cc lstdirect off
 
 extern const uint16 ldr_fl_basis[8];
 void ldr_flash_ram_server(void);
@@ -2940,7 +2938,6 @@ void ldr_122_unlock(uint16 cmd);
 uint16 ldr_122_prog_ifx(huge_uint8 *d, sint16 n);
 void ldr_122_ifx_cmd(sint16 cmd, uint16 seg);
 
-#pragma c166cc lstdirect on
 #pragma c166cc run E000
 void ldr_flash_program(void) /* 430069: 0x0B586 */
 {
@@ -3119,7 +3116,6 @@ void *const ldr_122_ops[3] = { /* 430069: 0x0B8A2 */
     0,
     (void *)ldr_122_prog_am
 };
-#pragma c166cc lstdirect off
 
 /* ---- routine 127: ports to their run state, then (once) three SSC device blocks */
 extern volatile uint16 DP2_FFC2, DP3_FFC6, DP4_FFCA, DP6_FFCE, DP7_FFD2, DP8_FFD6;

@@ -152,7 +152,6 @@ void rom_crc_check(void) /* 430069: 0x63354 */
     }
 }
 
-#pragma c166cc lstdirect on
 /* rom_sum_u16_huge: accumulate n 16-bit words from a huge pointer p into *sum. */
 void rom_sum_u16_huge(huge_uint16 *p, uint16 n, uint32 *sum) /* 430069: 0x5FD7C */
 {
@@ -164,4 +163,3 @@ void rom_sum_u16_huge(huge_uint16 *p, uint16 n, uint32 *sum) /* 430069: 0x5FD7C 
     }
     *sum = s;
 }
-#pragma c166cc lstdirect off

@@ -49,7 +49,6 @@ struct camctl_cal {
 #if SW_VERSION == 430069
 #pragma c166cc cpu21s on
 #endif
-#pragma c166cc lstdirect on
 
 extern uint16 i_FDAE;
 extern uint32 v_u32_40C16;

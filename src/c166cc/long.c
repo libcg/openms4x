@@ -1546,7 +1546,7 @@ void g_lstore_indirect(Gen *g, Node *addr, Node *e) {
         g_emitf(g, "mov [r%d], r%d", t, x.lo);
         g_clobber(g, t);
         g_free(g, op_reg(t, 2));
-    } else if (pb && F.LSTDIRECT && opt_true(g, "lstdirect")) {
+    } else if (pb && F.LSTDIRECT && !nk(addr, NK_Cast) && !(pb->ty && (pb->ty->is_huge || pb->ty->is_far))) {
         /* LSTDIRECT units: a long stored through a register pointer variable is written through it, high word
          * first */
         g_emitf(g, "mov [r%d+#0x0002], r%d", pb->reg, x.hi);
