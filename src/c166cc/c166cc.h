@@ -325,7 +325,6 @@ struct Gen {
     int stmt_no;
     int lastv_on[16]; int lastv_addr[16];
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
-    int noepi;         /* NOEPI scoped pragma: omit unreachable epilogue after trailing unconditional jump */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
     int cmpwreg;       /* CMPWREG scoped pragma: load memory word RHS of word compare into a scratch register */

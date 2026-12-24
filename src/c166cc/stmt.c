@@ -1171,8 +1171,6 @@ void g_stmt(Gen *g, Node *s) {
             g_out_raw(g, "; BYTEZEXT");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "rvstore"))
             g->rvstore = F.RVSTORE && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noepi"))
-            g->noepi = F.NOEPI && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lbrclr"))
             g->lbrclr = F.LBRCLR && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noxrnp"))

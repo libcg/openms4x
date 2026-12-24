@@ -40,7 +40,6 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
     uint16 n;
     uint8 i;
 
-#pragma c166cc noepi
     while (1) {
         if (b_FD84_9) {
             b_FD84_9 = 0;

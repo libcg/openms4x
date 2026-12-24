@@ -1594,6 +1594,27 @@ static void epilogue(Gen *g) {
     g_emit(g, g->fn_far ? "rets" : "ret");
 }
 
+static int label_referenced(Gen *g, const char *lab_line, int upto) {
+    char name[128];
+    const char *s = lstrip(lab_line);
+    size_t n = strlen(s);
+    int i;
+    while (n > 0 && (s[n - 1] == ':' || s[n - 1] == ' ' || s[n - 1] == '\t')) n--;
+    if (n == 0 || n >= sizeof name) return 1;
+    memcpy(name, s, n);
+    name[n] = 0;
+    for (i = 0; i < upto; i++) {
+        const char *p = strstr(g->out[i], name);
+        while (p) {
+            int before_ok = (p == g->out[i] || (!isalnum((unsigned char)p[-1]) && p[-1] != '_'));
+            int after_ok = (!isalnum((unsigned char)p[n]) && p[n] != '_' && p[n] != ':');
+            if (before_ok && after_ok) return 1;
+            p = strstr(p + 1, name);
+        }
+    }
+    return 0;
+}
+
 char **g_function(Gen *g, Node *fd, int *nlines) {
     Node *ftype, *p;
     typedef struct { char *name; Type *ty; int is_stk; int reg; } Promo;
@@ -2426,9 +2447,9 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
         epilogue(g);
     } else {
         int li = g->nout - 1;
-        if (g->noepi && F.NOEPI) while (li >= 0 && g->out[li][strlen(g->out[li]) - 1] == ':') li--;
+        if (F.NOEPI) while (li >= 0 && g->out[li][strlen(g->out[li]) - 1] == ':' && !label_referenced(g, g->out[li], li)) li--;
         if (!(li >= 0 && (starts(lstrip(g->out[li]), "rets") || starts(lstrip(g->out[li]), "ret") ||
-              (g->noepi && F.NOEPI && (starts(lstrip(g->out[li]), "jmpa cc_UC") || starts(lstrip(g->out[li]), "jmpr cc_UC")))))) {
+              (F.NOEPI && (starts(lstrip(g->out[li]), "jmpa cc_UC") || starts(lstrip(g->out[li]), "jmpr cc_UC")))))) {
             epilogue(g);
         }
     }

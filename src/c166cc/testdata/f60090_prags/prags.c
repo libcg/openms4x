@@ -14,7 +14,6 @@ void f_10000(void)
     uint16 n;
     uint8 i;
 
-#pragma c166cc noepi
     while (1) {
         for (i = 0; i < 2; i++) {
             c_6E286[i]();
