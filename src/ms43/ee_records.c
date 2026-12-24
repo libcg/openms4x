@@ -120,20 +120,18 @@ struct cal43 { uint16 w0; uint16 w2; uint16 w4; uint16 w6; uint16 w8; uint16 w10
  * x_E046 follows it up at once and decays by c_709CE after c_70918 - 1 cycles; x_E09C, the positive excess, counts
  * x_E090/x_E094 and captures the environment at a new maximum x_E0A2.  Fault 115 (037 109): the excess stays above
  * c_709CC for c_7091A cycles.  x_E040 = x_E0A8 >> 5 is the sum of four terms (069: + c_709AA when b_FD20_4, capped). */
-extern bit b_FD20_4, b_FDC0_3;
+extern bit b_FDC0_3;
 extern uint8 v_40026;
-extern uint16 x_E05A, x_E078, x_E07E, x_E080, x_E086, x_E088;
-extern uint16 x_E08A, x_E08C, x_E096, x_E098, x_E09E, x_E0A0, x_E0A4, x_E0A8, x_E0AC, x_E0B0, x_E336;
+extern uint16 x_E078, x_E07E, x_E080, x_E086, x_E088;
+extern uint16 x_E08A, x_E08C, x_E096, x_E098, x_E09E, x_E0A0, x_E0A4, x_E0A8, x_E0AC, x_E0B0;
 extern sint16 x_E09C;
-extern uint16 amb_press;
 extern const uint16 c_70918, c_7091A, c_709AA, c_709CC, c_709CE, c_709D0, c_70E8C, c_70E8E, c_70E90, c_70E92;
 extern const uint16 c_6C0C2[];
 extern const uint8 c_6DA70[];
 extern void fmon_report(struct fmon *p, const uint8 *c);
-extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 extern uint16 tab_dmap_bw_u16(uint16 t, uint16 x, uint16 y);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
-extern sint16 f_51B8E(uint16 a, uint16 b), add_s16_sat(uint16 a, uint16 b), clamp_s16(uint16 x, uint16 lo, uint16 hi);
+extern sint16 add_s16_sat(uint16 a, uint16 b), clamp_s16(uint16 x, uint16 lo, uint16 hi);
 
 /* Compute air-mass/load limit terms x_E05A, x_E05C, and x_E06E. */
 void ee_load_limit_calc(void) /* 430069: 0x10F24 */
@@ -781,8 +779,8 @@ void ee_cp_fault_flag_set(uint8 m) /* 430069: 0x20024 */
 
 extern uint8 v_4013D[6], v_u8_arr_40143[6], v_40149[6], v_4014F;
 extern uint8 v_40719, v_40D0E, v_40E7C;
-extern uint16 x_E0E4, x_E1C8, x_E1CA, x_E1CC, x_E1CE, x_E1D0, x_E1D2;
-extern uint16 x_E324, x_E33A, x_E45E[6];
+extern uint16 x_E1C8, x_E1CA, x_E1CC, x_E1CE, x_E1D0, x_E1D2;
+extern uint16 x_E45E[6];
 extern uint8 x_E33B, x_u8_E37C, x_u8_E37D;
 extern volatile uint8 x_u8_E378;
 extern volatile uint16 x_u16_E37C;
@@ -791,7 +789,6 @@ extern uint8 i_FB8C[6];
 extern const uint16 c_70958, c_7095A, c_7096A, c_7096C, c_70A06;
 extern const uint8 c_70B58, c_70D59, c_70DA9, c_70DB7, c_70DBA;
 extern const uint8 c_EC598[6], c_EC59E[], c_EC5AA[], c_EC5B2[], c_EC5BA[], c_EC5C2[], c_EC5CA[], c_EC5D2[], c_EC5DE[];
-extern bit b_FDB6_0, b_FDB6_10;
 extern uint16 mul_u16_shr6_sat(uint16 a, uint16 b);
 
 #define TB_215D2_AX   VSEL(0x001D1242, 0x001D110A)
@@ -1229,7 +1226,6 @@ void ee_store_rec_v40766(void) /* 430069: 0x23EAC */
 /* ee_reset_cause_report (037 f37_249FA): EEPROM job error state. A nonzero x_E7E9 / x_E00E is kept in v_40164 / v_40165 with
    sys_ee_fault_flags bit 12 set (cleared when both are 0); the EEPROM fault 0x1000 is reported (fmon_report_ee) into
    b_FDBA_10, its v_410E8 bit cleared once tested. 430069 also reports fault 159 (error type 1) while x_E7E9 == 4. */
-extern uint8 x_E00E;
 #if SW_VERSION == 430069
 extern bit b_FDC4_15;
 extern const uint8 c_6DE38[];
@@ -1281,7 +1277,7 @@ void ee_store_rec_v40164(void) /* 430069: 0x245A8 */
 #if SW_VERSION == 430069
 /* ee_cal_cb5_latch (430069 only): copy calibration byte c_70CB5 to v_40171 and latch vb_adc_raw/igk_adc_raw unless x_E7E9 == 4 */
 extern const uint8 c_70CB5;
-extern uint8 v_40171, x_E7DD, x_E7DE;
+extern uint8 x_E7DD;
 #pragma c166cc bytekeep on
 void ee_cal_cb5_latch(void) /* 430069: 0x245EC */
 {

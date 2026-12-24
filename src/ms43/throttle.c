@@ -798,7 +798,6 @@ void lam_bank_d4c_bit4_latch(void) /* 430069: 0x3C584 */
 }
 
 /* lam_postcat_trim_update: 430069 0x3C5BA-0x3D327; 430037 f37_3E7BE 0x3E7BE-0x3EF6F */
-extern uint16 x_E0E4, v_404C8;
 #if SW_VERSION == 430037
 extern uint8 v37_40428;
 #define TCOMIN v37_40428
@@ -814,13 +813,13 @@ extern uint16 v_4101E, v_41018, v_4101A, v_4101C;
 extern uint8 v_40416, v_40417, v_40413, v_40415, v_40414;
 extern const uint16 c_70A24, c_70A22, c_707FC, c_707FA;
 extern bit b_FD44_12;
-extern uint8 v_40450, v_40433, v_4040C, v_4040E, v_4040F, v_40411, v_40412, v_40410;
+extern uint8 v_4040C, v_4040E, v_4040F, v_40411, v_40412, v_40410;
 extern const uint8 c_70D19, c_70DEC, c_70D11;
 extern uint16 x_E354, x_E34E, x_E350, x_E352, v_41028, v_4102A, v_41026, v_41024, v_41004, v_41002;
 extern volatile uint16 v_40FF6;  /* volatile: stock reloads these words instead of reusing a cached register copy */
 extern const uint16 c_70810, c_7080E, c_70948;
 extern bit b_FD44_9, b_FD44_7;
-extern uint8 v_4007F, v_40FFF;
+extern uint8 v_40FFF;
 extern const uint8 c_70E00;
 extern volatile uint16 v_40FF0;  /* volatile: stock reloads these words instead of reusing a cached register copy */
 extern sint16 v_4102C;
@@ -828,7 +827,6 @@ extern uint16 v_41020, v_41022, v_40FFE;
 extern volatile uint16 v_41000;  /* volatile: stock reloads these words instead of reusing a cached register copy */
 extern const uint16 c_707E2, c_707F6, c_70890;
 
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern uint16 tab_dmap_bw_u16(uint16 t, uint16 x, uint16 y);
 extern sint16 mul_s8_q8_sat(sint16 a, uint16 b);

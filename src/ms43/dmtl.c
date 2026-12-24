@@ -100,14 +100,12 @@ extern const uint8 c_vb_dmtl_min;                    /* 430069: 0x70D84 */
 extern const uint8 c_vs_dmtl_max;                    /* 430069: 0x70DC5 */
 extern const uint8 c_vs_ftl_diag_max;                /* 430069: 0x70DC6 */
 extern const uint8 c_vs_fuc_can_min;                 /* 430069: 0x70DC7 */
-extern uint16 amb_press; /* 430069: 0x404C8 */
 extern uint16 v_u16_40558;
 extern uint32 vl_41B50, vl_41B54, vl_41B58, vl_41B60;
 extern volatile uint16 v_41B5C, v_41B62;
 
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern uint8 add_u8_sat(uint8 a, uint16 b);
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
 

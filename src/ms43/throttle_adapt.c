@@ -10,6 +10,7 @@
 #include "protos.h"
 
 
+#include "calapi.h"
 extern bit b_FD7E_13;
 extern uint8 tia;
 
@@ -105,12 +106,10 @@ void tps_flagrec_update(void) /* 430069: 0x1A884; name inferred */
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
 extern void tab_axis_y_u8(uint32 p, uint16 v), tab_axis_x_u16(uint32 p, uint16 v);
 extern uint16 tab_map_u16(uint32 p);
-extern uint8 tab_curve_u8(uint32 p);
-extern uint16 x_E190, x_E192, x_E194, x_E196, x_E198, x_E19A, x_E19C, x_E19E, x_E1A0, x_E0E4, x_E0FE;
-extern uint16 x_E15E, x_E34A;
+extern uint16 x_E190, x_E192, x_E194, x_E196, x_E198, x_E19A, x_E19C, x_E19E, x_E1A0, x_E0FE;
+extern uint16 x_E34A;
 extern uint16 v_40902;
 extern sint16 v_40896;
-extern uint8 v_4007F;
 extern const uint16 c_707E6, c_7086A, c_708C4, c_708EC, c_70916, c_7097E, c_70980, c_70982, c_709BE, c_709C0, c_709C2;
 extern const uint16 c_709C4, c_709C6, c_709C8;
 extern const sint16 c_70E52, c_70E72;

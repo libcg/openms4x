@@ -3,7 +3,7 @@
  * function and does the axis/curve lookup inline at every use. */
 #ifndef LOOKUP404D0_H
 #define LOOKUP404D0_H
-extern void tab_axis_x_u16(uint32 p, uint16 v);
+#include "calapi.h"
 extern uint16 tab_curve_u16(uint32 p);
 #if SW_VERSION == 430037
 #define L404D0_AXIS   0x001D0B26

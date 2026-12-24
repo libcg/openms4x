@@ -43,7 +43,7 @@ extern const uint8 c_tq_conv_can; /* 430069: 0x70D67 */
 extern const uint8 c_tam_sub;
 extern uint16 i_u16_F8DE, v_40CC0, v_40E2E;
 extern uint16 * x_E35C;
-extern uint8 v_40101, tia, v_u8_arr_4102E[36], fv_41CEA;
+extern uint8 v_40101, tia, v_u8_arr_4102E[36];
 extern volatile uint16 S0BG_FEB4, S0TIC_vol_u16_FF6C, S0RIC_vol_u16_FF6E, S0EIC_vol_u16_FF70;
 
 extern void flagrec_load(uint8 *p);
@@ -440,8 +440,6 @@ void fmon_flt157_flag_sync(void) /* 430069: 0x3F6A8 */ { flagrec_load(FMON_REC(F
 #if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
 extern const uint8 c_70A5F, c_70AAA, c_70CE1;
 extern const uint16 c_7084A, c_708B0;
-extern uint16 x_E29E;
-extern uint8 v_40450;
 
 /* fmon_flt012_cycle_diag: fault FLT_012, once per cycle (b_FD6A_12 latches it; nothing while opst_start or opst_stop).  Without
    b_FD1E_8 and b_FD1E_9, or with b_FD48_4, it is reported at once with error type 4.  Otherwise, with reporting on,
@@ -564,7 +562,6 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 
 #if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
 /* tco_v40450_diag_reset: tco_st_diag_reset with v_40450 in place of tco_st, and flt_tco_model_ok cleared first */
-extern uint8 v_40450;
 void tco_v40450_diag_reset(void) /* 430069: 0x42722 */
 {
     flt_tco_model_ok = 0;
@@ -810,7 +807,6 @@ struct lch {
     uint8 bC5;
 };
 extern struct lch *v_4071A;
-extern uint16 x_E0E4, x_E33A;
 extern uint8 x_E33B;
 extern const uint8 c_70BC6, c_70BBA;
 extern const uint16 c_7079E;
@@ -974,7 +970,6 @@ uint32 ccp_bus_window_get(uint32 x) /* 430069: 0x3F5C6 */
 
 /* fmon_flt097_diff_diag (037 f37_248F8): fault 97 (037: 91), checked once igk_adc_raw is above c_70D6E for c_70CBD calls (counter
  * v_4016E): error when |igk_adc_raw - vb_adc_raw| exceeds c_70D6B, counting debounce c_70A5B/c_70AA6, result b_FDBE_1 */
-extern uint8 v_4016E;
 extern const uint8 c_70D6E, c_70CBD, c_70D6B, c_70A5B, c_70AA6;
 extern bit b_FDBE_1;
 void fmon_flt097_diff_diag(void) /* 430069: 0x243C6 */
@@ -994,8 +989,7 @@ void fmon_flt097_diff_diag(void) /* 430069: 0x243C6 */
 /* fmon_flt160_diag / fmon_flt161_diag: the 430069-only monitors of faults 160 and 161, enabled by c_70B1C == 1 while fault reporting is
    on (flag_igk_on) and opst_stop / opst_start are clear; 161 also needs c_70E02 and b_FD5E_7.  b_FD24_3 / dmtl_fault_latched give
    error type 8; without dmtl_fault_latched, fault 161 is cleared in the second fault-word array first */
-extern bit b_FD24_3;
-extern const uint8 c_70B1C, c_70E02, c_70A46, c_70A8D;
+extern const uint8 c_70E02, c_70A46, c_70A8D;
 extern uint16 v_4110C[];
 #define FDEF_56178(n)   (c_6D08E + 22 * (n))
 void fmon_flt160_diag(void) /* 430069: 0x56178 */
@@ -1057,8 +1051,6 @@ void can_rx_amt_timeout_reset(void) /* 430069: 0x5622C */
 #if SW_VERSION == 430069   /* 430069 only: can_rx_service_poll's 430037 twin f37_1D336 has none of its calls */
 /* can_rx_amt_state_reset: reset the E1AE..E1BA counters as the init routine above does, then, unless cfg_trans_auto, the can_rx_amt_timeout_reset
    clears with b_FD1E_7 = !(cfg_trans_smg && c_70C51 == 0) */
-extern bit b_FD20_4;
-extern const uint8 c_70C51;
 void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
 {
     can_rx_egs_status = 0;
@@ -1090,8 +1082,6 @@ void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
 /* lam_v401ba_map_update: unless opst_stop, v_401BA = f_51A16 of the two lookups (map c_6C6E4 over v_4007F / x_E31E, curve c_6C6DC
    over v_404C8) */
 extern const uint8 c_6C6E4[], c_6C6DC[];
-extern uint8 v_4007F;
-extern uint16 v_404C8;
 extern uint8 tab_dmap_bw_u8(const uint8 *t, uint16 x, uint16 y), f_51A16(uint16 a, uint16 b);
 void lam_v401ba_map_update(void) /* 430069: 0x59348 */
 {
@@ -1108,7 +1098,6 @@ void dec_u8_sat(uint8 *p) /* 430069: 0x11FB8; name inferred */
     if (t != 0) { t--; *p = t; }
 }
 
-extern uint16 f_51184(uint16 a, uint16 b), f_51BFE(uint16 a, uint16 b);
 uint16 scale_u16_knee_0842(uint16 a, uint8 b) /* 430069: 0x19002; name inferred */
 {
     uint16 r;

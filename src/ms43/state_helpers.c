@@ -57,7 +57,6 @@ void obd_m09_cvn_count_reply(void) /* 430069: 0x164B6 */ {
  * one per call (message counter v_40096, obd_tx_more = more to come); 430037 sends one CVN from calibration,
  * c37_70AD7.. when the b_FD26_x conditions hold, else c37_70ADB.. */
 #if SW_VERSION == 430069
-extern uint8 v_40096;
 void obd_m09_cvn_reply(void) /* 430069: 0x164C4 */
 {
     if (obd_tx_more == 0)
@@ -116,8 +115,6 @@ void cb_clr_fd14_347_fb51(void) /* 430069: 0x19A7A */ { b_FD14_3 = 0; b_FD14_4 =
 /* 430069-only: the 430037 layout has no object at these addresses and the
  * compiled bytes occur nowhere in the 037 image, so these routines exist only
  * in the 430069 (Z3 EU4) program. Placed in that build alone. */
-extern bit b_FD12_9, b_FD1A_4, b_FD22_13, b_FD34_13, b_FD44_6;
-extern uint8 v_4016E, v_40409, v_4040A;
 
 void cb_clr_fd4a_9(void) /* 430069: 0x426CA */ { flt_tia_plaus = 0; }
 void cb_clr_fd4a_11(void) /* 430069: 0x42748 */ { flt_tco_model_ok = 0; }
@@ -129,19 +126,14 @@ void idle_set_v401f1_6(void) /* 430069: 0x31C7E */ { v_401F1 = 6; }
 
 /* Twins found through their slot in the seg6.ds task table (the 430037 bytes differ only by the bit layout, so an
  * instruction-sequence search did not find them); cb_clr_fd2a12_fd4612 also clears b37_FD28_9 in 430037 */
-extern bit b_FD12_9, b_FD1A_4, b_FD34_13, b_FD44_6;
 void cb_clr_fd12_9(void) /* 430069: 0x19892, 430037: 0x18EFE */ { b_FD12_9 = 0; }
 void cb_clr_fd1a_4(void) /* 430069: 0x1D960, 430037: 0x1CDD8 */ { b_FD1A_4 = 0; }
 void cb_clr_fd1a_1(void) /* 430069: 0x1D964, 430037: 0x1CDDC */ { b_FD1A_1 = 0; }
 void cb_clr_fd34_13(void) /* 430069: 0x31924, 430037: 0x34C06 */ { b_FD34_13 = 0; }
 void cb_set_fd44_6(void) /* 430069: 0x3D6AC, 430037: 0x3F2BE */ { b_FD44_6 = 1; }
 /* fmon_flt097_reset_hook / fmon_flt116_reset_hook: the hooks of fault-definition records 97 / 116 (430037 records 95 / 114, same fault codes) */
-extern uint8 v_4016E, v_40409, v_4040A;
 void fmon_flt097_reset_hook(void) /* 430069: 0x24436, 430037: 0x24968 */ { v_4016E = 0; }
 void fmon_flt116_reset_hook(void) /* 430069: 0x3BED4, 430037: 0x3E0FA */ { v_40409 = 0; v_4040A = 0; }
-#if SW_VERSION == 430037
-extern bit b37_FD28_9;
-#endif
 void cb_clr_fd2a12_fd4612(void) /* 430069: 0x57EB2, 430037: 0x2BAB0 */
 {
     b_FD2A_12 = 0;
@@ -151,7 +143,6 @@ void cb_clr_fd2a12_fd4612(void) /* 430069: 0x57EB2, 430037: 0x2BAB0 */
     b_FD46_12 = 0;
 }
 /* can_rx_flags_fd22_reset / can_rx_clr_fd22_15: called from can_rx_service_poll (037 f37_1D336) at the same sites as 037 1E5A0 / 1E5B0 */
-extern bit b_FD22_13;
 void can_rx_flags_fd22_reset(void) /* 430069: 0x56262, 430037: 0x1E5A0 */ { b_FD22_12 = 0; b_FD22_13 = 0; b_FD22_14 = 0; b_FD16_14 = 1; b_FD24_0 = 0; v_406F4 = 0; }
 void can_rx_clr_fd22_15(void) /* 430069: 0x56272, 430037: 0x1E5B0 */ { b_FD22_15 = 0; }
 

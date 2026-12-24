@@ -257,7 +257,6 @@ void mon_l2_fd08_0_init(void) /* 430069: 0x51CD0 */ { b_FD08_0 = 0; v_40000 = 0;
 /* mon_l2_fd08_0_check: monitor step on the v_40000/v_40001 pair (complement-checked flag b_FD08_0 / b_FDFC_0), the shape of
    mon_l2_fd08_5_check: x_E010 must be the complement of x_E011; while x_E012 and x_E010 differ by more than c_7130E and either is
    below c_7130D, count with mon_l2_ctr_inc_check and latch b_FD08_0 when it fires; otherwise reset the pair with mon_l2_ctr_dec_check */
-extern uint8 x_E010, x_E011, x_E012;
 extern const uint8 c_7130E, c_7130D, c_712DD, c_712E7;
 void mon_l2_fd08_0_check(void) /* 430069: 0x51CDE */
 {
@@ -308,7 +307,7 @@ void mon_l2_fd08_123_init(void) /* 430069: 0x51D68 */
 /* mon_l2_fd08_123_check: monitor step for the complement-checked flags b_FD08_1..4 / b_FD80_2 (twins b_FDFC_1..5): a broken pair
    fails the copy check; then, by the request bits, each flag is set (or, in the last branch, cleared) together with its
    twin and read back. x_E007 marks entry (+0x4F) and exit (<<4) */
-extern bit b_FD7E_13, b_FD7E_14;
+extern bit b_FD7E_13;
 #define SET_CHK(b, f) { b = 1; f = 0; if (!b) COPY_CHECK_FAIL(); }
 void mon_l2_fd08_123_check(void) /* 430069: 0x51DA6 */
 {
@@ -388,7 +387,7 @@ void mon_l2_fd08_6_init(void) /* 430069: 0x51F1A */
     }
 }
 
-extern uint8 v_40006, v_4007F;
+extern uint8 v_40006;
 extern const uint8 c_712F2, c_712E1, c_712EB;
 
 /* mon_l2_rpm_plaus_check (037 f37_51EDC): Level-2 engine speed monitor comparing v_4007F against
@@ -498,7 +497,6 @@ void mon_l2_tco_mirror_init(void) /* 430069: 0x52284 */
    above c_71305 while v_40433 is below c_71306, once the delay has run down (then reloaded from c_71302); without it
    the value follows v_40433 and the delay is 0.  Both pairs are written back and checked; x_E004 marks entry (+7)
    and exit (doubled). */
-extern uint8 v_40433;
 extern const uint8 c_71302, c_71304, c_71305, c_71306;
 /* Level-2 safety monitor: coolant temperature mirror & plausibility check. */
 void mon_l2_tco_plaus_check(void) /* 430069: 0x522B6 */
@@ -826,8 +824,6 @@ void mon_l2_sched_round_robin(void) /* 430069: 0x5326E */
 #pragma c166cc bytekeep off
 
 /* Foreground task ring-buffer push helpers (32-entry byte rings; on overflow drop oldest and set overflow bit) */
-extern uint8 i_FCB5, i_FCB6;
-extern uint16 x_E652;
 
 void task_queue_hi_push(uint8 task_id) /* 430069: 0x60000; name inferred */
 {
@@ -875,7 +871,7 @@ extern sint8 v_40101;
    v_401B3 hold time restarted on an edge of opst_idle or flag_ac_clutch_on or vs dropping to 0). */
 extern const uint8 c_70DE9, c_70D29, c_70C84;
 extern const uint16 c_7084C;
-extern uint8 v_401B1, v_401B2, v_401B3;
+extern uint8 v_401B1, v_401B2;
 extern void vlim_gear_ratio_calc(void);
 extern uint8 tia_to_tco_scale(uint8 x);
 extern void f37_10000(void);
@@ -1121,7 +1117,6 @@ void task_queue_lo_push_21(void) /* 430069: 0x3179C; name inferred */
 
 extern uint16 v_4074E[];
 extern const uint8 c_70BF6;
-extern bit b_FD84_4, b_FD6E_1;
 extern void sfr_cc26_t7_arm(void), sfr_cc26_disable(void), fmon_cam_pulse_count(void);
 
 void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
@@ -1216,7 +1211,6 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
    resets v_4047D, b_FD9A_14, the low six bits of i_FDAC, x_E422 and b_FDAC_6. Then the b_FD48_0/1 toggle with
    hysteresis 0x8C..0x92 on v_4007F, the b_FD44_1 path, the x_E2A2 count-down and the cfg_sa_diag_dis calls. */
 extern const uint8 c_70C09, c_70B23, c_70B24;
-extern uint8 v_40425;
 extern uint16 i_FD98;
 extern bit opst_start, opst_part_load, cfg_sa_diag_dis;
 extern void fmon_crank_req_latch(void), sched_init_step_gate(void), opstate_rpm_window_fsm(void), isa_speed_err_update(void), opstate_ac_load_fsm(void), opstate_mode_update(void),
@@ -1329,7 +1323,6 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 #if SW_VERSION == 430069
 extern const uint8 c_70B45;
 extern uint8 v_4047E;
-extern bit b_FD50_12;
 #endif
 extern void fmon_misfire_cyl_diag(void), fmon_misfire_cyl_check(void), knk_diag_window_update(void), eng_rough_run_segment_calc(void), opstate_overrun_fuel_adapt(void), iga_corr_curve_update(void);
 void sched_task_cyl_diag(void) /* 430069: 0x3F43E; name inferred */

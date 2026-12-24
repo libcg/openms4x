@@ -74,11 +74,9 @@ extern const uint16 c_crlc_isapwm_n_dif; /* 430069: 0x700F6 */
 extern const uint8 fc_03F7E;
 extern const uint8 fc_03F7F;
 extern const uint8 c_6CEB0[];
-extern const uint8 c_6DC12[];
 extern const uint8 c_isapwm_dyw_n_dif;            /* 430069: 0x70BAE */
 extern const uint8 lc_diag_actchk_vls_down_ready; /* 430069: 0x70E01 */
 extern struct fmon v_41552;
-extern uint16 eng_load; /* 430069: 0xE330 */
 extern uint16 i_F9C0[];
 extern uint16 v_411C4;
 extern uint8 x_u8_E378, v_4019A[], v_40588[14], v_40596[14], v_u8_40F50, v_u8_arr_4102E[];
@@ -673,14 +671,11 @@ void fmem_v4041a_clear(void) /* 430069: 0x41E28 */ { v_4041A = 0; v_4041B = 0; }
  * calls, v_4041A those with x_E0E4 outside v_40878 -c_70BE6..+c_70BE5; after c_70C65 calls error type 8 when
  * v_4041A exceeds c_70C66, the report into b_FDC0_14, and both counters restart. */
 extern uint8 x_E33B;
-extern uint16 x_E0E4;
 extern const uint8 c_tco_ad_min_is, c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
 extern const uint16 c_700E0;
 sint16 n_425EC(void);
 extern bit b_FDC0_14;
-#if SW_VERSION == 430069
-extern uint8 v_401B3;
-#else
+#if SW_VERSION == 430037
 extern bit b37_FD32_6;
 #endif
 /* Run idle-adaptation diagnostic check and report to fault monitor. */
@@ -809,7 +804,6 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
    writes 0x5A5A (immo_codeword_diag == 0xAA) or 0xA5A5 (immo_codeword_diag == 0x55) to the three copies at fc_00250 + 12, with the
    flash keys in flash_unlock_key0..flash_unlock_key3 held for the writes. flash_rom_call_4arg (util.c) is defined with four words: the 24-bit
    address low and high, the source pointer and the count, which is the same register layout as this prototype. */
-extern void flash_rom_call_4arg(huge_uint16 *dst, uint16 *src, uint16 n);
 /* Program immobilizer code word marker into flash table fc_00250. */
 void fmem_immo_codeword_program(void) /* 430069: 0x54146 */
 {

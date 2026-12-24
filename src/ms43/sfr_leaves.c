@@ -57,7 +57,7 @@ extern volatile uint16 CC26IC_F174;   /* CAPCOM2 CC26 interrupt control (ESFR) *
 extern volatile uint16 CC22IC_F16C;   /* CAPCOM2 CC22 interrupt control (ESFR) */
 extern volatile uint16 CCM5_FF24;     /* CAPCOM2 mode register 5 */
 extern uint16 CCM4_FF22;   /* CAPCOM mode registers 4 and 6 */
-extern bit b_FDE8_4, b_FDE8_12, ODP8_F1D6_6, DP8_FFD6_6;
+extern bit b_FDE8_12, ODP8_F1D6_6, DP8_FFD6_6;
 
 /* Enable CC7 capture/compare interrupt and update b_FDE8 flags. */
 void sfr_cc7_irq_enable(void) /* 430069: 0x61212, 430037: 0x56238 */

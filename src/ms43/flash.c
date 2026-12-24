@@ -44,7 +44,6 @@ void flash_hdr_block_erase_write(void) /* 430069: 0x4A314 */
 
 /* flash_word_program_irqoff: with interrupts off and the far hooks around it, write the word at src to the current flash block
    (fv_0E45A) through flash_rom_call_4arg with the flash keys set; the keys are left set */
-extern void flash_rom_call_4arg(huge_uint16 *dst, uint16 *src, uint16 n);
 void flash_word_program_irqoff(uint16 *src) /* 430069: 0x4A344 */
 {
     b_FF10_11 = 0;

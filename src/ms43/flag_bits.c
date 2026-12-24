@@ -26,6 +26,5 @@ void flag_clr_fd52_10(void) /* 430069: 0x5D976 */ { b_FD52_10 = 0; }
 void flag_set_fd52_11(void) /* 430069: 0x5DA40 */ { b_FD52_11 = 1; }
 
 #if SW_VERSION == 430037
-extern bit b_FD38_9;
 void f37_35A7A(void) { b_FD38_9 = 0; }
 #endif

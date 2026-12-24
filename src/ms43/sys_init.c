@@ -10,7 +10,6 @@
 #include "globals.h"
 #include "fltrep.h"
 
-extern bit b_FD34_9;
 extern uint8 tia;
 extern sint16 v_40900;
 
@@ -285,11 +284,6 @@ extern const uint16 c37_7085C;
 /* sys_state_run_step (037 f37_4EC24, called from the init sequence 069 0x61A20 / 037 0x56DC0; carved as l_496AC): start-up
    values: ECU time limit x100 into x_E39E, (069) the c_t_mtc_isa_off default, x_E3C4 from c_708A6, and clears. */
 extern const uint16 c_708D2;
-#if SW_VERSION == 430037
-extern uint16 f37_2DDA0(uint16 a, uint16 b);	/* mul_u16_sat_v37 */
-#else
-extern const uint8 c_70CAE;
-#endif
 extern uint16 x_E39E;
 extern void dmtl_evap_flags_reset(void);
 
@@ -431,11 +425,6 @@ void sys_state_start_defaults(void) /* 430069: 0x497D2; name inferred */
 /* sys_state_afterrun_enter (037 0x4ED24): the fixed steps, x_E39E = mul_u16_sat(c_708D2, 100), (430069: v_401F1 = 1 when
    c_70CAE is 0, else x_E434 = c_70CAE), three more steps and warm_reinit, then xb_E2D6, xb_E2F4, v_40852,
    b_FD34_7 and b_FD34_6 cleared; 430069 then reloads the sync state as sys_state_crank_reinit does. */
-#if SW_VERSION == 430037
-extern uint16 f37_2DDA0(uint16 a, uint16 b);	/* mul_u16_sat_v37 */
-#else
-extern const uint8 c_70CAE;
-#endif
 void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
 {
 	hw_cc_ch5_ch7_disable_b();
@@ -528,7 +517,6 @@ void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
    x_E582 = x_E580 * 20 (32 bits) and x_E586 = x_E580 >> 13: from the vb/tco map when b_FD28_2 (430069 only,
    as sys_state_crank_warmup), otherwise the constant c_70914 (430037 c37_7085C). */
 #if SW_VERSION == 430069
-extern const uint16 c_70914;
 #define C_E580_BASE c_70914
 #else
 #define C_E580_BASE c37_7085C
@@ -607,7 +595,6 @@ extern uint8 ee_store_all_records(uint8 mode);
 #if SW_VERSION == 430069
 extern void fmem_immo_codeword_program(void);
 #endif
-extern volatile uint16 WDTCON_FFAE;
 extern uint16 i_F8E8;
 extern bit b_FD6C_7, b_FD6C_9, b_FDC8_5, b_FDCA_5;
 extern volatile bit P6_FFCC_6, PSW_FF10_11;

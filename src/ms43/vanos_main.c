@@ -39,7 +39,6 @@ struct camctl_cal {
 /* far calibration tables */
 /* mul_u16_sat (069 0x51840) has no 037 counterpart under that name; 037 calls f37_2DDA0 (as functions.c) */
 #if SW_VERSION == 430037
-extern uint16 f37_2DDA0(uint16 a, uint16 b);
 #define MUL_U16_SAT f37_2DDA0
 #else
 #define MUL_U16_SAT mul_u16_sat
@@ -99,7 +98,6 @@ extern const uint8 c_70D5B, c_70D5C;
 #endif
 
 extern uint8 v_40A8D, v_40BFB, v_4020F, i_FB70, i_FB71;
-extern uint8 v_4007F;
 extern sint8 v_40216, v_40A93, v_40C01;
 extern uint8 v_40210, v_40211, v_40212, v_40213, v_40214, v_40215, v_40217, v_40218, v_40219, v_4021A, v_4021B;
 extern uint16 v_40ACA, v_40ACC, v_40AC4, v_4095C, v_4095E, v_40956;
@@ -120,7 +118,6 @@ extern uint8 v_40953, v_40955, v_40AC1, v_40AC3;
 extern uint8 v_40A85[], v_40BF3[];
 extern uint32 v_4092C, v_40930, v_40A9A, v_40A9E, v_40938, v_40AA6, v_40C16;
 extern uint32 x_E61E, x_E622;
-extern uint16 x_E0E4, x_E328;
 extern uint8 x_E329, x_E33B;
 
 extern bit b_FD3A_6, b_FD3A_7, b_FD3A_8, b_FD3A_9, b_FD3A_10;

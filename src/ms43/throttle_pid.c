@@ -6,7 +6,7 @@
 
 extern bit b_FD0C_11, b_FD0C_14, b_FD0C_15;
 extern bit b_FD0E_0;
-extern bit b_FD6C_6, b_FD7E_12, b_FD7E_13, b_FD7E_14, b_FDD8_7;
+extern bit b_FD6C_6, b_FD7E_13, b_FDD8_7;
 extern volatile bit P6_FFCC_7, PWMCON0_FF30_2;
 
 extern volatile uint16 e_F034, s_FE34;
@@ -28,7 +28,6 @@ extern sint16 f_51716(sint16 a, uint16 b);
 extern sint16 f_518BA(sint16 a, uint16 b);
 extern uint16 f_51B12(sint16 a);
 extern sint16 f_51BAA(sint16 a, sint16 b);
-extern uint16 f_51BFE(uint16 a, uint16 b);
 
 inline bit throt_inh(void)
 {

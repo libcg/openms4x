@@ -15,11 +15,7 @@
 #include "protos.h"
 extern uint32 vl_40700;
 extern sint32 x_E378;
-extern uint8 v_40433;
-extern uint16 v_404C8;
-extern uint16 x_E0E4;
 extern const uint16 c_700CC;
-extern const uint8 c_70C51;
 /* volatile (file-local): stock reloads the low byte after storing i_FDAE (069 "mov [0xFDAE], r4; movb rl4, [0xFDAE];
    movb [0xEFDA], rl4"), and the store keeps rl4 busy for the following loads of the message data (069 0xFDAE <- x_E1A8).
    Without volatile: the reload is dropped and rl5/rl4 are swapped (both versions differ from stock). */
@@ -27,14 +23,11 @@ extern volatile uint16 i_FDAE;
 /* Message data bytes 0xE1A6..0xE1AA: 430069 0xE1A6 is also the boot loader's ldr_crc_tab (RAM reused after start-up),
    which stays at 0xE1A6 in 430037, so no address map (as in can.c): 430037 names its own addresses. */
 #if SW_VERSION == 430069
-extern uint8 x_E1A9;
 #define RX_E1A9 x_E1A9
-extern uint16 x_E1A6;
 #define RX_E1A6 x_E1A6
 #else
 extern uint8 x37_E19F;
 #define RX_E1A9 x37_E19F
-extern uint16 x37_E19C;
 #define RX_E1A6 x37_E19C
 #endif
 extern uint8 x_u8_EF01;
@@ -47,7 +40,6 @@ extern void can_amt_clr_x_e1ac(void);
 extern void tq_limit_init_step(void);
 extern void f37_10210(void);
 extern void f_2B27C(uint8 *o, const uint8 *t, uint8 c, uint8 d);
-extern void f_2B46E(uint8 *a, const uint8 *b);
 extern const uint8 c_6D08E[];
 #define FDEF_543F4(n)   (c_6D08E + 22 * (n))
 extern uint8 sub_u8_sat(uint16 v, uint16 n);
@@ -55,7 +47,6 @@ extern uint32 tick_delta_u16(void);
 
 extern uint8 i_FB61, i_FB62;
 extern uint8 v_40105, v_40106, v_40109, v_4010B, v_4010C, v_4010D, v_40112, v_40113;
-extern uint8 v_40404;
 extern uint16 v_40700, v_4070E;
 extern uint16 x_E1B4, x_E1BC;
 #if SW_VERSION == 430069
@@ -77,7 +68,7 @@ extern uint16 c_700CC;
 extern const uint16 c_708D8, c_708DA, c_708DC, c_708DE, c_708E0, c_708E2, c_709B8, c_709BA, c_70A1C;
 extern const uint8 c_70A3D, c_70A68, c_70A69, c_70A6A, c_70A6B, c_70A6F, c_70A73, c_70A82, c_70AB3, c_70AB4, c_70AB5, c_70AB6, c_70ABA, c_70ABE, c_70AF8, c_70AF9, c_70AFA, c_70B10, c_70B4E, c_70BF0, c_70BF1, c_70C3D, c_70C4F, c_70C50, c_70C52, c_70C53, c_70C95, c_70CA9, c_70D22, c_70D28, c_70D52, c_70D63, c_70D68, c_70D88, c_70E0D, c_70E0F, c_70E10;
 
-extern bit b_FD0A_6, b_FD0A_7, b_FD1E_15, b_FD20_3, b_FD20_4, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b_FD22_2, b_FD22_4, b_FD22_5, b_FD22_6, b_FD22_7, b_FD22_8, b_FD22_11, b_FD22_13, b_FD24_1, b_FD24_2, flag_clutch_pressed, b_FD34_9, flt_maf_sensor, fmon_obd_cycle_en, flag_igk_on, cfg_trans_auto, fmon_fault_active, b_FDBA_11, b_FDBC_0, b_FDBC_2;
+extern bit b_FD0A_6, b_FD0A_7, b_FD1E_15, b_FD20_3, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b_FD22_2, b_FD22_4, b_FD22_5, b_FD22_6, b_FD22_7, b_FD22_8, b_FD22_11, b_FD24_1, b_FD24_2, flag_clutch_pressed, flt_maf_sensor, fmon_obd_cycle_en, flag_igk_on, cfg_trans_auto, fmon_fault_active, b_FDBA_11, b_FDBC_0, b_FDBC_2;
 
 
 /* fault numbers of this function: 430037 numbers are 4 lower (fltrep.h records, faults.h neighbours) */
@@ -116,7 +107,6 @@ extern volatile uint8 x_EFD6;
 extern volatile uint8 x_EFD7;
 /* 430037 counterparts whose 069 names map elsewhere in link/v37-addrs.json (c_709B0 -> 708E9, c_70D52 -> 70C84) */
 #if SW_VERSION == 430037
-extern const uint16 c37_708F0;
 extern const uint8 c37_70C3E;
 #define c_709B0 c37_708F0
 #define c_70D52 c37_70C3E

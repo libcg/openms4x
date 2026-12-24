@@ -9,8 +9,6 @@
 #include "fmemrec.h"
 #include "ramcheck.h"
 
-extern uint8 x_E00D;
-extern uint16 x_E68A;
 
 /* mon_l2_torque_check (430069: 0x11A1A, 430037: 0x118DA): monitoring controller torque-plausibility and checkword update. */
 extern uint8 v_40064, v_40065, v_40066, v_40067, v_40068, v_40069, v_4006A, v_4006B;
@@ -27,10 +25,8 @@ extern bit b_FD86_8, b_FD86_9, b_FD86_10, b_FD86_11, b_FD86_13, b_FD86_14, b_FD8
 extern bit b_FD88_10, b_FD88_11, b_FD88_12, b_FD88_13, b_FD88_14, b_FD88_15;
 
 extern uint8 f_5042E(uint32 tab);
-extern sint16 f_50454(uint32 tab);
 extern uint8 f_5029A(uint32 tab);
 extern uint8 f_5115E(uint8 a, sint8 b);
-extern uint16 f_51BFE(uint16 a, uint16 b);
 extern uint8 f_51A16(uint8 a, uint8 b);
 extern bit f_11F94(uint8 *p, uint16 pad, uint8 inc, uint8 lim);
 extern void dec_u8_sat(uint8 *p, uint16 pad);
@@ -362,7 +358,7 @@ void mon_l2_init_mirrors(void) /* 430069: 0x5353A; name inferred */
    fault reports, reports faults 148..150, then checks every safety bit against its inverted marker in i_FDFE
    (mon_l2_fault_latch / mon_l2_fault_latch_inv on a mismatch), recomputes b_FD0C_3, b_FD0A_12..15, b_FD0C_0..2 with their markers, refreshes
    v_4007D and its inverted copy v_4007E, and ORs the fault-inhibit bytes into cyl_fuel_cut_mask. */
-extern uint8 v_40079, v_4007A, v_4007B, v_4007C, v_4007D, v_4007E, v_4004D, v_40036, mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_40013, v_40009, x_E59D, x_E012, x_E010;
+extern uint8 v_40079, v_4007A, v_4007B, v_4007C, v_4007D, v_4007E, v_4004D, v_40036, mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_40013, v_40009, x_E59D;
 extern sint16 i_FDD4;
 extern const uint16 c_712D6, c_712D8;
 extern const uint8 c_712F7;

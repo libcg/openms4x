@@ -426,11 +426,7 @@ void lam_ctl_init(void) /* 430069: 0x59422; name inferred */
    lam_diag_step_rdy, x_E33A inside the window of the two curves over v_4007F (430069: and the bank's b_FD3E_0 / b_FD3E_1
    clear) sets m_40C94 bit 13 and moves m_40CC0 toward m_40CBC by the fraction c_700F0, limited to c_70E7C..c_70E7E;
    otherwise bit 13 is cleared. */
-#if SW_VERSION == 430069
-extern bit b_FD3E_0, b_FD3E_1;
-#endif
-extern uint16 i_FDAE, x_E33A;
-extern uint8 v_4007F;
+extern uint16 i_FDAE;
 extern const uint16 c_700F0, c_70E7E, c_70E7C;
 extern sint16 mulfrac_s16(sint16 a, uint16 b);
 extern sint16 clamp_s16(uint16 a, uint16 b, uint16 c);
@@ -500,12 +496,11 @@ void lam_ctl_limit(struct ch5c *p) /* 430069: 0x5C182; name inferred */
 /* lam_ctrl_main_step (430069: 0x59842, 430037: 0x4049C): main per-bank lambda-control and adaptation task. */
 extern uint16 v_40C50, v_40C52, v_40C54, v_40C56, v_40C5C;
 extern struct bank_b *v_40C68, *x_E35C;
-extern uint16 x_E0E4;
 extern volatile uint16 x_vol_u16_E33A;
 extern uint32 v_u32_40F46, v_u32_40F4A;
 extern uint16 v_40F46, v_40F4A, v_40F4C;
 extern volatile uint16 v_40F48;
-extern uint8 v_40433, v_40D16, v_40D20, v_40D27;
+extern uint8 v_40D16, v_40D20, v_40D27;
 extern uint8 v_40E84, v_40E8E, v_40E95;
 extern uint8 x_E33B;
 extern const uint16 c_700F8, c_700FA, c_700FC;
@@ -527,7 +522,6 @@ extern void lam_up_o2_stuck_diag(struct bank_b *p);
 extern void lam_adapt_limit_diag(struct bank_b *p);
 extern void lam_adapt_limits_update(struct bank_b *p);
 extern uint8 f_51C0A(uint16 a, uint16 b);
-extern uint16 f_51838(uint16 a, uint16 b);
 extern uint16 f_516E8(uint16 a, uint16 b);
 extern sint32 f_51A3E(uint16 a, uint16 b);
 
@@ -787,10 +781,9 @@ void lam_ctrl_main_step(void) /* 430069: 0x59842 */
 /* lam_sensor_diag_step (430069: 0x59E68, 430037: 0x40A5E): per-bank lambda-adaptation enable, fault check, and timer update. */
 extern const uint8 c_6D08E[];
 extern uint8 v_40C5D;
-extern uint16 x_E324;
 extern const uint16 c_700D0, c_7070C, c_70744, c_70748, c_7074A, c_7076A, c_7076C, c_70800, c_70802, c_70816;
 extern const uint8 c_70BBE, c_70BED, c_70BEE, c_70C41, c_70C42, c_70D2C, c_70DAA;
-extern bit b_FDB6_0, b_FDB6_4, b_FDB6_5, b_FDB6_10;
+extern bit b_FDB6_4, b_FDB6_5;
 extern void f_5039A(uint32 p, uint16 v);
 extern void f_5BCCC(struct bank_b *p);
 
@@ -978,19 +971,15 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
 /* lam_cat_monitor_fsm (037 f37_1EBCA): rear O2 / catalyst monitor state machine on current bank (v_40C68). */
 #if SW_VERSION == 430037
 extern uint32 add_u32_sat_v37(uint32 a, uint32 b);
-extern uint16 f37_2DDA0(uint16 a, uint16 b);
 #define F1E3B0_ADD_U32_SAT add_u32_sat_v37
 #define F1E3B0_MUL_U16_SAT f37_2DDA0
 #else
-extern uint32 add_u32_sat(uint32 a, uint32 b);
 #define F1E3B0_ADD_U32_SAT add_u32_sat
 #define F1E3B0_MUL_U16_SAT mul_u16_sat
 #endif
 extern uint16 f_51B12(sint16 a);
-extern uint16 f_51184(uint16 a, uint16 b);
 extern void lam_cat_osc_ratio_eval(void);
 extern void lam_cat_osc_thresh_calc(void);
-extern void f_2B46E(uint8 *a, const uint8 *b);
 
 extern const uint8 c_70DB4;
 extern const uint16 c_70836, c_700D4;
@@ -1183,7 +1172,6 @@ void lam_cat_monitor_fsm(void) /* 430069: 0x1E3B0 */
 #pragma c166cc swtab off
 
 /* lam_cat_monitor_step (037 f37_1E5B4): rear O2 / catalyst monitor enable & readiness conditions on current bank (v_40C68). */
-extern uint16 f_51BFE(uint16 a, uint16 b);
 extern void vanos_vls_diag_dispatch(void);
 
 extern const uint16 c_70706, c_70716, c_70728, c_70730, c_70746;
@@ -1769,7 +1757,6 @@ extern const uint8 c_70A79, c_70AC4, c_70C32, c_70D9F, c_70DB8, c_70DBC, c_70DC0
 extern const uint16 c_7077E, c_70818, c_7081E, c_70920;
 extern uint16 x_E316;
 extern const uint8 c_6D3E8[], c_6D30C[];
-extern bit b_FD3E_0, b_FD3E_1;
 #define B395_1          (p == bkb_40C6A + 1)
 #define B395_0          (p == bkb_40C6A)
 #define B395_ST5        (B395_0 ? (v_40FA9 == 5 ? (uint8)1 : (uint8)0) : (v_40FC1 == 5 ? (uint8)1 : (uint8)0))
@@ -1811,7 +1798,6 @@ extern const uint8 c37_70CAB;
 extern const uint8 c_70A7C, c_70AC7, c_70C33, c_70D9E, c_70DB9, c_70DBB, c_70DBF;
 extern const uint16 c_706F6, c_706FA, c_706FE, c_7081A, c_70820, c_70922, c_70924;
 extern const uint8 c_6D1C2[], c_6D21A[];
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 #define B37F_ST5        (B395_0 ? (v_40F69 == 5 ? (uint8)1 : (uint8)0) : (v_40F81 == 5 ? (uint8)1 : (uint8)0))
 #define B37F_STEP(c)    x_E316 |= B395_1 ? (c) << 4 : (c)
 #define B37F_DEC_C(p)   if (p->m_40CD6 >= 1) p->m_40CD6--; else p->m_40CD6 = 0
@@ -2464,7 +2450,6 @@ extern volatile uint8 i_FBC0, i_FBC4, i_FBC8, i_FBCC;
 extern const uint8 y_70C4C;
 extern const uint16 w_707B8, w_70768;
 extern uint16 f_517EA(sint16 a, uint16 b), f_51380(uint16 a, sint16 b, uint16 c), f_51B12(uint16 a);
-extern sint16 f_51B8E(uint16 a, uint16 b);
 extern uint16 f_515C2(uint16 a, uint16 b, uint16 c);
 extern void f_37B40(uint8 i);
 extern uint16 abs_s16_to_u16(sint16 x);

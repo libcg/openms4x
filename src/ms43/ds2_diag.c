@@ -94,7 +94,7 @@ extern const uint16 c_6C494[56];
 extern const uint16 c_acr_diag_mtc_max; /* 430069: 0x700C0 */
 extern const uint16 c_acr_diag_mtc_min; /* 430069: 0x700C2 */
 extern const uint16 c_tps_sp_max;    /* 430069: 0x7099A */
-extern const uint8 c_6E596, c_6E597, c_6E598, c_6E599, c_6E59A, c_6FE80[7], c_6FEAA;
+extern const uint8 c_6E596, c_6E597, c_6E598, c_6E599, c_6E59A, c_6FEAA;
 extern const uint8 c_6FEAB, c_6FEAC, c_6FEAD, c_6FEAE, c_6FEAF, c_6FEB0, c_6FEB1, c_6FEB2, c_6FEB3, fc_70010[];
 extern const uint8 c_acr_diag_can_icl_max;       /* 430069: 0x70ACC */
 extern const uint8 c_acr_diag_cppwm_max;         /* 430069: 0x70ACD */
@@ -140,7 +140,7 @@ extern const uint8 fc_EFFCC[];
 extern huge_uint8 * i_huge_uint8_ptr_F906;
 extern struct fd9c i_FD9C;
 extern uint16 x_u16_arr_E20E[];
-extern uint16 iw_F906, i_u16_FD9C, CCM4_FF22;
+extern uint16 i_u16_FD9C, CCM4_FF22;
 extern uint16 v_40CBE;
 extern uint16 v_40E2C;
 extern uint32 scratch_u32; /* 430069: 0xE378; name inferred */
@@ -3737,19 +3737,11 @@ void ds2_read_fault_memory(void) /* 430069: 0x1FD16; name inferred */
 #pragma c166cc byteleaf off
 
 #if SW_VERSION == 430037
-extern sint16 f_51B8E(uint16 a, uint16 b);
-extern sint16 f_51308(sint16 a, uint16 b);
 extern uint16 f_511A6(uint16 a, sint16 b);
 extern uint16 f_5114A(uint16 a, sint16 b);
-extern uint16 f_51184(uint16 a, uint16 b);
 extern sint16 f_5135C(uint16 a, uint16 b);
 extern uint16 f_51798(uint16 a, uint16 b);
-extern uint16 f_51822(uint16 a, uint16 b);
-extern uint16 f_51838(uint16 a, uint16 b);
-extern uint16 f_51900(uint16 a, uint16 b);
 extern uint16 f_51A04(uint16 a, sint16 b, uint16 c);
-extern uint16 f_51BFE(uint16 a, uint16 b);
-extern void f_2B46E(uint8 *a, const uint8 *b);
 
 struct s3fc24 {
     uint8  pad[0x102];
@@ -3777,12 +3769,11 @@ extern bit b37_FD16_7, b37_FD2A_6, b37_FD3E_7, b37_FD44_4;
 extern bit b37_FD4A_9, b37_FD4A_10, b37_FD4A_11, b37_FD4A_14, b37_FD4A_15;
 extern bit b37_FDAA_1, b37_FDAA_2, b37_FDAA_4;
 extern bit b37_FDB4_0, b37_FDB4_1, b37_FDB4_2, b37_FDB4_3, b37_FDB4_4, b37_FDB4_5;
-extern bit b37_FDBA_0, b37_FDBA_1, b37_FDBA_2, b37_FDBA_3, b37_FDBA_10, b37_FDBA_11;
+extern bit b37_FDBA_0, b37_FDBA_1, b37_FDBA_3, b37_FDBA_10, b37_FDBA_11;
 
 #define FLT37_138   138
 #define FLT37_139   139
 
-extern uint8 v_4007F;
 extern bit f37_3FC24(struct s3fc24 *p, uint16 b);
 inline bit both2(bit a, bit b) { return a && b; }
 void f37_3FC58(struct s3fc24 *p);

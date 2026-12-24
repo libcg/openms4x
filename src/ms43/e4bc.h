@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "calobj.h"
 
-extern bit b_FD2C_7, b_FD2C_8, b_FD2C_9, b_FDB2_2;
+extern bit b_FDB2_2;
 extern const uint8 c_tco_min_ign_mpl_st; /* 430069: 0x70D03 */
 extern const uint8 c_tco_max_ign_mpl_st; /* 430069: 0x70CF3 */
 extern const uint8 c_tco_min_ign_mpl_is; /* 430069: 0x70D02 */

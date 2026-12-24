@@ -50,15 +50,12 @@ inline bit any2(bit a, bit b) { return a || b; }
 /* pedal_adc_read_and_limp (430069: 0x12BC4, 430037: 0x12A36): pedal-value sensor (PVS1/PVS2) filtering, scaling, and limp-home selection. */
 extern uint16 x_E106, x_E108, x_E10A;
 extern volatile uint16 x_vol_u16_E100, x_vol_u16_E102;
-extern uint8 i_FB46, i_FB47, v_4007F;
+extern uint8 i_FB46, i_FB47;
 extern const uint16 c_707FE, c_70812, c_70814, c_709DE;
 extern const uint8 c_70D6F, c_70D72, c_70D73;
 extern bit b_FD0E_5, b_FD0E_6;
 extern bit b_FD0E_8, b_FD0E_9, b_FD0E_10, b_FD0E_11;
 extern uint16 pedal_stuck_limit_diag(uint16 a, uint16 b);
-extern uint16 f_51184(uint16 a, uint16 b);
-extern uint16 f_51822(uint16 a, uint16 b);
-extern uint16 f_51BFE(uint16 a, uint16 b);
 
 #define PVS_LIMP(src) do { \
     tab_axis_x_u8(VSEL(0x001D0781UL, 0x001D06DAUL), v_4007F); \

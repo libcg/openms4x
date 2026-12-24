@@ -348,11 +348,8 @@ void fmon_list_remove(uint8 *list, uint8 n, uint8 k) /* 430069: 0x2BB68 */
 
 struct bk3a { uint8 b0, b1, cnt, st3, nxt, st, v6, b7; uint16 w8, wA, wC; };
 extern struct bk3a v_40F66, v_40F7E, v_40FA6, v_40FBE;
-extern uint8 v_40450;
-extern bit b_FD28_3;
 extern uint16 f_515C2(uint16 a, uint16 b, uint16 c);
-extern uint16 v_41FEE, v_41FF8, x_E0E4, x_E5AA, x_E5AC;
-extern uint16 f_51BFE(uint16 a, uint16 b), f_51184(uint16 a, uint16 b);
+extern uint16 v_41FEE, v_41FF8, x_E5AA, x_E5AC;
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
 /* fmon_update_active_flags (037 0x24554): i_FDA0 = the flags of every stored fault fmem_active_ids[i] (i < fmem_active_cnt) whose definition's
    first word (*q2) has bit 14 set. With bit 6 of the result (fmon_fault_active), v_4016D counts up to c_70CAA and then sets
@@ -405,7 +402,6 @@ extern bit b_FDEC_0;
 extern bit b_FDEA_0;
 extern bit b_FDEC_2;
 extern bit b_FDEA_2;
-extern bit b_FDC0_7;
 extern bit b_FDEC_7;
 extern bit b_FDEA_7;
 extern bit b_FDEC_1;
@@ -417,7 +413,6 @@ extern bit b_FDEA_9;
 extern bit b_FDEC_6;
 extern bit b_FDBA_9;
 extern bit b_FDEA_6;
-extern bit b_FDC0_9;
 extern bit b_FDEC_14;
 extern bit b_FDEC_10;
 extern bit b_FDEA_14;
@@ -443,19 +438,17 @@ extern const uint8 c_70A4F, c_70A97, c_70A4E, c_70A96, c_70A78, c_70AC3, c_70A43
 extern const uint8 c_70A59, c_70AA4, c_70A5C, c_70AA7, c_70A5D, c_70AA8, c_70A42, c_70A89, c_70A41, c_70A88, c_70A77, c_70AC2;
 extern const uint8 c_6D246[], c_6D272[], c_6D29E[], c_6D2CA[], c_6DADE[], c_6DAF4[], c_6D6D4[], c_6D624[];
 extern const uint8 c_6D88C[], c_6D876[], c_6DAC8[];
-extern uint8 v_40166, v_40167, v_4007F;
+extern uint8 v_40166, v_40167;
 extern const uint8 c_6D46C[], c_6D482[], c_6D498[], c_6D4AE[], c_6D4C4[], c_6D4DA[], c_6D4F0[], c_6D63A[];
 extern const uint8 c_70A3E, c_70A83, c_70A4B, c_70A92, c_70A5A, c_70AA5;
 extern bit b_FDE4_6, b_FDE2_6, b_FDE0_6;
 extern bit b_FDEA_5, b_FDEC_5, b_FDBA_2;
 extern void fmon_chain_1dd58_3afa6_1e232(void);
-extern const uint8 c_70B1C;
 
 extern void f_2B666(struct fmon *o, const uint8 *t, uint8 c, uint8 d);
 extern const uint8 c_6D5E2[], c_6D5F8[], c_6D650[], c_6D692[];
 extern const uint8 c_70A49, c_70A90, c_70A4A, c_70A91, c_70A4C, c_70D86;
 extern uint8 v_4015D, v_4015E, v_401F2;
-extern uint16 x_E324;
 extern bit b_FDEA_4, b_FDEC_4;
 extern bit b_FDE0_12, b_FDE2_12, b_FDE4_12, b_FDE0_14, b_FDE2_14, b_FDE4_14;
 extern bit b_FDE0_15, b_FDE2_15, b_FDE4_15, b_FDE0_13, b_FDE2_13, b_FDE4_13;
@@ -1450,7 +1443,7 @@ void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
    32-bit count v_41AEE runs down; at 0 fault 13 is reported with error type 8. Outside the window: fault 13 with
    error type 1 when v_40450 < c_70D1A, v_401A4 < c_70D4D and v_4043A - v_40450 (signed) is above c_70D1D, and
    b_FD54_5. Either end sets b_FD54_6. */
-extern uint8 v_40439, v_40433;
+extern uint8 v_40439;
 extern const uint8 c_6D1AC[], c_70D1C, c_70D1B, c_70D4D, c_70D4C, c_70CE2, c_70D25, c_70B4C, c_70DEE, c_70D1A, c_70D1D;
 extern const uint16 c_707BE, c_706C6;
 void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
@@ -1516,8 +1509,6 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
 /* fmon_o2_heater_diag: per-bank monitor (the bank alternates each call through b_FD42_12; p is that bank's record).
  * Status bits live in i_vol_u16_FDAE (saved in m_40D4C); faults FLT_127..FLT_132. */
 extern bit b_FD42_12;
-extern bit b_FDB6_0;
-extern bit b_FDB6_10;
 extern const uint8 c_70D2E, c_70DA8, c_70A7A, c_70AC5, c_70DA2, c_70A7B, c_70AC6, c_70DA1, c_70DB0;
 extern const uint8 c_70B8E, c_70B8F, c_70C71, c_70DA0;
 extern const uint16 c_70762, c_7075E;
@@ -1845,13 +1836,10 @@ void fmon_cam_sensor_step(void) /* 430069: 0x22522; name inferred */
    in v_40409.  After c_70C63 passes the fault is reported (error type 1 when v_4040A reached c_70C62; in 430037 only
    with flt_o2_up_b1_stuck or flt_o2_up_b2_stuck) and both counters restart.  Reporting off clears both counters. */
 #if SW_VERSION == 430037
-extern bit b_FD94_7, b37_FD48_5;
+extern bit b37_FD48_5;
 extern uint16 v37_40BEC, v37_40D4A;
-#else
-extern bit b_FDB6_0, b_FDB6_10;
 #endif
-extern uint8 v_4040A, v_40409;
-extern uint16 x_E334, v_40FE8;
+extern uint16 v_40FE8;
 extern const uint8 c_70BFC, c_70C13, c_70BCE, c_70BD2, c_70C63, c_70C62;
 extern const uint16 c_7068A, c_70688;
 void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
@@ -1907,7 +1895,6 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 extern void fmon_report_tstinit(uint8 *a, const uint8 *b, uint8 c, uint8 d);
 extern uint16 absdiff_s16_nosat(sint16 a, sint16 b);
 extern sint8 v_404C0;
-extern bit b_FDC0_9;
 extern const uint8 c_6DDF6[], c_6DE0C[], c_70A61, c_70AAC, c_70E03, c_70CD0, c_70CD1, c_70D09, c_70CCF, c_70CC4,
 	c_70DEA;
 extern const sint8 c_70E38, c_70E34;
@@ -1975,7 +1962,7 @@ void fmon_seed_cnt_41523(void) /* 430069: 0x34C80; name inferred */ { v_41523 = 
 
 #if SW_VERSION == 430069   /* 430069 only, no 430037 code with the same instruction sequence */
 /* fmon_crank_req_latch: on the b_FD7A_6 request, set b_FD28_3 and b_FD28_4 (and b_FD28_5 when b_FD28_2 is set); the request is always cleared */
-extern bit b_FD7A_6, b_FD28_3, b_FD28_4;
+extern bit b_FD28_4;
 void fmon_crank_req_latch(void) /* 430069: 0x2460E; name inferred */
 {
     if (b_FD7A_6) {

@@ -38,13 +38,11 @@ void flash_table_slot_scan(void) /* 430069: 0x4A778 */
     }
 }
 
-extern volatile uint16 WDTCON_FFAE;
 extern uint16 ZEROS_FF1C;
 extern const uint16 c_6DE7A;
 extern uint8 i_FB82[10];
 extern bit b_FD70_0, b_FD70_1;
 extern void flash_tab_noop_hook(void);
-extern void flash_rom_call_4arg(huge_uint16 *dst, uint16 *src, uint16 n);
 extern void flash_rom_call_2arg(uint16 a, uint16 b);
 extern uint16 first_odd_index(uint8 *p, uint16 n);
 extern uint16 first_even_index(uint8 *p, uint16 n);

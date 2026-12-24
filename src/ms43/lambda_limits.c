@@ -114,11 +114,8 @@ struct bk3a { uint8 b0, b1, cnt, st3, nxt, st, v6, b7; uint16 w8, wA, wC; };
 struct bp3a { const uint8 *p0, *p2, *p4; const uint16 *p6, *p8; const uint8 *pA; };
 extern struct bk3a v_40F66, v_40F7E, v_40FA6, v_40FBE;
 extern const struct bp3a c_6CC14[];
-extern bit b_FD3E_0, b_FD3E_1;
-extern uint8 v_4007F;
 struct bf3a { uint16 lo:10, b10:1, b11:1, hi:4; };
 extern struct bf3a s_40C6A, s_40DD8;
-extern uint16 x_E0E4;
 extern void lsh_pwm_duty_store(uint8 *p), lsh_pwm_slot_start(uint8 *p);
 
 /* lsh_heater_bank_fsm: per-bank state machine over the four 24-byte bank records at 0x8F66/0x8F7E/0x8FA6/0x8FBE,

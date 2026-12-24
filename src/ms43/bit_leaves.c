@@ -16,7 +16,6 @@ void cb_noop_13870(void) /* 430069: 0x13870 */ { }
 void cb_clr_fd10_14(void) /* 430069: 0x13872 */ { b_FD10_14 = 0; }
 
 #if SW_VERSION == 430069
-extern bit b_FD38_9;
 void cb_clr_fd38_9(void) /* 430069: 0x328BA */ { b_FD38_9 = 0; }
 #endif
 

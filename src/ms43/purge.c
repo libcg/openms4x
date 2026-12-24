@@ -57,7 +57,7 @@ extern void cp_lam_adapt(void);
 extern void cp_ramp_map(void);
 extern void cp_diag(void);
 extern uint16 i_FDAE;
-extern bit b_FD24_14, b_FD94_7;
+extern bit b_FD24_14;
 extern struct ax * v_ax_ptr_4071A;
 extern struct ctx * v_4071A;
 extern uint16 v_40714, v_u16_4071A, v_40732, v_40734;
@@ -747,7 +747,6 @@ void cp_lam_diff_latch(void) /* 430069: 0x20756 */
 }
 
 extern void cps_diag_stuck_check(void), cps_diag_flow_check(void);
-extern uint16 f_51BFE(uint16 a, uint16 b);
 extern const uint8 c_70BC1;
 extern bit b_FD96_0;
 
@@ -889,8 +888,7 @@ void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 }
 
 extern uint8 x_E33B;
-extern uint16 x_E0E4;
-extern uint16 abs_s16_to_u16(sint16 x), f_51184(uint16 a, uint16 b), f_515C2(uint16 a, uint16 b);
+extern uint16 abs_s16_to_u16(sint16 x), f_515C2(uint16 a, uint16 b);
 /* cps_diag_stuck_check: canister purge diagnosis, the step before cps_diag_flow_check (037 twin at 0x217C4). While the pass count v_40139
    is below c_70C5A and the test conditions hold (cps_diag_tco_cond, |idle_rpm_err| below c_70796, x_E33B below c_70BCD,
    and ds2_act_purge_state == 1 if any of vanos_in_timer_done / vanos_ex_timer_done / flag_iga_overrun_act), b_FD96_13 runs the test: start (x_E408 =

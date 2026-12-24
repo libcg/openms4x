@@ -10,16 +10,16 @@
 #include "protos.h"
 extern bit b_FD08_12, b_FD08_13, b_FD0A_5, b_FD0A_6, b_FD20_10, b_FD20_9, b_FD7E_13;
 
-extern uint8 v_40020, v_40021, v_40022, v_40025, v_4007F;
-extern uint8 v_4042E, v_40433;
+extern uint8 v_40020, v_40021, v_40022, v_40025;
+extern uint8 v_4042E;
 extern uint8 vb_404E0, vb_404E2, vb_404E4;
 extern uint16 v_404D6, v_404D8, v_404DA, v_404DC, v_404DE, v_404E0, v_404E2, v_404E4;
 extern uint8 v_404D7, v_404D9, v_404DB, v_404E1, v_404E3, v_404E5;
 extern uint8 v_40FF1;
 extern uint16 x_E02C, x_E034;
 extern uint16 x_E048, x_E04A, x_E04C, x_E04E, x_E050, x_E052, x_E054, x_E056, x_E058;
-extern uint16 x_E05A, x_E05E, x_E060, x_E064, x_E068, x_E06C, x_E076, x_E07A, x_E07C;
-extern uint16 x_E0BE, x_E0C0, x_E0E4, x_E15E, x_E2F6, x_E32C, x_E336;
+extern uint16 x_E05E, x_E060, x_E064, x_E068, x_E06C, x_E076, x_E07A, x_E07C;
+extern uint16 x_E0BE, x_E0C0;
 extern uint8 x_E33B;
 extern const uint16 c_709B4, c_709B6, c_709BC, c_709AC, c_709AE, c_70726, c_706A4;
 extern const uint8 c_70B2A, c_70CBF, c_70E06, c_70D0A, c_70D0B;
@@ -32,7 +32,6 @@ extern uint8 tab_dmap_bw_u8(uint16 t, uint8 x, uint16 y);
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint8 x);
 extern uint8 tab_dcurve_w_u8_idx(uint16 t, uint16 x);
-extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
 
 #define T_4122 VSEL(0x4122, 0x410A)
@@ -58,7 +57,6 @@ extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
 
 /* 430037 counterparts whose 069 names map elsewhere in link/v37-addrs.json (c_709B0 -> 708E9) */
 #if SW_VERSION == 430037
-extern const uint16 c37_708F0;
 #define c_709B0 c37_708F0
 #endif
 

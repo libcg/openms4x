@@ -39,7 +39,7 @@ extern bit P2_FFC0_10, P2_FFC0_11, P2_FFC0_12, DP2_FFC2_0, DP2_FFC2_1, DP2_FFC2_
 extern bit DP2_FFC2_6, DP2_FFC2_7, DP2_FFC2_8, DP2_FFC2_9, DP2_FFC2_10, DP2_FFC2_11, P3_FFC4_3, P3_FFC4_9, P3_FFC4_13;
 extern bit DP3_FFC6_8, DP3_FFC6_9, DP3_FFC6_13, P4_FFC8_7, P7_FFD0_2, P7_FFD0_3;
 extern bit P8_FFD4_3, P8_FFD4_7;
-extern uint16 eng_load, x_u16_arr_E53E[8], x_E54E[8], x_E57A, e_F052, e_F1C2, e_F1C6, e_F1CE;
+extern uint16 x_u16_arr_E53E[8], x_E54E[8], x_E57A, e_F052, e_F1C2, e_F1C6, e_F1CE;
 extern uint16 e_F1D2, e_F1D6, i_FD94, i_FD98, s_FE30, s_FE32, S0BG_FEB4, CCM4_FF22;
 extern uint16 PWMCON0_FF30, PWMCON1_FF32, CCM0_FF52, CCM1_FF54, CCM2_FF56, CCM3_FF58, P3_FFC4, DP3_FFC6, P4_FFC8;
 extern uint16 DP4_FFCA, P6_FFCC, DP6_FFCE, P7_FFD0, DP7_FFD2, P8_FFD4, DP8_FFD6;
@@ -1244,7 +1244,7 @@ void adc_stop(void) /* 430069: 0x5E444; name inferred */
    x_E5A8 = c_7089A, raises v_40152 to at least c_70A80 / 2 + 1, i_FBE5 = tooth count - 1, the x_E580 = 6250 base
    words as sys_state_start_defaults, b_FD7A_13 = (c_70A3F == 0); then trap 0x60, arms PEC channel 7 (S0RBUF -> x_E5B4, PECC7 =
    0x0212), the CC24 compare and ASC0 error interrupt when flt_crank_cam_sync or v_411E7 < c_70A84, and starts T0/T5/T6/T7 */
-extern bit b_FD7A_6, b_FD7A_8, b_FD7A_13, b_FD7C_9, b_FD7C_11, b_FD7C_13, b_FD7C_15, b_FD7E_0;
+extern bit b_FD7A_8, b_FD7A_13, b_FD7C_9, b_FD7C_11, b_FD7C_13, b_FD7C_15, b_FD7E_0;
 extern uint8 i_FBE2, i_FBE3, i_FBE4, i_FBE5, i_FBEA, v_411E7;
 extern uint16 x_E5E8, x_E5A8, x_E5B4;
 extern volatile uint16 x_E580;   /* read by the crank ISR (isr_bank_F7D8) */
@@ -1832,11 +1832,8 @@ void hw_cc_ccm5_ch2_stop(void) /* 430069: 0x5F946 */ { e_F16C = 0; _bfld(CCM5_FF
 
 /* hw_pec2_pec3_spi_init (037 f37_558EA): init PEC pointers, safety monitor markers (x_E68E/i_FDDC, x_E003..x_E00A=3, x_E011=~x_E010), call fuel_rom_chk_init */
 extern volatile uint16 DSTP3_FCEE, SRCP2_FCE8;
-extern bit b_FD7E_12;
 extern uint8 x_E68E, x_E68F;
 extern uint16 x_u16_E68E;
-extern uint8 x_E010, x_E011;
-extern uint16 i_FDDC;
 extern void fuel_rom_chk_init(void);
 void hw_pec2_pec3_spi_init(void) /* 430069: 0x5F952 */
 {
@@ -1865,8 +1862,7 @@ void hw_pec2_pec3_spi_init(void) /* 430069: 0x5F952 */
    one atomic sequence, bit 6 of the external port hw_port_shadow_fdca set, x_E634 = 0x1000, x_E014 cleared, b_FD80_3 / b_FD82_10
    cleared, b_FD80_7 set */
 extern uint16 x_E634;
-extern uint8 x_E014;
-extern bit b_FD80_3, b_FD80_7;
+extern bit b_FD80_7;
 /* Configure synchronous serial interface (SSC/SPI) baud rate and interrupts. */
 void hw_ssc_spi_init(void) /* 430069: 0x5F9BE */
 {

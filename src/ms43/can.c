@@ -514,21 +514,18 @@ extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern sint8 add_s8_sat_hi(uint16 a, sint16 b);
 extern const uint8 c_6D08E[];
 #define FDEF_5599C(n)   (c_6D08E + 22 * (n))
-extern uint8 x_E1A9;
 /* message 1 word / message 2 signed byte: 430069 0xE1A6 is also the boot loader's ldr_crc_tab (RAM reused after
    start-up), which stays at 0xE1A6 in 430037, so no address map: 430037 names its own address */
 #if SW_VERSION == 430069
-extern uint16 x_E1A6;
 #define RX_E1A6 x_E1A6
 #else
-extern uint16 x37_E19C;
 #define RX_E1A6 x37_E19C
 #endif
 extern volatile uint16 x_vol_u16_EF22, x_vol_u16_EF26, x_vol_u16_EF32, x_vol_u16_EF36;
 extern uint8 v_4010E, v_4010F, v_40103, v_40104, v_40114, v_40115, v_40116, v_40108;
 extern sint8 v_40101;
 extern const uint8 c_70A6C, c_70AB7, c_70A6D, c_70AB8, c_70B3B, c_70B96, c_70B97, c_70D60;
-extern bit b_FD22_9, b_FD22_10, b_FD24_3, b_FD24_4, b_FD24_5, b_FD24_6, flag_ac_req, flag_afterrun_req;
+extern bit b_FD22_9, b_FD22_10, b_FD24_4, b_FD24_5, b_FD24_6, flag_ac_req, flag_afterrun_req;
 /* Process incoming CAN slot 1 frame and update engine/vehicle RX flags. */
 void can_rx_slot1_process(void) /* 430069: 0x5599C */
 {

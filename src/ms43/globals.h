@@ -1352,4 +1352,26 @@ extern uint8 y_403FD, y_40402, y_40433, y_40D0F, y_40E7D;
 extern volatile uint16 ADCIC_FF98, ADCON_FFA0, CC7IC_F186, DPP0_FE00, ONES_FF1E, S0CON_FFB0, T1_FE52, T8_F052;
 extern volatile uint16 e_F162, e_F168, i_FDA0, i_vol_u16_FDAE, s_FE1A, x_vol_u16_E0FE, x_vol_u16_E378;
 extern volatile uint8 v_400AE, x_E14B;
+extern const uint16 c_amp_ref; /* 430069: 0x700CA */
+extern const uint16 c_v_amp_max_diag; /* 430069: 0x709D4 */
+extern const uint16 c_v_amp_min_diag; /* 430069: 0x709D6 */
+extern uint16 amb_press; /* 430069: 0x404C8 */
+extern uint16 eng_load; /* 430069: 0xE330 */
+extern bit b37_FD28_9, b37_FDBA_2, b_FD08_10, b_FD12_9, b_FD1A_4, b_FD20_4, b_FD22_13, b_FD24_3;
+extern bit b_FD28_3, b_FD34_13, b_FD34_9, b_FD38_9, b_FD3E_0, b_FD3E_1, b_FD42_7, b_FD44_6;
+extern bit b_FD50_12, b_FD6E_1, b_FD7A_6, b_FD7E_12, b_FD7E_14, b_FD7E_8, b_FD80_3, b_FD84_4;
+extern bit b_FD94_7, b_FD98_0, b_FD98_2, b_FDB6_0, b_FDB6_10, b_FDC0_7, b_FDC0_9, b_FDE8_4;
+extern const uint16 c37_708F0, c_700C8, c_70914;
+extern const uint8 c_6DC12[], c_6FE80[7], c_70B1C, c_70C51, c_70CAE;
+extern huge_uint8 *i_hp_F906;
+extern uint16 i_FDDC, iw_F906, iw_F908, v_404C8, v_40FD6, v_411C6, x37_E19C, x_E05A;
+extern uint16 x_E0E4, x_E15E, x_E1A6, x_E29E, x_E2F6, x_E324, x_E328, x_E32A;
+extern uint16 x_E32C, x_E334, x_E336, x_E33A, x_E652, x_E68A;
+extern uint32 vl_404C6;
+extern uint8 fv_41CEA, i_F752, i_F753, i_F754, i_F78C, i_F78D, i_F78E, i_F907;
+extern uint8 i_F908, i_F909, i_FCB5, i_FCB6, v_40019, v_4007F, v_40096, v_4016E;
+extern uint8 v_40171, v_401B3, v_40404, v_40405, v_40409, v_4040A, v_40425, v_40432;
+extern uint8 v_40433, v_40450, x_E00D, x_E00E, x_E010, x_E011, x_E012, x_E014;
+extern uint8 x_E1A9, x_E7DE, x_u8_E379, x_u8_E37A, x_u8_E37B;
+extern volatile uint16 WDTCON_FFAE;
 #endif

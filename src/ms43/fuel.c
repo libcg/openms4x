@@ -414,9 +414,8 @@ void tipr_calc(void) /* 430069: 0x4403C; name inferred */
 /* fuel_bank_adapt_step (037 f37_4893A): per-call injection base: bank factors m_40DA6 / m_40DAA, the
    correction chain v_411B0 / tipr_ti_filt with its ramp state v_40472, the per-bank loop, the
    start values i_FB96 / i_FB97 / i_FB98 and the per-cylinder result v_411A4. */
-extern uint8 v_40432, v_40462, v_40463, v_40464, v_40465, v_40466, v_40467, v_40468, v_40469, v_40471;
-extern uint16 v_40FD6, v_41192, v_41194, v_411B0, v_411B2, v_411B4, x_E374, x_E46A, x_E46C,
-	x_E480, x_E482, x_E484, x_E486;
+extern uint8 v_40462, v_40463, v_40464, v_40465, v_40466, v_40467, v_40468, v_40469, v_40471;
+extern uint16 v_41192, v_41194, v_411B0, v_411B2, v_411B4, x_E374, x_E46A, x_E46C, x_E480, x_E482, x_E484, x_E486;
 extern uint16 v_411A4[], x_u16_E470[];
 extern const uint16 c_70960, c_70962, c_70964, c_7096E;
 extern const uint8 c_70B0D, c_70BF9, c_70C4D, c_70D3A;
@@ -996,7 +995,7 @@ extern const uint32 c_6FDAE, c_72FFC;
 extern const uint8 c_70E07;
 extern uint32 x_E67C;
 extern uint8 x_E001;
-extern bit b_FD7E_8, b_FDDC_5, b_FDDC_13;
+extern bit b_FDDC_5, b_FDDC_13;
 extern void rom_sum_u16_huge(uint32 addr, uint16 nwords, uint32 *sum);
 
 /* fuel_rom_chk_step (037 f37_563D0): incremental code- and calibration-monitor checksum step. */
@@ -1352,20 +1351,17 @@ extern uint16 v_41190, x_E362;
 extern uint16 x_u16_E37C;
 extern volatile sint16 x_s16_E378, x_s16_E37C;
 extern sint32 x_s32_E364, x_s32_E368, x_s32_E36C, x_s32_E378;
-extern uint8 v_40425;
 extern const uint16 c_7080A, c_7095E;
 extern const uint8 c_70B56, c_70B57, c_70D36, c_70D37, c_70D38;
 extern const uint8 c_6CEEC[], c_6CEF4[], c_6CF00[], c_6CF08[], c_6CF14[], c_6CF1C[];
-extern bit b_FD4C_15, b_FD98_0, b_FD98_2;
+extern bit b_FD4C_15;
 
 extern sint32 abs_s32(sint32 x);
 extern sint32 lerp_weighted_s32_sat(sint32 a, sint32 b, uint16 c, uint16 d);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint32 lerp_s16_q16(sint32 a, sint16 b, uint16 f);
 extern sint16 mul_s16_shr13_sat(sint16 a, uint16 b);
-extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
 extern sint32 ashr_s32(sint32 x, uint16 n);
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 
 /* Compute transient wall-film fuel enrichment/leaning compensation. */
 void fuel_wall_film_trans_step(void) /* 430069: 0x45474 */
@@ -1570,7 +1566,6 @@ L_clamp:
 }
 
 extern const uint8 c_70BC7, c_70C79;
-extern uint8 v_4007F;
 
 #define F45108_RESET_B1() do { \
     if (b_FD9A_6) \

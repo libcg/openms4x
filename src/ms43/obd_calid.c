@@ -1,18 +1,13 @@
 /* obd_calid.c - OBD Mode 09 INF_CALID reply (obd_mode9_calid_reply). */
 #include "ms43.h"
 
+#include "globals.h"
 #include "protos.h"
 extern void (*fc_0021C)(void);
-extern const uint8 c_6FE80[7];
 
-extern uint8 v_40096, obd_tx_len;
 extern volatile uint8 obd_tx_d0, obd_tx_d1, obd_tx_d2, obd_tx_d3, obd_tx_d4;
-extern uint8 i_F752, i_F753, i_F754;
-extern uint8 i_F78C, i_F78D, i_F78E;
-extern uint8 i_F906, i_F907, i_F908, i_F909;
-extern huge_uint8 *i_hp_F906;
-extern uint16 iw_F906, iw_F908;
-extern uint8 x_u8_E378, x_u8_E379, x_u8_E37A, x_u8_E37B;
+extern uint8 i_F906;
+extern uint8 x_u8_E378;
 extern volatile uint32 x_u32_E378;
 extern uint8 obd_tx_more;
 

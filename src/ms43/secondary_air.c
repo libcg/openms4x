@@ -46,15 +46,13 @@ extern const uint8 c_6DC6A[], c_6DC80[], c_6DC96[], c_6DCAC[], c_6DCC2[], c_6DCD
 extern const uint16 c_70822, c_70824, c_7082A, c_7082C, c_7082E, c_7087A, c_7087C;
 extern const uint8 c_70BCC, c_70BF7;
 extern uint16 v_u16_40580, v_u16_40582, v_u16_40584, v_u16_40586;
-extern uint8 v_4007F;
 extern void sa_diag_abort_cleanup(void);
-extern uint16 x_E120, x_E122, x_E124, x_E324;
+extern uint16 x_E120, x_E122, x_E124;
 extern uint32 xl_E130, xl_E134;
 extern uint8 x_E33B;
 extern bit b_FDC2_11, b_FDC2_12, b_FDC2_14;
 extern void sa_signal_minmax_track(void);
 extern uint16 abs_s16_to_u16(sint16 x);
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 
 
 #pragma c166cc liveness on
@@ -785,12 +783,11 @@ extern const uint8 c_70C68, c_70D98, c_70D9C;
 extern const uint8 c_6CECA[];
 extern uint8 v_4041E, v_4041F, v_40423, v_40424;
 extern uint16 v_u16_4051C, v_4051E, v_u16_40544, v_40546;
-extern uint16 x_E29E, x_E3F0, x_E3F2;
+extern uint16 x_E3F0, x_E3F2;
 extern uint16 i_FDAE;
 #pragma c166cc aliased i_FDAE
 extern struct bank_b *x_E35C;
 
-extern bit b_FDB6_0, b_FDB6_10;
 
 extern uint8 tab_dcurve_b_u8(const uint8 *tab, uint16 x);
 extern sint16 add_s16_sat(sint16 a, sint16 b);

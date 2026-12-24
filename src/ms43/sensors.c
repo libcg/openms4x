@@ -38,7 +38,6 @@ extern const sint8 c_tam_min_tco_ex_plaus_diag; /* 430069: 0x70E39 */
 extern const sint8 c_tam_min_tia_plaus_diag;    /* 430069: 0x70E3A */
 extern const sint8 c_tco_ex_dif_diag;           /* 430069: 0x70E3D */
 extern const uint16 c_6CA84;
-extern const uint16 c_amp_ref; /* 430069: 0x700CA */
 extern const uint16 c_dew_wall;                     /* 430069: 0x70128; name inferred */
 extern const uint16 c_dly_er_rr;                    /* 430069: 0x7012E */
 extern const uint16 c_isapwm_maf_min_isa_diag;      /* 430069: 0x706DE */
@@ -56,8 +55,6 @@ extern const uint16 c_t_puc_tco_ex_plaus_diag;      /* 430069: 0x708F4 */
 extern const uint16 c_t_seg_ad_crlc_er;             /* 430069: 0x70900 */
 extern const uint16 c_t_vs_min_tia_plaus_diag;      /* 430069: 0x70928 */
 extern const uint16 c_temp_wall_st;                 /* 430069: 0x70942 */
-extern const uint16 c_v_amp_max_diag;               /* 430069: 0x709D4 */
-extern const uint16 c_v_amp_min_diag;               /* 430069: 0x709D6 */
 extern const uint16 c_vs_fac;                       /* 430069: 0x70A1A */
 extern const uint16 c_wheel_grd_crlc_rr;            /* 430069: 0x70A2E */
 extern const uint16 id_maf_tab__v_maf[];            /* 430069: 0x70EC6 */
@@ -131,14 +128,13 @@ extern bit ADCON_FFA0_7, ADCON_FFA0_8;
 extern sint32 x_s32_E378;
 extern sint8 v_s8_404C0;
 extern struct s12b v_411E4[0xA2];
-extern uint16 x_E2F8, eng_load, x_E51E, x_u16_arr_E51E[], x_u16_arr_E53E[];
-extern uint16 x_E54E[], amb_press;
+extern uint16 x_E2F8, x_E51E, x_u16_arr_E51E[], x_u16_arr_E53E[];
+extern uint16 x_E54E[];
 extern uint8 v_403A2;
 extern volatile uint16 x_E57A, ADDAT2_F0A0, ADDAT_FEA0;
 extern volatile uint8 tia;
 
 extern sint16 clamp_s16(uint16 a, uint16 b, uint16 c);
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint16 tab_curve_near_u16(const uint8 *p, uint16 n);
 extern sint16 mulfrac_s16(sint16 a, uint16 b);
@@ -229,7 +225,7 @@ extern uint8 v_4009A, v_4009B, v_4009C;
 extern const uint16 c_709D8, c_709DA, c_70932;
 extern const uint8 c_70A64, c_70AAF, c_6DC28[], c_6DC3E[], c_6DC54[];
 #if SW_VERSION == 430037
-extern bit b37_FD12_6, b37_FDBA_2;
+extern bit b37_FD12_6;
 extern uint8 v37_4007B;
 extern const uint8 c37_6D816[];
 #define FLT37_130   130     /* 430037 only: the fourth teg input */
@@ -302,8 +298,6 @@ void teg_adc_convert(void) /* 430069: 0x17012; name inferred */
 /* sens_load_diff_accum (037 0x18142): dew energy integrators. Until teg_dew_b2_dry (up) / teg_dew_b1_dry (down) is set, each adds
    x_E324 * clamp((sub_u16_sat(average of its first pair, average of its second pair)) >> 4, 4, 0xFFFF) to its
    32-bit sum (saturated), and sets its bit once the sum reaches vl_40696 / vl_40692 (teg_dew_model puts the end energy in their high words). */
-extern uint32 add_u32_sat(uint32 a, uint32 b);
-extern uint16 x_E324;
 extern uint32 vl_4068E, vl_40692, vl_40696, vl_4069A;
 /* Accumulate clamped sensor differential product into vl_4069A. */
 void sens_load_diff_accum(void) /* 430069: 0x1891E */
@@ -1275,7 +1269,6 @@ extern const uint16 c_7070E;
 extern const sint16 c_70E78, c_70E7A;
 #define FDEF_5AF3C(n)   (c_6D08E + 22 * (n))   /* fault n's 22-byte definition in c_6D08E */
 extern uint16 i_FDAE;
-extern bit b_FDB6_0, b_FDB6_10;
 #pragma c166cc swtab 6CC00
 /* Run O2-sensor / heater diagnostic monitor across banks. */
 void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
@@ -1645,9 +1638,6 @@ extern const uint16 c_70E76, c_70108;
 extern const uint8 c_6C2C2[];
 extern const uint16 c_6C2CA[], c_6C2D2[];
 extern uint16 x_E142, x_E144, x_E146, x_E148;
-#if SW_VERSION == 430037
-extern bit b37_FDBA_2;
-#endif
 void teg_model_update(void) /* 430069: 0x16C0A; name inferred */
 {
 	uint16 k, t;
@@ -1730,12 +1720,10 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
    only, as in amb_press_read), curves through f37_50114/f37_50232 instead of amp_ref_calc and the near curve,
    a different flow and size (416 B, 0x10000-0x101A0); see f37_10000 below. The self-test counts are spelled
    `v_4001B == K && ++v_4001D >= 7` (as in diag_session_fsm), which keeps rl4/rl5 (KCMPLD) as the stock does. */
-extern uint32 vl_404C6, vl_404CC;
-extern uint16 v_404D4, amb_press, amp_ref_calc(uint16 a);
-extern uint8 v_40019;
-extern const uint16 c_709F4, c_v_amp_max_diag, c_v_amp_min_diag, c_700C8, c_amp_ref, c_70686, c_70684;
-extern const uint8 c_70AF7, c_70A39, c_70A7E, c_6DC12[], c_6DBFC[], c_6C016[];
-extern bit b_FD08_10;
+extern uint32 vl_404CC;
+extern uint16 v_404D4, amp_ref_calc(uint16 a);
+extern const uint16 c_709F4, c_70686, c_70684;
+extern const uint8 c_70AF7, c_70A39, c_70A7E, c_6DBFC[], c_6C016[];
 extern void fmon_report_tstinit(uint8 *a, const uint8 *b, uint8 c, uint8 d);
 void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 {
@@ -1796,12 +1784,11 @@ void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 }
 #elif SW_VERSION == 430037
 /* f37_10000 (430037 only): ambient-pressure diagnostic and filtering task (430037 counterpart of amb_press_sensor_update). */
-extern uint32 vl_404C6, vl37_4046E;
-extern uint16 v37_4046E, v37_40470, v37_40476, amb_press;
-extern uint8 v_40019, v37_4001A;
-extern const uint16 c_v_amp_max_diag, c_v_amp_min_diag, c_700C8, c_amp_ref, c37_70626, c37_70624;
+extern uint32 vl37_4046E;
+extern uint16 v37_4046E, v37_40470, v37_40476;
+extern uint8 v37_4001A;
+extern const uint16 c37_70626, c37_70624;
 extern const uint8 c37_70A1B, c37_7096B, c37_709A9, c37_6D7D4[];
-extern bit b_FD08_10;
 extern void fmon_report_tstinit(struct fmon *a, const uint8 *b, uint8 c, uint8 d);
 void f37_10000(void)
 {

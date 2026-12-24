@@ -18,7 +18,6 @@
 extern uint16 i_F9C0;
 extern uint16 * x_E356;
 extern volatile bit b_FDE8_3, b_FDE8_11;
-extern volatile uint16 WDTCON_FFAE;
 
 /* ee_read_block: read a block of EEPROM words into i_F9C0 (polled), result 0 busy, 1 done, 2 error, 3 not ready */
 /* ee_store_all_records (037 0x3F2FE): store every EEPROM record. Mode 4 only reports 1 (never stored, i_FB69 == 0) or 3; the

@@ -37,7 +37,6 @@ extern uint8 v_4019A[6];
 /* PID_LOAD reply: 430069 passes a pre-scaled byte straight to the store (obd_pid_reply_u8); 430037 passes
  * the full 16-bit load to a scale-and-store entry (f37_14E26) that saturates before storing. */
 #if SW_VERSION == 430037
-extern uint16 eng_load;
 void f37_14E26(uint16 a);
 #define REPLY4_CUR  eng_load
 #define REPLY4_REC  ((uint16)v_4104A << 8)
@@ -60,10 +59,6 @@ void obd_pid_reply_u8(uint8 a) /* 430069: 0x1503C; 430037: 0x14EAC */
     obd_tx_d0 = a;
     obd_tx_len = 7;
 }
-
-#if SW_VERSION == 430037
-extern uint8 f_51434(uint16 a, uint16 b);
-#endif
 
 #if SW_VERSION == 430037
 extern const uint8 c37_70AE5;

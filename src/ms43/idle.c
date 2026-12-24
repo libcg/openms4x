@@ -417,7 +417,6 @@ void acr_test_dispatch(void) /* 430069: 0x1CB2E; name inferred */
    on the first pass (flag_ac_delay_armed, flag_ac_clutch_on both clear; x_E3AA = 0 when only flag_ac_clutch_on is set) and set flag_ac_delay_armed;
    otherwise load x_E3AA from the second curve when flag_ac_delay_armed and flag_ac_clutch_on are set (else x_E3A8 = 0), clear
    flag_ac_delay_armed and, once x_E3CC is 0, ac_delay_curve_armed. ac_delay_curve_armed is tested and cleared twice in both programs. */
-extern bit b_FDC0_7;
 /* Update A/C clutch engagement delay timers when idle conditions permit. */
 void idle_ac_clutch_delay_update(void) /* 430069: 0x1D1B0 */
 {

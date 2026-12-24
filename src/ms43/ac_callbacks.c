@@ -12,9 +12,6 @@ extern const uint8  c_70ACB;   /* 430069: 0x70ACB */
 
 /* cb_ac_delay_curve_arm (037 f37_1C7CA): with flag_ac_req/7 set, ds2_session_active clear (069: also b_FDC0_7) and x_E3CA zero,
  * x_E3A8 = the n_32 curve and flag_ac_delay_armed marks it done; otherwise ac_delay_curve_armed is cleared */
-#if SW_VERSION == 430069
-extern bit b_FDC0_7;
-#endif
 void cb_ac_delay_curve_arm(void) /* 430069: 0x1D296 */
 {
     if (flag_ac_req && b_FD9C_7 && !ds2_session_active

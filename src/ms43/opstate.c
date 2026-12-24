@@ -40,18 +40,18 @@
 #define TB_f2A3EC_25    VSEL(0x001E1F1C, 0x001E1C0E)
 #define TB_f2A3EC_26    VSEL(0x001E35D4, 0x001E3088)
 
-extern uint8 v_4007F, v_4012B, v_401A5, v_401A6, v_401A7, v_401AB, v_401F5, v_40433, v_40450, v_40A93, v_40C01, v_40D2F, v_40D30, v_40E9D, v_40E9E, x_E321, x_E323;
-extern uint16 i_FD94, i_FD98, v_40858, v_408E0, v_4090E, v_40910, v_40912, v_40C2C, v_40C2E, v_40C5E, v_40D36, v_40EA2, x_E0E4, x_E29E, x_E32A, x_E32C, x_E33A, x_E3C2, x_E406, x_E40C, x_E580, x_E582, x_E584;
+extern uint8 v_4012B, v_401A5, v_401A6, v_401A7, v_401AB, v_401F5, v_40A93, v_40C01, v_40D2F, v_40D30, v_40E9D, v_40E9E, x_E321, x_E323;
+extern uint16 i_FD94, i_FD98, v_40858, v_408E0, v_4090E, v_40910, v_40912, v_40C2C, v_40C2E, v_40C5E, v_40D36, v_40EA2, x_E3C2, x_E406, x_E40C, x_E580, x_E582, x_E584;
 extern const uint8 c_70ACA, c_70B2B, c_70B44, c_70B52, c_70B54, c_70B6C, c_70BC5, c_70BE8, c_70BE9, c_70BF2, c_70C16, c_70C18, c_70C19, c_70C25, c_70C2C, c_70C2D, c_70CA5, c_70CB6, c_70CC8, c_70D06, c_70D08, c_70DD4, c_70DE7;
-extern const uint16 c_70122, c_7069E, c_706A0, c_7075A, c_70846, c_70850, c_70882, c_70892, c_708EE, c_70912, c_70914, c_70970;
-extern bit b_FD34_13, b_FD36_6, b_FD36_7, b_FD38_2, b_FD38_4, b_FD38_5, b_FD38_8, b_FD38_9, b_FD42_7, b_FD44_0, b_FD50_12, b_FD94_7;
+extern const uint16 c_70122, c_7069E, c_706A0, c_7075A, c_70846, c_70850, c_70882, c_70892, c_708EE, c_70912, c_70970;
+extern bit b_FD36_6, b_FD36_7, b_FD38_2, b_FD38_4, b_FD38_5, b_FD38_8, b_FD44_0;
 /* mixed byte/word use:  */
 
 
 #if SW_VERSION == 430037
 extern uint16 x37_E384;
 extern const uint16 c37_7012E;
-extern bit b37_FD28_8, b37_FD28_9;
+extern bit b37_FD28_8;
 #endif
 extern const uint8 c_6C6CC[];
 extern uint8 tab_dcurve_b_u8(const uint8 *t, uint16 x);
@@ -603,8 +603,6 @@ extern const uint8 c_70CD3, c_70CD8, c_70CE3, c_70CE4, c_70CFD, c_70D12, c_70D13
 extern const sint8 c_70E36, c_tam_sub;
 extern sint8 v_40101, v_40182, v_40183;
 extern uint8 v_4017E, v_40181, v_40184, tia;
-extern uint16 x_E334;
-extern bit b_FDC0_9;
 extern sint8 sub_s8_sat_lo(sint8 a, uint8 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 void eng_thermal_rpm_limit(void) /* 430069: 0x293DC; name inferred */
@@ -739,7 +737,6 @@ extern sint16 v_4080C[];
 extern const uint8 c_6C69C[], c_6C690[], c_6C66C[], c_6C684[], tab_6C678[12], c_70B31;
 extern uint16 mul_u16_shr8_sat15(uint16 a, uint16 b);
 extern sint16 mul_s16_u16_sat(uint16 a, uint16 b);
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 void eng_rough_run_segment_calc(void) /* 430069: 0x29A00; name inferred */
 {
 	uint16 s;
@@ -830,7 +827,7 @@ extern uint16 x_E426, x_E3E2;
 extern volatile uint16 x_E34A;   /* volatile: the stock reuses r4 after `cmp r4, [0x8FFC]` (no R1.2l hold) */
 extern const uint8 c_70C3E, c_70C12, c_70BF4, c_70DD8, c_70BFB, c_70C48, c_70C44, c_70C9D, c_70C3F;
 extern const uint16 c_70712, c_707F8;
-extern bit b_FD44_10, b_FD44_2, b_FD44_6;
+extern bit b_FD44_10, b_FD44_2;
 extern void ac_delay(void), pvs_grd_min_adapt(void);
 #define TB_f3D3AA_0   VSEL(0x001D0B6C, 0x001D0AC8)
 #define TB_f3D3AA_1   VSEL(0x001D1D7F, 0x001D1CB3)
@@ -978,10 +975,8 @@ static inline bit any2(bit a, bit b) { return a || b; }
 
 extern const uint8 c_70DF1, c_70DF2, c_70B1F;
 extern uint8 f_51A16(uint16 a, uint16 b);
-extern uint16 f_51184(uint16 a, uint16 b), f_51BFE(uint16 a, uint16 b);
 extern uint8 ZEROS_FF1C;
 
-extern bit b_FD1A_4;
 extern uint8 v_400D9;
 extern sint8 v_400DB;
 extern sint16 v_406EC, v_406EE, v_406F0;
@@ -989,10 +984,8 @@ extern uint16 x_E3B6;
 extern const uint16 c_70774;
 extern const uint8 c_70B68, c_70B69, c_70BEF, c_70C0E, c_70C26, c_70C70, c_70C88, c_70CA2, c_70CF6, c_70DD0, c_70DE0;
 #if SW_VERSION == 430069
-extern uint16 x_E336;
 extern const uint8 c_70B16, c_70DE1;
 #endif
-extern sint16 f_51308(sint16 a, uint16 b);
 extern sint8 f_5169A(sint8 a, uint8 b);
 extern sint8 f_51BEC(sint8 a, uint8 b);
 

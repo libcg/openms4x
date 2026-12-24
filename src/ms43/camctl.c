@@ -53,14 +53,12 @@ struct camctl_cal {
 
 extern uint16 i_FDAE;
 #pragma c166cc aliased i_FDAE
-extern uint8 v_4007F;
 extern uint32 v_u32_40C16;
 extern const uint8 c_70B02, c_70B06, c_70B50, c_70B51, c_70B66, c_70B73, c_70B74, c_70C6E;
 extern uint16 abs_s16_to_u16(sint16 x);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern sint16 mul_s16_shr14_sat(sint16 a, uint16 b);
-extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
 extern uint16 f_516E8(uint16 a, uint16 b);
 
 #define CC_AXES     tab_axis_x_u8(TB_f34C8C_1, v_4007F); tab_axis_y_u8(TB_f34C8C_2, v_4042F)
