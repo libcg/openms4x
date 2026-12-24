@@ -393,7 +393,6 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             i = 0x100;
             do {
                 --i;
-                #pragma c166cc idxcopy
                 v_40928.m_40976[i] = v_40970;
                 v_40A96.m_40976[i] = v_40ADE;
             } while (i != 0);

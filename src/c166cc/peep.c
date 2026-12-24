@@ -197,28 +197,25 @@ static void scoped_markers(Lines *L) {
     for (i = 0; i < L->n; i++) {
         char t[512];
         strip_copy(L->s[i], t, sizeof t);
-        if (!strcmp(t, "; IDXCOPY")) {
-            lines_del(L, i);
-            if (F.IDXCOPY && i >= 1 && i + 1 < L->n) {
-                char a[512], b[512], c[512];
-                int n1 = -1, e1 = 0, x = -1, r2 = -1, r3 = -1, e3 = 0;
-                unsigned d = 0;
-                strip_copy(L->s[i - 1], a, sizeof a);
-                strip_copy(L->s[i], b, sizeof b);
-                strip_copy(L->s[i + 1], c, sizeof c);
-                sscanf(a, "sub r%d, #1%n", &n1, &e1);
+        if (F.IDXCOPY && i + 2 < L->n) {
+            char b[512], c[512];
+            int n1 = -1, e1 = 0, x = -1, r2 = -1, r3 = -1, e3 = 0;
+            unsigned d = 0;
+            sscanf(t, "sub r%d, #1%n", &n1, &e1);
+            if (n1 >= 0 && t[e1] == 0 && n1 != 5) {
+                strip_copy(L->s[i + 1], b, sizeof b);
+                strip_copy(L->s[i + 2], c, sizeof c);
                 sscanf(b, "movb rl%d,", &x);
                 sscanf(c, "movb [r%d+#0x%x], rl%d%n", &r2, &d, &r3, &e3);
-                if (n1 >= 0 && a[e1] == 0 && x >= 0 && e3 > 0 && c[e3] == 0 &&
-                    r2 == n1 && r3 == x && n1 != 5) {
-                    free(L->s[i - 1]); L->s[i - 1] = sdupf("    %s", b);
-                    free(L->s[i]); L->s[i] = sdupf("    %s", a);
-                    lines_ins(L, i + 1, sdupf("    mov r5, r%d", n1));
-                    free(L->s[i + 2]); L->s[i + 2] = sdupf("    movb [r5+#0x%04X], rl%d", d, x);
+                if (x >= 0 && e3 > 0 && c[e3] == 0 && r2 == n1 && r3 == x) {
+                    free(L->s[i]); L->s[i] = sdupf("    %s", b);
+                    free(L->s[i + 1]); L->s[i + 1] = sdupf("    %s", t);
+                    lines_ins(L, i + 2, sdupf("    mov r5, r%d", n1));
+                    free(L->s[i + 3]); L->s[i + 3] = sdupf("    movb [r5+#0x%04X], rl%d", d, x);
+                    i += 3;
+                    continue;
                 }
             }
-            i--;
-            continue;
         }
         if (!strcmp(t, "; BYTEZEXT")) {
             int k;
@@ -229,7 +226,7 @@ static void scoped_markers(Lines *L) {
                     int dd = -1, e1 = 0, d2 = -1, ss = -1, e2 = 0;
                     strip_copy(L->s[k], b, sizeof b);
                     strip_copy(L->s[k + 1], c, sizeof c);
-                    if (!strcmp(b, "; BYTEZEXT") || !strcmp(b, "; IDXCOPY")) break;
+                    if (!strcmp(b, "; BYTEZEXT")) break;
                     int hit = 0;
                     sscanf(b, "movbz r%d, [0x%*x]%n", &dd, &e1);
                     if (dd >= 0 && dd < 8 && e1 > 0 && b[e1] == 0) {

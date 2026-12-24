@@ -1158,8 +1158,6 @@ void g_stmt(Gen *g, Node *s) {
         /* SWLOOP scoped: '#pragma c166cc swloop off' starts, 'swloop on' ends a region where liveness
            does not treat switch bodies as loops */
         /* IDXCOPY / BYTEZEXT (support): scoped markers consumed by the peephole */
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "idxcopy"))
-            g_out_raw(g, "; IDXCOPY");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "bytezext"))
             g_out_raw(g, "; BYTEZEXT");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "ifreload"))
