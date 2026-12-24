@@ -892,6 +892,9 @@ static int name_half(const char *s) {
     return (n >= 3 && strcmp(s + n - 3, ".lo") == 0) || (n >= 3 && strcmp(s + n - 3, ".hi") == 0);
 }
 
+int g_read_after(Gen *g, const char *name) {
+    return !g->live_ready || map_int(&live_ro, name, -1) > 2 * live_find(st_cur_node);
+}
 int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
     const int *order = size == 1 ? SCRATCH_B : SCRATCH;
     int norder = size == 1 ? SCRATCH_B_N : SCRATCH_N;

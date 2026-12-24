@@ -854,7 +854,6 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
     auto sint16 tmp9;
 #endif
 
-    #pragma c166cc callstkeep
     b_FD44_1 = 1;
     v_40FFC = v_4100E;
     v_4100E = v_4100C;

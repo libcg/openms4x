@@ -13,13 +13,11 @@ uint8 f_51174(uint8 a, uint8 b);
 uint16 f_51184(uint16 a, uint16 b);
 void f_10000(void)
 {
-#pragma c166cc callstkeep
     v_404D6 = f_51184(v_404D6, c_709BC);
     v_40119 = f_51174(v_40119, v_404D7);
     v_4011A = f_51174(v_4011A, v_404D7);
     v_404D7 = 0;
     if (v_40119 >= 0xFF && v_4011A >= 0xFF) b_FD1E_11 = 0;
-#pragma c166cc callstkeep off
 }
 void f_10100(void)
 {

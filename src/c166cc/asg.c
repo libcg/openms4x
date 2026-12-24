@@ -2145,14 +2145,24 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         } else {
             Node *pb = nk(rhs, NK_ArrayRef) ? rhs->name_n : NULL;
             int subc = 0;
-            cr_call = F.CALLST && !g->callstkeep && size == 1 && nk(rhs, NK_FuncCall);
+            cr_call = F.CALLST && size == 1 && nk(rhs, NK_FuncCall);
             if (cr_call && F.CALLST2) {
                 Node *nx = g->next_stmt;
-                cr_call = rhs->args ? name_in(rhs->args, v->name) : 0;
-                if (nx && (nk(nx, NK_If) || nk(nx, NK_While))) nx = nx->cond;
-                else if (nx && (nk(nx, NK_Compound) || nk(nx, NK_For) || nk(nx, NK_DoWhile) || nk(nx, NK_Switch)))
-                    nx = NULL;
-                if (nx) cr_call = cr_call || name_in(nx, v->name);
+                if (F.CALLSTKEEP) {
+                    cr_call = rhs->args && name_in(rhs->args, v->name) && !g_read_after(g, v->name);
+                    if (!cr_call && nx && nk(nx, NK_If) && nx->cond && nk(nx->cond, NK_BinaryOp) &&
+                        nx->cond->right && nk(nx->cond->right, NK_ID) && !strcmp(nx->cond->right->name, v->name) &&
+                        nx->cond->left && nk(nx->cond->left, NK_ID)) {
+                        Var *lv = g_lookup(g, nx->cond->left->name);
+                        if (lv && strcmp(lv->where, "mem") == 0) cr_call = 1;
+                    }
+                } else {
+                    cr_call = rhs->args ? name_in(rhs->args, v->name) : 0;
+                    if (nx && (nk(nx, NK_If) || nk(nx, NK_While))) nx = nx->cond;
+                    else if (nx && (nk(nx, NK_Compound) || nk(nx, NK_For) || nk(nx, NK_DoWhile) || nk(nx, NK_Switch)))
+                        nx = NULL;
+                    if (nx) cr_call = cr_call || name_in(nx, v->name);
+                }
             }
             while (nk(pb, NK_Cast)) pb = pb->expr;
             if (F.PSTNP && nk(pb, NK_ID) && map_has(g->globals, pb->name) && cval(rhs->subscript, &subc)) {

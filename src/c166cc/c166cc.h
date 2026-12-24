@@ -326,7 +326,6 @@ struct Gen {
     int swloop_scope;  /* SWLOOP scoped pragma region */
     int lastv_on[16]; int lastv_addr[16];
     int ifreload_next;
-    int callstkeep;    /* CALLSTKEEP scoped pragma: a stored byte call result keeps its st descriptor */
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
     int noepi;         /* NOEPI scoped pragma: omit unreachable epilogue after trailing unconditional jump */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
@@ -433,6 +432,7 @@ void g_setdesc(Gen *g, int r, const char *name, int size, const char *how, const
 void g_free(Gen *g, Op op);
 void g_clobber(Gen *g, int r);
 int g_protected(Gen *g, int r, int size);
+int g_read_after(Gen *g, const char *name);
 int g_alloc(Gen *g, int size, unsigned avoid, int protect);
 int g_find_cached(Gen *g, const char *kind, int key_int, int ival, const char *sval, int size, const char *spell);
 int g_st_straight(Gen *g, int addr);
