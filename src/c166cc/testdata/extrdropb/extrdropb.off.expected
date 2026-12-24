@@ -2,7 +2,7 @@ mov r4, [0x820D]
 jmpr cc_EQ, _L2
 cmp r4, #1
 jmpr cc_EQ, _L3
-jmpr cc_UC, _W1
+jmpr cc_UC, _V1
 _L2:
 movbz r4, [0x8A79]
 shl r4, #8
@@ -26,5 +26,5 @@ _L3:
 mov r4, #1
 mov [0x8900], r4
 _L1:
-_W1:
+_V1:
 rets

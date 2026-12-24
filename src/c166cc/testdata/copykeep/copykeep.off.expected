@@ -27,7 +27,7 @@ _L5:
 mov r4, [r0]
 mov [0x80E6], r4
 _L3:
-_W3:
+_V3:
 jmpr cc_UC, _L7
 _L2:
 movb rl4, #0x32

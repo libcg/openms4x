@@ -1586,7 +1586,6 @@ void lam_postcat_active_fsm(void) /* 430069: 0x38F34 */
             }
 
             if (x_E29E >= c_7084E && b_FD3C_11 && b_FD3C_10) {
-#pragma c166cc swdefjmp
                 switch (v_403DB) {
                 case 0:
                     if (!opst_puc)
@@ -1728,7 +1727,6 @@ void lam_postcat_active_fsm(void) /* 430069: 0x38F34 */
                     b_FD3C_12 = 1;
                     break;
                 }
-#pragma c166cc swdefjmp off
             }
         }
     } else {

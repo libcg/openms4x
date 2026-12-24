@@ -1043,8 +1043,10 @@ static void s_switch(Gen *g, Node *s) {
         }
         g_emitf(g, "jmpr cc_EQ, %s", cs[order[i]].lab);
     }
-    if (g->nout == 0 || strncmp(g->out[g->nout - 1], "; SWTAB", 7) != 0)
-        g_emitf(g, "jmpr cc_UC, %s", dflt ? dflt : ((g->swdefjmp && F.SWDEFJMP) ? lab_alias(end, 'V') : walias(end)));
+    {
+        int def_v = F.SWDEFJMP && !dflt && (g->nout == 0 || strncmp(g->out[g->nout - 1], "; SWTAB", 7) != 0);
+        if (g->nout == 0 || strncmp(g->out[g->nout - 1], "; SWTAB", 7) != 0)
+            g_emitf(g, "jmpr cc_UC, %s", dflt ? dflt : (def_v ? lab_alias(end, 'V') : walias(end)));
     g_free(g, op_reg(r, sz));
     {
         char *saved = g->brk;
@@ -1059,7 +1061,8 @@ static void s_switch(Gen *g, Node *s) {
         g->brk = saved;
     }
     g_label(g, end);
-    if (!dflt) g_out_raw(g, cc_strf("%s:", (g->swdefjmp && F.SWDEFJMP) ? lab_alias(end, 'V') : walias(end)));
+        if (!dflt) g_out_raw(g, cc_strf("%s:", def_v ? lab_alias(end, 'V') : walias(end)));
+    }
     free(items);
     free(labs);
     free(cs);
@@ -1175,8 +1178,6 @@ void g_stmt(Gen *g, Node *s) {
             g->cmpwreg = F.CMPWREG && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swsort"))
             g->swsort = F.SWSORT && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swdefjmp"))
-            g->swdefjmp = F.SWDEFJMP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 3 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swloop"))
             g->swloop_scope = !strcmp(w[2], "off");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "longbr")) {

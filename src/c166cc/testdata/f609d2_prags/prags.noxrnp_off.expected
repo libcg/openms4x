@@ -21,7 +21,7 @@ cmpb rl4, #2
 jmpr cc_EQ, _L2
 cmpb rl4, #3
 jmpr cc_EQ, _L3
-jmpr cc_UC, _W1
+jmpr cc_UC, _V1
 _L2:
 mov r12, [0xE68E]
 calls 0x0E:0x1502
@@ -42,5 +42,5 @@ mov r12, [0xE68E]
 calls 0x0E:0x1412
 mov [0xE68C], r4
 _L1:
-_W1:
+_V1:
 rets
