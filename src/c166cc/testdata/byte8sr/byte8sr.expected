@@ -1,23 +1,21 @@
-mov [-r0], r8
 mov [-r0], r7
 mov [-r0], r6
 movb rl6, [0x8000]
 movb rl7, #0
 movb rl4, [r12]
-mov r8, r4
+mov r13, r4
 cmpb rl6, #0
 jmpr cc_NE, _L1
 movb rl4, [r12+#0x0001]
-mov r5, r8
+mov r5, r13
 cmpb rl5, rl4
 jmpr cc_UGE, _L1
 movb rl7, #1
 _L1:
-mov r4, r8
+mov r4, r13
 movb [0x8001], rl4
 movb rl4, rl7
 _L2:
 mov r6, [r0+]
 mov r7, [r0+]
-mov r8, [r0+]
 rets

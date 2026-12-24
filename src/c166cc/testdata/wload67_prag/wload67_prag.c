@@ -10,12 +10,10 @@ void test_wload67_prag(void) /* 430069: 0x08C6E */
 {
     struct ent *p;
     uint16 x, y, z;
-#pragma c166cc wload67
     p = cur_p;
     y = p->a;
     x = p->c;
     z = p->d;
     sink(y, z);
     sink(x, z);
-#pragma c166cc wload67 off
 }

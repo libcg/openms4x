@@ -8,9 +8,7 @@ extern uint16 f_51480(uint32 x, uint16 y);
 void f_10000(struct s *p)
 {
     p->a = 0;
-#pragma c166cc lzero
     p->b = 0;
-#pragma c166cc lzero off
 }
 
 uint16 f_10001(uint16 a, uint16 b)

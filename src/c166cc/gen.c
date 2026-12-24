@@ -156,7 +156,7 @@ void cache_drop_vars(Gen *g) {
             /* COPYKEEP units: after a run of byte copies into a frame local, a byte scratch register that
              * still holds a byte variable loaded from memory keeps its cache entry (069 f_45D28 0x45E26) */
             Cache *kc = &g->cache[best];
-            if (F.COPYKEEP && opt_true(g, "copykeep") && best >= 1 && best <= 5 && kc->size == 1 &&
+            if (F.COPYKEEP && best >= 1 && best <= 5 && kc->size == 1 &&
                 cache_how_is(kc, "ld") && !kc->key_int && ck_run(g) &&
                 ck_holds_var(g, best, kc->name))
                 continue;
@@ -785,7 +785,7 @@ int g_protected(Gen *g, int r, int size) {
      * register against the next load of a variable */
     if (F.KCMPLDW && size == 2 && c && strcmp(c->kind, "var") == 0 && c->size == 2 && cache_how_is(c, "ld") &&
         !g->has_req_class && !c->key_int && g->live_ready &&
-        (g->kcmpall || map_int(&g->live_rd, c->name, -1) > 2 * g->stmt_no + 1) && g_kcmpedw(g, r, c->name))
+        (F.KCMPALL || map_int(&g->live_rd, c->name, -1) > 2 * g->stmt_no + 1) && g_kcmpedw(g, r, c->name))
         return 1;
     /* KCMPANY (scoped pragma): a word variable loaded and compared with an immediate keeps its register
      * against later loads until a label, beyond the 4-line window of KCMPLDW */
@@ -911,7 +911,7 @@ int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
     r = free_r[0];
     /* RELOADPREF (scoped pragma): a word loaded from memory right after that memory was stored from a
      * register goes back into the register that last held that variable, when it is free */
-    if (g->reloadpref && size == 2 && g->has_req_op && strcmp(g->req_op.kind, "mem") == 0) {
+    if (F.RELOADPREF && size == 2 && g->has_req_op && strcmp(g->req_op.kind, "mem") == 0) {
         if (g->nout > 0 && strstr(lstrip(g->out[g->nout-1]), cc_strf(" [0x%04X]", (unsigned)g->req_op.val & 0xFFFF)) && starts(lstrip(g->out[g->nout-1]), "mov [")) {
             for (i = 0; i < nf; i++) {
                 int q = free_r[i];
@@ -1031,7 +1031,7 @@ int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
             }
         }
     }
-    if (F.COPYKEEP && size == 1 && protect && opt_true(g, "copykeep")) {
+    if (F.COPYKEEP && size == 1 && protect) {
         unsigned run = ck_run(g);
         if (run) {
             int pick = -1;
@@ -2030,11 +2030,11 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 Var *ov = map_get(&g->vars, g->frame.s[t]);
                 int sz = ov && ov->ty ? ov->ty->size : 2;
                 if (F.LOCARR && ov && ov->ty && strcmp(ov->ty->kind, "array") == 0) sz = (ov->ty->nbytes + 1) & ~1;
-                if (!(F.FRPACKB && opt_true(g, "frpackb")) && sz < 2) sz = 2;
-                if ((F.FRPACKB && opt_true(g, "frpackb")) && sz >= 2 && (fo & 1)) fo++;
+                if (!F.FRPACKB && sz < 2) sz = 2;
+                if (F.FRPACKB && sz >= 2 && (fo & 1)) fo++;
                 fo += sz;
             }
-            if ((F.FRPACKB && opt_true(g, "frpackb")) && ft && ft->size >= 2 && (fo & 1)) fo++;
+            if (F.FRPACKB && ft && ft->size >= 2 && (fo & 1)) fo++;
             fv = var_new(d->name, ft, "mem");
             fv->has_addr = 1;
             fv->addr = 0x10000 + fo;
@@ -2156,7 +2156,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
             if (ln.ty->size == 1) {
                 r = -1;
                 for (i = 0; i < 2; i++) if (!reg_has(g, bytesave[i])) { r = bytesave[i]; break; }
-                if (r < 0 && F.BYTELEAF && opt_true(g, "byteleaf") && !g->has_calls && nfree) {
+                if (r < 0 && F.BYTELEAF && !g->has_calls && nfree) {
                     r = free_par[0];
                     memmove(free_par, free_par + 1, (size_t)(--nfree) * sizeof(int));
                     {
@@ -2328,11 +2328,11 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
             Var *v = map_get(&g->vars, g->frame.s[i]);
             int sz = v && v->ty ? v->ty->size : 2;
             if (F.LOCARR && v && v->ty && strcmp(v->ty->kind, "array") == 0) sz = (v->ty->nbytes + 1) & ~1;
-            if (!(F.FRPACKB && opt_true(g, "frpackb")) && sz < 2) sz = 2;
-            if ((F.FRPACKB && opt_true(g, "frpackb")) && sz >= 2 && (g->fsize & 1)) g->fsize++;
+            if (!F.FRPACKB && sz < 2) sz = 2;
+            if (F.FRPACKB && sz >= 2 && (g->fsize & 1)) g->fsize++;
             g->fsize += sz;
         }
-        if ((F.FRPACKB && opt_true(g, "frpackb")) && (g->fsize & 1)) g->fsize++;
+        if (F.FRPACKB && (g->fsize & 1)) g->fsize++;
         if (g->frame.n) g_emitf(g, "sub r0, #%d", g->fsize);
         for (i = 0; i < g->homed.n; i++) {
             Var *v = map_get(&g->vars, g->homed.s[i]);

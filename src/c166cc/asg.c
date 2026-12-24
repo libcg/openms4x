@@ -95,7 +95,7 @@ static void drop_alias(Gen *g) {
         if (F.ROMKEEP && cache_how_is(c, "rom")) continue;
         /* COPYKEEP units: a store into a frame local keeps the cache entry of a byte scratch register that
          * still holds a byte variable loaded from memory, across a run of such copies (069 f_45D28 0x45E26) */
-        if (F.COPYKEEP && opt_true(g, "copykeep") && r >= 1 && r <= 5 && c->size == 1 && cache_how_is(c, "ld") &&
+        if (F.COPYKEEP && r >= 1 && r <= 5 && c->size == 1 && cache_how_is(c, "ld") &&
             !c->key_int && ck_run(g) && ck_holds_var(g, r, c->name))
             continue;
         cache_del(g, r);
@@ -701,7 +701,7 @@ static int sfr_nearfar(Gen *g, Node *a) {
         if (direct_word(g, rv, &s) && s.v->ty && s.v->ty->size == 2 &&
             (((s.addr < 0xF000 || (s.addr >= 0xF200 && s.addr < 0xFE00)) && !s.v->ty->is_vol) ||
              (s.addr >= 0xFE00 && s.addr <= 0xFFDF && s.v->ty->is_vol) ||
-             (g->sfrmvesfr && F.SFRMVESFR && s.addr >= 0xF000 && s.addr <= 0xF1DF && s.v->ty->is_vol))) {
+             (F.SFRMVESFR && s.addr >= 0xF000 && s.addr <= 0xF1DF && s.v->ty->is_vol))) {
             g_emitf(g, "mov 0x%04X, [0x%04X]", (unsigned)d.addr, (unsigned)s.addr);
             clr_flags(g);
             return 1;
@@ -2118,7 +2118,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         if (F.VOLSRC && vol_src && op.val >= 0x8000 && op.val < 0xC000 && v->addr >= 0x8000 && v->addr < 0xC000 &&
             size == 2)
             vol_src = 0;
-        fr = F.FRST && v->frame && !((F.FRPACKB && opt_true(g, "frpackb")) && size == 1) &&
+        fr = F.FRST && v->frame && !(F.FRPACKB && size == 1) &&
              !((F.FRWORD && opt_true(g, "frword")) && size == 2);
         if (F.KEEPCONST2 && kind_is(op, "imm") && size == 2 && v->addr >= 0x8000 && v->addr < 0xC000 &&
             !v->has_page) {
@@ -2470,7 +2470,7 @@ static int assign_value(Gen *g, Var *v, Node *rhs) {
     int size; int fc = 0;
     if (!v || !v->ty) cc_raise("assign to unknown");
     size = v->ty->size;
-    if ((F.FRPACKB && opt_true(g, "frpackb")) && size == 1 && !strcmp(v->where, "mem") && !v->has_page && !v->frame && v->ty && !v->ty->is_vol &&
+    if (F.FRPACKB && size == 1 && !strcmp(v->where, "mem") && !v->has_page && !v->frame && v->ty && !v->ty->is_vol &&
         nk(rhs, NK_ID)) {
         Var *fv = g_lookup(g, rhs->name);
         if (fv && fv->frame && fv->addr == 0x10000 && fv->ty && fv->ty->size == 1 && !ty_is_bit(fv->ty)) {
@@ -2505,7 +2505,7 @@ static int assign_value(Gen *g, Var *v, Node *rhs) {
         pt = g_etype(g, rhs->expr);
         if (pt && ty_is_ptr(pt) && pt->size == 2 && !pt->is_far && !pt->is_huge && pt->base && pt->base->size == size &&
             ((pv && (!strcmp(pv->where, "reg") || (pv->frame && set_has(&g->params, pv->name)))) ||
-             (g->memmmsi && (nk(pe, NK_StructRef) || nk(pe, NK_ArrayRef))))) {
+             (F.MEMMMSI && (nk(pe, NK_StructRef) || nk(pe, NK_ArrayRef))))) {
             int pr = g_to_some_reg(g, g_expr(g, pe, 2, -1, 0), 2, 0);
             g_emitf(g, "%s [0x%04X], [r%d]", size == 1 ? "movb" : "mov", (unsigned)v->addr & 0xFFFF, pr);
             g_free(g, op_reg(pr, 2));
@@ -2513,7 +2513,7 @@ static int assign_value(Gen *g, Var *v, Node *rhs) {
             return -1;
         }
     }
-    if (g->priorreg && F.PRIORREG && size == 2 && !strcmp(v->where, "reg") && nk(rhs, NK_FuncCall) &&
+    if (F.PRIORREG && size == 2 && !strcmp(v->where, "reg") && nk(rhs, NK_FuncCall) &&
         nk(rhs->name_n, NK_ID) && rhs->name_n->name && !strcmp(rhs->name_n->name, "_prior") &&
         rhs->args && rhs->args->exprs) {
         Op x = g_expr(g, rhs->args->exprs, 2, -1, 0);
@@ -2557,7 +2557,7 @@ static int assign_value(Gen *g, Var *v, Node *rhs) {
             return -1;
         }
     }
-    if (g->bitwb && strcmp(v->where, "reg") == 0 && size == 1 && v->reg < 8 &&
+    if (F.BITWB && strcmp(v->where, "reg") == 0 && size == 1 && v->reg < 8 &&
         (nk(rhs, NK_ID) || (nk(rhs, NK_Cast) && nk(rhs->expr, NK_ID)))) {
         Node *id = nk(rhs, NK_Cast) ? rhs->expr : rhs;
         Var *b = g_lookup(g, id->name);
@@ -2755,7 +2755,7 @@ static int compound(Gen *g, Node *a) {
         if (lt && lt->size == 4 && !ty_is_ptr(lt) && strcmp(lt->kind, "int") == 0 &&
             !(lvv && strcmp(lvv->where, "reg") == 0) && lcsh_pure(lv)) {
             int c = 0;
-            if (g->lshrptr && F.LSHRPTR && !strcmp(opn, ">>") && !lt->sign && lvv &&
+            if (F.LSHRPTR && !strcmp(opn, ">>") && !lt->sign && lvv &&
                 strcmp(lvv->where, "mem") == 0 && lvv->has_addr && !lvv->has_page && !lvv->frame &&
                 cval(a->rvalue, &c) && c > 0 && c < 32) {
                 g_emitf(g, "mov r10, #%d", c);
@@ -3111,7 +3111,7 @@ static int compound(Gen *g, Node *a) {
             g_invalidate_var(g, v->name);
             return -1;
         }
-        if ((F.FRPACKB && opt_true(g, "frpackb")) && strcmp(v->where, "mem") == 0 && v->frame && v->ty->size == 1 && alu_mem_op(opn)) {
+        if (F.FRPACKB && strcmp(v->where, "mem") == 0 && v->frame && v->ty->size == 1 && alu_mem_op(opn)) {
             Op rhs = g_expr(g, a->rvalue, 1, -1, 1);
             int rr = g_to_some_reg(g, rhs, 1, 0);
             int lr;

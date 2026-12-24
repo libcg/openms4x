@@ -1009,9 +1009,7 @@ void lam_cat_monitor_fsm(void) /* 430069: 0x1E3B0 */
         case 0:
             p->m_40C9E = 0;
             p->m_40CA0 = 0;
-#pragma c166cc lzero
             p->m_40D68 = 0;
-#pragma c166cc lzero off
             p->m_40D56 = 0;
             p->m_40D58 = 0;
             b_FDB0_11 = 0;
@@ -1364,10 +1362,8 @@ void lam_cat_osc_ratio_eval(void) /* 430069: 0x1EC24 */
             p->m_40D8A);
         p->m_40CB4 = 0;
         p->m_40CB6 = 0;
-#pragma c166cc zxind
         p->m_40D8C = muldiv_u32_norm(p->m_40D86, 0xFFFF, (uint32)p->m_40D8A << 8);
         p->m_40D8E = muldiv_u32_norm(p->m_40D84, 0xFFFF, (uint32)p->m_40D88 << 8);
-#pragma c166cc zxind off
         p->m_40D5E++;
     } else {
         b_FDB0_10 = 1;
@@ -1438,9 +1434,7 @@ void lam_cat_osc_thresh_calc(void) /* 430069: 0x1EEBE */
     p = v_40C68;
     p->m_40D6E = p->m_40D6C;
     if (p->m_40C9E != 0 || p->m_40CA0 != 0) {
-#pragma c166cc zxind
         p->m_40D6C = div_u32_u16_sat((uint32)p->m_40D58, add_u16_sat(p->m_40C9E, p->m_40CA0));
-#pragma c166cc zxind off
     } else {
         p->m_40D6C = 0xFF;
     }
@@ -1454,9 +1448,7 @@ void lam_cat_osc_thresh_calc(void) /* 430069: 0x1EEBE */
             m = tab_map_u16_idx(TB_f1EEBE_4);
         tab_axis_x_u16(TB_f1EEBE_5, ((union w32w *)&p->m_40D68)->w.hi);
         p->m_40D64 = div_frac_u16_sat(p->m_40D56, m);
-#pragma c166cc zxind
         p->m_40D64 = div_u32_u16_sat((uint32)p->m_40D64, tab_curve_u8(TB_f1EEBE_6));
-#pragma c166cc zxind off
         if (p->m_40D64 > 0x0200)
             p->m_40D64 = 0x0200;
         if (p->m_40D6E > 0)
@@ -1469,9 +1461,7 @@ void lam_cat_osc_thresh_calc(void) /* 430069: 0x1EEBE */
     }
     p->m_40D56 = 0;
     p->m_40D58 = 0;
-#pragma c166cc lzero
     p->m_40D68 = 0;
-#pragma c166cc lzero off
     b_FDB0_11 = 0;
     p->m_40D6F = 0;
 }
@@ -1482,7 +1472,6 @@ extern volatile uint16 x_vol_u16_E37C;
    (upstream < 2 vs downstream >= 2), using (c_70D93 / vb_adc_raw)^2 * curve(teg_dew_temp_est + 0x80), clamped to 0xFF. */
 uint8 lsh_duty_calc(void) /* 430069: 0x3B020; name inferred */
 {
-#pragma c166cc lshr16z
 	x_vol_u16_E378 = div_u32_u16_sat((uint32)c_70D93 << 8, vb_adc_raw);
 	if (y_40402 < 2) {
 		tab_axis_x_u8(VSEL(0x001D0808UL, 0x001D076FUL), (uint8)(teg_dew_temp_est + 0x80));
@@ -1493,7 +1482,6 @@ uint8 lsh_duty_calc(void) /* 430069: 0x3B020; name inferred */
 		x_vol_u16_E37C = (uint16)(mul_u32_u16_sat(mul_u32_u16_sat((uint32)x_vol_u16_E378, x_vol_u16_E378),
 			tab_curve_u8(VSEL(0x001E029DUL, 0x001E00C8UL))) >> 16);
 	}
-#pragma c166cc lshr16z off
 	if (x_vol_u16_E37C < 0x00FF)
 		return (uint8)x_vol_u16_E37C;
 	return 0xFF;
@@ -1505,9 +1493,7 @@ uint8 lsh_duty_vb_scale(uint8 a) /* 430069: 0x3B45C; name inferred */
 {
 	uint16 r, t;
 	r = div_u32_u16_sat((uint32)c_70D93 << 8, vb_adc_raw);
-#pragma c166cc lshr16z
 	t = (uint16)(mul_u32_u16_sat(mul_u32_u16_sat((uint32)r, r), a) >> 16);
-#pragma c166cc lshr16z off
 	if (t < 0x00FF)
 		return (uint8)t;
 	return 0xFF;
@@ -1528,12 +1514,10 @@ uint16 lam_up_o2_ready_env(struct bank_b *p) /* 430069: 0x5BD0C; name inferred *
 	uint8 ret = 0;
 	uint8 x = p->m_40D12;
 #if SW_VERSION == 430069
-#pragma c166cc bitwb
 	if (p == bkb_40C6A)
 		skip = b_FD3C_14;
 	else
 		skip = b_FD3C_15;
-#pragma c166cc bitwb off
 	if (skip == 0) {
 #endif
 		if (!scratch_bit5 && b_FD40_14 && (x > c_70D9D || x < c_70D99))
@@ -1565,12 +1549,10 @@ void lam_dn_o2_ready_chk(struct bank_b *p) /* 430069: 0x5BE12; name inferred */
 {
 #if SW_VERSION == 430069
 	uint8 skip;
-#pragma c166cc bitwb
 	if (p == bkb_40C6A)
 		skip = b_FD3E_0;
 	else
 		skip = b_FD3E_1;
-#pragma c166cc bitwb off
 	if (skip == 0) {
 #endif
 		if (!b_FDAE_6 && b_FD40_13 && (p->m_40D28 > c_70D9A || p->m_40D28 < c_70D96))
@@ -1872,7 +1854,6 @@ void lam_up_o2_diag_bank(struct bank_b *p) /* 430069: 0x37FD8, 430037: 0x3ADCE; 
 		B37F_DEC_D(p);
 		if (p->m_40C6A.b9 && p->m_40DB4 == 0 B395_FBD5 && p->m_40DC8.w > c_70820) {
 #if SW_VERSION == 430069
-#pragma c166cc bitwb
 			if (B395_1) {
 				b_FD3C_15 = 1;
 				B37F_RESET1;
@@ -1882,7 +1863,6 @@ void lam_up_o2_diag_bank(struct bank_b *p) /* 430069: 0x37FD8, 430037: 0x3ADCE; 
 				B37F_RESET0;
 				had_flt = flt_o2_up_bank1;
 			}
-#pragma c166cc bitwb off
 			if (p->m_40C82.w > OFS16_ZERO) {
 				p->m_40CAE = sub_u16_s16_sat(c_706FA, p->m_40C82.w) + OFS16_ZERO;
 				p->m_40CAC = c_706FE;

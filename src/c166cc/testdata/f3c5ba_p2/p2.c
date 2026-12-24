@@ -9,8 +9,6 @@ extern bit b_FD2E_6, b_FD44_9;
 void f_20012(void)
 {
     uint16 rate, mapv;
-#pragma c166cc kcmpall
-#pragma c166cc reloadpref
     rate = v_41022;
     mapv = v_40FF6;
     if (v_4102C > 0 && (sint16)c_707E2 >= v_4102C && !b_FD2E_6 && rate < v_40FF6 && v_40FF6 <= c_707F6 && v_41020 == 0) {

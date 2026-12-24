@@ -29,10 +29,12 @@ mov r2, [0xE378]
 mov [0x870C], r2
 mov r4, [0x870A]
 mov [0xEFC8], r4
-mov r4, [0xE37A]
-add [0x8700], r4
-addc [0x8702], r5
-mov [0xFDAE], r5
+mov r5, [0xE37A]
+mov r10, r5
+mov r11, #0
+add [0x8700], r10
+addc [0x8702], r11
+mov [0xFDAE], r11
 rets
 calls 0x0D:0xF09A
 mov [-r0], r4

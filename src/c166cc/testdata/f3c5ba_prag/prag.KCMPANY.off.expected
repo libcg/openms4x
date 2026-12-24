@@ -6,8 +6,8 @@ mov [0x8F24], r4
 mov r4, [0x8F32]
 cmp r4, #0
 jmpr cc_SLT, _L1
-mov r4, [0xE32C]
-cmp r4, [0x8F24]
+mov r5, [0xE32C]
+cmp r5, [0x8F24]
 jmpr cc_ULT, _L1
 mov r4, [0xE32C]
 mov [0x8F24], r4

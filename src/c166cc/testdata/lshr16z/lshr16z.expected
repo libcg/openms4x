@@ -14,7 +14,7 @@ mov r13, #0
 mov r14, r8
 calls 0x0A:0x0000
 mov r4, r5
-mov r5, #0
+mov r5, [0xFF1C]
 mov [0xE37C], r4
 mov r8, [r0+]
 mov r9, [r0+]

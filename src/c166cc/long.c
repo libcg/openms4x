@@ -566,7 +566,7 @@ static LVal lexpr_widen(Gen *g, Node *x, int want) {
     if ((F.ZXLATE && !sgn && tx->size == 2 &&
          ((nk(x, NK_ArrayRef) && !cval(x->subscript, &r)) || nk(x, NK_BinaryOp) ||
           (F.ZXCALL && nk(x, NK_FuncCall) && want == 12) ||
-          (g->zxind && F.ZXIND && !(want >= 0 && reg_has(g, want)) && ind_word(g, x)))) ||
+          (F.ZXIND && !(want >= 0 && reg_has(g, want)) && ind_word(g, x)))) ||
         sx) {
         op = g_expr(g, x, 2, -1, 0);
         r = g_to_some_reg(g, op, 2, 0);
@@ -1415,7 +1415,7 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
             if (g_etype(g, e->left)->sign)
                 g_emitf(g, "ashr r%d, #15", p.hi);
             else
-                g_emitf(g, g->lshr16z ? "mov r%d, [0xFF1C]" : "mov r%d, #0", p.hi);
+                g_emitf(g, F.LSHR16Z ? "mov r%d, [0xFF1C]" : "mov r%d, #0", p.hi);
         } else {
             g_emitf(g, "mov r%d, r%d", p.hi, p.lo);
             g_emitf(g, "mov r%d, #0", p.lo);
@@ -1474,7 +1474,7 @@ LVal g_lpair(Gen *g, Node *e, int want) {
         }
     }
     int lo_z0 = 0;
-    if (g->lzero && F.LZERO && is_kind(x, "imm") && x.imm == 0) {
+    if (F.LZERO && is_kind(x, "imm") && x.imm == 0) {
         int clo = -1, chi = -1;
         if (candidate_pair(g, want, &clo, &chi)) {
             Cache *cl = cache_get(g, clo);
@@ -2132,7 +2132,7 @@ int g_lcompare(Gen *g, Node *e, const char *lab, int when) {
         char *skip;
         r = g_lexpr(g, e->right, -1);
         lsrc(g, r, lo, sizeof lo, hi, sizeof hi);
-        if (F.LEQLO && opt_true(g, "leqlo") && (!strcmp(op, "==") || !strcmp(op, "!="))) {
+        if (F.LEQLO && (!strcmp(op, "==") || !strcmp(op, "!="))) {
             /* LEQLO units: a register pair compared for (in)equality tests its low word first */
             skip = g_newlab(g);
             g_emitf(g, "cmp r%d, %s", x.lo, lo);

@@ -56,9 +56,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                 if (n != 0) {
                     if (--n == 0) {
                         x_u16_arr_E39A[i] = n;
-#pragma c166cc hugefpc
                         c_6E286[i]();
-#pragma c166cc hugefpc off
                     } else {
                         x_u16_arr_E39A[i] = n;
                     }
@@ -116,10 +114,8 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                         if (b_FD6E_1)
                             cal_blk_chk_next_slot();
                         else if (b_FD1C_5) {
-#pragma c166cc farextp
                             can_ch_tx_service(fv_41CEA);
                             fv_41CEA = (uint8)((uint16)(++fv_41CEA) % 6);
-#pragma c166cc farextp off
                         }
                     }
                     ENQ_MID(0x1B);
@@ -138,9 +134,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     if (n != 0) {
                         if (--n == 0) {
                             x_E39E[i] = n;
-#pragma c166cc hugefpc
                             c_6E28E[i]();
-#pragma c166cc hugefpc off
                         } else {
                             x_E39E[i] = n;
                         }
@@ -175,9 +169,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     if (n != 0) {
                         if (--n == 0) {
                             x_u16_arr_E3C4[i] = n;
-#pragma c166cc hugefpc
                             c_6E2DA[i]();
-#pragma c166cc hugefpc off
                         } else {
                             x_u16_arr_E3C4[i] = n;
                         }
@@ -204,9 +196,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     if (n != 0) {
                         if (--n == 0) {
                             x_u16_arr_E410[i] = n;
-#pragma c166cc hugefpc
                             c_6E372[i]();
-#pragma c166cc hugefpc off
                         } else {
                             x_u16_arr_E410[i] = n;
                         }
@@ -215,9 +205,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
             }
         }
         while (i_FDEE != 0) {
-#pragma c166cc priorreg
             n = _prior(i_FDEE);
-#pragma c166cc priorreg off
             i_FDEE &= _ror(0x7FFF, n);
             c_6E4BE[n]();
         }

@@ -1,4 +1,5 @@
-mov r4, #9
-mov r5, #0
-mov [0x87E8], r4
+mov r4, #0xC400
+mov r5, #0x0009
+mov r2, r5
+mov [0x87E8], r2
 rets

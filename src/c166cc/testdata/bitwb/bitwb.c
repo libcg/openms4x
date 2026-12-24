@@ -10,12 +10,10 @@ extern uint16 v_40C6A;
 void f_37FD8(uint16 *p)
 {
     uint8 had_flt;
-#pragma c166cc bitwb
     if (p == &v_40C6A)
         had_flt = b_FDB2_14;
     else
         had_flt = b_FDB4_2;
-#pragma c166cc bitwb off
     if (had_flt == 0)
         *p = 0;
 }

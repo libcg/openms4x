@@ -3665,7 +3665,6 @@ void ldr_36_isr(void) /* 430069: 0x08C6E; name inferred */
 {
     struct ldr_dump_entry *p;
     uint16 period, pin, high;
-#pragma c166cc wload67
 
     if (ldr_area.blk36.cur == 0) {
         p = ldr_area.blk36.first;
@@ -3703,7 +3702,6 @@ void ldr_36_isr(void) /* 430069: 0x08C6E; name inferred */
             period = 1;
         }
     } while (period == 0);
-#pragma c166cc wload67 off
 }
 
 uint16 ldr_36_pin(uint16 bitaddr, uint16 mode) /* 430069: 0x08D20; name inferred */

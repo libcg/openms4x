@@ -16,8 +16,8 @@ _L3:
 mov r4, [0x8824]
 cmp r4, #0x000A
 jmpr cc_UGT, _L4
-mov r4, [0xE2DA]
-cmp r4, #0xFFFF
+mov r5, [0xE2DA]
+cmp r5, #0xFFFF
 jmpr cc_EQ, _L4
 mov [0x8300], ZEROS
 _L4:

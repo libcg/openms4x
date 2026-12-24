@@ -84,9 +84,7 @@ void sfr_cc26_t7_arm(void) /* 430069: 0x5F71E, 430037: 0x54CDC */
 {
     i_FB94 = 0x3F;
     b_FD70_4 = 1;
-#pragma c166cc sfrmvesfr
     CC26_FE74 = T7_F050;
-#pragma c166cc sfrmvesfr off
     _bfld(CCM6_FF26, CCM_CH2, 0x0600);
     _bfld(CC26IC_F174, 0x00FF, 0x00D0);
 }

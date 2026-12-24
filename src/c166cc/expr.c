@@ -1711,7 +1711,7 @@ void g_call(Gen *g, Node *e) {
         return;
     }
     if (indirect) {
-        if (g->hugefpc && F.HUGEFPC && nk(nm, NK_ArrayRef) && nk(nm->name_n, NK_ID) && nk(nm->subscript, NK_ID)) {
+        if (F.HUGEFPC && nk(nm, NK_ArrayRef) && nk(nm->name_n, NK_ID) && nk(nm->subscript, NK_ID)) {
             Var *av = g_lookup(g, nm->name_n->name);
             Var *iv = g_lookup(g, nm->subscript->name);
             if (av && !strcmp(av->where, "mem") && av->addr >= 0x4000 && av->addr < 0x8000 &&
@@ -2817,7 +2817,7 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
         int rr, dst;
         if (strcmp(rhs.kind, "reg") == 0 && rhs.size < osz) rhs = g_widen(g, rhs, osz, -1);
         rr = strcmp(rhs.kind, "reg") == 0 ? rhs.val : g_to_some_reg(g, rhs, osz, 0);
-        l = g_expr(g, e->left, osz, (g->rfwantp && osz == 2 && want >= 0 && param_reg(want) && !busy_has(g, want) && !reg_has(g, want) && want != rr) ? want : -1, 0);
+        l = g_expr(g, e->left, osz, (F.RFWANTP && osz == 2 && want >= 0 && param_reg(want) && !busy_has(g, want) && !reg_has(g, want) && want != rr) ? want : -1, 0);
         /* RFWANT: with the right operand made first, a byte left operand is extended straight into the
            register variable being assigned */
         if (F.RFWANT && osz == 2 && l.size < osz && want >= 6 && want != rr && reg_has(g, want) &&
@@ -3377,7 +3377,7 @@ static int expr_inc_asg(Gen *g, Node *e, int want, Op *out) {
             return 1;
         }
     }
-    if (g->farextp && F.FAREXTP && is_unop(e, "++") && nk(e->expr, NK_ID)) {
+    if (F.FAREXTP && is_unop(e, "++") && nk(e->expr, NK_ID)) {
         Var *gv = g_lookup(g, e->expr->name);
         if (strcmp(gv->where, "mem") == 0 && !gv->frame && gv->has_page && gv->ty && gv->ty->size == 1) {
             int r = g_alloc(g, 1, 0, 1);
@@ -3664,7 +3664,7 @@ int wload67_rhs(Gen *g, Var *v, Node *rhs) {
     while (nk(rhs, NK_Cast) && cc_type(rhs->to_type, g->typedefs)->size == 2) rhs = rhs->expr;
     return v && strcmp(v->where, "reg") == 0 && v->ty && v->ty->size == 2 && !ty_is_ptr(v->ty) &&
            (v->reg == 6 || v->reg == 7) &&
-           ((!loader_fn(g) && nk(rhs, NK_ArrayRef)) || (g->wload67_force && (nk(rhs, NK_StructRef) || nk(rhs, NK_ArrayRef) || is_unop(rhs, "*")))) &&
+           (nk(rhs, NK_StructRef) || nk(rhs, NK_ArrayRef) || is_unop(rhs, "*")) &&
            g_etype(g, rhs)->size == 1;
 }
 static int boolish(Gen *g, Node *e) {
@@ -3685,7 +3685,7 @@ static int take_lconstw(Gen *g, Node *e, int size, Op *out) {
     long long lv = 0;
     int hi_word = 0, sh = 0, plo = -1, phi = -1, i, rd;
     unsigned v;
-    if (!g->lconstw || !F.LCONSTW || size != 2 || !nk(e, NK_Cast)) return 0;
+    if (!F.LCONSTW || size != 2 || !nk(e, NK_Cast)) return 0;
     if (cc_type(e->to_type, g->typedefs)->size != 2) return 0;
     if (is_binop(e->expr, ">>") && cval(e->expr->right, &sh) && sh == 16 && g_lcval(e->expr->left, &lv)) {
         hi_word = 1;
@@ -3953,7 +3953,7 @@ Op g_expr(Gen *g, Node *e, int size, int want, int narrow) {
             !ty_is_bit(v->ty) && !ty_is_ptr(v->ty)) {
             int t;
             if (v->ty->size == 1 && size == 2 && !narrow && !(want >= 0 && reg_has(g, want))) {
-                t = (g->farextp && F.FAREXTP && want >= 0 && !busy_has(g, want)) ? want : g_alloc(g, 2, 0, 1);
+                t = (F.FAREXTP && want >= 0 && !busy_has(g, want)) ? want : g_alloc(g, 2, 0, 1);
                 g_emitf(g, "extp #0x%03X, #1", v->page & 0x3FF);
                 g_emitf(g, "%s r%d, [0x%04X]", v->ty->sign ? "movbs" : "movbz", t, v->addr & 0xFFFF);
                 g_clobber(g, t);

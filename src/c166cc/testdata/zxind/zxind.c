@@ -9,7 +9,5 @@ extern uint16 f_5127A(uint16 a, uint16 b, uint32 c);
 
 void f_10000(struct rec *p)
 {
-#pragma c166cc zxind
 	p->c = f_5127A(p->a, 0xFFFF, (uint32)p->b << 8);
-#pragma c166cc zxind off
 }

@@ -855,8 +855,6 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
 #endif
 
     #pragma c166cc callstkeep
-    #pragma c166cc kcmpall
-    #pragma c166cc reloadpref
 #if SW_VERSION == 430037
     #pragma c166cc kcmpany
 #endif

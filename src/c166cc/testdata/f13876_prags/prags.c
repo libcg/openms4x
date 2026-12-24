@@ -13,13 +13,9 @@ void f_13876(void) {
 #pragma c166cc cmpromxb
     b_FD10_12 = (x_E33B >= c_70BCC || v_4007F >= c_70BF7);
 #pragma c166cc cmpromxb off
-#pragma c166cc pdcmppre
     if (++x_E12E < *c_6C172[v_40091].p2) {
-#pragma c166cc pdcmppre off
         v_4007F = x_E33B;
     }
-#pragma c166cc memmmsi
     x_E3F4 = *c_6C172[v_40091].p8;
-#pragma c166cc memmmsi off
 }
 #pragma c166cc liveness off

@@ -2074,12 +2074,10 @@ void hw_ign_dwell_schedule(void) /* 430069: 0x5EED2 */
     b_FD70_11 = 0;
     x_E4AC = 0;
     x_E4AA = 0x1000;
-#pragma c166cc lconstw
     x_E4AE = (uint16)VSEL(0x001D195CUL, 0x001D1710UL);
     x_E4B0 = (uint16)(VSEL(0x001D195CUL, 0x001D1710UL) >> 16);
     x_E4B2 = (uint16)VSEL(0x001D194CUL, 0x001D1700UL);
     x_E4B4 = (uint16)(VSEL(0x001D194CUL, 0x001D1700UL) >> 16);
-#pragma c166cc lconstw off
     b_FDD4_6 = 1; b_FDD4_0 = 1; b_FD70_12 = 0; b_FD70_13 = 0; i_FB9E[0] = 0; x_E496[0] = 0;
     b_FDD4_7 = 1; b_FDD4_1 = 1; b_FD70_14 = 0; b_FD70_15 = 0; i_FB9E[1] = 0; x_E496[1] = 0;
     b_FDD4_8 = 1; b_FDD4_2 = 1; b_FD72_0 = 0; b_FD72_1 = 0; i_FB9E[2] = 0; x_E496[2] = 0;

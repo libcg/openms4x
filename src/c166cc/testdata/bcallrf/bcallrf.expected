@@ -31,7 +31,6 @@ movbz r13, [0x0B8E]
 calls 0x0D:0x1174
 movb [r0], rl4
 _L1:
-movb rl4, [r0]
-movb [0xE000], rl4
+movb [0xE000], [r0]
 add r0, #2
 rets

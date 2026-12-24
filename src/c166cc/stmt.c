@@ -1157,10 +1157,6 @@ void g_stmt(Gen *g, Node *s) {
             g_out_raw(g, "; IDXCOPY");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "bytezext"))
             g_out_raw(g, "; BYTEZEXT");
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "kcmpall"))
-            g->kcmpall = F.KCMPALL && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "reloadpref"))
-            g->reloadpref = F.RELOADPREF && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "ifreload"))
             g->ifreload_next = F.IFRELOAD;
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "kcmpany"))
@@ -1169,34 +1165,12 @@ void g_stmt(Gen *g, Node *s) {
             g->callstkeep = F.CALLSTKEEP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "bcmpiram"))
             g->bcmpiram = F.BCMPIRAM && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "bitwb"))
-            g->bitwb = F.BITWB && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lshr16z"))
-            g->lshr16z = F.LSHR16Z && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "rfwantp"))
-            g->rfwantp = F.RFWANTP && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "sfrmvesfr"))
-            g->sfrmvesfr = F.SFRMVESFR && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lconstw"))
-            g->lconstw = F.LCONSTW && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "rvstore"))
             g->rvstore = F.RVSTORE && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "widprot"))
             g->widprot = F.WIDPROT && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "wload67"))
-            g->wload67_force = F.WLOAD67 && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "cmpromxb"))
             g->cmpromxb = F.CMPROMXB && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "pdcmppre"))
-            g->pdcmppre = F.PDCMPPRE && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "memmmsi"))
-            g->memmmsi = F.MEMMMSI && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "hugefpc"))
-            g->hugefpc = F.HUGEFPC && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "farextp"))
-            g->farextp = F.FAREXTP && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "priorreg"))
-            g->priorreg = F.PRIORREG && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noepi"))
             g->noepi = F.NOEPI && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lbrclr"))
@@ -1211,12 +1185,6 @@ void g_stmt(Gen *g, Node *s) {
             g->swsort = F.SWSORT && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swdefjmp"))
             g->swdefjmp = F.SWDEFJMP && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lshrptr"))
-            g->lshrptr = F.LSHRPTR && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lzero"))
-            g->lzero = F.LZERO && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "zxind"))
-            g->zxind = F.ZXIND && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 3 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swloop"))
             g->swloop_scope = !strcmp(w[2], "off");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "longbr")) {

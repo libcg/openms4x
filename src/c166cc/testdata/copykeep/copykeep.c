@@ -7,7 +7,6 @@ typedef unsigned short uint16;
 extern uint8 v_40086, v_40087, v_40088, v_40089, v_4008A, v_4008B, v_4008C, v_4008F;
 extern uint16 v_400E4, v_400E6;
 
-#pragma c166cc copykeep on
 void f_45D28(void)
 {
     unsigned long t0;
@@ -30,4 +29,3 @@ void f_45D28(void)
     } else
         v_4008F = 0x31;
 }
-#pragma c166cc copykeep off

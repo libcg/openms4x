@@ -6,7 +6,5 @@ extern uint32 x_u32_E378;
 
 void f_10000(void)
 {
-#pragma c166cc lshrptr
     x_u32_E378 >>= 2;
-#pragma c166cc lshrptr off
 }

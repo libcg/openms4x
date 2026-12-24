@@ -4,7 +4,6 @@
 typedef unsigned char uint8;
 extern uint8 v_40000, v_40001, v_40002, v_40003;
 
-#pragma c166cc byteleaf on
 void f_10000(void)
 {
     uint8 a, b, c;
@@ -13,4 +12,3 @@ void f_10000(void)
     c = v_40002;
     v_40003 = a + b + c;
 }
-#pragma c166cc byteleaf off

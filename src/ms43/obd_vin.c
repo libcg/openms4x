@@ -47,7 +47,6 @@ void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
         } while (n > 0);
 
         if (iw_F906 | iw_F908) {
-#pragma c166cc lshrptr
             x_u8_E37B = p[0];
             x_u8_E37A = p[1];
             x_u8_E379 = p[2];
@@ -98,7 +97,6 @@ void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
 
             x_u8_E37B = p[12];
             i_F761 = base36_to_ascii((uint8)(x_u8_E37B & 0x3F));
-#pragma c166cc lshrptr off
 
             obd_tx_d1 = 0;
             obd_tx_d2 = 0;

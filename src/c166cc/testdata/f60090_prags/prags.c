@@ -17,14 +17,10 @@ void f_10000(void)
 #pragma c166cc noepi
     while (1) {
         for (i = 0; i < 2; i++) {
-#pragma c166cc hugefpc
             c_6E286[i]();
-#pragma c166cc hugefpc off
         }
-#pragma c166cc farextp
         f_46C5A(fv_41CEA);
         fv_41CEA = (uint8)((uint16)(++fv_41CEA) % 6);
-#pragma c166cc farextp off
         x_E652--;
         if (x_E652 == 0) {
             x_E652 = 0x00C8;
@@ -32,9 +28,7 @@ void f_10000(void)
             if (b_FD34_9)
                 i_FC94[i_FC53] = 7;
         }
-#pragma c166cc priorreg
         n = _prior(i_FDEE);
-#pragma c166cc priorreg off
         i_FDEE &= _ror(0x7FFF, n);
     }
 }

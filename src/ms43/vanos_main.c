@@ -986,9 +986,7 @@ void vanos_intake_target_step(void) /* 430069: 0x34BAA */
             b_FD28_4 = 0;
 #endif
             v_4092C = x_E594;
-#pragma c166cc rfwantp
             x = f_51BFE(((uint16)i_FBDC << 4) + (f_5135C(x_E590) >> 12), v_4094A);
-#pragma c166cc rfwantp off
             if (x > 0x03C0)
                 x -= 0x03C0;
             if (x > 0x00FF)
@@ -1008,9 +1006,7 @@ void vanos_exhaust_target_step(void) /* 430069: 0x34C10 */
     if (!b_FDB2_3) {
         if (b_FD7C_5) {
             v_40A9A = x_E5A2;
-#pragma c166cc rfwantp
             x = f_51BFE(v_40AB8, ((uint16)i_FBDF << 4) + (f_5135C(x_E59E) >> 12));
-#pragma c166cc rfwantp off
             if (x > 0x03C0)
                 x -= 0x03C0;
             if (x > 0x00FF)

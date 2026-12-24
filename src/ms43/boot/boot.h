@@ -15,7 +15,6 @@
 #pragma c166cc andbyte on
 #pragma c166cc nouclim on
 #pragma c166cc lhomereg on
-#pragma c166cc leqlo on
 #pragma c166cc lcmpne on
 #pragma c166cc lstdirect on
 #pragma c166cc hadrk on

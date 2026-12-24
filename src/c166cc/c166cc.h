@@ -324,24 +324,13 @@ struct Gen {
     int has_div_k, div_k_r, div_k_v, div_k_stmt;
     int stmt_no;
     int swloop_scope;  /* SWLOOP scoped pragma region */
-    int kcmpall; int reloadpref; int lastv_on[16]; int lastv_addr[16];
+    int lastv_on[16]; int lastv_addr[16];
     int ifreload_next; int kcmpany;
     int callstkeep;    /* CALLSTKEEP scoped pragma: a stored byte call result keeps its st descriptor */
     int bcmpiram;      /* BCMPIRAM scoped pragma: a byte compared with internal-RAM memory is not held */
-    int bitwb;         /* BITWB scoped pragma: byte regvar in R6/R7 = bit is movb rlN,#0; bmov rN.0,bit */
-    int lshr16z;       /* LSHR16Z scoped pragma: unsigned u32 >> 16 zeroes hi word with mov rH, [0xFF1C] */
-    int rfwantp;       /* RFWANTP scoped pragma: right-first binary op passes parameter want to left operand */
-    int sfrmvesfr;     /* SFRMVESFR scoped pragma: allow mov SFR, [ESFR] in sfr_nearfar */
-    int lconstw;       /* LCONSTW scoped pragma: load 32-bit constant into pair before extracting word */
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
     int widprot;       /* WIDPROT scoped pragma: g_widen avoids registers holding a loaded word variable */
-    int wload67_force; /* WLOAD67 scoped pragma: also extend indirect byte struct fields into r6/r7 via scratch */
     int cmpromxb;      /* CMPROMXB scoped pragma: CMPROMX also applies to XRAM byte compared with ROM */
-    int pdcmppre;      /* PDCMPPRE scoped pragma: PDCMPL also pre-evaluates *p RHS when LHS is ++global */
-    int memmmsi;       /* MEMMMSI scoped pragma: MEMMMS also applies to *arr[i].field near pointer */
-    int hugefpc;       /* HUGEFPC scoped pragma: call through ROM fn_t array via rt_lload_far (3FBB4) + DPP0 restore */
-    int farextp;       /* FAREXTP scoped pragma: direct movbz into arg reg & combined extp #2 for ++paged byte */
-    int priorreg;      /* PRIORREG scoped pragma: regvar = _prior(x) emits prior rV, rT directly */
     int noepi;         /* NOEPI scoped pragma: omit unreachable epilogue after trailing unconditional jump */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
@@ -349,9 +338,6 @@ struct Gen {
     int cmpwreg;       /* CMPWREG scoped pragma: load memory word RHS of word compare into a scratch register */
     int swsort;        /* SWSORT scoped pragma: sort switch case tests ascending (bypass F.SWSRC) */
     int swdefjmp;      /* SWDEFJMP scoped pragma: keep switch default jump to return label as jmpr/jmpa */
-    int lshrptr;       /* LSHRPTR scoped pragma: unsigned 32-bit mem >>= k calls rt_lshr_ptr (0x3FB78) */
-    int lzero;         /* LZERO scoped pragma: reuse cached 0 in pair low register when loading 0L */
-    int zxind;         /* ZXIND scoped pragma: unsigned word read through pointer widened to long arg via r4:r5 */
     int stmt_divs[40], nstmt_divs;
     int has_mdl, mdl_r, mdl_line, mdl_stmt;
     int has_lmd, lmd_lo, lmd_hi, lmd_line, lmd_stmt, lmd_svw;   /* LMDPROT */

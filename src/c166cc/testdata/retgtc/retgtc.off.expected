@@ -15,8 +15,7 @@ mov r5, #0x0036
 mulu r4, r5
 mov r4, [0xFE0E]
 mov r5, [r4+#0x4B1E]
-mov r2, [r5]
-mov [0x8C20], r2
+mov [0x8C20], [r5]
 _L1:
 add r0, #2
 rets

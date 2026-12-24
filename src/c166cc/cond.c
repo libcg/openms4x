@@ -1013,7 +1013,7 @@ static Node *strip_casts(Node *n) {
 static int pdcmpl_left(Gen *g, Node *l) {
     Var *v;
     l = strip_casts(l);
-    if (g->pdcmppre && is_unop(l, "++") && l->expr && nk(l->expr, NK_ID) && l->expr->name) {
+    if (F.PDCMPPRE && is_unop(l, "++") && l->expr && nk(l->expr, NK_ID) && l->expr->name) {
         v = g_lookup(g, l->expr->name);
         if (v && strcmp(v->where, "mem") == 0 && !v->frame && !v->has_page && v->ty && v->ty->size == 2 && !ty_is_bit(v->ty))
             return 1;
