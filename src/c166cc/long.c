@@ -2142,7 +2142,7 @@ int g_lcompare(Gen *g, Node *e, const char *lab, int when) {
             g_label(g, skip);
             return 0;
         }
-        if (F.LCMPNE && opt_true(g, "lcmpne") && !signed_ && is_kind(r, "imm") &&
+        if (F.LCMPNE && !signed_ && is_kind(r, "imm") &&
             strcmp(op, "==") != 0 && strcmp(op, "!=") != 0) {
             /* LCMPNE units: an unsigned order compare with a constant tests the low word only when the high
              * words are equal, and one conditional jump reads the flags of whichever compare ran last */

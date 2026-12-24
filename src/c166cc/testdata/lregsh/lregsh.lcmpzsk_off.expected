@@ -6,7 +6,7 @@ mov [-r0], r7
 mov [-r0], r6
 mov r6, r14
 cmp r13, #0
-jmpr cc_NE, _L1
+jmpr cc_NE, _L2
 cmp r12, #0x0842
 _L2:
 jmpr cc_UGT, _L1

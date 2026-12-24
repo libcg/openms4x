@@ -1696,7 +1696,7 @@ static void huge_cmp(Gen *g, Node *e, const char *lab, int when) {
         }
         {
             long long k = 0;
-            if (F.LCMPKC && opt_true(g, "lcmpne") && nk(e->right, NK_Cast) && g_lcval(e->right, &k)) {
+            if (F.LCMPKC && !g->has_calls && nk(e->right, NK_Cast) && g_lcval(e->right, &k)) {
                 /* LCMPKC: a constant cast to a pointer is subtracted as an immediate */
                 g_emitf(g, "sub r%d, #0x%04X", y.lo, (unsigned)(k & 0xFFFF));
                 g_emitf(g, "subc r%d, #0x%04X", y.hi, (unsigned)((k >> 16) & 0xFFFF));

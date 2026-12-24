@@ -13,7 +13,6 @@
 #pragma c166cc hugeld on
 #pragma c166cc andbyte on
 #pragma c166cc nouclim on
-#pragma c166cc lcmpne on
 #pragma c166cc lstdirect on
 #pragma c166cc icall 03040
 
