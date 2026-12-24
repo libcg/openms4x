@@ -1,7 +1,6 @@
 #include "ms43.h"
 #include "globals.h"
 
-extern volatile uint16 ONES_FF1E;
 /* Standard CRC-16-CCITT (polynomial 0x1021) lookup table */
 const uint16 crc_ccitt_tab[256] = {   /* 430069: 0x6DEFE */
 	0x0000, 0x1021, 0x2042, 0x3063, 0x4084, 0x50A5, 0x60C6, 0x70E7,

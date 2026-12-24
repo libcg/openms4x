@@ -1190,4 +1190,166 @@ extern volatile uint8 v_4007D, v_4007E, v_400AF, v_400B0, v_400B1, v_400B2, v_40
 extern volatile uint8 x_EE15E[];
 extern const uint16 x_EE27A[6];
 extern volatile uint8 x_E613;
+
+/* Shared globals consolidated from module translation units */
+extern const sint8 c_cor_cam_in_ref; /* 430069: 0x70E25 */
+extern const uint16 c_crk_dif_max_er; /* 430069: 0x700E4 */
+extern const uint16 c_iga_lgrd_ch; /* 430069: 0x706B0 */
+extern const uint16 c_km_ctr_sub; /* 430069: 0x706EA */
+extern const uint16 c_lam_max; /* 430069: 0x706FA */
+extern const uint16 c_lam_min; /* 430069: 0x706FE */
+extern const uint16 c_lam_min_cp; /* 430069: 0x70700 */
+extern const uint16 c_lam_mv_dif_max_cp_1; /* 430069: 0x70E64 */
+extern const uint16 c_n_ti_ad_add_max; /* 430069: 0x707C0 */
+extern const uint16 c_t_cur_dly_r_down_ls_mes_max; /* 430069: 0x70858 */
+extern const uint16 c_t_cur_dly_r_down_ls_mes_max_ma; /* 430069: 0x7085A */
+extern const uint16 c_t_cur_dly_r_up_ls_mes_max; /* 430069: 0x7085C */
+extern const uint16 c_t_cur_dly_r_up_ls_mes_max_max; /* 430069: 0x7085E */
+extern const uint16 c_t_cur_off_down_ls; /* 430069: 0x70866 */
+extern const uint16 c_t_cur_off_up_ls; /* 430069: 0x70868 */
+extern const uint16 c_t_dly_stop_refu; /* 430069: 0x70898 */
+extern const uint16 c_t_ena_dr_dmtl_max; /* 430069: 0x708A8 */
+extern const uint16 c_t_es_sync_max; /* 430069: 0x708BA */
+extern const uint16 c_t_max_ecu; /* 430069: 0x708D2 */
+extern const uint16 c_t_min_ch_3_act_pl; /* 430069: 0x708E4 */
+extern const uint16 c_t_v_dmtl_max_diag; /* 430069: 0x7091C */
+extern const uint16 c_ti_ad_add_max; /* 430069: 0x7094A */
+extern const uint16 c_ti_ad_add_min; /* 430069: 0x7094C */
+extern const uint16 c_ti_ad_fac_max; /* 430069: 0x70952 */
+extern const uint16 c_ti_ad_fac_min; /* 430069: 0x70954 */
+extern const uint16 c_tps_slop; /* 430069: 0x70990 */
+extern const uint8 c_abc_inc_imob; /* 430069: 0x70A48 */
+extern const uint8 c_abc_inc_tout_imob; /* 430069: 0x70A6E */
+extern const uint8 c_abc_max_dmtl; /* 430069: 0x70A88 */
+extern const uint8 c_abc_max_ect_mec; /* 430069: 0x70A8B */
+extern const uint8 c_abc_max_imob; /* 430069: 0x70A8F */
+extern const uint8 c_abc_max_pvs_h_r_1; /* 430069: 0x70A9E */
+extern const uint8 c_abc_max_pvs_h_r_2; /* 430069: 0x70A9F */
+extern const uint8 c_abc_max_tco; /* 430069: 0x70AAD */
+extern const uint8 c_abc_max_tout_imob; /* 430069: 0x70AB9 */
+extern const uint8 c_cam_ini_ex; /* 430069: 0x70B08 */
+extern const uint8 c_cam_ini_in; /* 430069: 0x70B09 */
+extern const uint8 c_conf_cat; /* 430069: 0x70B19 */
+extern const uint8 c_conf_cru_main_swi; /* 430069: 0x70B1B */
+extern const uint8 c_conf_dmtl; /* 430069: 0x70B1C */
+extern const uint8 c_conf_sav_diag; /* 430069: 0x70B26 */
+extern const uint8 c_crk_vld_tooth; /* 430069: 0x70B2B */
+extern const uint8 c_crk_vld_tooth_sync_lock; /* 430069: 0x70B2C */
+extern const uint8 c_ivvtpwm_adc_ex; /* 430069: 0x70BB0 */
+extern const uint8 c_ivvtpwm_rtd_in; /* 430069: 0x70BB3 */
+extern const uint8 c_n_max_tps_ad; /* 430069: 0x70C0C */
+extern const uint8 c_n_sp_add_max_sif; /* 430069: 0x70C20 */
+extern const uint8 c_n_sp_add_min_sif; /* 430069: 0x70C21 */
+extern const uint8 c_nr_r_ls_diag_mes; /* 430069: 0x70C31 */
+extern const uint8 c_obd_vb_min; /* 430069: 0x70C38 */
+extern const uint8 c_t_cur_dly_ls_down; /* 430069: 0x70C7F */
+extern const uint8 c_t_cur_dly_ls_up; /* 430069: 0x70C80 */
+extern const uint8 c_t_cur_on_down_ls; /* 430069: 0x70C81 */
+extern const uint8 c_t_cur_on_up_ls; /* 430069: 0x70C82 */
+extern const uint8 c_t_cycnr_is; /* 430069: 0x70C83 */
+extern const uint8 c_t_efp_prev; /* 430069: 0x70C94 */
+extern const uint8 c_t_is_pvs_err; /* 430069: 0x70C9B */
+extern const uint8 c_t_max_tps_ad; /* 430069: 0x70CA6 */
+extern const uint8 c_t_max_tps_lih_chk; /* 430069: 0x70CA7 */
+extern const uint8 c_t_n_ecf_ast; /* 430069: 0x70CB3 */
+extern const uint8 c_t_tps_dif_diag; /* 430069: 0x70CCA */
+extern const uint8 c_tco_ad_max_is; /* 430069: 0x70CD5 */
+extern const uint8 c_tco_max_tps_ad; /* 430069: 0x70CF5 */
+extern const uint8 c_tco_min_diagcps; /* 430069: 0x70CFC */
+extern const uint8 c_tco_min_tps_ad; /* 430069: 0x70D0C */
+extern const uint8 c_tco_ti_ad_min; /* 430069: 0x70D26 */
+extern const uint8 c_tia_min_tps_ad; /* 430069: 0x70D48 */
+extern const uint8 c_tia_sub_tol; /* 430069: 0x70D4F */
+extern const uint8 c_toil_hys_max; /* 430069: 0x70D56 */
+extern const uint8 c_toil_max; /* 430069: 0x70D57 */
+extern const uint8 c_tout_imob; /* 430069: 0x70D61 */
+extern const uint8 c_v_pvs_thd_kd; /* 430069: 0x70D75 */
+extern const uint8 c_v_tps_ad_bol_ini_1; /* 430069: 0x70D76 */
+extern const uint8 c_v_tps_ad_bol_ini_2; /* 430069: 0x70D77 */
+extern const uint8 c_v_tps_sp_lih_1; /* 430069: 0x70D7F */
+extern const uint8 c_v_tps_sp_lih_2; /* 430069: 0x70D80 */
+extern const uint8 c_vb_min_tps_ad; /* 430069: 0x70D92 */
+extern const uint8 c_vs_max_tps_ad; /* 430069: 0x70DDF */
+extern const uint8 t_cam_sp_as_ex; /* 430069: 0x70092 */
+extern uint16 fac_ron_ad; /* 430069: 0xE304 */
+extern uint16 isapwm_cor_isa; /* 430069: 0x40862 */
+extern uint16 maf_flow; /* 430069: 0xE32E */
+extern uint16 n_engine; /* 430069: 0xE0E4 */
+extern uint16 pvs_av; /* 430069: 0xE0FE */
+extern uint16 throttle_pos; /* 430069: 0xE14C */
+extern uint16 ti_ad_add_1; /* 430069: 0x40C7C */
+extern uint16 ti_ad_add_2; /* 430069: 0x40DEA */
+extern uint16 ti_ad_fac_1; /* 430069: 0x40C82 */
+extern uint16 ti_ad_fac_2; /* 430069: 0x40DF0 */
+extern uint16 ti_bank_1; /* 430069: 0x40DAA */
+extern uint16 ti_lam_1; /* 430069: 0x40C72 */
+extern uint16 ti_lam_2; /* 430069: 0x40DE0 */
+extern uint16 tps_av; /* 430069: 0xE15E */
+extern uint8 iga_cyl_1; /* 430069: 0xFBAB */
+extern uint8 knk_ad_idx_1[0x180]; /* 430069: 0x40221 */
+extern bit DP8_FFD6_2, P7_FFD0_0, P7_FFD0_1, P8_FFD4_2, PWMCON0_FF30_0, PWMCON0_FF30_1, PWMCON1_FF32_0, PWMCON1_FF32_1;
+extern bit b_FD08_14, b_FD0A_0, b_FD0A_1, b_FD0A_2, b_FD0A_3, b_FD0A_4, b_FD0C_10, b_FD0E_1;
+extern bit b_FD16_13, b_FD16_15, b_FD16_4, b_FD16_9, b_FD18_0, b_FD1C_14, b_FD1E_11, b_FD1E_12;
+extern bit b_FD1E_13, b_FD1E_14, b_FD1E_7, b_FD20_15, b_FD20_6, b_FD22_3, b_FD28_13, b_FD2E_1;
+extern bit b_FD2E_12, b_FD38_14, b_FD3A_3, b_FD3C_14, b_FD3C_15, b_FD40_5, b_FD42_11, b_FD42_14;
+extern bit b_FD42_15, b_FD42_3, b_FD42_4, b_FD42_5, b_FD44_1, b_FD4A_8, b_FD52_2, b_FD52_3;
+extern bit b_FD52_5, b_FD54_2, b_FD70_4, b_FD76_12, b_FD78_8, b_FD78_9, b_FD7A_15, b_FD7A_3;
+extern bit b_FD7A_4, b_FD7C_0, b_FD7C_14, b_FD7C_2, b_FD7C_3, b_FD7C_7, b_FD7E_4, b_FD7E_5;
+extern bit b_FD80_8, b_FD82_11, b_FD84_5, b_FD9A_12, b_FD9A_3, b_FD9A_7, b_FDA8_1, b_FDA8_4;
+extern bit b_FDAC_1, b_FDAC_5, b_FDAC_6, b_FDAC_9, b_FDAE_10, b_FDAE_11, b_FDAE_12, b_FDAE_13;
+extern bit b_FDAE_14, b_FDAE_15, b_FDAE_3, b_FDAE_6, b_FDAE_7, b_FDB0_1, b_FDB0_10, b_FDB0_11;
+extern bit b_FDB0_12, b_FDB0_13, b_FDB0_14, b_FDB0_15, b_FDB0_2, b_FDB0_8, b_FDB2_3, b_FDB4_12;
+extern bit b_FDB4_15, b_FDB6_6, b_FDB6_9, b_FDB8_10, b_FDB8_11, b_FDBC_1, b_FDBC_14, b_FDBC_15;
+extern bit b_FDC2_10, b_FDC4_4, b_FDC4_5, b_FDC4_6, b_FDF0_11, e_F164_6, flag_afterrun_out, flag_at_in_gear;
+extern bit flag_ds2_relay_ovr, opst_puc, opst_stop;
+extern const sint8 c_70E2F, c_70E3B;
+extern const uint16 c_6C6A8[6], c_6CA86, c_6CA88, c_6CA8A, c_6CA8C, c_6CA8E, c_70750, c_70752;
+extern const uint16 c_708BE, c_708CC, c_7090C, c_70946, c_709B0, w_70888, w_7093E, w_70940;
+extern const uint8 c_6D60E[], c_6D7B0[], c_6D7C6[], c_6D9EC[], c_6DA02[], c_6DA5A[], c_6DD9E[], c_6DDB4[];
+extern const uint8 c_6DDCA[], c_6DDE0[], c_6E5D2[], c_6FFB0, c_70A80, c_70A93, c_70B0A, c_70B1A;
+extern const uint8 c_70B1B, c_70BFD, c_70C01, c_70C1C, c_70C38, c_70C91, c_70CA3, c_70CD2;
+extern const uint8 c_70CEC, c_70CFF, c_70D26, c_70D54, c_70D91, c_70DB3, c_70DCB, c_70DD5;
+extern const uint8 c_70E0E, y_70B35, y_70B36, y_70B70, y_70CA0, y_70CED;
+extern huge_uint16 * const fc_00250;
+extern sint16 v_s16_40CBE, v_s16_40E2C, x_E110;
+extern sint32 x_s32_E37C;
+extern sint8 v_400E0, v_4020C, v_s8_40101, v_s8_4020A, v_s8_4020B;
+extern uint16 CC18_FE64, CCM6_FF26, e_F164, fv_80000, i_F8DC, i_FDB0, i_u16_FDA0, v_404E6;
+extern uint16 v_404E8, v_404EA, v_404EC, v_404EE, v_4050A, v_40532, v_405BA, v_405BE;
+extern uint16 v_406A0, v_406A2, v_406A4, v_406A6, v_406A8, v_406B0, v_406B2, v_406B4;
+extern uint16 v_406FE, v_4070A, v_4070C, v_40720, v_4075A, v_40766, v_407EA, v_40856;
+extern uint16 v_40878, v_40882, v_40888, v_4088C, v_40894, v_40904, v_40906, v_40908;
+extern uint16 v_4090A, v_40C0A, v_40C0C, v_40C24, v_40C26, v_40C6A, v_40C6E, v_40C70;
+extern uint16 v_40DA6, v_40DA8, v_40DC8, v_40DCA, v_40DD8, v_40DDC, v_40DDE, v_40F14;
+extern uint16 v_40F16, v_40F36, v_40F38, v_40F58, v_40F5A, v_40F5C, v_40F5E, v_40F60;
+extern uint16 v_40F62, v_40F64, v_40F96, v_40F98, v_40F9A, v_40F9C, v_40F9E, v_40FA0;
+extern uint16 v_40FA2, v_40FA4, v_40FFA, v_41006, v_4102E, v_41AF4, v_41AF6, v_41AF8;
+extern uint16 v_41AFA, v_428C0[], w_4050C, w_4050E, w_40514, w_40516, w_40534, w_40536;
+extern uint16 w_4053C, w_4053E, w_40C20, w_40C22, w_40C24, w_40C26, w_40C6A, w_40DD8;
+extern uint16 x_E02A, x_E02E, x_E030, x_E032, x_E036, x_E038, x_E03A, x_E03C;
+extern uint16 x_E03E, x_E040, x_E042, x_E05C, x_E062, x_E06A, x_E092, x_E094;
+extern uint16 x_E0A2, x_E0AE, x_E0B2, x_E0BC, x_E13A, x_E140, x_E14C, x_E172;
+extern uint16 x_E174, x_E176, x_E178, x_E1D4, x_E1E0, x_E20E, x_E2FA, x_E300;
+extern uint16 x_E348, x_E34C, x_E3CA, x_E3E4, x_E3FA, x_E4C0[], x_E53E, x_E586;
+extern uint16 x_E626, x_EFC8, x_u16_E378;
+extern uint32 x_u32_E582, xl_E378;
+extern uint8 T4CON_FF44, T4IC_FF64, e_F160, e_F16C, e_F184, eb_F162, eb_F168, fv_41CE8;
+extern uint8 i_F6CF, i_F7CD, i_FB55, i_FB5A, i_FB5C, i_FB5D, i_FB5E, i_FB67;
+extern uint8 i_FBB1[], i_FBE0, i_FBEB, i_FBEC, i_FC19, i_FC1A, i_FC1B, i_u8_arr_FBAB[6];
+extern uint8 v_400FB, v_400FC, v_40100, v_40107, v_4010A, v_40110, v_40118, v_40119;
+extern uint8 v_4011A, v_4011B, v_4011D, v_40121, v_40180, v_401AA, v_401AC, v_401AD;
+extern uint8 v_401AE, v_401C1, v_401CA, v_401EB, v_4020E, v_4021D, v_4021E, v_403EA;
+extern uint8 v_403F3, v_403F4, v_403FE, v_403FF, v_40400, v_40401, v_4040D, v_4042F;
+extern uint8 v_4047F, v_406AD, v_40847, v_4086F, v_40972, v_40AE0, v_40C1B, v_40D0F;
+extern uint8 v_40D12, v_40D25, v_40D28, v_40E7D, v_40E80, v_40E93, v_40E96, v_41052[];
+extern uint8 v_41056[], v_41076[], v_4107A[], v_4109A[], v_4109E[], v_410BE[], v_410C2[], v_410D6;
+extern uint8 v_414FF, v_41523, v_4155C, v_41B74, v_41B84, v_41B85, v_41B86, v_41B87;
+extern uint8 v_41B88, v_41B89, v_41B8A, v_41B8B, v_41B8C, v_u8_40824, v_u8_4288A, v_u8_arr_40C6A[];
+extern uint8 v_u8_arr_40DD8[], v_u8_arr_41B74[], v_u8_arr_4200B[], vb_40C0A, vb_40C0C, x_E003, x_E004, x_E007;
+extern uint8 x_E008, x_E009, x_E00A, x_E1A3, x_E1A4, x_E1A5, x_E1A8, x_E305;
+extern uint8 x_E319, x_E34B, x_E34D, x_E600, x_u8_EF00, xb_E2D6, xb_E2F4, y_403DB;
+extern uint8 y_403FD, y_40402, y_40433, y_40D0F, y_40E7D;
+extern volatile uint16 ADCIC_FF98, ADCON_FFA0, CC7IC_F186, DPP0_FE00, ONES_FF1E, S0CON_FFB0, T1_FE52, T8_F052;
+extern volatile uint16 e_F162, e_F168, i_FDA0, i_vol_u16_FDAE, s_FE1A, x_vol_u16_E0FE, x_vol_u16_E378;
+extern volatile uint8 v_400AE, x_E14B;
 #endif

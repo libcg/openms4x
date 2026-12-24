@@ -56,7 +56,6 @@ uint16 ccp_copy_id_segments(uint8 *dst) /* 430069: 0x46DE8; name inferred */
    [addr, addr + len - 1], 0 if none; b_FD52_5 = its second byte is nonzero (left alone if none) */
 struct addr_rng { const huge_uint8 *lo, *hi; uint8 attr, flag; };
 extern const struct addr_rng c_6DEC2[], c_6DEA4[];
-extern bit b_FD52_5;
 uint8 ccp_check_addr_range(const huge_uint8 *addr, uint16 len, uint16 sel) /* 430069: 0x46E16; name inferred */
 {
 	const struct addr_rng *p;
@@ -95,7 +94,7 @@ uint8 ccp_find_odt_slot(uint16 a) /* 430069: 0x46EC8; name inferred */
 /* ccp_far_to_near_addr (037 f37_4BBA2; called from 0x468B0): the near (DPP) address of the 24-bit address a: page a >> 14 is looked
    up among DPP0..DPP3 and the 14-bit offset gets that DPP's number in bits 14-15; 0 when no DPP holds the page.
    The parameter is read back from its stack home as two words. */
-extern volatile uint16 DPP0_FE00, DPP1_FE02, DPP2_FE04, DPP3_FE06;
+extern volatile uint16 DPP1_FE02, DPP2_FE04, DPP3_FE06;
 uint16 ccp_far_to_near_addr(uint32 a) /* 430069: 0x46EE0; name inferred */
 {
 	uint16 off, pg;

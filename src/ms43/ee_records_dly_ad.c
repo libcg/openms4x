@@ -25,7 +25,7 @@
 
 extern const sint16 c_t_dly_ad_max, c_t_dly_ad_min;
 extern const uint16 c_crlc_dly_ad; /* 430069: 0x700EE */
-extern sint16 v_s16_40CBE, v_s16_40CC0, v_s16_40E2C, v_s16_40E2E;
+extern sint16 v_s16_40CC0, v_s16_40E2E;
 extern uint16 i_F9C0[24];
 
 extern uint8 ee_write_block(uint16 a, uint16 b, uint16 c);

@@ -22,25 +22,15 @@ inline bit and2(bit a, bit b) { return a && b; }
 
 inline bit or2(bit a, bit b) { return a || b; }
 
-extern const uint8 c_vb_min_tps_ad;        /* 430069: 0x70D92 */
-extern const uint8 c_n_max_tps_ad;         /* 430069: 0x70C0C */
-extern const uint8 c_vs_max_tps_ad;        /* 430069: 0x70DDF */
-extern const uint8 c_tco_min_tps_ad;       /* 430069: 0x70D0C */
-extern const uint8 c_tco_max_tps_ad;       /* 430069: 0x70CF5 */
-extern const uint8 c_tia_min_tps_ad;       /* 430069: 0x70D48 */
 extern const uint8 c_v_tps_lih_chk_hys;    /* 430069: 0x70D7C */
 extern const uint8 c_t_dyw_tps_lih_chk;    /* 430069: 0x70C92 */
 extern const uint8 c_t_max_tps_sp_rst_chk; /* 430069: 0x70CA8 */
 extern const uint8 c_v_tps_ad_hys;         /* 430069: 0x70D78 */
 extern const uint8 c_t_tps_ad_hys;         /* 430069: 0x70CC9 */
-extern const uint8 c_v_tps_sp_lih_1;
 extern const uint8 c_v_tps_ad_win_lih; /* 430069: 0x70D7B */
-extern const uint8 c_v_tps_sp_lih_2;
 extern const uint8 c_tps_sp_rst_chk_lgrd; /* 430069: 0x70D66 */
 extern const uint8 c_tps_sp_rst_chk_hys;  /* 430069: 0x70D65 */
-extern const uint8 c_t_max_tps_lih_chk;   /* 430069: 0x70CA7 */
 extern const uint8 c_tps_sp_bol_lgrd;     /* 430069: 0x70D64 */
-extern const uint8 c_t_max_tps_ad;        /* 430069: 0x70CA6 */
 extern const uint8 c_v_tps_sp_bol_1;      /* 430069: 0x70D7D */
 extern const uint8 c_v_tps_ad_win_bol;    /* 430069: 0x70D7A */
 extern const uint8 c_v_tps_sp_bol_2;      /* 430069: 0x70D7E */
@@ -64,49 +54,29 @@ extern const uint16 c_pvs_av_bls_plaus_hys;     /* 430069: 0x707DA */
 extern const uint16 c_temp_min_mmv_sub_cat_eol; /* 430069: 0x7093C */
 extern const uint16 c_tps_av_tol_is_ad;         /* 430069: 0x7097A */
 extern const uint16 c_tps_max;                  /* 430069: 0x7098A */
-extern const uint16 c_tps_slop;                 /* 430069: 0x70990 */
 extern const uint16 c_tps_sp_rst_chk;           /* 430069: 0x7099E */
 extern const uint16 c_tps_sp_rst_chk_bas;       /* 430069: 0x709A0 */
 extern const uint16 c_tps_sp_spr_chk_up;        /* 430069: 0x709A2 */
 extern const uint16 c_v_pvs_is_thd_1_mon;       /* 430069: 0x712D2 */
 extern const uint16 c_v_pvs_is_thd_2_mon;       /* 430069: 0x712D4 */
-extern const uint8 c_6D9EC[];
-extern const uint8 c_6DA02[];
-extern const uint8 c_6DA5A[];
 extern const uint8 c_pvs_grd_min_aj;     /* 430069: 0x70C45 */
 extern const uint8 c_pvs_grd_min_aj_amt; /* 430069: 0x70C46; name inferred */
 extern const uint8 c_pvs_grd_min_dri_aj; /* 430069: 0x70C47 */
-extern const uint8 c_t_cycnr_is;         /* 430069: 0x70C83 */
-extern const uint8 c_t_is_pvs_err;
 extern const uint8 c_t_pvs_fac_cs;          /* 430069: 0x70CB7 */
 extern const uint8 c_t_pvs_fac_cs_ssg;      /* 430069: 0x70CB8 */
 extern const uint8 c_t_pvs_fac_shift;       /* 430069: 0x70CB9; name inferred */
 extern const uint8 c_t_pvs_fac_shift_ssg;   /* 430069: 0x70CBA */
 extern const uint8 c_t_pvs_grd_min_aj;      /* 430069: 0x70CBB */
-extern const uint8 c_t_tps_dif_diag;        /* 430069: 0x70CCA */
 extern const uint8 c_tco_min_vls_eol;       /* 430069: 0x70D0E */
 extern const uint8 c_v_pvs_thd_hys_kd;      /* 430069: 0x70D74 */
-extern const uint8 c_v_pvs_thd_kd;          /* 430069: 0x70D75 */
 extern const uint8 c_abc_inc_pvs_ratio_mon; /* 430069: 0x712E2 */
 extern const uint8 c_abc_max_pvs_ratio_mon; /* 430069: 0x712EC */
 extern const uint8 c_pvs_lih_max_mon;       /* 430069: 0x712F8 */
 extern const uint8 c_v_pvs_slop_1_mon;      /* 430069: 0x7130F */
 extern const uint8 c_v_pvs_slop_2_mon;      /* 430069: 0x71310 */
 extern bit b_FD0A_13, b_FD0A_14, b_FD0A_15, b_FD0C_0, b_FD0C_3, b_FD7E_13;
-extern uint16 n_engine;
-extern uint16 pvs_av;
-extern uint16 throttle_pos; /* 430069: 0xE14C */
-extern uint16 tps_av;
-extern uint16 x_E172;
-extern uint16 x_E174;
-extern uint16 x_E176;
-extern uint16 x_E178;
-extern uint16 v_406A0;
-extern uint16 v_406A2;
-extern uint16 v_40766;
 extern uint16 v_41246[1];
 extern uint8 v_u8_arr_4000B[], v_u8_arr_4000C[], tia;
-extern volatile uint16 x_vol_u16_E0FE;
 extern volatile uint8 v_40009, v_4000A;
 
 extern void flagrec_load(uint16 a);
@@ -141,7 +111,6 @@ void thr_x_e06e_vars_init(void) /* 430069: 0x1165E */
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x), ecfpwm_igk_off, v_4007F;
 extern uint16 slew_u16(uint16 t, uint16 v, uint16 d);
 extern const uint16 c_709B2, c_70724;
-extern uint16 x_E0AE;
 #define F11674_CAP(e) ((e) > 0x7FFF ? 0x7FFF : (e))
 void thr_ecfpwm_ramp_step(void) /* 430069: 0x11674 */
 {
@@ -719,7 +688,6 @@ bit eol_test_cond(void) /* 430069: 0x38B26; name inferred */
    order (right after eol_test_cond, before lam_postcat_active_fsm / d_3BB5A) and the shared caller in functions.c; the two
    versions differ only in addresses.  v_40C2A.w is the word sum of maf_kgh / 4 (globals.h). */
 extern uint8 v_403DC;
-extern uint8 v_40D0F, v_40E7D, v_40D12, v_40D28, v_40E80, v_40E96;
 extern const uint16 c_70966, c_70968, c_7074C;
 extern const uint8 c_70D97, c_70D9B;
 
@@ -840,27 +808,25 @@ extern uint8 v37_40428;
 #define TCOMIN t_tco_min
 #endif
 extern volatile uint16 v_4100E, v_40FFC, v_4100C, v_4100A;  /* volatile: stock reloads these words instead of reusing a cached register copy */
-extern uint16 x_E34A, x_E34C;
+extern uint16 x_E34A;
 extern const uint8 c_70CB7, c_70CB8, c_70CB9, c_70CBA;
-extern bit b_FD44_1, b_FD44_8;
+extern bit b_FD44_8;
 extern const uint16 c_707F0, c_707DC, c_707EA, c_707F4, c_707E0, c_707EE, c_707F2, c_707DE, c_707EC;
 extern uint16 v_4101E, v_41018, v_4101A, v_4101C;
 extern uint8 v_40416, v_40417, v_40413, v_40415, v_40414;
-extern uint16 v_406B0, v_41006;
 extern const uint16 c_70A24, c_70A22, c_707FC, c_707FA;
-extern uint16 x_E348;
-extern bit b_FD44_12, b_FD54_2;
-extern uint8 v_40450, v_4047F, v_40433, v_4040C, v_4040E, v_4040D, v_4040F, v_40411, v_4042F, v_40412, v_40410;
+extern bit b_FD44_12;
+extern uint8 v_40450, v_40433, v_4040C, v_4040E, v_4040F, v_40411, v_40412, v_40410;
 extern const uint8 c_70D19, c_70DEC, c_70D11;
 extern uint16 x_E354, x_E34E, x_E350, x_E352, v_41028, v_4102A, v_41026, v_41024, v_41004, v_41002;
 extern volatile uint16 v_40FF6;  /* volatile: stock reloads these words instead of reusing a cached register copy */
-extern const uint16 c_70810, c_7080E, c_70946, c_70948;
-extern bit b_FD18_0, b_FD44_9, b_FD44_7, b_FD0A_3;
-extern uint8 v_4007F, i_FB67, v_40FFF, x_E34B;
+extern const uint16 c_70810, c_7080E, c_70948;
+extern bit b_FD44_9, b_FD44_7;
+extern uint8 v_4007F, v_40FFF;
 extern const uint8 c_70E00;
 extern volatile uint16 v_40FF0;  /* volatile: stock reloads these words instead of reusing a cached register copy */
 extern sint16 v_4102C;
-extern uint16 v_41020, v_41022, v_40FFE, v_40FFA;
+extern uint16 v_41020, v_41022, v_40FFE;
 extern volatile uint16 v_41000;  /* volatile: stock reloads these words instead of reusing a cached register copy */
 extern const uint16 c_707E2, c_707F6, c_70890;
 

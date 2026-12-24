@@ -22,7 +22,6 @@ struct ent { struct node *p; uint8 n; uint8 c; uint8 d; uint8 pad; };
 struct srcd { uint8 a; uint8 id; uint8 *ptr[7]; };
 
 extern const struct ent c_6E59C[];
-extern uint8 v_41B74;
 
 extern void byte_copy(uint8 *d, uint8 *s, uint16 n);
 

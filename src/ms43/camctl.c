@@ -52,10 +52,8 @@ struct camctl_cal {
 
 extern uint16 i_FDAE;
 #pragma c166cc aliased i_FDAE
-extern volatile uint16 T8_F052;
-extern uint8 v_4007F, v_4020E, v_4042F;
+extern uint8 v_4007F;
 extern uint32 v_u32_40C16;
-extern bit b_FDAE_3, b_FDAE_6, b_FDAE_7, b_FDAE_10, b_FDAE_11, b_FDAE_13, b_FDAE_14, b_FDAE_15;
 extern const uint8 c_70B02, c_70B06, c_70B50, c_70B51, c_70B66, c_70B73, c_70B74, c_70C6E;
 extern uint16 abs_s16_to_u16(sint16 x);
 extern uint16 div_u32_u16_sat(uint32 a, uint16 b), div_frac_u16_sat(uint16 a, uint16 b);

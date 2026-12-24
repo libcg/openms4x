@@ -205,7 +205,6 @@ uint8 can_obj_config(struct qn *q) /* 430069: 0x62064; name inferred */
 }
 
 extern uint8 v_428A6, v_428A8, v_42892, v_42894;
-extern uint16 i_F8DC;
 extern bit b_FD6E_1;
 extern void f_6258C(uint8 *p), f_62FAE(void);
 /* fn_62aaa.c - two periodic start-up-phase countdown timers. While the phase

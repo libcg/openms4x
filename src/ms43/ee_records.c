@@ -75,43 +75,21 @@ struct cal57 { uint16 w0; uint16 w1; uint16 w2; uint16 w3; uint16 w4; uint16 w5;
 
 extern const sint16 c_t_dly_ad_max;  /* 430069: 0x70E7C */
 extern const sint16 c_t_dly_ad_min;  /* 430069: 0x70E7E */
-extern const sint8 c_cor_cam_in_ref; /* 430069: 0x70E25 */
 extern const uint16 c_6C106[];
-extern const uint16 c_crk_dif_max_er;
-extern const uint16 c_km_ctr_sub; /* 430069: 0x706EA */
-extern const uint16 c_t_dly_stop_refu;
-extern const uint16 c_t_ena_dr_dmtl_max;
-extern const uint16 c_t_v_dmtl_max_diag;
-extern const uint16 c_ti_ad_add_max;
-extern const uint16 c_ti_ad_add_min;
-extern const uint16 c_ti_ad_fac_max; /* 430069: 0x70952 */
-extern const uint16 c_ti_ad_fac_min; /* 430069: 0x70954 */
 extern const uint8 c_6FFB2[8];
-extern const uint8 c_cam_ini_ex;
-extern const uint8 c_cam_ini_in;
 extern const uint8 c_cha_cdn_bat_ini; /* 430069: 0x70B10 */
-extern const uint8 c_conf_cat;        /* 430069: 0x70B19 */
-extern const uint8 c_conf_dmtl;
 extern const uint8 c_conf_sap;            /* 430069: 0x70B25 */
 extern const uint8 c_fac_isapwm_accin_ad; /* 430069: 0x70B6E */
 extern const uint8 c_iga_inc_ad;          /* 430069: 0x70B9B */
-extern const uint8 c_n_sp_add_max_sif;
-extern const uint8 c_n_sp_add_min_sif;
-extern const uint8 c_v_tps_ad_bol_ini_1; /* 430069: 0x70D76 */
-extern const uint8 c_v_tps_ad_bol_ini_2; /* 430069: 0x70D77 */
-extern const uint8 c_v_tps_sp_lih_1;     /* 430069: 0x70D7F */
-extern const uint8 c_v_tps_sp_lih_2;     /* 430069: 0x70D80 */
-extern sint16 v_s16_40CBE, v_s16_40E2C;
 extern struct init20 v_init20_40508, v_init20_40530;
 extern struct init24 v_init24_40558;
-extern uint16 x_E092, x_E094, x_E0A2, x_E172, x_E174, x_E176, x_E178, x_E1D4, x_u16_arr_E1D4[2], x_E20E, fac_ron_ad;
-extern uint16 i_F9C0[24], v_404E6, v_404E8, v_404EA, v_404EC, v_404EE, v_406B2, v_406B4, v_4074E[6], v_4075A;
-extern uint16 v_u16_arr_4075A[6], v_40766, v_40830, v_40882, v_4088C, v_40894, v_40C0A, v_40C0C, ti_ad_add_1;
-extern uint16 ti_ad_fac_1, ti_ad_add_2, ti_ad_fac_2, v_40F58, v_40F5A, v_40F5C, v_40F5E, v_40F60, v_40F62, v_40F64, v_41AF4;
-extern uint16 v_41AF6, v_41AF8, v_41AFA, v_41B5C, v_41B62;
+extern uint16 x_u16_arr_E1D4[2];
+extern uint16 i_F9C0[24], v_4074E[6];
+extern uint16 v_u16_arr_4075A[6], v_40830;
+extern uint16 v_41B5C, v_41B62;
 extern uint32 x_u32_E1E0;
-extern uint8 knk_ad_idx_1[0x180], v_40508[40], v_40530[40], v_40558[48], v_40588[14], v_40596[14], v_40A85[6], v_40BF3[6];
-extern uint8 vb_40C0A, vb_40C0C, v_410DA[6];
+extern uint8 v_40508[40], v_40530[40], v_40558[48], v_40588[14], v_40596[14], v_40A85[6], v_40BF3[6];
+extern uint8 v_410DA[6];
 
 extern uint16 tab_curve_near_u16(const uint16 *tbl, uint8 x);
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
@@ -143,12 +121,12 @@ struct cal43 { uint16 w0; uint16 w2; uint16 w4; uint16 w6; uint16 w8; uint16 w10
  * x_E046 follows it up at once and decays by c_709CE after c_70918 - 1 cycles; x_E09C, the positive excess, counts
  * x_E090/x_E094 and captures the environment at a new maximum x_E0A2.  Fault 115 (037 109): the excess stays above
  * c_709CC for c_7091A cycles.  x_E040 = x_E0A8 >> 5 is the sum of four terms (069: + c_709AA when b_FD20_4, capped). */
-extern bit b_FD08_14, b_FD16_4, b_FD16_9, b_FD20_4, b_FDC0_3;
-extern uint8 v_40026, v_401EB;
-extern uint16 x_E02A, x_E03C, x_E040, x_E042, x_E05A, x_E05C, x_E062, x_E06A, x_E078, x_E07E, x_E080, x_E086, x_E088;
-extern uint16 x_E08A, x_E08C, x_E096, x_E098, x_E09E, x_E0A0, x_E0A4, x_E0A8, x_E0AC, x_E0AE, x_E0B0, x_E0B2, x_E336;
+extern bit b_FD20_4, b_FDC0_3;
+extern uint8 v_40026;
+extern uint16 x_E05A, x_E078, x_E07E, x_E080, x_E086, x_E088;
+extern uint16 x_E08A, x_E08C, x_E096, x_E098, x_E09E, x_E0A0, x_E0A4, x_E0A8, x_E0AC, x_E0B0, x_E336;
 extern sint16 x_E09C;
-extern uint16 tps_av, pvs_av, amb_press, isapwm_cor_isa;
+extern uint16 amb_press;
 extern const uint16 c_70918, c_7091A, c_709AA, c_709CC, c_709CE, c_709D0, c_70E8C, c_70E8E, c_70E90, c_70E92;
 extern const uint16 c_6C0C2[];
 extern const uint8 c_6DA70[];
@@ -804,22 +782,18 @@ void ee_cp_fault_flag_set(uint8 m) /* 430069: 0x20024 */
 }
 
 extern uint8 v_4013D[6], v_u8_arr_40143[6], v_40149[6], v_4014F;
-extern uint8 v_4042F, v_40719, v_40AE0, v_40D0E, v_40E7C;
-extern uint16 v_40C6E, v_40DDC;
+extern uint8 v_40719, v_40D0E, v_40E7C;
 extern uint16 x_E0E4, x_E1C8, x_E1CA, x_E1CC, x_E1CE, x_E1D0, x_E1D2;
 extern uint16 x_E324, x_E33A, x_E45E[6];
 extern uint8 x_E33B, x_u8_E37C, x_u8_E37D;
 extern volatile uint8 x_u8_E378;
 extern volatile uint16 x_u16_E37C;
-extern sint32 x_s32_E378, x_s32_E37C;
+extern sint32 x_s32_E378;
 extern uint8 i_FB8C[6];
 extern const uint16 c_70958, c_7095A, c_7096A, c_7096C, c_70A06;
-extern const uint8 c_70B0A, c_70B58, c_70C38, c_70D59, c_70DA9, c_70DB7, c_70DBA;
+extern const uint8 c_70B58, c_70D59, c_70DA9, c_70DB7, c_70DBA;
 extern const uint8 c_EC598[6], c_EC59E[], c_EC5AA[], c_EC5B2[], c_EC5BA[], c_EC5C2[], c_EC5CA[], c_EC5D2[], c_EC5DE[];
-extern bit b_FDB2_3;
-extern bit b_FDB4_15;
-extern bit b_FDB6_0, b_FDB6_9, b_FDB6_10;
-extern bit b_FDBC_14, b_FDBC_15;
+extern bit b_FDB6_0, b_FDB6_10;
 extern uint16 mul_u16_shr6_sat(uint16 a, uint16 b);
 extern uint16 clamp_u16(uint16 x, uint16 lo, uint16 hi);
 
@@ -1258,7 +1232,7 @@ void ee_store_rec_v40766(void) /* 430069: 0x23EAC */
 /* ee_reset_cause_report (037 f37_249FA): EEPROM job error state. A nonzero x_E7E9 / x_E00E is kept in v_40164 / v_40165 with
    sys_ee_fault_flags bit 12 set (cleared when both are 0); the EEPROM fault 0x1000 is reported (fmon_report_ee) into
    b_FDBA_10, its v_410E8 bit cleared once tested. 430069 also reports fault 159 (error type 1) while x_E7E9 == 4. */
-extern uint8 x_E00E, v_4155C;
+extern uint8 x_E00E;
 #if SW_VERSION == 430069
 extern bit b_FDC4_15;
 extern const uint8 c_6DE38[];
@@ -2339,11 +2313,7 @@ void ee_load_coding_block(void) /* 430069: 0x48F84; name inferred */
    sets the flag_idle_heat_req hysteresis on v_40101 against c_70E3B, and (unless b_FD24_7) seeds temp_mmv_sub_cat from the
    temp_sub_ecf_ini map like ecf_afterrun, keeping km_ctr_ee_flags when tco and v_40434 are both near their references.
    069 only: the flag_idle_heat_req part is skipped when c_conf_cru_main_swi is set, and its branches are laid out the other way. */
-extern bit b_FD1C_14;
-extern uint8 v_4011D, v_40107, v_4010A;
 extern sint8 v_40101;
-extern const uint8 c_conf_cru_main_swi, c_70CD2, c_70CEC, c_70D54;
-extern const sint8 c_70E3B;
 extern sint8 add_s8_sat_hi(uint8 a, sint8 b);
 /* Compute A/C and accessory load compensation flags and map lookup. */
 void ee_ac_load_comp_calc(void) /* 430069: 0x55E96 */

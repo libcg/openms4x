@@ -9,12 +9,8 @@
 #include "globals.h"
 #include "protos.h"
 
-extern const uint8 c_vb_min_tps_ad, c_n_max_tps_ad, c_vs_max_tps_ad, c_tco_min_tps_ad, c_tco_max_tps_ad, c_tia_min_tps_ad, c_v_tps_ad_bol_ini_1, c_v_tps_ad_bol_ini_2, c_v_tps_sp_lih_1, c_v_tps_sp_lih_2,
-    c_t_max_tps_ad, c_t_max_tps_lih_chk;
 
-extern const uint16 c_tps_slop;
 extern bit b_FD7E_13;
-extern uint16 x_E172, x_E174, x_E176, x_E178, v_406A0, v_406A2;
 extern uint8 tia;
 
 extern void fmon_report(uint8 *p, uint16 k), flagrec_load(uint8 *p);
@@ -112,17 +108,16 @@ extern void tab_axis_y_u8(uint32 p, uint16 v), tab_axis_x_u16(uint32 p, uint16 v
 extern uint16 tab_map_u16(uint32 p);
 extern uint8 tab_curve_u8(uint32 p);
 extern uint16 x_E190, x_E192, x_E194, x_E196, x_E198, x_E19A, x_E19C, x_E19E, x_E1A0, x_E0E4, x_E0FE;
-extern uint16 x_E02E, x_E030, x_E036, x_E03A, x_E03E, x_E042, x_E0BC, x_E14C, x_E15E, x_E34A;
-extern uint16 v_406A4, v_406A6, v_406A8, v_40902;
+extern uint16 x_E15E, x_E34A;
+extern uint16 v_40902;
 extern sint16 v_40896;
-extern uint8 v_4047F, v_4042F, v_4007F;
+extern uint8 v_4007F;
 extern const uint16 c_707E6, c_7086A, c_708C4, c_708EC, c_70916, c_7097E, c_70980, c_70982, c_709BE, c_709C0, c_709C2;
 extern const uint16 c_709C4, c_709C6, c_709C8;
 extern const sint16 c_70E52, c_70E72;
-extern const uint8 c_70DCB, c_70DCD;
+extern const uint8 c_70DCD;
 extern const sint8 c_70E2E;
-extern bit b_FD16_8, b_FD16_9, b_FD16_10, b_FD16_11, b_FD16_12, b_FD16_13, b_FD1E_11, b_FD20_6, b_FD2E_1;
-extern bit b_FD0A_2;
+extern bit b_FD16_8, b_FD16_10, b_FD16_11, b_FD16_12;
 #define TB_f1AF9A_1 VSEL(0x001D05C6, 0x001D0565)   /* axis over v_4007F */
 #define TB_f1AF9A_2 VSEL(0x001D1810, 0x001D15C4)   /* axis over x_E34A */
 #define TB_f1AF9A_3 VSEL(0x001F24DC, 0x001F1790)   /* map, added to x_E194 */

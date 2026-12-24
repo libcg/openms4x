@@ -226,9 +226,8 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
 /* mon_l2_ign_tq_limit: the mirrored pair v_40013/v_40014 and v_404C2/v_404C4 (a mismatch sets mon_l2_fault_latch, clears mon_l2_fault_latch_inv);
    with b_FD0A_13 the byte from the maps over mon_l2_rpm_cmp/v_40059, less the mean of iga_cyl_1_u8_arr, its limit c_712F1 and
    countdown v_404C2; x_E007 marks entry (+5) and exit (<<1). */
-extern uint8 x_E007, i_u8_arr_FBAB[6];
 extern const uint8 c_712F1;
-extern bit b_FD0A_13, b_FD54_2;
+extern bit b_FD0A_13;
 void mon_l2_ign_tq_limit(void) /* 430069: 0x523AE; name inferred */
 {
 	uint16 n;
@@ -286,7 +285,6 @@ void mon_l2_ign_tq_limit(void) /* 430069: 0x523AE; name inferred */
    b_FD0A_13 the byte from two maps (combined by f_51174, then at least f_51174 of v_4002A and, in 430069, of
    v_4002C with c_7130A) into v_400B0; the level follows it up at once, holds for c_71303 passes, then falls by
    c_7130B * 16 per pass, not below it. x_E007 marks entry (+7) and exit (<<1). */
-extern volatile uint8 v_400AE;
 extern const uint8 c_7130A, c_71303, c_7130B;
 /* at least f_51174(a, c_7130A), spelled as the stock keeps it (an empty then-arm) */
 #define MAX_F51174(v, a) if ((v) > f_51174(a, c_7130A)) { } else (v) = f_51174(a, c_7130A)
@@ -370,13 +368,12 @@ void mon_l2_init_mirrors(void) /* 430069: 0x5353A; name inferred */
    fault reports, reports faults 148..150, then checks every safety bit against its inverted marker in i_FDFE
    (mon_l2_fault_latch / mon_l2_fault_latch_inv on a mismatch), recomputes b_FD0C_3, b_FD0A_12..15, b_FD0C_0..2 with their markers, refreshes
    v_4007D and its inverted copy v_4007E, and ORs the fault-inhibit bytes into cyl_fuel_cut_mask. */
-extern uint8 v_40079, v_4007A, v_4007B, v_4007C, v_4007D, v_4007E, v_4004D, v_40036, mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_406AD, v_40013, v_40009, x_E59D, x_E012, x_E010;
-extern uint16 x_E14C;
+extern uint8 v_40079, v_4007A, v_4007B, v_4007C, v_4007D, v_4007E, v_4004D, v_40036, mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_40013, v_40009, x_E59D, x_E012, x_E010;
 extern sint16 i_FDD4;
 extern const uint16 c_712D6, c_712D8;
 extern const uint8 c_712F7;
 extern const uint8 c_6DD46[], c_6DD5C[], c_6DD72[];
-extern bit b_FD0A_12, b_FD0A_14, b_FD0A_15, b_FD0A_5, b_FD0A_6, b_FD0C_0, b_FD0C_1, b_FD0C_2, b_FD0C_3, b_FD16_5, b_FDC4_4, b_FDC4_5, b_FDC4_6;
+extern bit b_FD0A_12, b_FD0A_14, b_FD0A_15, b_FD0A_5, b_FD0A_6, b_FD0C_0, b_FD0C_1, b_FD0C_2, b_FD0C_3, b_FD16_5;
 void mon_l2_fault_env_check(void) /* 430069: 0x535D8; name inferred */
 {
 	uint8 v;

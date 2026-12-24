@@ -21,13 +21,10 @@ extern const uint16 c_t_dly_diag_sa;  /* 430069: 0x70878 */
 extern const uint16 c_t_dly_sa;       /* 430069: 0x70896 */
 extern const uint8 c_6D8CE[];
 extern const uint8 c_conf_lam_sav_diag; /* 430069: 0x70B20 */
-extern const uint8 c_conf_sav_diag;
 extern const uint8 c_sum_rest_max_sa; /* 430069: 0x70C6B */
 extern const uint8 c_t_n_diag_sa;     /* 430069: 0x70CB1 */
 extern const uint8 c_tco_dif_min_sa;  /* 430069: 0x70CDE */
-extern sint16 x_E110;
 extern uint16 x_u16_E110, x_E11A;
-extern uint8 v_u8_arr_40C6A[], v_u8_arr_40DD8[];
 extern uint8 * x_E35E;
 
 extern uint16 sub_u16_sat(uint16 a, uint16 b);
@@ -53,11 +50,10 @@ extern const uint8 c_70BCC, c_70BF7;
 extern uint16 v_u16_40580, v_u16_40582, v_u16_40584, v_u16_40586;
 extern uint8 v_4007F;
 extern void sa_diag_abort_cleanup(void);
-extern uint16 x_E120, x_E122, x_E124, x_E13A, x_E140, x_E324;
+extern uint16 x_E120, x_E122, x_E124, x_E324;
 extern uint32 xl_E130, xl_E134;
 extern uint8 x_E33B;
-extern bit b_FD7C_2;
-extern bit b_FDC2_10, b_FDC2_11, b_FDC2_12, b_FDC2_14;
+extern bit b_FDC2_11, b_FDC2_12, b_FDC2_14;
 extern void sa_signal_minmax_track(void);
 extern uint16 abs_s16_to_u16(sint16 x);
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
@@ -787,7 +783,7 @@ void sa_post_run_clear(void) /* 430069: 0x3EFD4 */
 #define FDEF_SA(n) (c_6D08E + 22 * (n))
 extern const uint8 c_6D08E[];
 extern const uint16 c_706F4, c_7071C, c_70830, c_7095C, c_70E84;
-extern const uint8 c_70C68, c_70D26, c_70D98, c_70D9C, c_70DB3;
+extern const uint8 c_70C68, c_70D98, c_70D9C;
 extern const uint8 c_6CECA[];
 extern uint8 v_4041E, v_4041F, v_40423, v_40424;
 extern uint16 v_u16_4051C, v_4051E, v_u16_40544, v_40546;
@@ -796,9 +792,7 @@ extern uint16 i_FDAE;
 #pragma c166cc aliased i_FDAE
 extern struct bank_b *x_E35C;
 
-extern bit b_FD4A_8;
 extern bit b_FDB6_0, b_FDB6_10;
-extern bit b_FDBC_14, b_FDBC_15;
 
 extern uint8 tab_dcurve_b_u8(const uint8 *tab, uint16 x);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
@@ -1125,7 +1119,7 @@ after_12:
 }
 
 /* sa_diag_release_ctrl: secondary air diagnosis release and valve control (sa_diag_sched_rdy, sa_valve_cmd/sa_valve_out), counter v_40421. */
-extern const uint8 c_70C0A, c_tco_ti_ad_min;
+extern const uint8 c_70C0A;
 extern void sa_post_run_clear(void);
 void sa_diag_release_ctrl(void) /* 430069: 0x3E2BA; name inferred */
 {

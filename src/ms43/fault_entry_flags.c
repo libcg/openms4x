@@ -20,9 +20,7 @@ struct s12b { uint8 a; uint8 b; uint8 pad[10]; };
 
 extern struct s12b v_411E4[0xA2];
 extern struct s6 v_s6_arr_41052[], v_s6_arr_41076[], v_s6_arr_4109A[], v_s6_arr_410BE[];
-extern uint16 i_u16_FDA0;
-extern uint8 x_u8_arr_E1E4[], x_u8_arr_E1E8[], v_40F50[], v_41056[], v_4107A[], v_4109E[], v_410C2[];
-extern volatile uint16 i_FDA0;
+extern uint8 x_u8_arr_E1E4[], x_u8_arr_E1E8[], v_40F50[];
 
 extern void n_4250C(uint8 *d, uint8 *s);
 

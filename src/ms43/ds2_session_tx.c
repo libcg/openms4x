@@ -9,7 +9,6 @@
 #include "protos.h"
 #include "sess.h"
 
-extern uint8 v_u8_arr_4200B[], v_u8_4288A;
 
 extern void ds2_can_cmd22_dispatch(uint16 a);
 

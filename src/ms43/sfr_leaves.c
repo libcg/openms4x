@@ -3,6 +3,7 @@
  * in both; where a leaf also touches scratch RAM those bytes are remapped
  * per version by the shared data table. */
 #include "ms43.h"
+#include "globals.h"
 #include "c167.h"
 
 extern volatile uint16 CC28IC_F178;   /* CAPCOM2 CC28 interrupt control (ESFR) */
@@ -12,9 +13,6 @@ extern uint16 CCM7_FF28;              /* CAPCOM2 mode register 7 */
 extern volatile uint16 T01CON_FF50;   /* GPT1 T0/T1 control */
 extern volatile uint16 T78CON_FF20;   /* CAPCOM2 T7/T8 control */
 extern volatile uint16 T1IC_FF9E;     /* GPT1 T1 interrupt control */
-extern volatile uint16 T1_FE52;       /* GPT1 timer T1 */
-extern volatile uint16 T8_F052;       /* GPT2 timer T8 (ESFR) */
-extern uint8 i_FBEF, i_FBF0;
 
 /* Disable CC28 interrupt and clear CCM7 channel-0 mode. */
 void sfr_cc28_disable(void) /* 430069: 0x5E266 */
@@ -54,13 +52,11 @@ void sfr_t1_t8_start(void) /* 430069: 0x5F7BC */
     _bfld(T78CON_FF20, 0x4F00, 0x4400);   /* set T78CON mode bits to 0x44 */
 }
 
-extern volatile uint16 CC7IC_F186;    /* XP0IC / CC7IC (ESFR): bit 7 = interrupt enable */
 extern volatile uint16 CC26IC_F174;   /* CAPCOM2 CC26 interrupt control (ESFR) */
 extern volatile uint16 CC22IC_F16C;   /* CAPCOM2 CC22 interrupt control (ESFR) */
 extern volatile uint16 CCM5_FF24;     /* CAPCOM2 mode register 5 */
-extern uint16 CCM4_FF22, CCM6_FF26;   /* CAPCOM mode registers 4 and 6 */
-extern bit b_FDE8_4, b_FDE8_12, b_FD70_4, b_FD24_10, e_F164_6, P8_FFD4_2, ODP8_F1D6_6, DP8_FFD6_6;
-extern uint8 v_40121;
+extern uint16 CCM4_FF22;   /* CAPCOM mode registers 4 and 6 */
+extern bit b_FDE8_4, b_FDE8_12, ODP8_F1D6_6, DP8_FFD6_6;
 
 /* Enable CC7 capture/compare interrupt and update b_FDE8 flags. */
 void sfr_cc7_irq_enable(void) /* 430069: 0x61212, 430037: 0x56238 */
@@ -129,8 +125,7 @@ void sfr_cc22_p86_init(void) /* 430069: 0x5F934, 430037: 0x558CC */
 
 extern volatile uint16 SSCRIC_FF74, SSCEIC_FF76;   /* SSC receive / error interrupt control */
 extern volatile uint16 x_E636, x_E634;
-extern bit DP7_FFD2_4, P7_FFD0_4, b_FD7E_4, b_FD7E_5, b_FD7E_6, b_FD7E_7;
-extern uint8 i_FBEB, i_FBEC;
+extern bit DP7_FFD2_4, P7_FFD0_4, b_FD7E_6, b_FD7E_7;
 
 /* Initialize SSC masks x_E634/x_E636 and enable SSCRIC/SSCEIC interrupts. */
 void sfr_ssc_irq_init(void) /* 430069: 0x5F56C, 430037: 0x54B2A */

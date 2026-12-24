@@ -56,9 +56,8 @@ extern const struct t22 c_6D08E[];
 extern struct frec v_411E4[0xA2];
 extern struct frec6 v_frec6_arr_41056[6], v_frec6_arr_4107A[6], v_frec6_arr_4109E[6], v_frec6_arr_410C2[4];
 extern struct s6 v_s6_arr_41052[], v_s6_arr_41076[], v_s6_arr_4109A[], v_s6_arr_410BE[];
-extern uint16 i_u16_FDA0, v_411C4, v_u16_41246, v_4125E, v_41366;
-extern uint8 v_u8_40824, v_u8_arr_410D6[];
-extern volatile uint16 i_FDA0;
+extern uint16 v_411C4, v_u16_41246, v_4125E, v_41366;
+extern uint8 v_u8_arr_410D6[];
 
 extern void n_425D2(uint8 *p);
 extern void flagrec_load(uint16 *p);
@@ -282,7 +281,7 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     b_FD3A_13 = 0;
 }
 
-extern bit b_FD9E_0, b_FD9E_1, b_FD42_11;
+extern bit b_FD9E_0, b_FD9E_1;
 
 /* fmon_mil_status_scan (037 f37_2F8F0; task table slot 24, 037 slot 22): over the reported faults fmem_active_ids[0 .. fmem_active_cnt): or together the st bytes of those whose
    definition word *c_6D080[k].p has bit 15, and note in b_FD9E_1 / b_FD9E_0 whether an active one (fmon_fault_active) has
@@ -350,20 +349,17 @@ void fmon_list_remove(uint8 *list, uint8 n, uint8 k) /* 430069: 0x2BB68 */
 
 struct bk3a { uint8 b0, b1, cnt, st3, nxt, st, v6, b7; uint16 w8, wA, wC; };
 extern struct bk3a v_40F66, v_40F7E, v_40FA6, v_40FBE;
-extern uint8 v_4155C, v_40450;
+extern uint8 v_40450;
 extern bit b_FD28_3;
 extern uint16 f_515C2(uint16 a, uint16 b, uint16 c);
 extern uint16 v_41FEE, v_41FF8, x_E0E4, x_E5AA, x_E5AC;
-extern uint8 v_4047F;
 extern uint16 f_51BFE(uint16 a, uint16 b), f_51184(uint16 a, uint16 b);
 extern uint8 f_51174(uint8 a, uint8 b), sub_u8_sat(uint8 a, uint8 b);
-extern volatile uint16 ONES_FF1E;
 /* fmon_update_active_flags (037 0x24554): i_FDA0 = the flags of every stored fault fmem_active_ids[i] (i < fmem_active_cnt) whose definition's
    first word (*q2) has bit 14 set. With bit 6 of the result (fmon_fault_active), v_4016D counts up to c_70CAA and then sets
    b_FD26_11; without it, once none of nine condition bits is set, b_FD26_11 and v_4016D are cleared. */
 extern uint8 v_4016D;
 extern const uint8 c_70CAA;
-extern bit b_FD0C_10;
 void fmon_update_active_flags(void) /* 430069: 0x24022; name inferred */
 {
     uint8 i;
@@ -444,12 +440,11 @@ extern bit b_FDE2_11;
 extern bit b_FDE0_11;
 
 extern uint8 v_4015B, v_4015C, v_40168, v_40169, v_4016A, v_4016B, v_4016C;
-extern uint8 i_FC1A;
-extern const uint8 c_70C38, c_70A4F, c_70A97, c_70A4E, c_70A96, c_70A78, c_70AC3, c_70A43, c_70A8A, c_70A45, c_70A8C;
+extern const uint8 c_70A4F, c_70A97, c_70A4E, c_70A96, c_70A78, c_70AC3, c_70A43, c_70A8A, c_70A45, c_70A8C;
 extern const uint8 c_70A59, c_70AA4, c_70A5C, c_70AA7, c_70A5D, c_70AA8, c_70A42, c_70A89, c_70A41, c_70A88, c_70A77, c_70AC2;
 extern const uint8 c_6D246[], c_6D272[], c_6D29E[], c_6D2CA[], c_6DADE[], c_6DAF4[], c_6D6D4[], c_6D624[];
-extern const uint8 c_6D88C[], c_6D876[], c_6DAC8[], c_6DD9E[], c_6DDB4[];
-extern uint8 v_40166, v_40167, v_4007F, i_FC19;
+extern const uint8 c_6D88C[], c_6D876[], c_6DAC8[];
+extern uint8 v_40166, v_40167, v_4007F;
 extern const uint8 c_6D46C[], c_6D482[], c_6D498[], c_6D4AE[], c_6D4C4[], c_6D4DA[], c_6D4F0[], c_6D63A[];
 extern const uint8 c_70A3E, c_70A83, c_70A4B, c_70A92, c_70A5A, c_70AA5;
 extern bit b_FDE4_6, b_FDE2_6, b_FDE0_6;
@@ -459,10 +454,9 @@ extern const uint8 c_70B1C;
 
 extern void f_2B666(struct fmon *o, const uint8 *t, uint8 c, uint8 d);
 extern const uint8 c_6D5E2[], c_6D5F8[], c_6D650[], c_6D692[];
-extern const uint8 c_70A49, c_70A90, c_70A4A, c_70A91, c_70A4C, c_70A93, c_70D86;
-extern uint8 i_FC1B;
+extern const uint8 c_70A49, c_70A90, c_70A4A, c_70A91, c_70A4C, c_70D86;
 extern uint8 v_4015D, v_4015E, v_401F2;
-extern uint16 x_E626, x_E324;
+extern uint16 x_E324;
 extern bit b_FDEA_4, b_FDEC_4;
 extern bit b_FDE0_12, b_FDE2_12, b_FDE4_12, b_FDE0_14, b_FDE2_14, b_FDE4_14;
 extern bit b_FDE0_15, b_FDE2_15, b_FDE4_15, b_FDE0_13, b_FDE2_13, b_FDE4_13;
@@ -1143,8 +1137,7 @@ void fmon_brake_sw_plaus_diag(void) /* 430069: 0x23CAC; name inferred */
    an error type in fmon_fault_type from b_FD28_3, v_40153, i_FBDC and v_4015A, then fault 2 reported once the v_40152
    count has run down (no error) or up to c_70A80 (error). */
 extern uint8 v_4015A;
-extern const uint8 c_70A3B, c_70A80, c_6D0BA[];
-extern bit b_FD3A_3, b_FD76_12, b_FD7A_15, b_FD7C_2;
+extern const uint8 c_70A3B, c_6D0BA[];
 void fmon_crank_cam_sync_diag(void) /* 430069: 0x24758; name inferred */
 {
 	if (flt_crank_sensor || b_FD26_1)
@@ -1212,7 +1205,7 @@ void fmon_crank_cam_sync_diag(void) /* 430069: 0x24758; name inferred */
  * b_FD7C_5; with it, i_FBDF outside 0x0E..0x1A (b_FD7C_6) or 0x4A..0x56 counts v_41FFC / v_41FFA up with error
  * type 8. Any error sets b_FD3A_3. Reported with the counting debounce c_70A3C/c_70A81 into b_FDB2_3. */
 extern volatile uint8 i_FBDF;    /* also used by isr_bank_F698.s; each compare rereads it */
-extern bit b_FD7C_6, b_FDB2_3;
+extern bit b_FD7C_6;
 extern const uint8 c_70A3C, c_70A81, c_6D0D0[];
 void fmon_cam_sensor_diag(void) /* 430069: 0x24912; name inferred */
 {
@@ -1239,10 +1232,9 @@ void fmon_cam_sensor_diag(void) /* 430069: 0x24912; name inferred */
 	FLT_REPORT4(FLT_003, c_6D0D0, c_70A3C, c_70A81, b_FDB2_3)
 }
 
-extern uint8 v_401CE, i_FBB1[];
+extern uint8 v_401CE;
 extern volatile uint8 x_E33B;   /* volatile: written outside the task (fmon_load_cond_fsm_diag does not keep its loads) */
-extern uint16 x_E2B8[], x_E4C0[];
-extern bit b_FDB8_10, b_FDB8_11;
+extern uint16 x_E2B8[];
 extern const uint8 c_70B3F, c_70BF5;
 extern const uint16 c_70114, c_70116, c_70118, c_7011A;
 extern const uint8 c_6C7B8[];
@@ -1524,14 +1516,12 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
 
 /* fmon_o2_heater_diag: per-bank monitor (the bank alternates each call through b_FD42_12; p is that bank's record).
  * Status bits live in i_vol_u16_FDAE (saved in m_40D4C); faults FLT_127..FLT_132. */
-extern volatile uint16 i_vol_u16_FDAE;
-extern volatile uint8 x_E14B;   /* reread for each compare */
 extern bit b_FD42_12;
-extern bit b_FDBC_14, b_FDB6_0, b_FDBC_15;
-extern bit b_FDB6_10, b_FDAE_3, b_FDAE_7;
+extern bit b_FDB6_0;
+extern bit b_FDB6_10;
 extern const uint8 c_70D2E, c_70DA8, c_70A7A, c_70AC5, c_70DA2, c_70A7B, c_70AC6, c_70DA1, c_70DB0;
 extern const uint8 c_70B8E, c_70B8F, c_70C71, c_70DA0;
-extern const uint16 c_70750, c_70752, c_70762, c_7075E;
+extern const uint16 c_70762, c_7075E;
 extern const uint8 c_6DBA4[], c_6DBBA[], c_6DB78[], c_6DB8E[], c_6DBD0[], c_6DBE6[];
 extern uint8 mul_u16_shr8(uint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
@@ -1763,7 +1753,6 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 }
 
 
-extern bit b_FD7C_0;
 extern sint8 v_40101;
 extern void f_2B954(uint8 *p), f_22264(void), vanos_intake_target_step(void), vanos_exhaust_target_step(void);
 extern uint16 f_51962(uint16 a, uint16 b);
@@ -1984,7 +1973,6 @@ run:
 #endif
 
 /* fmon_seed_cnt_414ff, fmon_seed_cnt_41523: leaf callbacks that copy half of the calibration byte c_70A93 into v_414FF / v_41523 */
-extern uint8 v_414FF, v_41523;
 void fmon_seed_cnt_414ff(void) /* 430069: 0x34C74; name inferred */ { v_414FF = c_70A93 >> 1; }
 void fmon_seed_cnt_41523(void) /* 430069: 0x34C80; name inferred */ { v_41523 = c_70A93 >> 1; }
 

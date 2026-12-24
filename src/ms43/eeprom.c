@@ -18,7 +18,7 @@
 extern uint16 i_F9C0;
 extern uint16 * x_E356;
 extern volatile bit b_FDE8_3, b_FDE8_11;
-extern volatile uint16 CC7IC_F186, WDTCON_FFAE;
+extern volatile uint16 WDTCON_FFAE;
 
 /* ee_read_block: read a block of EEPROM words into i_F9C0 (polled), result 0 busy, 1 done, 2 error, 3 not ready */
 /* ee_store_all_records (037 0x3F2FE): store every EEPROM record. Mode 4 only reports 1 (never stored, i_FB69 == 0) or 3; the
@@ -34,7 +34,6 @@ extern void ee_store_rec_v404ca(void), ee_store_knk_ad(void), ee_store_rec_bfd10
     ee_store_rec_v41fe2(void), ee_store_rec_v401f3(void), ee_store_rec_v40492(void), ee_store_rec_v40164(void),
     ee_store_rec_v40830(void), ee_store_rec_v401d8(void), ee_store_rec_v404c1(void), ee_store_rec_bfd1c12(void),
     ee_store_fault_store(void), fmem_ee_save(void);
-extern const uint8 c_conf_cru_main_swi;
 /* Store all adaptation and fault records to EEPROM for given shutdown mode. */
 uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
 {
@@ -473,9 +472,6 @@ void ee_cmd_ewds(void) /* 430069: 0x5F6D2 */
     _bfld(CC7IC_F186, 0x0080, 0x0080);
 }
 
-extern uint16 i_F8DC;
-extern const uint8 c_6FFB0;
-extern uint8 v_4155C;
 extern void ee_load_rec_c6ffb2(void), ee_load_fault_store(void), rom_cal_ident_check(void), conf_init(void), vanos_ti_as_timer_init(void),
 	ee_load_rec0_v40824(void), ee_load_rec_v404ca(void), ee_load_rec_v40c0c(void), ee_load_knk_ad(void), ee_load_rec_bfd10(void),
 	ee_load_tps_ad_bol(void), ee_load_rec_xe2bb(void), ee_load_ti_ad(void), ee_load_dly_ad(void),

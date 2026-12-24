@@ -20,48 +20,38 @@ inline bit nzw(uint16 x) { return x != 0; }
 #define OFF(ic, ccm, m, b, x) ic = 0; _bfld(ccm, m, 0); e_F1C2_##b = 0; P2_FFC0_##b = 1; DP2_FFC2_##b = 1; x = 0;
 
 extern const sint8 c_cor_cam_ex_ref; /* 430069: 0x70E24 */
-extern const sint8 c_cor_cam_in_ref;
-extern const uint16 c_6C6A8[6], c_t_max_ecu;
 extern const uint8 c_6E870;
-extern const uint8 c_cam_ini_ex;
-extern const uint8 c_cam_ini_in;
 extern const uint8 c_cam_op_ex;    /* 430069: 0x70B0A */
 extern const uint8 c_cam_op_in;    /* 430069: 0x70B0B */
 extern const uint8 c_conf_can_cal; /* 430069: 0x70B18 */
-extern const uint8 c_conf_cat;
 extern const uint8 c_conf_ecf;            /* 430069: 0x70B1D */
 extern const uint8 c_conf_ef;             /* 430069: 0x70B1E */
 extern const uint8 c_conf_mil;            /* 430069: 0x70B21 */
 extern const uint8 c_conf_mil_eu2;        /* 430069: 0x70B22 */
 extern const uint8 c_conf_tco_ex;         /* 430069: 0x70B27 */
-extern const uint8 c_ivvtpwm_adc_ex;      /* 430069: 0x70BB0 */
-extern const uint8 c_ivvtpwm_rtd_in;      /* 430069: 0x70BB3 */
 extern const uint8 c_sum_cyc_cam_ex_diag; /* 430069: 0x70C5B */
-extern const uint8 c_t_efp_prev;          /* 430069: 0x70C94 */
-extern const uint8 c_t_n_ecf_ast;
-extern bit e_F164_6, e_F16E_6, e_F1C2_0, e_F1C2_1, e_F1C2_2, e_F1C2_3, e_F1C2_4, e_F1C2_5, e_F1C2_6, e_F1C2_7;
-extern bit e_F1C2_8, e_F1C2_9, e_F1C2_10, e_F1C2_11, b_FDE8_14, b_FDE8_15, T78CON_FF20_6, PWMCON0_FF30_0;
-extern bit PWMCON0_FF30_1, PWMCON1_FF32_0, PWMCON1_FF32_1, T5CON_FF46_6, T6CON_FF48_6, T01CON_FF50_6, S0TIC_FF6C_7;
+extern bit e_F16E_6, e_F1C2_0, e_F1C2_1, e_F1C2_2, e_F1C2_3, e_F1C2_4, e_F1C2_5, e_F1C2_6, e_F1C2_7;
+extern bit e_F1C2_8, e_F1C2_9, e_F1C2_10, e_F1C2_11, b_FDE8_14, b_FDE8_15, T78CON_FF20_6;
+extern bit T5CON_FF46_6, T6CON_FF48_6, T01CON_FF50_6, S0TIC_FF6C_7;
 extern bit S0RIC_FF6E_6, S0RIC_FF6E_7, S0EIC_FF70_6, S0EIC_FF70_7, CC12IC_FF90_6, SSCCON_FFB2_15, P2_FFC0_0;
 extern bit P2_FFC0_1, P2_FFC0_2, P2_FFC0_3, P2_FFC0_4, P2_FFC0_5, P2_FFC0_6, P2_FFC0_7, P2_FFC0_8, P2_FFC0_9;
 extern bit P2_FFC0_10, P2_FFC0_11, P2_FFC0_12, DP2_FFC2_0, DP2_FFC2_1, DP2_FFC2_2, DP2_FFC2_3, DP2_FFC2_4, DP2_FFC2_5;
 extern bit DP2_FFC2_6, DP2_FFC2_7, DP2_FFC2_8, DP2_FFC2_9, DP2_FFC2_10, DP2_FFC2_11, P3_FFC4_3, P3_FFC4_9, P3_FFC4_13;
-extern bit DP3_FFC6_8, DP3_FFC6_9, DP3_FFC6_13, P4_FFC8_7, P7_FFD0_0, P7_FFD0_1, P7_FFD0_2, P7_FFD0_3, P8_FFD4_2;
-extern bit P8_FFD4_3, P8_FFD4_7, DP8_FFD6_2;
-extern uint16 n_engine, maf_flow, eng_load, x_u16_arr_E53E[8], x_E54E[8], x_E57A, e_F052, e_F164, e_F1C2, e_F1C6, e_F1CE;
-extern uint16 e_F1D2, e_F1D6, i_FD94, i_FD98, s_FE30, s_FE32, CC18_FE64, S0BG_FEB4, CCM4_FF22, CCM6_FF26;
+extern bit DP3_FFC6_8, DP3_FFC6_9, DP3_FFC6_13, P4_FFC8_7, P7_FFD0_2, P7_FFD0_3;
+extern bit P8_FFD4_3, P8_FFD4_7;
+extern uint16 eng_load, x_u16_arr_E53E[8], x_E54E[8], x_E57A, e_F052, e_F1C2, e_F1C6, e_F1CE;
+extern uint16 e_F1D2, e_F1D6, i_FD94, i_FD98, s_FE30, s_FE32, S0BG_FEB4, CCM4_FF22;
 extern uint16 PWMCON0_FF30, PWMCON1_FF32, CCM0_FF52, CCM1_FF54, CCM2_FF56, CCM3_FF58, P3_FFC4, DP3_FFC6, P4_FFC8;
-extern uint16 DP4_FFCA, P6_FFCC, DP6_FFCE, P7_FFD0, DP7_FFD2, P8_FFD4, DP8_FFD6, v_40C6A, ti_bank_1, v_40DD8, fv_80000;
-extern uint8 x_E1E4, x_E1E8, e_F160, eb_F162, eb_F168, e_F16C, e_F170, e_F172, e_F176, e_F17E, e_F184, CC7IC_u8_F186;
-extern uint8 XP0IC_F186, e_F196, e_F19E, i_u8_arr_FBAB[6], T3CON_FF42, T4CON_FF44, T3IC_FF62, T4IC_FF64, T5IC_FF66;
+extern uint16 DP4_FFCA, P6_FFCC, DP6_FFCE, P7_FFD0, DP7_FFD2, P8_FFD4, DP8_FFD6;
+extern uint8 x_E1E4, x_E1E8, e_F170, e_F172, e_F176, e_F17E, CC7IC_u8_F186;
+extern uint8 XP0IC_F186, e_F196, e_F19E, T3CON_FF42, T3IC_FF62, T5IC_FF66;
 extern uint8 T6IC_FF68, CRIC_FF6A, S0TIC_FF6C, S0RIC_FF6E, S0EIC_FF70, SSCTIC_FF72, SSCRIC_FF74, SSCEIC_FF76;
 extern uint8 CC0IC_FF78, CC1IC_FF7A, CC2IC_FF7C, CC3IC_FF7E, CC4IC_FF80, CC5IC_FF82, CC6IC_FF84, CC7IC_FF86;
 extern uint8 CC8IC_FF88, CC9IC_FF8A, CC10IC_FF8C, CC11IC_FF8E, CC13IC_FF92, CC14IC_FF94, CC15IC_FF96, v_40101;
 extern uint8 v_4019A[6], v_404C0;
 extern volatile bit b_FD7E_13;
-extern volatile uint16 e_F162, e_F168, i_FDCC, i_FDEA, i_FDEC, T4_FE44, T1_FE52, S0RBUF_vol_u16_FEB2, ONES_FF1E;
-extern volatile uint16 CCM5_FF24, CCM7_FF28, T4CON_vol_u16_FF44, T4IC_vol_u16_FF64, ADCIC_FF98, ADCON_FFA0;
-extern volatile uint16 S0CON_FFB0;
+extern volatile uint16 i_FDCC, i_FDEA, i_FDEC, T4_FE44, S0RBUF_vol_u16_FEB2;
+extern volatile uint16 CCM5_FF24, CCM7_FF28, T4CON_vol_u16_FF44, T4IC_vol_u16_FF64;
 
 extern uint8 add_u8_sat(uint8 a, uint8 b);
 extern void flagrec_load(uint8 *o);
@@ -127,7 +117,7 @@ void asc0_init(void) /* 430069: 0x1195E; name inferred */
 
 extern bit S0CON_FFB0_9, S0CON_FFB0_10;
 extern uint8 *i_F912;
-extern uint8 x_E600, i_FBF1, i_FBF4;
+extern uint8 i_FBF1, i_FBF4;
 extern volatile uint16 S0TBUF_FEB0;
 
 void obd_tx_start(void) /* 430069: 0x11992; name inferred */
@@ -278,8 +268,6 @@ void mil_conf_select(void) /* 430069: 0x1DD58; name inferred */
 
 /* lam_bank_d25_bit4_check (037 f37_1E974): hysteresis flag 0x10 in v_40D25 (copied to v_40E93) for x_E14B against the band
  * c_70D2D..c_70D2B: cleared inside the band, set outside the band widened by c_70D2A */
-extern uint8 v_40D25, v_40E93;
-extern volatile uint8 x_E14B;   /* reread for each compare */
 extern const uint8 c_70D2A, c_70D2B, c_70D2D;
 extern uint8 sub_u8_sat(uint8 a, uint8 b), f_51174(uint8 a, uint8 b);
 void lam_bank_d25_bit4_check(void) /* 430069: 0x1E15A */
@@ -321,7 +309,6 @@ void asc0_rx_reset(void) /* 430069: 0x1FA82; name inferred */
    i_F910 to i_F904 when b_FD00_0 is clear; otherwise it stops the receiver (S0EIC/S0RIC.6, S0REN), runs both, and sets
    x_E42C = 30. Then x_E3AE = i_F904, limited to 49. The goto keeps stock's layout (the not-armed test between the two arms). */
 extern bit S0CON_FFB0_4;
-extern uint8 i_F6CF, i_F7CD;
 extern void ds2_cmd_dispatch(void), ds2_tx_pec1_start(void);
 /* Check DS2 ASC0 receive timeout and restart RX when idle. */
 void ds2_rx_timeout_check(void) /* 430069: 0x1FAAE */
@@ -1258,13 +1245,12 @@ void adc_stop(void) /* 430069: 0x5E444; name inferred */
    x_E5A8 = c_7089A, raises v_40152 to at least c_70A80 / 2 + 1, i_FBE5 = tooth count - 1, the x_E580 = 6250 base
    words as sys_state_start_defaults, b_FD7A_13 = (c_70A3F == 0); then trap 0x60, arms PEC channel 7 (S0RBUF -> x_E5B4, PECC7 =
    0x0212), the CC24 compare and ASC0 error interrupt when flt_crank_cam_sync or v_411E7 < c_70A84, and starts T0/T5/T6/T7 */
-extern bit b_FD7A_3, b_FD7A_4, b_FD7A_6, b_FD7A_8, b_FD7A_13, b_FD7A_15, b_FD7C_0, b_FD7C_2, b_FD7C_3, b_FD7C_7, b_FD7C_9, b_FD7C_11, b_FD7C_13, b_FD7C_14, b_FD7C_15, b_FD7E_0;
+extern bit b_FD7A_6, b_FD7A_8, b_FD7A_13, b_FD7C_9, b_FD7C_11, b_FD7C_13, b_FD7C_15, b_FD7E_0;
 extern uint8 i_FBE2, i_FBE3, i_FBE4, i_FBE5, i_FBEA, v_411E7;
-extern uint16 x_E5E8, x_E5A8, x_E5B4, x_E586;
+extern uint16 x_E5E8, x_E5A8, x_E5B4;
 extern volatile uint16 x_E580;   /* read by the crank ISR (isr_bank_F7D8) */
-extern uint32 x_u32_E582;
 extern const uint16 c_7089A;
-extern const uint8 c_70A80, c_70A3F, c_70A84;
+extern const uint8 c_70A3F, c_70A84;
 #if SW_VERSION == 430037
 extern const uint8 c37_70A4B;
 #endif
@@ -1472,7 +1458,6 @@ void xp0_status_latch_clear(void) /* 430069: 0x5E812 */
    channels CC6..CC11 parked (interrupt off, mode off, compare value 0x0FFF, interrupt level 0x62..0x67), then the
    e_F176 / e_F19E interrupts (levels 0x59 / 0x58) with CCM6 channel 3 off */
 extern uint8 i_FBB7, i_FBB8;
-extern bit b_FD76_12;
 extern volatile uint16 CC6_FE8C, CC7_FE8E, CC8_FE90, CC9_FE92, CC10_FE94, CC11_FE96;
 /* Configure GPT1 timer T3 and its interrupt priority. */
 void hw_t3_timer_init(void) /* 430069: 0x5EB76 */
@@ -1602,7 +1587,6 @@ void hw_ign_capcom_all_off(void) /* 430069: 0x5EFF0 */
 void hw_ign_mask_e7e8_load(void) /* 430069: 0x5F08A */ { x_E7E8 = ~c_6E870 & 0x3F; }
 
 /* hw_cc16_stop_reload: x_E626 = 0, clear b_FD82_5, stop CC16 (CCM4 channel 0) and reload CC16IC = 0x56 */
-extern uint16 x_E626;
 extern bit b_FD82_5;
 void hw_cc16_stop_reload(void) /* 430069: 0x5F2E2 */ { x_E626 = 0; b_FD82_5 = 0; e_F160 = 0; _bfld(CCM4_FF22, CCM_CH0, 0); e_F160 = 0x56; }
 
@@ -1852,7 +1836,7 @@ extern volatile uint16 DSTP3_FCEE, SRCP2_FCE8;
 extern bit b_FD7E_12;
 extern uint8 x_E68E, x_E68F;
 extern uint16 x_u16_E68E;
-extern uint8 x_E003, x_E004, x_E007, x_E008, x_E009, x_E00A, x_E010, x_E011;
+extern uint8 x_E010, x_E011;
 extern uint16 i_FDDC;
 extern void fuel_rom_chk_init(void);
 void hw_pec2_pec3_spi_init(void) /* 430069: 0x5F952 */
@@ -2127,7 +2111,7 @@ extern bit b_FDEE_15;
  * tick_isr.c and port_isr.c. SSCTINT (vector 0x0B4), CC16INT (0x0C0) and PWMINT (0x0FC). */
 extern volatile uint16 CCM4_FF22, CC16IC_F160;
 extern volatile bit PWMCON0_FF30_14, P6_FFCC_5;
-extern bit b_FD82_11, b_FD82_12, b_FDF2_15;
+extern bit b_FD82_12, b_FDF2_15;
 
 #pragma c166cc isr nobank
 #pragma c166cc isrpsw off

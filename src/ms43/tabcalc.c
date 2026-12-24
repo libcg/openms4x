@@ -11,12 +11,12 @@ extern uint16 abs_s16(sint16 a);
 extern uint16 div_frac_u16_sat(uint16 a, uint16 b);
 extern uint16 mul_u16_shr8_sat_b(uint16 a, uint16 b);
 
-extern uint8 v_40433, v_4042F, v_400A3, v_400A7;
+extern uint8 v_40433, v_400A3, v_400A7;
 extern sint8 v_40101;
 extern uint16 v_405D0, v_405D2, v_40682, v_40618, v_4061A, v_40628, v_4062A, v_40644, v_40646;
 extern uint16 v_4064C, v_4064E, v_4066C, v_4066E;
 extern uint16 x_E0E4, x_E33A, x_E324;
-extern const uint8 c_70D5F, c_70B1B;
+extern const uint8 c_70D5F;
 
 #define CAL_1D083A VSEL(0x001D083A, 0x001D07A1)
 #define CAL_1D0841 VSEL(0x001D0841, 0x001D07A8)
@@ -36,10 +36,7 @@ extern const uint8 c_70D5F, c_70B1B;
 #define CAL_1F0DAC VSEL(0x001F0DAC, 0x001F0240)
 #define CAL_1F0DBC VSEL(0x001F0DBC, 0x001F0250)
 
-extern bit b_FD38_14;
-extern bit b_FD9A_7;
 extern bit b_FDC0_7;
-extern bit b_FDC2_10;
 extern const uint16 c_70128;
 extern const uint8 c_70B5A;
 extern const uint8 c_70B5B;
@@ -88,12 +85,6 @@ extern uint8 v_400A2;
 extern uint8 v_400A4;
 extern uint8 v_400A5;
 extern uint8 v_400A6;
-extern uint8 v_40121;
-extern uint8 v_4021D;
-extern uint8 v_4021E;
-extern uint8 v_4047F;
-extern uint16 v_405BA;
-extern uint16 v_405BE;
 extern uint16 v_405C6;
 extern uint16 v_405C8;
 extern sint16 v_405D4;
@@ -173,15 +164,11 @@ extern uint16 v_40680;
 extern uint16 v_40C72;
 extern uint16 v_40C82;
 extern uint16 v_40C84;
-extern uint16 v_40DA6;
 extern uint16 v_40DAA;
 extern uint16 v_40DE0;
 extern uint16 v_40DF0;
 extern uint16 v_40DF2;
-extern uint16 v_40F14;
-extern uint16 x_E13A;
 extern sint32 x_s32_E378;
-extern sint32 x_s32_E37C;
 #define CAL_1D085F VSEL(0x001D085F, 0x001D07C6)
 #define CAL_1D086C VSEL(0x001D086C, 0x001D07D3)
 #define CAL_1D088B VSEL(0x001D088B, 0x001D07F2)

@@ -3,13 +3,13 @@
 #include "globals.h"
 #include "calapi.h"
 
-extern bit b_FD0C_10, b_FD0C_11, b_FD0C_14, b_FD0C_15;
+extern bit b_FD0C_11, b_FD0C_14, b_FD0C_15;
 extern bit b_FD0E_0;
-extern bit b_FD6C_6, b_FD7E_12, b_FD7E_13, b_FD7E_14, b_FD82_11, b_FDD8_7;
+extern bit b_FD6C_6, b_FD7E_12, b_FD7E_13, b_FD7E_14, b_FDD8_7;
 extern volatile bit P6_FFCC_7, PWMCON0_FF30_2;
 
 extern volatile uint16 e_F034, s_FE34;
-extern uint16 x_E0CA, x_E0CC, x_E0DA, x_E0DC, x_E0DE, x_E14C;
+extern uint16 x_E0CA, x_E0CC, x_E0DA, x_E0DC, x_E0DE;
 extern sint16 x_E0C4, x_E0C6, x_E0C8, x_E0CE, x_E0D4, x_E0D6, x_E0E0;
 extern sint32 x_s32_E0D0;
 extern volatile sint32 x_s32_E378;

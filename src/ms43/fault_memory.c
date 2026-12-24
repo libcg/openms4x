@@ -65,7 +65,6 @@ inline bit nzw(uint16 x) { return x != 0; }
         q++; \
     }
 
-extern huge_uint16 * const fc_00250;
 
 extern const struct dtc_def c_6D080[0xA2];
 extern const struct s22 c_6D08F[];
@@ -76,24 +75,14 @@ extern const uint8 fc_03F7E;
 extern const uint8 fc_03F7F;
 extern const uint8 c_6CEB0[];
 extern const uint8 c_6DC12[];
-extern const uint8 c_conf_dmtl;
-extern const uint8 c_conf_sav_diag;               /* 430069: 0x70B26 */
 extern const uint8 c_isapwm_dyw_n_dif;            /* 430069: 0x70BAE */
 extern const uint8 lc_diag_actchk_vls_down_ready; /* 430069: 0x70E01 */
 extern struct fmon v_41552;
-extern uint16 n_engine;
-extern uint16 x_E1E0;
-extern uint16 x_E20E;
-extern uint16 maf_flow; /* 430069: 0xE32E */
 extern uint16 eng_load; /* 430069: 0xE330 */
 extern uint16 i_F9C0[];
-extern uint16 i_u16_FDA0;
-extern uint16 ti_lam_1; /* 430069: 0x40C72 */
-extern uint16 ti_ad_fac_1;
-extern uint16 ti_lam_2; /* 430069: 0x40DE0 */
-extern uint16 ti_ad_fac_2, v_4102E, v_411C4;
-extern uint8 x_u8_E378, iga_cyl_1, v_4019A[], v_40588[14], v_40596[14], v_u8_40824, v_u8_40F50, v_u8_arr_4102E[];
-extern uint8 v_41052[], v_41056[], v_41076[], v_4107A[], v_4109A[], v_4109E[], v_410BE[], v_410C2[], v_411E4[];
+extern uint16 v_411C4;
+extern uint8 x_u8_E378, v_4019A[], v_40588[14], v_40596[14], v_u8_40F50, v_u8_arr_4102E[];
+extern uint8 v_411E4[];
 
 extern void flagrec_load(uint16 *p);
 extern void flagrec_load(uint16 a);
@@ -686,11 +675,11 @@ void fmem_v4041a_clear(void) /* 430069: 0x41E28 */ { v_4041A = 0; v_4041B = 0; }
  * calls, v_4041A those with x_E0E4 outside v_40878 -c_70BE6..+c_70BE5; after c_70C65 calls error type 8 when
  * v_4041A exceeds c_70C66, the report into b_FDC0_14, and both counters restart. */
 extern uint8 x_E33B;
-extern uint16 v_40878, x_E0E4;
-extern const uint8 c_tco_ad_min_is, c_tco_ad_max_is, c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
+extern uint16 x_E0E4;
+extern const uint8 c_tco_ad_min_is, c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
 extern const uint16 c_700E0;
 sint16 n_425EC(void);
-extern bit b_FD9A_3, b_FDC0_14;
+extern bit b_FDC0_14;
 #if SW_VERSION == 430069
 extern uint8 v_401B3;
 #else
@@ -877,7 +866,6 @@ void fmem_v40dac_state_clear(void) /* 430069: 0x5AD4E */
 }
 
 extern const uint8 c_70C5C;
-extern bit b_FDBC_1;
 
 /* fmem_readiness_snapshot_update (037 f37_44C82): snapshot fault-word array v_4110C -> v_41122 once v_40419 >= c_70C5C,
    then handle pending diagnostic/readiness requests in can_rx_amt_state (bits 0x20 / 0x40) or reset

@@ -8,24 +8,20 @@
 #include "fltrep.h"
 #include "globals.h"
 #include "protos.h"
-extern bit b_FD08_12, b_FD08_13, b_FD08_14, b_FD0A_0, b_FD0A_1, b_FD0A_2, b_FD0A_3, b_FD0A_4, b_FD0A_5, b_FD0A_6, b_FD16_4, b_FD16_9, b_FD1E_11, b_FD1E_12, b_FD1E_13, b_FD1E_14, b_FD20_10, b_FD20_6, b_FD20_9, b_FD2E_1, b_FD7E_13, b_FDBC_1;
+extern bit b_FD08_12, b_FD08_13, b_FD0A_5, b_FD0A_6, b_FD20_10, b_FD20_9, b_FD7E_13;
 
 extern uint8 v_40020, v_40021, v_40022, v_40025, v_4007F;
-extern uint8 v_40118, v_40119, v_4011A, v_4011B, v_401AC, v_401C1;
-extern sint8 v_s8_4020B;
 extern uint8 v_4042E, v_40433;
 extern uint8 vb_404E0, vb_404E2, vb_404E4;
 extern uint16 v_404D6, v_404D8, v_404DA, v_404DC, v_404DE, v_404E0, v_404E2, v_404E4;
 extern uint8 v_404D7, v_404D9, v_404DB, v_404E1, v_404E3, v_404E5;
-extern uint16 v_406A4, v_406A6, v_406A8, v_40FFA;
 extern uint8 v_40FF1;
-extern uint8 i_FB5A, i_FB5D, i_FB5E;
-extern uint16 x_E02A, x_E02C, x_E02E, x_E030, x_E032, x_E034, x_E036, x_E038, x_E03A, x_E03C, x_E03E;
-extern uint16 x_E040, x_E042, x_E048, x_E04A, x_E04C, x_E04E, x_E050, x_E052, x_E054, x_E056, x_E058;
-extern uint16 x_E05A, x_E05C, x_E05E, x_E060, x_E062, x_E064, x_E068, x_E06A, x_E06C, x_E076, x_E07A, x_E07C;
-extern uint16 x_E0BC, x_E0BE, x_E0C0, x_E0E4, x_E15E, x_E2F6, x_E32C, x_E336;
+extern uint16 x_E02C, x_E034;
+extern uint16 x_E048, x_E04A, x_E04C, x_E04E, x_E050, x_E052, x_E054, x_E056, x_E058;
+extern uint16 x_E05A, x_E05E, x_E060, x_E064, x_E068, x_E06C, x_E076, x_E07A, x_E07C;
+extern uint16 x_E0BE, x_E0C0, x_E0E4, x_E15E, x_E2F6, x_E32C, x_E336;
 extern uint8 x_E33B;
-extern const uint16 c_709B4, c_709B6, c_709BC, c_709AC, c_709AE, c_70726, c_706A4, c_708BE, c_709B0;
+extern const uint16 c_709B4, c_709B6, c_709BC, c_709AC, c_709AE, c_70726, c_706A4;
 extern const uint8 c_70B2A, c_70CBF, c_70E06, c_70D0A, c_70D0B;
 extern const uint16 c_700FE;
 

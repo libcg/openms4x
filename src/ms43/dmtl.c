@@ -58,33 +58,25 @@ extern const uint16 c_t_dly_cur_dmtl_dif_mes;        /* 430069: 0x70874 */
 extern const uint16 c_t_dly_det_refu;                /* 430069: 0x70876 */
 extern const uint16 c_t_dly_fuc_can_off;             /* 430069: 0x70884; name inferred */
 extern const uint16 c_t_dly_fuc_can_on;              /* 430069: 0x70886 */
-extern const uint16 c_t_dly_stop_refu;               /* 430069: 0x70898 */
 extern const uint16 c_t_dmtl_eol_max;                /* 430069: 0x7089E */
 extern const uint16 c_t_dmtl_max;                    /* 430069: 0x708A0 */
 extern const uint16 c_t_dmtl_rough_leak_test;        /* 430069: 0x708A2 */
 extern const uint16 c_t_dmtl_small_leak_test;        /* 430069: 0x708A4 */
-extern const uint16 c_t_ena_dr_dmtl_max;             /* 430069: 0x708A8 */
 extern const uint16 c_t_es_dmtl_min;                 /* 430069: 0x708B2 */
 extern const uint16 c_t_es_sub_dmtl;                 /* 430069: 0x708B8 */
 extern const uint16 c_t_ref_leak_mes_max;            /* 430069: 0x708F6 */
 extern const uint16 c_t_ref_leak_mes_rep_max;        /* 430069: 0x708F8 */
 extern const uint16 c_t_ref_test_rough_leak;         /* 430069: 0x708FA */
-extern const uint16 c_t_v_dmtl_max_diag;             /* 430069: 0x7091C */
 extern const uint16 c_t_vb_dly_dmtl;                 /* 430069: 0x7091E */
 extern const uint16 c_thd_cur_dmtl_dif_mes;          /* 430069: 0x70944 */
 extern const uint16 c_trt_dmtl_eol_max;              /* 430069: 0x709D2 */
 extern const uint16 c_v_dmtl_max_diag;               /* 430069: 0x709DC */
 extern const uint16 c_vb_dmtl_dif;                   /* 430069: 0x709F8 */
 extern const uint16 c_cur_dmtl_cor_fil_ofs_amp;      /* 430069: 0x70E3E */
-extern const uint8 c_6DD9E[];
-extern const uint8 c_6DDCA[];
-extern const uint8 c_6DDE0[];
 extern const uint8 c_6E1DC[];
-extern const uint8 c_abc_max_dmtl;                   /* 430069: 0x70A88 */
 extern const uint8 c_cod_2_dmtl;                     /* 430069: 0x70B13 */
 extern const uint8 c_cod_dmtl;                       /* 430069: 0x70B14 */
 extern const uint8 c_cod_hdmtl;                      /* 430069: 0x70B15 */
-extern const uint8 c_conf_cru_main_swi;              /* 430069: 0x70B1B */
 extern const uint8 c_ftl_dmtl_max;                   /* 430069: 0x70B92 */
 extern const uint8 c_ftl_dmtl_min;                   /* 430069: 0x70B93 */
 extern const uint8 c_hys_ftl_dmtl;                   /* 430069: 0x70B94 */
@@ -108,13 +100,8 @@ extern const uint8 c_vb_dmtl_min;                    /* 430069: 0x70D84 */
 extern const uint8 c_vs_dmtl_max;                    /* 430069: 0x70DC5 */
 extern const uint8 c_vs_ftl_diag_max;                /* 430069: 0x70DC6 */
 extern const uint8 c_vs_fuc_can_min;                 /* 430069: 0x70DC7 */
-extern sint8 v_s8_40101;
 extern uint16 amb_press; /* 430069: 0x404C8 */
 extern uint16 v_u16_40558;
-extern uint16 v_41AF4;
-extern uint16 v_41AF6;
-extern uint16 v_41AF8;
-extern uint16 v_41AFA;
 extern uint32 vl_41B50, vl_41B54, vl_41B58, vl_41B60;
 extern volatile uint16 v_41B5C, v_41B62;
 

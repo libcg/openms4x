@@ -7,7 +7,6 @@
 #include "globals.h"
 
 extern volatile bit b_FFCC_7;   /* P6.7 input pin */
-extern bit b_FD80_8;            /* latched status bit */
 
 #pragma c166cc isr nobank
 #pragma c166cc isrpsw off

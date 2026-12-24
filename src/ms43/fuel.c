@@ -64,13 +64,6 @@ extern const uint16 c_crlc_sum_ti_ad_add;      /* 430069: 0x70100 */
 extern const uint16 c_cycnr_hys_puc;           /* 430069: 0x70122 */
 extern const uint16 c_cycnr_hys_puc_st;        /* 430069: 0x70124 */
 extern const uint16 c_cycnr_st_tipr_fac_st_es; /* 430069: 0x70126 */
-extern const uint16 c_lam_max;                 /* 430069: 0x706FA */
-extern const uint16 c_lam_min;                 /* 430069: 0x706FE */
-extern const uint16 c_lam_min_cp;              /* 430069: 0x70700 */
-extern const uint16 c_n_ti_ad_add_max;
-extern const uint16 c_t_max_ecu; /* 430069: 0x708D2 */
-extern const uint16 c_ti_ad_add_max;
-extern const uint16 c_ti_ad_add_min;
 extern const uint16 c_ti_ad_add_mmv_dif; /* 430069: 0x7094E */
 extern const uint32 c_6FDB2, c_6FDB8;
 extern const uint8 c_6CFD4[];
@@ -80,7 +73,6 @@ extern const uint8 c_6CFF0[];
 extern const uint8 c_6D008[];
 extern const uint8 c_6D014[];
 extern const uint8 c_6D03C[];
-extern const uint8 c_conf_cru_main_swi;
 extern const uint8 c_conf_tipr_end;     /* 430069: 0x70B29 */
 extern const uint8 c_crlc_saf_kgh;      /* 430069: 0x70B39 */
 extern const uint8 c_fac_egy_dew_stop;  /* 430069: 0x70B67 */
@@ -88,18 +80,15 @@ extern const uint8 c_n_hys_max_puc;     /* 430069: 0x70BE8 */
 extern const uint8 c_n_hys_max_puc_dri; /* 430069: 0x70BE9 */
 extern const uint8 c_n_hys_puc_st;      /* 430069: 0x70BEA */
 extern const uint8 c_t_mtc_isa_off;     /* 430069: 0x70CAE */
-extern const uint8 c_t_n_ecf_ast;       /* 430069: 0x70CB3 */
 extern const uint8 c_tco_dif_max_rest;  /* 430069: 0x70CDD */
 extern const uint8 c_tco_min_puc_st;    /* 430069: 0x70D07 */
 extern const uint8 c_tco_st_min_ron;    /* 430069: 0x70D18 */
-extern const uint8 c_tco_ti_ad_min;     /* 430069: 0x70D26 */
 extern const uint8 c_tco_tipr_syn;      /* 430069: 0x70D27 */
 extern const uint8 c_v_fuc_h;           /* 430069: 0x70D6C */
 extern const uint8 c_v_fuc_l;           /* 430069: 0x70D6D */
 extern const uint8 c_t_tqi_mon;         /* 430069: 0x71303 */
-extern bit P8_FFD4_2, DP8_FFD6_2;
 extern sint8 v_s8_400EC;
-extern uint16 n_engine, x_E13A, e_F164, i_F9C0[0x42], CC18_FE64, CCM4_FF22;
+extern uint16 i_F9C0[0x42], CCM4_FF22;
 extern uint8 x_u8_E000, v_40101, tia, v_404C0;
 extern volatile uint16 e_F052, i_FD98;
 
@@ -427,18 +416,16 @@ void tipr_calc(void) /* 430069: 0x4403C; name inferred */
 /* fuel_bank_adapt_step (037 f37_4893A): per-call injection base: bank factors m_40DA6 / m_40DAA, the
    correction chain v_411B0 / tipr_ti_filt with its ramp state v_40472, the per-bank loop, the
    start values i_FB96 / i_FB97 / i_FB98 and the per-cylinder result v_411A4. */
-extern uint8 v_4042F, v_40432, v_40462, v_40463, v_40464, v_40465, v_40466, v_40467, v_40468, v_40469,
-	v_40471, v_40972;
+extern uint8 v_40432, v_40462, v_40463, v_40464, v_40465, v_40466, v_40467, v_40468, v_40469, v_40471;
 extern uint16 v_40FD6, v_41192, v_41194, v_411B0, v_411B2, v_411B4, x_E374, x_E46A, x_E46C,
 	x_E480, x_E482, x_E484, x_E486;
 extern uint16 v_411A4[], x_u16_E470[];
-extern sint8 v_s8_4020A, v_s8_4020B;
 extern const uint16 c_70960, c_70962, c_70964, c_7096E;
 extern const uint8 c_70B0D, c_70BF9, c_70C4D, c_70D3A;
 extern const uint8 c_6CFA4[], c_6D044[], c_6D05C[], c_6D050[], c_6CFB0[], c_6CF58[], c_6CFC8[], c_6CF90[],
 	c_6CFBC[], c_6CF9C[], c_6CF7C[], c_6CF84[], c_6D01C[], c_6CF4C[], c_6CFF8[], c_6CF64[], c_6D064[];
 extern const uint16 c_6CF70[];
-extern bit b_FD7C_2, b_FD42_15, b_FD4E_10, b_FD70_7, b_FD9A_7, b_FDAC_1;
+extern bit b_FD4E_10, b_FD70_7;
 extern uint16 mul_u16_shr14_sat(sint16 a, uint16 b), lerp_u16_q5(uint16 a, uint16 b, sint16 f), abs_s16_to_u16(sint16 x), clamp_u16_bounds(uint16 x, uint16 lo, uint16 hi);
 extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
 #define TB_f441EC_0   VSEL(0x001D106E, 0x001D0F78)
@@ -1011,7 +998,7 @@ void fuel_rom_chk_init(void) /* 430069: 0x5FA60 */
 extern const uint32 c_6FDAE, c_72FFC;
 extern const uint8 c_70E07;
 extern uint32 x_E67C;
-extern uint8 x_E001, x_E008;
+extern uint8 x_E001;
 extern bit b_FD7E_8, b_FDDC_5, b_FDDC_13;
 extern void rom_sum_u16_huge(uint32 addr, uint16 nwords, uint32 *sum);
 extern void sw_reset_counted(uint8 v);
@@ -1085,12 +1072,12 @@ void fuel_rom_chk_step(void) /* 430069: 0x5FB80 */
 #define LA_F023 b_FDB4_7
 #endif
 extern const uint16 c_706F8, c_706EE;
-extern const uint8 c_70CA3, c_70BBB;
+extern const uint8 c_70BBB;
 extern uint8 *v_4071A;
 extern uint16 lam_bank_ctrl_bit14_clr(void);
 extern void lam_clamp(uint16 *p);
 extern uint16 fuel_lam_ch_ctrl_step(struct ch5a *p);
-extern bit b_FDB0_1, b_FDAE_14, b_FDAC_9, b_FDAC_6, b_FDA8_3, b_FDA8_4;
+extern bit b_FDA8_3;
 
 /* Closed-loop lambda fuel-control step for channel p. */
 uint16 fuel_lam_closed_loop_step(uint16 *p) /* 430069: 0x5A486 */
@@ -1242,7 +1229,7 @@ uint16 fuel_lam_closed_loop_step(uint16 *p) /* 430069: 0x5A486 */
 #define TB_f1F0AE_11 VSEL(0x001D05AE, 0x001D0552)
 #define TB_f1F0AE_12 VSEL(0x001E25D8, 0x001E2286)
 extern const uint8 c_70CE5, c_70CE6, c_70BE7, c_70C1D, c_70CB4, c_70C1E, c_70D94, c_70D85, c_70B49, c_70B4A, c_70B4B;
-extern uint8 v_4011D, v_40124, v_40125, v_40126, v_40127, v_40128, v_40129;
+extern uint8 v_40124, v_40125, v_40126, v_40127, v_40128, v_40129;
 extern uint16 v_4085C;
 extern bit b_FD24_11, b_FD24_12;
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
@@ -1367,15 +1354,15 @@ void fuel_ecf_pwm_temp_step(void) /* 430069: 0x1F0AE */
 }
 
 /* fuel_wall_film_trans_step (430069: 0x45474, 430037: 0x49BBE): wall-film transient fuel compensation. */
-extern uint16 v_40DA6, v_40F14, v_41190, x_E348, x_E362;
-extern uint16 x_u16_E378, x_u16_E37C;
+extern uint16 v_41190, x_E362;
+extern uint16 x_u16_E37C;
 extern volatile sint16 x_s16_E378, x_s16_E37C;
-extern sint32 x_s32_E364, x_s32_E368, x_s32_E36C, x_s32_E378, x_s32_E37C;
+extern sint32 x_s32_E364, x_s32_E368, x_s32_E36C, x_s32_E378;
 extern uint8 v_40425;
 extern const uint16 c_7080A, c_7095E;
 extern const uint8 c_70B56, c_70B57, c_70D36, c_70D37, c_70D38;
 extern const uint8 c_6CEEC[], c_6CEF4[], c_6CF00[], c_6CF08[], c_6CF14[], c_6CF1C[];
-extern bit b_FD4C_15, b_FD98_0, b_FD98_2, b_FDA8_1;
+extern bit b_FD4C_15, b_FD98_0, b_FD98_2;
 
 extern sint32 abs_s32(sint32 x);
 extern sint32 lerp_weighted_s32_sat(sint32 a, sint32 b, uint16 c, uint16 d);
@@ -1592,8 +1579,7 @@ L_clamp:
 }
 
 extern const uint8 c_70BC7, c_70C79;
-extern uint8 v_4007F, v_4021D, v_4021E;
-extern uint16 v_40DA8, v_40F16;
+extern uint8 v_4007F;
 
 #define F45108_RESET_B1() do { \
     if (b_FD9A_6) \

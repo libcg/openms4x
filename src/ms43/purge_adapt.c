@@ -19,7 +19,6 @@ extern const uint16 c_lam_mv_dif_cor_max_cp; /* 430069: 0x70708 */
 extern const uint16 c_lam_mv_mmv_dif_cp;     /* 430069: 0x7071A */
 extern const uint16 c_maf_lam_tol_tra;       /* 430069: 0x7076E */
 extern const uint16 c_maf_lam_tra_bol;       /* 430069: 0x70770 */
-extern const uint16 c_lam_mv_dif_max_cp_1;
 extern const uint8 c_lam_mv_crlc;        /* 430069: 0x70BB9 */
 extern const uint8 c_lam_sum_mv_mmv_clc; /* 430069: 0x70BC0 */
 extern sint16 v_s16_40714;

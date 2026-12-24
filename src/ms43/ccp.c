@@ -9,7 +9,6 @@ typedef union { huge_uint8 *p; uint32 l; uint16 w[2]; uint8 b[4]; } ccp_u32;
 struct ccp_tab { uint8 *p; uint8 n; uint8 m; uint16 x; };
 struct ccp_rec { uint8 a, b, c, pad; uint16 d, e; };
 
-extern uint8 v_41B84, v_41B85, v_41B86, v_41B87, v_41B88, v_41B89, v_41B8A, v_41B8B, v_41B8C;
 extern huge_uint8 *v_41AE4, *v_41AE8;
 extern uint32 v_41ABC;
 extern uint8 v_u8_arr_41B86[], v_u8_arr_41B91[];
@@ -18,7 +17,6 @@ extern uint8 v_40495, v_40496, v_40497, v_40499, v_4049A, v_4049B;
 extern uint16 v_42018;
 extern struct ccp_rec v_4283A[8];
 extern const struct ccp_tab c_6E0FE[];
-extern bit b_FD52_2, b_FD52_3, b_FD52_5;
 
 extern uint8 ccp_check_addr_range(const huge_uint8 *addr, uint16 len, uint16 sel); /* 430069: 0x46E16 */
 extern uint16 crc16_ccitt_huge(const huge_uint8 *p, uint16 n);

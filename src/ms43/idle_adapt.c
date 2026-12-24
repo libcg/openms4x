@@ -21,7 +21,6 @@ extern const uint8 c_isapwm_crlc_is;          /* 430069: 0x70BAB */
 extern const uint8 c_n_ad_dyw_is;             /* 430069: 0x70BE1 */
 extern const uint8 c_tco_accin_ad_min_is;     /* 430069: 0x70CD4 */
 extern const uint8 c_tco_ad_min_is;           /* 430069: 0x70CD6 */
-extern uint16 v_40882, v_40888, v_4088C, v_40894;
 
 extern uint16 abs_s16_to_u16(uint16 a);
 extern sint16 isa_tco_cor(uint16 a, uint16 b, uint16 c, uint16 d);

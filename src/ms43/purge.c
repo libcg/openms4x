@@ -43,24 +43,21 @@ extern const sint16 c_lam_mv_dif_cp_lam_is;  /* 430069: 0x70E62 */
 extern const uint16 c_lam_mv_dif_cp_diagcps; /* 430069: 0x7070A */
 extern const uint16 c_lam_tra_max_dif_1;     /* 430069: 0x7071E */
 extern const uint16 c_lam_tra_max_dif_2;     /* 430069: 0x70720 */
-extern const uint16 c_lam_mv_dif_max_cp_1;
 extern const uint8 c_6DB4C[];
 extern const uint8 c_lam_ctl_conf;    /* 430069: 0x70BB4 */
 extern const uint8 c_p_sum_cp;        /* 430069: 0x70C39 */
 extern const uint8 c_sum_end_p_ramp;  /* 430069: 0x70C61 */
 extern const uint8 c_sum_max_ld;      /* 430069: 0x70C64 */
 extern const uint8 c_t_dly_diagcps;   /* 430069: 0x70C8A */
-extern const uint8 c_tco_min_diagcps; /* 430069: 0x70CFC */
-extern const uint8 c_70B6D, c_70CA3, c_70CFA;
+extern const uint8 c_70B6D, c_70CFA;
 extern const uint16 c_700DC, c_700E2, c_70682, c_70704, c_70906, c_70950;
 extern uint16 cps_flow_map_lookup(void);
 extern uint16 util_maf_corr_div_map(uint16 a);
 extern void cp_lam_adapt(void);
 extern void cp_ramp_map(void);
 extern void cp_diag(void);
-extern uint16 i_FDAE, i_FDB0;
-extern bit b_FD24_14, b_FD94_7, b_FD9A_3, b_FDB0_11;
-extern sint8 v_400E0;
+extern uint16 i_FDAE;
+extern bit b_FD24_14, b_FD94_7;
 extern struct ax * v_ax_ptr_4071A;
 extern struct ctx * v_4071A;
 extern uint16 v_40714, v_u16_4071A, v_40732, v_40734;
@@ -695,7 +692,6 @@ void cp_lam_tra_limit(void) /* 430069: 0x214E2; name inferred */
         cp_lam_tra(1);
 }
 
-extern uint16 v_40C6E, v_40DDC;
 
 /* Clear canister-purge diagnostic flags in i_FD92 and v_40C6E. */
 void cp_diag_flags_clear(void) /* 430069: 0x20718 */
@@ -718,7 +714,6 @@ void cp_diag_flags_clear(void) /* 430069: 0x20718 */
  * v_40131 = 0xFF. Otherwise (entering): state 3 with x_E3C8 from c_70854 / c_70856 once v_4012A has reached
  * c_70C6F and bits 6 and 7 are set in both v_40C70 and v_40DDE; else state 2, v_4012A counted up to c_70C6F and
  * x_E3C8 = c_70852. Then b_FD94_7 and b_FD94_13 set and v_4012C = 0. */
-extern uint16 v_40C70, v_40DDE;
 extern const uint16 c_7090E, c_70910, c_70852, c_70854, c_70856;
 extern const uint8 c_70C6F;
 /* Latch lambda differential for canister-purge adaptation and arm timer x_E3C8. */
@@ -817,7 +812,6 @@ void cp_diag_pwm_dispatch(void) /* 430069: 0x1F456 */
     x_E638 = ((uint32)(cppwm_cps << 4) * 0x493E) >> 16;
 }
 
-extern uint16 v_40720;
 /* cps_diag_flow_check: canister purge diagnosis step (b_FD96_*), cppwm ramp, FLT_125 report and its freeze frame v_40574..v_4057E. */
 extern const uint16 c_700D8, c_7072A;
 extern const uint8 c_70BC2, c_70C5D, c_70C85;

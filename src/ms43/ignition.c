@@ -33,9 +33,7 @@ extern const uint16 c_6C878[];
 extern const uint16 c_6C884[];
 extern const uint16 c_cur_igc_fac_max;    /* 430069: 0x70116 */
 extern const uint16 c_cur_igc_fac_min;    /* 430069: 0x70118 */
-extern const uint16 c_iga_lgrd_ch;        /* 430069: 0x706B0 */
 extern const uint16 c_t_iga_lgrd_puc_msr; /* 430069: 0x708C2 */
-extern const uint16 c_t_min_ch_3_act_pl;  /* 430069: 0x708E4 */
 extern const uint16 c_t_puc_deacc_vs;     /* 430069: 0x708F2 */
 extern const uint16 c_v_var_ign_coil_pc;  /* 430069: 0x709F6 */
 extern const uint16 c_t_iga_ch_mon;       /* 430069: 0x712CE */
@@ -48,7 +46,7 @@ extern const uint8 c_fac_ron_ad_hot;   /* 430069: 0x70B72 */
 extern const uint8 c_t_max_cs;         /* 430069: 0x70CA1 */
 extern const uint8 c_tco_fac_ron_max;  /* 430069: 0x70CE8 */
 extern const uint8 c_tco_fac_ron_min;  /* 430069: 0x70CE9 */
-extern uint16 n_engine, x_u16_arr_E2B8[], x_u16_arr_E2F8[6], fac_ron_ad;
+extern uint16 x_u16_arr_E2B8[], x_u16_arr_E2F8[6];
 extern uint8 x_u8_E38C, v_u8_arr_403A2[6];
 
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
@@ -94,26 +92,13 @@ extern const uint16 c_706AC;
 extern const uint16 c_706C4;
 extern const uint16 c_706AE;
 extern const uint8 fc_70B9F;
-extern bit b_FD42_15;
 extern const uint16 c_706AA;
-extern bit b_FD2E_12;
 extern uint8 x_E383;
-extern bit b_FD54_2;
-extern uint8 v_4042F;
 extern uint8 v_401D5;
 extern bit b_FD38_3;
 extern uint8 v_40405;
-extern uint8 v_401CA;
-extern bit b_FD42_14;
 extern uint8 v_4007F;
-extern sint8 v_s8_4020B;
-extern uint8 v_4086F;
-extern uint8 v_40847;
-extern const uint8 c_70DCB;
-extern uint8 v_4047F;
 extern uint8 v_40425;
-extern bit b_FD16_13;
-extern sint8 v_s8_4020A;
 extern uint16 x_E32C;
 extern bit b_FD50_12;
 extern uint8 v_40433;
@@ -178,7 +163,6 @@ extern const uint8 c_70C8E;
 extern const uint8 c_70D00;
 extern const uint8 c_70DCC;
 extern uint8 v_401BF;
-extern uint8 v_401C1;
 extern uint8 v_401C2;
 extern uint8 v_401C3;
 extern uint8 v_401C5;
@@ -192,7 +176,6 @@ extern uint8 v_401D4;
 extern uint8 v_401D6;
 extern uint8 v_401DA;
 extern uint8 v_401DE;
-extern uint8 v_4040D;
 extern uint8 v_40437;
 extern uint8 v_4083F;
 extern uint16 v_40842;
@@ -203,7 +186,6 @@ extern uint16 x_E0E4;
 extern sint8 v_s8_400DC;
 extern uint16 x_E2AA;
 extern uint16 x_E2C8;
-extern uint8 x_E305;
 
 extern uint8 tab_dcurve_b_u8(uint16 rate, uint16 x);
 extern uint8 tab_dmap_bw_u8(const uint8 *rate, uint16 x, uint16 y);
@@ -217,7 +199,7 @@ extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint16 a, uint16 b);
 extern void ign_angle_main_calc(void);
 
-extern bit b_FD0A_1, b_FD2E_14, b_FD30_0, b_FD30_1, b_FD32_15;
+extern bit b_FD2E_14, b_FD30_0, b_FD30_1, b_FD32_15;
 extern bit b_FD98_7, b_FD98_10, b_FD98_11, b_FD98_13;
 
 

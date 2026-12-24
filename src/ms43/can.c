@@ -69,14 +69,14 @@ struct t12f { void (*fn)(void); uint8 pad[8]; };
 
 extern const struct t12f c_6E556[];
 extern const struct t6 c_6E0FE[8];
-extern const uint16 c_6CA84, c_6CA86, c_6CA88, c_6CA8A, c_6CA8C, c_6CA8E, c_6E500[16];
+extern const uint16 c_6CA84, c_6E500[16];
 extern const uint8 c_6E58E[CAN_DATA_LEN];
 extern bit e_F166_6, e_F18E_6;
 extern struct can_msg * v_can_msg_ptr_arr_428C0[CAN_OBJECTS];
 extern struct cmsg * v_cmsg_ptr_arr_428C0[15];
 extern struct e8 v_4283A[8];
-extern uint16 x_E2F8, x_E2FA, x_E300, CCM4_FF22, v_428C0[];
-extern uint8 e_F166, e_F18E, v_403A2, v_41B74, v_u8_arr_41B74[], v_4200E[5];
+extern uint16 x_E2F8, CCM4_FF22;
+extern uint8 e_F166, e_F18E, v_403A2, v_4200E[5];
 
 extern void byte_copy(uint8 *dst, const uint8 *src, uint16 n);
 extern uint8 can_obj_pack_and_send(uint16 p, uint16 idx, uint16 cnt);
@@ -470,7 +470,6 @@ void can_v41b74_msg_send(void) /* 430069: 0x62E50 */
     ((uint8 *)&v_41B98)[11] = 5;
 }
 
-extern uint16 i_F8DC;
 
 /* 0x45C80 - CAN controller reset: latches the current mode from the hardware
  * status word, and when the controller is enabled rearms the per-object state
@@ -518,7 +517,7 @@ extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern sint8 add_s8_sat_hi(uint16 a, sint16 b);
 extern const uint8 c_6D08E[];
 #define FDEF_5599C(n)   (c_6D08E + 22 * (n))
-extern uint8 x_E1A3, x_E1A4, x_E1A5, x_E1A8, x_E1A9;
+extern uint8 x_E1A9;
 /* message 1 word / message 2 signed byte: 430069 0xE1A6 is also the boot loader's ldr_crc_tab (RAM reused after
    start-up), which stays at 0xE1A6 in 430037, so no address map: 430037 names its own address */
 #if SW_VERSION == 430069
@@ -529,13 +528,10 @@ extern uint16 x37_E19C;
 #define RX_E1A6 x37_E19C
 #endif
 extern volatile uint16 x_vol_u16_EF22, x_vol_u16_EF26, x_vol_u16_EF32, x_vol_u16_EF36;
-extern volatile uint16 i_vol_u16_FDAE;
-extern uint8 v_4010E, v_4010F, v_40103, v_40104, v_40114, v_40115, v_40116, v_401EB, v_4011D, v_40107, v_40108, v_4010A;
+extern uint8 v_4010E, v_4010F, v_40103, v_40104, v_40114, v_40115, v_40116, v_40108;
 extern sint8 v_40101;
-extern const uint8 c_70A6C, c_70AB7, c_70A6D, c_70AB8, c_70B3B, c_70B96, c_70B97, c_70B1B, c_70CD2, c_70CEC, c_70D54,
-    c_70D60;
-extern const sint8 c_70E3B;
-extern bit b_FD22_3, b_FD22_9, b_FD22_10, b_FD1C_14, b_FD24_3, b_FD24_4, b_FD24_5, b_FD24_6, flag_ac_req, b_FDAE_6, b_FDAE_7, flag_afterrun_req, flag_afterrun_out, flag_ds2_relay_ovr;
+extern const uint8 c_70A6C, c_70AB7, c_70A6D, c_70AB8, c_70B3B, c_70B96, c_70B97, c_70D60;
+extern bit b_FD22_9, b_FD22_10, b_FD24_3, b_FD24_4, b_FD24_5, b_FD24_6, flag_ac_req, flag_afterrun_req;
 /* Process incoming CAN slot 1 frame and update engine/vehicle RX flags. */
 void can_rx_slot1_process(void) /* 430069: 0x5599C */
 {

@@ -34,12 +34,8 @@ extern const uint16 c_v_pvs_min_diag_min_1; /* 430069: 0x709E4 */
 extern const uint16 c_v_pvs_min_diag_min_2; /* 430069: 0x709E6 */
 extern const uint8 c_6D994[];
 extern const uint8 c_abc_inc_pvs_ratio; /* 430069: 0x70A55 */
-extern const uint8 c_abc_max_pvs_h_r_1; /* 430069: 0x70A9E */
-extern const uint8 c_abc_max_pvs_h_r_2; /* 430069: 0x70A9F */
 extern const uint8 c_abc_max_pvs_ratio; /* 430069: 0x70AA0 */
-extern const uint8 c_crk_vld_tooth;     /* 430069: 0x70B2B */
 extern const uint8 c_t_etc_predrive;    /* 430069: 0x70C96 */
-extern const uint8 c_t_is_pvs_err;      /* 430069: 0x70C9B */
 
 extern void flagrec_load(uint8 *o);
 extern void fmon_report(struct fmon *o, const struct t22f *t);
@@ -53,11 +49,11 @@ inline bit any2(bit a, bit b) { return a || b; }
 
 /* pedal_adc_read_and_limp (430069: 0x12BC4, 430037: 0x12A36): pedal-value sensor (PVS1/PVS2) filtering, scaling, and limp-home selection. */
 extern uint16 x_E106, x_E108, x_E10A;
-extern volatile uint16 x_vol_u16_E0FE, x_vol_u16_E100, x_vol_u16_E102, x_vol_u16_E378;
+extern volatile uint16 x_vol_u16_E100, x_vol_u16_E102;
 extern uint8 i_FB46, i_FB47, v_4007F;
 extern const uint16 c_707FE, c_70812, c_70814, c_709DE;
-extern const uint8 c_70D6F, c_70D72, c_70D73, c_v_pvs_thd_kd;
-extern bit b_FD0E_1, b_FD0E_5, b_FD0E_6;
+extern const uint8 c_70D6F, c_70D72, c_70D73;
+extern bit b_FD0E_5, b_FD0E_6;
 extern bit b_FD0E_8, b_FD0E_9, b_FD0E_10, b_FD0E_11;
 extern uint16 pedal_stuck_limit_diag(uint16 a, uint16 b);
 extern uint16 f_51184(uint16 a, uint16 b);
@@ -512,9 +508,9 @@ static inline bit or3(bit a, bit b, bit c) { return a || b || c; }
 /* thr_pos_plaus_diag: plausibility monitors of faults 111-113 (FLT_111/FLT_112 on |x_E0C8| with counter i_FB40,
    FLT_113 on |tps_sp_cmd - throttle_pos| with counter i_FB41); results copied to b_FD0C_6..8. */
 extern const uint16 c_7078E, c_7097C;
-extern const uint8 c_70CAF, c_70CB0, c_70D8D, c_t_tps_dif_diag;
+extern const uint8 c_70CAF, c_70CB0, c_70D8D;
 extern const uint8 c_6DA18[], c_6DA2E[], c_6DA44[];
-extern uint16 x_E0C8, x_u16_E156, x_u16_E158, throttle_pos;
+extern uint16 x_E0C8, x_u16_E156, x_u16_E158;
 extern void fmon_report(uint8 *a, const uint8 *b);
 void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 {
@@ -592,7 +588,7 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 /* thr_safety_fault_diag: fault 108 (definition c_6D9D6), counted by fmon_report_tstinit (c_70A54 / c_70A9D) while reporting is on,
    vb > c_70D8E and none of b_FD14_15 / b_FD7E_10 / b_FD7E_11; b_FD80_8 or an active fault restarts it with error type 1.
    b_FD0C_4 = any of faults 108 / 112 / 113, b_FD0C_5 = fault 108 */
-extern bit b_FD80_8, b_FD0C_5;
+extern bit b_FD0C_5;
 extern const uint8 c_6D9D6[], c_70D8E, c_70A54, c_70A9D;
 void thr_safety_fault_diag(void) /* 430069: 0x121FE; name inferred */
 {

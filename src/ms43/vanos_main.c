@@ -85,10 +85,10 @@ extern uint16 f37_2DDA0(uint16 a, uint16 b);
 #define CAL_f32C92_IN       VSEL(0x4A12, 0x47D8)
 #define CAL_f32C92_EX       VSEL(0x4A3C, 0x4802)
 
-extern const uint8 c_6CA66, c_70E2C, c_70B08, c_70B09, c_70B0A, c_70B0B, c_70BB0, c_70BB1, c_70BB2, c_70BB3;
-extern const uint8 c_70A38, c_70A7D, c_70A93, c_70AFF, c_70B00, c_70B03, c_70B04, c_70B05, c_70B07, c_70B0C;
+extern const uint8 c_6CA66, c_70E2C, c_70B08, c_70B09, c_70B0B, c_70BB0, c_70BB1, c_70BB2, c_70BB3;
+extern const uint8 c_70A38, c_70A7D, c_70AFF, c_70B00, c_70B03, c_70B04, c_70B05, c_70B07, c_70B0C;
 extern const uint8 c_70B2E, c_70B2F, c_70B37, c_70B53, c_70B6F, c_70B95, c_70BE2, c_70C75, c_70C76, c_70C77, c_70C9A;
-extern const uint8 c_70D55, c_70D87, c_70D8A, c_70DD5;
+extern const uint8 c_70D55, c_70D87, c_70D8A;
 #if SW_VERSION == 430037
 extern const uint8 c_70C47;
 #endif
@@ -99,39 +99,35 @@ extern const uint8 c_70D5B, c_70D5C;
 #endif
 
 extern uint8 v_40A8D, v_40BFB, v_4020F, i_FB70, i_FB71;
-extern sint8 v_4020C;
-extern uint8 v_4007F, v_4042F, v_4047F, v_4086F;
+extern uint8 v_4007F;
 extern sint8 v_40216, v_40A93, v_40C01;
-extern uint8 v_4020E, v_40210, v_40211, v_40212, v_40213, v_40214, v_40215, v_40217, v_40218, v_40219, v_4021A, v_4021B;
+extern uint8 v_40210, v_40211, v_40212, v_40213, v_40214, v_40215, v_40217, v_40218, v_40219, v_4021A, v_4021B;
 extern uint16 v_40ACA, v_40ACC, v_40AC4, v_4095C, v_4095E, v_40956;
-extern uint16 v_40AB8, v_40C08, v_40C0A, v_40C0C, v_40C0E, v_40C10, v_40C12, v_40C14;
+extern uint16 v_40AB8, v_40C08, v_40C0E, v_40C10, v_40C12, v_40C14;
 extern uint16 v_4093C, v_4093E, v_40944, v_4094C, v_4094E, v_40950, v_40AAA, v_40AAC, v_40ABA, v_40ABC, v_40ABE;
 extern uint16 v_40952, v_40954, v_40960, v_40AC0, v_40AC2, v_40ACE, v_40AB2;
 extern uint8 v_41514, v_41538, v_41520, v_41544;
 extern sint16 v_4095A, v_40AC8;
 
-extern uint8 v_40ADD, v_40BFF, v_40AE2, v_40C00, v_40ADE, v_40AE0, v_40970, v_4096F, v_40A91, v_40974, v_40972, v_40A92;
+extern uint8 v_40ADD, v_40BFF, v_40AE2, v_40C00, v_40ADE, v_40970, v_4096F, v_40A91, v_40974, v_40A92;
 extern uint8 v_40A78, v_40A79, v_40A81, v_40BE6, v_40BE7, v_40BEF, v_40A82;
 extern uint8 v_40964, v_40965, v_40966, v_40967, v_40969, v_4096A, v_40971, v_40973, v_40975, v_40A8B, v_40A8C, v_40A8F;
 extern sint8 v_40A94;
 extern uint8 v_40AD2, v_40AD3, v_40AD4, v_40AD5, v_40AD7, v_40AD8, v_40ADF, v_40AE1, v_40AE3, v_40BF9, v_40BFA, v_40BFD;
 extern sint8 v_40C02;
-extern uint8 v_40A7B, v_40A7C, v_40A7D, v_40A7E, v_40BE9, v_40BEA, v_40BEB, v_40BEC, v_40C1B, v_414FF, v_41523;
+extern uint8 v_40A7B, v_40A7C, v_40A7D, v_40A7E, v_40BE9, v_40BEA, v_40BEB, v_40BEC;
 extern uint8 v_40953, v_40955, v_40AC1, v_40AC3;
 extern uint8 v_40A85[], v_40BF3[];
 extern uint32 v_4092C, v_40930, v_40A9A, v_40A9E, v_40938, v_40AA6, v_40C16;
 extern uint32 x_E61E, x_E622;
-extern uint16 x_E0E4, x_E328, x_E3FA;
+extern uint16 x_E0E4, x_E328;
 extern uint8 x_E329, x_E33B;
 
-extern bit b_FDB2_3, b_FD38_14;
-extern bit b_FD3A_3, b_FD3A_6, b_FD3A_7, b_FD3A_8, b_FD3A_9, b_FD3A_10;
+extern bit b_FD3A_6, b_FD3A_7, b_FD3A_8, b_FD3A_9, b_FD3A_10;
 extern bit b_FDA2_1, b_FDA2_4, b_FDA2_6, b_FDA2_7, b_FDA2_12;
 extern bit b_FDA4_1, b_FDA4_4, b_FDA4_6, b_FDA4_7, b_FDA4_12;
-extern bit P7_FFD0_0, P7_FFD0_1, PWMCON1_FF32_0, PWMCON1_FF32_1, PWMCON0_FF30_0, PWMCON0_FF30_1;
-extern uint8 eb_F162, eb_F168;
-extern volatile uint16 e_F162, e_F168, CCM4_FF22, CCM5_FF24, s_FE30, s_FE32;
-extern volatile uint16 CC6_FE62, CC8_FE68, T8_F052;
+extern volatile uint16 CCM4_FF22, CCM5_FF24, s_FE30, s_FE32;
+extern volatile uint16 CC6_FE62, CC8_FE68;
 extern volatile uint16 T3IC_FF62, T6IC_FF68;
 
 extern uint16 abs_s16_to_u16(sint16 x);

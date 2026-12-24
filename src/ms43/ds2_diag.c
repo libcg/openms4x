@@ -93,19 +93,9 @@ extern const struct t22 c_6D08E[];
 extern const uint16 c_6C494[56];
 extern const uint16 c_acr_diag_mtc_max; /* 430069: 0x700C0 */
 extern const uint16 c_acr_diag_mtc_min; /* 430069: 0x700C2 */
-extern const uint16 c_crk_dif_max_er;   /* 430069: 0x700E4 */
-extern const uint16 c_n_ti_ad_add_max;  /* 430069: 0x707C0 */
-extern const uint16 c_t_ena_dr_dmtl_max;
-extern const uint16 c_ti_ad_add_max; /* 430069: 0x7094A */
-extern const uint16 c_ti_ad_add_min; /* 430069: 0x7094C */
 extern const uint16 c_tps_sp_max;    /* 430069: 0x7099A */
-extern const uint8 c_6D60E[], c_6D7B0[], c_6D7C6[], c_6E596, c_6E597, c_6E598, c_6E599, c_6E59A, c_6FE80[7], c_6FEAA;
+extern const uint8 c_6E596, c_6E597, c_6E598, c_6E599, c_6E59A, c_6FE80[7], c_6FEAA;
 extern const uint8 c_6FEAB, c_6FEAC, c_6FEAD, c_6FEAE, c_6FEAF, c_6FEB0, c_6FEB1, c_6FEB2, c_6FEB3, fc_70010[];
-extern const uint8 t_cam_sp_as_ex;               /* 430069: 0x70092 */
-extern const uint8 c_abc_inc_imob;               /* 430069: 0x70A48 */
-extern const uint8 c_abc_inc_tout_imob;          /* 430069: 0x70A6E */
-extern const uint8 c_abc_max_imob;               /* 430069: 0x70A8F */
-extern const uint8 c_abc_max_tout_imob;          /* 430069: 0x70AB9 */
 extern const uint8 c_acr_diag_can_icl_max;       /* 430069: 0x70ACC */
 extern const uint8 c_acr_diag_cppwm_max;         /* 430069: 0x70ACD */
 extern const uint8 c_acr_diag_cppwm_min;         /* 430069: 0x70ACE */
@@ -143,44 +133,16 @@ extern const uint8 c_acr_diag_lshpwm_max;        /* 430069: 0x70AF1 */
 extern const uint8 c_acr_diag_lshpwm_min;        /* 430069: 0x70AF2 */
 extern const uint8 c_acr_diag_set_is_max;        /* 430069: 0x70AF4 */
 extern const uint8 c_acr_diag_set_is_min;        /* 430069: 0x70AF5 */
-extern const uint8 c_cam_ini_ex;                 /* 430069: 0x70B08 */
-extern const uint8 c_cam_ini_in;                 /* 430069: 0x70B09 */
-extern const uint8 c_conf_dmtl;                  /* 430069: 0x70B1C */
-extern const uint8 c_n_sp_add_max_sif;           /* 430069: 0x70C20 */
-extern const uint8 c_n_sp_add_min_sif;           /* 430069: 0x70C21 */
 extern const uint8 c_tco_cat_var;                /* 430069: 0x70CDA */
 extern const uint8 c_tco_min_n_sp_add_sif;       /* 430069: 0x70D05 */
-extern const uint8 c_tout_imob;                  /* 430069: 0x70D61 */
 extern const uint8 c_write_ad_ena;               /* 430069: 0x70DEF */
 extern const uint8 fc_EFFCC[];
-extern bit e_F164_6, P8_FFD4_2;
 extern huge_uint8 * i_huge_uint8_ptr_F906;
 extern struct fd9c i_FD9C;
-extern uint16 x_E092;
-extern uint16 x_E094;
-extern uint16 x_E0A2;
-extern uint16 n_engine; /* 430069: 0xE0E4 */
-extern uint16 x_E172;
-extern uint16 x_E174;
-extern uint16 x_E176;
-extern uint16 x_E178;
-extern uint16 x_E1D4;
 extern uint16 x_u16_arr_E20E[];
-extern uint16 fac_ron_ad; /* 430069: 0xE304 */
-extern uint16 x_u16_E378, x_E53E, iw_F906, i_u16_FD9C, CCM4_FF22, v_404E6, v_404E8, v_404EA, v_404EC, v_404EE;
-extern uint16 v_406B2, v_406B4, v_4075A, v_40766, v_40882, v_4088C, v_40894, v_40C0A, v_40C0C, v_40C6A;
-extern uint16 ti_ad_add_1; /* 430069: 0x40C7C */
-extern uint16 ti_ad_fac_1; /* 430069: 0x40C82 */
+extern uint16 iw_F906, i_u16_FD9C, CCM4_FF22;
 extern uint16 v_40CBE;
-extern uint16 ti_bank_1; /* 430069: 0x40DAA */
-extern uint16 v_40DD8;
-extern uint16 ti_ad_add_2; /* 430069: 0x40DEA */
-extern uint16 ti_ad_fac_2; /* 430069: 0x40DF0 */
 extern uint16 v_40E2C;
-extern uint16 v_40F58;
-extern uint16 v_40F5A;
-extern uint16 v_40F5C;
-extern uint16 v_40F5E, v_40F60, v_40F62, v_40F64;
 extern uint32 scratch_u32; /* 430069: 0xE378; name inferred */
 extern uint32 i_F906;
 extern uint8 x_u8_E092, x_u8_E094, x_u8_E0A2, x_u8_E0E4, x_u8_E0FE, x_u8_E110, x_u8_E11A, x_u8_E13A, x_u8_E14C;
@@ -188,8 +150,6 @@ extern uint8 x_u8_E15E, x_u8_E172, x_u8_E174, x_u8_E176, x_u8_E178, x_E2B8, x_u8
 extern uint8 x_u8_E32E, x_u8_E330, x_u8_arr_E600[], i_u8_arr_F6D1[64], ia_F6D5[], i_u8_F700, ib_F906, ib_F907;
 extern uint8 ib_F908;
 extern uint8 ib_F909;
-extern uint8 iga_cyl_1;           /* 430069: 0xFBAB */
-extern uint8 knk_ad_idx_1[0x180]; /* 430069: 0x40221 */
 extern uint8 v_40261[];
 extern uint8 v_402A1[];
 extern uint8 v_402E1[];
@@ -198,13 +158,13 @@ extern uint8 v_40361[];
 extern uint8 tia; /* 430069: 0x40432 */
 extern uint8 v_u8_404C8, v_u8_404E6, v_u8_404E8, v_u8_404EA, v_u8_404EC, v_u8_404EE, v_u8_40508, v_u8_40530;
 extern uint8 v_u8_406A0, v_u8_406A2, v_u8_406B2, v_u8_406B4, v_u8_40766, v_u8_40862, v_u8_40882, v_u8_40888;
-extern uint8 v_u8_4088C, v_u8_40894, v_40A85[6], v_40BF3[6], v_u8_40C0A, vb_40C0A, v_u8_40C0C, vb_40C0C, v_u8_40C6A;
+extern uint8 v_u8_4088C, v_u8_40894, v_40A85[6], v_40BF3[6], v_u8_40C0A, v_u8_40C0C, v_u8_40C6A;
 extern uint8 v_u8_40C72, v_u8_40C7C, v_u8_40C82, v_u8_40DAA, v_u8_40DC8, v_u8_40DCA, v_u8_40DD8, v_u8_40DE0;
 extern uint8 v_u8_40DEA, v_u8_40DF0, v_u8_40F36, v_u8_40F38, v_u8_40F58, v_u8_40F5A, v_u8_40F5C, v_u8_40F5E;
-extern uint8 v_u8_40F60, v_u8_40F62, v_u8_40F64, v_40F66, v_40F7E, v_40FA6, v_40FBE, v_41052[], v_41056[], v_41076[];
-extern uint8 v_4107A[], v_4109A[], v_4109E[], v_410BE[], v_410C2[], v_u8_410DA, v_u8_411C4, v_411E4[], v_u8_41AF4;
-extern uint8 v_u8_41AF6, v_u8_41AF8, v_u8_41AFA, v_4200B, v_u8_arr_4200B[], v_u8_4288A;
-extern volatile uint16 DPP0_FE00, v_40830;
+extern uint8 v_u8_40F60, v_u8_40F62, v_u8_40F64, v_40F66, v_40F7E, v_40FA6, v_40FBE;
+extern uint8 v_u8_410DA, v_u8_411C4, v_411E4[], v_u8_41AF4;
+extern uint8 v_u8_41AF6, v_u8_41AF8, v_u8_41AFA, v_4200B;
+extern volatile uint16 v_40830;
 
 /* Calls through far code pointers kept in flash. */
 extern void (*fc_00234)(void);
@@ -3347,7 +3307,6 @@ uint8 can_xef10_slot_read(uint8 n) /* 430069: 0x542EC */
 /* can_xef00_ctrl_init (037 f37_1D2BE): sets up the x_EF00 block (header words, five 0xFFFF words, 0x78 words from c_6C494)
  * and the can_xef00_tx_init parameters, then clears the first header byte */
 extern volatile uint16 x_EF00, x_EF04, x_EF06, x_EF08, x_EF0A, x_EF0C, x_EF0E;   /* header of the x_EF00 buffer, written as volatile */
-extern uint8 x_u8_EF00;
 /* Initialize the x_EF00 CAN controller header and message objects. */
 void can_xef00_ctrl_init(void) /* 430069: 0x5437C */
 {
@@ -3646,11 +3605,9 @@ void ds2_node_retry_step(void) /* 430069: 0x62BAC */
 }
 
 void ds2_can_buf_reset_cb(void) /* 430069: 0x62BC8 */ { can_v41bb8_buf_clear(); }
-extern bit b_FDF2_11, b_FDEE_11, b_FDF0_11;
+extern bit b_FDF2_11, b_FDEE_11;
 /* ds2_msg_service_poll (037 f37_57FD2; reached only through the function table at 0x6E556): message 0x28 through the message
    service, then its nine reply bytes into v_41B84..v_41B8C (the first one last), as ds2_status_bits_latch with b_FD6E_8 */
-extern uint8 v_41B74, v_u8_arr_41B74[], v_41B84, v_41B85, v_41B86, v_41B87, v_41B88, v_41B89, v_41B8A, v_41B8B,
-	v_41B8C;
 void ds2_msg_service_poll(void) /* 430069: 0x62BCE */
 {
     v_41B74 = 0x28;
@@ -3681,7 +3638,6 @@ void ds2_status_bits_latch(void) /* 430069: 0x62C36 */
    SWSRC_EXACT: stock compares 0,5,4,0x14,0x24,6,... (#5 before the shared {4,0x14,0x24} group).
    SWSHRGRP would emit 0,4,0x14,0x24,5,...; a global source-order rule breaks matched lam_ch_bank_reset_sel.
    Census over both images: SBLG at 1FB76/1FDD6 only (one family). */
-extern uint8 i_F7CD;
 extern void ds2_reply_v40172_3b(void), ds2_cmd_reset_ack(void);
 #pragma c166cc swsrc_exact on
 /* Top-level DS2 diagnostic command dispatcher (switches on command byte i_F7CD). */
@@ -3721,7 +3677,7 @@ void ds2_cmd_dispatch(void) /* 430069: 0x1FB76 */
 #pragma c166cc swsrc_exact off
 
 /* ds2_read_fault_memory (069 0x1FD16 / 037 0x24DB8): DS2 fault memory reply (requests 0x04, 0x14, 0x24). */
-extern uint8 i_F6CF, v_411DB[];
+extern uint8 v_411DB[];
 #pragma c166cc byteleaf on
 #pragma c166cc bytekeep on
 void ds2_read_fault_memory(void) /* 430069: 0x1FD16; name inferred */

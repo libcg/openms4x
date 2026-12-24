@@ -13,7 +13,6 @@
 #include "lookup404d0.h"
 #include "protos.h"
 
-extern huge_uint16 * const fc_00250;
 
 struct ecode { uint32 a; uint32 b; uint32 c; uint8 n; };
 
@@ -21,17 +20,15 @@ struct ecode { uint32 a; uint32 b; uint32 c; uint8 n; };
    bits known from a BSET/BCLR just before are folded by the compiler. */
 inline bit any4(bit a, bit b, bit c, bit d) { return a || b || c || d; }
 
-extern const uint16 c_t_max_ecu;
-extern const uint8 c_6D7B0[], c_6D7C6[], c_abc_inc_imob, c_abc_inc_tout_imob, c_abc_max_imob, c_abc_max_tout_imob, c_tout_imob;
 extern struct ecode i_F9C0;
-extern uint16 n_engine, xa_E2EA[1], xw_E2EE, xw_E378, xw_E37A, xw_E37C, xw_E37E, CCM4_FF22, CCM5_FF24, CCM7_FF28;
+extern uint16 xa_E2EA[1], xw_E2EE, xw_E378, xw_E37A, xw_E37C, xw_E37E, CCM4_FF22, CCM5_FF24, CCM7_FF28;
 extern uint32 scratch_u32, x_E37C;
 extern bit b_FD34_8;
 extern uint8 v_4007F;
-extern uint8 xb_E2D3, xb_E2D4, xb_E2D6, xb_E2E6, xb_E2E8, xb_E2EC, xb_E2ED, xb_E2EE, xb_E2EF, xb_E2F1, xb_E2F2;
-extern uint8 xb_E2F4, xb_E378, xb_E379, xb_E37A, xb_E37B, xb_E37D, xb_E37E, xb_E7DF, xb_E7E0, xb_E7E1, xb_E7E2;
-extern uint8 xb_E7E3, xb_E7E4, xb_E7E5, xb_E7E6, xb_E7E7, e_F160, e_F16C, e_F184, T4CON_FF44, T4IC_FF64;
-extern volatile uint16 xw_E2E8, xw_E2EC, xw_vol_u16_E378, T8_F052, e_vol_u16_F184, CC29_FE7A;
+extern uint8 xb_E2D3, xb_E2D4, xb_E2E6, xb_E2E8, xb_E2EC, xb_E2ED, xb_E2EE, xb_E2EF, xb_E2F1, xb_E2F2;
+extern uint8 xb_E378, xb_E379, xb_E37A, xb_E37B, xb_E37D, xb_E37E, xb_E7DF, xb_E7E0, xb_E7E1, xb_E7E2;
+extern uint8 xb_E7E3, xb_E7E4, xb_E7E5, xb_E7E6, xb_E7E7;
+extern volatile uint16 xw_E2E8, xw_E2EC, xw_vol_u16_E378, e_vol_u16_F184, CC29_FE7A;
 
 extern uint8 ee_read_block(uint16 a, uint16 n, uint8 poll);
 extern void flash_rom_call_4arg(huge_uint16 *dst, uint16 *src, uint16 n);

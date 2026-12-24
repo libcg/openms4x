@@ -8,7 +8,6 @@
 #include "protos.h"
 #include "calobj.h"
 
-extern const uint16 c_lam_max, c_lam_min;
 
 extern sint16 add_s16_sat(uint16 a, uint16 b);
 extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
@@ -37,13 +36,11 @@ void lam_clamp(uint16 *p) /* 430069: 0x5D086; name inferred */
    adaptation (ti_ad_fac_update) or the additive one (ti_ad_add_step) and limits the four lambda words by the result. */
 #define LA_B2   VSEL(0xB2, 0xAD)
 #define LA_C5   VSEL(0xC5, 0xBF)
-extern const uint16 c_70780, c_707C2, c_n_ti_ad_add_max;
-extern const uint8 c_tco_ti_ad_min, c_70D51, c_70BBD, c_70BBC, c_70BD8, c_70BD7, c_70D33, c_70D34, c_70D35;
-extern uint16 n_engine;
+extern const uint16 c_70780, c_707C2;
+extern const uint8 c_70D51, c_70BBD, c_70BBC, c_70BD8, c_70BD7, c_70D33, c_70D34, c_70D35;
 extern uint8 tia;
 extern uint16 ti_ad_fac_update(uint16 *p, uint16 a, uint8 k);
 extern uint16 ti_ad_add_step(uint16 *p, uint8 b);
-extern bit b_FDB0_10, b_FDB0_11, b_FDB0_13, b_FD3C_14, b_FD3C_15;
 
 /* Update and clamp additive/multiplicative lambda adaptation limits for bank p. */
 void lam_adapt_limits_update(uint16 *p) /* 430069: 0x5CA2E */
@@ -120,13 +117,11 @@ struct bk3a { uint8 b0, b1, cnt, st3, nxt, st, v6, b7; uint16 w8, wA, wC; };
 struct bp3a { const uint8 *p0, *p2, *p4; const uint16 *p6, *p8; const uint8 *pA; };
 extern struct bk3a v_40F66, v_40F7E, v_40FA6, v_40FBE;
 extern const struct bp3a c_6CC14[];
-extern bit b_FD42_3, b_FD42_4, b_FD42_5, opst_puc, b_FD3E_0, b_FD3E_1;
-extern uint8 y_40433, y_40402, y_403FD, y_40D0F, y_40E7D, y_403DB, v_4007F;
+extern bit b_FD3E_0, b_FD3E_1;
+extern uint8 v_4007F;
 struct bf3a { uint16 lo:10, b10:1, b11:1, hi:4; };
 extern struct bf3a s_40C6A, s_40DD8;
-extern uint16 w_40C6A, w_40DD8, w_40C20, w_40C22, w_40C24, w_40C26, x_E3E4, v_40C6E, v_40DDC, x_E0E4;
-extern const uint8 y_70CED, y_70CA0, y_70B70, y_70B36, y_70B35;
-extern const uint16 w_7093E, w_70940, w_70888;
+extern uint16 x_E0E4;
 extern uint8 lsh_duty_calc(void), lsh_duty_vb_scale(uint8 a);
 extern void lsh_pwm_duty_store(uint8 *p), lsh_pwm_slot_start(uint8 *p), lam_ch_cal_limit_load(uint16 n);
 extern uint32 sub_u32_sat(uint32 a, uint32 b);

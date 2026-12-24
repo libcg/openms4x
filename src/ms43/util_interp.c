@@ -7,8 +7,6 @@
 #include "globals.h"
 #include "protos.h"
 
-extern sint8 v_400E0;
-extern volatile uint16 i_FDA0;
 
 /* Scale (a + (v_400E0 << 7)) by n_32/maf_add_cor 2D map. */
 uint16 util_maf_corr_div_map(uint16 a) /* 430069: 0x20972 */

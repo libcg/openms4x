@@ -5,7 +5,6 @@
 #include "ms43.h"
 #include "globals.h"
 
-extern const uint8 c_70D91;
 extern void f_22264(void);
 
 /* Call f_22264 and set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_70D91. */

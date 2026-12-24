@@ -22,7 +22,6 @@ extern const sint16 c_isapwm_i_min;        /* 430069: 0x70E58 */
 extern const uint16 c_acr_diag_vs_fil_max; /* 430069: 0x700C4 */
 extern const uint16 c_isapwm_pste_add_max; /* 430069: 0x706E4 */
 extern const uint16 c_t_es_heat;           /* 430069: 0x708B4 */
-extern const uint8 c_6D60E[];
 extern const uint8 c_accin_dly_1;            /* 430069: 0x70AC8 */
 extern const uint8 c_accin_dly_1_lock_fl;    /* 430069: 0x70AC9 */
 extern const uint8 c_acr_diag_ivvt_n_max;    /* 430069: 0x70ADD */
@@ -33,23 +32,16 @@ extern const uint8 c_acr_diag_n_max;         /* 430069: 0x70AF3 */
 extern const uint8 c_crlc_ad_is;             /* 430069: 0x70B2D */
 extern const uint8 c_iga_pste_add_min;       /* 430069: 0x70BA4 */
 extern const uint8 c_isapwm_lgrd;            /* 430069: 0x70BAF */
-extern const uint8 c_tco_ad_max_is;          /* 430069: 0x70CD5 */
 extern const uint8 c_tco_n_sp_add_heat;      /* 430069: 0x70D0F */
 extern const uint8 c_tco_n_sp_add_heat_hys;  /* 430069: 0x70D10 */
 extern const uint8 c_tia_n_sp_add_heat;      /* 430069: 0x70D49 */
 extern const uint8 c_tia_n_sp_add_heat_hys;  /* 430069: 0x70D4A */
 extern const uint8 c_vs_max_accin;           /* 430069: 0x70DCE */
-extern bit e_F164_6;
-extern bit P8_FFD4_2;
 extern sint16 v_s16_40856, v_s16_40884;
-extern uint16 tps_av; /* 430069: 0xE15E */
 extern uint16 CCM4_FF22;
-extern uint16 v_40856;
-extern uint16 isapwm_cor_isa; /* 430069: 0x40862 */
 extern uint16 v_40884;
-extern uint16 v_40888;
-extern uint8 tia, v_u8_arr_40C6A[];
-extern uint8 v_u8_arr_40DD8[], v_40F66[], v_40F7E[], v_40FA6[], v_40FBE[];
+extern uint8 tia;
+extern uint8 v_40F66[], v_40F7E[], v_40FA6[], v_40FBE[];
 
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
@@ -427,7 +419,6 @@ void acr_test_dispatch(void) /* 430069: 0x1CB2E; name inferred */
    otherwise load x_E3AA from the second curve when flag_ac_delay_armed and flag_ac_clutch_on are set (else x_E3A8 = 0), clear
    flag_ac_delay_armed and, once x_E3CC is 0, ac_delay_curve_armed. ac_delay_curve_armed is tested and cleared twice in both programs. */
 extern bit b_FDC0_7;
-extern uint16 x_E3CA;
 /* Update A/C clutch engagement delay timers when idle conditions permit. */
 void idle_ac_clutch_delay_update(void) /* 430069: 0x1D1B0 */
 {

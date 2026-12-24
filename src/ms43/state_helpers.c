@@ -6,8 +6,7 @@
 #include "ms43.h"
 #include "globals.h"
 
-extern bit b_FDA8_1, b_FDA8_4, b_FDAC_5;
-extern uint16 v_40C6A, v_40CD4, v_40CD6, v_40CD8, v_40DD8, v_40E42, v_40E44, v_40E46, x_E0B2, x_E3C6;
+extern uint16 v_40CD4, v_40CD6, v_40CD8, v_40E42, v_40E44, v_40E46, x_E3C6;
 
 void cb_clear_x_e0b2(void) /* 430069: 0x11714 */ { x_E0B2 = 0; }
 void v40135_mask_clr(uint8 a) /* 430069: 0x20008 */ { v_40135 &= (uint8)~a; }

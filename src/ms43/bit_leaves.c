@@ -19,5 +19,4 @@ extern bit b_FD38_9;
 void cb_clr_fd38_9(void) /* 430069: 0x328BA */ { b_FD38_9 = 0; }
 #endif
 
-extern uint16 v_40DD8;
 void cb_set_v40dd8_b8(void) /* 430069: 0x3AF7E */ { v_40DD8 |= 0x0100; }

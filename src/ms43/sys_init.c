@@ -10,16 +10,10 @@
 #include "globals.h"
 #include "fltrep.h"
 
-extern bit b_FD28_13, b_FD34_9;
-extern uint8 i_FC19, i_FC1A, i_FC1B;
-extern uint8 tia, v_40180, v_403EA, v_403F3, v_403F4, v_40D0F, v_40E7D;
+extern bit b_FD34_9;
+extern uint8 tia;
 extern sint16 v_40900;
-extern uint16 v_40904, v_40906, v_40908, v_4090A, v_40C24, v_40C26;
 
-extern const uint8 c_6D7B0[], c_6D7C6[];
-extern const uint8 c_abc_inc_imob, c_abc_inc_tout_imob, c_abc_max_imob, c_abc_max_tout_imob;
-extern const uint8 c_abc_max_tco, c_tia_sub_tol, c_tout_imob, c_t_efp_prev;
-extern const uint8 c_70B1A, c_70B1B, c_70BFD, c_70C01;
 
 extern uint8 f_4276A(void);
 extern void f_50060(uint32 tab, uint16 x);
@@ -229,17 +223,11 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     b_FD34_9 = 1;
 }
 
-extern uint16 i_F8DC;
 
 struct t22w { uint8 b0; uint8 b1; uint16 *q2; uint16 *q4; uint16 *q6; uint16 *q8; uint8 pad[12]; };
 extern const struct t22w c_6D08E[];
-extern const uint8 c_70D91;
 extern const uint16 c_708A6;
-extern uint16 v_40508, v_4050A, v_40530, v_40532, w_4051C, w_4051E, w_40544, w_40546, w_4050C, w_4050E,
-	w_40510, w_40512, w_40514, w_40516, w_40518, w_4051A, w_40528, w_4052A, w_4052C, w_4052E, w_40534, w_40536,
-	w_40538, w_4053A, w_4053C, w_4053E, w_40540, w_40542, w_40550, w_40552, w_40554, w_40556, w_40558, w_4055A,
-	w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566, w_40568, w_4056A, w_40570, w_40572, w_40574, w_40576,
-	w_40578, w_4057A, w_4057C, w_4057E;
+extern uint16 v_40508, v_40530, w_4051C, w_4051E, w_40544, w_40546, w_40510, w_40512, w_40518, w_4051A, w_40528, w_4052A, w_4052C, w_4052E, w_40538, w_4053A, w_40540, w_40542, w_40550, w_40552, w_40554, w_40556, w_40558, w_4055A, w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566, w_40568, w_4056A, w_40570, w_40572, w_40574, w_40576, w_40578, w_4057A, w_4057C, w_4057E;
 extern uint8 y_4056C, y_4056E;
 extern void can_xef00_ctrl_init(void), asc0_uart_hw_init(void), f_1FA82(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void), f_22264(void);
 
@@ -291,8 +279,7 @@ void sys_state_afterrun_seed(void) /* 430069: 0x49678; name inferred */
 /* sys_state_crank_warmup (037 0x4EC62): clears ecu_diag_mode_flags bit 3, counts v_41FE8, runs the crank diagnosis and warm-up
    enrichment, then sets the base value x_E580 (430069: map over vb and tco; 430037: c37_7085C) with
    x_E582 = x_E580 * 20 (32 bits) and x_E586 = x_E580 >> 13. */
-extern uint16 x_E580, x_E586;
-extern uint32 x_u32_E582;
+extern uint16 x_E580;
 extern void crk_diag(void), warmup_enrich(void);
 #if SW_VERSION == 430037
 extern const uint16 c37_7085C;
@@ -401,9 +388,7 @@ void sys_state_hw_reinit(void) /* 430069: 0x49752; name inferred */
 /* sys_state_crank_reinit (037 0x4ECBE): sys_state_hw_reinit with the crank diagnosis (f_22264) before the last step. 430069 then, with
  * b_FD28_2 and b_FD7C_7, reloads the sync state: v_40159 = c_70CC2, v_40768 = c_t_es_sync_max, and while
  * v_40159 > 0 the sync-lock tooth count (i_FBE6, ecu_diag_mode_flags bit 6) as in crk_diag; v_40158 counts up and sticks at 0xFF. */
-extern bit b_FD7C_7;
-extern const uint8 c_70CC2, c_crk_vld_tooth_sync_lock;
-extern const uint16 c_t_es_sync_max;
+extern const uint8 c_70CC2;
 void sys_state_crank_reinit(void) /* 430069: 0x49770; name inferred */
 {
 	hw_cc_ch5_ch7_disable_b();
@@ -448,7 +433,6 @@ void sys_state_start_defaults(void) /* 430069: 0x497D2; name inferred */
 /* sys_state_afterrun_enter (037 0x4ED24): the fixed steps, x_E39E = mul_u16_sat(c_708D2, 100), (430069: v_401F1 = 1 when
    c_70CAE is 0, else x_E434 = c_70CAE), three more steps and warm_reinit, then xb_E2D6, xb_E2F4, v_40852,
    b_FD34_7 and b_FD34_6 cleared; 430069 then reloads the sync state as sys_state_crank_reinit does. */
-extern uint8 xb_E2D6, xb_E2F4;
 #if SW_VERSION == 430037
 extern uint16 f37_2DDA0(uint16 a, uint16 b);	/* mul_u16_sat_v37 */
 #else
@@ -497,7 +481,6 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
  * and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0), then x_EFC8, v_4070A, v_4070C; unless bit 0 of ecu_diag_mode_flags,
  * x_E3C4 = c_70C94, bit 0 of v_401AF likewise, and with b_FDBA_10 fault FLT_074 marked tested and confirmed.
  * 430069 also clears b_FD20_1, v_401F1 and x_E434 at the end. */
-extern uint16 x_EFC8, v_4070A, v_4070C;
 extern const uint8 c_70C94;
 extern void fmon_confirm(struct fmon *o, const struct t22w *t);
 void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
@@ -626,9 +609,9 @@ extern uint8 ee_store_all_records(uint8 mode);
 #if SW_VERSION == 430069
 extern void fmem_immo_codeword_program(void);
 #endif
-extern volatile uint16 T1_FE52, WDTCON_FFAE;
-extern uint16 fv_80000, i_F8E8;
-extern bit b_FD6C_7, b_FD6C_9, b_FD84_5, b_FDC8_5, b_FDCA_5;
+extern volatile uint16 WDTCON_FFAE;
+extern uint16 i_F8E8;
+extern bit b_FD6C_7, b_FD6C_9, b_FDC8_5, b_FDCA_5;
 extern volatile bit P6_FFCC_6, PSW_FF10_11;
 void sys_ee_fault_flags_update(void) /* 430069: 0x582DE; name inferred */
 {
@@ -739,11 +722,10 @@ void sys_io_diag_init(void) /* 430069: 0x5E772; name inferred */
    USR0 tests, the same flag and trace-ring code and the same watchdog division. 037 does not copy c_70B2B /
    c_70C2D / c_70C2C and does not call fmon_crank_flag_sync / ee_cal_cb5_latch. The ecu_diag_mode_flags test is a byte AND, spelled with the
    (uint8) cast as in diag_timers_floor_if_ok. */
-extern uint8 c_70D8F, c_70D90, c_70D8B, i_FBE0, c_70B2B, c_70C2D, c_70C2C;
+extern uint8 c_70D8F, c_70D90, c_70D8B, c_70B2B, c_70C2D, c_70C2C;
 extern uint16 x_E7F0, x_E7F2;
 extern volatile uint16 BUSCON4_FF1A, WDT_FEAE;
 extern volatile bit PSW_FF10_6, b_FD84_9;
-extern bit b_FD78_8, b_FD78_9, b_FDF0_11;
 extern void can_clear_phase_check(void), sys_chain_comm_init(void), f_5F4F2(void), sfr_t1_t8_start(void), f_5E516(void), f_5E272(void),
 	f_5F58C(void), sfr_ssc_irq_init(void), hw_cc16_stop_reload(void), sys_io_diag_init(void), hw_pec2_pec3_spi_init(void), f_5F746(void), hw_ram_mirror_zero_all(void),
 	f_53234(void), f_5E646(void), hw_digital_inputs_debounce(void), ee_startup_restore_all(void), sfr_cc30_p76_arm(uint16 n), sfr_cc22_p86_init(void), hw_p7_io_and_cc_init(void),

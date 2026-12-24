@@ -1,4 +1,5 @@
 #include "ms43.h"
+#include "globals.h"
 #include "generated/tables_c_data.h"
 
 /* Segment 5 (physical 0xD0000-0xDFFFF) is not in the default DPP set; DPP3 is unused by the program tables. */

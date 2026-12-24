@@ -25,7 +25,6 @@ extern const uint8 t_ti_as_5;      /* 430069: 0x700A8 */
 extern const uint8 t_soi_as;       /* 430069: 0x700A0 */
 extern const uint8 t_td_as;        /* 430069: 0x700A1 */
 extern const uint8 t_cam_sp_as_in; /* 430069: 0x70093 */
-extern const uint8 t_cam_sp_as_ex;
 extern const uint8 t_isapwm_erg_as;    /* 430069: 0x7009B */
 extern const uint8 t_lshpwm_as_up_1;   /* 430069: 0x7009E */
 extern const uint8 t_lshpwm_as_up_2;   /* 430069: 0x7009F */
@@ -82,10 +81,7 @@ extern const uint16 c_vls_cycnr_afl_ratio_mv_max; /* 430069: 0x70A08 */
 extern const uint16 c_vls_cycnr_afr_ratio_mv_max; /* 430069: 0x70A0A */
 extern const uint8 c_6D322[];
 extern const uint8 c_6D3FE[];
-extern const uint8 c_conf_dmtl;
 extern const uint8 c_fac_iga_ch_2_is; /* 430069: 0x70B6A */
-extern const uint8 c_ivvtpwm_adc_ex;
-extern const uint8 c_ivvtpwm_rtd_in;
 extern const uint8 c_vls_hys;          /* 430069: 0x70DAF */
 extern const uint8 c_vls_ini_max;      /* 430069: 0x70DB1 */
 extern const uint8 c_vls_ini_min;      /* 430069: 0x70DB2 */
@@ -95,7 +91,7 @@ extern const uint8 c_vs_max_ch_2;      /* 430069: 0x70DD4 */
 extern const uint8 c_vs_max_ch_2_intr; /* 430069: 0x70DD5 */
 extern struct ch v_ch_40C6A, v_ch_40DD8;
 extern struct ch * v_40C68;
-extern uint16 x_E38C, v_u16_4074E, v_4075A;
+extern uint16 x_E38C, v_u16_4074E;
 extern uint32 scratch_u32;
 extern uint8 v_u8_400E0, v_400EC, v_40A85[], v_40BF3[];
 extern volatile uint16 s_FE30, s_FE32;
@@ -145,7 +141,6 @@ void vanos_ti_as_timer_init(void) /* 430069: 0x1DC06 */
 
 /* vanos_vls_diag_dispatch (037 f37_1EFE6): with b_FDB0_2 set, runs vls_diag on the two channel bytes of v_40C68; otherwise resets
  * the diagnosis state */
-extern bit b_FDB0_2;
 void vanos_vls_diag_dispatch(void) /* 430069: 0x1E7CC */
 {
     if (b_FDB0_2) {

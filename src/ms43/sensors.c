@@ -38,13 +38,7 @@ extern const sint8 c_tam_min_tco_ex_plaus_diag; /* 430069: 0x70E39 */
 extern const sint8 c_tam_min_tia_plaus_diag;    /* 430069: 0x70E3A */
 extern const sint8 c_tco_ex_dif_diag;           /* 430069: 0x70E3D */
 extern const uint16 c_6CA84;
-extern const uint16 c_6CA86;
-extern const uint16 c_6CA88;
-extern const uint16 c_6CA8A;
-extern const uint16 c_6CA8C;
-extern const uint16 c_6CA8E;
 extern const uint16 c_amp_ref; /* 430069: 0x700CA */
-extern const uint16 c_crk_dif_max_er;
 extern const uint16 c_dew_wall;                     /* 430069: 0x70128; name inferred */
 extern const uint16 c_dly_er_rr;                    /* 430069: 0x7012E */
 extern const uint16 c_isapwm_maf_min_isa_diag;      /* 430069: 0x706DE */
@@ -56,7 +50,6 @@ extern const uint16 c_n_min_er;                     /* 430069: 0x707B4 */
 extern const uint16 c_t_es_dew_max;                 /* 430069: 0x708AA */
 extern const uint16 c_t_es_dew_min;                 /* 430069: 0x708AC */
 extern const uint16 c_t_es_dif_dew;                 /* 430069: 0x708AE */
-extern const uint16 c_t_es_sync_max;                /* 430069: 0x708BA */
 extern const uint16 c_t_es_tco_plaus_max;           /* 430069: 0x708BC */
 extern const uint16 c_t_load_is_cdn_tia_plaus;      /* 430069: 0x708C8 */
 extern const uint16 c_t_puc_tco_ex_plaus_diag;      /* 430069: 0x708F4 */
@@ -71,7 +64,7 @@ extern const uint16 id_maf_tab__v_maf[];            /* 430069: 0x70EC6 */
 extern const uint16 id_saf_tab__v_saf_1__v_saf_2[]; /* 430069: 0x710C6 */
 extern const uint32 c_t_dly_diag_tco_ex_plaus;      /* 430069: 0x70EA6 */
 extern const uint8 c_6C30E[], c_6CED2[], c_6D08E[], c_6D0A4[], c_6D0FC[], c_6D112[], c_6D128[], c_6D13E[], c_6D154[];
-extern const uint8 c_6D16A[], c_6D180[], c_6D364[], c_6DD30[], c_6E5D2[], c_6E5D3[], c_6E5D4[], c_6E5D5[], c_6E5D6[];
+extern const uint8 c_6D16A[], c_6D180[], c_6D364[], c_6DD30[], c_6E5D3[], c_6E5D4[], c_6E5D5[], c_6E5D6[];
 extern const uint8 c_abc_inc_crk;       /* 430069: 0x70A3F */
 extern const uint8 c_abc_inc_ect_mec;   /* 430069: 0x70A44 */
 extern const uint8 c_abc_inc_maf;       /* 430069: 0x70A50 */
@@ -81,17 +74,12 @@ extern const uint8 c_abc_inc_tia;       /* 430069: 0x70A65 */
 extern const uint8 c_abc_inc_tia_plaus; /* 430069: 0x70A66 */
 extern const uint8 c_abc_inc_toil;      /* 430069: 0x70A67 */
 extern const uint8 c_abc_max_crk;       /* 430069: 0x70A84 */
-extern const uint8 c_abc_max_ect_mec;
 extern const uint8 c_abc_max_maf;       /* 430069: 0x70A98 */
 extern const uint8 c_abc_max_spi;       /* 430069: 0x70AA9 */
-extern const uint8 c_abc_max_tco;       /* 430069: 0x70AAD */
 extern const uint8 c_abc_max_tco_ex;    /* 430069: 0x70AAE */
 extern const uint8 c_abc_max_tia;       /* 430069: 0x70AB0 */
 extern const uint8 c_abc_max_tia_plaus; /* 430069: 0x70AB1 */
 extern const uint8 c_abc_max_toil;      /* 430069: 0x70AB2 */
-extern const uint8 c_conf_cru_main_swi;
-extern const uint8 c_crk_vld_tooth;
-extern const uint8 c_crk_vld_tooth_sync_lock;  /* 430069: 0x70B2C */
 extern const uint8 c_ctr_is_cdn_tia_plaus;     /* 430069: 0x70B3C */
 extern const uint8 c_delta_tia;                /* 430069: 0x70B47 */
 extern const uint8 c_n_min_ect_plaus_diag;     /* 430069: 0x70C11 */
@@ -111,7 +99,6 @@ extern const uint8 c_tco_grd_max_diag;         /* 430069: 0x70CEB */
 extern const uint8 c_tco_max_diag;             /* 430069: 0x70CF0 */
 extern const uint8 c_tco_max_toil_diag;        /* 430069: 0x70CF4 */
 extern const uint8 c_tco_min_diag;             /* 430069: 0x70CFB */
-extern const uint8 c_tco_min_diagcps;
 extern const uint8 c_tco_min_ect;               /* 430069: 0x70CFD */
 extern const uint8 c_tco_min_is_cdn_tia_plaus;  /* 430069: 0x70D04 */
 extern const uint8 c_tco_st;                    /* 430069: 0x70D15 */
@@ -130,11 +117,8 @@ extern const uint8 c_tia_max_diag;              /* 430069: 0x70D43 */
 extern const uint8 c_tia_min_diag;              /* 430069: 0x70D45 */
 extern const uint8 c_tia_plaus_dif_err;         /* 430069: 0x70D4B */
 extern const uint8 c_tia_sub_bol;               /* 430069: 0x70D4E */
-extern const uint8 c_tia_sub_tol;               /* 430069: 0x70D4F */
 extern const uint8 c_tia_tco_diag;              /* 430069: 0x70D50 */
 extern const uint8 c_toil_grd_max_diag;         /* 430069: 0x70D53 */
-extern const uint8 c_toil_hys_max;              /* 430069: 0x70D56 */
-extern const uint8 c_toil_max;                  /* 430069: 0x70D57 */
 extern const uint8 c_toil_max_diag;             /* 430069: 0x70D58 */
 extern const uint8 c_toil_min_diag;             /* 430069: 0x70D5A */
 extern const uint8 c_toil_sub_diag;             /* 430069: 0x70D5D */
@@ -145,12 +129,12 @@ extern const uint8 c_vs_min_tia_plaus_diag;     /* 430069: 0x70DE8 */
 extern const uint8 lc_sync_lock_cam_activ;      /* 430069: 0x70E08 */
 extern bit ADCON_FFA0_7, ADCON_FFA0_8;
 extern sint32 x_s32_E378;
-extern sint8 v_s8_40101, v_s8_404C0;
+extern sint8 v_s8_404C0;
 extern struct s12b v_411E4[0xA2];
-extern uint16 n_engine, x_E2F8, x_E2FA, x_E300, maf_flow, eng_load, x_E51E, x_u16_arr_E51E[], x_E53E, x_u16_arr_E53E[];
-extern uint16 x_E54E[], amb_press, isapwm_cor_isa, fv_80000;
+extern uint16 x_E2F8, eng_load, x_E51E, x_u16_arr_E51E[], x_u16_arr_E53E[];
+extern uint16 x_E54E[], amb_press;
 extern uint8 v_403A2;
-extern volatile uint16 x_E57A, ADDAT2_F0A0, T1_FE52, ADDAT_FEA0, ADCIC_FF98, ADCON_FFA0;
+extern volatile uint16 x_E57A, ADDAT2_F0A0, ADDAT_FEA0;
 extern volatile uint8 tia;
 
 extern sint16 clamp_s16(uint16 a, uint16 b, uint16 c);
@@ -243,7 +227,6 @@ void sens_period_to_rpm_calc(void) /* 430069: 0x129F6 */
    the step flag is already set.  The input order and the extra fourth input of 430037 are as in teg_adc_convert. */
 extern bit b_FD12_4, b_FD12_5, b_FD12_6, b_FDC2_7, b_FDC2_8, b_FDC2_9;
 extern uint8 v_4009A, v_4009B, v_4009C;
-extern uint16 x_u16_E378;
 extern const uint16 c_709D8, c_709DA, c_70932;
 extern const uint8 c_70A64, c_70AAF, c_6DC28[], c_6DC3E[], c_6DC54[];
 #if SW_VERSION == 430037
@@ -322,7 +305,7 @@ void teg_adc_convert(void) /* 430069: 0x17012; name inferred */
    32-bit sum (saturated), and sets its bit once the sum reaches vl_40696 / vl_40692 (teg_dew_model puts the end energy in their high words). */
 extern uint32 add_u32_sat(uint32 a, uint32 b);
 extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
-extern uint16 v_405BA, v_405BE, x_E324;
+extern uint16 x_E324;
 extern uint32 vl_4068E, vl_40692, vl_40696, vl_4069A;
 /* Accumulate clamped sensor differential product into vl_4069A. */
 void sens_load_diff_accum(void) /* 430069: 0x1891E */
@@ -1289,13 +1272,13 @@ void maf_int_dly_puc_max_calc(void) /* 430069: 0x5AECA */
    i_FDAE/i_FDB0 and written back.  b_FDB0_14 (enable) needs none of the blocking bits set; then the state
    m_40D3A steps 0..5 on m_40D28 against m_40D3B, the counters m_40D3C/m_40D3D count n against m_40CBE limits,
    and once either reaches c_70A87 the faults are reported (fmon_fault_type = 1 or 2). */
-extern const uint8 c_70A87, c_70A40, c_70E04, c_obd_vb_min;
+extern const uint8 c_70A87, c_70A40, c_70E04;
 extern const uint16 c_7070E;
 extern const sint16 c_70E78, c_70E7A;
 #define FDEF_5AF3C(n)   (c_6D08E + 22 * (n))   /* fault n's 22-byte definition in c_6D08E */
-extern uint16 i_FDAE, i_FDB0;
+extern uint16 i_FDAE;
 extern uint8 f_51174(uint8 a, uint8 b);
-extern bit b_FD40_5, b_FDB0_13, b_FDB0_14, b_FDB4_12, b_FDB4_15, b_FDB6_0, b_FDB6_10, b_FDB6_6, b_FDB6_9;
+extern bit b_FDB6_0, b_FDB6_10;
 #pragma c166cc swtab 6CC00
 /* Run O2-sensor / heater diagnostic monitor across banks. */
 void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
@@ -1637,13 +1620,11 @@ void sens_cyl_byte_copy_dispatch(uint16 *p, uint16 max) /* 430069: 0x5E9C0 */
 
 #pragma c166cc swtab off
 
-extern const uint16 c_7090C;
-extern uint8 v_4047F;
 extern sint8 v_40101;
 /* teg_model_factors_calc (037 0x162C6): under the same condition as teg_model_update, the two factors it multiplies: v_40097 from the
    word curve c_6C2B2 over w_404C8, v_40098 from the byte curve c_6C2BA over c_tam_sub (when can_rx_slot1_valid or c_70B1B is
    set) or v_40101, either one offset by 0x80. */
-extern const uint8 c_6C2B2[], c_6C2BA[], c_70B1B;
+extern const uint8 c_6C2B2[], c_6C2BA[];
 extern const sint8 c_tam_sub;
 extern uint16 w_404C8;
 extern uint8 v_40097, v_40098;
@@ -1666,7 +1647,7 @@ extern const uint8 c_70B28, c_70B3A, c_70B38;
 extern const uint16 c_70E76, c_70108;
 extern const uint8 c_6C2C2[];
 extern const uint16 c_6C2CA[], c_6C2D2[];
-extern uint16 x_E13A, x_E140, x_E142, x_E144, x_E146, x_E148;
+extern uint16 x_E142, x_E144, x_E146, x_E148;
 #if SW_VERSION == 430037
 extern bit b37_FDBA_2;
 #endif

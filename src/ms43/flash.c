@@ -156,10 +156,9 @@ void flash_scan_erased_flags(uint8 *flags, uint32 base, uint16 n) /* 430069: 0x4
 void flash_tail_restore_call(void) /* 430069: 0x62ECC; name inferred */ { if (b_FD52_4) flash_tail_restore(); }
 
 extern fptr_t fc_00208;
-extern volatile uint16 s_FE1A;
 extern const uint8 c_70010[], c_70020[], c_70030[];
 extern const uint8 c_6FFCC[], c_6FFD8[], c_6FFE4[];
-extern bit b_FD52_2, b_FD52_3, b_FD06_2;
+extern bit b_FD06_2;
 extern void f_62FAE(void);
 void cal_flash_write(void);
 void flash_tail_save(void);

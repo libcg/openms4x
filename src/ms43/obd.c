@@ -31,8 +31,8 @@ extern const uint8 c_vls_lam_afl; /* 430069: 0x70DB3 */
 extern const uint8 c_vls_lam_afr; /* 430069: 0x70DB4 */
 extern struct rq v_rq_40588, v_rq_40596;
 extern struct s12b v_411E4[0xA2];
-extern uint16 n_engine, tps_av, maf_flow, v_40502[], ti_lam_1, ti_ad_fac_1, ti_lam_2, ti_ad_fac_2, v_4102E;
-extern uint8 x_E600, iga_cyl_1, v_4019A[6];
+extern uint16 v_40502[];
+extern uint8 v_4019A[6];
 
 /* PID_LOAD reply: 430069 passes a pre-scaled byte straight to the store (obd_pid_reply_u8); 430037 passes
  * the full 16-bit load to a scale-and-store entry (f37_14E26) that saturates before storing. */

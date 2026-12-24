@@ -7,7 +7,6 @@
 #include "globals.h"
 
 extern const uint8 c_70A9E, c_70A9F, c_70C37, c_70C9B, c_70C9C;
-extern const uint16 c_708BE, c_708CC;
 extern uint8 v_401F0;
 extern uint16 x_E3E6;
 

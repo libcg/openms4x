@@ -23,9 +23,7 @@ extern const uint8 c_tco_max_accin_hys; /* 430069: 0x70CEF */
 extern const uint8 c_tco_max_diag_sa;   /* 430069: 0x70CF1 */
 extern const uint8 c_tco_min_cat;       /* 430069: 0x70CF7 */
 extern const uint8 c_tco_min_fl;        /* 430069: 0x70CFE */
-extern const uint8 c_tco_ti_ad_min;
 extern const uint8 c_vs_min_fl; /* 430069: 0x70DE5 */
-extern uint16 fac_ron_ad, ti_ad_add_1, ti_ad_fac_1, ti_ad_add_2, ti_ad_fac_2;
 extern uint8 v_40009, v_4000A, v_4000B, v_4000C, tia;
 extern volatile bit b_FD0A_13, b_FD0A_14, b_FD0A_15, b_FD0C_0, b_FD0C_3;
 extern volatile uint8 v_4004E, v_40051;
@@ -236,7 +234,6 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
 /* lam_b0_adapt_sum_update: per bank k, v_40C58 / v_40C5A = m_40C80 + m_40C8A + m_40C82 (offset-0x8000 words, saturated); while tco
    is below c_70D26, m_40C80 and m_40C82 are first scaled by ti_ad_add_fac / ti_ad_fac_fac */
 extern uint16 v_40C58, v_40C5A;
-extern const uint8 c_70D26;
 extern sint16 add_s16_sat(uint16 a, uint16 b);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
 /* Update Bank 0 combined lambda adaptation sum v_40C58 when coolant temp >= c_70D26. */
@@ -260,7 +257,7 @@ void mon_l2_fd08_0_init(void) /* 430069: 0x51CD0 */ { b_FD08_0 = 0; v_40000 = 0;
 /* mon_l2_fd08_0_check: monitor step on the v_40000/v_40001 pair (complement-checked flag b_FD08_0 / b_FDFC_0), the shape of
    mon_l2_fd08_5_check: x_E010 must be the complement of x_E011; while x_E012 and x_E010 differ by more than c_7130E and either is
    below c_7130D, count with mon_l2_ctr_inc_check and latch b_FD08_0 when it fires; otherwise reset the pair with mon_l2_ctr_dec_check */
-extern uint8 x_E004, x_E010, x_E011, x_E012;
+extern uint8 x_E010, x_E011, x_E012;
 extern const uint8 c_7130E, c_7130D, c_712DD, c_712E7;
 void mon_l2_fd08_0_check(void) /* 430069: 0x51CDE */
 {
@@ -311,7 +308,6 @@ void mon_l2_fd08_123_init(void) /* 430069: 0x51D68 */
 /* mon_l2_fd08_123_check: monitor step for the complement-checked flags b_FD08_1..4 / b_FD80_2 (twins b_FDFC_1..5): a broken pair
    fails the copy check; then, by the request bits, each flag is set (or, in the last branch, cleared) together with its
    twin and read back. x_E007 marks entry (+0x4F) and exit (<<4) */
-extern uint8 x_E007;
 extern bit b_FD7E_13, b_FD7E_14;
 #define SET_CHK(b, f) { b = 1; f = 0; if (!b) COPY_CHECK_FAIL(); }
 void mon_l2_fd08_123_check(void) /* 430069: 0x51DA6 */
@@ -555,7 +551,7 @@ void mon_l2_fd08_9_init(void) /* 430069: 0x5250A */ { b_FD08_9 = 0; v_40017 = 0;
    v_40015 = v_40013 - v_406AD (saturated) against the threshold v_40016 from the map over mon_l2_rpm_cmp/v_406AD; above it
    count with mon_l2_ctr_inc_check and latch b_FD08_9 when it fires, otherwise reset the pair with mon_l2_ctr_dec_check; x_E007 marks entry
    (+13) and exit (>>2) */
-extern uint8 v_40015, v_40016, v_406AD;
+extern uint8 v_40015, v_40016;
 extern const uint8 c_712E4, c_712EE;
 void mon_l2_fd08_9_check(void) /* 430069: 0x52518 */
 {
@@ -698,9 +694,8 @@ extern void mon_l2_fault_env_check(void), mon_l2_fd08_0_check(void), mon_l2_tco_
 extern void f_52088(void), mon_l2_fd0a_10_check(void), mon_l2_fd08_5_check(void), vlim_l2_speed_monitor(void), f_52D08(void);
 extern void mon_l2_ign_tq_limit(void), mon_l2_load_limit_step(void), mon_l2_fd08_9_check(void), mon_l2_fd08_123_check(void);
 extern uint16 i_FDAE;
-extern uint8 v_40063, x_E003, x_E009, x_E00A;
+extern uint8 v_40063;
 extern bit b_FDC4_7;
-extern bit b_FDAE_3, b_FDAE_6, b_FDAE_7;
 extern bit b_FDDC_0, b_FDDC_1, b_FDDC_2, b_FDDC_3, b_FDDC_4, b_FDDC_6, b_FDDC_7;
 extern bit b_FDDC_8, b_FDDC_9, b_FDDC_10, b_FDDC_11, b_FDDC_12, b_FDDC_14, b_FDDC_15;
 
@@ -879,11 +874,9 @@ extern sint8 v_40101;
    hysteresis maps (v_401CA, v_401A8), the tia-based tco limit (b_FD4A_8), the module calls, the maf_kgh sums
    v_40FEC / v_40FEA (limited), the x_E360 count.  430069 only: fmon_flt012_cycle_diag, fmon_cat_warm_diag and the tail from lam_v401ba_map_update (the
    v_401B3 hold time restarted on an edge of opst_idle or flag_ac_clutch_on or vs dropping to 0). */
-extern const uint8 c_t_cycnr_is;   /* 430069: 0x70C83 */
 extern const uint8 c_70DE9, c_70D29, c_70C84;
-extern const uint16 c_7084C, c_70750, c_70752;
-extern uint8 v_401CA, v_401B1, v_40D0F, v_40E7D, v_401B2, v_401B3;
-extern uint16 v_40C24, v_40C26;
+extern const uint16 c_7084C;
+extern uint8 v_401B1, v_401B2, v_401B3;
 extern void vlim_gear_ratio_calc(void);
 extern uint8 tia_to_tco_scale(uint8 x);
 extern void f37_10000(void);
@@ -907,8 +900,7 @@ extern void fmon_flt161_diag(void);
 extern void sens_teg_diag_step(void);
 extern void fmon_flt012_cycle_diag(void);
 extern uint8 tab_dcurve_b_u8_idx(uint16 t, uint16 x);
-extern const uint8 c_conf_cru_main_swi;   /* 430069: 0x70B1B */
-extern bit b_FD20_15, b_FD2E_10, b_FD2E_9, b_FD4A_8;
+extern bit b_FD2E_10, b_FD2E_9;
 #define TB_f58740_1   VSEL(0x001D0385, 0x001D034B)   /* vs axis (y) of TB_f58740_2 */
 #define TB_f58740_2   VSEL(0x001D281E, 0x001D26CB)   /* -> v_401CA */
 #define TB_f58740_3   VSEL(0x46D4, 0x4544)           /* tco limit over tia + 0x80 */
@@ -1058,10 +1050,6 @@ void task_queue_lo_push_2c(void) /* 430069: 0x1FA50; name inferred */
 }
 
 static inline bit any4(bit a, bit b, bit c, bit d) { return a || b || c || d; }
-extern uint8 v_403FE, v_403FF, v_40400, v_40401;
-extern uint16 v_40F96, v_40F98, v_40F9A, v_40F9C, v_40F9E, v_40FA0, v_40FA2, v_40FA4, v_407EA;
-extern const uint8 c_70C91, c_70B1A;
-extern uint8 v_40180;
 extern uint8 rom_ident_fail_flag_get(void);
 
 extern const uint8 c_70C7A, c_70C7B, c_70C7C, c_70C14;
@@ -1133,9 +1121,8 @@ void task_queue_lo_push_21(void) /* 430069: 0x3179C; name inferred */
 }
 
 extern uint16 v_4074E[];
-extern uint8 fv_41CE8;
 extern const uint8 c_70BF6;
-extern bit b_FD84_4, b_FD70_4, b_FD6E_1;
+extern bit b_FD84_4, b_FD6E_1;
 extern void sfr_cc26_t7_arm(void), sfr_cc26_disable(void), fmon_cam_pulse_count(void);
 
 void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
@@ -1229,12 +1216,10 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
    v_4007F <= c_70C1C, clears bit 1 of v_401AF (flag_afterrun_req, and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0) and
    resets v_4047D, b_FD9A_14, the low six bits of i_FDAC, x_E422 and b_FDAC_6. Then the b_FD48_0/1 toggle with
    hysteresis 0x8C..0x92 on v_4007F, the b_FD44_1 path, the x_E2A2 count-down and the cfg_sa_diag_dis calls. */
-extern const uint8 c_70C09, c_70C1C, c_70B23, c_70B24;
-extern const sint8 c_70E2F;
-extern uint8 v_40425, v_401AA, v_410D6;
+extern const uint8 c_70C09, c_70B23, c_70B24;
+extern uint8 v_40425;
 extern uint16 i_FD98;
-extern sint16 x_E110;
-extern bit b_FD7C_3, b_FD7C_14, b_FD9A_3, b_FD9A_12, b_FD44_1, b_FDAC_6, flag_afterrun_out, flag_ds2_relay_ovr, opst_stop, opst_start, opst_part_load, opst_puc, flag_at_in_gear, cfg_sa_diag_dis;
+extern bit opst_start, opst_part_load, cfg_sa_diag_dis;
 extern void fmon_crank_req_latch(void), sched_init_step_gate(void), opstate_rpm_window_fsm(void), isa_speed_err_update(void), opstate_ac_load_fsm(void), opstate_mode_update(void),
 	load_model_airmass_calc(void), fuel_wall_film_trans_step(void), flt_env_box_update(uint8 *p), teg_model_update(void), sa_diag_flow_fsm(void);
 void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
@@ -1430,7 +1415,7 @@ void sched_set_relay_hold_bit(void) /* 430069: 0x580BE; name inferred */
 	}
 }
 
-extern bit b_FD28_13, b_FD6C_11, b_FD6C_12, b_FDCE_10, b_FDCE_14, b_FDCC_10, b_FDCC_14;
+extern bit b_FD6C_11, b_FD6C_12, b_FDCE_10, b_FDCE_14, b_FDCC_10, b_FDCC_14;
 extern void hw_digital_inputs_debounce(void), sched_task_supply_mon(void), fmon_ee_fault_debounce(void);
 
 void sched_o2_heater_pwm_task(void) /* 430069: 0x580DE; name inferred */
@@ -1647,7 +1632,6 @@ void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
    to 5 through the two traps 0x68 / 0x69.  The 430037 twin differs only in bit addresses. */
 extern uint16 x_E572, x_E570, x_E64C;
 extern const uint8 c_70D8B, c_70D8F, c_70D90;
-extern bit b_FD78_8, b_FD78_9, b_FD7A_3, b_FD7A_4, b_FD84_5;
 extern void f_49BEE(void), diag_timers_floor_if_ok(void), pedal_etc_predrive_diag(void), cb_i_fbd5_thresh_check_b(void), sys_state_crank_entry(void), sched_chain_5f3d2_5f3bc(void), hw_ign_dwell_schedule(void), hw_t3_timer_init(void), adc_pec7_scan_init(void), sys_state_vb_gate_check(void), f_5E646(void), sched_chain_5f3d2_5fdde(void), sys_state_afterrun_seed(void), sys_state_main_relay_on(void), sys_state_crank_warmup(void), cb_i_fbd5_thresh_check_full(void), sys_state_run_step(void), sys_state_hw_reinit(void), sys_state_crank_reinit(void), sys_state_start_defaults(void), sys_state_afterrun_clear(void), sys_state_afterrun_enter(void), cb_i_fbd5_thresh_check_a(void), sys_state_afterrun_exit(void), hw_shutdown_outputs_seq(void);
 #pragma c166cc swtab 6E4F2
 void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */

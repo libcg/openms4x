@@ -6,7 +6,6 @@
 #include "globals.h"
 #include "calapi.h"
 
-extern uint16 x_E3CA;
 extern const uint16 c_700BA;   /* 430069: 0x700BA */
 extern const uint8  c_70ACB;   /* 430069: 0x70ACB */
 

@@ -28,40 +28,23 @@ extern uint8 i_F74D[];             /* DS2 reply buffer as bytes (DS2_REPLY, ds2.
 
 /* fault entry stubs: record the arguments, then call through the far code pointer in flash */
 
-extern const uint16 c_iga_lgrd_ch;
-extern const uint16 c_t_cur_dly_r_down_ls_mes_max;
-extern const uint16 c_t_cur_dly_r_down_ls_mes_max_ma;
-extern const uint16 c_t_cur_dly_r_up_ls_mes_max;
-extern const uint16 c_t_cur_dly_r_up_ls_mes_max_max;
-extern const uint16 c_t_cur_off_down_ls;
-extern const uint16 c_t_cur_off_up_ls;
 extern const uint16 c_t_iga_amt;          /* 430069: 0x708BE */
 extern const uint16 c_t_max_ctr_amt_diag; /* 430069: 0x708CC */
-extern const uint16 c_t_min_ch_3_act_pl;
 extern const uint16 c_t_min_is_ch_3; /* 430069: 0x708EA */
-extern const uint8 c_6E5D2[], c_6FFB0, c_6FFBA, c_6FFBB, c_6FFBC, c_6FFBD, c_6FFBE, c_6FFBF, c_70008, c_70009;
+extern const uint8 c_6FFBA, c_6FFBB, c_6FFBC, c_6FFBD, c_6FFBE, c_6FFBF, c_70008, c_70009;
 extern const uint8 c_7000A;
 extern const uint8 c_7000B;
 extern const uint8 c_7000C;
 extern const uint8 c_7000D;
-extern const uint8 c_abc_max_pvs_h_r_1;
-extern const uint8 c_abc_max_pvs_h_r_2;
-extern const uint8 c_conf_dmtl;
-extern const uint8 c_nr_r_ls_diag_mes;
 extern const uint8 c_stop_max_fsd; /* 430069: 0x70C56 */
-extern const uint8 c_t_cur_dly_ls_down;
-extern const uint8 c_t_cur_dly_ls_up;
-extern const uint8 c_t_cur_on_down_ls;
-extern const uint8 c_t_cur_on_up_ls;
 extern const uint8 c_t_err_wheel; /* 430069: 0x70C95 */
 extern const uint8 c_t_scc_asr;   /* 430069: 0x70CBF */
 extern const uint8 c_tq_conv_can; /* 430069: 0x70D67 */
 extern const uint8 c_tam_sub;
-extern uint16 i_u16_F8DE, v_40C6A, v_40CC0, ti_bank_1, v_40DC8, v_40DCA, v_40DD8, v_40E2E, v_40F36, v_40F38, v_428C0[];
+extern uint16 i_u16_F8DE, v_40CC0, v_40E2E;
 extern uint16 * x_E35C;
-extern uint8 v_40101, tia, v_u8_arr_4102E[36], fv_41CEA, fv_41CE8;
-extern volatile uint16 i_vol_u16_FDAE, S0BG_FEB4, S0TIC_vol_u16_FF6C, S0RIC_vol_u16_FF6E, S0EIC_vol_u16_FF70;
-extern volatile uint16 S0CON_FFB0;
+extern uint8 v_40101, tia, v_u8_arr_4102E[36], fv_41CEA;
+extern volatile uint16 S0BG_FEB4, S0TIC_vol_u16_FF6C, S0RIC_vol_u16_FF6E, S0EIC_vol_u16_FF70;
 
 extern void flagrec_load(uint8 *p);
 extern uint16 tab_axis_x_u8(uint16 a, uint16 b, uint8 c);
@@ -269,11 +252,8 @@ void fmon_misfire_delay_init(void) /* 430069: 0x2BE88 */ { v_401CF = 0x1E; }
    (fmon_fault_type 1/2/4, v_401DD bit), its fault FLT_052 + cylinder reported, and FLT_059 reported with type 8
    when three or more of the six per-cylinder flags are set. */
 extern uint8 v_401DD;
-extern uint8 i_FBB1[];
 extern volatile uint8 maf_hi8;
-extern uint16 x_E4C0[];
 extern bit b_FD32_9;
-extern bit b_FDB8_10, b_FDB8_11;
 extern const uint8 c_70B40, c_70D01, c_70C04, c_70A58, c_70AA3, c_70A47, c_70A8E;
 extern const uint8 c_6D08E[];
 extern uint16 v_410E0[];
@@ -836,7 +816,6 @@ extern uint8 x_E33B;
 extern const uint8 c_70BC6, c_70BBA;
 extern const uint16 c_7079E;
 extern uint16 f_51BD0(uint16 a, uint16 b);
-extern bit b_FDB0_10, b_FDB0_11;
 
 void lam_lch_delta_check(struct lch *p) /* 430069: 0x5C38A */
 {
@@ -944,7 +923,6 @@ void xor_checksum_store(void) /* 430069: 0x1FCE8 */
     i_F74D[i] = x;
 }
 
-extern volatile uint16 s_FE1A;     /* ADDRSEL2 */
 
 /* ccp_bus_window_set (purpose inferred): set up the external bus window for the limit x: 0x00070000 sets ADDRSEL2 to 0x0406 and ccp_mta_addr to 0,
  * 0x000F0000 sets 0x0405 and 0xFFFE0000 (as ccp_bus_window_get reads them back); returns 1, or 0 for any other x. */
@@ -1047,9 +1025,7 @@ void fmon_flt161_diag(void) /* 430069: 0x561CC */
 /* can_rx_amt_timeout_reset (037 f37_1E56E, called at the same sites of can_rx_service_poll / f37_1D336): clear can_rx_gear_sel/v_400FB/can_rx_amt_state/v_40110
    and set b_FD1E_7 unless cfg_trans_auto with c_70E0E == 0, then clear flag_at_in_gear, v_400FC = 3, v_4011C = c_70D67.  430069
    skips the first part while cfg_trans_smg is set; 430037 has no such guard and stores in another order */
-extern bit b_FD1E_7;
-extern uint8 v_400FB, v_400FC, v_40110;
-extern const uint8 c_70E0E, c_70D67;
+extern const uint8 c_70D67;
 void can_rx_amt_timeout_reset(void) /* 430069: 0x5622C */
 {
 #if SW_VERSION == 430069

@@ -29,21 +29,11 @@ inline bit nzw(uint16 x) { return x != 0; }
 
 #define RST3 RST(v_40FC5, v_40FCC, v_40FCE, v_40FD0, v_40FD2, v_40FC6, v_40FD4, v_40F21, c_nr_r_ls_down_mes, v_40F30, v_40F38, v_40F1F)
 
-extern const uint8 c_6D9EC[];
-extern const uint8 c_6DA02[];
-extern const uint8 c_6DA5A[];
-extern const uint8 c_6DD9E[];
-extern const uint8 c_6DDB4[];
-extern const uint8 c_6DDCA[];
-extern const uint8 c_6DDE0[];
 extern const uint8 c_abc_inc_vdmtl; /* 430069: 0x70A77 */
-extern const uint8 c_abc_max_dmtl;
-extern const uint8 c_abc_max_ect_mec;  /* 430069: 0x70A8B */
 extern const uint8 c_abc_max_vdmtl;    /* 430069: 0x70AC2 */
 extern const uint8 c_nr_r_ls_down_mes; /* 430069: 0x70C32 */
 extern const uint8 c_nr_r_ls_up_mes;   /* 430069: 0x70C33 */
-extern uint16 x_E1E0, x_E20E, v_40DC8, v_40DCA, v_40F36, v_40F38;
-extern uint8 v_410D6, v_4288A[3];
+extern uint8 v_4288A[3];
 
 extern void fmon_report(uint8 *a, const uint8 *b);
 

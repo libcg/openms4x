@@ -25,7 +25,6 @@ inline bit nzw(uint16 x) { return x != 0; }
    bits known from a BSET/BCLR just before are folded by the compiler. */
 inline bit any4(bit a, bit b, bit c, bit d) { return a || b || c || d; }
 
-extern const uint16 c_km_ctr_sub;
 extern const uint16 c_km_ctr_supp_st;  /* 430069: 0x706EC */
 extern const uint16 c_n_max_lgrd_dec;  /* 430069: 0x707AC */
 extern const uint16 c_n_max_lgrd_diag; /* 430069: 0x707AE */
@@ -33,15 +32,12 @@ extern const uint16 c_vs_sp_cru_max;   /* 430069: 0x70A2C */
 extern const uint16 t_km_ctr_as;       /* 430069: 0x70EA4 */
 extern const uint8 c_abc_max_msw_tog;  /* 430069: 0x70A9C */
 extern const uint8 c_conf_bts;         /* 430069: 0x70B17 */
-extern const uint8 c_conf_cru_main_swi;
 extern const uint8 c_fac_vs_fil;            /* 430069: 0x70B91 */
 extern const uint8 c_n_max_etc_lih;         /* 430069: 0x70BFA */
 extern const uint8 c_n_max_hys_diag;        /* 430069: 0x70BFE */
 extern const uint8 c_n_max_hys_ti_cor_diag; /* 430069: 0x70C02 */
 extern const uint8 c_n_max_max_add;         /* 430069: 0x70C06 */
 extern const uint8 c_n_max_min_diag;        /* 430069: 0x70C07 */
-extern const uint8 c_toil_hys_max;
-extern const uint8 c_toil_max;
 extern const uint8 c_vs_max_add;             /* 430069: 0x70DCF */
 extern const uint8 c_vs_max_amt;             /* 430069: 0x70DD1 */
 extern const uint8 c_vs_max_at_1;            /* 430069: 0x70DD2 */
@@ -56,15 +52,7 @@ extern const uint8 c_t_cru_inh_mon;          /* 430069: 0x712FA */
 extern const uint8 c_t_max_ctr_amt_diag_mon; /* 430069: 0x712FB */
 extern const uint8 c_vs_min_cru_mon;         /* 430069: 0x71315 */
 extern bit b_FD0A_13, b_FD0A_14, b_FD0A_15, b_FD0C_0, b_FD0C_3;
-extern uint16 pvs_av; /* 430069: 0xE0FE */
-extern uint16 tps_av;
-extern uint16 x_u16_E378;
 extern uint16 i_FDAE;
-extern uint16 v_40F5C;
-extern uint16 v_40F5E;
-extern uint16 v_40F60;
-extern uint16 v_40F62;
-extern uint16 v_40F64;
 extern uint8 v_u8_arr_4004E[], v_u8_arr_40051[], v_40101;
 
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
@@ -304,10 +292,7 @@ void amt_ctr_mon(void) /* 430069: 0x525BE; name inferred */
    (+7) and exit (doubled). */
 extern uint8 f_518F6(uint8 a, uint8 b);
 extern volatile uint8 x_u8_EF01;
-extern uint8 i_FB55, i_FB5C, v_40119, v_4011B;
-extern volatile uint8 v_400AE;
-extern volatile uint16 ONES_FF1E;
-extern bit b_FD1E_12, b_FD0A_0, b_FD0A_4, b_FD0A_8, b_FD20_6, b_FD22_13;
+extern bit b_FD0A_8, b_FD22_13;
 extern const uint8 c_7130C, c_71301, c_712F0, c_712E0, c_712EA;
 #if SW_VERSION == 430069
 extern const uint16 c_712DA;
@@ -783,13 +768,12 @@ void km_ctr_supp_check(void) /* 430069: 0x5D66C; name inferred */
             g = c_vs_max_mt_1 < vs_lim_kph ? c_vs_max_mt_1 : vs_lim_kph;             \
     }
 #endif
-extern uint16 v_406B0, v_4082A, v_40828, v_40830, v_4115A, n_engine;
+extern uint16 v_4082A, v_40828, v_40830, v_4115A;
 extern sint16 v_4082C;
 extern uint32 vl_4082E;
-extern uint8 v_403EA, v_403F3, v_403F4, v_401AD, v_401AE, i_FB67, i_FB68, x_E319;
-extern const uint8 c_70BF8, c_70BFD, c_70BFF, c_70C01, c_70C0D, c_70B30;
+extern uint8 i_FB68;
+extern const uint8 c_70BF8, c_70BFF, c_70C0D, c_70B30;
 extern const uint16 c_706A2, c_707B2, c_707C4, c_707C6, c_70A28;
-extern bit b_FD16_15, b_FD18_0;
 extern sint16 f_51B8E(uint16 a, uint16 b);
 extern uint16 abs_s16_to_u16(uint16 a);
 extern void tab_axis_y_u16_idx(uint32 p, uint16 v);
@@ -952,34 +936,29 @@ extern uint8 mul_u16_shr8(uint16 a, uint16 b);
 extern sint16 mul_s16_shr5_sat(sint16 a, uint16 b);
 extern sint16 sub_s16_sat_lo(sint16 a, uint16 b);
 
-extern uint8 v_4007F, v_400BF, v_400C0, v_400C2, v_400C3, v_400C4, v_400FC;
+extern uint8 v_4007F, v_400BF, v_400C0, v_400C2, v_400C3, v_400C4;
 extern uint16 v_406BE, v_406C8, v_406CA, v_406CE, v_406D4;
 extern sint16 v_406C2, v_406C4;
-extern uint16 v_41006, x_E34C;
 extern volatile uint16 x_E378;
 extern const uint16 c_700AE, c_700B0, c_700B2, c_700B4, c_700B6, c_700B8;
-extern const uint16 c_7080C, c_70946, c_70A18, c_70A26;
+extern const uint16 c_7080C, c_70A18, c_70A26;
 extern const sint16 c_70A1E, c_70E98, c_70E9A, c_70E9C, c_70E9E;
 extern const uint8 c_70B4F, c_70B90, c_70CAD, c_70DC1, c_70DC2, c_70DC3, c_70DC4, c_70DC8, c_70DC9, c_70E1D;
 extern const sint8 c_70E23;
 extern bit b_FD18_7, b_FD18_8, b_FD18_9, b_FD18_11, b_FD18_13;
 
-extern uint8 i_FB52, i_FB53, i_FBEB, i_FBEC;
-extern uint16 i_FDB0;
-extern uint8 v_400C6, v_400C7, v_400C9, v_40100;
-extern uint16 v_406B2, v_406B4, v_406C0, v_406D0;
+extern uint8 i_FB52, i_FB53;
+extern uint8 v_400C6, v_400C7, v_400C9;
+extern uint16 v_406C0, v_406D0;
 extern const uint16 c_700AC, c_70808, c_7088E, c_70A2A;
 extern const sint16 c_70E94, c_70E96, c_70EA0, c_70EA2;
-extern const uint8 c_70A51, c_70A52, c_70A53, c_70A9A, c_70A9B, c_70B1B, c_70C1C, c_70C27;
+extern const uint8 c_70A51, c_70A52, c_70A53, c_70A9A, c_70A9B, c_70C27;
 extern const uint8 c_70C7D, c_70C7E, c_70CA4, c_70CAB, c_70CBC, c_70D8C, c_70DD1, c_70DD2, c_70DDA, c_70DDC;
 extern const uint16 c_6DB0A[], c_6DB20[], c_6DB36[];
 extern bit b_FD18_3, b_FD18_4;
 extern bit b_FD18_10;
-extern bit b_FD50_10, b_FD7E_4, b_FD7E_5;
-extern bit b_FDAE_3, b_FDAE_6, b_FDAE_10, b_FDAE_11, b_FDAE_12, b_FDAE_13, b_FDAE_14;
-extern bit b_FDB0_1, b_FDB0_2, b_FDB0_8, b_FDB0_10, b_FDB0_11, b_FDB0_12, b_FDB0_13, b_FDB0_14, b_FDB0_15;
-extern bit b_FDBC_1, b_FDC0_10, b_FDC0_11;
-extern bit b_FDC4_4, b_FDC4_5, b_FDC4_6;
+extern bit b_FD50_10;
+extern bit b_FDC0_10, b_FDC0_11;
 
 extern void fmon_report(struct fmon *rec, const uint16 *def);
 
@@ -987,7 +966,6 @@ extern void fmon_report(struct fmon *rec, const uint16 *def);
 #define FLT_123 VSEL(123, 117)
 #define FLT_124 VSEL(124, 118)
 
-extern const uint8 c_70C91;
 extern void vlim_cruise_pid_step(void);
 
 /* Cruise-control and road-speed-limiter diagnostic and mode state machine. */
@@ -1723,10 +1701,9 @@ extern const uint16 c_700C4, c_70926, c_70A1A, c_70A20;
 extern const uint8 c_70BD9, c_70C28, c_70DD3, c_70DD7, c_70DD9, c_70DE2;
 extern uint16 v_411C6, v_411D4;
 extern volatile uint16 v_411C4;
-extern uint8 v_40D25, v_40E93, x_E33B;
+extern uint8 x_E33B;
 extern uint32 x_u32_E378;
-extern bit b_FD42_11;
-extern bit b_FDAC_1, b_FDAC_2, b_FDAC_3, b_FDAC_4, b_FDAC_5, b_FDAC_6;
+extern bit b_FDAC_2, b_FDAC_3, b_FDAC_4;
 
 #pragma c166cc swtab 6D07E
 /* Compute filtered vehicle speed and odometer distance from wheel pulses. */

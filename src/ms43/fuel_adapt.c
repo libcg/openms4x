@@ -24,10 +24,7 @@ uint16 fuel_adapt_ratio_scale(uint16 *p);
 struct ch5a { uint16 w[0x0C]; uint16 w18; uint16 pad1a[VSEL(0x26, 0x24)]; uint16 w66; uint16 pad68[VSEL(0x32, 0x31)]; uint16 wCC; };
 
 extern const uint16 c_crlc_sum_ti_ad_fac; /* 430069: 0x70102 */
-extern const uint16 c_ti_ad_fac_max;
-extern const uint16 c_ti_ad_fac_min;
 extern const uint16 c_ti_ad_fac_mmv_dif; /* 430069: 0x70956 */
-extern uint16 n_engine;
 
 extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
