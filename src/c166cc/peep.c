@@ -735,10 +735,6 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
     int *dppw, nd = 0;
     lines_init(&LONG);
     lines_copy(&OUT, lines, n);
-    /* per-unit "nouclim": a forward cc_UC branch has the same limit as the others (UCLIM off) */
-    for (i = 0; i < n; i++) {
-        if (!strcmp(lines[i], "; RELAX nouclim")) uclim = 0;
-    }
     for (i = 0; i < n; i++) {
         char t[512], kind[8], op[64], lab[64];
         strip_copy(lines[i], t, sizeof t);

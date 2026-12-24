@@ -2223,7 +2223,6 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
     if (F.FNDIST && map_has(&g_fndist, g->fname))
         g->fn_far = strcmp(map_get(&g_fndist, g->fname), "far") == 0;
     g_out_raw(g, cc_strf("; %s", g->fname));
-    if (F.UCLIM && opt_true(g, "nouclim")) g_out_raw(g, "; RELAX nouclim");
     {
         OptVal isr = opt_get(g, "isr");
         if (F.ISRFRAME && isr.present && isr.is_str && isr.s && strcmp(isr.s, "off") != 0)
