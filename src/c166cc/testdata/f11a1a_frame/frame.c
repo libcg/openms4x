@@ -6,7 +6,6 @@ extern uint8 v_40064, v_40065, v_40074, v_40075;
 extern uint16 v_404FE;
 extern uint16 f_51BFE(uint16 a, uint16 b);
 
-#pragma c166cc wrbcmp on
 void f_11A1A(void)
 {
     uint16 cnt;
@@ -31,4 +30,3 @@ void f_11A1A(void)
     v_40075 = b;
     v_404FE = ramp;
 }
-#pragma c166cc wrbcmp off

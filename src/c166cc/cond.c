@@ -610,7 +610,7 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
         Var *lv = g_lookup(g, e->left->name);
         if (lv && lv->frame && lv->ty && lv->ty->size == 2) computed = 1;
     }
-    if ((F.WRBCMP && opt_true(g, "wrbcmp")) && size == 1 && !rc_set && nk(e->left, NK_Cast) && nk(e->left->expr, NK_ID) && nk(e->right, NK_ID)) {
+    if (F.WRBCMP && !strcmp(e->op, ">") && size == 1 && !rc_set && nk(e->left, NK_Cast) && nk(e->left->expr, NK_ID) && nk(e->right, NK_ID)) {
         Var *lv = g_lookup(g, e->left->expr->name);
         Var *rv = g_lookup(g, e->right->name);
         if (lv && !strcmp(lv->where, "reg") && lv->ty && lv->ty->size == 2 && lv->reg >= 8 &&

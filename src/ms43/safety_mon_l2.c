@@ -32,7 +32,6 @@ extern bit f_11F94(uint8 *p, uint16 pad, uint8 inc, uint8 lim);
 extern void dec_u8_sat(uint8 *p, uint16 pad);
 
 #pragma c166cc aliased i_FD88
-#pragma c166cc wrbcmp on
 /* Level-2 safety monitor torque/load plausibility check. */
 void mon_l2_torque_check(void) /* 430069: 0x11A1A */
 {
@@ -209,7 +208,6 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
                   + v_4006E + ((uint16)v_4006F << 8)) ^ i_FD88;
     }
 }
-#pragma c166cc wrbcmp off
 
 /* mon_l2_ign_tq_limit: the mirrored pair v_40013/v_40014 and v_404C2/v_404C4 (a mismatch sets mon_l2_fault_latch, clears mon_l2_fault_latch_inv);
    with b_FD0A_13 the byte from the maps over mon_l2_rpm_cmp/v_40059, less the mean of iga_cyl_1_u8_arr, its limit c_712F1 and
