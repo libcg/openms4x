@@ -138,8 +138,8 @@ mov [0xE37A], r11
 rets
 mov [-r0], r13
 mov [-r0], r12
-mov r4, [r0]
-mov r5, [r0+#0x0002]
+mov r4, r12
+mov r5, r13
 mov [-r0], r4
 mov [-r0], r5
 calls 0x0D:0x022A

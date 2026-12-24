@@ -1653,7 +1653,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 map_put(&g->vars, p->name, v);
                 strs_add(&g->homed, p->name);
                 home_add(g, r);
-                if (F.LHOMEREG && opt_true(g, "lhomereg") && nw == 2) home_add(g, r + 1);
+                if (F.LHOMEREG && nw == 2) home_add(g, r + 1);
             } else if (g->has_calls) {
                 v = var_new(p->name, pt, "reg");
                 v->has_reg = 1;
@@ -1798,7 +1798,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 map_put(&g->vars, p->name, v);
                 strs_add(&g->homed, p->name);
                 home_add(g, r);
-                if (F.LHOMEREG && opt_true(g, "lhomereg") && nw == 2) home_add(g, r + 1);
+                if (F.LHOMEREG && nw == 2) home_add(g, r + 1);
             } else if (g->has_calls && (g->real_calls || !F.INLCALL)) {
                 v = var_new(p->name, pt, "reg");
                 v->has_reg = 1; v->reg = r;

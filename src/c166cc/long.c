@@ -1006,7 +1006,7 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
             return lv_pair(v->reg, v->reg + 1, 0);
         if (strcmp(v->where, "home") == 0) {
             /* LHOMEREG: a homed long parameter whose two registers are unchanged is read from them (as R3.5 for words) */
-            if (((F.LHOMEREG && opt_true(g, "lhomereg")) || F.ADRPARAM) && !g->in_args && v->has_reg &&
+            if ((F.LHOMEREG || F.ADRPARAM) && g->loopdepth == 0 && !g->in_args && v->has_reg &&
                 home_has(g, v->reg) && home_has(g, v->reg + 1))
                 return lv_pair(v->reg, v->reg + 1, 0);
             p = g_lalloc(g, want);
@@ -1787,7 +1787,7 @@ void g_lassign(Gen *g, Var *v, Node *e) {
     if (F.LPCOPY && is_kind(x, "pair") && !x.owned && is_param_reg(x.lo) &&
         strcmp(v->where, "mem") == 0 && !v->has_page && !v->frame && nk(e, NK_ID) &&
         set_has(&g->params, e->name) &&
-        !(F.LHOMEREG && opt_true(g, "lhomereg") && g_lookup(g, e->name) && strcmp(g_lookup(g, e->name)->where, "home") == 0)) {
+        !(F.LHOMEREG && g_lookup(g, e->name) && strcmp(g_lookup(g, e->name)->where, "home") == 0)) {
         LVal q = g_lalloc(g, -1);
         g_emitf(g, "mov r%d, r%d", q.lo, x.lo);
         g_emitf(g, "mov r%d, r%d", q.hi, x.hi);
