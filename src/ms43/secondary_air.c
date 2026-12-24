@@ -67,9 +67,7 @@ void sa_diag_flow_fsm(void) /* 430069: 0x13876 */
         return;
     }
 
-#pragma c166cc cmpromxb
     b_FD10_12 = (x_E33B >= c_70BCC || v_4007F >= c_70BF7);
-#pragma c166cc cmpromxb off
 
     if (!b_FD10_11) {
         if (b_FD10_12) {

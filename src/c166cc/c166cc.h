@@ -330,7 +330,6 @@ struct Gen {
     int bcmpiram;      /* BCMPIRAM scoped pragma: a byte compared with internal-RAM memory is not held */
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
     int widprot;       /* WIDPROT scoped pragma: g_widen avoids registers holding a loaded word variable */
-    int cmpromxb;      /* CMPROMXB scoped pragma: CMPROMX also applies to XRAM byte compared with ROM */
     int noepi;         /* NOEPI scoped pragma: omit unreachable epilogue after trailing unconditional jump */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */

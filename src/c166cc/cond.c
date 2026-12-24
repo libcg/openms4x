@@ -1402,7 +1402,7 @@ char *g_cond_leaf(Gen *g, Node *e) {
                     (strcmp(c->name, "@vld") != 0 || rhs.val < 0x8000) &&
                     !(g->bcmpiram && size == 1 && rhs.val >= 0xF600 && rhs.val < 0xFE00)) {
                     cache_set_how(g, l.val, "st");
-                    if (F.CMPROMX && (size == 2 || (g->cmpromxb && size == 1)) && e->op &&
+                    if (F.CMPROMX && (size == 2 || (F.CMPROMXB && size == 1)) && e->op &&
                         (!strcmp(e->op, "<") || !strcmp(e->op, ">") || !strcmp(e->op, "<=") ||
                          !strcmp(e->op, ">=")) &&
                         !c->key_int) {

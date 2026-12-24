@@ -730,7 +730,7 @@ int g_protected(Gen *g, int r, int size) {
     if (F.LHIMARK && c && size == 2 && strcmp(c->kind, "const") == 0 && c->how_set && !strcmp(c->how, "lhi")) return 1;
     if (g->live_ready && opt_true(g, "liveness") && c && !c->key_int &&
         strcmp(c->kind, "var") == 0 && c->size == size && c->name[0] &&
-        map_has(&g->live_last, c->name) && !(g->cmpromxb && cmp_key_eq(g, r, c))) {
+        map_has(&g->live_last, c->name) && !(F.CMPROMXB && size == 1 && cmp_key_eq(g, r, c))) {
         /* SWLOOP scoped: inside '#pragma c166cc swloop off' ... 'swloop on' use the no-switch-loop map */
         if (g->swloop_scope && live_nosw_init)
             return map_int(&live_last_nosw, c->name, -1) > g->stmt_no;
