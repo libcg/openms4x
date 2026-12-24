@@ -1491,7 +1491,8 @@ LVal g_lpair(Gen *g, Node *e, int want) {
     if (is_kind(x, "imm")) {
         src_mov(g, x.imm, lo, sizeof lo);
         src_mov(g, x.imm >> 16, hi, sizeof hi);
-        if (F.FARK && !opt_true(g, "nofark") && (x.imm >> 16) >= 0x10 && (x.imm >> 16) <= 0xFF)
+        if (F.FARK && (x.imm >> 16) >= 0x10 && (x.imm >> 16) <= 0xFF &&
+            is_param_reg(p.lo) && !(g_etype(g, e) && ty_is_ptr(g_etype(g, e))))
             snprintf(lo, sizeof lo, "#0x%04X", x.imm & 0xFFFF);
         else if (F.FARK && F.FARK2 && !opt_true(g, "nofark2") && (x.imm >> 16) >= 0x01 && (x.imm >> 16) < 0x10 &&
                  is_param_reg(p.lo) && !g->lrvk) {

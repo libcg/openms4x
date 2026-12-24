@@ -2240,7 +2240,6 @@ void ldr_115_unlock(uint16 cmd);
 uint16 ldr_115_erase_ifx(volatile huge_uint16 *a);
 void ldr_115_ifx_cmd(sint16 cmd, uint16 seg);
 
-#pragma c166cc nofark on
 #pragma c166cc run E000
 /* routine 115: erase a flash sector (address mode in byte 3, address in bytes 4-6) */
 void ldr_flash_sector_erase(void) /* 430069: 0x0AA94; name inferred */
@@ -2400,7 +2399,6 @@ huge_uint8 *ldr_fl_area_addr(huge_uint16 *q);
 huge_uint8 *ldr_fl_addr(const uint8 *p, uint16 mode);
 uint16 ldr_fl_kind(huge_uint8 *a);
 
-#pragma c166cc nofark on
 #pragma c166cc run E000
 /* routine 117: copy the request's area (address mode in byte 3, address in bytes 4-6, length in bytes 7-8) to
  * ldr_fl_buf, erase the flash sector at 0x8000, then serve telegrams until the power goes */
@@ -2877,7 +2875,6 @@ struct ldr_fl_state ldr_fl = {          /* 430069: 0x0B4A8; name inferred */
 const uint16 ldr_fl_basis[8] = {        /* 430069: 0x0B4B2; name inferred */
     GEN_ldr_fl_basis
 };
-#pragma c166cc nofark off
 
 extern volatile uint16 SP_FE12;
 void ldr_ram_restore(void);

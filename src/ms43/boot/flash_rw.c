@@ -3,7 +3,6 @@
 #include "ms43.h"
 #include "boot.h"
 
-#pragma c166cc nofark on
 #pragma c166cc cachepref on
 
 extern uint32 flash_addr;               /* 430069: 0xF8DE; flash address of the job (name inferred) */

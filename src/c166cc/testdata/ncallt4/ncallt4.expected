@@ -1,7 +1,7 @@
 mov [-r0], r12
 mov [-r0], r8
 mov [-r0], r9
-mov r8, #0x0000
+mov r8, #0
 mov r9, #0x0020
 mov r12, r8
 mov r13, r9
