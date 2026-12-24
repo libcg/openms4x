@@ -73,7 +73,6 @@ extern void (*fc_00208)(void);
 extern uint8 add_u8_sat(uint16 v, uint16 n);
 extern uint8 sub_u8_sat(uint16 v, uint16 n);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
-extern uint8 add_u8_sat(uint16 a, uint16 b);
 extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
 void asr_scc_state_init(void) /* 430069: 0x11614 */
@@ -587,7 +586,6 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 #if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
 /* tco_v40450_diag_reset: tco_st_diag_reset with v_40450 in place of tco_st, and flt_tco_model_ok cleared first */
 extern uint8 v_40450;
-extern bit b_FD4A_11;
 void tco_v40450_diag_reset(void) /* 430069: 0x42722 */
 {
     flt_tco_model_ok = 0;
@@ -1118,8 +1116,8 @@ void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
 /* lam_v401ba_map_update: unless opst_stop, v_401BA = f_51A16 of the two lookups (map c_6C6E4 over v_4007F / x_E31E, curve c_6C6DC
    over v_404C8) */
 extern const uint8 c_6C6E4[], c_6C6DC[];
-extern uint8 v_4007F, v_401BA;
-extern uint16 x_E31E, v_404C8;
+extern uint8 v_4007F;
+extern uint16 v_404C8;
 extern uint8 tab_dmap_bw_u8(const uint8 *t, uint16 x, uint16 y), f_51A16(uint16 a, uint16 b);
 void lam_v401ba_map_update(void) /* 430069: 0x59348 */
 {

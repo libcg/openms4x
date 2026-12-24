@@ -42,7 +42,6 @@ extern const uint8 c_t_etc_predrive;    /* 430069: 0x70C96 */
 extern const uint8 c_t_is_pvs_err;      /* 430069: 0x70C9B */
 
 extern void flagrec_load(uint8 *o);
-extern void flagrec_load(uint8 *p);
 extern void fmon_report(struct fmon *o, const struct t22f *t);
 
 #if SW_VERSION == 430037
@@ -613,9 +612,7 @@ void thr_safety_fault_diag(void) /* 430069: 0x121FE; name inferred */
 extern const uint16 c_707D4, c_707D6, c_707E4, c_707E8;
 extern const uint8 c_70B3D, c_70B3E, c_70C1F, c_70DED, c_70E05;
 extern const uint8 c_6DAB2[];
-extern uint16 x_E10A;
-extern uint8 i_FB46, i_FB47;
-extern bit b_FD0E_8, b_FD0E_9, b_FD0E_10, b_FD0E_11, b_FDC0_6;
+extern bit b_FDC0_6;
 uint16 pedal_stuck_limit_diag(uint16 a, uint16 b) /* 430069: 0x12A84; name inferred */
 {
 	if (abs_s16_to_u16(b - x_E10A) <= c_707E4) {

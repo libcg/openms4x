@@ -110,15 +110,7 @@ extern const uint8 c_70B1A, c_70A3D, c_70A68, c_70A69, c_70A6A, c_70A6B, c_70A6F
     c_70C50, c_70C52, c_70C53, c_70C95, c_70CA9, c_70D22, c_70D28, c_70D52, c_70D63, c_70D68, c_70D88, c_70E0D,
     c_70E0F, c_70E10;
 
-extern bit b_FD0A_0, b_FD0A_4, b_FD0A_6, b_FD0A_7, b_FD0E_1, b_FD0E_2, b_FD16_14, b_FD16_15, b_FD18_0, b_FD18_1,
-    b_FD18_2, b_FD1A_2, b_FD1C_9, b_FD1C_11, b_FD1C_13, b_FD1C_15, b_FD1E_1, b_FD1E_2, b_FD1E_3, b_FD1E_4,
-    b_FD1E_7, b_FD1E_11, b_FD1E_12, b_FD1E_13, b_FD1E_14, b_FD1E_15, b_FD20_1, b_FD20_2, b_FD20_3, b_FD20_4,
-    b_FD20_5, b_FD20_6, b_FD20_7, cfg_trans_smg, b_FD20_12, b_FD20_13, b_FD20_14, b_FD20_15, b_FD22_0, b_FD22_1,
-    b_FD22_2, b_FD22_3, b_FD22_4, b_FD22_5, b_FD22_6, b_FD22_7, b_FD22_8, b_FD22_11, b_FD22_12, b_FD22_13,
-    b_FD22_14, b_FD22_15, b_FD24_0, b_FD24_1, b_FD24_2, b_FD26_8, b_FD26_10, b_FD26_11, b_FD28_0, b_FD2A_12,
-    opst_stop, b_FD2E_3, b_FD2E_4, flag_clutch_pressed, b_FD34_9, b_FD40_8, flt_maf_sensor, b_FD46_6, fmon_obd_cycle_en, b_FD4A_1,
-    b_FD54_14, flag_igk_on, b_FD8C_10, b_FD8C_11, cfg_trans_auto, b_FD9C_1, b_FD9C_2, flag_at_in_gear, fmon_fault_active, b_FDB2_1,
-    b_FDB2_5, b_FDBA_11, b_FDBA_12, b_FDBA_15, b_FDBC_0, b_FDBC_1, b_FDBC_2, b_FDC2_5, b_FDC4_14, b_FDFC_13;
+extern bit b_FD0A_0, b_FD0A_4, b_FD0A_6, b_FD0A_7, b_FD0E_1, b_FD16_15, b_FD18_0, b_FD1E_7, b_FD1E_11, b_FD1E_12, b_FD1E_13, b_FD1E_14, b_FD1E_15, b_FD20_3, b_FD20_4, b_FD20_5, b_FD20_6, cfg_trans_smg, b_FD20_13, b_FD20_14, b_FD20_15, b_FD22_2, b_FD22_3, b_FD22_4, b_FD22_5, b_FD22_6, b_FD22_7, b_FD22_8, b_FD22_11, b_FD22_13, b_FD24_1, b_FD24_2, opst_stop, flag_clutch_pressed, b_FD34_9, flt_maf_sensor, fmon_obd_cycle_en, flag_igk_on, cfg_trans_auto, flag_at_in_gear, fmon_fault_active, b_FDBA_11, b_FDBC_0, b_FDBC_1, b_FDBC_2;
 
 
 /* fault numbers of this function: 430037 numbers are 4 lower (fltrep.h records, faults.h neighbours) */

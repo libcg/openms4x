@@ -370,15 +370,13 @@ void mon_l2_init_mirrors(void) /* 430069: 0x5353A; name inferred */
    fault reports, reports faults 148..150, then checks every safety bit against its inverted marker in i_FDFE
    (mon_l2_fault_latch / mon_l2_fault_latch_inv on a mismatch), recomputes b_FD0C_3, b_FD0A_12..15, b_FD0C_0..2 with their markers, refreshes
    v_4007D and its inverted copy v_4007E, and ORs the fault-inhibit bytes into cyl_fuel_cut_mask. */
-extern uint8 v_40079, v_4007A, v_4007B, v_4007C, v_4007D, v_4007E, v_4002C, v_40030, v_4004D, v_40036, v_4002A,
-	mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_406AD, v_40013, v_40009, fcut_req_mon_l2_b, fcut_req_ign_coil, fcut_req_misfire_cat, fcut_req_ds2_acr,
-	fcut_req_tps_adapt, fcut_req_mon_l2_a, fcut_req_tq_limit, fcut_req_overrun, fcut_req_knock, vb_adc_raw, ecu_sys_state, x_E377, x_E0FF, x_E59D, x_E012, x_E010;
+extern uint8 v_40079, v_4007A, v_4007B, v_4007C, v_4007D, v_4007E, v_4004D, v_40036, mon_l2_rpm_cmp, v_40059, v_404F5, v_40057, v_40058, v_406AD, v_40013, v_40009, x_E59D, x_E012, x_E010;
 extern uint16 x_E14C;
 extern sint16 i_FDD4;
 extern const uint16 c_712D6, c_712D8;
 extern const uint8 c_712F7;
 extern const uint8 c_6DD46[], c_6DD5C[], c_6DD72[];
-extern bit b_FD0A_12, b_FD0A_13, b_FD0A_14, b_FD0A_15, b_FD0A_5, b_FD0A_6, b_FD0C_0, b_FD0C_1, b_FD0C_2, b_FD0C_3, b_FD16_5, b_FDC4_4, b_FDC4_5, b_FDC4_6;
+extern bit b_FD0A_12, b_FD0A_14, b_FD0A_15, b_FD0A_5, b_FD0A_6, b_FD0C_0, b_FD0C_1, b_FD0C_2, b_FD0C_3, b_FD16_5, b_FDC4_4, b_FDC4_5, b_FDC4_6;
 void mon_l2_fault_env_check(void) /* 430069: 0x535D8; name inferred */
 {
 	uint8 v;

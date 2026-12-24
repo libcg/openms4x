@@ -241,8 +241,7 @@ extern uint16 v_40508, v_4050A, v_40530, v_40532, w_4051C, w_4051E, w_40544, w_4
 	w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566, w_40568, w_4056A, w_40570, w_40572, w_40574, w_40576,
 	w_40578, w_4057A, w_4057C, w_4057E;
 extern uint8 y_4056C, y_4056E;
-extern void can_xef00_ctrl_init(void), ds2_flash_timer_start(void), asc0_uart_hw_init(void), f_1FA82(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void),
-	f_22264(void), hw_cc_ch5_ch7_disable_b(void), hw_relay_pin_clear(void), f_29B6A(void), task_ring_push_17(void), hw_cc_ch5_ch7_disable_a(void);
+extern void can_xef00_ctrl_init(void), asc0_uart_hw_init(void), f_1FA82(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void), f_22264(void);
 
 
 void sys_startup_module_init(void) /* 430069: 0x30000; name inferred */
@@ -297,8 +296,6 @@ extern uint32 x_u32_E582;
 extern void crk_diag(void), warmup_enrich(void);
 #if SW_VERSION == 430037
 extern const uint16 c37_7085C;
-#else
-extern bit b_FD28_2;
 #endif
 /* sys_state_run_step (037 f37_4EC24, called from the init sequence 069 0x61A20 / 037 0x56DC0; carved as l_496AC): start-up
    values: ECU time limit x100 into x_E39E, (069) the c_t_mtc_isa_off default, x_E3C4 from c_708A6, and clears. */
@@ -452,8 +449,6 @@ void sys_state_start_defaults(void) /* 430069: 0x497D2; name inferred */
    c_70CAE is 0, else x_E434 = c_70CAE), three more steps and warm_reinit, then xb_E2D6, xb_E2F4, v_40852,
    b_FD34_7 and b_FD34_6 cleared; 430069 then reloads the sync state as sys_state_crank_reinit does. */
 extern uint8 xb_E2D6, xb_E2F4;
-extern const uint16 c_708D2;
-extern void dmtl_evap_flags_reset(void);
 #if SW_VERSION == 430037
 extern uint16 f37_2DDA0(uint16 a, uint16 b);	/* mul_u16_sat_v37 */
 #else
@@ -502,7 +497,7 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
  * and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0), then x_EFC8, v_4070A, v_4070C; unless bit 0 of ecu_diag_mode_flags,
  * x_E3C4 = c_70C94, bit 0 of v_401AF likewise, and with b_FDBA_10 fault FLT_074 marked tested and confirmed.
  * 430069 also clears b_FD20_1, v_401F1 and x_E434 at the end. */
-extern uint16 x_EFC8, v_4070A, v_4070C, x_E39E;
+extern uint16 x_EFC8, v_4070A, v_4070C;
 extern const uint8 c_70C94;
 extern void fmon_confirm(struct fmon *o, const struct t22w *t);
 void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
@@ -632,7 +627,7 @@ extern uint8 ee_store_all_records(uint8 mode);
 extern void fmem_immo_codeword_program(void);
 #endif
 extern volatile uint16 T1_FE52, WDTCON_FFAE;
-extern uint16 fv_80000, x_E39E, i_F8E8;
+extern uint16 fv_80000, i_F8E8;
 extern bit b_FD6C_7, b_FD6C_9, b_FD84_5, b_FDC8_5, b_FDCA_5;
 extern volatile bit P6_FFCC_6, PSW_FF10_11;
 void sys_ee_fault_flags_update(void) /* 430069: 0x582DE; name inferred */

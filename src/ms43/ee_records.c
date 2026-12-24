@@ -158,8 +158,6 @@ extern uint16 tab_dmap_bw_u16(uint16 t, uint16 x, uint16 y);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
 extern sint16 f_51B8E(uint16 a, uint16 b), add_s16_sat(uint16 a, uint16 b), clamp_s16(uint16 x, uint16 lo, uint16 hi);
 extern uint16 sub_u16_sat(uint16 a, uint16 b), f_51962(uint16 a, uint16 b);
-extern void tab_axis_x_u16(uint32 p, uint16 v);
-extern uint16 tab_curve_u16(uint32 p);
 
 /* Compute air-mass/load limit terms x_E05A, x_E05C, and x_E06E. */
 void ee_load_limit_calc(void) /* 430069: 0x10F24 */
@@ -316,7 +314,6 @@ void ee_tco_st_curve_init(void) /* 430069: 0x114B2 */
 }
 
 /* ee_load_tco_term_calc (037 f37_115BE): x_E0B0, the coolant-temperature term of the load-limit sum in ee_load_limit_calc (carved) */
-extern uint16 x_E0B0;
 
 void ee_load_tco_term_calc(void) /* 430069: 0x116FE */
 {
@@ -823,8 +820,6 @@ extern bit b_FDB2_3;
 extern bit b_FDB4_15;
 extern bit b_FDB6_0, b_FDB6_9, b_FDB6_10;
 extern bit b_FDBC_14, b_FDBC_15;
-extern uint8 tab_curve_u8(uint32 p);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint16 mul_u16_shr6_sat(uint16 a, uint16 b);
 extern uint16 clamp_u16(uint16 x, uint16 lo, uint16 hi);
 
@@ -1315,7 +1310,7 @@ void ee_store_rec_v40164(void) /* 430069: 0x245A8 */
 #if SW_VERSION == 430069
 /* ee_cal_cb5_latch (430069 only): copy calibration byte c_70CB5 to v_40171 and latch vb_adc_raw/igk_adc_raw unless x_E7E9 == 4 */
 extern const uint8 c_70CB5;
-extern uint8 v_40171, x_E7DD, x_E7DE, igk_adc_raw;
+extern uint8 v_40171, x_E7DD, x_E7DE;
 #pragma c166cc bytekeep on
 void ee_cal_cb5_latch(void) /* 430069: 0x245EC */
 {
@@ -2345,7 +2340,7 @@ void ee_load_coding_block(void) /* 430069: 0x48F84; name inferred */
    temp_sub_ecf_ini map like ecf_afterrun, keeping km_ctr_ee_flags when tco and v_40434 are both near their references.
    069 only: the flag_idle_heat_req part is skipped when c_conf_cru_main_swi is set, and its branches are laid out the other way. */
 extern bit b_FD1C_14;
-extern uint8 v_401EB, v_4011D, v_40107, v_4010A;
+extern uint8 v_4011D, v_40107, v_4010A;
 extern sint8 v_40101;
 extern const uint8 c_conf_cru_main_swi, c_70CD2, c_70CEC, c_70D54;
 extern const sint8 c_70E3B;

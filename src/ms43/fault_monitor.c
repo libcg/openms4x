@@ -1212,7 +1212,7 @@ void fmon_crank_cam_sync_diag(void) /* 430069: 0x24758; name inferred */
  * b_FD7C_5; with it, i_FBDF outside 0x0E..0x1A (b_FD7C_6) or 0x4A..0x56 counts v_41FFC / v_41FFA up with error
  * type 8. Any error sets b_FD3A_3. Reported with the counting debounce c_70A3C/c_70A81 into b_FDB2_3. */
 extern volatile uint8 i_FBDF;    /* also used by isr_bank_F698.s; each compare rereads it */
-extern bit b_FD3A_3, b_FD7C_2, b_FD7C_6, b_FDB2_3;
+extern bit b_FD7C_6, b_FDB2_3;
 extern const uint8 c_70A3C, c_70A81, c_6D0D0[];
 void fmon_cam_sensor_diag(void) /* 430069: 0x24912; name inferred */
 {
@@ -1239,7 +1239,7 @@ void fmon_cam_sensor_diag(void) /* 430069: 0x24912; name inferred */
 	FLT_REPORT4(FLT_003, c_6D0D0, c_70A3C, c_70A81, b_FDB2_3)
 }
 
-extern uint8 v_401CE, v_4007F, i_FBB1[];
+extern uint8 v_401CE, i_FBB1[];
 extern volatile uint8 x_E33B;   /* volatile: written outside the task (fmon_load_cond_fsm_diag does not keep its loads) */
 extern uint16 x_E2B8[], x_E4C0[];
 extern bit b_FDB8_10, b_FDB8_11;
@@ -1526,15 +1526,13 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
  * Status bits live in i_vol_u16_FDAE (saved in m_40D4C); faults FLT_127..FLT_132. */
 extern volatile uint16 i_vol_u16_FDAE;
 extern volatile uint8 x_E14B;   /* reread for each compare */
-extern uint16 x_E324;
-extern bit b_FD42_12, b_FDB2_3;
+extern bit b_FD42_12;
 extern bit b_FDBC_14, b_FDB6_0, b_FDBC_15;
 extern bit b_FDB6_10, b_FDAE_3, b_FDAE_7;
-extern const uint8 c_70D2E, c_70C38, c_70DA8, c_70A7A, c_70AC5, c_70DA2, c_70A7B, c_70AC6, c_70DA1, c_70DB0;
+extern const uint8 c_70D2E, c_70DA8, c_70A7A, c_70AC5, c_70DA2, c_70A7B, c_70AC6, c_70DA1, c_70DB0;
 extern const uint8 c_70B8E, c_70B8F, c_70C71, c_70DA0;
 extern const uint16 c_70750, c_70752, c_70762, c_7075E;
 extern const uint8 c_6DBA4[], c_6DBBA[], c_6DB78[], c_6DB8E[], c_6DBD0[], c_6DBE6[];
-extern uint8 sub_u8_sat(uint8 a, uint8 b);
 extern uint8 mul_u16_shr8(uint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
 /* 430037 has no vb_adc_raw > c_70C38 test */
@@ -1666,7 +1664,7 @@ extern uint8 x_E307, v_403A2[6], v_403D8;
 extern uint16 x_E304, i_FE36;
 extern const uint8 c_70C29, c_70C2A, c_70C2B, c_70BA1, c_70BA0, c_70BA2, c_7011E, c_7011C, c_70C15, c_70A4D, c_70A94;
 extern const uint16 c_7068E, c_70120;
-extern bit b_FDB8_12, b_FDB8_13, b_FD3A_11, b_FD3A_12, b_FD9E_11, b_FD9E_2, b_FD7C_2;
+extern bit b_FDB8_12, b_FDB8_13, b_FD3A_11, b_FD3A_12, b_FD9E_11, b_FD9E_2;
 #define FLT_060     VSEL(60, 56)
 #define FLT_061     VSEL(61, 57)
 #define TB_f369DA_0   VSEL(0x001D0477, 0x001D0438)   /* n_32 axis */
@@ -1781,8 +1779,7 @@ void fmon_crank_flag_sync(void) /* 430069: 0x223E6; name inferred */
     flt_crank_sensor = fmon_fault_active;
 }
 
-extern uint8 v_4015A;
-extern bit b_FD7C_2, P2_FFC0_14;
+extern bit P2_FFC0_14;
 
 /* fmon_cam_pulse_count (037 0x229A6): Two event counters gated on b_FD7C_0 and
    the cam_pulse_diag_cnt state, then state-change codes pushed into the task_q_hi_buf queue. */
@@ -1861,14 +1858,13 @@ void fmon_cam_sensor_step(void) /* 430069: 0x22522; name inferred */
    ratio v_40FE8 = div_frac_u16_sat(x_E33B, x_E334) outside (c_7068A, c_70688) counts in v_4040A; every pass counts
    in v_40409.  After c_70C63 passes the fault is reported (error type 1 when v_4040A reached c_70C62; in 430037 only
    with flt_o2_up_b1_stuck or flt_o2_up_b2_stuck) and both counters restart.  Reporting off clears both counters. */
-extern bit b_FDB2_3;
 #if SW_VERSION == 430037
-extern bit b_FD94_7, b37_FD48_5, b_FDB2_0, b_FDB2_15, b_FDB4_0;
+extern bit b_FD94_7, b37_FD48_5;
 extern uint16 v37_40BEC, v37_40D4A;
 #else
-extern bit b_FD42_6, b_FDB6_0, b_FDB6_10;
+extern bit b_FDB6_0, b_FDB6_10;
 #endif
-extern uint8 v_4007F, v_4040A, v_40409;
+extern uint8 v_4040A, v_40409;
 extern uint16 x_E334, v_40FE8;
 extern const uint8 c_70BFC, c_70C13, c_70BCE, c_70BD2, c_70C63, c_70C62;
 extern const uint16 c_7068A, c_70688;
@@ -1988,14 +1984,13 @@ run:
 #endif
 
 /* fmon_seed_cnt_414ff, fmon_seed_cnt_41523: leaf callbacks that copy half of the calibration byte c_70A93 into v_414FF / v_41523 */
-extern const uint8 c_70A93;
 extern uint8 v_414FF, v_41523;
 void fmon_seed_cnt_414ff(void) /* 430069: 0x34C74; name inferred */ { v_414FF = c_70A93 >> 1; }
 void fmon_seed_cnt_41523(void) /* 430069: 0x34C80; name inferred */ { v_41523 = c_70A93 >> 1; }
 
 #if SW_VERSION == 430069   /* 430069 only, no 430037 code with the same instruction sequence */
 /* fmon_crank_req_latch: on the b_FD7A_6 request, set b_FD28_3 and b_FD28_4 (and b_FD28_5 when b_FD28_2 is set); the request is always cleared */
-extern bit b_FD7A_6, b_FD28_2, b_FD28_3, b_FD28_4, b_FD28_5;
+extern bit b_FD7A_6, b_FD28_3, b_FD28_4;
 void fmon_crank_req_latch(void) /* 430069: 0x2460E; name inferred */
 {
     if (b_FD7A_6) {

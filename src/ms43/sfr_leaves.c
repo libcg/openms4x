@@ -72,7 +72,7 @@ void sfr_cc7_irq_enable(void) /* 430069: 0x61212, 430037: 0x56238 */
 
 extern bit e_F1D2_6, DP7_FFD2_6;
 extern uint8 i_FBEE, i_FBED;
-extern volatile uint16 CC30IC_F18C, CCM7_FF28;
+extern volatile uint16 CCM7_FF28;
 
 /* sfr_cc30_p76_arm (037 f37_54CAA): configure P7.6 input, arm i_FBEE/i_FBED, enable CC30IC and CCM7 ch2 */
 void sfr_cc30_p76_arm(uint16 n) /* 430069: 0x5F6EC */
@@ -128,7 +128,6 @@ void sfr_cc22_p86_init(void) /* 430069: 0x5F934, 430037: 0x558CC */
 }
 
 extern volatile uint16 SSCRIC_FF74, SSCEIC_FF76;   /* SSC receive / error interrupt control */
-extern volatile uint16 CC28IC_F178;                /* see above; also the CC28 interrupt of sfr_cc28_p74_reset */
 extern volatile uint16 x_E636, x_E634;
 extern bit DP7_FFD2_4, P7_FFD0_4, b_FD7E_4, b_FD7E_5, b_FD7E_6, b_FD7E_7;
 extern uint8 i_FBEB, i_FBEC;

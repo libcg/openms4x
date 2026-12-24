@@ -138,14 +138,7 @@ extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
 #endif
 
 #if SW_VERSION == 430037
-extern bit b37_FD62_14;
-#endif
-
-#if SW_VERSION == 430037
-extern uint8 v37_4045B;
 extern const uint8 c37_70D00, c37_70D01;
-#else
-extern uint16 v_41B6C;
 #endif
 
 /* Snapshot lam_mv_dif_cp high byte into v_40130 and x_E3C8 into v_4073E. */

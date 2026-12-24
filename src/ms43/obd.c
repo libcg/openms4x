@@ -148,7 +148,6 @@ void obd_pid_reply_speed(uint8 a) /* 430069: 0x150A4 */
 /* PID reply encoders next to obd_pid_reply_u8: each stores one reply data byte (obd_tx_d0) and the reply length (7). */
 
 #if SW_VERSION == 430037
-extern bit b_FDC4_12;
 void obd_pid_reply_air_stat(void) /* 430069: 0x15112; 430037: 0x14F24 */
 {
     if (b_FDC4_12)

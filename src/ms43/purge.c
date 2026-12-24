@@ -718,7 +718,6 @@ void cp_diag_flags_clear(void) /* 430069: 0x20718 */
  * v_40131 = 0xFF. Otherwise (entering): state 3 with x_E3C8 from c_70854 / c_70856 once v_4012A has reached
  * c_70C6F and bits 6 and 7 are set in both v_40C70 and v_40DDE; else state 2, v_4012A counted up to c_70C6F and
  * x_E3C8 = c_70852. Then b_FD94_7 and b_FD94_13 set and v_4012C = 0. */
-extern bit b_FD94_7;
 extern uint16 v_40C70, v_40DDE;
 extern const uint16 c_7090E, c_70910, c_70852, c_70854, c_70856;
 extern const uint8 c_70C6F;
@@ -820,12 +819,11 @@ void cp_diag_pwm_dispatch(void) /* 430069: 0x1F456 */
 
 extern uint16 v_40720;
 /* cps_diag_flow_check: canister purge diagnosis step (b_FD96_*), cppwm ramp, FLT_125 report and its freeze frame v_40574..v_4057E. */
-extern const uint16 c_700D8, c_7072A, c_lam_mv_dif_cp_diagcps;
-extern const uint8 c_70BC2, c_70C5D, c_70C85, c_t_dly_diagcps, c_6DB4C[];
+extern const uint16 c_700D8, c_7072A;
+extern const uint8 c_70BC2, c_70C5D, c_70C85;
 extern uint16 v_4074A, v_4074C;
-extern uint16 cps_flow_map_lookup(void), util_maf_corr_div_map(uint16 a), clamp_u16(uint16 a, uint16 b, uint16 c);
 extern bit cps_diag_tco_cond(void);
-extern bit b_FD96_0, b_FD96_9;
+extern bit b_FD96_9;
 void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 {
 	uint16 t;
@@ -900,7 +898,7 @@ void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 
 extern uint8 x_E33B;
 extern uint16 x_E0E4;
-extern uint16 abs_s16_to_u16(sint16 x), f_51184(uint16 a, uint16 b), f_515C2(uint16 a, uint16 b), f_51BFE(uint16 a, uint16 b);
+extern uint16 abs_s16_to_u16(sint16 x), f_51184(uint16 a, uint16 b), f_515C2(uint16 a, uint16 b);
 /* cps_diag_stuck_check: canister purge diagnosis, the step before cps_diag_flow_check (037 twin at 0x217C4). While the pass count v_40139
    is below c_70C5A and the test conditions hold (cps_diag_tco_cond, |idle_rpm_err| below c_70796, x_E33B below c_70BCD,
    and ds2_act_purge_state == 1 if any of vanos_in_timer_done / vanos_ex_timer_done / flag_iga_overrun_act), b_FD96_13 runs the test: start (x_E408 =
@@ -913,7 +911,7 @@ extern uint16 abs_s16_to_u16(sint16 x), f_51184(uint16 a, uint16 b), f_515C2(uin
    bytes like 0x1F656-0x1F864 and decodes to the same 161 instructions, every one the same up to the address
    maps (calls of the cps_diag_tco_cond, abs_s16_to_u16, f_51184, f_515C2, cps_flow_map_lookup, util_maf_corr_div_map, cp_flow_scale_clamp, f_51BFE and
    fmon_report pairs, the FLT_125 mask 0xFF7F of fault 119). */
-extern uint16 v_40720, v_40746, v_40748;
+extern uint16 v_40746, v_40748;
 extern const uint16 c_70796, c_700DA, c_70870, c_70792;
 extern const uint8 c_70C5A, c_70BCD, c_70C86, c_70C87;
 extern bit b_FD96_12;

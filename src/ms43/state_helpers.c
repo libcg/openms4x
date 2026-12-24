@@ -116,7 +116,7 @@ void cb_clr_fd14_347_fb51(void) /* 430069: 0x19A7A */ { b_FD14_3 = 0; b_FD14_4 =
 /* 430069-only: the 430037 layout has no object at these addresses and the
  * compiled bytes occur nowhere in the 037 image, so these routines exist only
  * in the 430069 (Z3 EU4) program. Placed in that build alone. */
-extern bit b_FD12_9, b_FD1A_1, b_FD1A_4, b_FD22_12, b_FD22_13, b_FD22_14, b_FD22_15, b_FD34_13, b_FD44_6;
+extern bit b_FD12_9, b_FD1A_4, b_FD22_13, b_FD34_13, b_FD44_6;
 extern uint8 v_4016E, v_40409, v_4040A;
 
 void cb_clr_fd4a_9(void) /* 430069: 0x426CA */ { flt_tia_plaus = 0; }

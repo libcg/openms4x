@@ -864,17 +864,12 @@ extern uint16 v_41020, v_41022, v_40FFE, v_40FFA;
 extern volatile uint16 v_41000;  /* volatile: stock reloads these words instead of reusing a cached register copy */
 extern const uint16 c_707E2, c_707F6, c_70890;
 
-extern uint8 sub_u8_sat(uint8 a, uint8 b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
-extern uint8 add_u8_sat(uint8 a, uint8 b);
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern sint32 mul_s16_u16_s32(sint16 a, uint16 b);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern uint16 tab_dmap_bw_u16(uint16 t, uint16 x, uint16 y);
 extern sint16 mul_s8_q8_sat(sint16 a, uint16 b);
 extern sint16 add_s16_sat(uint16 a, uint16 b);
-extern void tab_axis_y_u8(uint32 p, uint16 v), tab_axis_x_u16(uint32 p, uint16 v);
-extern uint8 tab_map_u8(uint32 p);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
 extern sint16 mul_s16_shr12_sat(sint16 a, uint16 b);
 extern void thr_adapt_airflow_step(void);

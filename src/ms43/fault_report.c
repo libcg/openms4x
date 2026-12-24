@@ -23,7 +23,7 @@ extern uint8 v_4019A[6], v_u8_40824, v_41052[], v_41076[], v_4109A[], v_410BE[];
 extern volatile uint16 i_FDA0;
 
 extern void fmon_confirm(struct fmon *o, const struct t22 *t);
-extern void n_424EC(void), ee_init20_init24_zero(void);
+extern void n_424EC(void);
 
 void fmon_report_tstinit(struct fmon *o, const struct t22 *t, uint8 c, uint8 d) /* 430069: 0x2B27C; name inferred */
 {

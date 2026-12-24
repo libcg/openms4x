@@ -247,7 +247,6 @@ extern struct camctl_rec v_40928, v_40A96;
     } else \
         fmon_fault_type = 0;
 
-extern sint8 v_4020C;
 
 inline bit any2(bit a, bit b) { return a || b; }
 

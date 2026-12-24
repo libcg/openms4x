@@ -555,7 +555,7 @@ void mon_l2_fd08_9_init(void) /* 430069: 0x5250A */ { b_FD08_9 = 0; v_40017 = 0;
    v_40015 = v_40013 - v_406AD (saturated) against the threshold v_40016 from the map over mon_l2_rpm_cmp/v_406AD; above it
    count with mon_l2_ctr_inc_check and latch b_FD08_9 when it fires, otherwise reset the pair with mon_l2_ctr_dec_check; x_E007 marks entry
    (+13) and exit (>>2) */
-extern uint8 x_E007, v_40015, v_40016, v_406AD;
+extern uint8 v_40015, v_40016, v_406AD;
 extern const uint8 c_712E4, c_712EE;
 void mon_l2_fd08_9_check(void) /* 430069: 0x52518 */
 {
@@ -882,8 +882,7 @@ extern sint8 v_40101;
 extern const uint8 c_t_cycnr_is;   /* 430069: 0x70C83 */
 extern const uint8 c_70DE9, c_70D29, c_70C84;
 extern const uint16 c_7084C, c_70750, c_70752;
-extern uint8 v_401CA, v_401B1, v_401E2, ds2_mem_write_tmr, ds2_act_etc_state, v_40D0F, v_40E7D, v_403DB, v_40440,
-	v_401B2, v_401B3;
+extern uint8 v_401CA, v_401B1, v_40D0F, v_40E7D, v_401B2, v_401B3;
 extern uint16 v_40C24, v_40C26;
 extern void vlim_gear_ratio_calc(void);
 extern uint8 tia_to_tco_scale(uint8 x);
@@ -1235,9 +1234,7 @@ extern const sint8 c_70E2F;
 extern uint8 v_40425, v_401AA, v_410D6;
 extern uint16 i_FD98;
 extern sint16 x_E110;
-extern bit b_FD7C_3, b_FD7C_14, b_FD9A_3, b_FD9A_12, b_FD44_1, b_FDAC_6, b_FD48_0, b_FD48_1, b_FD48_2, b_FDCE_5,
-	flag_afterrun_out, flag_ds2_relay_ovr, b_FD4E_1, b_FD36_8, b_FD2E_15, opst_stop, opst_start, opst_part_load, opst_puc, b_FD2C_13,
-	b_FD2C_14, flag_at_in_gear, cfg_sa_diag_dis;
+extern bit b_FD7C_3, b_FD7C_14, b_FD9A_3, b_FD9A_12, b_FD44_1, b_FDAC_6, flag_afterrun_out, flag_ds2_relay_ovr, opst_stop, opst_start, opst_part_load, opst_puc, flag_at_in_gear, cfg_sa_diag_dis;
 extern void fmon_crank_req_latch(void), sched_init_step_gate(void), opstate_rpm_window_fsm(void), isa_speed_err_update(void), opstate_ac_load_fsm(void), opstate_mode_update(void),
 	load_model_airmass_calc(void), fuel_wall_film_trans_step(void), flt_env_box_update(uint8 *p), teg_model_update(void), sa_diag_flow_fsm(void);
 void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
@@ -1349,8 +1346,6 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 extern const uint8 c_70B45;
 extern uint8 v_4047E;
 extern bit b_FD50_12;
-#else
-extern uint8 v_40187;
 #endif
 extern void fmon_misfire_cyl_diag(void), fmon_misfire_cyl_check(void), knk_diag_window_update(void), eng_rough_run_segment_calc(void), opstate_overrun_fuel_adapt(void), iga_corr_curve_update(void);
 void sched_task_cyl_diag(void) /* 430069: 0x3F43E; name inferred */
@@ -1652,12 +1647,8 @@ void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
    to 5 through the two traps 0x68 / 0x69.  The 430037 twin differs only in bit addresses. */
 extern uint16 x_E572, x_E570, x_E64C;
 extern const uint8 c_70D8B, c_70D8F, c_70D90;
-extern bit b_FD78_8, b_FD78_9, b_FD7A_3, b_FD7A_4, b_FD84_4, b_FD84_5;
-extern void f_49BEE(void), diag_timers_floor_if_ok(void), pedal_etc_predrive_diag(void), cb_i_fbd5_thresh_check_b(void), hw_ign_capcom_all_off(void),
-	hw_capcom_pwm_init(void), sys_state_crank_entry(void), sched_chain_5f3d2_5f3bc(void), hw_ign_dwell_schedule(void), hw_t3_timer_init(void), adc_pec7_scan_init(void), sys_state_vb_gate_check(void),
-	f_5E646(void), sched_chain_5f3d2_5fdde(void), sys_state_afterrun_seed(void), sys_state_main_relay_on(void), sys_state_crank_warmup(void), cb_i_fbd5_thresh_check_full(void), sys_state_run_step(void),
-	sys_state_hw_reinit(void), sys_state_crank_reinit(void), sys_state_start_defaults(void), sys_state_afterrun_clear(void), sys_state_afterrun_enter(void), cb_i_fbd5_thresh_check_a(void), sys_state_afterrun_exit(void),
-	hw_shutdown_outputs_seq(void);
+extern bit b_FD78_8, b_FD78_9, b_FD7A_3, b_FD7A_4, b_FD84_5;
+extern void f_49BEE(void), diag_timers_floor_if_ok(void), pedal_etc_predrive_diag(void), cb_i_fbd5_thresh_check_b(void), sys_state_crank_entry(void), sched_chain_5f3d2_5f3bc(void), hw_ign_dwell_schedule(void), hw_t3_timer_init(void), adc_pec7_scan_init(void), sys_state_vb_gate_check(void), f_5E646(void), sched_chain_5f3d2_5fdde(void), sys_state_afterrun_seed(void), sys_state_main_relay_on(void), sys_state_crank_warmup(void), cb_i_fbd5_thresh_check_full(void), sys_state_run_step(void), sys_state_hw_reinit(void), sys_state_crank_reinit(void), sys_state_start_defaults(void), sys_state_afterrun_clear(void), sys_state_afterrun_enter(void), cb_i_fbd5_thresh_check_a(void), sys_state_afterrun_exit(void), hw_shutdown_outputs_seq(void);
 #pragma c166cc swtab 6E4F2
 void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */
 {

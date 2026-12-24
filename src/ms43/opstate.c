@@ -57,19 +57,10 @@ extern bit b37_FD28_8, b37_FD28_9;
 #endif
 extern uint32 x_u32_E582;
 extern const uint8 c_6C6CC[];
-extern uint16 tab_axis_x_u8(uint32 p, uint16 v);
-extern void tab_axis_x_u16(uint32 p, uint16 v);
-extern void tab_axis_y_u16(uint32 p, uint16 v);
-extern void tab_axis_x_u8_idx(uint32 p, uint16 v);
-extern uint8 tab_curve_u8(uint32 p), tab_curve_u8_idx(uint32 p), tab_map_u8(uint32 p);
-extern uint16 tab_curve_u16_idx(uint32 p), tab_map_u16(uint32 p);
 extern uint8 tab_dcurve_b_u8(const uint8 *t, uint16 x);
 extern sint8 mul_s16_shr8_s8(sint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint8 a, uint8 b), f_51174(uint8 a, uint8 b);
-extern void opst_x_e13c_reset_max(void), iga_puc_deacc(void), isa_ad_limit(void), isapwm_i_limit(void), map_calc_tco(void),
-    lam_bank_d52_reset(void), lam_bank_d4c_bit3_latch(void), lam_bank_d4c_bit4_latch(void), sa_diag(void), ds2_adapt_init_and_reset(void), tco_st_diag_reset(void), tco_diag_bounds_init_b(void),
-    fuel_wallfilm_start_init(void), fuel_wf_flag_fd4c13_set(void), opst_flag_fd5c1_set(void), lam_bank_accum_zero(void), fsd_stop_max(void), maf_int_dly_puc_max_calc(void),
-    ch_2_timer_reset(void), ch_2_time_calc(void), iga_lgrd_ch(void), cat_ch3_idle_timer_reset(void), cat_ch3_pl_timer_reset(void);
+extern void opst_x_e13c_reset_max(void), iga_puc_deacc(void), isa_ad_limit(void), isapwm_i_limit(void), map_calc_tco(void), lam_bank_d52_reset(void), lam_bank_d4c_bit3_latch(void), lam_bank_d4c_bit4_latch(void), ds2_adapt_init_and_reset(void), tco_st_diag_reset(void), tco_diag_bounds_init_b(void), fuel_wallfilm_start_init(void), fuel_wf_flag_fd4c13_set(void), opst_flag_fd5c1_set(void), lam_bank_accum_zero(void), fsd_stop_max(void), maf_int_dly_puc_max_calc(void), ch_2_time_calc(void), cat_ch3_idle_timer_reset(void), cat_ch3_pl_timer_reset(void);
 
 inline bit nzw(uint16 x) { return x != 0; }
 
@@ -622,8 +613,7 @@ extern sint8 v_40101, v_40182, v_40183;
 extern uint8 v_4017E, v_40181, v_40184, tia;
 extern uint16 x_E334;
 extern bit b_FD1C_14, b_FDC0_9;
-extern uint8 sub_u8_sat(uint8 a, uint8 b);
-extern sint8 sub_s8_sat_lo(sint8 a, uint8 b), sub_s8_sat(uint8 a, uint8 b);
+extern sint8 sub_s8_sat_lo(sint8 a, uint8 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 void eng_thermal_rpm_limit(void) /* 430069: 0x293DC; name inferred */
 {
@@ -850,8 +840,7 @@ extern uint16 x_E426, x_E348, x_E3E2;
 extern volatile uint16 x_E34A;   /* volatile: the stock reuses r4 after `cmp r4, [0x8FFC]` (no R1.2l hold) */
 extern const uint8 c_70C3E, c_70C12, c_70BF4, c_70DD8, c_70BFB, c_70C48, c_70C44, c_70C9D, c_70C3F;
 extern const uint16 c_70712, c_707F8;
-extern bit b_FD44_10, b_FD42_14, b_FD42_15, b_FD44_0, b_FD38_14, b_FD44_2, b_FD44_6;
-extern void tab_axis_y_u16_idx(uint32 p, uint16 v);
+extern bit b_FD44_10, b_FD42_14, b_FD42_15, b_FD38_14, b_FD44_2, b_FD44_6;
 extern void ac_delay(void), pvs_grd_min_adapt(void);
 #define TB_f3D3AA_0   VSEL(0x001D0B6C, 0x001D0AC8)
 #define TB_f3D3AA_1   VSEL(0x001D1D7F, 0x001D1CB3)
@@ -1000,10 +989,10 @@ static inline bit any2(bit a, bit b) { return a || b; }
 extern const uint8 c_70DF1, c_70DF2, c_70B1F;
 extern uint8 f_51A16(uint16 a, uint16 b);
 extern uint16 f_51184(uint16 a, uint16 b), f_51BFE(uint16 a, uint16 b);
-extern uint8 v_4007F, ZEROS_FF1C;
+extern uint8 ZEROS_FF1C;
 
 extern bit b_FD1A_4, b_FD1E_7;
-extern uint8 v_400D9, v_401AC, v_401AD, v_40433, v_4047F;
+extern uint8 v_400D9, v_401AD;
 extern sint8 v_400DB;
 extern sint16 v_406EC, v_406EE, v_406F0;
 extern uint16 x_E3B6;
@@ -1320,9 +1309,7 @@ void opstate_alt_load_corr(void) /* 430069: 0x3BD32; name inferred */
    below c_70C93. Otherwise a threshold v_40185 is read from a curve over v_4007F, the curve picked by v_401AE
    (cfg_trans_auto set) or v_401AC; below the v_4047F limit the flag is the calibration switch (picked by b_FD38_7),
    above it the flag is cleared while x_E34D <= v_40185 and set once x_E34D is below v_40185 - c_70C49. */
-extern uint8 v_4047F, v_40185, v_401AC, v_401AE, x_E34D, c_70C93, c_70DE3, c_70DE4, c_70C4E, c_70C54, c_70C55,
-	c_70C49;
-extern uint16 x_E29E;
+extern uint8 v_40185, v_401AE, c_70C93, c_70DE3, c_70DE4, c_70C4E, c_70C54, c_70C55, c_70C49;
 extern bit b_FD38_7;
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 #define F297_SET(v) { b_FDCE_6 = v; if (!b_FD8C_7) b_FDCC_6 = v; }

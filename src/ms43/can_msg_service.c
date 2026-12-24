@@ -207,7 +207,7 @@ uint8 can_obj_config(struct qn *q) /* 430069: 0x62064; name inferred */
 extern uint8 v_428A6, v_428A8, v_42892, v_42894;
 extern uint16 i_F8DC;
 extern bit b_FD6E_1;
-extern void f_6258C(uint8 *p), can_comm_cmd_dispatch(uint8 *p), can_v4287c_proto_fsm(uint8 *p), f_62FAE(void);
+extern void f_6258C(uint8 *p), f_62FAE(void);
 /* fn_62aaa.c - two periodic start-up-phase countdown timers. While the phase
  * bit is set, each counts its byte down by one per call; on reaching zero it
  * seeds a small message buffer and hands it to the matching send helper. Both

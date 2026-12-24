@@ -10,7 +10,7 @@
 #include "globals.h"
 #include "protos.h"
 
-extern const uint8 c_6C744[], c_6C74C[], c_bd_ign_mpl_300, c_bd_ign_mpl_pc, c_n_max_ign_mpl, c_tco_max_ign_mpl_is, c_tco_max_ign_mpl_st, c_tco_min_ign_mpl_is, c_tco_min_ign_mpl_st;
+extern const uint8 c_6C744[], c_6C74C[], c_bd_ign_mpl_300, c_bd_ign_mpl_pc;
 
 extern uint16 tab_curve_near_u16(const uint8 *t, uint16 x);
 

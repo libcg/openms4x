@@ -246,7 +246,6 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         b_FD16_8 = 0;
 }
 
-extern void flagrec_load(uint16 a);   /* hand-written helper: result left in bit FDA0.6 */
 #if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
 /* Reload throttle fault records 0x992A and 0x9936 and reset adaptation flags. */
 void thr_flt992a_9936_reload(void) /* 430069: 0x3F6B6 */

@@ -1174,8 +1174,8 @@ const uint8 ldr_wire_weights[8] = {     /* 430069: 0x09B56 (name inferred) */
     GEN_ldr_wire_weights
 };
 
-extern volatile uint16 T5CON_FF46, T6CON_FF48, T5_FE46, T6_FE48, CAPREL_FE4A, T1REL_FE56, T0REL_FE54;
-extern volatile uint16 T2CON_FF40, T2_FE40, T3CON_FF42, T3_FE42, T4CON_FF44, ONES_FF1E, P5W_FFA2;
+extern volatile uint16 T5CON_FF46, T6CON_FF48, T1REL_FE56, T0REL_FE54;
+extern volatile uint16 ONES_FF1E, P5W_FFA2;
 extern volatile uint16 CCM0_FF52, CCM4_FF22, CC0IC_FF78, T2IC_FF60, CRIC_FF6A, T0IC_FF9C, T6IC_FF68, T1IC_FF9E;
 extern volatile uint16 CC16IC_F160, CC29IC_F184, CC30IC_F18C, CC31IC_F194;
 extern volatile uint16 PECC4_FEC8, PECC5_FECA, PECC6_FECC;

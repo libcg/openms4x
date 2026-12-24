@@ -800,9 +800,6 @@ extern bit b_FD4A_8;
 extern bit b_FDB6_0, b_FDB6_10;
 extern bit b_FDBC_14, b_FDBC_15;
 
-extern void tab_axis_x_u16(uint32 tab, uint16 x);
-extern uint16 tab_curve_u16(uint32 tab);
-extern uint8 tab_curve_u8(uint32 tab);
 extern uint8 tab_dcurve_b_u8(const uint8 *tab, uint16 x);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 
@@ -1128,9 +1125,8 @@ after_12:
 }
 
 /* sa_diag_release_ctrl: secondary air diagnosis release and valve control (sa_diag_sched_rdy, sa_valve_cmd/sa_valve_out), counter v_40421. */
-extern const uint16 c_maf_kgh_max_sa, c_t_dly_sa;
-extern const uint8 c_70C0A, c_sum_rest_max_sa, c_t_n_diag_sa, c_tco_ti_ad_min;
-extern void sa_valve_on_timer(void), sa_post_run_clear(void);
+extern const uint8 c_70C0A, c_tco_ti_ad_min;
+extern void sa_post_run_clear(void);
 void sa_diag_release_ctrl(void) /* 430069: 0x3E2BA; name inferred */
 {
 	uint8 ok;

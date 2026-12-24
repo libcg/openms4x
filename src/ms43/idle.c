@@ -57,10 +57,6 @@ extern void fmon_report(uint8 *a, const uint8 *b);
 extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint16 a, uint16 b);
 
-#if SW_VERSION == 430037
-extern bit b37_FD1A_3;
-#endif
-
 /* 0x1C8B8 */
 /* Return true when ACR state ecu_sys_state is 0 or 5. */
 bit idle_acr_state_0_or_5(void) /* 430069: 0x1C8B8 */

@@ -390,7 +390,7 @@ void asc0_rx_restart(void) /* 430069: 0x1FB3E; name inferred */
    transmit interrupt is enabled with its request set to start it */
 extern volatile uint16 SRCP1_FCE4, DSTP1_FCE6;   /* PEC channel 1 pointers, read by the PEC hardware */
 extern volatile uint16 PECC1_FEC2;
-extern bit S0CON_FFB0_3, S0CON_FFB0_4, S0TIC_FF6C_6;
+extern bit S0CON_FFB0_3, S0TIC_FF6C_6;
 /* Arm PEC channel 1 to transmit the DS2_REPLY buffer over ASC0. */
 void ds2_tx_pec1_start(void) /* 430069: 0x1FCAE */
 {
@@ -1258,8 +1258,7 @@ void adc_stop(void) /* 430069: 0x5E444; name inferred */
    x_E5A8 = c_7089A, raises v_40152 to at least c_70A80 / 2 + 1, i_FBE5 = tooth count - 1, the x_E580 = 6250 base
    words as sys_state_start_defaults, b_FD7A_13 = (c_70A3F == 0); then trap 0x60, arms PEC channel 7 (S0RBUF -> x_E5B4, PECC7 =
    0x0212), the CC24 compare and ASC0 error interrupt when flt_crank_cam_sync or v_411E7 < c_70A84, and starts T0/T5/T6/T7 */
-extern bit b_FD7A_3, b_FD7A_4, b_FD7A_6, b_FD7A_8, b_FD7A_9, b_FD7A_13, b_FD7A_15, b_FD7C_0, b_FD7C_1, b_FD7C_2,
-    b_FD7C_3, b_FD7C_5, b_FD7C_7, b_FD7C_9, b_FD7C_11, b_FD7C_13, b_FD7C_14, b_FD7C_15, b_FD7E_0, b_FDB2_2;
+extern bit b_FD7A_3, b_FD7A_4, b_FD7A_6, b_FD7A_8, b_FD7A_13, b_FD7A_15, b_FD7C_0, b_FD7C_2, b_FD7C_3, b_FD7C_7, b_FD7C_9, b_FD7C_11, b_FD7C_13, b_FD7C_14, b_FD7C_15, b_FD7E_0;
 extern uint8 i_FBE2, i_FBE3, i_FBE4, i_FBE5, i_FBEA, v_411E7;
 extern uint16 x_E5E8, x_E5A8, x_E5B4, x_E586;
 extern volatile uint16 x_E580;   /* read by the crank ISR (isr_bank_F7D8) */
@@ -2128,7 +2127,7 @@ extern bit b_FDEE_15;
  * tick_isr.c and port_isr.c. SSCTINT (vector 0x0B4), CC16INT (0x0C0) and PWMINT (0x0FC). */
 extern volatile uint16 CCM4_FF22, CC16IC_F160;
 extern volatile bit PWMCON0_FF30_14, P6_FFCC_5;
-extern bit b_FDE8_14, b_FD82_11, b_FD82_12, b_FDEE_15, b_FDF2_15;
+extern bit b_FD82_11, b_FD82_12, b_FDF2_15;
 
 #pragma c166cc isr nobank
 #pragma c166cc isrpsw off
@@ -2169,12 +2168,6 @@ void isr_pwm_ch2(void) /* 430069: 0x6BB2A; name inferred */
 /* Capture/compare output channels 6-11 (CC6..CC11 on P2.6-P2.11), the counterparts of hw_ign_capcom_ch_arm / hw_ign_capcom_ch_off for the
    upper channels with the pin levels the other way round: hw_cc6_11_set_high arms channel ch to switch after t timer-1 ticks,
    hw_cc6_11_set_low switches it off and leaves the pin low. */
-extern bit e_F1C2_6, e_F1C2_7, e_F1C2_8, e_F1C2_9, e_F1C2_10, e_F1C2_11;
-extern bit P2_FFC0_6, P2_FFC0_7, P2_FFC0_8, P2_FFC0_9, P2_FFC0_10, P2_FFC0_11;
-extern bit DP2_FFC2_6, DP2_FFC2_7, DP2_FFC2_8, DP2_FFC2_9, DP2_FFC2_10, DP2_FFC2_11;
-extern uint16 CCM1_FF54, CCM2_FF56;
-extern uint8 CC6IC_FF84, CC7IC_FF86, CC8IC_FF88, CC9IC_FF8A, CC10IC_FF8C, CC11IC_FF8E;
-extern volatile uint16 T1_FE52, CC6_FE8C, CC7_FE8E, CC8_FE90, CC9_FE92, CC10_FE94, CC11_FE96;
 
 /* switch one channel off: interrupt off, mode off, pin low and driven */
 #define CC_OFF_HI(ic, ccm, m, b) \

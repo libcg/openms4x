@@ -55,14 +55,8 @@ extern uint16 i_FDAE;
 extern volatile uint16 T8_F052;
 extern uint8 v_4007F, v_4020E, v_4042F;
 extern uint32 v_u32_40C16;
-extern bit b_FDAE_2, b_FDAE_3, b_FDAE_5, b_FDAE_6, b_FDAE_7, b_FDAE_8, b_FDAE_9, b_FDAE_10, b_FDAE_11, b_FDAE_13,
-    b_FDAE_14, b_FDAE_15;
+extern bit b_FDAE_3, b_FDAE_6, b_FDAE_7, b_FDAE_10, b_FDAE_11, b_FDAE_13, b_FDAE_14, b_FDAE_15;
 extern const uint8 c_70B02, c_70B06, c_70B50, c_70B51, c_70B66, c_70B73, c_70B74, c_70C6E;
-extern uint16 tab_axis_x_u8(uint32 p, uint16 v);
-extern void tab_axis_y_u8(uint32 p, uint16 v);
-extern void tab_axis_x_u8_idx(uint32 p, uint16 v);
-extern uint8 tab_curve_u8(uint32 p), tab_curve_u8_idx(uint32 p), tab_map_u8(uint32 p);
-extern uint16 tab_map_u16(uint32 p);
 extern uint16 abs_s16_to_u16(sint16 x);
 extern uint16 div_u32_u16_sat(uint32 a, uint16 b), div_frac_u16_sat(uint16 a, uint16 b);
 extern uint16 muldiv_u16_sat(uint16 a, uint16 b, uint16 c);

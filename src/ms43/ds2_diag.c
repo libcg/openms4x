@@ -218,10 +218,6 @@ extern void fmon_report(uint8 *a, const uint8 *b);
 extern void (*fc_00224)(void);
 extern void ds2_can_cmd22_dispatch(uint8 a);
 
-#if SW_VERSION == 430037
-extern uint16 x37_E51A, v37_40560, v37_40538;   /* The fourth input of 430037 */
-#endif
-
 bit ds2_flag_fd2c9_get(void) /* 430069: 0x1409E */
 {
     sint16 t;
@@ -3235,12 +3231,8 @@ bit ds2_lam_ch0_ready_check(void) /* 430069: 0x38A9E */
 #if SW_VERSION == 430037
 /* f37_3F984 (430037 only): plausibility of the converted inputs of teg_adc_convert against the 4x scaled reference
    v_40101.  Result: b37_FD4A_12 = plausible, b37_FD4A_8 = implausible. */
-extern uint16 v37_40CEA, v37_40CE8, v37_40E48, v37_40E46;
-extern uint8 v37_40425, v37_40426, tco;
 extern sint8 v_40101;
 extern const uint8 c37_70B93, c37_70BD1, c37_70BD9, c37_70A30;
-extern bit b37_FD4A_13, b37_FD4A_12, b37_FD4A_8;
-extern uint16 absdiff_u16(uint16 a, uint16 b);       /* |a - b| */
 #define PLAUS_OK()   (b37_FD4A_12 = 1, b37_FD4A_8 = 0)
 #define PLAUS_BAD()  (b37_FD4A_12 = 0, b37_FD4A_8 = 1)
 #define CONV_SCALE   4                           /* converted values carry 4 fraction bits more than the reference */

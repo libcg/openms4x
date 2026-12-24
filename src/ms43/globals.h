@@ -549,7 +549,6 @@ extern uint16 v_406F6;
 extern uint16 v_406F8;
 extern uint16 v_406FA;
 extern uint16 v_406FC;
-extern uint16 v_41156;
 extern uint16 km_ctr; /* 430069: 0x406FE */
 extern uint16 v_40702;
 extern uint16 v_40706;

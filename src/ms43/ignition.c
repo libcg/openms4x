@@ -209,33 +209,19 @@ extern uint8 tab_dcurve_b_u8(uint16 rate, uint16 x);
 extern uint8 tab_dmap_bw_u8(const uint8 *rate, uint16 x, uint16 y);
 extern uint8 tab_dcurve_b_u8_idx(const uint8 *rate, uint16 x);
 extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
-extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
 extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
 extern uint16 slew_u16(uint16 rate, uint16 v, uint16 d);
 extern uint16 sub_s16_sat_pos(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint16 a, uint16 b);
-extern void tab_axis_x_u16(uint32 p, uint16 v);
-extern void tab_axis_y_u16(uint32 p, uint16 v);
-extern uint8 tab_map_u8(uint32 p);
 extern void ign_angle_main_calc(void);
 
 extern bit b_FD0A_1, b_FD2E_14, b_FD30_0, b_FD30_1, b_FD32_15;
 extern bit b_FD98_7, b_FD98_10, b_FD98_11, b_FD98_13;
 
-extern const uint16 c_706A6, c_706A8, c_706B2, c_706B4, c_706BC, c_706BE, c_706C2;
-extern const uint16 c_707B6, c_708C0, c_708C6, c_70B42, c_70BA3, c_70BA6, c_70BA7;
-extern const uint8 c_70C03, c_70C8E, c_70D00, c_70DCC;
 
-extern uint8 v_401BF, v_401C1, v_401C2, v_401C3, v_401C5, v_401C6, v_401C8;
-extern uint8 v_401CC, v_401CD, v_401D0, v_401D3, v_401D4, v_401D6, v_401DA, v_401DE;
-extern uint8 v_4040D, v_40437;
 
-extern uint16 v_40842, v_40844, v_4084A, v_4084C;
-extern uint16 x_E0E4;
-extern sint8 v_s8_400DC;
-extern uint16 x_E2AA, x_E2C8;
 extern uint8 v_s8_40A91;
 
 #define CTR(x)  ((uint16)(x) - 0x80)

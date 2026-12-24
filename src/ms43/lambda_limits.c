@@ -41,8 +41,6 @@ extern const uint16 c_70780, c_707C2, c_n_ti_ad_add_max;
 extern const uint8 c_tco_ti_ad_min, c_70D51, c_70BBD, c_70BBC, c_70BD8, c_70BD7, c_70D33, c_70D34, c_70D35;
 extern uint16 n_engine;
 extern uint8 tia;
-extern uint16 tab_axis_x_u8(uint32 p, uint16 v);
-extern uint8 tab_curve_u8(uint32 p);
 extern uint16 ti_ad_fac_update(uint16 *p, uint16 a, uint8 k);
 extern uint16 ti_ad_add_step(uint16 *p, uint8 b);
 extern bit b_FDB0_10, b_FDB0_11, b_FDB0_13, b_FD3C_14, b_FD3C_15;
@@ -122,9 +120,7 @@ struct bk3a { uint8 b0, b1, cnt, st3, nxt, st, v6, b7; uint16 w8, wA, wC; };
 struct bp3a { const uint8 *p0, *p2, *p4; const uint16 *p6, *p8; const uint8 *pA; };
 extern struct bk3a v_40F66, v_40F7E, v_40FA6, v_40FBE;
 extern const struct bp3a c_6CC14[];
-extern bit b_FD1A_5, b_FD1A_6, b_FD1A_8, b_FD1A_9, b_FD12_1, b_FD12_2, b_FD26_0, b_FD42_3, b_FD42_4, b_FD42_5,
-	b_FD8C_14, b_FD8C_15, b_FD8E_0, b_FD8E_1, b_FD40_13, b_FD40_14, b_FD3C_10, b_FD3C_11, b_FD3C_13,
-	opst_puc, b_FD3C_0, b_FD3C_1, b_FD3C_2, b_FD3C_3, b_FD3E_0, b_FD3E_1, b_FDB4_4, b_FDB4_6, b_FDB4_8, b_FDB4_10;
+extern bit b_FD42_3, b_FD42_4, b_FD42_5, opst_puc, b_FD3E_0, b_FD3E_1;
 extern uint8 y_40433, y_40402, y_403FD, y_40D0F, y_40E7D, y_403DB, v_4007F;
 struct bf3a { uint16 lo:10, b10:1, b11:1, hi:4; };
 extern struct bf3a s_40C6A, s_40DD8;

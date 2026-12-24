@@ -453,7 +453,6 @@ extern bit b_FD3E_0, b_FD3E_1;
 extern uint16 i_FDAE, i_FDB0, x_E33A;
 extern uint8 v_4007F;
 extern const uint16 c_700F0, c_70E7E, c_70E7C;
-extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint16 mulfrac_s16(sint16 a, uint16 b);
 extern sint16 clamp_s16(uint16 a, uint16 b, uint16 c);
 /* Update and clamp per-bank lambda trim values across active banks. */
@@ -530,7 +529,6 @@ extern volatile uint16 v_40F48;
 extern uint8 v_40433, v_40D12, v_40D16, v_40D20, v_40D27, v_40D28;
 extern uint8 v_40E80, v_40E84, v_40E8E, v_40E95, v_40E96;
 extern uint8 x_E33B;
-extern uint16 i_FDAE, i_FDB0;
 extern const uint16 c_700F8, c_700FA, c_700FC;
 extern const uint16 c_70718, c_70732, c_7073E, c_70742, c_70778, c_707A2, c_70894, c_708CA;
 extern const sint32 c_s32_70EAA, c_s32_70EAE;
@@ -539,7 +537,7 @@ extern bit b_FD3C_14, b_FD3C_15;
 extern bit b_FD40_1, b_FD40_6;
 extern bit b_FDA8_2, b_FDA8_9;
 extern bit b_FDAE_3, b_FDAE_6, b_FDAE_14;
-extern bit b_FDB0_1, b_FDB0_2, b_FDB0_8;
+extern bit b_FDB0_1, b_FDB0_2;
 extern bit b_FDB2_3;
 extern bit b_FDBC_14, b_FDBC_15;
 
@@ -818,11 +816,10 @@ void lam_ctrl_main_step(void) /* 430069: 0x59842 */
 
 /* lam_sensor_diag_step (430069: 0x59E68, 430037: 0x40A5E): per-bank lambda-adaptation enable, fault check, and timer update. */
 extern const uint8 c_6D08E[];
-extern uint8 v_4007F, v_40C5D;
-extern uint16 x_E324, x_E33A;
+extern uint8 v_40C5D;
+extern uint16 x_E324;
 extern const uint16 c_700D0, c_7070C, c_70744, c_70748, c_7074A, c_7076A, c_7076C, c_70800, c_70802, c_70816;
 extern const uint8 c_70BBE, c_70BED, c_70BEE, c_70C41, c_70C42, c_70D2C, c_70DAA;
-extern bit b_FD40_5;
 extern bit b_FDB4_15;
 extern bit b_FDB6_0, b_FDB6_4, b_FDB6_5, b_FDB6_9, b_FDB6_10;
 extern void f_5039A(uint32 p, uint16 v);
@@ -1017,7 +1014,6 @@ extern uint16 f37_2DDA0(uint16 a, uint16 b);
 #define F1E3B0_MUL_U16_SAT f37_2DDA0
 #else
 extern uint32 add_u32_sat(uint32 a, uint32 b);
-extern uint16 mul_u16_sat(uint16 a, uint16 b);
 #define F1E3B0_ADD_U32_SAT add_u32_sat
 #define F1E3B0_MUL_U16_SAT mul_u16_sat
 #endif
@@ -1033,11 +1029,10 @@ extern void f_2B46E(uint8 *a, const uint8 *b);
 
 extern const uint8 c_70DB3, c_70DB4;
 extern const uint16 c_70836, c_700D4;
-extern uint16 x_E324;
 extern uint8 v_410DA;
 extern uint16 v_40508, v_4050A, v_40530, v_40532;
-extern bit b_FDB0_2, b_FDB0_8, b_FDB0_10, b_FDB0_11;
-extern bit b_FDAE_3, b_FDB4_12, b_FDB6_6;
+extern bit b_FDB0_10, b_FDB0_11;
+extern bit b_FDB4_12, b_FDB6_6;
 
 #define F1E3B0_NMASK(n) ((uint16)~(1u << ((n) & 0x0F)))
 
@@ -1228,18 +1223,12 @@ void lam_cat_monitor_fsm(void) /* 430069: 0x1E3B0 */
 extern uint16 f_51BFE(uint16 a, uint16 b);
 extern void vanos_vls_diag_dispatch(void);
 
-extern const uint16 c_70706, c_70716, c_70728, c_70730, c_70746, c_7074A;
+extern const uint16 c_70706, c_70716, c_70728, c_70730, c_70746;
 extern const uint16 c_70790, c_707A0, c_70804, c_70806, c_70834;
 extern const uint8 c_70C40, c_70C43;
 extern uint32 x_u32_E1C0, x_u32_E1C4;
 extern uint16 x_E1C0, x_E1C2, x_E1C4, x_E1C6;
 extern uint16 v_410F8, v_410FA;
-extern bit b_FDB2_3;
-extern bit b_FDB6_0, b_FDBC_14;
-extern bit b_FDB6_4, b_FDB4_15;
-extern bit b_FDB6_10, b_FDBC_15;
-extern bit b_FDB6_5, b_FDB6_9;
-extern bit b_FDB0_1;
 
 /* Top-level catalyst monitor window check and FSM dispatch. */
 void lam_cat_monitor_step(void) /* 430069: 0x1DD90 */
@@ -1490,7 +1479,6 @@ void lam_cat_osc_ratio_eval(void) /* 430069: 0x1EC24 */
 
 /* lam_cat_osc_thresh_calc (037 f37_1F6D8): per-cycle ratio diagnostic on current bank (v_40C68). */
 extern const uint8 c_70C34, c_70C35, c_70C36;
-extern bit b_FDB0_11;
 extern uint16 tab_map_u16_idx(uint32 p);
 
 /* Compute catalyst monitor oscillation threshold from load/temp maps. */
@@ -1541,7 +1529,7 @@ void lam_cat_osc_thresh_calc(void) /* 430069: 0x1EEBE */
 }
 
 extern const uint8 c_70D93;
-extern volatile uint16 x_vol_u16_E378, x_vol_u16_E37C;
+extern volatile uint16 x_vol_u16_E37C;
 extern uint8 y_40402;
 /* lsh_duty_calc (037 f37_3D2A8): compute battery-voltage-scaled O2 heater duty cycle for slot y_40402
    (upstream < 2 vs downstream >= 2), using (c_70D93 / vb_adc_raw)^2 * curve(teg_dew_temp_est + 0x80), clamped to 0xFF. */
@@ -1581,9 +1569,8 @@ uint8 lsh_duty_vb_scale(uint8 a) /* 430069: 0x3B45C; name inferred */
 
 extern const uint8 c_70BB6, c_70BB7, c_70BB8;
 extern uint8 f_51174(uint8 a, uint8 b), sub_u8_sat(uint16 a, uint16 b);
-extern bit b_FD40_5, b_FDA8_1, b_FDAE_10, b_FDAE_11, b_FDAE_15;
+extern bit b_FDA8_1, b_FDAE_10, b_FDAE_11, b_FDAE_15;
 extern const uint8 c_70D96, c_70D99, c_70D9A, c_70D9D, c_70DA3, c_70DBD;
-extern bit b_FD3C_14, b_FD3C_15, b_FDAE_6;
 
 /* lam_up_o2_ready_env (037 f37_428C8): per-bank upstream O2 sensor readiness and min/max envelope
    tracking (m_40C90/m_40C92 filtered via f_511B6, bounds m_40D17/m_40D18). */
@@ -1742,8 +1729,6 @@ void lam_ctrl_map_b(struct bank_b *p) /* 430069: 0x5BFEA; name inferred */
 }
 
 extern bit b_FDAE_12;
-extern uint16 x_E324, x_E0E4;
-extern uint8 x_E33B;
 extern sint16 mul_s16_q15_sat(sint16 a, uint16 b);
 
 /* lam_adapt_target_upd (037 438DE): per-bank lambda/trim adaptation target and offset update */
@@ -1827,10 +1812,9 @@ extern uint8 v_40F50;
    Bank 1 reports FLT_039, bank 0 FLT_029; x_E316 collects a per-bank step code (bank 1 in the high nibble). */
 extern const uint8 c_70A79, c_70AC4, c_70C32, c_70C38, c_70D9F, c_70DB8, c_70DBC, c_70DC0;
 extern const uint16 c_7077E, c_70818, c_7081E, c_70920, c_70752;
-extern uint16 x_E316, x_E33A;
+extern uint16 x_E316;
 extern const uint8 c_6D3E8[], c_6D30C[];
-extern bit b_FD2C_12, b_FD3C_2, b_FD3C_3, b_FD3E_0, b_FD3E_1, b_FD42_6, b_FD46_7, b_FD78_6, b_FDA0_6, b_FDB4_13,
-	b_FDB6_7, b_FDB6_13, b_FDB6_14, b_FDB6_15, b_FDB8_0, b_FDB8_1, b_FDB8_2, b_FDB8_3;
+extern bit b_FD3E_0, b_FD3E_1;
 #define B395_1          (p == bkb_40C6A + 1)
 #define B395_0          (p == bkb_40C6A)
 #define B395_ST5        (B395_0 ? (v_40FA9 == 5 ? (uint8)1 : (uint8)0) : (v_40FC1 == 5 ? (uint8)1 : (uint8)0))
@@ -2232,13 +2216,11 @@ tail:
 
 /* lam_bank_ctrl_step copies the bank flag words i_FDAE/i_FDB0 in and out of each bank record. Stock does not keep the
    register just stored to i_FDAE (the next load reuses r4), as for an address-taken variable: */
-extern uint16 i_FDAE, i_FDB0;
 #pragma c166cc aliased i_FDAE
-extern bit b_FD40_2, b_FD40_5, b_FDAE_3, b_FDAE_10, b_FDAE_12, b_FDAE_13, b_FDAE_14;
-extern const uint8 c_70DB3, c_70DB4, c_70BBF, c_70D26;
+extern bit b_FD40_2, b_FDAE_13;
+extern const uint8 c_70BBF, c_70D26;
 extern void lam_bank_ctrl_init_step(struct bank_b *p), lam_ctrl_map_a(struct bank_b *p), lam_ctrl_map_b(struct bank_b *p);
 extern void lam_adapt_target_upd(struct bank_b *p, uint8 k);
-extern uint16 f_516E8(uint16 a, uint16 b);
 
 void lam_bank_ctrl_step(void) /* 430069: 0x59630; name inferred */
 {
@@ -2338,11 +2320,10 @@ void lam_bank_ctrl_step(void) /* 430069: 0x59630; name inferred */
    link orders between lam_up_o2_stuck_diag/f37_4304A and lam_adapt_ready_check/f37_43548, and both are called twice from the same spot of
    lam_ctrl_main_step / f37_4049C (after the FMON(42)/FMON(32) st & 0x10 test, bclr b_FDB0_2 otherwise).  430037 has no
    b_FD40_3 guard and its block counters sit 6 bytes lower. */
-extern bit b_FDAE_3, b_FDB6_10, b_FDB6_0, b_FDB0_2;
 extern const uint8 c_6D42A[], c_6D34E[], c_70B59, c_70C1B, c_70BD4;
 extern const sint8 c_70E37;
 extern const uint16 c_70714, c_706FC, c_70702, c_7090A, c_70904, c_70908;
-extern uint8 fac_cp, cru_main_switch(void);
+extern uint8 cru_main_switch(void);
 extern void fmem_entry_env_capture(uint8 k);
 extern uint16 x_u16_E42E, x_u16_E430;
 #define F5C7A4_NA   VSEL(0xA1, 0x9E)    /* word index of the "above" counter */
@@ -2420,9 +2401,9 @@ void lam_adapt_limit_diag(uint16 *p) /* 430069: 0x5C7A4; name inferred */
    between fuel.c fuel_lam_trim_ramp_neutral and lam_adapt_limit_diag in both, and the callers 0x59DDE / 0x409D4 in the same caller pair. The 037
    record has the byte fields 5 or 6 lower (struct f5c4e4_rec). */
 extern bit b_FDAE_7, b_FDB0_12, b_FDB0_15;
-extern const uint8 c_6D1EE[], c_6D1D8[], c_70DB1, c_70DB2, c_70DBD, c_70A95, c_70BB5;
+extern const uint8 c_6D1EE[], c_6D1D8[], c_70DB1, c_70DB2, c_70A95, c_70BB5;
 extern const uint16 c_706F0;
-extern uint8 add_u8_sat(uint16 a, uint16 b), sub_u8_sat(uint16 a, uint16 b);
+extern uint8 add_u8_sat(uint16 a, uint16 b);
 struct f5c4e4_rec {              /* the fields of the record lam_up_o2_stuck_diag uses (430069 offsets) */
 	uint8 pad0[2];
 	uint16 dly_w;               /* +0x02 word delay */
@@ -2524,24 +2505,21 @@ void lam_up_o2_stuck_diag(struct f5c4e4_rec *p) /* 430069: 0x5C4E4; name inferre
 
 struct bz36 { uint16 lo:2, f2:2, f4:2, f6:2, hi:8; };
 extern struct bz36 z_40C6A, z_40DD8;
-extern uint16 w_40DD4, w_40DD6, w_40F42, w_40F44, x_E324;
+extern uint16 w_40DD4, w_40DD6, w_40F42, w_40F44;
 extern uint8 y_40D0E, y_40E7C;
 extern volatile uint8 i_FBC0, i_FBC4, i_FBC8, i_FBCC;
 extern const uint8 y_70C4C;
 extern const uint16 w_707B8, w_70768;
-extern uint16 f_51BD0(uint16 a, uint16 b), f_517EA(sint16 a, uint16 b), f_51380(uint16 a, sint16 b, uint16 c),
-	f_51B12(uint16 a);
+extern uint16 f_517EA(sint16 a, uint16 b), f_51380(uint16 a, sint16 b, uint16 c), f_51B12(uint16 a);
 extern sint16 f_51B8E(uint16 a, uint16 b);
 extern uint16 f_515C2(uint16 a, uint16 b, uint16 c);
 extern void f_37B40(uint8 i);
-extern sint16 f_51B8E(uint16 a, uint16 b);
 extern uint16 abs_s16_to_u16(sint16 x);
 
 struct bp3a { const uint8 *p0, *p2, *p4; const uint16 *p6, *p8; const uint8 *pA; };
 extern const struct bp3a c_6CC14[];
-extern bit b_FD1A_5, b_FD1A_6, b_FD1A_8, b_FD1A_9, b_FD12_1, b_FD12_2, b_FD26_0, b_FD42_3, b_FD42_4, b_FD42_5,
-	b_FD8C_14, b_FD8C_15, b_FD8E_0, b_FD8E_1, b_FD40_13, b_FD40_14, b_FD3C_10, b_FD3C_11, b_FD3C_13;
-extern uint8 y_40433, y_40402, y_403FD, y_40D0F, y_40E7D, y_403DB;
+extern bit b_FD42_3, b_FD42_4, b_FD42_5;
+extern uint8 y_40433, y_403FD, y_40D0F, y_40E7D, y_403DB;
 struct bf3a { uint16 lo:10, b10:1, b11:1, hi:4; };
 extern struct bf3a s_40C6A, s_40DD8;
 extern uint16 w_40C6A, w_40DD8, w_40C20, w_40C22, w_40C24, w_40C26, x_E3E4;
@@ -2558,13 +2536,10 @@ struct bp36 {
 	uint8 *p32; uint8 *p34;
 };
 extern const struct bp36 c_6CB1C[];
-extern bit b_FD2C_12, b_FD3E_0, b_FD3E_1, b_FD3E_2, b_FD3E_3, b_FD3E_4, b_FD78_0, b_FD78_1, b_FD78_2, b_FD78_3,
-	b_FD3C_0, b_FD3C_1, b_FD3C_2, b_FD3C_3, b_FD3C_14, b_FD3C_15, flt_o2_up_bank2, b_FDB4_4, b_FDB4_6, b_FDB4_8,
-	b_FDB4_10, b_FDB4_13, flt_o2_up_bank1, b_FDB6_7;
+extern bit b_FD3E_2, b_FD3E_3, b_FD3E_4, flt_o2_up_bank2, flt_o2_up_bank1;
 struct bf36 { uint16 lo:4, b4:1, b5:1, b6:1, b7:1, hi:8; };
 extern struct bf36 t_40C6A, t_40DD8;
-extern uint16 v_40C6E, v_40DDC, x_E0E4;
-extern uint8 v_4007F;
+extern uint16 v_40C6E, v_40DDC;
 extern uint16 tab_curve_near_u16(const uint8 *t, uint16 x);
 static inline bit any4(bit a, bit b, bit c, bit d) { return a || b || c || d; }
 static inline bit any2(bit a, bit b) { return a || b; }
@@ -2747,8 +2722,6 @@ void lsh_heater_fault_reset(void) /* 430069: 0x3AEC6; name inferred */
 
 extern uint8 v_403FE, v_403FF, v_40400, v_40401, v_40180;
 extern uint16 v_40F96, v_40F98, v_40F9A, v_40F9C, v_40F9E, v_40FA0, v_40FA2, v_40FA4, v_407EA;
-extern const uint8 c_70D93;
-extern volatile uint16 x_vol_u16_E378, x_vol_u16_E37C;
 
 /* lsh_pwm_duty_store: for slot y_40402 (0-3) clamp *p to 3..0xFE and store it as a percentage of 0x100 (*p * 100 / 256) in
    v_40F96 / v_40F9A / v_40F9E / v_40FA2 */
@@ -2786,9 +2759,7 @@ void lsh_pwm_slot_start(uint8 *p) /* 430069: 0x3B1D0; name inferred */
    m_40C76 = map * c_70BB7 (b_FD40_5) or map * c_70BB6, scaled by fac_lam_pu/256 when b_FDA8_1 and fac_lam_pu < 0xFF,
    then lam_ramp_step_clamped(t, b_FDAE_10, p); on (1,0) or (0,1) set b_FDAE_15, count m_40D2F, take map * c_70BB8 (same scaling)
    into lam_ramp_step_clamped without storing it, and copy b_FDAE_10 into b_FDAE_11. */
-extern const uint8 c_70BB6, c_70BB7, c_70BB8;
 extern uint16 n_engine;
-extern bit b_FDAE_10, b_FDAE_11, b_FDAE_15, b_FD40_5, b_FDA8_1;
 extern void lam_ramp_step_clamped(uint16 a, uint8 b, uint16 *p);
 extern const uint8 c_70C2E, c_70C2F;
 
@@ -2891,7 +2862,6 @@ void lam_adapt_ready_check(void) /* 430069: 0x5C9F0; name inferred */
 	v_40F53 = 0;
 }
 
-extern volatile uint16 ONES_FF1E;
 
 
 /* lam_bank_ramp_update (037 f37_492F0): two-bank ramp of BANK_B(k).m_40DA8.  Per bank k (enable b_FD4C_9 / b_FD4C_10) the

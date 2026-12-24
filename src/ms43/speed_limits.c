@@ -791,7 +791,7 @@ extern const uint8 c_70BF8, c_70BFD, c_70BFF, c_70C01, c_70C0D, c_70B30;
 extern const uint16 c_706A2, c_707B2, c_707C4, c_707C6, c_70A28;
 extern bit b_FD16_15, b_FD18_0;
 extern sint16 f_51B8E(uint16 a, uint16 b);
-extern uint16 abs_s16_to_u16(uint16 a), sub_u16_sat(uint16 a, uint16 b);
+extern uint16 abs_s16_to_u16(uint16 a);
 extern void tab_axis_y_u16_idx(uint32 p, uint16 v);
 
 #if SW_VERSION == 430069
@@ -950,21 +950,19 @@ extern sint16 mulfrac_s16(sint16 a, uint16 b);
 extern sint16 mul_s16_u16_sat(sint16 a, uint16 b);
 extern uint8 mul_u16_shr8(uint16 a, uint16 b);
 extern sint16 mul_s16_shr5_sat(sint16 a, uint16 b);
-extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern sint16 sub_s16_sat_lo(sint16 a, uint16 b);
 
 extern uint8 v_4007F, v_400BF, v_400C0, v_400C2, v_400C3, v_400C4, v_400FC;
-extern uint16 v_406B0, v_406BE, v_406C8, v_406CA, v_406CE, v_406D4;
+extern uint16 v_406BE, v_406C8, v_406CA, v_406CE, v_406D4;
 extern sint16 v_406C2, v_406C4;
-extern uint16 v_41006, v_4115A, x_E34C;
+extern uint16 v_41006, x_E34C;
 extern volatile uint16 x_E378;
 extern const uint16 c_700AE, c_700B0, c_700B2, c_700B4, c_700B6, c_700B8;
 extern const uint16 c_7080C, c_70946, c_70A18, c_70A26;
 extern const sint16 c_70A1E, c_70E98, c_70E9A, c_70E9C, c_70E9E;
 extern const uint8 c_70B4F, c_70B90, c_70CAD, c_70DC1, c_70DC2, c_70DC3, c_70DC4, c_70DC8, c_70DC9, c_70E1D;
 extern const sint8 c_70E23;
-extern bit b_FD16_15, b_FD18_0, b_FD18_7, b_FD18_8, b_FD18_9, b_FD18_11, b_FD18_13;
+extern bit b_FD18_7, b_FD18_8, b_FD18_9, b_FD18_11, b_FD18_13;
 
 extern uint8 i_FB52, i_FB53, i_FBEB, i_FBEC;
 extern uint16 i_FDB0;

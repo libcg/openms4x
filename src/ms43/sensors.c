@@ -166,10 +166,6 @@ extern uint16 abs_s16_to_u16(sint16 x);
 extern uint16 limit_s16_signed(uint16 a, uint16 b);
 extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
-#if SW_VERSION == 430037
-extern uint16 x37_E51A, v37_40560, v37_40538;   /* The fourth input of 430037 */
-#endif
-
 /* engine_speed_calc (long sums with saturation) */
 void engine_speed_calc(void) /* 430069: 0x127DA; name inferred */
 {
@@ -1298,7 +1294,6 @@ extern const uint16 c_7070E;
 extern const sint16 c_70E78, c_70E7A;
 #define FDEF_5AF3C(n)   (c_6D08E + 22 * (n))   /* fault n's 22-byte definition in c_6D08E */
 extern uint16 i_FDAE, i_FDB0;
-extern void fmon_report(uint8 *a, const uint8 *b);
 extern uint8 f_51174(uint8 a, uint8 b);
 extern bit b_FD40_5, b_FDB0_13, b_FDB0_14, b_FDB4_12, b_FDB4_15, b_FDB6_0, b_FDB6_10, b_FDB6_6, b_FDB6_9;
 #pragma c166cc swtab 6CC00
@@ -1671,16 +1666,10 @@ extern const uint8 c_70B28, c_70B3A, c_70B38;
 extern const uint16 c_70E76, c_70108;
 extern const uint8 c_6C2C2[];
 extern const uint16 c_6C2CA[], c_6C2D2[];
-extern uint8 v_40097, v_40098;
 extern uint16 x_E13A, x_E140, x_E142, x_E144, x_E146, x_E148;
-extern uint16 n_engine;
 #if SW_VERSION == 430037
-extern uint16 v37_40538;
 extern bit b37_FDBA_2;
 #endif
-extern bit b_FDC2_9;
-extern uint16 tab_curve_near_u16(const uint8 *t, uint16 x);
-extern uint16 sub_u16_sat(uint16 a, uint16 b), clamp_u16(uint16 v, uint16 lo, uint16 hi);
 void teg_model_update(void) /* 430069: 0x16C0A; name inferred */
 {
 	uint16 k, t;
@@ -1765,14 +1754,11 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
    `v_4001B == K && ++v_4001D >= 7` (as in diag_session_fsm), which keeps rl4/rl5 (KCMPLD) as the stock does. */
 extern uint32 vl_404C6, vl_404CC;
 extern uint16 v_404D4, amb_press, amp_ref_calc(uint16 a);
-extern uint8 i_FBD2, v_40019;
+extern uint8 v_40019;
 extern const uint16 c_709F4, c_v_amp_max_diag, c_v_amp_min_diag, c_700C8, c_amp_ref, c_70686, c_70684;
 extern const uint8 c_70AF7, c_70A39, c_70A7E, c_6DC12[], c_6DBFC[], c_6C016[];
-extern bit b_FDC2_5, b_FDC2_6, b_FD08_10;
+extern bit b_FD08_10;
 extern void fmon_report_tstinit(uint8 *a, const uint8 *b, uint8 c, uint8 d);
-extern uint32 lerp_u16_q16(uint32 a, uint16 b, uint16 c);
-extern uint16 div_u32_u16_sat(uint32 a, uint16 b), muldiv_u16_sat(uint16 a, uint16 b, uint16 c),
-	add_u16_s16_sat(uint16 a, sint16 b);
 void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 {
 	uint16 t;
@@ -1837,11 +1823,8 @@ extern uint16 v37_4046E, v37_40470, v37_40476, amb_press;
 extern uint8 v_40019, v37_4001A;
 extern const uint16 c_v_amp_max_diag, c_v_amp_min_diag, c_700C8, c_amp_ref, c37_70626, c37_70624;
 extern const uint8 c37_70A1B, c37_7096B, c37_709A9, c37_6D7D4[];
-extern bit b_FDC2_5, b_FD08_10, b_FD08_11;
+extern bit b_FD08_10;
 extern void fmon_report_tstinit(struct fmon *a, const uint8 *b, uint8 c, uint8 d);
-extern uint32 lerp_u16_q16(uint32 a, uint16 b, uint16 c);
-extern uint16 div_u32_u16_sat(uint32 a, uint16 b), muldiv_u16_sat(uint16 a, uint16 b, uint16 c),
-	add_u16_s16_sat(uint16 a, sint16 b);
 void f37_10000(void)
 {
 	uint16 prev;

@@ -439,8 +439,7 @@ extern const uint8 c_6CFA4[], c_6D044[], c_6D05C[], c_6D050[], c_6CFB0[], c_6CF5
 	c_6CFBC[], c_6CF9C[], c_6CF7C[], c_6CF84[], c_6D01C[], c_6CF4C[], c_6CFF8[], c_6CF64[], c_6D064[];
 extern const uint16 c_6CF70[];
 extern bit b_FD7C_2, b_FD42_15, b_FD4E_10, b_FD70_7, b_FD9A_7, b_FDAC_1;
-extern uint16 sub_u16_sat(uint16 a, uint16 b), mul_u16_shr14_sat(sint16 a, uint16 b),
-	lerp_u16_q5(uint16 a, uint16 b, sint16 f), abs_s16_to_u16(sint16 x), clamp_u16_bounds(uint16 x, uint16 lo, uint16 hi);
+extern uint16 mul_u16_shr14_sat(sint16 a, uint16 b), lerp_u16_q5(uint16 a, uint16 b, sint16 f), abs_s16_to_u16(sint16 x), clamp_u16_bounds(uint16 x, uint16 lo, uint16 hi);
 extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
 #define TB_f441EC_0   VSEL(0x001D106E, 0x001D0F78)
 #define TB_f441EC_1   VSEL(0x001D17B8, 0x001D156C)

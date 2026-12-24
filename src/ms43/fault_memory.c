@@ -878,7 +878,6 @@ void fmem_v40dac_state_clear(void) /* 430069: 0x5AD4E */
 
 extern const uint8 c_70C5C;
 extern bit b_FDBC_1;
-extern void n_424EC(void);
 
 /* fmem_readiness_snapshot_update (037 f37_44C82): snapshot fault-word array v_4110C -> v_41122 once v_40419 >= c_70C5C,
    then handle pending diagnostic/readiness requests in can_rx_amt_state (bits 0x20 / 0x40) or reset

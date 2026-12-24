@@ -14,9 +14,6 @@ extern uint8 v_40020, v_40021, v_40022, v_40025, v_4007F;
 extern uint8 v_40118, v_40119, v_4011A, v_4011B, v_401AC, v_401C1;
 extern sint8 v_s8_4020B;
 extern uint8 v_4042E, v_40433;
-#if SW_VERSION != 430037   /* fcut_req_misfire_cat, fcut_req_mon_l2_b: 430069 only */
-extern uint8 fcut_req_misfire_cat, fcut_req_mon_l2_b;
-#endif
 extern uint8 vb_404E0, vb_404E2, vb_404E4;
 extern uint16 v_404D6, v_404D8, v_404DA, v_404DC, v_404DE, v_404E0, v_404E2, v_404E4;
 extern uint8 v_404D7, v_404D9, v_404DB, v_404E1, v_404E3, v_404E5;
@@ -41,10 +38,6 @@ extern uint8 tab_dmap_bw_u8(uint16 t, uint8 x, uint16 y);
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint8 x);
 extern uint8 tab_dcurve_w_u8_idx(uint16 t, uint16 x);
-extern void tab_axis_x_u16(uint32 p, uint16 v);
-extern void tab_axis_y_u16(uint32 p, uint16 v);
-extern uint8 tab_map_u8(uint32 p);
-extern uint16 tab_map_u16(uint32 p);
 extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
 extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
