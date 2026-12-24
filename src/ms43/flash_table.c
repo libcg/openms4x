@@ -49,7 +49,6 @@ extern uint16 first_even_index(uint8 *p, uint16 n);
 extern void flash_table_slot_scan(void);
 extern void flash_scan_erased_flags(uint8 *flags, uint32 base, uint16 n);
 
-#pragma c166cc frword on
 /* Write keyed record src with CRC-16 into flash table, erasing/compacting as needed. */
 void flash_table_record_write(const far_uint8 *src, uint16 key) /* 430069: 0x49D1A */
 {
@@ -211,7 +210,6 @@ void flash_table_record_write(const far_uint8 *src, uint16 key) /* 430069: 0x49D
     b_FD70_0 = 0;
     b_FD70_1 = 0;
 }
-#pragma c166cc frword off
 
 extern bit b_FD6E_11, b_FD6E_12, b_FD6E_13;
 

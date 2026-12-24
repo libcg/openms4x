@@ -2119,7 +2119,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
             size == 2)
             vol_src = 0;
         fr = F.FRST && v->frame && !(F.FRPACKB && size == 1) &&
-             !((F.FRWORD && opt_true(g, "frword")) && size == 2);
+             !(F.FRWORD && size == 2 && !(v->ty && ty_is_ptr(v->ty)));
         if (F.KEEPCONST2 && kind_is(op, "imm") && size == 2 && v->addr >= 0x8000 && v->addr < 0xC000 &&
             !v->has_page) {
             g_setdesc(g, r, v->name, size, "st", "const");
@@ -2140,7 +2140,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
             cache_del(g, r);
         } else if (F.ALIASST && set_has(&g->addr_taken, v->name) && kind_is(op, "reg") &&
                    !(F.ALIASB && (size == 1 || F.ALIASPW) && set_has(&g->plain_aliased, v->name)) &&
-                   !((F.FRWORD && opt_true(g, "frword")) && v->frame && size == 2)) {
+                   !(F.FRWORD && v->frame && size == 2 && !(v->ty && ty_is_ptr(v->ty)))) {
             cache_del(g, r);
         } else {
             Node *pb = nk(rhs, NK_ArrayRef) ? rhs->name_n : NULL;

@@ -9,7 +9,6 @@ extern uint16 f_4A3DA(void);
 extern far_uint8 * fv_0E45A;
 extern uint16 x_E44A;
 
-#pragma c166cc frword on
 void f_49D1A(void)
 {
     uint16 idx;
@@ -22,4 +21,3 @@ void f_49D1A(void)
         idx = 0;
     x_E44A = idx;
 }
-#pragma c166cc frword off
