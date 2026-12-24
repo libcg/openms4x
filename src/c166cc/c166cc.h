@@ -328,7 +328,6 @@ struct Gen {
     int ifreload_next;
     int callstkeep;    /* CALLSTKEEP scoped pragma: a stored byte call result keeps its st descriptor */
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
-    int widprot;       /* WIDPROT scoped pragma: g_widen avoids registers holding a loaded word variable */
     int noepi;         /* NOEPI scoped pragma: omit unreachable epilogue after trailing unconditional jump */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */

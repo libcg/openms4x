@@ -687,7 +687,22 @@ Op g_widen(Gen *g, Op op, int size, int want) {
         if (pd && has_fr(g, avoid, pd)) avoid |= pd;
         else if (pd) avoid = 0;
         if (F.HUGEPAIR) avoid |= huge_pair_mask(g);
-        r = g_alloc(g, 2, avoid, g->widprot ? 1 : 0);
+        if (F.WIDPROT) {
+            unsigned wp = 0;
+            int rr;
+            for (rr = 0; rr < 16; rr++) {
+                Cache *c = cache_get(g, rr);
+                if (c && strcmp(c->kind, "var") == 0 && !c->key_int && c->size == 2 &&
+                    g_protected(g, rr, 2)) {
+                    Var *gv = map_get(g->globals, c->name);
+                    if (!gv) gv = map_get(&g->vars, c->name);
+                    if (gv && !(gv->has_addr && gv->addr >= 0xFD00 && gv->addr < 0xFE00))
+                        wp |= rbit(rr);
+                }
+            }
+            if (wp && has_fr(g, avoid, wp)) avoid |= wp;
+        }
+        r = g_alloc(g, 2, avoid, 0);
     }
     if (op.val >= 8) {
         copy_rname(a, sizeof a, r, 2);

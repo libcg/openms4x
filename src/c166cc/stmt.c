@@ -1165,8 +1165,6 @@ void g_stmt(Gen *g, Node *s) {
             g->callstkeep = F.CALLSTKEEP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "rvstore"))
             g->rvstore = F.RVSTORE && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "widprot"))
-            g->widprot = F.WIDPROT && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noepi"))
             g->noepi = F.NOEPI && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lbrclr"))

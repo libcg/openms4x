@@ -933,7 +933,6 @@ sint16 ldr_77_xfer(uint16 v);
 /* routine 77: exchange one byte with the SSC device and periodically toggle selected bits via CC13 */
 void ldr_ssc_cc13_framed_toggle(void) /* 430069: 0x0973E; name inferred */
 {
-#pragma c166cc widprot
     sint16 bits;
     const uint8 *w;
     if (LDR_RX_LEN != 10) {
@@ -999,7 +998,6 @@ void ldr_ssc_cc13_framed_toggle(void) /* 430069: 0x0973E; name inferred */
             ldr_tx[3] -= bits;
         w--;
     } while (bits >>= 1);
-#pragma c166cc widprot off
 }
 
 /* restore the SSC device byte and the two framed pins when routine 77 stops */
@@ -3390,7 +3388,6 @@ void ldr_blk6_isr(void);
 /* routine 6: configure pin access and optionally start CC13 periodic toggling */
 void ldr_cc13_pin_toggle(void) /* 430069: 0x086A8; name inferred */
 {
-#pragma c166cc widprot
     if (LDR_RX_LEN != 6) {
         ldr_status = LDR_STATUS_LENGTH;
         return;
@@ -3605,7 +3602,6 @@ void ldr_36_isr(void);
 uint16 ldr_36_pin(uint16 bitaddr, uint16 mode);
 
 #pragma c166cc run E000
-#pragma c166cc widprot
 void ldr_cc13_pin_seq_play(void) /* 430069: 0x08BA2; name inferred */
 {
     uint16 end, start;
@@ -3635,7 +3631,6 @@ void ldr_cc13_pin_seq_play(void) /* 430069: 0x08BA2; name inferred */
     CC13IC_FF92 = 0x0048;
     ldr_hook = (void *)ldr_36_stop;
 }
-#pragma c166cc widprot off
 
 void ldr_36_stop(void) /* 430069: 0x08C46; name inferred */
 {

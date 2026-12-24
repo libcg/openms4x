@@ -1250,10 +1250,8 @@ void vlim_cruise_ctrl_fsm(void) /* 430069: 0x1B3FC, 430037: 0x1A9C8 */
         if (b_FD20_12 && vmax > c_70DD1)
             vmax = c_70DD1;
 #endif
-#pragma c166cc widprot
         if (b_FD18_11 && vs_filt_u16 >= c_70A26
             && (cruise_cmd_state == 2 || cruise_cmd_state == 4 || (cruise_cmd_state == 5 && v_406CC >= c_70A26 && ((uint16)vmax << 7) >= v_406CC))) {
-#pragma c166cc widprot off
             cruise_active_latch = 1;
             b_FD18_11 = 0;
             if (b_FD18_0) {

@@ -254,7 +254,7 @@ diff	testdata/lmdsvw	testdata/lmdsvw/lmdsvw.off.expected	err,merge,env=C166CC_LM
 diff	testdata/lhimark	testdata/lhimark/lhimark.expected	err,merge
 diff	testdata/lhimark	testdata/lhimark/lhimark.off.expected	err,merge,env=C166CC_LHIMARK=0
 diff	testdata/wipst4	testdata/wipst4/wipst4.expected	err,merge
-diff	testdata/wipst4	testdata/wipst4/wipst4.off.expected	err,merge,env=C166CC_WIPST4=0
+diff	testdata/wipst4	testdata/wipst4/wipst4.off.expected	err,merge,env=C166CC_WIPST4=0,C166CC_WIDPROT=0
 diff	testdata/kcmpldi	testdata/kcmpldi/kcmpldi.expected	err,merge
 diff	testdata/kcmpldi	testdata/kcmpldi/kcmpldi.off.expected	err,merge,env=C166CC_KCMPLDI=0
 diff	testdata/bstend	testdata/bstend/bstend.expected	err,merge
