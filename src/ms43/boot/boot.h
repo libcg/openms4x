@@ -9,7 +9,6 @@
  * c166cc select it (docs/compiler-rules.md, "Boot sector code generation"). */
 #pragma c166cc nozob on
 #pragma c166cc nofark2 on
-#pragma c166cc hugeld on
 #pragma c166cc andbyte on
 #pragma c166cc icall 03040
 

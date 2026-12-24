@@ -2559,7 +2559,7 @@ static int expr_deref(Gen *g, Node *e, int want, Op *out) {
                    rv_assign_is(g, want)) {
             r = want;
             busy_add(g, r);
-        } else if (F.HUGELD && opt_true(g, "hugeld") && ty->size == 1 && strcmp(a.kind, "ind") == 0 && a.seg >= 0 && g->hugeld_on &&
+        } else if (F.HUGELD && ty->size == 1 && strcmp(a.kind, "ind") == 0 && a.seg >= 0 && g->hugeld_on && cache_get(g, g->hugeld_r) &&
                    !busy_has(g, g->hugeld_r) && !hugeld_extended(g)) {
             /* HUGELD: a byte read through a segment keeps its register against the next such read */
             r = g_alloc(g, 1, 1u << g->hugeld_r, 1);
