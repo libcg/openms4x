@@ -355,9 +355,9 @@ int g_to_some_reg(Gen *g, Op op, int size, int zo) {
     set_req(g, op);
     if (strcmp(op.kind, "imm") == 0) {
         cr = g_find_cached(g, "const", 1, op.val & 0xFFFF, NULL, size, op.sym);
-        /* ZEROKEEP units: a byte 0 is taken from a scratch register that an earlier "mov rX, #0" or
+        /* ZEROKEEP: a byte 0 is taken from a scratch register that an earlier "mov rX, #0" or
          * "movb rlX, #0" set to 0 and that nothing has written since (069 f_45D28 0x4615C) */
-        if (cr < 0 && F.ZEROKEEP && size == 1 && (op.val & 0xFF) == 0 && opt_true(g, "zerokeep"))
+        if (cr < 0 && F.ZEROKEEP && size == 1 && (op.val & 0xFF) == 0)
             cr = zk_zero_reg(g);
         if (cr >= 0) {
             busy_add(g, cr);

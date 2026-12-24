@@ -709,6 +709,10 @@ int zk_zero_reg(Gen *g) {
         int found = 0;
         r = ord[k];
         if (busy_has(g, r)) continue;
+        {
+            Cache *c = cache_get(g, r);
+            if (!c || strcmp(c->kind, "var") != 0 || c->key_int || strcmp(c->name, "@idx") != 0) continue;
+        }
         snprintf(w1, sizeof w1, "mov r%d, #0", r);
         snprintf(w2, sizeof w2, "movb rl%d, #0", r);
         snprintf(w3, sizeof w3, "mov r%d, ZEROS", r);
