@@ -455,27 +455,26 @@ static void ro_scan(Node *e, int rd) {
     { Node *c; for (c = e->args; c; c = c->next) ro_scan(c, rd); }
     { Node *c; for (c = e->exprs; c; c = c->next) ro_scan(c, rd); }
 }
-static void ro_walk(Node *s, int seq, int inloop) {
+static int ro_walk(Node *s, int seq, int inloop) {
     Node *x;
-    if (!s) return;
+    if (!s) return seq;
     switch (s->kind) {
-    case NK_DeclList: for (x = s->decls; x; x = x->next) ro_walk(x, seq, inloop); return;
-    case NK_Compound: for (x = s->block; x; x = x->next) ro_walk(x, seq, inloop); return;
-    case NK_If: ro_scan(s->cond, inloop ? LIVE_INF : 2*seq+1); ro_walk(s->iftrue, seq, inloop); ro_walk(s->iffalse, seq, inloop); return;
-    case NK_For: ro_scan(s->init, LIVE_INF); ro_scan(s->cond, LIVE_INF); ro_scan(s->next_for, LIVE_INF); ro_walk(s->stmt, seq, 1); return;
-    case NK_While: case NK_DoWhile: ro_scan(s->cond, LIVE_INF); ro_walk(s->stmt, seq, 1); return;
+    case NK_DeclList: for (x = s->decls; x; x = x->next) seq = ro_walk(x, seq, inloop); return seq;
+    case NK_Compound: for (x = s->block; x; x = x->next) seq = ro_walk(x, seq, inloop); return seq;
+    case NK_If: ro_scan(s->cond, inloop ? LIVE_INF : 2*seq+1); seq = ro_walk(s->iftrue, seq, inloop); seq = ro_walk(s->iffalse, seq, inloop); return seq;
+    case NK_For: ro_scan(s->init, LIVE_INF); ro_scan(s->cond, LIVE_INF); ro_scan(s->next_for, LIVE_INF); return ro_walk(s->stmt, seq, 1);
+    case NK_While: case NK_DoWhile: ro_scan(s->cond, LIVE_INF); return ro_walk(s->stmt, seq, 1);
     case NK_Switch:
         ro_scan(s->cond, inloop ? LIVE_INF : 2*seq+1);
-        ro_walk(s->stmt, seq, inloop);
-        return;
+        return ro_walk(s->stmt, seq, inloop);
     case NK_Case: case NK_Default:
         seq++;
-        for (x = s->stmts; x; x = x->next) ro_walk(x, seq, inloop);
-        return;
+        for (x = s->stmts; x; x = x->next) seq = ro_walk(x, seq, inloop);
+        return seq;
     default:
         seq++;
         ro_scan(s, inloop ? LIVE_INF : 2*seq);
-        return;
+        return seq;
     }
 }
 static int live_walk(Gen *g, Node *s, int seq, int inloop) {
@@ -868,9 +867,9 @@ int g_protected(Gen *g, int r, int size) {
         return 0;
     /* BSTEND: a byte variable stored straight from a call result stops protecting its register after the statement
        (or the if/switch condition) that stored it, when the variable is not read again in the function */
-    if (F.BSTEND && opt_true(g, "bstend") && g->st_call[r] && size == 1 && c && strcmp(c->kind, "var") == 0 && c->how_set && !strcmp(c->how, "st") &&
-        c->size == 1 && g->st_gid[r] == c->genid && (2 * live_find(st_cur_node) + st_cur_cond) > 2 * g->st_lseq[r] && g->live_ready &&
-        map_int(&live_ro, c->name, -1) <= 2 * g->st_lseq[r])
+    if (F.BSTEND && g->st_call[r] && size == 1 && c && strcmp(c->kind, "var") == 0 && c->how_set && !strcmp(c->how, "st") &&
+        c->size == 1 && g->st_gid[r] == c->genid && st_cur_cond && live_find(st_cur_node) > g->st_lseq[r] && g->live_ready &&
+        map_int(&live_ro, c->name, -1) < 0)
         return 0;
     return c && strcmp(c->kind, "var") == 0 && c->how_set &&
            (!strcmp(c->how, "st") || !strcmp(c->how, "rom")) && c->size == size;

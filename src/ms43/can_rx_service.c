@@ -3,8 +3,6 @@
  * Its own translation unit because it declares draft-local views that other modules declare differently:
  * i_FDAE, x_EFD6 and x_EFD7 volatile, x_E1A6 as a word (docs/compiler-rules.md, "Translation-unit boundaries"). */
 #include "ms43.h"
-/* Byte stores of a call result stop protecting their register after the storing statement (BSTEND; scoped, see docs/compiler-rules.md). */
-#pragma c166cc bstend on
 #include "adc.h"
 #include "bankst.h"
 #include "c167.h"
