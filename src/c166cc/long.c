@@ -1019,7 +1019,7 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
         }
         if (strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && v->has_page)
             return lv_far(v->page, v->addr);
-        if (F.LCALLST && opt_true(g, "lcallst") && strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && !v->has_page && !v->frame) {
+        if (F.LCALLST && strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && ty_is_ptr(v->ty) && !v->has_page && !v->frame) {
             int rl = g_find_cached(g, "var", 0, 0, cc_strf("%s#clo", v->name), 2, NULL);
             int rh = g_find_cached(g, "var", 0, 0, cc_strf("%s#chi", v->name), 2, NULL);
             if (rl >= 0 && rh == rl + 1) return lv_pair(rl, rh, 0);
@@ -1861,7 +1861,7 @@ void g_lassign(Gen *g, Var *v, Node *e) {
         if (prot && x.lo < 8 && x.hi < 8) {
             g_setdesc(g, x.lo, cc_strf("%s.lo", v->name), 2, "st", NULL);
             g_setdesc(g, x.hi, cc_strf("%s.hi", v->name), 2, "st", NULL);
-        } else if (F.LCALLST && opt_true(g, "lcallst") && x.lo < 8 && x.hi < 8 && nk(e, NK_FuncCall) && strcmp(v->where, "mem") == 0 &&
+        } else if (F.LCALLST && x.lo < 8 && x.hi < 8 && nk(e, NK_FuncCall) && strcmp(v->where, "mem") == 0 && v->ty && ty_is_ptr(v->ty) &&
                    !v->has_page && !v->frame) {
             /* LCALLST: a long call result stored to memory stays in its registers, which a later read of the
              * variable as a pair reuses */
