@@ -16,7 +16,6 @@
 #pragma c166cc lhomereg on
 #pragma c166cc lcmpne on
 #pragma c166cc lstdirect on
-#pragma c166cc hugekrf on
 #pragma c166cc icall 03040
 
 /* ---- C167 serial channel ASC0 (C167CR user's manual: S0CON, S0xIC interrupt control) */

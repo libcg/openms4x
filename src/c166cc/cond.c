@@ -768,11 +768,12 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
         nk(e->left->expr, NK_ID) && nk(e->right->expr, NK_ID) &&
         !strcmp(e->left->expr->name, e->right->expr->name))
         huge = 2;
-    /* HUGEKRF: and a word compare of a variable with a read through a constant huge pointer (*(huge T *)K) */
-    if (!asg && !asgc && !blr && !huge && F.HUGEKRF && opt_true(g, "hugekrf") && size == 2 && !rc_set && nk(e->left, NK_ID) &&
+    /* HUGEKRF: and a word compare of a non-register variable with a read through a constant huge pointer (*(huge T *)K) */
+    if (!asg && !asgc && !blr && !huge && F.HUGEKRF && size == 2 && !rc_set && nk(e->left, NK_ID) &&
         is_unop(e->right, "*") && nk(e->right->expr, NK_Cast) && cval(e->right->expr->expr, &dummy)) {
+        Var *lv = g_lookup(g, e->left->name);
         Type *pt = g_etype(g, e->right->expr);
-        if (pt && ty_is_ptr(pt) && pt->is_huge) huge = 3;
+        if (lv && strcmp(lv->where, "reg") != 0 && pt && ty_is_ptr(pt) && pt->is_huge) huge = 3;
     }
     /* DEREFRF: a byte compare of *p with q[k] (k a non-zero constant or a variable; p, q register pointers)
      * reads q[k] first */
