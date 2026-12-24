@@ -1,6 +1,7 @@
 /* camctl_position_ctrl (037 f37_37D3E): per-cam position controller, called once per cam with the cam's control record, its
  * calibration block and its flag word (copied to i_FDAE for the run and written back at the end) */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 #include "bankst.h"
 #include "calobj.h"
@@ -56,21 +57,11 @@ extern uint8 v_4007F;
 extern uint32 v_u32_40C16;
 extern const uint8 c_70B02, c_70B06, c_70B50, c_70B51, c_70B66, c_70B73, c_70B74, c_70C6E;
 extern uint16 abs_s16_to_u16(sint16 x);
-extern uint16 div_u32_u16_sat(uint32 a, uint16 b), div_frac_u16_sat(uint16 a, uint16 b);
-extern uint16 muldiv_u16_sat(uint16 a, uint16 b, uint16 c);
-extern uint16 sub_u16_sat(uint16 a, uint16 b), add_u16_sat(uint16 a, uint16 b);
-extern uint16 sub_s16_sat(uint16 a, uint16 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
-extern sint16 sub_s16_sat_lo(sint16 a, uint16 b);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern sint16 mul_s16_shr14_sat(sint16 a, uint16 b);
 extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
 extern uint16 f_516E8(uint16 a, uint16 b);
-extern sint8 sub_s8_sat(uint8 a, uint8 b);
-extern uint8 f_51174(uint8 a, uint8 b);
-extern uint8 absdiff_s16(uint16 a, uint16 b);
-extern uint8 add_u8_s16_sat(uint16 a, sint16 b);
-extern uint32 cap_time32_t8(volatile uint16 *t);
 
 #define CC_AXES     tab_axis_x_u8(TB_f34C8C_1, v_4007F); tab_axis_y_u8(TB_f34C8C_2, v_4042F)
 #define CC_HI8(p)   ((uint16)(p)->m_40970 << 8)

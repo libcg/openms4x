@@ -2,6 +2,7 @@
  * (boot_run_blocks, by routine number from the request telegram).  Each is loaded in the 0x08000 sector and
  * compiled for its run address LOADER_RAM (link/boot.ld `run=`); they reach the loader through the service table. */
 #include "ms43.h"
+#include "loader.h"
 #include "../generated/loader_blocks_data.h"
 
 #pragma c166cc dpp 0 0
@@ -10,7 +11,6 @@
 
 extern uint8 ldr_rx[];                  /* 430069: 0xF600; request telegram, length byte first (name inferred) */
 extern uint8 ldr_tx[];                  /* 430069: 0xF700; reply telegram, length byte first (name inferred) */
-extern uint8 ldr_status;                /* 430069: 0xF702; reply status (name inferred) */
 #define LDR_RX_LEN      ldr_rx[0]
 #define LDR_TX_LEN      ldr_tx[0]
 #define LDR_TX_DATA     (&ldr_tx[3])    /* reply data after length, status and routine number (name inferred) */
@@ -192,7 +192,6 @@ extern union ldr_work_area ldr_work;    /* 430069: 0xF9C0 (name inferred) */
 #define ldr_ssc_word    ldr_work.word
 #define ldr_cap_buf     ldr_work.cap
 #define LDR_SSC_BYTES   ((uint8 *)&ldr_ssc_buf)
-extern volatile bit PSW_FF10_1;
 #define PSW_C           PSW_FF10_1      /* carry of the operation before it */
 #define SSC_CMD_READ_DATA   5           /* read device memory at the 16-bit address in the request (name inferred) */
 #define LDR_TX_MAX      0xFC            /* reply data bytes that fit the telegram (name inferred) */
@@ -239,7 +238,6 @@ void ldr_ssc_mem_read(void) /* 430069: 0x0A04A; name inferred */
 struct ldr_part_text {                  /* the 12 characters of a part number (name inferred) */
     char c[12];
 };
-void ldr_part_number_read(void);
 extern const char ldr_part_number[13];
 
 #pragma c166cc run E000
@@ -261,7 +259,6 @@ const char ldr_part_number[13] = GEN_ldr_part_number;    /* 430069: 0x0869A (nam
 extern volatile uint8 P0L_FF00, P0H_FF02, P1L_FF04, P1H_FF06, P2H_FFC1, P3H_FFC5, ZEROS_FF1C, P5_FFA2, P5H_FFA3;
 extern volatile uint16 P2_FFC0, P3_FFC4, P4_FFC8, P6_FFCC, P7_FFD0, P8_FFD4;   /* word ports, read here by their low byte */
 #define PORT_LO(p)      ((volatile uint8 *)&(p))
-void ldr_pin_list_read(void);
 extern const uint8 ldr_pin_list[17];
 extern volatile uint8 *const ldr_port_bytes[16];
 
@@ -306,7 +303,6 @@ struct ldr_port {                       /* the two bytes of a port, read high by
     volatile uint8 *lo;
     volatile uint8 *hi;                 /* ZEROS for an 8-bit port */
 };
-void ldr_port_bytes_read(void);
 extern const struct ldr_port ldr_ports[8];
 #define LDR_PORTS       8
 
@@ -339,7 +335,6 @@ const struct ldr_port ldr_ports[8] = {  /* 430069: 0x09026 (name inferred) */
 /* ---- routine 75: CRC-16 (polynomial 0xA001, reflected) of memory areas */
 extern uint16 ldr_crc_tab[256];         /* 430069: 0xE1A6; byte table, in RAM after routine 75's image (name inferred) */
 extern const uint16 ldr_crc_basis[8];
-void ldr_mem_crc16_calc(void);
 uint16 ldr_crc_areas(huge_uint16 *q);
 void ldr_crc_bytes(huge_uint8 *p, huge_uint8 *last);
 huge_uint8 *ldr_crc_rx_addr(const uint8 *p);
@@ -442,10 +437,7 @@ const uint16 ldr_crc_basis[8] = {       /* 430069: 0x092F6; name inferred */
 
 /* ---- SSC device (routines 76, 102 and 104 to 106) */
 extern volatile bit SSCCON_FFB2_10;     /* SSCPE: SSC phase error */
-extern volatile uint16 SSCRB_F0B2;
 extern volatile bit CCM6_FF26_7;
-extern volatile bit P3_FFC4_8;
-extern volatile uint16 T5_FE46;
 #define SSC_DEV_SELECT  0x0017, 0xCF3C  /* svc_ssc_select arguments for a device command (name inferred) */
 #define SSC_CMD_EWEN    0x1300          /* device command: write enable (name inferred) */
 #define SSC_CMD_WRITE   0x1400          /* device command: write the word at an address (name inferred) */
@@ -481,7 +473,6 @@ extern struct ldr_reg_bank i37_FC00;
 #endif
 typedef void (*ldr_ram_cell_fn)(volatile huge_uint16 *p, struct ldr_ram_result *res);
 extern struct ldr_ram_range ldr_ram_ranges[3];
-void ldr_ram_and_ssc_test(void);
 void ldr_ram_test_all(void);
 void ldr_ram_test(const struct ldr_ram_range *range, struct ldr_ram_result *res);
 void ldr_ram_cell_a(volatile huge_uint16 *p, struct ldr_ram_result *res);
@@ -771,7 +762,6 @@ struct capcom_timer {                   /* the unit's first timer */
     uint16 t_second;                    /* T1 / T8 */
     uint16 rel;                         /* T0REL / T7REL */
 };
-void ldr_pin_pulse_drive(void);
 void ldr_pwm_stop(void);
 void ldr_pwm_capcom(void);
 void ldr_pwm_pwm(void);
@@ -915,7 +905,6 @@ extern volatile bit PSW_FF10_0;
 #define PSW_N           PSW_FF10_0      /* sign of the value moved or computed before it */
 extern struct ldr_pin_stub ldr_wire_pins[3];    /* 430069: 0xE1B8; LOADER_RAM after routine 78: access code for its clock, data and enable pins (name inferred) */
 extern const uint8 ldr_wire_weights[8];
-void ldr_ssc_wire_exchange(void);
 uint16 ldr_wire_xfer(uint16 v);
 uint16 ldr_wire_reverse(uint16 v);
 #define LDR_WIRE_ERR_ARG    0x80B0      /* bad bit position (request byte 3) (name inferred) */
@@ -925,7 +914,6 @@ uint16 ldr_wire_reverse(uint16 v);
 extern void *ldr_cc13_hook;             /* 430069: 0xF802 (name inferred) */
 extern volatile uint16 CC13_FE9A, CCM3_FF58, CC13IC_FF92;
 extern volatile bit CC13IC_FF92_6;
-extern volatile uint16 T6_FE48, CAPREL_FE4A;
 
 /* ---- routine 77: SSC output toggle with 3-pin framing driven by CC13 (T1) */
 extern volatile bit T0IC_FF9C_7;
@@ -937,7 +925,6 @@ extern struct ldr_pin_stub i37_E268[3];
 extern struct ldr_pin_stub ldr_77_pins[3]; /* 430069: 0xE268; LOADER_RAM after routine 77 (name inferred) */
 #endif
 extern const uint8 ldr_77_weights[8];
-void ldr_ssc_cc13_framed_toggle(void);
 void ldr_77_stop(void);
 void ldr_77_isr(void);
 sint16 ldr_77_xfer(uint16 v);
@@ -1188,7 +1175,6 @@ extern volatile bit T5CON_FF46_6, T6CON_FF48_6, T6CON_FF48_15, T5IC_FF66_7;
 #define T5IR            T5IC_FF66_7
 extern volatile uint16 *const ldr_cap_ic_hi[3];
 extern const uint8 ldr_cap_modes[4];
-void ldr_capcom_pulse_meas(void);
 void ldr_cap_measure(uint16 ch, uint16 pre);
 
 #pragma c166cc run E000
@@ -1450,7 +1436,6 @@ uint16 ldr_pw_edge(void) /* 430069: 0x08E34; name inferred */
 }
 #endif
 
-extern volatile uint16 CCM6_FF26;
 extern volatile uint8 WDT_FEAE;
 extern volatile uint16 ldr_adc_mux;     /* 430069: 0xC000; external A/D input multiplexer latch (name inferred) */
 #define CCM6_MUX_MASK   0x0007          /* CC24-CC26 mode bits select the multiplexer input (name inferred) */
@@ -1625,7 +1610,6 @@ struct can_regs {                       /* C167 CAN module register block */
 #define LDR_CAN_BASE    ((struct can_regs *)ldr_ssc_buf.word)
 extern volatile uint16 T1_FE52;
 void *memset(void *d, int c, uint16 n);  /* inline for a constant count (compiler rule MEMSETI) */
-void ldr_can_msg_ram_test(void);
 uint16 ldr_can_ram_test(void);
 uint16 ldr_can_ram_cell(uint8 *p, uint8 v);
 uint8 ldr_can_ram_expect(uint16 a, uint16 v);
@@ -1752,7 +1736,6 @@ uint8 ldr_can_ram_expect(uint16 a, uint16 v) /* 430069: 0x0A25A; name inferred *
 #define CAN_MCR_TXRQ      0x2000        /* object 2 transmit still requested */
 #define CAN_MCR_NEWDAT    0x0200        /* object 1 new data */
 #define CAN_TIMEOUT       0x32          /* T1 ticks to wait for a transfer (name inferred) */
-void ldr_can_loopback_test(void);
 void ldr_can_obj_check(sint16 n, volatile struct can_regs *can);
 void ldr_can_report(uint16 code, uint16 obj);
 extern const uint8 ldr_can_patterns[8][2];
@@ -1855,7 +1838,6 @@ const uint8 ldr_can_patterns[8][2] = {  /* 430069: 0x0A4BC (name inferred) */
     GEN_ldr_can_patterns
 };
 
-void ldr_ssc_full_mem_test(void);
 sint16 ldr_ssc_test(uint16 mode, uint16 v);
 sint16 ldr_ssc_read(uint16 *buf, uint16 a, sint16 n);
 sint16 ldr_ssc_write(const uint16 *buf, uint16 a, sint16 n);

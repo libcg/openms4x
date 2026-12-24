@@ -3,6 +3,7 @@
  * tables. Both software versions build from this file; bits, XRAM words and calibration
  * constants remap per version via the shared tables. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 #include "calapi.h"
 

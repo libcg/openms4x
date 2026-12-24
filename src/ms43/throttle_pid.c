@@ -1,5 +1,6 @@
 /* throttle_pid.c - electronic throttle PID controller and PWM output (thr_pid_pwm_step). */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 #include "calapi.h"
 
@@ -19,7 +20,6 @@ extern const uint16 c_708F0, c_70994, c_70998, c_709A4, c_709A6, c_70A32, c_70E6
 extern const sint16 c_7078C, c_70E66, c_70E68, c_70E6C, c_70E6E, c_70E70, c_70E8A;
 
 extern uint16 abs_s16_to_u16(sint16 x);
-extern sint32 f_510EC(sint32 a, sint32 b);
 extern sint16 f_5111E(sint16 a, sint16 b);
 extern sint16 f_51584(sint16 a, sint16 b, sint16 c);
 extern sint32 f_5164C(sint32 a, uint16 b);

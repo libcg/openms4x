@@ -500,7 +500,6 @@ void mon_l2_tco_mirror_init(void) /* 430069: 0x52284 */
    and exit (doubled). */
 extern uint8 v_40433;
 extern const uint8 c_71302, c_71304, c_71305, c_71306;
-extern uint16 slew_u16(uint16 a, uint16 b, uint16 c);
 /* Level-2 safety monitor: coolant temperature mirror & plausibility check. */
 void mon_l2_tco_plaus_check(void) /* 430069: 0x522B6 */
 {
@@ -1416,7 +1415,7 @@ void sched_set_relay_hold_bit(void) /* 430069: 0x580BE; name inferred */
 }
 
 extern bit b_FD6C_11, b_FD6C_12, b_FDCE_10, b_FDCE_14, b_FDCC_10, b_FDCC_14;
-extern void hw_digital_inputs_debounce(void), sched_task_supply_mon(void), fmon_ee_fault_debounce(void);
+extern void sched_task_supply_mon(void), fmon_ee_fault_debounce(void);
 
 void sched_o2_heater_pwm_task(void) /* 430069: 0x580DE; name inferred */
 {
@@ -1632,7 +1631,7 @@ void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
    to 5 through the two traps 0x68 / 0x69.  The 430037 twin differs only in bit addresses. */
 extern uint16 x_E572, x_E570, x_E64C;
 extern const uint8 c_70D8B, c_70D8F, c_70D90;
-extern void f_49BEE(void), diag_timers_floor_if_ok(void), pedal_etc_predrive_diag(void), cb_i_fbd5_thresh_check_b(void), sys_state_crank_entry(void), sched_chain_5f3d2_5f3bc(void), hw_ign_dwell_schedule(void), hw_t3_timer_init(void), adc_pec7_scan_init(void), sys_state_vb_gate_check(void), f_5E646(void), sched_chain_5f3d2_5fdde(void), sys_state_afterrun_seed(void), sys_state_main_relay_on(void), sys_state_crank_warmup(void), cb_i_fbd5_thresh_check_full(void), sys_state_run_step(void), sys_state_hw_reinit(void), sys_state_crank_reinit(void), sys_state_start_defaults(void), sys_state_afterrun_clear(void), sys_state_afterrun_enter(void), cb_i_fbd5_thresh_check_a(void), sys_state_afterrun_exit(void), hw_shutdown_outputs_seq(void);
+extern void f_49BEE(void), diag_timers_floor_if_ok(void), cb_i_fbd5_thresh_check_b(void), sys_state_crank_entry(void), sched_chain_5f3d2_5f3bc(void), hw_ign_dwell_schedule(void), hw_t3_timer_init(void), adc_pec7_scan_init(void), sys_state_vb_gate_check(void), sched_chain_5f3d2_5fdde(void), sys_state_afterrun_seed(void), sys_state_main_relay_on(void), sys_state_crank_warmup(void), cb_i_fbd5_thresh_check_full(void), sys_state_run_step(void), sys_state_hw_reinit(void), sys_state_crank_reinit(void), sys_state_start_defaults(void), sys_state_afterrun_clear(void), sys_state_afterrun_enter(void), cb_i_fbd5_thresh_check_a(void), sys_state_afterrun_exit(void), hw_shutdown_outputs_seq(void);
 #pragma c166cc swtab 6E4F2
 void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */
 {
@@ -1830,7 +1829,7 @@ void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */
 
 /* sched_task_air_load (037 f37_2DCB6, same task-table slot): runs opstate_amb_press_corr .. ee_load_tco_term_calc (fmon_load_cond_fsm_diag only while cfg_trans_auto is clear);
    430069 then copies i_F638 / i_F63C into v_405A4 / v_405A6 when b_FD26_4 / b_FD26_3 are set */
-extern void opstate_amb_press_corr(void), fmon_maf_corr_plaus_diag(void), vlim_wheel_speed_calc(void), fmon_load_cond_fsm_diag(void), fuel_cat_heat_enrich_step(void), fmem_readiness_snapshot_update(void), vanos_ti_as_timer_init(void), ee_load_tco_term_calc(void);
+extern void opstate_amb_press_corr(void), fmon_maf_corr_plaus_diag(void), vlim_wheel_speed_calc(void), fmon_load_cond_fsm_diag(void), fuel_cat_heat_enrich_step(void), fmem_readiness_snapshot_update(void), ee_load_tco_term_calc(void);
 void sched_task_air_load(void) /* 430069: 0x58A18; name inferred */
 {
     opstate_amb_press_corr();

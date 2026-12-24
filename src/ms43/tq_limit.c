@@ -25,10 +25,8 @@ extern const uint16 c_709B4, c_709B6, c_709BC, c_709AC, c_709AE, c_70726, c_706A
 extern const uint8 c_70B2A, c_70CBF, c_70E06, c_70D0A, c_70D0B;
 extern const uint16 c_700FE;
 
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint8 a, uint8 b);
-extern uint16 slew_u16(uint16 a, uint16 b, uint16 c);
 extern uint16 tab_dmap_bw_u16(uint16 t, uint8 x, uint16 y);
 extern uint8 tab_dmap_bw_u8(uint16 t, uint8 x, uint16 y);
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
@@ -36,8 +34,6 @@ extern uint8 tab_dcurve_b_u8(uint16 t, uint8 x);
 extern uint8 tab_dcurve_w_u8_idx(uint16 t, uint16 x);
 extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
-extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
-extern void f_5844A(void);
 
 #define T_4122 VSEL(0x4122, 0x410A)
 #define T_412E VSEL(0x412E, 0x4116)

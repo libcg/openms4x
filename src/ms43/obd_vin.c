@@ -1,6 +1,7 @@
 /* obd_vin.c - OBD Mode 09 INF_VIN reply (obd_mode9_vin_reply, 430069 only). */
 #include "ms43.h"
 
+#include "protos.h"
 #if SW_VERSION == 430069
 
 extern void (*fc_0021C)(void);

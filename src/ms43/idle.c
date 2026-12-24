@@ -46,7 +46,6 @@ extern uint8 v_40F66[], v_40F7E[], v_40FA6[], v_40FBE[];
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint16 a, uint16 b);
 
 /* 0x1C8B8 */

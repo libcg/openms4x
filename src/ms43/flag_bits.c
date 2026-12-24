@@ -5,6 +5,7 @@
  * not by direct call, which is why they are small and standalone. Each routine is named after the status bit it sets or clears (430069 bit name). Both software versions build from this file; the bit a given
  * routine touches is remapped per version by the shared bit table. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 void flag_clr_fd0e_12(void) /* 430069: 0x13860 */ { b_FD0E_12 = 0; }

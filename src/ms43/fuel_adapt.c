@@ -26,7 +26,6 @@ struct ch5a { uint16 w[0x0C]; uint16 w18; uint16 pad1a[VSEL(0x26, 0x24)]; uint16
 extern const uint16 c_crlc_sum_ti_ad_fac; /* 430069: 0x70102 */
 extern const uint16 c_ti_ad_fac_mmv_dif; /* 430069: 0x70956 */
 
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
 uint16 ti_ad_add_step(uint16 *p, uint8 b) /* 430069: 0x5AA9E; name inferred */
 {

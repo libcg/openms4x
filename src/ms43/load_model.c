@@ -1,6 +1,7 @@
 /* Intake manifold pressure / air-mass load model and cam-phase map interpolation (load_model_airmass_calc; 037 f37_3D7EC). */
 #include "ms43.h"
 
+#include "protos.h"
 extern bit b_FD14_9, b_FD14_10, b_FD2A_12, b_FD2C_9, b_FD2C_11;
 extern bit b_FD42_6, b_FD42_7, b_FD42_8, b_FD42_9, b_FD42_10;
 extern bit b_FD48_0, b_FD98_0, b_FD98_2;
@@ -20,8 +21,6 @@ extern uint16 i_FD98;
 extern const uint16 c_7072C, c_70734, c_70736, c_70738, c_70782;
 extern const uint8 c_70B33, c_70BD5, c_70BD6;
 
-extern void f_50002(uint32 tab, uint16 x);
-extern void f_50114(uint32 tab, uint16 x);
 extern uint16 f_50168(uint32 tab);
 #if SW_VERSION == 430037
 extern sint16 f37_504D6(uint32 tab);
@@ -30,7 +29,6 @@ extern sint16 f37_504D6(uint32 tab);
 extern sint16 f_50454(uint32 tab);
 #define CURVE_IDX f_50454
 #endif
-extern void f_50462(uint32 tab, uint16 x);
 extern uint8 f_505B2(uint16 tab, uint16 x, uint16 y);
 extern uint8 f_506D6(uint16 tab, uint16 x);
 extern uint16 f_50888(uint16 tab, uint16 x, uint16 y);
@@ -39,15 +37,12 @@ extern uint16 f_50B4A(uint16 tab, uint16 x, uint16 y);
 extern uint16 f_50D96(uint16 tab, uint16 x);
 extern uint16 f_5114A(uint16 a, sint16 b);
 extern uint16 f_51184(uint16 a, uint16 b);
-extern uint16 f_511B6(uint16 a, uint16 b, uint16 k);
 extern uint16 f_51380(uint16 a, uint16 b, uint16 c);
 extern uint8 f_51434(uint16 a, uint16 b);
-extern sint16 f_51516(uint16 a, sint16 b, uint16 c);
 extern uint16 f_516E8(sint16 a, uint16 b);
 extern uint16 f_51900(uint16 a, uint16 b);
 extern uint16 f_5191A(uint16 a, uint16 b);
 extern sint16 f_51B8E(uint16 a, uint16 b);
-extern uint16 f_51BD0(uint16 a, uint16 b);
 extern uint16 f_51BFE(uint16 a, uint16 b);
 
 #define T_4C60 VSEL(0x4C60, 0x49FC)

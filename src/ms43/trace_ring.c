@@ -3,6 +3,7 @@
  * task_q_hi_rd, flagging overflow (flag_task_q_hi_ovf) and advancing the read index. Shares
  * its body with f_60000(x); this caller inlines the constant code 14. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 /* Enqueue trace event 14 into task_q_hi_buf ring buffer. */

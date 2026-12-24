@@ -28,7 +28,6 @@ extern const uint16 c_crlc_dly_ad; /* 430069: 0x700EE */
 extern sint16 v_s16_40CC0, v_s16_40E2E;
 extern uint16 i_F9C0[24];
 
-extern uint8 ee_write_block(uint16 a, uint16 b, uint16 c);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint16 mulfrac_s16(sint16 a, uint16 b);
 

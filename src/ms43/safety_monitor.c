@@ -1,6 +1,7 @@
 /* Monitoring controller (watchdog / SPI Q&A) protocol state machine. */
 #include "ms43.h"
 
+#include "protos.h"
 extern bit b_FD7E_8, b_FD7E_10, b_FD7E_11, b_FD7E_12, b_FD7E_13, b_FD7E_14, b_FD7E_15;
 extern bit b_FD80_0, b_FD80_1, b_FD80_2, b_FD80_3, b_FD80_4, b_FD80_6;
 extern bit b_FD82_8, b_FD84_6, b_FDDA_6, b_FDE8_4, b_FDFE_9;
@@ -27,7 +28,6 @@ extern uint16 i_FDDC;
 extern const uint16 c_6E4D2[];
 
 extern void hw_ssc_spi_init(void);
-extern void ram_mirror_u8_store(uint8 *a, uint8 *b, uint8 v);
 extern void f_61192(uint16 code);
 extern uint8 xor_checksum_8(volatile uint8 *p);
 extern void sfr_cc7_irq_enable(void);
@@ -364,7 +364,6 @@ uint8 xor_checksum_8(volatile uint8 *p) /* 430069: 0x611F4; name inferred */
 }
 
 /* mon_cnt_bump_or_reset: bump the byte counter *p by inc while it is below lim; once it reaches lim, report code. */
-extern void sw_reset_counted(uint8 v);
 void mon_cnt_bump_or_reset(uint8 *p, uint16 inc, uint8 lim, uint8 code) /* 430069: 0x6121E; name inferred */
 {
 	if (*p < lim)

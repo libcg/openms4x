@@ -10,7 +10,6 @@
 extern uint16 i_F9C0[8];
 extern uint32 scratch_u32, x_E37C;
 
-extern uint8 ee_write_block(uint16 a, uint16 b, uint16 c);
 
 void immo_ee_write_a(void) /* 430069: 0x2F628; name inferred */
 {

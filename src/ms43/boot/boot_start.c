@@ -3,9 +3,7 @@
 #include "boot.h"
 
 extern _far void boot_asc0_init(void);          /* 430069: 0x00400 */
-extern _far void diag_session_start(void);      /* 430069: 0x013D8 */
 extern _near void boot_main(void);              /* 430069: 0x01EB8 */
-extern volatile bit b_FF10_11;
 #define IEN         b_FF10_11                   /* PSW: global interrupt enable */
 #define PROG_MASK_BOOT  0xFE00                  /* compatibility masks boot_select passes (names inferred) */
 #define PROG_MASK_PROG  0xFC00

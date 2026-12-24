@@ -3,6 +3,7 @@
  * in both; where a leaf also touches scratch RAM those bytes are remapped
  * per version by the shared data table. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 #include "c167.h"
 

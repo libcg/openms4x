@@ -95,11 +95,9 @@ extern volatile uint16 e_F052, i_FD98;
 extern uint8 sub_u8_sat(uint16 v, uint16 n);
 extern uint8 tab_dcurve_b_u8(const uint8 *t, uint16 x);
 extern uint16 tab_curve_near_u16(const uint8 *t, uint16 x);
-extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
 extern uint16 fuel_adapt_ratio_scale(struct ch5a *p);
 extern void lam_ctl_limit(struct ch5a *p);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
 extern sint16 clamp_s16(uint16 a, uint16 b, uint16 c);
 
@@ -426,8 +424,7 @@ extern const uint8 c_6CFA4[], c_6D044[], c_6D05C[], c_6D050[], c_6CFB0[], c_6CF5
 	c_6CFBC[], c_6CF9C[], c_6CF7C[], c_6CF84[], c_6D01C[], c_6CF4C[], c_6CFF8[], c_6CF64[], c_6D064[];
 extern const uint16 c_6CF70[];
 extern bit b_FD4E_10, b_FD70_7;
-extern uint16 mul_u16_shr14_sat(sint16 a, uint16 b), lerp_u16_q5(uint16 a, uint16 b, sint16 f), abs_s16_to_u16(sint16 x), clamp_u16_bounds(uint16 x, uint16 lo, uint16 hi);
-extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
+extern uint16 mul_u16_shr14_sat(sint16 a, uint16 b), lerp_u16_q5(uint16 a, uint16 b, sint16 f), abs_s16_to_u16(sint16 x);
 #define TB_f441EC_0   VSEL(0x001D106E, 0x001D0F78)
 #define TB_f441EC_1   VSEL(0x001D17B8, 0x001D156C)
 #define TB_f441EC_2   VSEL(0x001F199C, 0x001F0E30)
@@ -1001,7 +998,6 @@ extern uint32 x_E67C;
 extern uint8 x_E001;
 extern bit b_FD7E_8, b_FDDC_5, b_FDDC_13;
 extern void rom_sum_u16_huge(uint32 addr, uint16 nwords, uint32 *sum);
-extern void sw_reset_counted(uint8 v);
 
 /* fuel_rom_chk_step (037 f37_563D0): incremental code- and calibration-monitor checksum step. */
 void fuel_rom_chk_step(void) /* 430069: 0x5FB80 */
@@ -1233,8 +1229,6 @@ extern uint8 v_40124, v_40125, v_40126, v_40127, v_40128, v_40129;
 extern uint16 v_4085C;
 extern bit b_FD24_11, b_FD24_12;
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
-extern uint8 f_51174(uint8 a, uint8 b);
-extern uint16 f_51BD0(uint16 a, uint16 b);
 
 #define ECF_PWM_START(v)                                                     \
     {                                                                    \
@@ -1368,11 +1362,8 @@ extern sint32 abs_s32(sint32 x);
 extern sint32 lerp_weighted_s32_sat(sint32 a, sint32 b, uint16 c, uint16 d);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint32 lerp_s16_q16(sint32 a, sint16 b, uint16 f);
-extern uint32 f_51250(uint32 a, uint16 b, uint16 f);
 extern sint16 mul_s16_shr13_sat(sint16 a, uint16 b);
 extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
-extern sint16 mul_s16_q15_sat(sint16 a, uint16 b);
-extern sint32 mul_s16_u16_s32(sint16 a, uint16 b);
 extern sint32 ashr_s32(sint32 x, uint16 n);
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 

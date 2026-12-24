@@ -107,7 +107,6 @@ extern volatile uint16 v_41B5C, v_41B62;
 
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern uint8 add_u8_sat(uint8 a, uint16 b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);

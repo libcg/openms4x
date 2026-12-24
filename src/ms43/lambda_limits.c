@@ -10,7 +10,6 @@
 
 
 extern sint16 add_s16_sat(uint16 a, uint16 b);
-extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
 
 uint16 lam_limit(uint16 a, uint16 b) /* 430069: 0x5ABE8; name inferred */
 {
@@ -110,8 +109,6 @@ limit:
 }
 
 static inline bit nzw(uint16 x) { return x != 0; }
-extern uint8 f_51174(uint8 a, uint8 b);
-extern uint16 f_511B6(uint16 a, uint16 b, uint16 c);
 extern void v40135_mask_clr(void);
 struct bk3a { uint8 b0, b1, cnt, st3, nxt, st, v6, b7; uint16 w8, wA, wC; };
 struct bp3a { const uint8 *p0, *p2, *p4; const uint16 *p6, *p8; const uint8 *pA; };
@@ -122,9 +119,7 @@ extern uint8 v_4007F;
 struct bf3a { uint16 lo:10, b10:1, b11:1, hi:4; };
 extern struct bf3a s_40C6A, s_40DD8;
 extern uint16 x_E0E4;
-extern uint8 lsh_duty_calc(void), lsh_duty_vb_scale(uint8 a);
-extern void lsh_pwm_duty_store(uint8 *p), lsh_pwm_slot_start(uint8 *p), lam_ch_cal_limit_load(uint16 n);
-extern uint32 sub_u32_sat(uint32 a, uint32 b);
+extern void lsh_pwm_duty_store(uint8 *p), lsh_pwm_slot_start(uint8 *p);
 
 /* lsh_heater_bank_fsm: per-bank state machine over the four 24-byte bank records at 0x8F66/0x8F7E/0x8FA6/0x8FBE,
    bank range and step from b_FD1A_x, bank parameters from the pointer table c_6CC14. */

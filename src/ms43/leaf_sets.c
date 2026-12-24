@@ -2,6 +2,7 @@
  * 0xFF and clear a status bit. Both programs build from this file; per-version
  * symbol addresses come from the shared version map. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 

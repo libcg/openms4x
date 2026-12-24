@@ -4,6 +4,7 @@
  * "isrpsw off" (R15.2). Both software versions build from this file; the
  * counter address is remapped per version by the shared version map. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 extern volatile uint16 x_E640, x_E642;

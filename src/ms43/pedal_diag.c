@@ -58,7 +58,6 @@ extern bit b_FD0E_8, b_FD0E_9, b_FD0E_10, b_FD0E_11;
 extern uint16 pedal_stuck_limit_diag(uint16 a, uint16 b);
 extern uint16 f_51184(uint16 a, uint16 b);
 extern uint16 f_51822(uint16 a, uint16 b);
-extern uint16 f_51BD0(uint16 a, uint16 b);
 extern uint16 f_51BFE(uint16 a, uint16 b);
 
 #define PVS_LIMP(src) do { \

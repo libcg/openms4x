@@ -59,7 +59,6 @@ extern struct s6 v_s6_arr_41052[], v_s6_arr_41076[], v_s6_arr_4109A[], v_s6_arr_
 extern uint16 v_411C4, v_u16_41246, v_4125E, v_41366;
 extern uint8 v_u8_arr_410D6[];
 
-extern void n_425D2(uint8 *p);
 extern void flagrec_load(uint16 *p);
 
 void fmon_confirm(struct fmon *o, const struct t22 *t) /* 430069: 0x2B19A; name inferred */
@@ -354,7 +353,7 @@ extern bit b_FD28_3;
 extern uint16 f_515C2(uint16 a, uint16 b, uint16 c);
 extern uint16 v_41FEE, v_41FF8, x_E0E4, x_E5AA, x_E5AC;
 extern uint16 f_51BFE(uint16 a, uint16 b), f_51184(uint16 a, uint16 b);
-extern uint8 f_51174(uint8 a, uint8 b), sub_u8_sat(uint8 a, uint8 b);
+extern uint8 sub_u8_sat(uint8 a, uint8 b);
 /* fmon_update_active_flags (037 0x24554): i_FDA0 = the flags of every stored fault fmem_active_ids[i] (i < fmem_active_cnt) whose definition's
    first word (*q2) has bit 14 set. With bit 6 of the result (fmon_fault_active), v_4016D counts up to c_70CAA and then sets
    b_FD26_11; without it, once none of nine condition bits is set, b_FD26_11 and v_4016D are cleared. */
@@ -1523,7 +1522,6 @@ extern const uint8 c_70D2E, c_70DA8, c_70A7A, c_70AC5, c_70DA2, c_70A7B, c_70AC6
 extern const uint8 c_70B8E, c_70B8F, c_70C71, c_70DA0;
 extern const uint16 c_70762, c_7075E;
 extern const uint8 c_6DBA4[], c_6DBBA[], c_6DB78[], c_6DB8E[], c_6DBD0[], c_6DBE6[];
-extern uint8 mul_u16_shr8(uint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
 /* 430037 has no vb_adc_raw > c_70C38 test */
 #if SW_VERSION == 430037
@@ -1754,8 +1752,7 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 
 
 extern sint8 v_40101;
-extern void f_2B954(uint8 *p), f_22264(void), vanos_intake_target_step(void), vanos_exhaust_target_step(void);
-extern uint16 f_51962(uint16 a, uint16 b);
+extern void f_2B954(uint8 *p), vanos_intake_target_step(void), vanos_exhaust_target_step(void);
 extern uint8 f_51A16(uint16 a, uint16 b);
 
 

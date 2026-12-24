@@ -79,8 +79,6 @@ extern uint16 x_E2F8, CCM4_FF22;
 extern uint8 e_F166, e_F18E, v_403A2, v_4200E[5];
 
 extern void byte_copy(uint8 *dst, const uint8 *src, uint16 n);
-extern uint8 can_obj_pack_and_send(uint16 p, uint16 idx, uint16 cnt);
-extern uint8 can_request(uint8 *m);
 
 /* Service CAN transmit channel ch; return 0 if idle/busy, non-zero on completion. */
 uint8 can_ch_tx_service(uint8 ch) /* 430069: 0x46C5A */
@@ -510,7 +508,6 @@ void can_i_f8dc_status_check(void) /* 430069: 0x45C80 */
    Message 2 the same for fault 78 (b_FDBA_14, v_4010F, c_70B97, x_EF32/x_EF36) with the bits of x_E1A3/x_E1A4,
    the signed byte x_E1A6 into v_40101 and the temp_mmv_sub_cat map. Then the v_400FD sequence on v_40107. */
 inline bit nzw(uint16 x) { return x != 0; }
-extern uint8 can_xef10_slot_read(uint8 n);
 extern void can_rx_slot1_timeout_reset(void);
 extern void ee_ac_load_comp_calc(void);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);

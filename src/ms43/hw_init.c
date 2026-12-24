@@ -55,7 +55,6 @@ extern volatile uint16 CCM5_FF24, CCM7_FF28, T4CON_vol_u16_FF44, T4IC_vol_u16_FF
 
 extern uint8 add_u8_sat(uint8 a, uint8 b);
 extern void flagrec_load(uint8 *o);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
 /* Debounce ignition/key state transitions across v_40056 states. */
 void hw_key_debounce_fsm(void) /* 430069: 0x11896 */
@@ -269,7 +268,7 @@ void mil_conf_select(void) /* 430069: 0x1DD58; name inferred */
 /* lam_bank_d25_bit4_check (037 f37_1E974): hysteresis flag 0x10 in v_40D25 (copied to v_40E93) for x_E14B against the band
  * c_70D2D..c_70D2B: cleared inside the band, set outside the band widened by c_70D2A */
 extern const uint8 c_70D2A, c_70D2B, c_70D2D;
-extern uint8 sub_u8_sat(uint8 a, uint8 b), f_51174(uint8 a, uint8 b);
+extern uint8 sub_u8_sat(uint8 a, uint8 b);
 void lam_bank_d25_bit4_check(void) /* 430069: 0x1E15A */
 {
     if (v_40D25 & 0x10) {

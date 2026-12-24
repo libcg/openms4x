@@ -82,7 +82,6 @@ extern volatile uint8 v_40009, v_4000A;
 extern void flagrec_load(uint16 a);
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
 extern void fmon_report(uint8 *p, const uint8 *c);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint8 a, uint8 b);
 extern void flagrec_load(uint16 *p);
 
@@ -109,7 +108,6 @@ void thr_x_e06e_vars_init(void) /* 430069: 0x1165E */
    curve over ecfpwm_igk_off (0x410E; 430037 0x40F6) scaled by v_4007F, capped at 0x7FFF (the cap macro evaluates
    the slew twice); 0 while ecu_sys_state == 4 or ecfpwm_igk_off is 0 */
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x), ecfpwm_igk_off, v_4007F;
-extern uint16 slew_u16(uint16 t, uint16 v, uint16 d);
 extern const uint16 c_709B2, c_70724;
 #define F11674_CAP(e) ((e) > 0x7FFF ? 0x7FFF : (e))
 void thr_ecfpwm_ramp_step(void) /* 430069: 0x11674 */
@@ -831,7 +829,6 @@ extern volatile uint16 v_41000;  /* volatile: stock reloads these words instead 
 extern const uint16 c_707E2, c_707F6, c_70890;
 
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
-extern sint32 mul_s16_u16_s32(sint16 a, uint16 b);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern uint16 tab_dmap_bw_u16(uint16 t, uint16 x, uint16 y);
 extern sint16 mul_s8_q8_sat(sint16 a, uint16 b);

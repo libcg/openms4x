@@ -26,7 +26,6 @@ extern struct ctx * v_4071A;
 extern volatile uint16 i_FD94, v_40732, v_40734;
 
 extern uint16 limit_s16_signed(uint16 a, uint16 b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 
 #if SW_VERSION == 430069

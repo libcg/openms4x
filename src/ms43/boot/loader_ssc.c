@@ -2,10 +2,11 @@
  * table (SFR bit access routines, SSC set-up, word and block transfers) */
 #include "ms43.h"
 
+#include "loader.h"
 #pragma c166cc dpp 0 0
 #pragma c166cc dpp 2 2
 
-extern volatile uint16 SSCTB_F0B0, SSCRB_F0B2, SSCCON_FFB2, T5_FE46, CCM6_FF26, WDT_FEAE;
+extern volatile uint16 SSCTB_F0B0, SSCCON_FFB2, WDT_FEAE;
 extern volatile bit SSCTIR_FF72_7, SSCRIR_FF74_7, CCM6_FF26_6;
 #define SSCTB       SSCTB_F0B0          /* SSC transmit buffer */
 #define SSCRB       SSCRB_F0B2          /* SSC receive buffer */
@@ -17,16 +18,13 @@ extern volatile bit SSCTIR_FF72_7, SSCRIR_FF74_7, CCM6_FF26_6;
 #define CCM6_ACC26  CCM6_FF26_6         /* CC26 mode bit; its state is copied to the external device at 0xC000 (name inferred) */
 extern volatile uint16 x_C000;          /* 430069: 0xC000; external register the loader mirrors CCM6 into (name inferred) */
 extern volatile uint8 WDT_lo_FEAE;      /* low byte of the watchdog timer (name inferred) */
-extern uint8 ldr_status;                /* 430069: 0xF702; loader reply status (name inferred) */
 #define LDR_STATUS_SSC_ERR 0xFD          /* the SSC transfer failed (name inferred) */
 
 #define SSC_BLOCK_LEN   8               /* words of one block: 7 data bytes and the checksum */
 #define SSC_FAILED      10000           /* transfer index that marks a failed block (name inferred) */
 
-extern volatile uint16 T6_FE48, CAPREL_FE4A;
 #define T6          T6_FE48             /* timer T6: the loader's time base */
 #define CAPREL      CAPREL_FE4A         /* T6 reload value */
-extern volatile bit PSW_FF10_1;
 #define PSW_C       PSW_FF10_1          /* PSW carry flag: carry or borrow of the operation before it */
 
 /* ---- SFR bit access routines: the loader builds small routines in RAM that read or write one SFR bit, for the
@@ -104,7 +102,7 @@ build:
     return 1;
 }
 
-extern volatile bit DP3_FFC6_8, DP3_FFC6_9, DP3_FFC6_13, P3_FFC4_8, P3_FFC4_9, P3_FFC4_13;
+extern volatile bit DP3_FFC6_8, DP3_FFC6_9, DP3_FFC6_13, P3_FFC4_9, P3_FFC4_13;
 extern volatile uint16 SSCBR_F0B4;
 #define SSCBR       SSCBR_F0B4          /* SSC baud rate reload */
 extern uint16 ssc_wait;                 /* 430069: 0xFCC8; T6 ticks loader_ssc_transfer waits after a transfer (name inferred) */

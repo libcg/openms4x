@@ -63,8 +63,6 @@ extern struct tgt * v_428E4;
 extern uint16 * v_428E0;
 extern uint8 v_4200E[];
 
-extern uint8 can_obj_pack_and_send(uint16 a, uint16 b, uint16 c);
-extern uint8 can_request(uint8 *m);
 extern void byte_copy(uint8 *dst, const uint8 *src, uint16 n);
 
 /* Poll CAN transmit descriptor table v_42872 and dispatch object updates. */
@@ -206,7 +204,7 @@ uint8 can_obj_config(struct qn *q) /* 430069: 0x62064; name inferred */
 
 extern uint8 v_428A6, v_428A8, v_42892, v_42894;
 extern bit b_FD6E_1;
-extern void f_6258C(uint8 *p), f_62FAE(void);
+extern void f_6258C(uint8 *p);
 /* fn_62aaa.c - two periodic start-up-phase countdown timers. While the phase
  * bit is set, each counts its byte down by one per call; on reaching zero it
  * seeds a small message buffer and hands it to the matching send helper. Both

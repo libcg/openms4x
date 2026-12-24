@@ -87,8 +87,6 @@ extern uint8 v_411E4[];
 extern void flagrec_load(uint16 *p);
 extern void flagrec_load(uint16 a);
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
-extern uint8 ee_write_block(uint16 a, uint16 b, uint16 c);
-extern void n_425D2(uint8 *p), n_424EC(void);
 extern uint16 abs_s16_to_u16(uint16 a);
 extern void fmon_report(uint8 *a, const uint8 *b);
 

@@ -39,8 +39,6 @@ extern uint16 x37_E19C;
 #endif
 extern uint8 x_u8_EF01;
 
-extern uint8 can_xef10_slot_read(uint8 n);
-extern void can_xef00_ctrl_init(void);
 extern void can_rx_amt_timeout_reset(void);
 extern void can_rx_amt_state_reset(void);
 extern void can_rx_flags_fd22_reset(void);
@@ -52,9 +50,7 @@ extern void f_2B27C(uint8 *o, const uint8 *t, uint8 c, uint8 d);
 extern void f_2B46E(uint8 *a, const uint8 *b);
 extern const uint8 c_6D08E[];
 #define FDEF_543F4(n)   (c_6D08E + 22 * (n))
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 v, uint16 n);
-extern uint8 f_51174(uint8 a, uint8 b);
 extern uint32 tick_delta_u16(void);
 
 extern uint8 i_FB61, i_FB62;

@@ -3,9 +3,9 @@
  * byte, otherwise clear it. Both programs build from this file; per-version
  * symbol addresses come from the shared version map. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
-extern void f_22264(void);
 
 /* Call f_22264 and set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_70D91. */
 void cb_i_fbd5_thresh_check_full(void) /* 430069: 0x49A20 */

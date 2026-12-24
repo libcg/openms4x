@@ -1,6 +1,7 @@
 /* obd_calid.c - OBD Mode 09 INF_CALID reply (obd_mode9_calid_reply). */
 #include "ms43.h"
 
+#include "protos.h"
 extern void (*fc_0021C)(void);
 extern const uint8 c_6FE80[7];
 

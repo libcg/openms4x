@@ -7,6 +7,7 @@
  * next load and for the length constant. That reuse needs the live-range
  * allocator (R1.6), enabled per-unit below; see docs/compiler-rules.md. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 extern uint8 v_411C4;

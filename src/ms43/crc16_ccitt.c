@@ -1,4 +1,5 @@
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 /* Standard CRC-16-CCITT (polynomial 0x1021) lookup table */

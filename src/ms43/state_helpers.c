@@ -4,6 +4,7 @@
  * flag word. Each routine is named after its subsystem or the status bits/words it updates. Both software versions build from this file; the bit
  * and RAM addresses a routine touches are remapped per version by the shared tables. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 extern uint16 v_40CD4, v_40CD6, v_40CD8, v_40E42, v_40E44, v_40E46, x_E3C6;

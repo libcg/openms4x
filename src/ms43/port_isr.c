@@ -4,6 +4,7 @@
  * file; the status bit is remapped per version by the shared bit table, while
  * the port bit P6.7 is the same hardware address in both. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 extern volatile bit b_FFCC_7;   /* P6.7 input pin */

@@ -56,7 +56,6 @@ extern uint16 i_FDAE;
 extern uint8 v_u8_arr_4004E[], v_u8_arr_40051[], v_40101;
 
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint16 v, uint16 n);
 
@@ -290,7 +289,6 @@ void amt_ctr_mon(void) /* 430069: 0x525BE; name inferred */
    machine (part 2: the selector i_FB58 against its last value v_4002F, the error code v_40030/v_40046, the debounce
    counters v_40031..v_40035) and a third debounce (b_FD0A_6, mon_l2_ctr_inc_check over v_4003E/v_4003F).  x_E006 marks entry
    (+7) and exit (doubled). */
-extern uint8 f_518F6(uint8 a, uint8 b);
 extern volatile uint8 x_u8_EF01;
 extern bit b_FD0A_8, b_FD22_13;
 extern const uint8 c_7130C, c_71301, c_712F0, c_712E0, c_712EA;
@@ -776,7 +774,6 @@ extern const uint8 c_70BF8, c_70BFF, c_70C0D, c_70B30;
 extern const uint16 c_706A2, c_707B2, c_707C4, c_707C6, c_70A28;
 extern sint16 f_51B8E(uint16 a, uint16 b);
 extern uint16 abs_s16_to_u16(uint16 a);
-extern void tab_axis_y_u16_idx(uint32 p, uint16 v);
 
 #if SW_VERSION == 430069
 #pragma c166cc swtab 6C6F0
@@ -932,9 +929,7 @@ extern sint16 add_s16_sat_hi(uint16 a, sint16 b);
 extern sint16 div_s16_u16_sat(sint16 a, uint16 b);
 extern sint16 mulfrac_s16(sint16 a, uint16 b);
 extern sint16 mul_s16_u16_sat(sint16 a, uint16 b);
-extern uint8 mul_u16_shr8(uint16 a, uint16 b);
 extern sint16 mul_s16_shr5_sat(sint16 a, uint16 b);
-extern sint16 sub_s16_sat_lo(sint16 a, uint16 b);
 
 extern uint8 v_4007F, v_400BF, v_400C0, v_400C2, v_400C3, v_400C4;
 extern uint16 v_406BE, v_406C8, v_406CA, v_406CE, v_406D4;
@@ -1693,9 +1688,7 @@ void vlim_cruise_pid_step(void) /* 430069: 0x1BE7E, 430037: 0x1B3F2 */
 
 extern uint32 divmod_u32_u16(uint32 num, uint16 den);
 extern uint16 f_51380(uint16 a, uint16 b, uint16 c);
-extern uint16 clamp_u16(uint16 x, uint16 lo, uint16 hi);
 extern uint16 f_5114A(uint16 a, uint16 b);
-extern void f_5844A(void);
 extern const uint16 c_6D0E6[];
 extern const uint16 c_700C4, c_70926, c_70A1A, c_70A20;
 extern const uint8 c_70BD9, c_70C28, c_70DD3, c_70DD7, c_70DD9, c_70DE2;

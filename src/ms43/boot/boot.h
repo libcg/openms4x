@@ -290,4 +290,23 @@ extern const far_uint8 ecu_number_a;        /* 430069: 0x03F00; reported by serv
 extern const far_uint8 ecu_number_b;        /* 430069: 0x03FA6; reported by service 0x53 (name inferred) */
 extern const far_uint8 ecu_number_c;        /* 430069: 0x03FB2; reported by service 0x53 (name inferred) */
 
+
+/* Shared boot-sector declarations */
+extern volatile bit b_FF10_11;
+extern uint8 ram_poll_hook[]; /* 430069: 0xFB3E; RAM copy of the hook the flash routines call while they wait */
+extern _far void asc0_reset(void); /* 430069: 0x01304 */
+extern _far void boot_service_none(void); /* 430069: 0x01EB6 */
+extern _far void crc16_update(const huge_uint8 *p, uint16 *crc); /* 430069: 0x01742 */
+extern _far void diag_session_start(void); /* 430069: 0x013D8 */
+extern _far void ds2_request_done(void); /* 430069: 0x01104 */
+extern _far void ds2_svc_baud_rate(void); /* 430069: 0x01250 */
+extern _far void ds2_svc_boot_ident(void); /* 430069: 0x0086A */
+extern _far void ds2_svc_flash_status(void); /* 430069: 0x00EA8 */
+extern _far void ds2_svc_ident(void); /* 430069: 0x006C8 */
+extern _far void ds2_svc_part_numbers(void); /* 430069: 0x00F3A */
+extern _far void ds2_svc_program(void); /* 430069: 0x00A88 */
+extern _far void ds2_svc_read_memory(void); /* 430069: 0x0095C */
+extern _far void flash_erase(void); /* 430069: 0x01A28 */
+extern _far void flash_write(void); /* 430069: 0x01774 */
+extern _far void romchk_step(void); /* 430069: 0x01460 */
 #endif

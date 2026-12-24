@@ -61,7 +61,6 @@ void obd_pid_reply_u8(uint8 a) /* 430069: 0x1503C; 430037: 0x14EAC */
     obd_tx_len = 7;
 }
 
-extern uint8 f_51174(uint8 a, uint8 b), f_518F6(uint8 a, uint8 b), f_51BC4(uint8 a, uint8 b);
 #if SW_VERSION == 430037
 extern uint8 f_51434(uint16 a, uint16 b);
 #endif

@@ -2,6 +2,7 @@
  * tables of the boot services (baud rates, flash sectors).  Typed C data; the linker relocates the addresses
  * (docs/compiler-rules.md, "Initialised data"). */
 #include "ms43.h"
+#include "loader.h"
 #include "boot.h"
 #include "../generated/boot_tables_data.h"
 
@@ -18,20 +19,7 @@ struct boot_service_table {
 };
 
 extern _far void boot_main(void);
-extern _far void romchk_step(void);
-extern _far void flash_erase(void);
-extern _far void flash_write(void);
-extern _far void ds2_request_done(void);
-extern _far void boot_service_none(void);
-extern _far void ds2_svc_ident(void);
-extern _far void ds2_svc_boot_ident(void);
-extern _far void ds2_svc_read_memory(void);
-extern _far void ds2_svc_program(void);
 extern _far void ds2_svc_security(void);
-extern _far void ds2_svc_flash_status(void);
-extern _far void ds2_svc_part_numbers(void);
-extern _far void ds2_svc_baud_rate(void);
-extern uint8 ram_poll_hook[];
 
 #define IDENT_PROG_HISTORY  0x294       /* offsets in ecu_ident */
 #define IDENT_PROG_COUNT    0x2E8
@@ -125,14 +113,7 @@ struct blkent {                         /* as boot.c declares it (name inferred)
     uint16 len;                         /* image length in bytes */
     uint16 sum;                         /* XOR of the image words */
 };
-void ldr_asc0_baud_calc(void), ldr_part_number_read(void), ldr_cc13_pin_toggle(void), ldr_p36_pulse_adc_meas(void), ldr_pwm3_duty_set(void), ldr_pin_pulse_drive(void), ldr_dump_list_validate(void), ldr_cc13_pin_seq_play(void), ldr_adc_mux_read(void),
-     ldr_adc_chan_read(void), ldr_pin_list_read(void), ldr_port_bytes_read(void), ldr_mem_wordsum_verify(void),
-     ldr_mem_crc16_calc(void), ldr_ram_and_ssc_test(void), ldr_ssc_cc13_framed_toggle(void), ldr_ssc_wire_exchange(void), ldr_four_pin_pulse_ssc(void), ldr_capcom_pulse_meas(void),
-     ldr_ssc_cmd4_exec(void), ldr_ssc_cmd1_exec(void), ldr_ssc_cmd2_exec(void), ldr_ssc_cmd3_exec(void),
-     ldr_ssc_mem_read(void), ldr_can_msg_ram_test(void), ldr_can_loopback_test(void), ldr_ssc_full_mem_test(void),
-     ldr_ssc_words_write(void), ldr_ssc_words_read(void), ldr_ssc_words_fill(void), ldr_mem_words_write(void),
-     ldr_mem_words_read(void), ldr_flash_sector_erase(void), ldr_flash_ram_server(void), ldr_loader_ram_write(void), ldr_loader_ram_exec(void), ldr_flash_program(void),
-     ldr_mem_mode_read(void), ldr_ports_and_ssc_init(void);
+void ldr_asc0_baud_calc(void), ldr_cc13_pin_toggle(void), ldr_p36_pulse_adc_meas(void), ldr_pwm3_duty_set(void), ldr_dump_list_validate(void), ldr_cc13_pin_seq_play(void), ldr_adc_mux_read(void), ldr_adc_chan_read(void), ldr_mem_wordsum_verify(void), ldr_four_pin_pulse_ssc(void), ldr_ssc_cmd4_exec(void), ldr_ssc_cmd1_exec(void), ldr_ssc_cmd2_exec(void), ldr_ssc_cmd3_exec(void), ldr_ssc_mem_read(void), ldr_ssc_words_write(void), ldr_ssc_words_read(void), ldr_ssc_words_fill(void), ldr_mem_words_write(void), ldr_mem_words_read(void), ldr_flash_sector_erase(void), ldr_flash_ram_server(void), ldr_loader_ram_write(void), ldr_loader_ram_exec(void), ldr_flash_program(void), ldr_mem_mode_read(void), ldr_ports_and_ssc_init(void);
 #if SW_VERSION == 430069
 void ldr_p74_pulse_word_rx(void);
 #endif

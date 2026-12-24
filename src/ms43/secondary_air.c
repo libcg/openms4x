@@ -27,8 +27,6 @@ extern const uint8 c_tco_dif_min_sa;  /* 430069: 0x70CDE */
 extern uint16 x_u16_E110, x_E11A;
 extern uint8 * x_E35E;
 
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
-extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
 extern void fmon_report(uint8 *a, const uint8 *b);
 extern uint16 tab_curve_near_u16(const uint16 *tbl, uint8 x);
 extern uint8 sub_u8_sat(uint8 a, uint8 b);

@@ -55,9 +55,8 @@ extern bit b37_FD28_8, b37_FD28_9;
 #endif
 extern const uint8 c_6C6CC[];
 extern uint8 tab_dcurve_b_u8(const uint8 *t, uint16 x);
-extern sint8 mul_s16_shr8_s8(sint16 a, uint16 b);
-extern uint8 sub_u8_sat(uint8 a, uint8 b), f_51174(uint8 a, uint8 b);
-extern void opst_x_e13c_reset_max(void), iga_puc_deacc(void), isa_ad_limit(void), isapwm_i_limit(void), map_calc_tco(void), lam_bank_d52_reset(void), lam_bank_d4c_bit3_latch(void), lam_bank_d4c_bit4_latch(void), ds2_adapt_init_and_reset(void), tco_st_diag_reset(void), tco_diag_bounds_init_b(void), fuel_wallfilm_start_init(void), fuel_wf_flag_fd4c13_set(void), opst_flag_fd5c1_set(void), lam_bank_accum_zero(void), fsd_stop_max(void), maf_int_dly_puc_max_calc(void), ch_2_time_calc(void), cat_ch3_idle_timer_reset(void), cat_ch3_pl_timer_reset(void);
+extern uint8 sub_u8_sat(uint8 a, uint8 b);
+extern void opst_x_e13c_reset_max(void), iga_puc_deacc(void), isa_ad_limit(void), isapwm_i_limit(void), map_calc_tco(void), lam_bank_d52_reset(void), lam_bank_d4c_bit3_latch(void), lam_bank_d4c_bit4_latch(void), ds2_adapt_init_and_reset(void), tco_st_diag_reset(void), tco_diag_bounds_init_b(void), fuel_wallfilm_start_init(void), fuel_wf_flag_fd4c13_set(void), opst_flag_fd5c1_set(void), fsd_stop_max(void), maf_int_dly_puc_max_calc(void), ch_2_time_calc(void), cat_ch3_idle_timer_reset(void), cat_ch3_pl_timer_reset(void);
 
 inline bit nzw(uint16 x) { return x != 0; }
 
@@ -777,7 +776,7 @@ void eng_rough_run_segment_calc(void) /* 430069: 0x29A00; name inferred */
    b_FD8C_6 holds it); cleared during start (opst_stop / opst_start) or below the c_70D0D coolant threshold. */
 extern const uint16 c_707A4;
 extern const uint8 c_70BC8, c_70D0D;
-extern void tab_axis_x_u16_idx(uint32 p, uint16 v), tab_axis_y_u16_idx(uint32 p, uint16 v);
+extern void tab_axis_x_u16_idx(uint32 p, uint16 v);
 void disa_flap_ctrl_update(void) /* 430069: 0x2FED6; name inferred */
 {
 	uint16 n;
@@ -994,7 +993,6 @@ extern uint16 x_E336;
 extern const uint8 c_70B16, c_70DE1;
 #endif
 extern sint16 f_51308(sint16 a, uint16 b);
-extern sint16 f_51516(uint16 a, sint16 b, uint16 c);
 extern sint8 f_5169A(sint8 a, uint8 b);
 extern sint8 f_51BEC(sint8 a, uint8 b);
 
@@ -1378,7 +1376,6 @@ extern uint8 v_403EC;
 extern volatile uint16 x_vol_u16_E37A;   /* the high word of xl_E378: the test reads it back from memory */
 extern const uint16 c_707A8;
 extern bit b_FDAC_7, b_FDAC_8, b_FD40_7;
-extern void f_5844A(void);
 void opstate_rpm_window_fsm(void) /* 430069: 0x3A296; name inferred */
 {
 	if (b_FD40_8) {

@@ -26,18 +26,12 @@ extern bit b_FD86_0, b_FD86_1, b_FD86_2, b_FD86_3, b_FD86_4, b_FD86_5, b_FD86_6,
 extern bit b_FD86_8, b_FD86_9, b_FD86_10, b_FD86_11, b_FD86_13, b_FD86_14, b_FD86_15;
 extern bit b_FD88_10, b_FD88_11, b_FD88_12, b_FD88_13, b_FD88_14, b_FD88_15;
 
-extern void f_50462(uint32 tab, uint16 x);
 extern uint8 f_5042E(uint32 tab);
 extern sint16 f_50454(uint32 tab);
-extern void f_50060(uint32 tab, uint16 x);
-extern void f_50002(uint32 tab, uint16 x);
 extern uint8 f_5029A(uint32 tab);
-extern uint8 f_50262(uint32 tab);
-extern uint8 f_51174(uint8 a, uint8 b);
 extern uint8 f_5115E(uint8 a, sint8 b);
 extern uint16 f_51BFE(uint16 a, uint16 b);
 extern uint8 f_51A16(uint8 a, uint8 b);
-extern uint8 f_51BC4(uint8 a, uint8 b);
 extern bit f_11F94(uint8 *p, uint16 pad, uint8 inc, uint8 lim);
 extern void dec_u8_sat(uint8 *p, uint16 pad);
 

@@ -2,6 +2,7 @@
    Its own translation unit because it calls boot_frame_cks through a different prototype than boot.c; the compiler binds one declaration
    per file and the other form gives different code (docs/compiler-rules.md, "Translation-unit boundaries"). */
 #include "ms43.h"
+#include "boot.h"
 #include "protos.h"
 
 /* boot_frame_cks / boot_block_sum, byte and word XOR checksums */

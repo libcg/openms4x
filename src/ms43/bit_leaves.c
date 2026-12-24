@@ -6,6 +6,7 @@
  * keeps its address name. Both software versions build from this file; the bit
  * a routine touches is remapped per version by the shared bit table. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 void cb_clr_fd0e_13(void) /* 430069: 0x13864 */ { b_FD0E_13 = 0; }

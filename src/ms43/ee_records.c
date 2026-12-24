@@ -93,7 +93,6 @@ extern uint8 v_410DA[6];
 
 extern uint16 tab_curve_near_u16(const uint16 *tbl, uint8 x);
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
-extern uint8 ee_write_block(uint16 a, uint16 b, uint16 c);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
 extern void tab_axis_x_u8_idx(uint16 t, uint16 n, uint16 x);
 extern uint8 tab_curve_u8_idx(uint16 t, uint16 n);
@@ -135,7 +134,6 @@ extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 extern uint16 tab_dmap_bw_u16(uint16 t, uint16 x, uint16 y);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
 extern sint16 f_51B8E(uint16 a, uint16 b), add_s16_sat(uint16 a, uint16 b), clamp_s16(uint16 x, uint16 lo, uint16 hi);
-extern uint16 sub_u16_sat(uint16 a, uint16 b), f_51962(uint16 a, uint16 b);
 
 /* Compute air-mass/load limit terms x_E05A, x_E05C, and x_E06E. */
 void ee_load_limit_calc(void) /* 430069: 0x10F24 */
@@ -795,7 +793,6 @@ extern const uint8 c_70B58, c_70D59, c_70DA9, c_70DB7, c_70DBA;
 extern const uint8 c_EC598[6], c_EC59E[], c_EC5AA[], c_EC5B2[], c_EC5BA[], c_EC5C2[], c_EC5CA[], c_EC5D2[], c_EC5DE[];
 extern bit b_FDB6_0, b_FDB6_10;
 extern uint16 mul_u16_shr6_sat(uint16 a, uint16 b);
-extern uint16 clamp_u16(uint16 x, uint16 lo, uint16 hi);
 
 #define TB_215D2_AX   VSEL(0x001D1242, 0x001D110A)
 #define TB_215D2_C1   VSEL(0x001D39FC, 0x001D3971)

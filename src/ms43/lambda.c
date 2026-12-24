@@ -42,7 +42,6 @@ extern uint16 x_u16_E37C, i_FD94;
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern uint16 limit_s16_signed(sint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
 #if SW_VERSION == 430037
 extern const uint16 c37_7078A;   /* upper limit of the mean */
@@ -527,14 +526,10 @@ extern void lam_lch_avg_check(struct bank_b *p);
 extern void lam_up_o2_stuck_diag(struct bank_b *p);
 extern void lam_adapt_limit_diag(struct bank_b *p);
 extern void lam_adapt_limits_update(struct bank_b *p);
-extern uint32 f_51250(uint32 a, uint16 b, uint16 f);
-extern uint16 f_51BD0(uint16 a, uint16 b);
-extern uint16 f_511B6(uint16 a, uint16 b, uint16 c);
 extern uint8 f_51C0A(uint16 a, uint16 b);
 extern uint16 f_51838(uint16 a, uint16 b);
 extern uint16 f_516E8(uint16 a, uint16 b);
 extern sint32 f_51A3E(uint16 a, uint16 b);
-extern sint32 f_510EC(sint32 a, sint32 b);
 
 inline bit lam_b3_ok(void) { return scratch_bit0 && !scratch_bit2 && !b_FDAE_14; }
 
@@ -993,10 +988,6 @@ extern uint32 add_u32_sat(uint32 a, uint32 b);
 #endif
 extern uint16 f_51B12(sint16 a);
 extern uint16 f_51184(uint16 a, uint16 b);
-extern void f_50060(uint32 tab, uint16 x);
-extern uint8 f_50262(uint32 tab);
-extern void f_50114(uint32 tab, uint16 x);
-extern uint16 f_5022A(uint32 tab);
 extern void lam_cat_osc_ratio_eval(void);
 extern void lam_cat_osc_thresh_calc(void);
 extern void f_2B46E(uint8 *a, const uint8 *b);
@@ -1536,7 +1527,7 @@ uint8 lsh_duty_vb_scale(uint8 a) /* 430069: 0x3B45C; name inferred */
 #endif
 
 extern const uint8 c_70BB6, c_70BB7, c_70BB8;
-extern uint8 f_51174(uint8 a, uint8 b), sub_u8_sat(uint16 a, uint16 b);
+extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern const uint8 c_70D96, c_70D99, c_70D9A, c_70D9D, c_70DA3, c_70DBD;
 
 /* lam_up_o2_ready_env (037 f37_428C8): per-bank upstream O2 sensor readiness and min/max envelope
@@ -1695,7 +1686,6 @@ void lam_ctrl_map_b(struct bank_b *p) /* 430069: 0x5BFEA; name inferred */
 	}
 }
 
-extern sint16 mul_s16_q15_sat(sint16 a, uint16 b);
 
 /* lam_adapt_target_upd (037 438DE): per-bank lambda/trim adaptation target and offset update */
 void lam_adapt_target_upd(struct bank_b *p, uint8 k) /* 430069: 0x5CD9E; name inferred */
@@ -2483,9 +2473,6 @@ struct bp3a { const uint8 *p0, *p2, *p4; const uint16 *p6, *p8; const uint8 *pA;
 extern const struct bp3a c_6CC14[];
 struct bf3a { uint16 lo:10, b10:1, b11:1, hi:4; };
 extern struct bf3a s_40C6A, s_40DD8;
-extern uint8 lsh_duty_calc(void), lsh_duty_vb_scale(uint8 a);
-extern void lam_ch_cal_limit_load(uint16 n);
-extern uint32 sub_u32_sat(uint32 a, uint32 b);
 struct bp36 {
 	const uint16 *p0; const sint16 *p2; const uint16 *p4; const sint16 *p6; const uint16 *p8; const uint8 *pA;
 	const uint16 *pC; const uint8 *pE; const uint8 *p10; const uint16 *p12; const uint16 *p14; uint16 *p16;

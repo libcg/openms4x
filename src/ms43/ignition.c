@@ -50,7 +50,6 @@ extern uint16 x_u16_arr_E2B8[], x_u16_arr_E2F8[6];
 extern uint8 x_u8_E38C, v_u8_arr_403A2[6];
 
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
-extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 
 /* near tables of x_E4B8 over vb (tab_curve_near_u16) */
@@ -190,10 +189,7 @@ extern uint16 x_E2C8;
 extern uint8 tab_dcurve_b_u8(uint16 rate, uint16 x);
 extern uint8 tab_dmap_bw_u8(const uint8 *rate, uint16 x, uint16 y);
 extern uint8 tab_dcurve_b_u8_idx(const uint8 *rate, uint16 x);
-extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
-extern uint16 slew_u16(uint16 rate, uint16 v, uint16 d);
 extern uint16 sub_s16_sat_pos(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint16 a, uint16 b);

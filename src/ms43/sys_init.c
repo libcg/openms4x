@@ -16,20 +16,18 @@ extern sint16 v_40900;
 
 
 extern uint8 f_4276A(void);
-extern void f_50060(uint32 tab, uint16 x);
-extern uint16 f_5022A(uint32 tab);
 
 extern void asr_scc_state_init(void), sys_e044_filter_init(void), pvs_diag_state_init(void), f_17012(void), adc_e534_e536_latch_init(void);
 extern void f_1BCA8(void), f_1E1B8(void), f_20070(void), f_23E0C(void);
 extern void f_24396(void), f_2449A(void), sys_x_e424_init(void), f_29B6A(void), f_2B112(void);
-extern void f_2BBB4(void), fmon_misfire_delay_init(void), ign_trim_state_init(void), f_2D4A6(void), f_2DA30(void);
+extern void f_2BBB4(void), fmon_misfire_delay_init(void), ign_trim_state_init(void), f_2DA30(void);
 extern void immo_rom_record_select(void), f_2F328(void), f_2F8FC(void), f_2F9F8(void), f_313E8(void);
 extern void f_32A94(void), f_32B98(void), f_35B78(void), lam_ls_diag_banks_init(void), f_3BD70(void);
 extern void lam_bank_d4c_bit3_init(void), lam_bank_d4c_bit4_init(void), f_3D328(void), fmon_flt157_flag_sync(void);
 extern void tco_diag_bounds_init_a(void), f_4278A(void);
 extern void f_42B2C(void), f_43180(void), f_432DA(void), f_433D8(void), fuel_ti_banks_init(void);
-extern void f_4403C(void), pedal_etc_predrive_diag(void), f_53F14(void), fmem_immo_codeword_diag(void), can_amt_state_init(void);
-extern void f_562D6(void), f_58504(void), lam_bank_accum_zero(void), f_59422(void);
+extern void f_4403C(void), f_53F14(void), fmem_immo_codeword_diag(void), can_amt_state_init(void);
+extern void f_562D6(void), f_58504(void), f_59422(void);
 extern void f_5E010(void);
 
 /* Power-up initialization of CAN/AMT, ASR/SCC, ADC latches, and diagnostic timers. */
@@ -229,7 +227,7 @@ extern const struct t22w c_6D08E[];
 extern const uint16 c_708A6;
 extern uint16 v_40508, v_40530, w_4051C, w_4051E, w_40544, w_40546, w_40510, w_40512, w_40518, w_4051A, w_40528, w_4052A, w_4052C, w_4052E, w_40538, w_4053A, w_40540, w_40542, w_40550, w_40552, w_40554, w_40556, w_40558, w_4055A, w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566, w_40568, w_4056A, w_40570, w_40572, w_40574, w_40576, w_40578, w_4057A, w_4057C, w_4057E;
 extern uint8 y_4056C, y_4056E;
-extern void can_xef00_ctrl_init(void), asc0_uart_hw_init(void), f_1FA82(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void), f_22264(void);
+extern void asc0_uart_hw_init(void), f_1FA82(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void);
 
 
 void sys_startup_module_init(void) /* 430069: 0x30000; name inferred */
@@ -726,11 +724,7 @@ extern uint8 c_70D8F, c_70D90, c_70D8B, c_70B2B, c_70C2D, c_70C2C;
 extern uint16 x_E7F0, x_E7F2;
 extern volatile uint16 BUSCON4_FF1A, WDT_FEAE;
 extern volatile bit PSW_FF10_6, b_FD84_9;
-extern void can_clear_phase_check(void), sys_chain_comm_init(void), f_5F4F2(void), sfr_t1_t8_start(void), f_5E516(void), f_5E272(void),
-	f_5F58C(void), sfr_ssc_irq_init(void), hw_cc16_stop_reload(void), sys_io_diag_init(void), hw_pec2_pec3_spi_init(void), f_5F746(void), hw_ram_mirror_zero_all(void),
-	f_53234(void), f_5E646(void), hw_digital_inputs_debounce(void), ee_startup_restore_all(void), sfr_cc30_p76_arm(uint16 n), sfr_cc22_p86_init(void), hw_p7_io_and_cc_init(void),
-	sfr_cc28_p74_reset(void), fmon_crank_flag_sync(void), ee_cal_cb5_latch(void),
-	ram_mirror_u16_store(uint16 *a, uint16 *b, uint16 k);
+extern void can_clear_phase_check(void), sys_chain_comm_init(void), f_5F4F2(void), sfr_t1_t8_start(void), f_5E516(void), f_5E272(void), f_5F58C(void), sfr_ssc_irq_init(void), hw_cc16_stop_reload(void), sys_io_diag_init(void), hw_pec2_pec3_spi_init(void), f_5F746(void), hw_ram_mirror_zero_all(void), f_53234(void), ee_startup_restore_all(void), sfr_cc30_p76_arm(uint16 n), sfr_cc22_p86_init(void), hw_p7_io_and_cc_init(void), sfr_cc28_p74_reset(void), fmon_crank_flag_sync(void), ee_cal_cb5_latch(void), ram_mirror_u16_store(uint16 *a, uint16 *b, uint16 k);
 extern bit hw_ram_mirror_pair_a(void), hw_ram_mirror_pair_b(void), ram_mirror_u16_mismatch(uint16 *a, uint16 *b);
 void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */
 {

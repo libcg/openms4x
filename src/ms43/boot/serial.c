@@ -8,7 +8,6 @@ extern _far void ds2_dispatch(void);        /* 430069: 0x01060 */
 extern _far void boot_reply_param_err(void); /* 430069: 0x00434 */
 extern _far void boot_reply_ack(void);       /* 430069: 0x00450 */
 _far void ds2_reply_start(void);
-_far void asc0_reset(void);
 _far void ds2_reply_checksum(void);
 
 /* a complete request arrived: dispatch it and schedule the reply */

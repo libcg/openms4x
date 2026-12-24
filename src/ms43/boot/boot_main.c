@@ -158,7 +158,6 @@ extern volatile far_uint16 flash_word0;     /* 430069: 0x80000; flash address 0 
 #define BOOT_LOW_SUPPLY_MARK 0x58
 extern bit P6_FFCC_6;
 #define P6_6        P6_FFCC_6           /* port 6 pin 6: set while the supply is too low (name inferred) */
-extern volatile bit b_FF10_11;
 #define IEN         b_FF10_11           /* PSW: global interrupt enable */
 #define WDT_RELOAD_BOOT 0xEA01          /* watchdog period of the boot loop (name inferred) */
 #define SUPPLY_LOW  0xC3                /* supply_adc below this: too low to run (name inferred) */
@@ -176,11 +175,9 @@ extern uint16 boot_flag_f62e;           /* 430069: 0xF62E; set to 1, nothing in 
 extern uint16 boot_timeout;             /* 430069: 0xF630; session ticks before boot_services[BOOT_SVC_TIMEOUT] runs, 0 off (name inferred) */
 
 _near void adc_supply_sample(void);     /* 430069: 0x02004 */
-extern _far void ds2_request_done(void);    /* 430069: 0x01104 */
 extern _far void diag_session_tick(void);   /* 430069: 0x013EC */
 extern _far void asc0_transmit(void);       /* 430069: 0x01226 */
 extern _far void asc0_receive(void);        /* 430069: 0x0116C */
-extern _far void romchk_step(void);         /* 430069: 0x01460 */
 
 /* the boot loop: time base, supply watch, watchdog, DS2 link and the ROM checks; it does not return
  * (a reset leaves it) */
@@ -265,7 +262,6 @@ _near void boot_ret_pad(void) /* 430069: 0x01FF0; name inferred */
  * gives the CRC, the flash range it covers and a tag that names this boot sector; the routine follows it */
 #pragma c166cc rthelper 03046
 extern _far uint32 read_far_long(const far_uint32 *p);  /* 430069: 0x03046 */
-_far void crc16_update(const huge_uint8 *p, uint16 *crc); /* 430069: 0x01742 */
 extern _far void ram_check_run(void);                   /* 430069: 0x0F994; the loaded routine (name inferred) */
 #define RAM_CHECK_CRC       (*(const huge_uint16 *)0xF980L)     /* expected CRC-16 (name inferred) */
 #define RAM_CHECK_START     ((const far_uint32 *)0xF984L)       /* first byte of the checked range */

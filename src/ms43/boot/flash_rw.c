@@ -10,7 +10,6 @@ extern uint32 flash_addr;               /* 430069: 0xF8DE; flash address of the 
 extern const uint8 *flash_src;          /* 430069: 0xF8E2; next source byte of a write (name inferred) */
 #define FLASH_CMD_OFFSET 0x00100000L    /* the flash in its command window (chip select at 1 MB) (name inferred) */
 
-extern _far void flash_write(void);     /* 430069: 0x01774 */
 
 /* start a flash write: len bytes from data to the flash address addr */
 _far void flash_job_start(const uint8 *data, uint32 addr, uint16 len) /* 430069: 0x01418; name inferred */
@@ -21,7 +20,6 @@ _far void flash_job_start(const uint8 *data, uint32 addr, uint16 len) /* 430069:
     flash_write();
 }
 
-extern _far void flash_erase(void);     /* 430069: 0x01A28 */
 
 /* start erasing the sector at addr */
 _far void flash_erase_start(uint32 addr) /* 430069: 0x0143A; name inferred */
@@ -44,7 +42,6 @@ extern const uint16 cal_chk_mode;       /* 430069: 0x73FFE; 0xFFFF: the calibrat
 extern const uint8 prog_tail_tag;       /* 430069: 0x6FFB0; first byte of the program's identification block */
 #define PROG_TAIL_TAG_CAL_OK    0xA8    /* with cal_chk_mode erased: the calibration counts as checked good (name inferred) */
 
-_far void crc16_update(const huge_uint8 *p, uint16 *crc); /* 430069: 0x01742 */
 
 /* advance the ROM checks that flash_status requests or has running */
 _far void romchk_step(void) /* 430069: 0x01460; name inferred */
@@ -145,7 +142,6 @@ _far void crc16_update(const huge_uint8 *p, uint16 *crc) /* 430069: 0x01742; nam
 /* ---- flash write and erase.  The routine that drives the flash runs from RAM (ram_exec), since the flash
  * cannot be read while it programs; it is copied there for each job, with the poll hook it calls, and wiped after */
 extern uint16 flash_poll_period;        /* 430069: 0xF8EA; system ticks between calls of the poll hook (name inferred) */
-extern uint8 ram_poll_hook[];           /* 430069: 0xFB3E; RAM copy of the hook the flash routines call while they wait */
 extern _far void ram_exec_run(void);    /* 430069: 0x0F980; the routine copied to ram_exec */
 
 /* the routines copied to RAM, in flash order: each one's length is the distance to the next */
@@ -154,7 +150,6 @@ _far void flash_erase_ram(void);        /* 430069: 0x01D56 */
 _far void flash_write_none(void);       /* 430069: 0x01EB0 */
 _far void flash_erase_none(void);       /* 430069: 0x01EB2 */
 _far void flash_poll_hook(void);        /* 430069: 0x01EB4 */
-_far void boot_service_none(void);      /* 430069: 0x01EB6 */
 
 /* write flash_left bytes from flash_src to flash_addr.  The destination must be erased (0xFF; or, when the
  * job erases the area, 0x00) unless the program's key is used. */

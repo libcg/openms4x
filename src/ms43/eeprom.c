@@ -472,15 +472,7 @@ void ee_cmd_ewds(void) /* 430069: 0x5F6D2 */
     _bfld(CC7IC_F186, 0x0080, 0x0080);
 }
 
-extern void ee_load_rec_c6ffb2(void), ee_load_fault_store(void), rom_cal_ident_check(void), conf_init(void), vanos_ti_as_timer_init(void),
-	ee_load_rec0_v40824(void), ee_load_rec_v404ca(void), ee_load_rec_v40c0c(void), ee_load_knk_ad(void), ee_load_rec_bfd10(void),
-	ee_load_tps_ad_bol(void), ee_load_rec_xe2bb(void), ee_load_ti_ad(void), ee_load_dly_ad(void),
-	ee_load_rec_v40882(void), ee_load_rec_v4046d(void), ee_load_rec_v410da(void), ee_load_km_ctr(void),
-	km_ctr_supp_check(void), ee_load_er(void), ee_load_rec_v40c65(void), ee_load_rec_v40f58(void),
-	ee_load_rec_v40588(void), ee_load_rec_v40508(void), ee_load_rec_v405a4(void), ee_load_rec_v41fe2(void),
-	ee_load_rec_v40172(void), ee_load_rec_xe092(void), ee_load_rec_v40492(void), flash_tail_restore_call(void),
-	ee_load_rec_xe1d4(void), ee_load_coding_block(void), ee_load_sa_diag(void), ee_load_rec_v40164(void),
-	ee_load_rec_v40830(void), ee_load_rec_v404c1(void), fmem_ee_restore(void), vlim_brake_switch_read(void);
+extern void ee_load_rec_c6ffb2(void), ee_load_fault_store(void), rom_cal_ident_check(void), conf_init(void), ee_load_rec0_v40824(void), ee_load_rec_v404ca(void), ee_load_rec_v40c0c(void), ee_load_knk_ad(void), ee_load_rec_bfd10(void), ee_load_tps_ad_bol(void), ee_load_rec_xe2bb(void), ee_load_ti_ad(void), ee_load_dly_ad(void), ee_load_rec_v40882(void), ee_load_rec_v4046d(void), ee_load_rec_v410da(void), ee_load_km_ctr(void), km_ctr_supp_check(void), ee_load_er(void), ee_load_rec_v40c65(void), ee_load_rec_v40f58(void), ee_load_rec_v40588(void), ee_load_rec_v40508(void), ee_load_rec_v405a4(void), ee_load_rec_v41fe2(void), ee_load_rec_v40172(void), ee_load_rec_xe092(void), ee_load_rec_v40492(void), flash_tail_restore_call(void), ee_load_rec_xe1d4(void), ee_load_coding_block(void), ee_load_sa_diag(void), ee_load_rec_v40164(void), ee_load_rec_v40830(void), ee_load_rec_v404c1(void), fmem_ee_restore(void), vlim_brake_switch_read(void);
 
 /* ee_startup_restore_all (037 0x2F2EE): start-up restore. Loads the EEPROM records (the full set only when b_FD1A_12
    is set), marks a missing 0xA8 ROM tag in sys_ee_fault_flags, latches the coolant ADC and runs the start checks.

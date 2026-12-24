@@ -438,4 +438,54 @@ extern sint8 sub_s8_sat(uint8 a, uint8 b);
 extern uint8 absdiff_s16(uint16 a, uint16 b);
 extern void pwm_set_period_duty(uint16 *period, uint16 *duty, uint16 p, uint16 d); /* asm/pwm_update.s */
 
+
+/* Shared prototypes consolidated from module translation units */
+extern uint8 can_obj_pack_and_send(uint16 p, uint16 idx, uint16 cnt);
+extern uint8 can_request(uint8 *m);
+extern void can_xef00_ctrl_init(void);
+extern uint8 can_xef10_slot_read(uint8 n);
+extern uint32 cap_time32_t8(volatile uint16 *t);
+extern uint16 clamp_u16(uint16 x, uint16 lo, uint16 hi);
+extern uint16 clamp_u16_bounds(uint16 x, uint16 lo, uint16 hi);
+extern uint8 ee_write_block(uint16 a, uint16 b, uint16 c);
+extern void f_22264(void);
+extern void f_2D4A6(void);
+extern void f_50002(uint32 tab, uint16 x);
+extern void f_50060(uint32 tab, uint16 x);
+extern void f_50114(uint32 tab, uint16 x);
+extern uint16 f_5022A(uint32 tab);
+extern uint8 f_50262(uint32 tab);
+extern void f_50462(uint32 tab, uint16 x);
+extern sint32 f_510EC(sint32 a, sint32 b);
+extern uint8 f_51174(uint8 a, uint8 b);
+extern uint16 f_511B6(uint16 a, uint16 b, uint16 c);
+extern uint32 f_51250(uint32 a, uint16 b, uint16 f);
+extern sint16 f_51516(uint16 a, sint16 b, uint16 c);
+extern uint8 f_518F6(uint8 a, uint8 b);
+extern uint16 f_51962(uint16 a, uint16 b);
+extern uint8 f_51BC4(uint8 a, uint8 b);
+extern uint16 f_51BD0(uint16 a, uint16 b);
+extern void f_5844A(void);
+extern void f_5E646(void);
+extern void f_62FAE(void);
+extern void hw_digital_inputs_debounce(void);
+extern void lam_bank_accum_zero(void);
+extern void lam_ch_cal_limit_load(uint16 n);
+extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
+extern uint8 lsh_duty_calc(void);
+extern uint8 lsh_duty_vb_scale(uint8 a);
+extern sint16 mul_s16_q15_sat(sint16 a, uint16 b);
+extern sint8 mul_s16_shr8_s8(sint16 a, uint16 b);
+extern sint32 mul_s16_u16_s32(sint16 a, uint16 b);
+extern uint8 mul_u16_shr8(uint16 a, uint16 b);
+extern void n_424EC(void);
+extern void n_425D2(uint8 *p);
+extern void pedal_etc_predrive_diag(void);
+extern uint16 slew_u16(uint16 rate, uint16 v, uint16 d);
+extern sint16 sub_s16_sat_lo(sint16 a, uint16 b);
+extern uint16 sub_u16_sat(uint16 a, uint16 b);
+extern uint32 sub_u32_sat(uint32 a, uint32 b);
+extern void sw_reset_counted(uint8 v);
+extern void tab_axis_y_u16_idx(uint32 p, uint16 v);
+extern void vanos_ti_as_timer_init(void);
 #endif

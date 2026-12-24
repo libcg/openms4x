@@ -14,7 +14,6 @@ extern bit b_FD7E_13;
 extern uint8 tia;
 
 extern void fmon_report(uint8 *p, uint16 k), flagrec_load(uint8 *p);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
 /* tps_ad_cond: entry/initialisation of the two-sensor plausibility state machine (same structure as tps_ad_main in throttle.c) */
 void tps_ad_cond(void) /* 430069: 0x19896; name inferred */

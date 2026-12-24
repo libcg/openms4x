@@ -4,6 +4,7 @@
  * evidenced. Both programs build from this file; per-version symbol addresses come
  * from the shared version map. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 extern const uint8 c_70A9E, c_70A9F, c_70C37, c_70C9B, c_70C9C;

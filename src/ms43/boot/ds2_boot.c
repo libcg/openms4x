@@ -4,17 +4,8 @@
 #include "boot.h"
 
 
-extern _far void asc0_reset(void);              /* 430069: 0x01304 */
 extern _far void ds2_reply_zero(void);          /* 430069: 0x01384 */
 extern _far void ds2_reply_word(void);          /* 430069: 0x01398 */
-extern _far void diag_session_start(void);      /* 430069: 0x013D8 */
-extern _far void ds2_svc_baud_rate(void);       /* 430069: 0x01250 */
-_far void ds2_svc_ident(void); /* 430069: 0x006C8 */
-_far void ds2_svc_boot_ident(void); /* 430069: 0x0086A */
-_far void ds2_svc_read_memory(void); /* 430069: 0x0095C */
-_far void ds2_svc_program(void); /* 430069: 0x00A88 */
-_far void ds2_svc_flash_status(void); /* 430069: 0x00EA8 */
-_far void ds2_svc_part_numbers(void); /* 430069: 0x00F3A */
 
 /* ASC0: 9600 baud, 8 data bits, receiver on; the TxD pin P3.10 is a push-pull output */
 _far void boot_asc0_init(void) /* 430069: 0x00400; name inferred */

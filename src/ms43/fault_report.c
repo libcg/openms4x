@@ -22,7 +22,6 @@ extern uint16 v_411C4;
 extern uint8 v_4019A[6];
 
 extern void fmon_confirm(struct fmon *o, const struct t22 *t);
-extern void n_424EC(void);
 
 void fmon_report_tstinit(struct fmon *o, const struct t22 *t, uint8 c, uint8 d) /* 430069: 0x2B27C; name inferred */
 {

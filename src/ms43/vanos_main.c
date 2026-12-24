@@ -131,15 +131,10 @@ extern volatile uint16 CC6_FE62, CC8_FE68;
 extern volatile uint16 T3IC_FF62, T6IC_FF68;
 
 extern uint16 abs_s16_to_u16(sint16 x);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint8 add_u8_sat(uint8 a, uint8 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
-extern uint8 lerp_u8_q5(uint16 a, uint16 b, sint16 f);
-extern sint8 mul_s16_shr8_s8(sint16 a, uint16 b);
-extern uint16 clamp_u16_bounds(uint16 x, uint16 lo, uint16 hi);
-extern uint32 cap_time32_t8(volatile uint16 *t);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
 extern void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint16 *f);
 extern void fmon_report(uint8 *a, const uint8 *b);

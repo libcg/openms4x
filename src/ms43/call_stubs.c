@@ -5,23 +5,18 @@
  * 430037 image carries a byte-identical twin body at the mapped slot, so they
  * build from this file for both programs. Chain stubs and empty (rets-only) callbacks are named by role or address. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
-extern void f_2D4A6(void);
 extern void fmon_ign_coil_bank_diag(void);
 extern void lam_bank_ramp_update(void);
 extern void iga_corr_ramp_step(void);
 extern void f_1DD58(void);
-extern void ds2_bank0_flt028_031_clr(void);
 extern void idle_air_flow_ctrl_step(void);
 extern void idle_torque_reserve_calc(void);
 extern void isa_pwm_ctrl_update(void);
 extern void lam_ch_bank_reset_sel(void);
-extern void hw_cc_ch5_ch7_disable_a(void);
-extern void hw_cc_ch5_ch7_disable_b(void);
-extern void hw_relay_pin_clear(void);
 extern void comm_desc_table_init(void);
-extern void can_v4200e_state_init(void);
 extern void f_62532(void);
 
 void sched_chain_ign_lam_diag(void) /* 430069: 0x3F53E */ { fmon_ign_coil_bank_diag(); f_2D4A6(); iga_corr_ramp_step(); lam_bank_ramp_update(); }

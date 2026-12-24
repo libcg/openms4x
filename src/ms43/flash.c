@@ -159,7 +159,6 @@ extern fptr_t fc_00208;
 extern const uint8 c_70010[], c_70020[], c_70030[];
 extern const uint8 c_6FFCC[], c_6FFD8[], c_6FFE4[];
 extern bit b_FD06_2;
-extern void f_62FAE(void);
 void cal_flash_write(void);
 void flash_tail_save(void);
 

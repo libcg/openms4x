@@ -4,6 +4,7 @@
  * version map. Symbol names keep the v_%05X form where the purpose is not
  * otherwise evidenced. */
 #include "ms43.h"
+#include "protos.h"
 #include "globals.h"
 
 extern uint8 v_4135A, v_413D2;

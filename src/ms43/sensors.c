@@ -148,7 +148,6 @@ extern uint8 add_u8_sat(uint16 a, uint16 b);
 extern void fmon_report(uint8 *p, const uint8 *c);
 extern uint16 abs_s16_to_u16(sint16 x);
 extern uint16 limit_s16_signed(uint16 a, uint16 b);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
 /* engine_speed_calc (long sums with saturation) */
 void engine_speed_calc(void) /* 430069: 0x127DA; name inferred */
@@ -304,7 +303,6 @@ void teg_adc_convert(void) /* 430069: 0x17012; name inferred */
    x_E324 * clamp((sub_u16_sat(average of its first pair, average of its second pair)) >> 4, 4, 0xFFFF) to its
    32-bit sum (saturated), and sets its bit once the sum reaches vl_40696 / vl_40692 (teg_dew_model puts the end energy in their high words). */
 extern uint32 add_u32_sat(uint32 a, uint32 b);
-extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
 extern uint16 x_E324;
 extern uint32 vl_4068E, vl_40692, vl_40696, vl_4069A;
 /* Accumulate clamped sensor differential product into vl_4069A. */
@@ -1277,7 +1275,6 @@ extern const uint16 c_7070E;
 extern const sint16 c_70E78, c_70E7A;
 #define FDEF_5AF3C(n)   (c_6D08E + 22 * (n))   /* fault n's 22-byte definition in c_6D08E */
 extern uint16 i_FDAE;
-extern uint8 f_51174(uint8 a, uint8 b);
 extern bit b_FDB6_0, b_FDB6_10;
 #pragma c166cc swtab 6CC00
 /* Run O2-sensor / heater diagnostic monitor across banks. */

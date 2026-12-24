@@ -13,7 +13,6 @@
 extern uint16 i_F9C0[4], v_40830;
 
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
-extern uint8 ee_write_block(uint16 a, uint16 b, uint16 c);
 
 /* Read and validate EEPROM record 0 into eng_run_time_ee. */
 void ee_load_rec0_v40824(void) /* 430069: 0x58FB2 */

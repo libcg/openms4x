@@ -56,7 +56,6 @@ extern void (*fc_00208)(void);
 extern uint8 add_u8_sat(uint16 v, uint16 n);
 extern uint8 sub_u8_sat(uint16 v, uint16 n);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
-extern uint16 sub_u16_sat(uint16 a, uint16 b);
 
 void asr_scc_state_init(void) /* 430069: 0x11614 */
 {
@@ -815,7 +814,6 @@ extern uint16 x_E0E4, x_E33A;
 extern uint8 x_E33B;
 extern const uint8 c_70BC6, c_70BBA;
 extern const uint16 c_7079E;
-extern uint16 f_51BD0(uint16 a, uint16 b);
 
 void lam_lch_delta_check(struct lch *p) /* 430069: 0x5C38A */
 {
@@ -1110,7 +1108,7 @@ void dec_u8_sat(uint8 *p) /* 430069: 0x11FB8; name inferred */
     if (t != 0) { t--; *p = t; }
 }
 
-extern uint16 f_51962(uint16 a, uint16 b), f_51184(uint16 a, uint16 b), f_51BFE(uint16 a, uint16 b);
+extern uint16 f_51184(uint16 a, uint16 b), f_51BFE(uint16 a, uint16 b);
 uint16 scale_u16_knee_0842(uint16 a, uint8 b) /* 430069: 0x19002; name inferred */
 {
     uint16 r;
