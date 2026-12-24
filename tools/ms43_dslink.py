@@ -96,7 +96,7 @@ def prog_cdata_files(snap):
 def prog_cdata(snap):
     """The initialised data objects of the program-area C sources, as boot_cdata gives them for the boot sector:
     [(file, objects)].  Only the files that define tables are compiled (a scratch directory with them and the headers)."""
-    import glob, shutil, subprocess, tempfile
+    import glob, subprocess, tempfile
     fl = prog_cdata_files(snap)
     if not fl:
         return []
@@ -269,14 +269,6 @@ class SymTab:
                 return int(m.group(1), 16)
             raise L.LinkError('undefined symbol %s' % sym)
         return f
-
-def crc16arc(data, init):
-    c = init
-    for b in data:
-        c ^= b
-        for _ in range(8):
-            c = (c >> 1) ^ 0xA001 if c & 1 else c >> 1
-    return c
 
 _CRCT = None
 def crc16arc_fast(data, init):

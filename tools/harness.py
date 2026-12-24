@@ -5,7 +5,7 @@ digests (link/hashes.json). No stock image is read by default.
 With STOCK=path (or STOCK=1 to use the local roms/ dump), also byte-compare each function
 to that image and print the program-area match totals (optional local check).
 """
-import os, re, sys
+import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)

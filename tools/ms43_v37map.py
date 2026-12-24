@@ -7,7 +7,7 @@ sector's assembly objects (src/ms43/boot/asm: boot_trap_stkov in boot_trap) that
 versions define in an object of the same name. RAM, bits, immediates and unpaired
 code sites stay in link/v37-addrs.json. Needs the local data sources for both versions (src/ms43/data). Does not read a stock image.
 """
-import json, os, subprocess, sys, tempfile
+import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 OUT = os.path.join(ROOT, 'link', 'v37-derived.json')

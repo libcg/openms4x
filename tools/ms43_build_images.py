@@ -12,7 +12,6 @@ a stock dump. To merge a calibration, use `make merge DONOR=...`.
 import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ms43cal as C
-import ms43_hashes as H
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
