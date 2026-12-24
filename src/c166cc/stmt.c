@@ -998,6 +998,17 @@ static void s_switch(Gen *g, Node *s) {
             if (empty[k]) em[nempty++] = k;
             else code[ncode++] = k;
         }
+        {
+            int dense_oob = 0;
+            if (F.SWSORT && !dflt && nempty == 0 && !any_shared && ncode >= 2 && cs[code[0]].val != 0) {
+                int a, seen = 0, ok = (ncode <= 16);
+                for (a = 0; ok && a < ncode; a++) {
+                    int v = cs[code[a]].val;
+                    if (v < 0 || v >= ncode || (seen & (1 << v))) ok = 0;
+                    else seen |= (1 << v);
+                }
+                if (ok && seen == (1 << ncode) - 1) dense_oob = 1;
+            }
         /* SWSRC_EXACT: when a switch has both shared case labels and a default branch, emit case tests
          * in pure source order (f_1FB76 / f37_1FDD6 compare 0,5,4,0x14,0x24,...). */
         if (F.SWSRC && any_shared && dflt) {
@@ -1006,7 +1017,7 @@ static void s_switch(Gen *g, Node *s) {
             sort_cases(em, nempty, cs, 1);
             for (a = 0; a < nempty; a++) order[ncode + a] = em[a];
             nord = ncode + nempty;
-        } else if (F.SWSRC && !(g->swsort && F.SWSORT) && !(F.SWSHR && any_shared)) {
+        } else if (F.SWSRC && !dense_oob && !(F.SWSHR && any_shared)) {
             int ns = 0, nm = 0, a;
             for (a = 0; a < ncode; a++) {
                 int u = lab_uses(cs, nc, cs[code[a]].lab);
@@ -1027,6 +1038,7 @@ static void s_switch(Gen *g, Node *s) {
             for (a = 0; a < ncode; a++) order[a] = code[a];
             for (a = 0; a < nempty; a++) order[ncode + a] = em[a];
             nord = ncode + nempty;
+        }
         }
         free(code);
         free(em);
@@ -1171,8 +1183,6 @@ void g_stmt(Gen *g, Node *s) {
             g->noxrnp = F.NOXRNP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "cmpwreg"))
             g->cmpwreg = F.CMPWREG && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swsort"))
-            g->swsort = F.SWSORT && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 3 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swloop"))
             g->swloop_scope = !strcmp(w[2], "off");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "longbr")) {

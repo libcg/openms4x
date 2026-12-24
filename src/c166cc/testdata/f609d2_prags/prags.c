@@ -25,12 +25,10 @@ void f_60920(void) {
 }
 
 void f_60940(void) {
-#pragma c166cc swsort
     switch (x_E01B) {
     case 2: x_E68C = f_61502(x_E68E); break;
     case 3: x_E68C = f_616B6(x_E68E); break;
     case 0: x_E68C = f_6128A(x_E68E); break;
     case 1: x_E68C = f_61412(x_E68E);
     }
-#pragma c166cc swsort off
 }

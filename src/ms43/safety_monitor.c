@@ -148,14 +148,12 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                                 x_E01B = 3 & q;
                                 x_E01A = q >> 2;
                                 x_E68E.w = c_6E4D2[x_E01A];
-#pragma c166cc swsort
                                 switch (x_E01B) {
                                 case 2: x_E68C.w = f_61502(x_E68E.w); break;
                                 case 3: x_E68C.w = f_616B6(x_E68E.w); break;
                                 case 0: x_E68C.w = f_6128A(x_E68E.w); break;
                                 case 1: x_E68C.w = f_61412(x_E68E.w);
                                 }
-#pragma c166cc swsort off
                             }
                             if (x_E01B == 2 && i_FC2A == 0) {
                                 x_E00D = x_E01A;

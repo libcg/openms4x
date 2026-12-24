@@ -332,7 +332,6 @@ struct Gen {
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
     int cmpwreg;       /* CMPWREG scoped pragma: load memory word RHS of word compare into a scratch register */
-    int swsort;        /* SWSORT scoped pragma: sort switch case tests ascending (bypass F.SWSRC) */
     int stmt_divs[40], nstmt_divs;
     int has_mdl, mdl_r, mdl_line, mdl_stmt;
     int has_lmd, lmd_lo, lmd_hi, lmd_line, lmd_stmt, lmd_svw;   /* LMDPROT */
