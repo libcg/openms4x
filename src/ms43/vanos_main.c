@@ -411,10 +411,8 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         b_FDA2_4 = 1;
                         if (vanos_cam_ctrl_en) {
                             if (v_4021A > 0) {
-                                #pragma c166cc swloop off
                                 v_40C0C = lerp_u16(v_40C0C, (uint16)v_40973 << 8, (uint16)c_70B37 << 8);
                                 v_40958 = c_70B09 - (uint16)v_40C0D;
-                                #pragma c166cc swloop on
                                 if (sub_u8_sat(c_70B09, c_70B07) <= v_40C0D && add_u8_sat(c_70B09, c_70B07) >= v_40C0D) {
                                     FLT_A4(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, VSEL(~0x0010, ~0x0001))
                                 } else {
@@ -447,10 +445,8 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         b_FDA4_4 = 1;
                         if (vanos_cam_ctrl_en) {
                             if (v_40219 > 0) {
-                                #pragma c166cc swloop off
                                 v_40C0A = lerp_u16(v_40C0A, (uint16)v_40AE1 << 8, (uint16)c_70B37 << 8);
                                 v_40AC6 = c_70B08 - (uint16)v_40C0B;
-                                #pragma c166cc swloop on
                                 if (sub_u8_sat(c_70B08, c_70B07) <= v_40C0B && add_u8_sat(c_70B08, c_70B07) >= v_40C0B) {
                                     FLT_A4(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, VSEL(~0x0080, ~0x0008))
                                 } else {

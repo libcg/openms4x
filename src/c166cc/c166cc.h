@@ -323,7 +323,6 @@ struct Gen {
     char req_class[16];
     int has_div_k, div_k_r, div_k_v, div_k_stmt;
     int stmt_no;
-    int swloop_scope;  /* SWLOOP scoped pragma region */
     int lastv_on[16]; int lastv_addr[16];
     int ifreload_next;
     int rvstore;       /* RVSTORE scoped pragma: word regvar stored to mem copies via scratch reg first */
@@ -334,7 +333,7 @@ struct Gen {
     int stmt_divs[40], nstmt_divs;
     int has_mdl, mdl_r, mdl_line, mdl_stmt;
     int has_lmd, lmd_lo, lmd_hi, lmd_line, lmd_stmt, lmd_svw;   /* LMDPROT */
-    unsigned st_gid[16]; int st_lseq[16], st_call[16];   /* BSTEND: cache generation, statement position, call-result flag of a byte store */
+    unsigned st_gid[16]; int st_lseq[16], st_stmt[16], st_call[16];   /* BSTEND: cache generation, statement position, call-result flag of a byte store */
     int cmpromx_on[16], cmpromx_int[16], cmpromx_ival[16];
     char cmpromx_name[16][96];
     int cmpz_on[16], cmpz_line[16], cmpz_has_n[16], cmpz_n[16];

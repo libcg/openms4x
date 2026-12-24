@@ -22,10 +22,10 @@ movbz r14, [0x0B37]
 shl r14, #8
 calls 0x0A:0x0200
 mov [0x8C0A], r4
-movbz r5, [0x8C0D]
-movbz r2, [0x0B09]
-sub r2, r5
-mov [0x8AC6], r2
+movbz r4, [0x8C0D]
+movbz r5, [0x0B09]
+sub r5, r4
+mov [0x8AC6], r5
 rets
 _L3:
 mov r4, #1

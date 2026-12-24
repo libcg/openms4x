@@ -1164,8 +1164,6 @@ void g_stmt(Gen *g, Node *s) {
                 w[nw++] = tok;
             }
         }
-        /* SWLOOP scoped: '#pragma c166cc swloop off' starts, 'swloop on' ends a region where liveness
-           does not treat switch bodies as loops */
         /* IDXCOPY / BYTEZEXT (support): scoped markers consumed by the peephole */
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "bytezext"))
             g_out_raw(g, "; BYTEZEXT");
@@ -1181,8 +1179,6 @@ void g_stmt(Gen *g, Node *s) {
             g->noxrnp = F.NOXRNP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "cmpwreg"))
             g->cmpwreg = F.CMPWREG && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 3 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "swloop"))
-            g->swloop_scope = !strcmp(w[2], "off");
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "longbr")) {
             if (nw >= 3) g_out_raw(g, cc_strf("; RELAX longbr %s", w[2]));
             else g_out_raw(g, "; RELAX longbr");

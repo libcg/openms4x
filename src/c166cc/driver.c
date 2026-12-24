@@ -378,11 +378,6 @@ FileResult cc_compile_file(const char *path, const char *only) {
                         o->s = cc_strdup(t);
                         map_put(&opts, "asmpro", o);
                     }
-                } else if (nw >= 3 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "swloop") == 0) {
-                    /* SWLOOP: '#pragma c166cc swloop off' - liveness does not treat switch bodies as loops */
-                    Opt *o = cc_alloc(sizeof *o);
-                    o->b = strcmp(w[2], "off") == 0;
-                    map_put(&opts, "swloopoff", o);
                 } else if (nw >= 3 && strcmp(w[0], "c166cc") == 0) {
                     if (strcmp(w[1], "swtab") == 0 && strcmp(w[2], "off") == 0)
                         map_del(&opts, "swtab");

@@ -512,9 +512,17 @@ static int live_walk(Gen *g, Node *s, int seq, int inloop) {
     case NK_Switch:
         live_note(s, seq);
         live_scan(g, s->cond, seq, 1);
-        /* SWLOOP: '#pragma c166cc swloop off' does not treat a switch body as a loop for liveness */
-        if (opt_true(g, "swloopoff") || live_sw_noloop) return live_walk(g, s->stmt, seq, inloop);
+        if (live_sw_noloop) return live_walk(g, s->stmt, seq, inloop);
         return live_walk(g, s->stmt, seq, 1);
+    case NK_Case:
+    case NK_Default:
+        if (live_sw_noloop) {
+            seq++;
+            live_note(s, seq);
+            for (x = s->stmts; x; x = x->next) seq = live_walk(g, x, seq, inloop);
+            return seq;
+        }
+        /* fall through */
     default:
         seq++;
         live_note(s, seq);
@@ -734,9 +742,9 @@ int g_protected(Gen *g, int r, int size) {
     if (g->live_ready && opt_true(g, "liveness") && c && !c->key_int &&
         strcmp(c->kind, "var") == 0 && c->size == size && c->name[0] &&
         map_has(&g->live_last, c->name) && !(F.CMPROMXB && size == 1 && cmp_key_eq(g, r, c))) {
-        /* SWLOOP scoped: inside '#pragma c166cc swloop off' ... 'swloop on' use the no-switch-loop map */
-        if (g->swloop_scope && live_nosw_init)
-            return map_int(&live_last_nosw, c->name, -1) > g->stmt_no;
+        if (live_nosw_init && g->st_call[r] && cache_how_is(c, "st") && size == 2 &&
+            g->stmt_no > g->st_stmt[r])
+            return map_int(&live_last_nosw, c->name, -1) >= live_find(st_cur_node);
         return map_int(&g->live_last, c->name, -1) > g->stmt_no;
     }
     /* CACHEPREF units: a register that still holds a known value (a variable or a constant) is passed over
@@ -1072,6 +1080,7 @@ void g_setdesc(Gen *g, int r, const char *name, int size, const char *how, const
         }
     }
     g->st_lseq[r] = live_find(st_cur_node);
+    g->st_stmt[r] = g->stmt_no;
 }
 void g_free(Gen *g, Op op) {
     if (op.kind[0] && (strcmp(op.kind, "reg") == 0 || strcmp(op.kind, "ind") == 0) && hold_has(g, op.val))
