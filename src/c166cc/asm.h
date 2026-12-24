@@ -18,8 +18,6 @@ int c166_assemble_one(const char *text, int off, int extr,
                       unsigned char *out, int outcap,
                       char *err, size_t errcap);
 
-void c166_free(void *p);
-
 /* The address of an SFR or ESFR by name (C167CR table), case-insensitive. Returns 1 if known. */
 int c166_sfr_addr(const char *name, long *addr);
 

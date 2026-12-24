@@ -1793,7 +1793,6 @@ int g_is_simple(Gen *g, Node *e) {
     if (nk(e, NK_Constant) || nk(e, NK_ID)) return 1;
     return cval(e, &c);
 }
-unsigned g_busy_tmp(Gen *g) { return g->busy; }
 
 static int id_cached(Gen *g, Var *v) {
     int prev = -1;

@@ -3414,10 +3414,3 @@ int g_assignment(Gen *g, Node *a) {
     return compound(g, a);
 }
 
-int g_reads_mem(Gen *g, Node *e) {
-    (void)g;
-    if (!e) return 0;
-    if (nk(e, NK_ID)) return 1;
-    if (is_unop(e, "*") || nk(e, NK_ArrayRef)) return 1;
-    return 0;
-}

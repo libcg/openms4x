@@ -1178,18 +1178,6 @@ int opt_true(Gen *g, const char *k) {
     Opt *o = opt_slot(g, k);
     return o && !o->is_str && o->b;
 }
-void opt_set_bool(Gen *g, const char *k, int b) {
-    Opt *o = cc_alloc(sizeof *o);
-    o->b = b;
-    map_put(&g->opts, k, o);
-}
-void opt_set_str(Gen *g, const char *k, const char *s) {
-    Opt *o = cc_alloc(sizeof *o);
-    o->is_str = 1;
-    o->s = cc_strdup(s);
-    map_put(&g->opts, k, o);
-}
-void opt_del(Gen *g, const char *k) { map_del(&g->opts, k); }
 int stmt_divs_has(Gen *g, int v) {
     int i;
     for (i = 0; i < g->nstmt_divs; i++) if (g->stmt_divs[i] == v) return 1;

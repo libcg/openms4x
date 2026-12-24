@@ -11,8 +11,6 @@
 #include <string.h>
 #include <stdarg.h>
 
-void c166_free(void *p) { free(p); }
-
 typedef struct { const char *name; int addr; } Sfr;
 #include "sfr.inc"
 

@@ -62,7 +62,6 @@ typedef struct Strs {
 } Strs;
 void strs_init(Strs *s);
 void strs_add(Strs *s, const char *v);
-void strs_clear(Strs *s);
 int strs_has(const Strs *s, const char *v);
 
 /* ---------- types ---------- */
@@ -172,7 +171,6 @@ Node *node_clone(Node *n);
 int nk(const Node *n, NKind k);
 int is_binop(const Node *n, const char *op);
 int is_unop(const Node *n, const char *op);
-int list_len(const Node *n);
 
 typedef struct NVec { Node **p; int n, cap; } NVec;
 void nvec_init(NVec *v);
@@ -204,7 +202,6 @@ Op op_reg(int r, int size);
 Op op_imm(int v, int size, const char *sym);
 Op op_mem(int addr, int size);
 Op op_ind(int r, int disp, int size);
-int op_ok(const Op *o);
 
 typedef struct Var {
     char *name;
@@ -464,9 +461,6 @@ void g_release_holds(Gen *g);
 Var *g_lookup(Gen *g, const char *name);
 OptVal opt_get(Gen *g, const char *k);
 int opt_true(Gen *g, const char *k);
-void opt_set_bool(Gen *g, const char *k, int b);
-void opt_set_str(Gen *g, const char *k, const char *s);
-void opt_del(Gen *g, const char *k);
 int stmt_divs_has(Gen *g, int v);
 int g_kcmped(Gen *g, int r, const char *name);
 int g_kcmpedw(Gen *g, int r, const char *name);
@@ -488,7 +482,6 @@ int g_assignment(Gen *g, Node *a);
 void g_assign_to(Gen *g, Var *v, Node *rhs);
 void g_incdec(Gen *g, Node *lv, int d);
 void g_invalidate_var(Gen *g, const char *name);
-int g_reads_mem(Gen *g, Node *e);
 Node *g_or_prop(Gen *g, Node *e, char **nocache);
 Type *g_etype(Gen *g, Node *e);
 Op g_expr(Gen *g, Node *e, int size, int want, int narrow);
@@ -503,7 +496,6 @@ Op g_far_addr(Gen *g, Node *ae);
 char *g_ind_text(Gen *g, Op a);
 void g_call(Gen *g, Node *e);
 int g_is_simple(Gen *g, Node *e);
-unsigned g_busy_tmp(Gen *g);
 
 /* conditions. BitLeaf.ok == 0 means there is no bit leaf.
    is_mask uses mask_expr and mask_bit. Otherwise addr holds "0xXXXX.N". */
@@ -599,7 +591,6 @@ typedef struct FileResult {
     char *err;
 } FileResult;
 FileResult cc_compile_file(const char *path, const char *only);
-Node *cc_parse_file(const char *path);
 
 char **cc_peephole(char **lines, int *n);
 char **cc_merge_extr(char **lines, int n, int *nout);

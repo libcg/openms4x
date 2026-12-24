@@ -145,7 +145,6 @@ void strs_add(Strs *s, const char *v) {
     }
     s->s[s->n++] = cc_strdup(v);
 }
-void strs_clear(Strs *s) { s->n = 0; }
 int strs_has(const Strs *s, const char *v) {
     int i;
     for (i = 0; i < s->n; i++)
@@ -213,11 +212,6 @@ int is_unop(const Node *n, const char *op) {
 }
 int g_is_not(const Node *e) { return is_unop(e, "!"); }
 int g_is_op(const Node *e, const char *op) { return is_binop(e, op); }
-int list_len(const Node *n) {
-    int c = 0;
-    for (; n; n = n->next) c++;
-    return c;
-}
 Node *n_id(const char *name) {
     Node *n = node_new(NK_ID);
     n->name = cc_strdup(name);
@@ -410,7 +404,6 @@ Op op_ind(int r, int disp, int size) {
     o.size = size;
     return o;
 }
-int op_ok(const Op *o) { return o && o->kind[0]; }
 
 static int parse_int_lit(const char *s, int *out) {
     char buf[64];
