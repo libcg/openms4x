@@ -125,6 +125,9 @@ def write_target_flags(root=ROOT):
             raddr = w[-1][4:]
             syms = [x[:-1] if x.endswith('?') else x for x in w[1:-1]]
             lines.append('%s --run %s:%s' % (fn, raddr, ','.join(syms)))
+    # Level-2 safety-monitor / hardware-init modules built without XRAM register-drop optimization
+    lines.append('hw_init.c --no-xrnp')
+    lines.append('safety_monitor.c --no-xrnp')
     fd, path = tempfile.mkstemp(prefix='c166cc_flags_', suffix='.txt')
     with os.fdopen(fd, 'w') as fp:
         fp.write('\n'.join(lines) + '\n')

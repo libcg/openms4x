@@ -1,5 +1,5 @@
 /* Tests for single-family scoped pragmas introduced for f_609D2 / f37_559F8:
- * noxrnp, novolb, swsort. */
+ * novolb, swsort. */
 typedef unsigned char uint8;
 typedef unsigned short uint16;
 typedef signed short sint16;
@@ -11,10 +11,8 @@ extern uint16 x_E68C, x_E68E;
 extern uint16 f_6128A(uint16 a), f_61412(uint16 a), f_61502(uint16 a), f_616B6(uint16 a);
 
 void f_60900(void) {
-#pragma c166cc noxrnp
     x_E010 = i_FC2B;
     x_E011 = (uint8)~x_E010;
-#pragma c166cc noxrnp off
 }
 
 void f_60920(void) {

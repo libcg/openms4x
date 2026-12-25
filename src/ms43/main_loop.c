@@ -34,7 +34,6 @@ extern uint8 can_ch_tx_service(uint16);
 extern void adc_mux_sample_update(void), lam_adc_channels_sample(void);
 extern sint16 f_5135C(uint16, uint16);
 
-#pragma c166cc liveness on
 void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
 {
     uint16 n;
@@ -223,4 +222,3 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
         }
     }
 }
-#pragma c166cc liveness off

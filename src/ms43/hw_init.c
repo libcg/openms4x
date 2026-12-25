@@ -1841,7 +1841,6 @@ extern uint16 x_u16_E68E;
 extern void fuel_rom_chk_init(void);
 void hw_pec2_pec3_spi_init(void) /* 430069: 0x5F952 */
 {
-#pragma c166cc noxrnp
     DSTP3_FCEE = 0xF0B0;
     SRCP2_FCE8 = 0xF0B2;
     b_FD7E_10 = 1;
@@ -1859,7 +1858,6 @@ void hw_pec2_pec3_spi_init(void) /* 430069: 0x5F952 */
     x_E00A = 3;
     x_E011 = ~x_E010;
     fuel_rom_chk_init();
-#pragma c166cc noxrnp off
 }
 
 /* hw_ssc_spi_init: SSC disabled (SSCCON.15), its receive / transmit interrupts (levels 0x69 / 0x2A) and XP0IC (0x6A) set under

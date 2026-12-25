@@ -1274,13 +1274,11 @@ extern const uint8 c_70CB5;
 extern uint8 x_E7DD;
 void ee_cal_cb5_latch(void) /* 430069: 0x245EC */
 {
-#pragma c166cc noxrnp
     v_40171 = c_70CB5;
     if (x_E7E9 != 4) {
         x_E7DD = vb_adc_raw;
         x_E7DE = igk_adc_raw;
     }
-#pragma c166cc noxrnp off
 }
 #endif
 

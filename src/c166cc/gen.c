@@ -404,28 +404,19 @@ static int cmp_key_eq(Gen *g, int r, const Cache *c) {
     return !g->cmpromx_int[r] && strcmp(g->cmpromx_name[r], c->name) == 0;
 }
 
-/* --- Staged live-range analysis ("liveness" toggle, R1.x). Conservative: a
- * variable's recorded last-use statement over-approximates (reads inside a
- * loop/branch condition are pinned live), so a register is freed on the
- * toggled path only when its value is definitely dead. Default off, so
- * toggle-off codegen is byte-identical to the streaming allocator. */
+/* --- Per-function last-use / last-read position tables (live_rd, live_ro). */
 #define LIVE_INF 1000000
-static int live_sw_noloop;   /* SWLOOP scoped: second walk, switch bodies are not loops */
-static Map live_last_nosw; static int live_nosw_init;
 static void live_scan2(Gen *g, Node *e, int seq, int big, int rd) {
     NVec v;
     int i;
+    (void)seq; (void)big;
     if (!e) return;
     nvec_init(&v);
     finder_collect(e, NK_ID, &v);
     for (i = 0; i < v.n; i++) {
         Node *id = v.p[i];
-        int cur, val;
+        int cur;
         if (!id || !id->name) continue;
-        Map *lm = live_sw_noloop ? &live_last_nosw : &g->live_last;
-        cur = map_int(lm, id->name, -1);
-        val = big ? LIVE_INF : seq;
-        if (val > cur) map_put_int(lm, id->name, val);
         cur = map_int(&g->live_rd, id->name, -1);
         if (rd > cur) map_put_int(&g->live_rd, id->name, rd);
     }
@@ -512,17 +503,13 @@ static int live_walk(Gen *g, Node *s, int seq, int inloop) {
     case NK_Switch:
         live_note(s, seq);
         live_scan(g, s->cond, seq, 1);
-        if (live_sw_noloop) return live_walk(g, s->stmt, seq, inloop);
-        return live_walk(g, s->stmt, seq, 1);
+        return live_walk(g, s->stmt, seq, inloop);
     case NK_Case:
     case NK_Default:
-        if (live_sw_noloop) {
-            seq++;
-            live_note(s, seq);
-            for (x = s->stmts; x; x = x->next) seq = live_walk(g, x, seq, inloop);
-            return seq;
-        }
-        /* fall through */
+        seq++;
+        live_note(s, seq);
+        for (x = s->stmts; x; x = x->next) seq = live_walk(g, x, seq, inloop);
+        return seq;
     default:
         seq++;
         live_note(s, seq);
@@ -562,18 +549,11 @@ static int live_find(Node *e) {
     return best;
 }
 static void live_build(Gen *g, Node *body) {
-    map_clear(&g->live_last);
     map_clear(&g->live_rd);
     live_rd_loop = 0; ln_n = 0;
     g->live_ready = 0;
     if (!body) return;
     live_walk(g, body, 0, 0);
-    /* SWLOOP scoped: the same last-use map with switch bodies not treated as loops */
-    if (!live_nosw_init) { map_init(&live_last_nosw); live_nosw_init = 1; }
-    map_clear(&live_last_nosw);
-    live_sw_noloop = 1; live_rd_loop = 0;
-    live_walk(g, body, 0, 0);
-    live_sw_noloop = 0;
     if (!live_ro_init) { map_init(&live_ro); live_ro_init = 1; }
     map_clear(&live_ro);
     ro_walk(body, 0, 0);
@@ -739,14 +719,6 @@ int g_protected(Gen *g, int r, int size) {
     Cache *c = cache_get(g, r);
     /* LHIMARK: the "lhi" zero high word of a 32-bit memory operation stays out of word allocation */
     if (F.LHIMARK && c && size == 2 && strcmp(c->kind, "const") == 0 && c->how_set && !strcmp(c->how, "lhi")) return 1;
-    if (g->live_ready && opt_true(g, "liveness") && c && !c->key_int &&
-        strcmp(c->kind, "var") == 0 && c->size == size && c->name[0] &&
-        map_has(&g->live_last, c->name) && !(F.CMPROMXB && size == 1 && cmp_key_eq(g, r, c))) {
-        if (live_nosw_init && g->st_call[r] && cache_how_is(c, "st") && size == 2 &&
-            g->stmt_no > g->st_stmt[r])
-            return map_int(&live_last_nosw, c->name, -1) >= live_find(st_cur_node);
-        return map_int(&g->live_last, c->name, -1) > g->stmt_no;
-    }
     /* CACHEPREF: a word temporary passes over a register holding a cached constant during ptr-ptr
      * subtraction, or a non-volatile 16-bit variable loaded from memory that is read again later
      * (except immediately after a var == 0 test where the fall-through value is known zero) */
@@ -755,14 +727,23 @@ int g_protected(Gen *g, int r, int size) {
         if (strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") && !c->key_int && c->size == 2) {
             Var *gv = map_get(g->globals, c->name);
             if (!gv) gv = map_get(&g->vars, c->name);
-            if (gv && gv->ty && gv->ty->size == 2 && !gv->ty->is_vol && g_read_after(g, c->name)) {
-                int eqz = 0;
-                if (g->nout >= 2 && starts(lstrip(g->out[g->nout - 1]), "jmpr cc_NE, ")) {
-                    char pat[24];
-                    snprintf(pat, sizeof pat, "mov r%d, [", r);
-                    if (starts(lstrip(g->out[g->nout - 2]), pat)) eqz = 1;
+            if (gv && gv->ty && gv->ty->size == 2 && !gv->ty->is_vol) {
+                int xram = gv->has_addr && gv->addr >= 0xE000 && gv->addr < 0xE800;
+                int ra = g_read_after(g, c->name);
+                if (!ra && xram && g->live_ready && map_int(&g->live_rd, c->name, -1) > 2 * g->stmt_no + 1 &&
+                    g->nout >= 2 && starts(lstrip(g->out[g->nout - 2]), "jmpr cc_NE, "))
+                    ra = 1;
+                if (ra) {
+                    int eqz = 0;
+                    if (g->nout >= 2 && starts(lstrip(g->out[g->nout - 1]), "jmpr cc_NE, ")) {
+                        char pat[24];
+                        snprintf(pat, sizeof pat, "mov r%d, [", r);
+                        if (starts(lstrip(g->out[g->nout - 2]), pat) &&
+                            !(xram && !(g->nout >= 3 && strchr(g->out[g->nout - 3], ':'))))
+                            eqz = 1;
+                    }
+                    if (!eqz) return 1;
                 }
-                if (!eqz) return 1;
             }
         }
     }
@@ -793,6 +774,12 @@ int g_protected(Gen *g, int r, int size) {
             if (keep) return 1;
         }
     }
+    if (size == 2 && c && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") && !c->key_int && c->size == 2 && g->nout > 0) {
+        const char *lt_ = lstrip(g->out[g->nout - 1]);
+        char pp_[16];
+        snprintf(pp_, sizeof pp_, ", r%d", r);
+        if (starts(lt_, "prior ") && strstr(lt_, pp_)) return 1;
+    }
     if (F.ALUKX && c && size == 2 && r != SCRATCH[0] && alukx_is(g, r, c))
         return 1;
     if (c && c->nfields > 5 && c->cls_set && strcmp(c->cls, "const") == 0 &&
@@ -801,7 +788,7 @@ int g_protected(Gen *g, int r, int size) {
         int block = 0;
         if (F.EXTKROM && !c->key_int) {
             Var *gv = map_get(g->globals, c->name);
-            if (gv && gv->has_addr && gv->addr >= 0x8000 && gv->addr < 0xC000) block = 1;
+            if (gv && gv->has_addr && ((gv->addr >= 0x8000 && gv->addr < 0xC000) || (gv->addr >= 0xE000 && gv->addr < 0xE800 && g->live_ready && map_int(&g->live_rd, c->name, -1) > 2 * g->stmt_no + 1))) block = 1;
         }
         if (!block) return 0;
     }
@@ -851,7 +838,8 @@ int g_protected(Gen *g, int r, int size) {
         if (g->has_req_op && strcmp(g->req_op.kind, "mem") == 0 &&
             g->req_op.val >= 0x8000 && g->req_op.val < 0xC000)
             return 0;
-        if (g->has_req_class && !strcmp(g->req_class, "const"))
+        if (g->has_req_class && !strcmp(g->req_class, "const") &&
+            !(cache_how_is(c, "st") && st_cur_node && nk(st_cur_node, NK_Assignment) && st_cur_node->op && !strcmp(st_cur_node->op, "=")))
             return 0;
         if (g->has_req_op && strcmp(g->req_op.kind, "ind") == 0)
             return 0;
@@ -902,6 +890,10 @@ int g_protected(Gen *g, int r, int size) {
         g->vol_of_on[r] && ((g->vol_of_addr[r] >= 0xF000 && g->vol_of_addr[r] < 0xF200) ||
                             (g->vol_of_addr[r] >= 0xFE00 && g->vol_of_addr[r] <= 0xFFFF)))
         return 0;
+    if (g->st_call[r] && size == 2 && c && strcmp(c->kind, "var") == 0 && cache_how_is(c, "st") && c->size == 2 && !c->key_int && g->has_req_op && !strcmp(g->req_op.kind, "mem")) {
+        Var *gv_ = map_get(g->globals, c->name);
+        if (gv_ && gv_->has_addr && (gv_->addr & ~1) == (g->req_op.val & ~1)) return 0;
+    }
     /* BSTEND: a byte variable stored straight from a call result stops protecting its register after the statement
        (or the if/switch condition) that stored it, when the variable is not read again in the function */
     if (F.BSTEND && g->st_call[r] && size == 1 && c && strcmp(c->kind, "var") == 0 && c->how_set && !strcmp(c->how, "st") &&
@@ -1211,10 +1203,6 @@ OptVal opt_get(Gen *g, const char *k) {
     v.s = o->s;
     return v;
 }
-int opt_true(Gen *g, const char *k) {
-    Opt *o = opt_slot(g, k);
-    return o && !o->is_str && o->b;
-}
 int stmt_divs_has(Gen *g, int v) {
     int i;
     for (i = 0; i < g->nstmt_divs; i++) if (g->stmt_divs[i] == v) return 1;
@@ -1427,7 +1415,6 @@ Gen *g_new(Map *typedefs, Map *globals) {
     map_init(&g->plain_aliased);
     map_init(&g->isr_calls);
     map_init(&g->frame_names);
-    map_init(&g->live_last);
     map_init(&g->live_rd);
     strs_init(&g->homed);
     strs_init(&g->frame);

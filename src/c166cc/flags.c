@@ -116,7 +116,6 @@ void flags_load(void) {
     F.PRIORREG = env_on("C166CC_PRIORREG", 1);
     F.NOEPI = env_on("C166CC_NOEPI", 1);
     F.LBRCLR = env_on("C166CC_LBRCLR", 1);
-    F.NOXRNP = env_on("C166CC_NOXRNP", 1);
     F.NOVOLB = env_on("C166CC_NOVOLB", 1);
     F.CMPWREG = env_on("C166CC_CMPWREG", 1);
     F.STKARG = env_on("C166CC_STKARG", 1);

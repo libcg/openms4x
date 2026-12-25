@@ -266,6 +266,8 @@ typedef struct {
     int flh;
     int has_no_fark2;
     int no_fark2;
+    int has_no_xrnp;
+    int no_xrnp;
 } TargetOpts;
 
 typedef struct {
@@ -328,6 +330,12 @@ void cc_opt_set_no_fark2(const char *file) {
     TargetOpts *o = get_opts(file);
     o->has_no_fark2 = 1;
     o->no_fark2 = 1;
+}
+
+void cc_opt_set_no_xrnp(const char *file) {
+    TargetOpts *o = get_opts(file);
+    o->has_no_xrnp = 1;
+    o->no_xrnp = 1;
 }
 
 void cc_opt_add_run(const char *file, const char *spec) {
@@ -393,6 +401,7 @@ void cc_opt_load_file_flags(const char *path) {
         else if (strcmp(flag, "--icall") == 0 && arg) cc_opt_set_icall(file, (int)strtol(arg, NULL, 0));
         else if (strcmp(flag, "--far-long-helper") == 0 && arg) cc_opt_set_far_long_helper(file, (int)strtol(arg, NULL, 0));
         else if (strcmp(flag, "--no-fark2") == 0) cc_opt_set_no_fark2(file);
+        else if (strcmp(flag, "--no-xrnp") == 0) cc_opt_set_no_xrnp(file);
         else if (strcmp(flag, "--run") == 0 && arg) cc_opt_add_run(file, arg);
         else cc_raise("unknown flag %s in %s", flag, path);
     }
@@ -416,6 +425,7 @@ static void activate_target_opts(const char *path) {
             if (g_file_opts[i].has_icall) { g_active_opts.has_icall = 1; g_active_opts.icall = g_file_opts[i].icall; }
             if (g_file_opts[i].has_flh) { g_active_opts.has_flh = 1; g_active_opts.flh = g_file_opts[i].flh; }
             if (g_file_opts[i].has_no_fark2) { g_active_opts.has_no_fark2 = 1; g_active_opts.no_fark2 = g_file_opts[i].no_fark2; }
+            if (g_file_opts[i].has_no_xrnp) { g_active_opts.has_no_xrnp = 1; g_active_opts.no_xrnp = g_file_opts[i].no_xrnp; }
             break;
         }
     }
@@ -424,6 +434,7 @@ static void activate_target_opts(const char *path) {
 int cc_opt_icall(void) { return g_active_opts.has_icall ? g_active_opts.icall : 0x0BFBAE; }
 int cc_opt_far_long_helper(void) { return g_active_opts.has_flh ? g_active_opts.flh : 0; }
 int cc_opt_no_fark2(void) { return g_active_opts.has_no_fark2 ? g_active_opts.no_fark2 : 0; }
+int cc_opt_no_xrnp(void) { return g_active_opts.has_no_xrnp ? g_active_opts.no_xrnp : 0; }
 
 FileResult cc_compile_file(const char *path, const char *only) {
     FileResult fr;

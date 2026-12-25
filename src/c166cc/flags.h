@@ -97,7 +97,7 @@ typedef struct Flags {
     int PDCMPPRE;
     int MEMMMSI;
     int HUGEFPC; int FAREXTP; int PRIORREG; int NOEPI; int LBRCLR;
-    int NOXRNP; int NOVOLB; int SWSORT; int CMPWREG; int STKARG; int LSHR1; int SWDEFJMP; int INLANDTOP; int LSHRPTR; int LZERO; int ZXCALL; int MDHPROT;
+    int NOVOLB; int SWSORT; int CMPWREG; int STKARG; int LSHR1; int SWDEFJMP; int INLANDTOP; int LSHRPTR; int LZERO; int ZXCALL; int MDHPROT;
     int SOFCOPY;
     int LCMPRV;
     int LWCAT;

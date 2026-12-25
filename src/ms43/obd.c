@@ -71,7 +71,6 @@ void f37_14E26(uint16 a)
 }
 #endif
 
-#pragma c166cc liveness on
 /* obd_pid_reply_temp: OBD PID coolant/IAT temperature encoder (0.75 * raw + offset). */
 void obd_pid_reply_temp(uint8 a) /* 430069: 0x1504A; 430037: 0x14E52 */
 {
@@ -124,7 +123,6 @@ void obd_pid_reply_tps(uint16 a) /* 430069: 0x15102; 430037: 0x14F0A */
 #endif
     obd_tx_len = 7;
 }
-#pragma c166cc liveness off
 
 #if SW_VERSION == 430069
 /* obd_pid_reply_speed: store one reply byte and the fixed reply length (7), the PID_SPEED reply. In 430069 this is a

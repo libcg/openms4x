@@ -1,7 +1,7 @@
 movb rl4, [0x8C6D]
 movb [0xE300], rl4
-movb rl5, [0x8C71]
-movb [0xE301], rl5
-movb rl3, [0x8C79]
-movb [0xE302], rl3
+movb rl4, [0x8C71]
+movb [0xE301], rl4
+movb rl4, [0x8C79]
+movb [0xE302], rl4
 rets

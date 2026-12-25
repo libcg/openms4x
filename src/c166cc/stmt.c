@@ -1061,28 +1061,7 @@ void g_stmt(Gen *g, Node *s) {
         if (s->init) g_assign_to(g, g_lookup(g, s->name), s->init);
         break;
     case NK_Empty: break;
-    case NK_Pragma: {
-        char *w[8];
-        int nw, i;
-        char buf[64], *text = s->pragma ? s->pragma : "";
-        for (i = 0; i < (int)(sizeof buf - 1) && text[i]; i++) buf[i] = text[i];
-        buf[i] = 0;
-        nw = 0;
-        {
-            char *t = buf, *tok;
-            while (*t == ' ' || *t == '\t') t++;
-            while (nw < 8 && *t) {
-                tok = t;
-                while (*t && *t != ' ' && *t != '\t') t++;
-                if (*t) *t++ = 0;
-                while (*t == ' ' || *t == '\t') t++;
-                w[nw++] = tok;
-            }
-        }
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noxrnp"))
-            g->noxrnp = F.NOXRNP && !(nw >= 3 && !strcmp(w[2], "off"));
-        break;
-    }
+    case NK_Pragma: break;
     case NK_Assignment:
     case NK_UnaryOp:
     case NK_FuncCall:

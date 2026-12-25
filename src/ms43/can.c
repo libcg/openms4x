@@ -113,13 +113,11 @@ void can_ch_cur_pend_set(void) /* 430069: 0x46D08 */ { if (can_ch_tx_service(cyl
 void can_ch6_pend_set(void) /* 430069: 0x46D24 */ { if (can_ch_tx_service(6) == 0) v_41AEC |= 0x0200; }
 
 /* can_pend_mask_dispatch (037 f37_4BA4A): service highest-priority pending CAN channel bit in v_41AEC and clear on success */
-#pragma c166cc liveness on
 void can_pend_mask_dispatch(void) /* 430069: 0x46D88 */
 {
     if (v_41AEC != 0 && can_ch_tx_service(_prior(v_41AEC)) != 0)
         v_41AEC &= ~(0x8000u >> _prior(v_41AEC));
 }
-#pragma c166cc liveness off
 
 #pragma c166cc swtab 6E232
 void can_cyl_data_select(void) /* 430069: 0x5E836 */

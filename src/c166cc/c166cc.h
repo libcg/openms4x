@@ -327,7 +327,6 @@ struct Gen {
     int stmt_no;
     int lastv_on[16]; int lastv_addr[16];
     int in_ptrdiff;    /* CACHEPREF: inside ptr-ptr subtraction operand allocation */
-    int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
     int stmt_divs[40], nstmt_divs;
     int has_mdl, mdl_r, mdl_line, mdl_stmt;
     int has_lmd, lmd_lo, lmd_hi, lmd_line, lmd_stmt, lmd_svw;   /* LMDPROT */
@@ -366,7 +365,7 @@ struct Gen {
     int swtab_n;
     int ret_zo;
     Node *fd_body;
-    Map live_last; int live_ready;
+    int live_ready;
     Map live_rd;   /* KCMPLDW: last read per variable, 2*stmt (statement) or 2*stmt+1 (branch condition); loops: LIVE_INF */
     Node *tnest[48];
     int ntnest;
@@ -437,7 +436,6 @@ void g_hold(Gen *g, int r);
 void g_release_holds(Gen *g);
 Var *g_lookup(Gen *g, const char *name);
 OptVal opt_get(Gen *g, const char *k);
-int opt_true(Gen *g, const char *k);
 int stmt_divs_has(Gen *g, int v);
 int g_kcmped(Gen *g, int r, const char *name);
 int g_kcmpedw(Gen *g, int r, const char *name);
@@ -547,10 +545,12 @@ const char *sym_lookup(const char *name);
 int cc_opt_icall(void);
 int cc_opt_far_long_helper(void);
 int cc_opt_no_fark2(void);
+int cc_opt_no_xrnp(void);
 void cc_opt_add_dpp(const char *file, const char *spec);
 void cc_opt_set_icall(const char *file, int addr);
 void cc_opt_set_far_long_helper(const char *file, int addr);
 void cc_opt_set_no_fark2(const char *file);
+void cc_opt_set_no_xrnp(const char *file);
 void cc_opt_add_run(const char *file, const char *spec);
 void cc_opt_load_file_flags(const char *path);
 void cc_func_target(const char *name, int *off, int *seg, int *off16);

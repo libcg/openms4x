@@ -47,7 +47,6 @@ extern uint16 f_616B6(uint16 a);
 void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
 {
     uint8 q, chg;
-#pragma c166cc noxrnp
 
     if (mon_l2_wdg_state != 0) {
         if (x_E014 <= 1 && !b_FDE8_4) {
@@ -333,7 +332,6 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
 
     i_FC38 = xor_checksum_8(&i_FC30);
     sfr_cc7_irq_enable();
-#pragma c166cc noxrnp off
 }
 
 

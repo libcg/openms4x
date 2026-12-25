@@ -8,7 +8,6 @@ extern uint8 x_E33B, v_4007F, v_40091;
 extern uint16 x_E12E, x_E3F4;
 extern bit b_FD10_12;
 
-#pragma c166cc liveness on
 void f_13876(void) {
     b_FD10_12 = (x_E33B >= c_70BCC || v_4007F >= c_70BF7);
     if (++x_E12E < *c_6C172[v_40091].p2) {
@@ -16,4 +15,3 @@ void f_13876(void) {
     }
     x_E3F4 = *c_6C172[v_40091].p8;
 }
-#pragma c166cc liveness off

@@ -236,7 +236,6 @@ extern struct camctl_rec v_40928, v_40A96;
 
 inline bit any2(bit a, bit b) { return a || b; }
 
-#pragma c166cc liveness on
 /* Initialize VANOS bank-A control state and bitfields. */
 void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
 {

@@ -2,7 +2,6 @@
    does not forget what the registers hold, unlike the extr; mov store of EXTRDROP. After
    s_FE30 = w; eb_F162 = 0; the next load goes to r5 because r4 still holds the stored value (f_32C92
    069 0x343D8, 037 twin). Off: the cache is cleared and the load goes to r4. */
-#pragma c166cc liveness on
 typedef unsigned char uint8;
 typedef unsigned int uint16;
 typedef unsigned long uint32;

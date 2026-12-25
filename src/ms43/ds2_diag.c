@@ -3780,7 +3780,6 @@ bit f37_3FC24(struct s3fc24 *p, uint16 b)
 }
 
 /* f37_3FA8C (430037 only): exhaust-gas-temperature model/catalyst diagnostic state machine. */
-#pragma c166cc liveness on
 void f37_3FA8C(void)
 {
     switch (v37_40426) {
@@ -3852,7 +3851,6 @@ void f37_3FA8C(void)
         break;
     }
 }
-#pragma c166cc liveness off
 
 /* f37_3FC58 (430037 only): per-bank EGT model integration and fault report. */
 void f37_3FC58(struct s3fc24 *p)

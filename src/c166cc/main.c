@@ -28,6 +28,8 @@ int main(int argc, char **argv) {
             cc_opt_set_far_long_helper(NULL, (int)strtol(argv[++a], NULL, 0));
         } else if (strcmp(argv[a], "--no-fark2") == 0) {
             cc_opt_set_no_fark2(NULL);
+        } else if (strcmp(argv[a], "--no-xrnp") == 0) {
+            cc_opt_set_no_xrnp(NULL);
         } else if (strcmp(argv[a], "--run") == 0 && a + 1 < argc) {
             cc_opt_add_run(NULL, argv[++a]);
         } else if (strcmp(argv[a], "--file-flags") == 0 && a + 1 < argc) {

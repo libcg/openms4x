@@ -728,7 +728,6 @@ extern bit b_FDDC_8, b_FDDC_9, b_FDDC_10, b_FDDC_11, b_FDDC_12, b_FDDC_14, b_FDD
 /* mon_l2_sched_round_robin (037 52C3A): function-monitor status latch and 4-slot round-robin scheduler */
 void mon_l2_sched_round_robin(void) /* 430069: 0x5326E */
 {
-#pragma c166cc noxrnp
 
     if (b_FD08_5)
         x_E7DA = 0xAA;

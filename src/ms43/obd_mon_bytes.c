@@ -4,15 +4,13 @@
  *
  * The stock code streams all three stores through one scratch byte register:
  * each loaded value is dead once stored, so the register is reused for the
- * next load and for the length constant. That reuse needs the live-range
- * allocator (R1.6), enabled per-unit below; see docs/compiler-rules.md. */
+ * next load and for the length constant. */
 #include "ms43.h"
 #include "protos.h"
 #include "globals.h"
 
 extern uint8 v_411C4;
 
-#pragma c166cc liveness on
 /* Store two-byte OBD monitor status (v_411C5, v_411C4) with reply length 8. */
 void obd_pid_reply_mon_bytes(void) /* 430069: 0x15194 */
 {

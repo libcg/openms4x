@@ -112,12 +112,10 @@ void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
     case 1:
         obd_tx_d0 = v_40096 + 1;
         if (iw_F906 | iw_F908) {
-#pragma c166cc noxrnp
             obd_tx_d1 = i_F752;
             obd_tx_d2 = i_F753;
             obd_tx_d3 = i_F754;
             obd_tx_d4 = i_F755;
-#pragma c166cc noxrnp off
         } else {
             obd_tx_d1 = '0';
             obd_tx_d2 = '0';
@@ -130,12 +128,10 @@ void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
     case 2:
         obd_tx_d0 = v_40096 + 1;
         if (iw_F906 | iw_F908) {
-#pragma c166cc noxrnp
             obd_tx_d1 = i_F756;
             obd_tx_d2 = i_F757;
             obd_tx_d3 = i_F758;
             obd_tx_d4 = i_F759;
-#pragma c166cc noxrnp off
         } else {
             obd_tx_d1 = '0';
             obd_tx_d2 = '0';
@@ -148,12 +144,10 @@ void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
     case 3:
         obd_tx_d0 = v_40096 + 1;
         if (iw_F906 | iw_F908) {
-#pragma c166cc noxrnp
             obd_tx_d1 = i_F75A;
             obd_tx_d2 = i_F75B;
             obd_tx_d3 = i_F75C;
             obd_tx_d4 = i_F75D;
-#pragma c166cc noxrnp off
         } else {
             obd_tx_d1 = '0';
             obd_tx_d2 = '0';
@@ -166,12 +160,10 @@ void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
     case 4:
         obd_tx_d0 = v_40096 + 1;
         if (iw_F906 | iw_F908) {
-#pragma c166cc noxrnp
             obd_tx_d1 = i_F75E;
             obd_tx_d2 = i_F75F;
             obd_tx_d3 = i_F760;
             obd_tx_d4 = i_F761;
-#pragma c166cc noxrnp off
         } else {
             obd_tx_d1 = '0';
             obd_tx_d2 = '0';

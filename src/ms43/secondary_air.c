@@ -55,7 +55,6 @@ extern void sa_signal_minmax_track(void);
 extern uint16 abs_s16_to_u16(sint16 x);
 
 
-#pragma c166cc liveness on
 #pragma c166cc swtab 6C18E
 /* Secondary-air injection diagnostic flow state machine. */
 void sa_diag_flow_fsm(void) /* 430069: 0x13876 */
@@ -333,7 +332,6 @@ void sa_diag_flow_fsm(void) /* 430069: 0x13876 */
     }
 }
 #pragma c166cc swtab off
-#pragma c166cc liveness off
 
 /* Reset secondary-air diagnostic accumulators and flags. */
 void sa_diag_state_reset(void) /* 430069: 0x140B4 */
@@ -370,7 +368,6 @@ void sa_noop_cb_4(void) /* 430069: 0x14106 */ { }
 void sa_noop_cb_5(void) /* 430069: 0x14108 */ { }
 
 /* sa_signal_minmax_track (037 f37_13F7C): track peak (x_E128) and trough (x_E12A) of x_E13A */
-#pragma c166cc liveness on
 /* Track peak (x_E128) and trough (x_E12A) of x_E13A. */
 void sa_signal_minmax_track(void) /* 430069: 0x1410A */
 {
@@ -385,7 +382,6 @@ void sa_signal_minmax_track(void) /* 430069: 0x1410A */
     if (x_E13A < x_E12A)
         x_E12A = x_E13A;
 }
-#pragma c166cc liveness off
 
 /* Abort secondary-air diagnostic, clear pending faults, and reset curve. */
 void sa_diag_abort_cleanup(void) /* 430069: 0x14144 */

@@ -526,20 +526,43 @@ static int bwrnp_src(Gen *g, Node *e) {
     return ty_is_ptr(t) && !t->is_huge && !t->is_far;
 }
 
-static int xrnp_src(Gen *g, Node *e) {
+static int xrnp_word_aliased(Gen *g, Var *dst) {
+    int i;
+    if (!dst || !dst->has_addr) return 0;
+    for (i = 0; i < g->live_rd.n; i++) {
+        Var *w = map_get(g->globals, g->live_rd.keys[i]);
+        if (w && w->has_addr && w->ty && w->ty->size >= 2 &&
+            dst->addr >= w->addr && dst->addr < w->addr + w->ty->size)
+            return 1;
+    }
+    return 0;
+}
+
+static int xrnp_src(Gen *g, Node *e, Var *dst) {
     int c = 0;
     while (nk(e, NK_Cast)) e = e->expr;
     if (cval(e, &c)) return 1;
+    if (nk(e, NK_FuncCall)) return 1;
     if (nk(e, NK_ID)) {
         Var *v = g_lookup(g, e->name);
-        return v && strcmp(v->where, "mem") == 0 && v->addr >= 0xF000;
+        int dead;
+        if (!v || strcmp(v->where, "mem") != 0) return 0;
+        if (v->addr >= 0xFE00) return 1;
+        dead = g->live_ready && map_int(&g->live_rd, v->name, -1) <= 2 * g->stmt_no + 1;
+        if (!g->brk) {
+            if (v->addr >= 0xF600 && v->addr < 0xFE00 && xrnp_word_aliased(g, dst))
+                return 1;
+            if (dead && v->addr >= 0x8000 && v->addr < 0xC000 && v->ty && v->ty->size == 1)
+                return 1;
+        }
+        return 0;
     }
     if (F.XRNPSHR && is_binop(e, ">>") && cval(e->right, &c) && c > 0) {
         Node *l = e->left;
         while (nk(l, NK_Cast)) l = l->expr;
         if (nk(l, NK_ID)) {
             Var *v = g_lookup(g, l->name);
-            return v && strcmp(v->where, "mem") == 0 && v->addr >= 0x8000;
+            return v && ((strcmp(v->where, "mem") == 0 && v->addr >= 0x8000) || strcmp(v->where, "reg") == 0);
         }
     }
     return nk(e, NK_ArrayRef) || is_unop(e, "*");
@@ -2115,7 +2138,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
     if (!(v->ty && v->ty->is_vol)) {
         int vol_src = kind_is(op, "mem") && op.ty && op.ty->is_vol && !v->has_page;
         int fr, cr_call, pst = 0;
-        if (F.VOLSRC && vol_src && op.val >= 0x8000 && op.val < 0xC000 && v->addr >= 0x8000 && v->addr < 0xC000 &&
+        if (F.VOLSRC && vol_src && ((op.val >= 0x8000 && op.val < 0xC000) || (op.val >= 0xE000 && op.val < 0xE800 && g->loopdepth > 0)) && v->addr >= 0x8000 && v->addr < 0xC000 &&
             size == 2)
             vol_src = 0;
         fr = F.FRST && v->frame && !(F.FRPACKB && size == 1) &&
@@ -2124,9 +2147,9 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
             !v->has_page) {
             g_setdesc(g, r, v->name, size, "st", "const");
             cache_add_extra(g, r, op.val & 0xFFFF);
-        } else if ((F.XRNP && !(g->noxrnp && F.NOXRNP) && v->addr >= 0xE000 && v->addr < 0xE800 &&
+        } else if ((F.XRNP && !cc_opt_no_xrnp() && v->addr >= 0xE000 && v->addr < 0xE800 &&
                     (size == 1 || F.XRNPW || (F.XRNPD && size == 2 && xrnp_deref(g, rhs))) &&
-                    (!F.XRNPC || xrnp_src(g, rhs))) ||
+                    (!F.XRNPC || xrnp_src(g, rhs, v))) ||
                    (F.IRNP && v->addr >= 0xF600 && v->addr < 0xFE00 && size == 1 && kind_is(op, "imm") &&
                     !v->has_page)) {
             if (kind_is(op, "imm"))
