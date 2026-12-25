@@ -501,7 +501,7 @@ Each bullet gives the rule: what the compiler emits and when. Addresses in examp
 - R7.10c `C166CC_CALLSAVEH` — correctness fix for R7.10/R7.10b in a function with a frame or homed parameters: these were left out, and the compare or operation then lost its left value to the right side's call (`calls f; calls g; cmp r4, r4`, wrong code). With a frame or homes the left value is now pushed the same way, and the frame and home offsets are shifted by 2 while it is on the stack (as for pushed call arguments), so a home read between push and pop uses `[r0+#d+2]`.
 - R7.4b `C166CC_NCALLI` — NCALLI (design; 08040, 08302): `((void (*)(void))w)` with w a 16-bit integer value is `mov rX,w; calli cc_UC,[rX]`.
 - R7.4d `C166CC_NCALLP` — the same for a near data pointer (`void *i_F800`, reusing the r4 of the truth test) and for a near array's address (`x_E000`: `mov r4,#0xE000; calli cc_UC,[r4]`).
-- R7.10 `C166CC_ISRCALL` — ISRCALL (design; 08180): a function named in `#pragma c166cc isrcall <name>...` is an interrupt function.
+- R7.10 `C166CC_ISRCALL` — ISRCALL (design; 08180): calling a function defined as an ISR in the same translation unit emits `push PSW; calls ...`.
 - R7.4c `C166CC_CALLRB` — a near call from a function in 08000-09FFF to a lower n_ address less than 0xC0 bytes below the caller's start is `callr`.
 - R7.2d `C166CC_ARGLD3` — R7.2b/c argument direct loads also cover `p->field`, and walk through `x >> const`: `mov r13,[r8+#4]; shr r13,#1`.
 - R7.2d2 `C166CC_ARGLD3V` — extends R7.2d: the walk to the loaded argument also passes `<<` and `>>` with a variable count, so an indexed word shifted by a variable is loaded straight into the argument register (`mov r13,[r4+#0xE0EA]...; shr r13,r4`).
@@ -906,7 +906,6 @@ These are in `flags.h` and are on by default unless marked **off**. They have no
 - `#pragma c166cc dpp <n> <page>` sets the module's DPP page for near addresses from that point on (the boot module uses DPP0=0, DPP2=2).
 - `#pragma c166cc swtab <addr>...` names the jump-table bases of the next function; `swtab off` clears the list. Option pragmas apply to every later function in the file.
 - `#pragma c166cc isr <bank>|nobank|off`, `isrdpp on`, `isrmd on` — ISR prologue/epilogue (R15.1).
-- `#pragma c166cc isrcall <name>...` — calls that an ISR may make (ISRCALL).
 - `#pragma c166cc rthelper <addr>` (`C166CC_RTHELPER`) — the function at `<addr>` (named `n_`/`f_` by its address) is a run-time helper outside the C convention (the boot sector's read_far_long, 0x03046): a call passes its one 4-byte argument in R5:R4, takes its 4-byte result from R11:R10, and reloads DPP0 with the unit's DPP0 page after the call.
 - `#pragma c166cc run <addr>|off` — code that is copied to RAM and run there (RUNADDR). The functions after one `run` pragma form one RAM image: the first runs at `addr` and each later one at `addr` plus its load-address distance from the first (they are laid out in file order).
 - Initialised data (CDATA). A file-scope definition with an initialiser and an address comment (`const T name[N] = { /* 430069: 0x... */`; the comment may open the initialiser list) is a data object.
@@ -998,7 +997,3 @@ C shapes chosen so the compiled bytes match stock. They live in `src/ms43/` and 
 - MEMSETLEAF (`C166CC_MEMSETLEAF` default on, `loader_block_36`) — in `gen.c` and `stmt.c` (`memset_inline`), an inline constant-count `memset` (`MEMSETI`) does not mark the enclosing function as having calls (`g->has_calls`), and its count register falls back to `g_alloc` (`r1`) when `r2` is cached.
 - TERN0CALL (`C166CC_TERN0CALL` default on, `ldr_36_isr`) — in `expr.c`, a 16-bit ternary whose true arm is a constant and whose false arm is a function call (`cond ? 0: f(...)`) loads the constant as an immediate (`mov r4, #0`) rather than from `ZEROS` (`[0xFF1C]`).
 - `#pragma c166cc wload67` (scoped pragma under `C166CC_WLOAD67`, `ldr_36_isr`) — in `stmt.c` and `expr.c` (`wload67_rhs`), extends `WLOAD67` inside a scoped block to indirect byte struct/pointer reads (`p->field` / `*p`) assigned to `r6`/`r7`, loading into scratch `rl4` before `movbz r6/r7, rl4`. Scoped pragma only.
-
-## Open items
-
-Every program-area function is either compiled C or hand-written assembly in `src/ms43/asm/`. The boot sector's remaining assembly is in `src/ms43/boot/asm/`; [src/ms43/boot/README.md](../src/ms43/boot/README.md) lists it. A few long-multiply and constant-propagation shapes are not modelled yet; the functions that need them are hand-written assembly.

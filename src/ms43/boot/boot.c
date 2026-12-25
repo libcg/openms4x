@@ -4,7 +4,6 @@
 #include "globals.h"
 #include "protos.h"
 
-#pragma c166cc isrcall boot_asc0_rx_isr boot_cc13_isr
 
 /* boot-module serial loader, 081B4-08302 (near functions, DPP0=0 / DPP2=2 as loaded by the boot
    interrupt frames). */

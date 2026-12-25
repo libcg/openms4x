@@ -357,9 +357,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
                         set_add(&file_aliased, w[k]);
                         set_add(&pragma_aliased, w[k]);
                     }
-                } else if (nw >= 3 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "isrcall") == 0) {
-                    int k;
-                    for (k = 2; k < nw; k++) set_add(&isr_calls, w[k]);
+
                 } else if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0) {
                     char *ep = NULL;
                     long idx = strtol(w[2], &ep, 10);
@@ -455,6 +453,12 @@ FileResult cc_compile_file(const char *path, const char *only) {
                     }
                 }
             }
+        }
+        for (i = 0; i < np; i++) {
+            Opt *o = map_get(&pend[i].opts, "isr");
+            if (o && o->is_str && o->s && strcmp(o->s, "off") != 0 &&
+                pend[i].fd->decl && pend[i].fd->decl->name)
+                set_add(&isr_calls, pend[i].fd->decl->name);
         }
         fr.fn = calloc((size_t)(np ? np : 1), sizeof(FnResult));
         if (!fr.fn) cc_raise("out of memory");
