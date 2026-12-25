@@ -704,7 +704,6 @@ Per-unit options (boot units only):
 - `nofark2` — the far-constant pair rule FARK2 (R10) is off.
 - `srstlong` (with `C166CC_SRSTLONG`) — at `_srst`, the last unresolved forward conditional branch is long (`jmpa`).
 - `hugeld` (with `C166CC_HUGELD`) — a byte read through `exts` uses a register other than the previous such read.
-- `andbyte` (with `C166CC_ANDBYTE`) — a `byte & K` operand of `&&` is tested as a byte.
 - `nouclim` — branch relaxation (R6) uses the common limit for forward `jmpr cc_UC` too (the program's UCLIM limit is off).
 - `icall <addr>` — a call through a far function pointer uses the helper at `<addr>` (the boot sector's own, at 0x03040) instead of the program's.
 - `lhomereg` (with `C166CC_LHOMEREG`) — a long parameter homed in its two registers is read from them while both are unchanged (as R3.5 does for words).
@@ -746,7 +745,8 @@ Rules found in the boot code. They apply to every unit:
 - `C166CC_HADRDEST` — a huge pointer register variable set to a near array is loaded with the array's offset and segment directly.
 - `C166CC_HUGELDC` — the HUGELD register alternation ends at a loop's backward jump.
 - `C166CC_FNADDR` — a function designator used as a value (`(uint16)f`, `(uint32)f`, `p = f`) is its address, an immediate.
-- `C166CC_ANDBREG` — in `andbyte` units, a register variable (byte or word) masked with a constant in a test is ANDed into a temporary that is loaded with the constant first.
+- `C166CC_ANDBREG` — in `_near` functions, a register variable (byte or word) masked with a constant in a test is ANDed into a temporary that is loaded with the constant first.
+- `C166CC_ANDBYTE` — an operand of `&&` that tests a single bit of an internal-RAM byte variable is tested as a byte.
 - `C166CC_POSTINCHB` — `v++` / `v--` of a byte variable in R8-R15 (no byte halves) copies the word and steps it as a word.
 - `C166CC_DEREFRF` — a byte compare of `*p` (or `p[0]`) with `q[k]` (k a non-zero constant or a variable, p and q register pointers) reads `q[k]` first.
 - `C166CC_LREGNARROW` — a byte or word register variable in a 32-bit expression is widened (a byte in R8-R15 through a byte register), not read as a register pair; it counts as not simple for operand order.

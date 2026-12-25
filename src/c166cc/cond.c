@@ -1106,13 +1106,13 @@ static int unsigned_lit(Node *e, int rc) {
     return rc > 0x7FFF;
 }
 
-/* ANDBREG (andbyte units): a byte register variable masked with a constant is tested in a byte temporary
+/* ANDBREG (near functions): a register variable masked with a constant is tested in a temporary
  * that is loaded with the constant first */
 static int andbreg(Gen *g, Node *e) {
     int k = 0;
     Var *v;
     int sz;
-    if (!F.ANDBREG || !opt_true(g, "andbyte") || !g_is_op(e, "&") || !cval(e->right, &k) || !nk(e->left, NK_ID))
+    if (!F.ANDBREG || g->fn_far || !g_is_op(e, "&") || !cval(e->right, &k) || !nk(e->left, NK_ID))
         return 0;
     v = g_lookup(g, e->left->name);
     if (!v || strcmp(v->where, "reg") != 0 || !v->ty || ty_is_ptr(v->ty)) return 0;
@@ -1428,9 +1428,12 @@ char *g_cond_leaf(Gen *g, Node *e) {
         Op op;
         int k = 0;
         if (andbreg(g, e)) return cc_strdup("cc_NE");
-        /* ANDBYTE (per-unit "andbyte"): an operand of && that masks a byte with a constant is tested in a byte */
-        if (F.ANDBYTE && opt_true(g, "andbyte") && g->andb_depth > 0 && g_is_op(e, "&") && cval(e->right, &k) &&
-            k >= 0 && k <= 0xFF && g_etype(g, e->left) && g_etype(g, e->left)->size == 1)
+        /* ANDBYTE: an operand of && that tests a single bit of an internal-RAM byte variable is tested in a byte */
+        if (F.ANDBYTE && g->andb_depth > 0 && g_is_op(e, "&") && cval(e->right, &k) &&
+            k > 0 && k <= 0xFF && (k & (k - 1)) == 0 && nk(e->left, NK_ID) &&
+            g_etype(g, e->left) && g_etype(g, e->left)->size == 1 &&
+            g_lookup(g, e->left->name) && !strcmp(g_lookup(g, e->left->name)->where, "mem") &&
+            g_lookup(g, e->left->name)->addr >= 0xF600 && g_lookup(g, e->left->name)->addr < 0xFE00)
             op = g_expr(g, e, 1, -1, 1);
         else
             op = g_expr(g, e, 2, -1, 0);
