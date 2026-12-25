@@ -20,7 +20,7 @@ The C units are compiled by c166cc with the boot sector options from `boot.h`
 | `loader_isr.c` | Loader timer T6 interrupt and three software-reset trap handlers |
 | `loader_ssc.c` | Loader services for RAM blocks: SFR bit access, SSC setup, transfers |
 | `boot_tables.c` | Typed C data (`c166cc --cdata`): `boot_services`, baud rates, flash sectors, ROM check table, identification, loader routine table and module sum |
-| `loader_blocks.c` | Routines the loader copies to RAM (`0xE000`) and runs by number; compiled for that run address (`#pragma c166cc run`) |
+| `loader_blocks.c` | Routines the loader copies to RAM (`0xE000`) and runs by number; compiled for that run address (`link/boot.ld` `run=0xE000`) |
 | `boot.c`, `boot_rx.c`, `boot_checksum.c` | Serial loader module C code (`0x08040-0x083E7`) |
 | `asm/*.asm` | Assembly-only boot code (below), extracted locally by `make extract` |
 

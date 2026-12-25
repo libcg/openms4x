@@ -7,8 +7,6 @@
 
 /* The boot sector code was generated in a different mode from the program's; these per-unit options of
  * c166cc select it (docs/compiler-rules.md, "Boot sector code generation"). */
-#pragma c166cc nofark2 on
-#pragma c166cc icall 03040
 
 /* ---- C167 serial channel ASC0 (C167CR user's manual: S0CON, S0xIC interrupt control) */
 extern volatile uint16 S0CON_FFB0, S0TBUF_FEB0, S0RBUF_FEB2, S0BG_FEB4;

@@ -5,9 +5,7 @@
 #include "loader.h"
 #include "../generated/loader_blocks_data.h"
 
-#pragma c166cc dpp 0 0
-#pragma c166cc dpp 2 2
-/* LOADER_RAM (0xE000): each routine starts with `#pragma c166cc run E000` */
+/* LOADER_RAM (0xE000): each routine is placed by `link/boot.ld` (`run=0xE000`) */
 
 extern uint8 ldr_rx[];                  /* 430069: 0xF600; request telegram, length byte first (name inferred) */
 extern uint8 ldr_tx[];                  /* 430069: 0xF700; reply telegram, length byte first (name inferred) */
@@ -28,7 +26,6 @@ extern void svc_ssc_block(uint16 cmd, const uint8 *tx, uint8 *rx);  /* 430069: 0
 /* SSC device commands (name inferred) */
 #define SSC_CMD_READ    0               /* read back the reply of the previous command (name inferred) */
 
-#pragma c166cc run E000
 /* routine 90: SSC command 4 to the device, its reply into the telegram */
 void ldr_ssc_cmd4_exec(void) /* 430069: 0x09F68; name inferred */
 {
@@ -41,7 +38,6 @@ void ldr_ssc_cmd4_exec(void) /* 430069: 0x09F68; name inferred */
     LDR_TX_LEN = 10;
 }
 
-#pragma c166cc run E000
 /* routine 91: SSC command 1 to the device, its reply into the telegram */
 void ldr_ssc_cmd1_exec(void) /* 430069: 0x09F9C; name inferred */
 {
@@ -54,7 +50,6 @@ void ldr_ssc_cmd1_exec(void) /* 430069: 0x09F9C; name inferred */
     LDR_TX_LEN = 10;
 }
 
-#pragma c166cc run E000
 /* routine 92: SSC command 2 to the device, its reply into the telegram */
 void ldr_ssc_cmd2_exec(void) /* 430069: 0x09FD0; name inferred */
 {
@@ -75,7 +70,6 @@ extern union ldr_fd00_area ldr_fd00;    /* 430069: 0xFD00 (name inferred) */
 #define ssc_device_word ldr_fd00.ssc_word
 #define ldr_fl_buf      ldr_fd00.buf
 
-#pragma c166cc run E000
 /* routine 93: SSC command 3 with the request bytes 3..9, its reply into the telegram; keeps request bytes 3, 4 */
 void ldr_ssc_cmd3_exec(void) /* 430069: 0x0A004; name inferred */
 {
@@ -196,7 +190,6 @@ extern union ldr_work_area ldr_work;    /* 430069: 0xF9C0 (name inferred) */
 #define SSC_CMD_READ_DATA   5           /* read device memory at the 16-bit address in the request (name inferred) */
 #define LDR_TX_MAX      0xFC            /* reply data bytes that fit the telegram (name inferred) */
 
-#pragma c166cc run E000
 /* routine 94: read n (request bytes 5, 6) bytes of the SSC device from the address in request bytes 3, 4, seven
  * at a time */
 void ldr_ssc_mem_read(void) /* 430069: 0x0A04A; name inferred */
@@ -240,7 +233,6 @@ struct ldr_part_text {                  /* the 12 characters of a part number (n
 };
 extern const char ldr_part_number[13];
 
-#pragma c166cc run E000
 /* routine 2: the software part number */
 void ldr_part_number_read(void) /* 430069: 0x0866C; name inferred */
 {
@@ -262,7 +254,6 @@ extern volatile uint16 P2_FFC0, P3_FFC4, P4_FFC8, P6_FFCC, P7_FFD0, P8_FFD4;   /
 extern const uint8 ldr_pin_list[17];
 extern volatile uint8 *const ldr_port_bytes[16];
 
-#pragma c166cc run E000
 /* routine 68: the pins of ldr_pin_list as a bit string (LSB first), one reply byte per 8 pins */
 void ldr_pin_list_read(void) /* 430069: 0x08F5C; name inferred */
 {
@@ -306,7 +297,6 @@ struct ldr_port {                       /* the two bytes of a port, read high by
 extern const struct ldr_port ldr_ports[8];
 #define LDR_PORTS       8
 
-#pragma c166cc run E000
 /* routine 70: the two bytes of port n (request byte 3, high nibble), high byte first */
 void ldr_port_bytes_read(void) /* 430069: 0x08FE0; name inferred */
 {
@@ -341,7 +331,6 @@ huge_uint8 *ldr_crc_rx_addr(const uint8 *p);
 huge_uint8 *ldr_crc_mem_addr(huge_uint16 *q);
 huge_uint8 *ldr_crc_addr(uint16 off, uint16 seg);
 
-#pragma c166cc run E000
 /* routine 75: build the CRC byte table, then for each 6-byte group of the request (the address of a word holding the
  * expected CRC, the address of an area list) compare the CRC of the listed areas; reply byte 3 holds a bit for each
  * group that differs */
@@ -483,7 +472,6 @@ void ldr_dev3_test(void);
 uint16 ldr_dev3_read(void);
 void ldr_dev3_write(uint16 v);
 
-#pragma c166cc run E000
 /* routine 76: test the internal RAM, the low external RAM and the external RAM at 0x300000 (its size in KB in
  * request byte 3 when given), then three SSC devices; reply byte 3 holds a failure bit for each */
 void ldr_ram_and_ssc_test(void) /* 430069: 0x09306; name inferred */
@@ -767,7 +755,6 @@ void ldr_pwm_capcom(void);
 void ldr_pwm_pwm(void);
 void ldr_pwm_t3(void);
 
-#pragma c166cc run E000
 /* routine 32: drive the pin of SFR bit address request byte 3 with pulses of low time request bytes 4, 5 and high
  * time request bytes 6, 7 (big-endian) from the CAPCOM, PWM or T3 unit the pin belongs to; the loader stops them
  * after the reply through ldr_hook */
@@ -929,7 +916,6 @@ void ldr_77_stop(void);
 void ldr_77_isr(void);
 sint16 ldr_77_xfer(uint16 v);
 
-#pragma c166cc run E000
 /* routine 77: exchange one byte with the SSC device and periodically toggle selected bits via CC13 */
 void ldr_ssc_cc13_framed_toggle(void) /* 430069: 0x0973E; name inferred */
 {
@@ -1057,7 +1043,6 @@ const uint8 ldr_77_weights[8] = {       /* 430069: 0x0999E (name inferred) */
     GEN_ldr_77_weights
 };
 
-#pragma c166cc run E000
 /* routine 78: exchange one byte with a device on the SSC framed by an enable pin: pins from request bytes 4, 5
  * (bit 7: their level afterwards) and 7; the byte sent is 0xFF less the weights of the bits of request byte 6; the
  * reply holds the bit-reversed reply byte and the reversed second exchange */
@@ -1175,7 +1160,6 @@ extern volatile uint16 *const ldr_cap_ic_hi[3];
 extern const uint8 ldr_cap_modes[4];
 void ldr_cap_measure(uint16 ch, uint16 pre);
 
-#pragma c166cc run E000
 /* routine 83: measure the high and low time of an input (request byte 3: CAPCOM channel 0-0x17, 0x1C-0x1F, CAPREL
  * 0x20, T0 0x21, T2-T6 0x22-0x26 except T5) with the GPT2 timer prescale of request byte 4 */
 void ldr_capcom_pulse_meas(void) /* 430069: 0x09D14; name inferred */
@@ -1306,7 +1290,6 @@ const uint8 ldr_cap_modes[4] = {        /* 430069: 0x09F64; CCM capture edges: r
     GEN_ldr_cap_modes
 };
 
-#pragma c166cc run E000
 /* routine 35: take a list of 3-byte entries from the request; an entry whose page byte (top 5 bits) is below 0x20
  * or is 0x50, 0x58 or 0x68 ends the list as out of range */
 void ldr_dump_list_validate(void) /* 430069: 0x08B20; name inferred */
@@ -1361,7 +1344,6 @@ extern volatile bit CC28IC_F178_7, P7_FFD0_4;
 void ldr_p74_pulse_word_rx(void);
 uint16 ldr_pw_edge(void);
 
-#pragma c166cc run E000
 /* routine 60: wait for a start pulse, then take bits (a long low time is a 1) into a word that starts as 0xFF00;
  * when the word's top bit is shifted out it is complete; four equal words in a row are the reply byte */
 void ldr_p74_pulse_word_rx(void) /* 430069: 0x08D66; name inferred */
@@ -1438,7 +1420,6 @@ extern volatile uint8 WDT_FEAE;
 extern volatile uint16 ldr_adc_mux;     /* 430069: 0xC000; external A/D input multiplexer latch (name inferred) */
 #define CCM6_MUX_MASK   0x0007          /* CC24-CC26 mode bits select the multiplexer input (name inferred) */
 
-#pragma c166cc run E000
 /* routine 61: as routine 66 through the external multiplexer: input 0-15 (request byte 3) when the request names
  * routine 61, else inputs from 0 to 15; channel 13 for inputs 0-7, channel 4 for 8-15 */
 void ldr_adc_mux_read(void) /* 430069: 0x08E5E; name inferred */
@@ -1481,7 +1462,6 @@ void ldr_adc_mux_read(void) /* 430069: 0x08E5E; name inferred */
     } while (ch++ <= ADC_CHANNELS - 2 && all);
 }
 
-#pragma c166cc run E000
 /* routine 66: convert one A/D channel (request byte 3) when the request names routine 66, else all channels from
  * channel 0; the 10-bit results into the reply, high byte first */
 void ldr_adc_chan_read(void) /* 430069: 0x08EEE; name inferred */
@@ -1521,7 +1501,6 @@ extern uint16 ldr_ram_word_96;          /* 430069: 0xE096; LOADER_RAM word at of
 #define LDR_RAM_SIZE    0x0800
 #define LDR_RAM_SHADOW  0x96            /* bytes below this offset go to the SSC buffer (name inferred) */
 
-#pragma c166cc run E000
 /* routine 120: write the request data (an even count of bytes) into LOADER_RAM at the even offset in request bytes
  * 3-4; the first 0x96 bytes go to the SSC buffer after its first word instead, and that word takes the RAM word at
  * offset 0x96 */
@@ -1552,7 +1531,6 @@ void ldr_loader_ram_write(void) /* 430069: 0x0B4C2; name inferred */
     ldr_ssc_buf.word = ldr_ram_word_96;
 }
 
-#pragma c166cc run E000
 /* routine 112: write the request words (big-endian) to memory at the 24-bit even address in request bytes 3-5 */
 void ldr_mem_words_write(void) /* 430069: 0x0A9D4; name inferred */
 {
@@ -1612,7 +1590,6 @@ uint16 ldr_can_ram_test(void);
 uint16 ldr_can_ram_cell(uint8 *p, uint8 v);
 uint8 ldr_can_ram_expect(uint16 a, uint16 v);
 
-#pragma c166cc run E000
 /* routine 98: test the message RAM of CAN module 1 or 2 (request byte 3), then leave the module configured */
 void ldr_can_msg_ram_test(void) /* 430069: 0x0A0DE; name inferred */
 {
@@ -1738,7 +1715,6 @@ void ldr_can_obj_check(sint16 n, volatile struct can_regs *can);
 void ldr_can_report(uint16 code, uint16 obj);
 extern const uint8 ldr_can_patterns[8][2];
 
-#pragma c166cc run E000
 /* routine 99: send the 8 data patterns from message object 2 to object 1 of CAN module 1 or 2 (request byte 3)
  * and check each arrives; the reply byte names the first failure */
 void ldr_can_loopback_test(void) /* 430069: 0x0A2CE; name inferred */
@@ -1840,7 +1816,6 @@ sint16 ldr_ssc_test(uint16 mode, uint16 v);
 sint16 ldr_ssc_read(uint16 *buf, uint16 a, sint16 n);
 sint16 ldr_ssc_write(const uint16 *buf, uint16 a, sint16 n);
 
-#pragma c166cc run E000
 /* routine 102: test the whole SSC device with a counting pattern and four fill patterns; its contents are saved to
  * external RAM (data page 0xC0) first and written back after */
 void ldr_ssc_full_mem_test(void) /* 430069: 0x0A4CC; name inferred */
@@ -1983,7 +1958,6 @@ sint16 ldr_ssc_write(const uint16 *buf, uint16 a, sint16 n) /* 430069: 0x0A646; 
 
 void ldr_ssc_words_write(void);
 
-#pragma c166cc run E000
 /* routine 104: write the big-endian words of request bytes 5... to the SSC device from its word address (request
  * bytes 3-4), each verified by reading it back */
 void ldr_ssc_words_write(void) /* 430069: 0x0A6CA; name inferred */
@@ -2049,7 +2023,6 @@ void ldr_ssc_words_write(void) /* 430069: 0x0A6CA; name inferred */
 
 void ldr_ssc_words_read(void);
 
-#pragma c166cc run E000
 /* routine 105: n words (request byte 5) of the SSC device from its 10-bit word address (request bytes 3-4), each
  * into the reply big-endian */
 void ldr_ssc_words_read(void) /* 430069: 0x0A7FA; name inferred */
@@ -2096,7 +2069,6 @@ void ldr_ssc_words_read(void) /* 430069: 0x0A7FA; name inferred */
 
 void ldr_ssc_words_fill(void);
 
-#pragma c166cc run E000
 /* routine 106: fill n words (request bytes 5-6) of the SSC device from its word address (request bytes 3-4) with one
  * value (request bytes 7-8), each verified by reading it back */
 void ldr_ssc_words_fill(void) /* 430069: 0x0A8A6; name inferred */
@@ -2157,7 +2129,6 @@ void ldr_ssc_words_fill(void) /* 430069: 0x0A8A6; name inferred */
     }
 }
 
-#pragma c166cc run E000
 /* routine 113: read n words (request bytes 6-7) from memory at the 24-bit even address in request bytes 3-5 into
  * the reply, big-endian */
 void ldr_mem_words_read(void) /* 430069: 0x0AA1E; name inferred */
@@ -2240,7 +2211,6 @@ void ldr_115_unlock(uint16 cmd);
 uint16 ldr_115_erase_ifx(volatile huge_uint16 *a);
 void ldr_115_ifx_cmd(sint16 cmd, uint16 seg);
 
-#pragma c166cc run E000
 /* routine 115: erase a flash sector (address mode in byte 3, address in bytes 4-6) */
 void ldr_flash_sector_erase(void) /* 430069: 0x0AA94; name inferred */
 {
@@ -2399,7 +2369,6 @@ huge_uint8 *ldr_fl_area_addr(huge_uint16 *q);
 huge_uint8 *ldr_fl_addr(const uint8 *p, uint16 mode);
 uint16 ldr_fl_kind(huge_uint8 *a);
 
-#pragma c166cc run E000
 /* routine 117: copy the request's area (address mode in byte 3, address in bytes 4-6, length in bytes 7-8) to
  * ldr_fl_buf, erase the flash sector at 0x8000, then serve telegrams until the power goes */
 void ldr_flash_ram_server(void) /* 430069: 0x0ACE0; name inferred */
@@ -2880,7 +2849,6 @@ extern volatile uint16 SP_FE12;
 void ldr_ram_restore(void);
 void ldr_ram_restore_end(void);
 
-#pragma c166cc run E000
 /* routine 121: once routine 120 left the SSC buffer word equal to the LOADER_RAM word at 0x96, copy
  * ldr_ram_restore out of LOADER_RAM and run it there */
 void ldr_loader_ram_exec(void) /* 430069: 0x0B52A; name inferred */
@@ -2930,7 +2898,6 @@ void ldr_122_unlock(uint16 cmd);
 uint16 ldr_122_prog_ifx(huge_uint8 *d, sint16 n);
 void ldr_122_ifx_cmd(sint16 cmd, uint16 seg);
 
-#pragma c166cc run E000
 void ldr_flash_program(void) /* 430069: 0x0B586 */
 {
     uint16 kind;
@@ -3118,7 +3085,6 @@ extern volatile bit P2_FFC0_0;
 void ldr_ports_and_ssc_init(void);
 extern const uint8 ldr_ssc_init_a[7], ldr_ssc_init_b[7], ldr_ssc_init_c[8];
 
-#pragma c166cc run E000
 void ldr_ports_and_ssc_init(void) /* 430069: 0x0B978; name inferred */
 {
     uint16 t0;
@@ -3173,7 +3139,6 @@ const uint8 ldr_ssc_init_c[8] = {  /* 430069: 0x0BA2C */
 void ldr_mem_mode_read(void);
 huge_uint8 *ldr_addr_123(const uint8 *q);
 
-#pragma c166cc run E000
 /* routine 123: n bytes (request bytes 7-8, at most 252) from the address in request bytes 4-6 (mode in byte 3) */
 void ldr_mem_mode_read(void) /* 430069: 0x0B8A8; name inferred */
 {
@@ -3238,7 +3203,6 @@ void ldr_mem_wordsum_verify(void);
 void ldr_sum_74(huge_uint16 *p, huge_uint16 *e);
 huge_uint16 *ldr_addr_74(const uint8 *q);
 
-#pragma c166cc run E000
 /* routine 74: range from the addresses in request bytes 4-6 and 7-9 (mode in byte 3, as routine 123) */
 void ldr_mem_wordsum_verify(void) /* 430069: 0x09046; name inferred */
 {
@@ -3310,7 +3274,6 @@ void ldr_p36_pulse_adc_meas(void);
 void ldr_blk10_wait(void);
 void ldr_blk10_adc(uint8 *dst);
 
-#pragma c166cc run E000
 /* routine 10: wait for P3.6 high/low pulse with T3 and capture three ADC channel 14 samples */
 void ldr_p36_pulse_adc_meas(void) /* 430069: 0x08788; name inferred */
 {
@@ -3378,7 +3341,6 @@ void ldr_cc13_pin_toggle(void);
 void ldr_blk6_stop(void);
 void ldr_blk6_isr(void);
 
-#pragma c166cc run E000
 /* routine 6: configure pin access and optionally start CC13 periodic toggling */
 void ldr_cc13_pin_toggle(void) /* 430069: 0x086A8; name inferred */
 {
@@ -3435,7 +3397,6 @@ extern uint16 ldr_baud_div;             /* 430069: 0xF806 (name inferred) */
 extern volatile uint16 MDH_FE0C;
 void ldr_asc0_baud_calc(void);
 
-#pragma c166cc run E000
 /* routine 1: compute best ASC0 baud reload from big-endian target in request bytes 4..5 */
 void ldr_asc0_baud_calc(void) /* 430069: 0x085CE; name inferred */
 {
@@ -3477,7 +3438,6 @@ void ldr_79_pulse(uint16 mask);
 uint16 ldr_79_ssc_read(void);
 void ldr_79_ssc_sync(void);
 
-#pragma c166cc run E000
 /* routine 79: build 5 pin stubs, pulse 4 pins in mask/individual patterns, read SSC status before and after */
 void ldr_four_pin_pulse_ssc(void) /* 430069: 0x09B5E; name inferred */
 {
@@ -3575,7 +3535,6 @@ void ldr_79_ssc_sync(void) /* 430069: 0x09CF4; name inferred */
 extern volatile uint16 PP3_F03E, PW3_FE36, PT3_F036;
 extern volatile bit P7_FFD0_3;
 
-#pragma c166cc run E000
 void ldr_pwm3_duty_set(void) /* 430069: 0x08874; name inferred */
 {
     if (LDR_RX_LEN != 4) {
@@ -3595,7 +3554,6 @@ void ldr_36_stop(void);
 void ldr_36_isr(void);
 uint16 ldr_36_pin(uint16 bitaddr, uint16 mode);
 
-#pragma c166cc run E000
 void ldr_cc13_pin_seq_play(void) /* 430069: 0x08BA2; name inferred */
 {
     uint16 end, start;

@@ -260,12 +260,10 @@ _near void boot_ret_pad(void) /* 430069: 0x01FF0; name inferred */
 
 /* ---- check of a routine a tester loaded into RAM (service 0x53 sub-function 0xFC): a descriptor at 0xF980
  * gives the CRC, the flash range it covers and a tag that names this boot sector; the routine follows it */
-#pragma c166cc rthelper 03046
-extern _far uint32 read_far_long(const far_uint32 *p);  /* 430069: 0x03046 */
 extern _far void ram_check_run(void);                   /* 430069: 0x0F994; the loaded routine (name inferred) */
 #define RAM_CHECK_CRC       (*(const huge_uint16 *)0xF980L)     /* expected CRC-16 (name inferred) */
-#define RAM_CHECK_START     ((const far_uint32 *)0xF984L)       /* first byte of the checked range */
-#define RAM_CHECK_END       ((const far_uint32 *)0xF988L)       /* last byte */
+#define RAM_CHECK_START     (*(const far_uint32 *)0xF984L)      /* first byte of the checked range */
+#define RAM_CHECK_END       (*(const far_uint32 *)0xF988L)      /* last byte */
 #define RAM_CHECK_TAG       ((const huge_uint8 *)0xF98CL)       /* boot software number, then 'M' 'T' */
 extern const far_uint16 ram_check_seed;                 /* 430069: 0x0F992; the 'M' 'T' word seeds the CRC (name inferred) */
 #define BOOT_SW_NUMBER      ((const huge_uint8 *)0x3FE8L)       /* boot_sw_number, as the tag compare reads it */
@@ -283,7 +281,7 @@ _far uint8 checksum_region(void) /* 430069: 0x0203E; name inferred */
     }
     if (*p == 'M' && p[1] == 'T') {
         w = ram_check_seed;
-        for (p = (const huge_uint8 *)read_far_long(RAM_CHECK_START); p <= (const huge_uint8 *)read_far_long(RAM_CHECK_END); p++)
+        for (p = (const huge_uint8 *)RAM_CHECK_START; p <= (const huge_uint8 *)RAM_CHECK_END; p++)
             crc16_update(p, &w);
         if (w == RAM_CHECK_CRC) {
             if (!boot_prog_enabled) prog_header.ram_check_hook();

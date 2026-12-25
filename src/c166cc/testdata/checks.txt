@@ -389,8 +389,8 @@ diff	testdata/bwjmprlim	testdata/bwjmprlim/bwjmprlim.expected	bar,drop
 diff	testdata/bwjmprlim	testdata/bwjmprlim/bwjmprlim.off.expected	bar,drop,env=C166CC_BWJMPRLIM=0
 diff	testdata/elemaddrw	testdata/elemaddrw/elemaddrw.expected	err,merge
 diff	testdata/elemaddrw	testdata/elemaddrw/elemaddrw.off.expected	err,merge,env=C166CC_ELEMADDRW=0
-diff	testdata/ncallt4	testdata/ncallt4/ncallt4.expected	bar,drop
-diff	testdata/ncallt4	testdata/ncallt4/ncallt4.off.expected	bar,drop,env=C166CC_NCALLT4=0
+diff	testdata/ncallt4	testdata/ncallt4/ncallt4.expected	bar,drop,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/ncallt4	testdata/ncallt4/ncallt4.off.expected	bar,drop,env=C166CC_NCALLT4=0,flags=--units --dpp 0=0 --dpp 2=2
 diff	testdata/lbinopr	testdata/lbinopr/lbinopr.expected	bar,drop
 diff	testdata/lbinopr	testdata/lbinopr/lbinopr.off.expected	bar,drop,env=C166CC_LBINOPR=0
 diff	testdata/hugerfddb	testdata/hugerfddb/hugerfddb.expected	bar,drop
@@ -401,17 +401,16 @@ diff	testdata/mkhpkst	testdata/mkhpkst/mkhpkst.expected	bar,drop
 diff	testdata/mkhpkst	testdata/mkhpkst/mkhpkst.off.expected	bar,drop,env=C166CC_MKHPKST=0
 diff	testdata/scrlong	testdata/scrlong/scrlong.expected	bar,drop
 diff	testdata/scrlong	testdata/scrlong/scrlong.off.expected	bar,drop,env=C166CC_SCRLONG=0
-diff	testdata/lmuldiv	testdata/lmuldiv/lmuldiv.expected	bar,drop
-diff	testdata/lmuldiv	testdata/lmuldiv/lmuldiv.off.expected	bar,drop,env=C166CC_LMULDIV=0
-diff	testdata/memsetleaf	testdata/memsetleaf/memsetleaf.expected	bar,drop
-diff	testdata/memsetleaf	testdata/memsetleaf/memsetleaf.off.expected	bar,drop,env=C166CC_MEMSETLEAF=0
-diff	testdata/tern0call	testdata/tern0call/tern0call.expected	bar,drop
-diff	testdata/tern0call	testdata/tern0call/tern0call.off.expected	bar,drop,env=C166CC_TERN0CALL=0
-diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.expected	bar,drop
-diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.off.expected	bar,drop,env=C166CC_WLOAD67=0
+diff	testdata/lmuldiv	testdata/lmuldiv/lmuldiv.expected	bar,drop,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/lmuldiv	testdata/lmuldiv/lmuldiv.off.expected	bar,drop,env=C166CC_LMULDIV=0,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/memsetleaf	testdata/memsetleaf/memsetleaf.expected	bar,drop,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/memsetleaf	testdata/memsetleaf/memsetleaf.off.expected	bar,drop,env=C166CC_MEMSETLEAF=0,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/tern0call	testdata/tern0call/tern0call.expected	bar,drop,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/tern0call	testdata/tern0call/tern0call.off.expected	bar,drop,env=C166CC_TERN0CALL=0,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.expected	bar,drop,flags=--units --dpp 0=0 --dpp 2=2
+diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.off.expected	bar,drop,env=C166CC_WLOAD67=0,flags=--units --dpp 0=0 --dpp 2=2
 # Safety regression tests (long pragma, octal literal, DPP bounds, SW_VERSION/switch validation)
 diff	testdata/safety	testdata/safety/safety.expected	err,merge
-diag	testdata/safety_dpp	invalid DPP index	err,merge
 diag	testdata/safety	invalid SW_VERSION	err,merge,sw=430070
 diag	testdata/safety	invalid SW_VERSION	err,merge,sw=
 diag	testdata/safety	invalid boolean switch	err,merge,env=C166CC_UCLIM2=yes

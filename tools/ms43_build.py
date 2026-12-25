@@ -94,13 +94,18 @@ def main(argv=None):
     os.makedirs(outdir, exist_ok=True)
     code_path = os.path.join(outdir, 'ms43_%d_code.bin' % version)
     zero_path = os.path.join(outdir, 'ms43_%d_zerocal.bin' % version)
+    import ccunits
     raw_tmp = '%s.cc.tmp.%d' % (code_path, os.getpid())
+    ff = ccunits.write_target_flags(ROOT)
     try:
-        r = subprocess.run([CC, '--image', raw_tmp, SRC], cwd=ROOT)
+        cmd = [CC] + (['--file-flags', ff] if ff else []) + ['--image', raw_tmp, SRC]
+        r = subprocess.run(cmd, cwd=ROOT)
         if r.returncode != 0:
             return r.returncode
         code = open(raw_tmp, 'rb').read()
     finally:
+        if ff and os.path.exists(ff):
+            os.unlink(ff)
         if os.path.exists(raw_tmp):
             os.unlink(raw_tmp)
     # the source-only link of this SW_VERSION (no local data sources): boot sector, program-area C tables and every

@@ -128,18 +128,6 @@ def phys_to_file(phys):
 
 OPERAND_MEM = re.compile(r'\[(?:r\d+\+#)?(0x[0-9A-Fa-f]{4})\]')
 
-def src_dpp(path):
-    """DPP state the module is compiled with ('#pragma c166cc dpp <n> <page>' changes it for the whole file)."""
-    dpp = list(DEFAULT_DPP)
-    try:
-        for l in open(path):
-            m = re.match(r'\s*#pragma\s+c166cc\s+dpp\s+(\d)\s+(0x[0-9A-Fa-f]+|\d+)', l)
-            if m:
-                dpp[int(m.group(1))] = int(m.group(2), 0)
-    except OSError:
-        pass
-    return dpp
-
 # ------------------------------------------------------------------------------------------------ relocation extraction
 class Reloc:
     """A symbolic reference inside an object: re-encode instruction (or patch word) at `off`.
@@ -425,7 +413,7 @@ class Src:
 
 def compile_sources(snap):
     import pickle
-    h = hashlib.sha256(b'ms43_link-cache-v3' + (b'' if VER == 430069 else b'-%d' % VER))
+    h = hashlib.sha256(b'ms43_link-cache-v4' + (b'' if VER == 430069 else b'-%d' % VER))
     cc_bin = os.path.join(ROOT, 'src', 'c166cc', 'c166cc')          # a rebuilt compiler invalidates the cache
     if os.path.isfile(cc_bin):
         h.update(open(cc_bin, 'rb').read())
@@ -469,7 +457,7 @@ def _compile_sources(snap):
         s.name = name
         s.file = rel
         s.lang = 'C' if u['lang'] == 'C' else 'asm'
-        s.dpp = src_dpp(u['file']) if u['lang'] == 'C' else list(DEFAULT_DPP)
+        s.dpp = list(u['dpp']) if u.get('dpp') else list(DEFAULT_DPP)
         s.off = u['off']
         s.run = u.get('run')                        # run address: assembled, and its labels laid out, there
         s.in_list = s.off >= 0x10000
@@ -953,7 +941,7 @@ def oracle(res, ref_res):
         if o.kind in ('ds', 'boot') and o.rec is not None and o.dsok:
             rl = o.rec.relocs0
         elif o.kind == 'text' and o.verified and o.src is not None:
-            odpp = o.src.dpp                      # the unit's own DPP pages (#pragma c166cc dpp), as its near operands use them
+            odpp = o.src.dpp                      # the unit's own DPP pages, as its near operands use them
             rl = scan_text(o.src.lines, o.src.off if o.e.get('run') is None else o.e['run'], o.src.dpp, lookup_legacy, [])
         for r in rl:
             if r.kind in ('near', 'off14', 'page', 'seg16') and r.tmpl and '#{0}' in r.tmpl and not r.tmpl.lstrip().lower().startswith('ext'):

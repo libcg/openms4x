@@ -1313,7 +1313,7 @@ static void drop_var_cache(Gen *g) {
     }
 }
 
-static int fname_off(const char *name, int *out) {
+int fname_off(const char *name, int *out) {
     int v = 0, i;
     if (!name || (name[0] != 'f' && name[0] != 'n') || name[1] != '_') return 0;
     for (i = 0; i < 5; i++) {
@@ -1759,13 +1759,8 @@ void g_call(Gen *g, Node *e) {
         if (raised) cc_reraise();
         {
             char hbuf[64];
-            /* per-unit "icall ADDR": the unit calls through a far pointer with its own helper (the boot sector's) */
-            OptVal ic = opt_get(g, "icall");
-            if (ic.present && ic.is_str) {
-                int a = (int)strtol(ic.s, NULL, 16);
-                snprintf(hbuf, sizeof hbuf, "%s", cc_helper_calls(a >> 16, a & 0xFFFF));
-            } else
-                snprintf(hbuf, sizeof hbuf, "%s", cc_helper_calls(0x0B, 0xFBAE));
+            int ic = cc_opt_icall();
+            snprintf(hbuf, sizeof hbuf, "%s", cc_helper_calls((ic >> 16) & 0xFF, ic & 0xFFFF));
             g_emit(g, hbuf);
         }
         clobber_caller(g);

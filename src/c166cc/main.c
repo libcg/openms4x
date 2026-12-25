@@ -1,5 +1,6 @@
 #include "c166cc.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 extern int cc_build_image(const char *out, const char *dir);
@@ -8,33 +9,66 @@ extern void sym_load_dir(const char *dir);
 extern void sym_print_binds(FILE *out);
 extern int cc_build_cdata(const char *dir);
 
+static void usage(void) {
+    fprintf(stderr, "usage: c166cc [opts] file.c [--func name] | c166cc [opts] --image out.bin [dir] | c166cc [opts] --units [dir] | c166cc --binds [dir] | c166cc --cdata dir\n");
+}
+
 int main(int argc, char **argv) {
     const char *path = NULL, *only = NULL;
+    const char *mode = NULL, *mode_arg1 = NULL, *mode_arg2 = NULL;
     FileResult fr;
     int i, a;
     flags_load();
-    if (argc >= 3 && strcmp(argv[1], "--image") == 0)
-        return cc_build_image(argv[2], argc >= 4 ? argv[3] : "src/ms43");
-    if (argc >= 2 && strcmp(argv[1], "--units") == 0)
-        return cc_build_units(argc >= 3 ? argv[2] : "src/ms43");
-    if (argc >= 3 && strcmp(argv[1], "--cdata") == 0)
-        return cc_build_cdata(argv[2]);
-    if (argc >= 2 && strcmp(argv[1], "--binds") == 0) {
-        sym_load_dir(argc >= 3 ? argv[2] : "src/ms43");
-        sym_print_binds(stdout);
-        return 0;
-    }
     for (a = 1; a < argc; a++) {
-        if (strcmp(argv[a], "--func") == 0 && a + 1 < argc) {
+        if (strcmp(argv[a], "--dpp") == 0 && a + 1 < argc) {
+            cc_opt_add_dpp(NULL, argv[++a]);
+        } else if (strcmp(argv[a], "--icall") == 0 && a + 1 < argc) {
+            cc_opt_set_icall(NULL, (int)strtol(argv[++a], NULL, 0));
+        } else if (strcmp(argv[a], "--far-long-helper") == 0 && a + 1 < argc) {
+            cc_opt_set_far_long_helper(NULL, (int)strtol(argv[++a], NULL, 0));
+        } else if (strcmp(argv[a], "--no-fark2") == 0) {
+            cc_opt_set_no_fark2(NULL);
+        } else if (strcmp(argv[a], "--run") == 0 && a + 1 < argc) {
+            cc_opt_add_run(NULL, argv[++a]);
+        } else if (strcmp(argv[a], "--file-flags") == 0 && a + 1 < argc) {
+            cc_opt_load_file_flags(argv[++a]);
+        } else if (strcmp(argv[a], "--image") == 0 && a + 1 < argc) {
+            mode = "--image";
+            mode_arg1 = argv[++a];
+            if (a + 1 < argc && argv[a + 1][0] != '-') mode_arg2 = argv[++a];
+        } else if (strcmp(argv[a], "--units") == 0) {
+            mode = "--units";
+            if (a + 1 < argc && argv[a + 1][0] != '-') mode_arg1 = argv[++a];
+        } else if (strcmp(argv[a], "--cdata") == 0 && a + 1 < argc) {
+            mode = "--cdata";
+            mode_arg1 = argv[++a];
+        } else if (strcmp(argv[a], "--binds") == 0) {
+            mode = "--binds";
+            if (a + 1 < argc && argv[a + 1][0] != '-') mode_arg1 = argv[++a];
+        } else if (strcmp(argv[a], "--func") == 0 && a + 1 < argc) {
             only = argv[++a];
-            continue;
+        } else if (!path && argv[a][0] != '-') {
+            path = argv[a];
+        } else {
+            usage();
+            return 2;
         }
-        if (!path) { path = argv[a]; continue; }
-        fprintf(stderr, "usage: c166cc file.c [--func name] | c166cc --image out.bin [dir] | c166cc --units [dir] | c166cc --binds [dir] | c166cc --cdata dir\n");
-        return 2;
+    }
+    if (mode) {
+        if (strcmp(mode, "--image") == 0)
+            return cc_build_image(mode_arg1, mode_arg2 ? mode_arg2 : (path ? path : "src/ms43"));
+        if (strcmp(mode, "--units") == 0)
+            return cc_build_units(mode_arg1 ? mode_arg1 : (path ? path : "src/ms43"));
+        if (strcmp(mode, "--cdata") == 0)
+            return cc_build_cdata(mode_arg1 ? mode_arg1 : path);
+        if (strcmp(mode, "--binds") == 0) {
+            sym_load_dir(mode_arg1 ? mode_arg1 : (path ? path : "src/ms43"));
+            sym_print_binds(stdout);
+            return 0;
+        }
     }
     if (!path) {
-        fprintf(stderr, "usage: c166cc file.c [--func name] | c166cc --image out.bin [dir] | c166cc --units [dir] | c166cc --binds [dir] | c166cc --cdata dir\n");
+        usage();
         return 2;
     }
     fr = cc_compile_file(path, only);

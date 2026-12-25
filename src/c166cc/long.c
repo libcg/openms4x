@@ -690,8 +690,43 @@ static LVal lexpr_widen(Gen *g, Node *x, int want) {
     }
 }
 
+int g_is_boot_far_long_deref(Gen *g, Node *e) {
+    Node *ae;
+    Type *to;
+    long long kv = 0;
+    if (!F.RTHELPER || !e || !is_unop(e, "*") || !cc_opt_far_long_helper()) return 0;
+    ae = e->expr;
+    if (!ae || !nk(ae, NK_Cast)) return 0;
+    to = g_etype(g, ae);
+    if (!to || !ty_is_ptr(to) || !to->is_far || to->is_huge || !to->base || to->base->size != 4) return 0;
+    return lcval(ae->expr, &kv);
+}
+
 static LVal lexpr_indirect(Gen *g, Node *e, int want) {
-    Node *ae = nk(e, NK_ArrayRef) ? n_binop("+", e->name_n, e->subscript) : e->expr;
+    Node *ae;
+    if (g_is_boot_far_long_deref(g, e)) {
+        long long kv = 0;
+        char buf[64];
+        lcval(e->expr->expr, &kv);
+        g_emitf(g, "mov r4, #0x%04X", (unsigned)(kv & 0xFFFF));
+        g_emitf(g, "mov r5, #0x%04X", (unsigned)((kv >> 16) & 0xFFFF));
+        g_clobber(g, 4);
+        g_clobber(g, 5);
+        busy_add(g, 4);
+        busy_add(g, 5);
+        { int h = cc_opt_far_long_helper(); snprintf(buf, sizeof buf, "%s", cc_helper_calls((h >> 16) & 0xFF, h & 0xFFFF)); }
+        g_emit(g, buf);
+        g_emitf(g, "mov DPP0, #0x%04X", DPP[0] & 0xFFFF);
+        clobber_caller(g);
+        cache_clear(g);
+        g->has_flags = 0;
+        busy_del(g, 4);
+        busy_del(g, 5);
+        busy_add(g, 10);
+        busy_add(g, 11);
+        return lv_pair(10, 11, 1);
+    }
+    ae = nk(e, NK_ArrayRef) ? n_binop("+", e->name_n, e->subscript) : e->expr;
     Op a = g_addr_operand(g, ae);
     LVal p;
     int d;
@@ -1279,49 +1314,6 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
          * segment number; the offset is evaluated into the low register of the pair, the segment into the high */
         return lpair_make(g, e->args->exprs, e->args->exprs->next, want);
     }
-    /* RTHELPER: per-unit `rthelper ADDR` names a run-time helper outside the C convention (the boot sector's
-       read_far_long): its one 4-byte argument goes in r5:r4, its 4-byte result comes back in r11:r10, and the caller
-       loads DPP0 with the unit's DPP0 page again after the call */
-    if (nk(e, NK_FuncCall) && nk(e->name_n, NK_ID) && e->name_n->name) {
-        OptVal rh = opt_get(g, "rthelper");
-        int off = 0, seg = 0, o16 = 0;
-        const char *nm = e->name_n->name;
-        if (F.RTHELPER && rh.present && rh.is_str && (nm[0] == 'n' || nm[0] == 'f') && nm[1] == '_') {
-            int a = (int)strtol(rh.s, NULL, 16);
-            cc_func_load(nm, &off, &seg, &o16);
-            if (off == a) {
-                Node *arg = e->args ? e->args->exprs : NULL;
-                LVal pa;
-                char buf[64];
-                if (!arg || arg->next) cc_raise("run-time helper takes one argument");
-                {
-                    long long kv = 0;
-                    if (lcval(arg, &kv)) {
-                        g_emitf(g, "mov r4, #0x%04X", (unsigned)(kv & 0xFFFF));
-                        g_emitf(g, "mov r5, #0x%04X", (unsigned)((kv >> 16) & 0xFFFF));
-                        g_clobber(g, 4);
-                        g_clobber(g, 5);
-                        busy_add(g, 4);
-                        busy_add(g, 5);
-                        pa = lv_pair(4, 5, 1);
-                    } else
-                        pa = g_lpair(g, arg, 4);
-                }
-                if (pa.lo != 4 || pa.hi != 5) cc_raise("run-time helper argument pair shape");
-                snprintf(buf, sizeof buf, "%s", cc_helper_calls(seg, o16));
-                g_emit(g, buf);
-                g_emitf(g, "mov DPP0, #0x%04X", DPP[0] & 0xFFFF);
-                clobber_caller(g);
-                cache_clear(g);
-                g->has_flags = 0;
-                busy_del(g, 4);
-                busy_del(g, 5);
-                busy_add(g, 10);
-                busy_add(g, 11);
-                return lv_pair(10, 11, 1);
-            }
-        }
-    }
     if (nk(e, NK_FuncCall)) {
         g_call(g, e);
         busy_add(g, 4);
@@ -1494,15 +1486,13 @@ LVal g_lpair(Gen *g, Node *e, int want) {
         if (F.FARK && (x.imm >> 16) >= 0x10 && (x.imm >> 16) <= 0xFF &&
             is_param_reg(p.lo) && !(g_etype(g, e) && ty_is_ptr(g_etype(g, e))))
             snprintf(lo, sizeof lo, "#0x%04X", x.imm & 0xFFFF);
-        else if (F.FARK && F.FARK2 && !opt_true(g, "nofark2") && (x.imm >> 16) >= 0x01 && (x.imm >> 16) < 0x10 &&
-                 is_param_reg(p.lo) && !g->lrvk) {
-            snprintf(lo, sizeof lo, "#0x%04X", x.imm & 0xFFFF);
-            snprintf(hi, sizeof hi, "#0x%04X", (x.imm >> 16) & 0xFFFF);
-        } else if (F.FARK2N && opt_true(g, "nofark2") && (x.imm >> 16) >= 0x01 && (x.imm >> 16) < 0x10) {
-            /* FARK2N: in nofark2 units such a constant is written in the long form, except an integer
-             * constant in the first argument pair (R12:R13) */
+        else if (F.FARK && F.FARK2 && (x.imm >> 16) >= 0x01 && (x.imm >> 16) < 0x10) {
             Type *et = g_etype(g, e);
-            if (!(et && !ty_is_ptr(et) && p.lo == 12)) {
+            int is_ptr = (et && ty_is_ptr(et)) ||
+                         (nk(e, NK_Cast) && g_etype(g, e->expr) && ty_is_ptr(g_etype(g, e->expr)));
+            int in_boot = F.FARK2N && cc_opt_no_fark2();
+            if ((in_boot || (is_param_reg(p.lo) && !g->lrvk)) &&
+                !(!is_ptr && p.lo == 12)) {
                 snprintf(lo, sizeof lo, "#0x%04X", x.imm & 0xFFFF);
                 snprintf(hi, sizeof hi, "#0x%04X", (x.imm >> 16) & 0xFFFF);
             }

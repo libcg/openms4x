@@ -7,9 +7,7 @@
 
 /* boot-module serial loader, 081B4-08302 (near functions, DPP0=0 / DPP2=2 as loaded by the boot
    interrupt frames). */
-#pragma c166cc dpp 0 0
 
-#pragma c166cc dpp 2 2
 
 
 

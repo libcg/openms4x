@@ -451,6 +451,7 @@ char **g_function(Gen *g, Node *fd, int *nlines);
 void g_stmt(Gen *g, Node *s);
 void g_expr_stmt(Gen *g, Node *e);
 int g_ends_with_return(Gen *g);
+int fname_off(const char *name, int *out);
 
 /* expressions and assignment. want < 0 means no requested register.
    g_assignment returns a register, or -1 when it does not. */
@@ -540,6 +541,18 @@ void cc_phys_of_name(const char *name, int *phys, int *bit, int *has_bit);
 void cc_func_load(const char *name, int *off, int *seg, int *off16);
 void cc_run_reset(void);
 void cc_run_set(const char *name, int run);
+int cc_run_get(const char *name, int *out);
+const char *sym_lookup(const char *name);
+/* Explicit target compilation options (CLI flags / --file-flags) */
+int cc_opt_icall(void);
+int cc_opt_far_long_helper(void);
+int cc_opt_no_fark2(void);
+void cc_opt_add_dpp(const char *file, const char *spec);
+void cc_opt_set_icall(const char *file, int addr);
+void cc_opt_set_far_long_helper(const char *file, int addr);
+void cc_opt_set_no_fark2(const char *file);
+void cc_opt_add_run(const char *file, const char *spec);
+void cc_opt_load_file_flags(const char *path);
 void cc_func_target(const char *name, int *off, int *seg, int *off16);
 char *cc_helper_calls(int seg, int off16);
 int cc_vmap_swtab(int toff);
@@ -559,7 +572,7 @@ typedef struct FnResult {
     int nlines;
     AddrImm *addr_imm;   /* &object immediates taken in the function (for --units ANN records) */
     int naddr_imm;
-    int run;             /* run address (`#pragma c166cc run ADDR`): the code is copied there and run; -1 none */
+    int run;             /* run address (--run ADDR:SYM,...): the code is copied there and run; -1 none */
 } FnResult;
 typedef struct FileResult {
     FnResult *fn;

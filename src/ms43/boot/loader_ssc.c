@@ -3,8 +3,6 @@
 #include "ms43.h"
 
 #include "loader.h"
-#pragma c166cc dpp 0 0
-#pragma c166cc dpp 2 2
 
 extern volatile uint16 SSCTB_F0B0, SSCCON_FFB2, WDT_FEAE;
 extern volatile bit SSCTIR_FF72_7, SSCRIR_FF74_7, CCM6_FF26_6;

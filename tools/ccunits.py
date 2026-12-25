@@ -49,7 +49,7 @@ def parse_units(text):
     for line in text.splitlines():
         if line == 'BEGIN':
             cur = {'lines': [], 'labs': [], 'tabs': [], 'code': b'', 'err': '', 'file': '',
-                   'lang': '', 'name': '', 'shown': '', 'off': 0, 'run': None, 'status': '', 'anns': []}
+                   'lang': '', 'name': '', 'shown': '', 'off': 0, 'run': None, 'dpp': None, 'status': '', 'anns': []}
             continue
         if cur is None:
             continue
@@ -72,6 +72,8 @@ def parse_units(text):
             cur['off'] = int(line[4:], 16)
         elif line.startswith('run '):
             cur['run'] = int(line[4:], 16)     # compiled for this run address (the code is copied there)
+        elif line.startswith('dpp '):
+            cur['dpp'] = [int(x, 16) for x in line[4:].split()]
         elif line.startswith('status '):
             cur['status'] = line[7:]
         elif line.startswith('err'):
@@ -91,10 +93,54 @@ def parse_units(text):
     return units
 
 
+def write_target_flags(root=ROOT):
+    """Derive per-file c166cc target flags from link/boot.ld and write them to a temp file (caller removes it)."""
+    import tempfile
+    boot_ld = os.path.join(root, 'link', 'boot.ld')
+    if not os.path.isfile(boot_ld):
+        return None
+    lines = []
+    seen = set()
+    cur_org = 0
+    for raw in open(boot_ld):
+        ln = raw.split('#', 1)[0].strip()
+        if not ln:
+            continue
+        w = ln.split()
+        if w[0] == 'org' and len(w) == 2:
+            cur_org = int(w[1], 0)
+            continue
+        if not w[0].endswith('.c'):
+            continue
+        fn = os.path.basename(w[0])
+        if fn not in seen:
+            seen.add(fn)
+            lines.append('%s --icall 0x003040' % fn)
+            lines.append('%s --far-long-helper 0x003046' % fn)
+            if cur_org < 0x08000:
+                lines.append('%s --no-fark2' % fn)
+            else:
+                lines.append('%s --dpp 0=0,2=2' % fn)
+        if len(w) >= 3 and w[-1].startswith('run='):
+            raddr = w[-1][4:]
+            syms = [x[:-1] if x.endswith('?') else x for x in w[1:-1]]
+            lines.append('%s --run %s:%s' % (fn, raddr, ','.join(syms)))
+    fd, path = tempfile.mkstemp(prefix='c166cc_flags_', suffix='.txt')
+    with os.fdopen(fd, 'w') as fp:
+        fp.write('\n'.join(lines) + '\n')
+    return path
+
+
 def load_units(src_dir):
     if not os.path.isfile(CC):
         raise RuntimeError('c166cc is not built (%s)' % CC)
-    p = subprocess.run([CC, '--units', src_dir], cwd=ROOT, capture_output=True, text=True)
+    ff = write_target_flags(ROOT)
+    try:
+        cmd = [CC] + (['--file-flags', ff] if ff else []) + ['--units', src_dir]
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    finally:
+        if ff and os.path.exists(ff):
+            os.unlink(ff)
     if p.returncode not in (0, 1):
         raise RuntimeError(p.stderr.strip() or 'c166cc --units failed')
     return parse_units(p.stdout)

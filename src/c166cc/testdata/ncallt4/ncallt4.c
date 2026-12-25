@@ -1,5 +1,3 @@
-#pragma c166cc dpp 0 0
-#pragma c166cc dpp 2 2
 typedef unsigned short uint16;
 typedef unsigned long uint32;
 typedef uint16 (*fn_t)(uint32 a);

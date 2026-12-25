@@ -87,7 +87,7 @@ void cc_phys_of_name(const char *name, int *phys, int *bit, int *has_bit) {
     *has_bit = hb;
 }
 
-/* RUNADDR: functions compiled for a run address (`#pragma c166cc run`); their code address is the run address */
+/* RUNADDR: functions compiled for a run address (--run); their code address is the run address */
 static Map runmap;
 static int runmap_ready;
 
@@ -101,6 +101,13 @@ void cc_run_set(const char *name, int run) {
     if (!runmap_ready) cc_run_reset();
     *p = run;
     map_put(&runmap, name, p);
+}
+
+int cc_run_get(const char *name, int *out) {
+    int *r = runmap_ready && name ? map_get(&runmap, name) : NULL;
+    if (!r) return 0;
+    if (out) *out = *r;
+    return 1;
 }
 
 void cc_func_target(const char *name, int *off, int *seg, int *off16) {

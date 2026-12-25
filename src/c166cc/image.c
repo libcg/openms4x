@@ -241,6 +241,7 @@ static void unit_ok(int off, const unsigned char *code, int len, char **lines, i
             "BEGIN\nfile %s\nlang %s\nname %s\nshown %s\noff %X\nstatus OK\nerr\n",
             u_file, u_lang, u_name, u_shown, off);
     if (u_run >= 0) fprintf(stdout, "run %X\n", u_run);
+    if (!asm_lines) fprintf(stdout, "dpp %X %X %X %X\n", DPP[0], DPP[1], DPP[2], DPP[3]);
     fprintf(stdout, "nbytes %d\ncode ", len);
     org = u_run >= 0 ? u_run : off;         /* labels and jump-table words at the run address */
     for (i = 0; i < len; i++) fprintf(stdout, "%02X", code[i]);

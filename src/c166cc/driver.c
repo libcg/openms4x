@@ -254,6 +254,177 @@ static char *dirname_of(const char *path) {
     return cc_strndup(path, (size_t)(sl - path));
 }
 
+/* ---------- explicit target compilation options ---------- */
+
+typedef struct {
+    char *file;             /* NULL = global CLI default, else basename match */
+    int dpp_set[4];
+    int dpp_val[4];
+    int has_icall;
+    int icall;
+    int has_flh;
+    int flh;
+    int has_no_fark2;
+    int no_fark2;
+} TargetOpts;
+
+typedef struct {
+    char *file;             /* NULL = global, else basename match */
+    int run_addr;
+    char **syms;
+    int nsyms;
+} CliRunGroup;
+
+static TargetOpts g_cli_opts;
+static TargetOpts *g_file_opts;
+static int g_nfile_opts;
+static TargetOpts g_active_opts;
+
+static CliRunGroup *g_cli_runs;
+static int g_ncli_runs;
+
+static TargetOpts *get_opts(const char *file) {
+    int i;
+    if (!file) return &g_cli_opts;
+    for (i = 0; i < g_nfile_opts; i++)
+        if (strcmp(g_file_opts[i].file, file) == 0) return &g_file_opts[i];
+    g_file_opts = realloc(g_file_opts, (size_t)(g_nfile_opts + 1) * sizeof *g_file_opts);
+    if (!g_file_opts) cc_raise("out of memory");
+    memset(&g_file_opts[g_nfile_opts], 0, sizeof g_file_opts[g_nfile_opts]);
+    g_file_opts[g_nfile_opts].file = strdup(file);
+    return &g_file_opts[g_nfile_opts++];
+}
+
+void cc_opt_add_dpp(const char *file, const char *spec) {
+    TargetOpts *o = get_opts(file);
+    const char *p = spec;
+    while (p && *p) {
+        char *eq = strchr(p, '=');
+        int idx, val;
+        if (!eq) cc_raise("bad --dpp spec: %s", spec);
+        idx = (int)strtol(p, NULL, 0);
+        val = (int)strtol(eq + 1, NULL, 0);
+        if (idx < 0 || idx > 3) cc_raise("bad --dpp register %d in %s", idx, spec);
+        o->dpp_set[idx] = 1;
+        o->dpp_val[idx] = val;
+        p = strchr(eq + 1, ',');
+        if (p) p++;
+    }
+}
+
+void cc_opt_set_icall(const char *file, int addr) {
+    TargetOpts *o = get_opts(file);
+    o->has_icall = 1;
+    o->icall = addr;
+}
+
+void cc_opt_set_far_long_helper(const char *file, int addr) {
+    TargetOpts *o = get_opts(file);
+    o->has_flh = 1;
+    o->flh = addr;
+}
+
+void cc_opt_set_no_fark2(const char *file) {
+    TargetOpts *o = get_opts(file);
+    o->has_no_fark2 = 1;
+    o->no_fark2 = 1;
+}
+
+void cc_opt_add_run(const char *file, const char *spec) {
+    const char *colon = strchr(spec, ':');
+    const char *p;
+    CliRunGroup *rg;
+    int cap = 0;
+    if (!colon) cc_raise("bad --run spec (expected ADDR:SYM1,SYM2,...): %s", spec);
+    g_cli_runs = realloc(g_cli_runs, (size_t)(g_ncli_runs + 1) * sizeof *g_cli_runs);
+    if (!g_cli_runs) cc_raise("out of memory");
+    rg = &g_cli_runs[g_ncli_runs++];
+    rg->file = file ? strdup(file) : NULL;
+    rg->run_addr = (int)strtol(spec, NULL, 0);
+    rg->syms = NULL;
+    rg->nsyms = 0;
+    p = colon + 1;
+    while (*p) {
+        const char *c = strchr(p, ',');
+        size_t len = c ? (size_t)(c - p) : strlen(p);
+        if (len > 0) {
+            char *nm = malloc(len + 1);
+            if (!nm) cc_raise("out of memory");
+            memcpy(nm, p, len);
+            nm[len] = 0;
+            if (rg->nsyms == cap) {
+                cap = cap ? cap * 2 : 8;
+                rg->syms = realloc(rg->syms, (size_t)cap * sizeof(char *));
+                if (!rg->syms) cc_raise("out of memory");
+            }
+            rg->syms[rg->nsyms++] = nm;
+        }
+        if (!c) break;
+        p = c + 1;
+    }
+}
+
+void cc_opt_load_file_flags(const char *path) {
+    FILE *fp = fopen(path, "r");
+    char line[4096];
+    if (!fp) cc_raise("cannot open --file-flags %s", path);
+    while (fgets(line, sizeof line, fp)) {
+        char *p = line, *file, *flag, *arg;
+        size_t n = strlen(line);
+        while (n && (line[n - 1] == '\n' || line[n - 1] == '\r')) line[--n] = 0;
+        while (*p == ' ' || *p == '\t') p++;
+        if (!*p || *p == '#') continue;
+        file = p;
+        while (*p && *p != ' ' && *p != '\t') p++;
+        if (!*p) continue;
+        *p++ = 0;
+        while (*p == ' ' || *p == '\t') p++;
+        flag = p;
+        while (*p && *p != ' ' && *p != '\t') p++;
+        if (*p) {
+            *p++ = 0;
+            while (*p == ' ' || *p == '\t') p++;
+            arg = *p ? p : NULL;
+        } else {
+            arg = NULL;
+        }
+        if (strcmp(file, "*") == 0) file = NULL;
+        if (strcmp(flag, "--dpp") == 0 && arg) cc_opt_add_dpp(file, arg);
+        else if (strcmp(flag, "--icall") == 0 && arg) cc_opt_set_icall(file, (int)strtol(arg, NULL, 0));
+        else if (strcmp(flag, "--far-long-helper") == 0 && arg) cc_opt_set_far_long_helper(file, (int)strtol(arg, NULL, 0));
+        else if (strcmp(flag, "--no-fark2") == 0) cc_opt_set_no_fark2(file);
+        else if (strcmp(flag, "--run") == 0 && arg) cc_opt_add_run(file, arg);
+        else cc_raise("unknown flag %s in %s", flag, path);
+    }
+    fclose(fp);
+}
+
+static void activate_target_opts(const char *path) {
+    const char *sl = strrchr(path, '/');
+    const char *base = sl ? sl + 1 : path;
+    int i;
+    g_active_opts = g_cli_opts;
+    for (i = 0; i < g_nfile_opts; i++) {
+        if (strcmp(g_file_opts[i].file, base) == 0) {
+            int k;
+            for (k = 0; k < 4; k++) {
+                if (g_file_opts[i].dpp_set[k]) {
+                    g_active_opts.dpp_set[k] = 1;
+                    g_active_opts.dpp_val[k] = g_file_opts[i].dpp_val[k];
+                }
+            }
+            if (g_file_opts[i].has_icall) { g_active_opts.has_icall = 1; g_active_opts.icall = g_file_opts[i].icall; }
+            if (g_file_opts[i].has_flh) { g_active_opts.has_flh = 1; g_active_opts.flh = g_file_opts[i].flh; }
+            if (g_file_opts[i].has_no_fark2) { g_active_opts.has_no_fark2 = 1; g_active_opts.no_fark2 = g_file_opts[i].no_fark2; }
+            break;
+        }
+    }
+}
+
+int cc_opt_icall(void) { return g_active_opts.has_icall ? g_active_opts.icall : 0x0BFBAE; }
+int cc_opt_far_long_helper(void) { return g_active_opts.has_flh ? g_active_opts.flh : 0; }
+int cc_opt_no_fark2(void) { return g_active_opts.has_no_fark2 ? g_active_opts.no_fark2 : 0; }
+
 FileResult cc_compile_file(const char *path, const char *only) {
     FileResult fr;
     volatile int ok = 0;
@@ -266,15 +437,18 @@ FileResult cc_compile_file(const char *path, const char *only) {
         typedef struct { Node *fd; Map opts; } Pend;
         Pend *volatile pend = NULL;
         volatile int np = 0, ncap = 0, i;
-        typedef struct { const char *name; int seq; } DRun;
-        DRun *volatile drun = NULL;
-        volatile int ndrun = 0, drcap = 0;
         int ver = sw_version();
         cc_arena_reset();
         dir = dirname_of(path);
         flags_load();
         cc_vmap_load(F.SW_VERSION);
         cc_dpp_reset();
+        activate_target_opts(path);
+        {
+            int dk;
+            for (dk = 0; dk < 4; dk++)
+                if (g_active_opts.dpp_set[dk]) DPP[dk] = g_active_opts.dpp_val[dk];
+        }
         map_init(&g_inlines);
         map_init(&g_fndist);
         map_init(&typedefs);
@@ -307,21 +481,6 @@ FileResult cc_compile_file(const char *path, const char *only) {
             } else if (nk(ext, NK_Decl)) {
                 add_global(&typedefs, &globals, ext);
                 note_fndist(ext);
-                if (ext->init && ext->name && map_has(&globals, ext->name)) {
-                    /* RUNDATA: an initialised object after a function of a RAM image belongs to that image */
-                    Opt *ro = map_get(&opts, "run");
-                    if (ro && ro->is_str && ro->s && strcmp(ro->s, "off") != 0 && np > 0 &&
-                        map_get(&pend[np - 1].opts, "run") == ro) {
-                        if (ndrun == drcap) {
-                            drcap = drcap ? drcap * 2 : 8;
-                            drun = realloc(drun, (size_t)drcap * sizeof *drun);
-                            if (!drun) cc_raise("out of memory");
-                        }
-                        drun[ndrun].name = ext->name;
-                        drun[ndrun].seq = ro->b;
-                        ndrun++;
-                    }
-                }
             } else if (nk(ext, NK_FuncDef) && ext->decl &&
                        has_spec(ext->decl->funcspec, ext->decl->nfuncspec, "inline")) {
                 map_put(&g_inlines, ext->decl->name, ext);
@@ -351,13 +510,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
             } else if (nk(ext, NK_Pragma)) {
                 char *w[16];
                 int nw = split_words(ext->pragma ? ext->pragma : "", w, 16);
-                if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0) {
-                    char *ep = NULL;
-                    long idx = strtol(w[2], &ep, 10);
-                    if (!w[2][0] || *ep || idx < 0 || idx > 3)
-                        cc_raise("invalid DPP index '%s' in #pragma c166cc dpp (expected 0..3)", w[2]);
-                    DPP[idx] = (int)strtol(w[3], NULL, 16);
-                } else if (nw >= 3 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "asmpro") == 0) {
+                if (nw >= 3 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "asmpro") == 0) {
                     /* ASMPRO (support): '#pragma c166cc asmpro INSN [; INSN...]' gives the following functions a
                        hand-written register-save prologue; '#pragma c166cc asmpro off' ends it */
                     if (strcmp(w[2], "off") == 0) map_del(&opts, "asmpro");
@@ -374,12 +527,9 @@ FileResult cc_compile_file(const char *path, const char *only) {
                         map_del(&opts, "swtab");
                     else {
                         Opt *o = cc_alloc(sizeof *o);
-                        if (strcmp(w[1], "swtab") == 0 || strcmp(w[1], "icall") == 0 ||
-                            strcmp(w[1], "run") == 0 || strcmp(w[1], "rthelper") == 0) {
-                            static int run_seq;
+                        if (strcmp(w[1], "swtab") == 0) {
                             o->is_str = 1;
                             o->s = cc_strdup(w[2]);
-                            if (strcmp(w[1], "run") == 0) o->b = ++run_seq;   /* each `run` pragma starts a new RAM image */
                         } else {
                             o->b = strcmp(w[2], "on") == 0;
                         }
@@ -420,38 +570,45 @@ FileResult cc_compile_file(const char *path, const char *only) {
             }
         }
         {
-            /* RUNADDR: the functions after one `run ADDR` pragma form a RAM image laid out in file order from ADDR,
-             * so each runs at ADDR plus its load-address distance from the first */
-            volatile int k, seq = -1, base_run = 0, base_load = 0;
+            /* RUNADDR / RUNDATA: RAM-image groups passed via --run / --file-flags */
+            const char *sl = strrchr(path, '/');
+            const char *base = sl ? sl + 1 : path;
+            volatile int gi, ng = g_ncli_runs;
             cc_run_reset();
-            for (k = 0; k < np; k++) {
-                Opt *ro = map_get(&pend[k].opts, "run");
-                const char *volatile nm = pend[k].fd->decl && pend[k].fd->decl->name ? pend[k].fd->decl->name : NULL;
-                int off = 0, sg = 0, o16 = 0;
-                volatile int bad = 0;
-                if (!ro || !ro->is_str || !ro->s || strcmp(ro->s, "off") == 0 || !nm) continue;
+            for (gi = 0; gi < ng; gi++) {
+                int base_run = g_cli_runs[gi].run_addr, nsyms = g_cli_runs[gi].nsyms;
+                int base_load = 0, sg = 0, o16 = 0;
+                const char *const *syms = (const char *const *)g_cli_runs[gi].syms;
+                const char *gfile = g_cli_runs[gi].file;
+                const char *volatile first;
+                volatile int bad = 0, j;
+                if ((gfile && strcmp(gfile, base) != 0) || nsyms < 1) continue;
+                first = sym_lookup(syms[0]);
+                if (!first) continue;
                 CC_TRY(jr) {
-                    cc_func_load(nm, &off, &sg, &o16);
+                    cc_func_load(first, &base_load, &sg, &o16);
                 } CC_CATCH(jr) {
                     bad = 1;
                 } CC_END;
                 if (bad) continue;
-                if (ro->b != seq) {
-                    seq = ro->b;
-                    base_run = (int)strtol(ro->s, NULL, 16);
-                    base_load = off;
-                }
-                cc_run_set(nm, base_run + off - base_load);
-                {
-                    /* RUNDATA: the image's objects get run addresses the same way */
-                    int d;
-                    for (d = 0; d < ndrun; d++) {
-                        Var *dv;
+                for (j = 0; j < nsyms; j++) {
+                    const char *volatile asym = sym_lookup(syms[j]);
+                    if (!asym) continue;
+                    if ((asym[0] == 'n' || asym[0] == 'f') &&
+                        (asym[1] == '_' || strncmp(asym + 1, "37_", 3) == 0)) {
+                        int off = 0;
+                        volatile int fbad = 0;
+                        CC_TRY(jr2) {
+                            cc_func_load(asym, &off, &sg, &o16);
+                        } CC_CATCH(jr2) {
+                            fbad = 1;
+                        } CC_END;
+                        if (!fbad) cc_run_set(asym, base_run + off - base_load);
+                    } else {
+                        Var *dv = map_get(&globals, asym);
                         int p = 0, b = 0, hb = 0;
-                        if (drun[d].seq != seq) continue;
-                        dv = map_get(&globals, drun[d].name);
                         if (!dv) continue;
-                        cc_phys_of_name(drun[d].name, &p, &b, &hb);
+                        cc_phys_of_name(asym, &p, &b, &hb);
                         if (p < base_load) continue;
                         dv->addr = base_run + p - base_load;
                         dv->has_page = 0;
@@ -511,13 +668,8 @@ FileResult cc_compile_file(const char *path, const char *only) {
             fr.fn[fr.n].name = cc_strdup(name);
             fr.fn[fr.n].run = -1;
             {
-                /* RUNADDR: a function compiled for a run address other than its load address */
-                OptVal rv = opt_get(g, "run");
-                if (rv.present && rv.is_str && rv.s && strcmp(rv.s, "off") != 0) {
-                    int ro = 0, sg = 0, o16 = 0;
-                    cc_func_target(name, &ro, &sg, &o16);
-                    fr.fn[fr.n].run = ro;
-                }
+                int ro = 0;
+                if (cc_run_get(name, &ro)) fr.fn[fr.n].run = ro;
             }
             if (raised) {
                 fr.fn[fr.n].err = 1;

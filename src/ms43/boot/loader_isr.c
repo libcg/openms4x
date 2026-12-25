@@ -1,8 +1,6 @@
 /* loader_isr.c - boot sector, serial loader module: the timer T6 interrupt and the trap handlers */
 #include "ms43.h"
 
-#pragma c166cc dpp 0 0
-#pragma c166cc dpp 2 2
 
 extern volatile bit TFR_FFAC_15;
 #define TFR_NMI     TFR_FFAC_15         /* trap flag: non-maskable interrupt */

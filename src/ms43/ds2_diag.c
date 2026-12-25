@@ -256,21 +256,21 @@ void ds2_prog_request(void) /* 430069: 0x24A22; name inferred */
         DS2_REPLY.len = DS2_LEN(47);
         DS2_REPLY.status = DS2_ACK;
         fc_00230();
-        ds2_put_addr24(0x000EFFB0, 0);
-        ds2_put_addr24(0x000EFE80, 6);
-        ds2_put_addr24(0x000EFEAA, 12);
-        ds2_put_addr24(0x000EFFC0, 18);
-        ds2_put_addr24(0x000EFEB0, 30);
-        ds2_put_addr24(0x000EFEB2, 33);
-        ds2_put_addr24(0x000EFEB0, 39);
-        ds2_put_addr24(0x000EFEB0, 42);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFFB0, 0);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFE80, 6);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFEAA, 12);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFFC0, 18);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFEB0, 30);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFEB2, 33);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFEB0, 39);
+        ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFEB0, 42);
         break;
     case 0xF0:
         if (i_F6B1 == 0x20) {
             DS2_REPLY.len = DS2_LEN(6);
             DS2_REPLY.status = DS2_ACK;
-            ds2_put_addr24(0x000EFFB0, 0);
-            ds2_put_addr24(0x0007004C, 3);
+            ds2_put_addr24((uint32)(const huge_uint8 *)0x000EFFB0, 0);
+            ds2_put_addr24((uint32)(const huge_uint8 *)0x0007004C, 3);
         } else
             ds2_reply_rejected();
         break;
