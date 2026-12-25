@@ -3676,7 +3676,6 @@ void ds2_cmd_dispatch(void) /* 430069: 0x1FB76 */
 
 /* ds2_read_fault_memory (069 0x1FD16 / 037 0x24DB8): DS2 fault memory reply (requests 0x04, 0x14, 0x24). */
 extern uint8 v_411DB[];
-#pragma c166cc bytekeep on
 void ds2_read_fault_memory(void) /* 430069: 0x1FD16; name inferred */
 {
     uint8 out, pos, *p, j, cnt, rec_len;
@@ -3730,7 +3729,6 @@ void ds2_read_fault_memory(void) /* 430069: 0x1FD16; name inferred */
     }
     DS2_REPLY.len = 4 + out;
 }
-#pragma c166cc bytekeep off
 
 #if SW_VERSION == 430037
 extern uint16 f_511A6(uint16 a, sint16 b);

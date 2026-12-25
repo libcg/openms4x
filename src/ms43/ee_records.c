@@ -1272,7 +1272,6 @@ void ee_store_rec_v40164(void) /* 430069: 0x245A8 */
 /* ee_cal_cb5_latch (430069 only): copy calibration byte c_70CB5 to v_40171 and latch vb_adc_raw/igk_adc_raw unless x_E7E9 == 4 */
 extern const uint8 c_70CB5;
 extern uint8 x_E7DD;
-#pragma c166cc bytekeep on
 void ee_cal_cb5_latch(void) /* 430069: 0x245EC */
 {
 #pragma c166cc noxrnp
@@ -1283,7 +1282,6 @@ void ee_cal_cb5_latch(void) /* 430069: 0x245EC */
     }
 #pragma c166cc noxrnp off
 }
-#pragma c166cc bytekeep off
 #endif
 
 void ee_load_rec_v40172(void) /* 430069: 0x24C16 */

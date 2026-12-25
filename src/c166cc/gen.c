@@ -757,12 +757,32 @@ int g_protected(Gen *g, int r, int size) {
             if (gv && gv->ty && gv->ty->size == 2) return 1;
         }
     }
-    /* BYTEKEEP units: a byte temporary passes over a register that still holds a non-volatile byte variable (RAM or a
-     * constant in ROM) loaded from memory while an empty one is free (069 f_52684, the mon0 monitor) */
-    if (F.BYTEKEEP && c && size == 1 && opt_true(g, "bytekeep") && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") &&
-        !c->key_int && c->size == 1) {
+    /* BYTEKEEP: a byte temporary passes over a register that still holds a non-volatile byte variable
+     * loaded from memory while an empty one is free, when it is read again later, compared with an immediate,
+     * stored directly to memory, or copied in straight-line code (not call-result stores or ternary ROM loads) */
+    if (F.BYTEKEEP && c && size == 1 && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") &&
+        !c->key_int && c->size == 1 && !g->st_call[r]) {
         Var *gv = map_get(g->globals, c->name);
-        if (gv && gv->ty && gv->ty->size == 1 && !gv->ty->is_vol) return 1;
+        if (gv && gv->ty && gv->ty->size == 1 && !gv->ty->is_vol &&
+            !(st_cur_cond && g->has_req_op && !strcmp(g->req_op.kind, "mem") && g->req_op.val < 0x4000)) {
+            int keep = g_read_after(g, c->name);
+            if (!keep) {
+                char pat_cmp[24], pat_rl[16], pat_r[16];
+                int i_, saw_jmp = 0;
+                snprintf(pat_cmp, sizeof pat_cmp, "cmpb rl%d, #", r);
+                snprintf(pat_rl, sizeof pat_rl, "rl%d", r);
+                snprintf(pat_r, sizeof pat_r, ", r%d", r);
+                for (i_ = g->nout - 1; i_ >= 0 && i_ >= g->nout - 16; i_--) {
+                    const char *t_ = lstrip(g->out[i_]);
+                    if (strchr(t_, ':') || starts(t_, "call")) break;
+                    if (starts(t_, pat_cmp)) { keep = 1; break; }
+                    if (starts(t_, "movb [0x") && strstr(t_, pat_rl)) { keep = 1; break; }
+                    if (t_[0] == 'j') { saw_jmp = 1; continue; }
+                    if (!saw_jmp && starts(t_, "mov r") && strstr(t_, pat_r)) { keep = 1; break; }
+                }
+            }
+            if (keep) return 1;
+        }
     }
     if (F.ALUKX && c && size == 2 && r != SCRATCH[0] && alukx_is(g, r, c))
         return 1;

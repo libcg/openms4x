@@ -725,7 +725,6 @@ extern bit b_FDDC_8, b_FDDC_9, b_FDDC_10, b_FDDC_11, b_FDDC_12, b_FDDC_14, b_FDD
     x_E7DC = 0xFF; \
     x_E7DA = 0x55;
 
-#pragma c166cc bytekeep on
 /* mon_l2_sched_round_robin (037 52C3A): function-monitor status latch and 4-slot round-robin scheduler */
 void mon_l2_sched_round_robin(void) /* 430069: 0x5326E */
 {
@@ -817,7 +816,6 @@ void mon_l2_sched_round_robin(void) /* 430069: 0x5326E */
 #undef CLR_MON_BYTES
 
 
-#pragma c166cc bytekeep off
 
 /* Foreground task ring-buffer push helpers (32-entry byte rings; on overflow drop oldest and set overflow bit) */
 

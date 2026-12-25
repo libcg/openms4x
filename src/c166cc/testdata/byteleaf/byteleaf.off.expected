@@ -5,11 +5,11 @@ movb rl6, [0x8000]
 movb rl7, [0x8001]
 movb rl4, [0x8002]
 mov r8, r4
-movb rl4, rl6
-addb rl4, rl7
-mov r5, r8
-addb rl4, rl5
-movb [0x8003], rl4
+movb rl5, rl6
+addb rl5, rl7
+mov r3, r8
+addb rl5, rl3
+movb [0x8003], rl5
 mov r6, [r0+]
 mov r7, [r0+]
 mov r8, [r0+]

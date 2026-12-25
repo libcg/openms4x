@@ -1491,7 +1491,6 @@ extern uint16 f_51184(uint16 a, uint16 b);
 #define ADD_MAF_38F34(a, b) f_51184(a, b)
 #endif
 
-#pragma c166cc bytekeep on
 void lam_postcat_active_fsm(void) /* 430069: 0x38F34 */
 {
     if (!flt_crank_sensor && !flt_crank_cam_sync && !b_FDB2_3 && !flt_tco_plaus && !flt_maf_sensor && !flag_vs_valid &&
@@ -1741,7 +1740,6 @@ void lam_postcat_active_fsm(void) /* 430069: 0x38F34 */
     }
 }
 
-#pragma c166cc bytekeep off
 
 /** mon_l2_fd0a_10_check (037 f37_5283C): monitor-level plausibility of the two pedal-sensor channels (x_E536 / x_E534, 10-bit
    ADC, read as bytes >> 2) against their limits; computes the monitored load chain v_40057..v_40062, v_404FA,

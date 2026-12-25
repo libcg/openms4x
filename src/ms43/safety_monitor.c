@@ -43,7 +43,6 @@ extern uint16 f_616B6(uint16 a);
     } \
 }
 
-#pragma c166cc bytekeep on
 /* Level-2 safety watchdog and SPI monitor question/answer step. */
 void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
 {
@@ -337,7 +336,6 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
 #pragma c166cc noxrnp off
 }
 
-#pragma c166cc bytekeep off
 
 uint8 xor_checksum_8(volatile uint8 *p) /* 430069: 0x611F4; name inferred */
 {

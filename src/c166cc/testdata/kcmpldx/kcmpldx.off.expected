@@ -6,7 +6,7 @@ cmpb rl5, #3
 jmpr cc_NE, _L1
 movb rl3, #8
 orb [0x81AF], rl3
-movb rl4, [0x81AF]
+movb rl2, [0x81AF]
 jmpr cc_NE, _L2
 bset 0xFDCE.5
 jmpr cc_UC, _L3

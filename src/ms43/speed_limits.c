@@ -297,7 +297,6 @@ extern const uint8 c_712FB, c_71307, c_71308, c_712FC, c_71309, c_71300, c_712FD
 #define CHECK_INV(v, inv) if ((uint8)~inv != v) COPY_CHECK_FAIL();
 #define STORE_INV(v, inv, e) { v = e; inv = ~(e); if ((e) != v) COPY_CHECK_FAIL(); }
 #define SET_ERR(code) { v_40030 = code; v_40046 = ~(uint8)(code); }
-#pragma c166cc bytekeep on
 /* Level-2 safety monitor for vehicle speed and inverted mirror checks. */
 void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
 {
@@ -516,7 +515,6 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
 #endif
     x_E006 += x_E006;
 }
-#pragma c166cc bytekeep off
 
 void cru_mon(void) /* 430069: 0x52D08, 430037: 0x526D4; name inferred */
 {

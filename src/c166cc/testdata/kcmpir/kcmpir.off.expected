@@ -1,11 +1,11 @@
 movb rl4, [0x8089]
 cmpb rl4, #3
 jmpr cc_NE, _L1
-movb rl4, [0xFBB1]
-cmpb rl4, [0x0B40]
-jmpr cc_ULE, _L2
-movb rl5, [0xFBB2]
+movb rl5, [0xFBB1]
 cmpb rl5, [0x0B40]
+jmpr cc_ULE, _L2
+movb rl3, [0xFBB2]
+cmpb rl3, [0x0B40]
 jmpr cc_ULE, _L2
 bset 0xFD32.9
 _L2:
