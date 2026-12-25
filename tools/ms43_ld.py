@@ -404,16 +404,8 @@ def build(sc, S, recs, names, ver=430069):
             secs.append({'op': 'org', 'addr': st[1], 'name': 'org 0x%05X' % st[1]})
         elif kind == 'reserve':
             n, size, why = st[1], st[2], st[3]
-            r = recs.get(n)
-            if r is not None and not getattr(r, 'boot', False):
-                if r.size != size or r.legacy != pre.get(n, r.legacy):
-                    errors.append('%s: local object %s (0x%05X, %d bytes) does not fill reserve %s (0x%05X, %d bytes)' % (
-                        where, n, r.legacy, r.size, n, pre.get(n, -1), size))
-                secs.append({'op': 'obj', 'name': n, 'legacy': r.legacy, 'size': r.size, 'kind': 'ds', 'dkind': r.kind, 'cls': 'reserved_local',
-                             'lang': 'ds', 'src': r.file, 'relocs': [], 'reserved': why})
-            else:
-                secs.append({'op': 'obj', 'name': n, 'legacy': pre.get(n, 0), 'size': size, 'kind': 'reserved', 'cls': 'reserved',
-                             'lang': '', 'src': 'link/boot.ld', 'reserved': why})
+            secs.append({'op': 'obj', 'name': n, 'legacy': pre.get(n, 0), 'size': size, 'kind': 'reserved', 'cls': 'reserved',
+                         'lang': '', 'src': 'link/boot.ld', 'reserved': why})
         elif kind == 'align':
             secs.append({'op': 'align', 'to': st[1], 'fill': sc.fill})
         elif kind == 'ds':

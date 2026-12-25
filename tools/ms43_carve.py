@@ -275,14 +275,6 @@ def link_tree(root, data):
 
 
 def link_check(root, data):
-    import shutil
-    src = os.path.join(root, 'src', 'ms43', 'data')
-    for d, _, fs in os.walk(src):                 # local files the carve does not cover (the per-ECU boot_ecu.ds)
-        for f in fs:
-            rel = os.path.relpath(os.path.join(d, f), src)
-            if not os.path.exists(os.path.join(data, rel)):
-                os.makedirs(os.path.dirname(os.path.join(data, rel)), exist_ok=True)
-                shutil.copy(os.path.join(d, f), os.path.join(data, rel))
     t = link_tree(root, data)
     ok = True
     for v in VERS:

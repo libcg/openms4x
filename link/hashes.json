@@ -1,5 +1,5 @@
 {
-  "note": "Published sha256 of builds of this tree. A hash is not firmware bytes. source_code / source_zerocal are the default build (C and hand-written asm only; c166cc --image and the source-only link are byte-identical). source_boot is the boot sector 0x00000-0x0FFFF of that build (src/ms43/boot linked by link/boot.ld; the per-ECU reserved areas erased). stock_zerocal and stock_exact are the optional local check when src/ms43/data is present (stock_exact also needs a donor calibration). functions is the per-function sha256 of compiled or assembled bytes. Regenerated when the tree changes; do not edit by hand.",
+  "note": "Published sha256 of builds of this tree. A hash is not firmware bytes. source_code / source_zerocal are the default build (C and hand-written asm only; c166cc --image and the source-only link are byte-identical). source_boot is the boot sector 0x00000-0x0FFFF of that build (src/ms43/boot linked by link/boot.ld; the per-ECU reserved areas erased). stock_zerocal is the optional local check when src/ms43/data is present (per-ECU 0x03C40-0x03FD9 erased to 0xFF and calibration 0x70000-0x7EFFF zeroed; contains no per-vehicle bytes). functions is the per-function sha256 of compiled or assembled bytes. Regenerated when the tree changes; do not edit by hand.",
   "430069": {
     "source_code": "eb39d8aafec563e09fca4c774fb6a5bed5e946e17bc224ac522b74ca3128eaa5",
     "source_zerocal": "a94b9b23e98a5605ac44554e1bd11f3ab33d0222c0b98845598ca64e3b08a53d",
@@ -9,8 +9,7 @@
     "ci_source_code": "b55a33a41463ac7212fec57cc7d7f33c8f0aef223d84003cac3e1d05ec8cfb22",
     "ci_source_boot": "0836aa52e1186c04214a796976d8bb38c93ebdf18de80a13fe7005687ae58f56",
     "ci_source_zerocal": "dec12c903af1b7ee25c26fb80f6f830b9988f2fe2c1836971082cd3c4e2bd1d6",
-    "stock_exact": "a728f30aec2582863e273404d175f7bd7570101307ad8cddd31a0747b6b83fbf",
-    "stock_zerocal": "285292054962b98d0680c9a5e9c9d81d559ee1b3953fd11a7227a5c23343b92a",
+    "stock_zerocal": "7eeb206d36af4df3f39e01787996f9bb4bca23dfe2609a693831ab7f475fb495",
     "functions": {
       "f_45C80": {
         "sha256": "ab001cb83c985455864f7d144afbbe04984fa235e3b5d0c28e2b7e5aa49c1bfe",
@@ -8527,8 +8526,7 @@
     "ci_source_code": "10f1ec4a352b865d7909428bbab03c8213df26068a7e4a625b2d44b2e13739e7",
     "ci_source_boot": "f136849eac5108c885824801b90afa248df726ffecbf147290915efb1578b63d",
     "ci_source_zerocal": "641dd14c08ae8fbf3269b5f411ded038e4dab3919071733af327d443b0f8c4d2",
-    "stock_exact": "3368c12eacc7eda6eac1ba50f95721269a7a4280af3c788906d910d6ef850bd2",
-    "stock_zerocal": "8114070ac015e1ff5680af702e4b1ee556252c9d6fb35dcdcfd233ca7d98d8d6",
+    "stock_zerocal": "fc2ad79233819aea99309ec9e6d5d4fac7d9f3bd76ac54e82ff0bfc1ceed7d89",
     "functions": {
       "f_45C80": {
         "sha256": "0603d04e351e747903399dc7cc082d60edc4d4e2409bb92b4595989ed58a45e6",

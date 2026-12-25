@@ -3,11 +3,6 @@
  "sw_version": 430069,
  "status": "verified",
  "image_size": "0x80000",
- "stock_target": {
-  "name": "Siemens_MS43_MS430069_Z3_M54B30_EU4.bin",
-  "sha256": "a728f30aec2582863e273404d175f7bd7570101307ad8cddd31a0747b6b83fbf",
-  "_note": "Optional local exact-image check only; the default build does not read a dump."
- },
  "code_region": {
   "start": "0x00000",
   "end": "0x6FFFF",

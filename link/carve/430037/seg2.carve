@@ -1,5 +1,5 @@
 ; src/data/430037/seg2.ds -- data / asm sources of the MS430037 code area that are not compiled C (generated once by tools/ms43_dataconv.py from the
-; 430037 reference image sha256 3368c12eacc7eda6eac1ba50f95721269a7a4280af3c788906d910d6ef850bd2; regenerated locally from the user's stock image and the zero-byte layout list in link/carve).  See link/README.md.
+; stock MS430037 image; regenerated locally from the user's stock image and the zero-byte layout list in link/carve).  See link/README.md.
 ; Every address value is a symbol reference (@sym+k); nothing here pins a location.  `legacy=` is only the naming key of the stock image.
 O f37_20008 code asm_carved legacy=0x20008
 I*4

@@ -3,11 +3,6 @@
  "sw_version": 430037,
  "status": "verified",
  "image_size": "0x80000",
- "stock_target": {
-  "name": "MS430037.bin",
-  "sha256": "3368c12eacc7eda6eac1ba50f95721269a7a4280af3c788906d910d6ef850bd2",
-  "_note": "Optional local exact-image check only; the default build does not read a dump."
- },
  "code_region": {
   "start": "0x00000",
   "end": "0x6FFFF",

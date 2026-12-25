@@ -18,7 +18,7 @@ Subcommands
 
 Verification is against published hashes, not against a stock image.  The default build does not read roms/ or any
 stock dump.  When src/ms43/data is present the link includes those objects and is checked against stock_zerocal;
-otherwise against source_link and source_link_zerocal (stock_exact is checked on stock ROMs by the extractors).
+otherwise against source_link and source_link_zerocal (extractors also validate stock ROMs against stock_zerocal).
 
 The sources may change while this runs, so every run first copies src/ms43/ and the assembler into
 link/snap/ and works on the copy.  Compiled results are cached in link/cache, keyed by the copy, the c166cc binary,
@@ -830,8 +830,6 @@ def run_link(doc, pack, S, mode='verified', insert=None, quiet=False, no_relocs=
                 cls = ('generated:rom_check_tables' if o.cls == 'generated' else 'boot_asm:' + o.cls)
                 if getattr(o.rec, 'prog', False):         # a table of a program-area C file
                     cls = 'C:' + o.cls
-            if o.e.get('cls') == 'reserved_local':
-                cls = 'reserved:per_ecu_local'
         elif o.kind == 'table':
             buf = bytearray(o.fallback)
             owner = objs[o.e['owner']]

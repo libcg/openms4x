@@ -105,13 +105,13 @@ def validate_stock(ver, path, data):
     if len(data) != 0x80000:
         sys.stderr.write('ERROR: stock image %s has wrong size (%d bytes; expected 524288-byte 512 KB dump)\n' % (path, len(data)))
         return False
-    expected = H.of(int(ver)).get('stock_exact')
+    expected = H.of(int(ver)).get('stock_zerocal')
     if not expected:
-        sys.stderr.write('ERROR: missing stock_exact hash for SW_VERSION %s in link/hashes.json\n' % ver)
+        sys.stderr.write('ERROR: missing stock_zerocal hash for SW_VERSION %s in link/hashes.json\n' % ver)
         return False
-    got = H.sha256(data)
+    got = H.stock_zerocal(data, ver)
     if got != expected:
-        sys.stderr.write('ERROR: stock image %s sha256 %s does not match published stock_exact for SW_VERSION %s (%s)\n' % (
+        sys.stderr.write('ERROR: stock image %s zerocal sha256 %s does not match published stock_zerocal for SW_VERSION %s (%s)\n' % (
             path, got, ver, expected))
         return False
     return True
@@ -124,7 +124,7 @@ def is_up_to_date(manifest, req_vers, overrides):
         p = find_stock(v, overrides.get(v))
         if p:
             deps.append(p)
-            rom_shas[v] = H.sha256(open(p, 'rb').read())
+            rom_shas[v] = H.stock_zerocal(open(p, 'rb').read(), v)
         elif v in req_vers:
             return False
     newest_dep = max(os.path.getmtime(p) for p in deps)
@@ -187,7 +187,7 @@ def main():
             '/* Auto-generated locally by tools/ms43_extract_tables.py from stock .bin. Do not commit. */',
         ]
         for v in sorted(imgs):
-            lines.append('/* stock_sha256 %s %s */' % (v, H.sha256(imgs[v][1])))
+            lines.append('/* stock_sha256 %s %s */' % (v, H.stock_zerocal(imgs[v][1], v)))
             lines.append('#define MS43_GEN_HAS_%s 1' % v)
         lines.append('')
         first = True
