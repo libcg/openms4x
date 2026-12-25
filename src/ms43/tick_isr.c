@@ -9,9 +9,7 @@
 
 extern volatile uint16 x_E640, x_E642;
 
-#pragma c166cc isr nobank
 /* T3INT overflow handler: increment 16-bit high-word counter x_E640. */
-void isr_t3_ovf_tick(void) /* 430069: 0x5FFE2 */ { x_E640++; }
+_interrupt(0x23) void isr_t3_ovf_tick(void) /* 430069: 0x5FFE2 */ { x_E640++; }
 /* T8INT overflow handler: increment 16-bit high-word counter x_E642. */
-void isr_t8_ovf_tick(void) /* 430069: 0x5FFE8 */ { x_E642++; }
-#pragma c166cc isr off
+_interrupt(0x3E) void isr_t8_ovf_tick(void) /* 430069: 0x5FFE8 */ { x_E642++; }

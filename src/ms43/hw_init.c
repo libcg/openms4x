@@ -2101,16 +2101,15 @@ extern volatile uint16 CC16IC_F160;
 extern volatile bit PWMCON0_FF30_14, P6_FFCC_5;
 extern bit b_FD82_12, b_FDF2_15;
 
-#pragma c166cc isr nobank
 /* isr_ssc_tx_disable - SSCTINT: clears the request and enable flags of SSCTIC (the interrupt switches itself off). */
-void isr_ssc_tx_disable(void) /* 430069: 0x6B526; name inferred */
+_interrupt(0x2D) void isr_ssc_tx_disable(void) /* 430069: 0x6B526; name inferred */
 {
     _bfld(SSCTIC_FF72, 0x00C0, 0);
 }
 
 /* isr_cc16_trigger_xp0 - CC16INT: disables CC16IC, sets the mode of CC16 to 0 (compare off; the timer select bit stays), sets
  * b_FDE8_14 (job 1 of XP0INT, f_6B076) and requests XP0INT with its enable set. */
-void isr_cc16_trigger_xp0(void) /* 430069: 0x6BB16; name inferred */
+_interrupt(0x30) void isr_cc16_trigger_xp0(void) /* 430069: 0x6BB16; name inferred */
 {
     _bfld(CC16IC_F160, 0x0080, 0);
     _bfld(CCM4_FF22, 0x0007, 0);
@@ -2120,7 +2119,7 @@ void isr_cc16_trigger_xp0(void) /* 430069: 0x6BB16; name inferred */
 
 /* isr_pwm_ch2 - PWMINT: on the channel 2 request (PIR2) toggles b_FD82_12; when it becomes set, b_FDF2_15 takes
  * b_FDEE_15 in and b_FDEE_15 = b_FDF0_15. P6.5 = !b_FD82_11, and the request flag is cleared. */
-void isr_pwm_ch2(void) /* 430069: 0x6BB2A; name inferred */
+_interrupt(0x3F) void isr_pwm_ch2(void) /* 430069: 0x6BB2A; name inferred */
 {
     if (PWMCON0_FF30_14) {
         b_FD82_12 ^= 1;
@@ -2132,7 +2131,6 @@ void isr_pwm_ch2(void) /* 430069: 0x6BB2A; name inferred */
         PWMCON0_FF30_14 = 0;
     }
 }
-#pragma c166cc isr off
 
 
 

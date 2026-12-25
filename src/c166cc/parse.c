@@ -441,7 +441,8 @@ static int is_storage(void) {
                            !strcmp(L.text, "register"));
 }
 static int is_funcspec(void) {
-    return is(T_IDENT) && (!strcmp(L.text, "inline") || !strcmp(L.text, "_near") || !strcmp(L.text, "_far"));
+    return is(T_IDENT) && (!strcmp(L.text, "inline") || !strcmp(L.text, "_near") || !strcmp(L.text, "_far") ||
+                           !strcmp(L.text, "_interrupt") || !strcmp(L.text, "_using"));
 }
 static int is_typespec_word(void) {
     return is(T_IDENT) && (is_type_word(L.text) || is_typedef_name(L.text));
@@ -511,8 +512,29 @@ static void parse_spec(Spec *sp) {
             continue;
         }
         if (is_funcspec()) {
-            push_str(&sp->funcspec, &sp->nf, L.text);
-            next_tok();
+            if (!strcmp(L.text, "_interrupt")) {
+                next_tok();
+                if (is('(')) {
+                    next_tok();
+                    if (!is(')')) next_tok();
+                    expect(')', "')'");
+                }
+                push_str(&sp->funcspec, &sp->nf, "_interrupt");
+            } else if (!strcmp(L.text, "_using")) {
+                unsigned long bank;
+                char buf[32];
+                next_tok();
+                expect('(', "'('");
+                if (!is(T_NUM)) die("expected register bank address in _using(...)");
+                bank = strtoul(L.text, NULL, 0);
+                next_tok();
+                expect(')', "')'");
+                snprintf(buf, sizeof buf, "_using:%04lX", bank & 0xFFFFUL);
+                push_str(&sp->funcspec, &sp->nf, buf);
+            } else {
+                push_str(&sp->funcspec, &sp->nf, L.text);
+                next_tok();
+            }
             saw = 1;
             continue;
         }

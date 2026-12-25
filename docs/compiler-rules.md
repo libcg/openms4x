@@ -677,7 +677,7 @@ A code address outside the unit stays numeric under `#if SW_VERSION`, with a com
 
 ## R15 Interrupt functions
 
-- R15.1 `C166CC_ISRFRAME` — ISRFRAME (design from 430069; 7 boot ISRs 08020/08040/08074/080C8/080D4/080DE/080E8 end in BFLDH PSW + RETI): `#pragma c166cc isr <bank>|nobank|off`.
+- R15.1 `C166CC_ISRFRAME` — ISRFRAME (design from 430069; 7 boot ISRs 08020/08040/08074/080C8/080D4/080DE/080E8 end in BFLDH PSW + RETI): `_interrupt(vec)` / `_using(bank)`.
 - R15.2 ISRPSW — near (boot-sector) ISRs restore the interrupt level in PSW on exit (`bfldh PSW, #0xF0, #0xF0` before `reti`); far (program-area) ISRs return with a bare `reti`.
 
 ## Other generator fixes
@@ -905,7 +905,6 @@ These are in `flags.h` and are on by default unless marked **off**. They have no
 
 - `#pragma c166cc dpp <n> <page>` sets the module's DPP page for near addresses from that point on (the boot module uses DPP0=0, DPP2=2).
 - `#pragma c166cc swtab <addr>...` names the jump-table bases of the next function; `swtab off` clears the list. Option pragmas apply to every later function in the file.
-- `#pragma c166cc isr <bank>|nobank|off` — ISR prologue/epilogue (R15.1).
 - `#pragma c166cc rthelper <addr>` (`C166CC_RTHELPER`) — the function at `<addr>` (named `n_`/`f_` by its address) is a run-time helper outside the C convention (the boot sector's read_far_long, 0x03046): a call passes its one 4-byte argument in R5:R4, takes its 4-byte result from R11:R10, and reloads DPP0 with the unit's DPP0 page after the call.
 - `#pragma c166cc run <addr>|off` — code that is copied to RAM and run there (RUNADDR). The functions after one `run` pragma form one RAM image: the first runs at `addr` and each later one at `addr` plus its load-address distance from the first (they are laid out in file order).
 - Initialised data (CDATA). A file-scope definition with an initialiser and an address comment (`const T name[N] = { /* 430069: 0x... */`; the comment may open the initialiser list) is a data object.

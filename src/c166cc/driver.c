@@ -381,7 +381,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
                         map_del(&opts, "swtab");
                     else {
                         Opt *o = cc_alloc(sizeof *o);
-                        if (strcmp(w[1], "swtab") == 0 || strcmp(w[1], "isr") == 0 || strcmp(w[1], "icall") == 0 ||
+                        if (strcmp(w[1], "swtab") == 0 || strcmp(w[1], "icall") == 0 ||
                             strcmp(w[1], "run") == 0 || strcmp(w[1], "rthelper") == 0) {
                             static int run_seq;
                             o->is_str = 1;
@@ -455,10 +455,9 @@ FileResult cc_compile_file(const char *path, const char *only) {
             }
         }
         for (i = 0; i < np; i++) {
-            Opt *o = map_get(&pend[i].opts, "isr");
-            if (o && o->is_str && o->s && strcmp(o->s, "off") != 0 &&
-                pend[i].fd->decl && pend[i].fd->decl->name)
-                set_add(&isr_calls, pend[i].fd->decl->name);
+            Node *d = pend[i].fd->decl;
+            if (d && d->name && has_spec(d->funcspec, d->nfuncspec, "_interrupt"))
+                set_add(&isr_calls, d->name);
         }
         fr.fn = calloc((size_t)(np ? np : 1), sizeof(FnResult));
         if (!fr.fn) cc_raise("out of memory");

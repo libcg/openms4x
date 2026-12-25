@@ -9,13 +9,11 @@
 
 extern volatile bit b_FFCC_7;   /* P6.7 input pin */
 
-#pragma c166cc isr nobank
 /* CC22INT handler: latch port flag b_FFCC_7 into b_FD80_8. */
-void isr_cc22_port_latch(void) /* 430069: 0x5FFEE */
+_interrupt(0x36) void isr_cc22_port_latch(void) /* 430069: 0x5FFEE */
 {
     if (b_FFCC_7) {
         b_FD80_8 = 1;
         b_FFCC_7 = 0;
     }
 }
-#pragma c166cc isr off

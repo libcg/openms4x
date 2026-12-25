@@ -17,6 +17,7 @@ decl=collections.defaultdict(list)
 for f in files:
     s=strip(open(f).read())
     s=re.sub(r'^\s*#.*$','',s,flags=re.M)
+    s=re.sub(r'\b(?:_interrupt|_using)\s*\([^)]*\)',' ',s)
     # top-level only: remove brace bodies
     out=[];d=0
     for ch in s:

@@ -33,14 +33,12 @@ extern volatile uint8 S0RBUF_FEB2;
 
 extern uint16 boot_block_sum(uint8 *p, sint16 n);
 
-#pragma c166cc isr FC40
-void boot_cc13_isr(void) /* 430069: 0x08040; name inferred */
+_interrupt(0x1D) _using(0xFC40) void boot_cc13_isr(void) /* 430069: 0x08040; name inferred */
 {
     ((void (*)(void))i_F802)();
 }
 
-#pragma c166cc isr FC20
-void boot_asc0_rx_isr(void) /* 430069: 0x08074 */
+_interrupt(0x2B) _using(0xFC20) void boot_asc0_rx_isr(void) /* 430069: 0x08074 */
 {
     uint16 i;
     i = i_FCA0;
@@ -56,7 +54,6 @@ void boot_asc0_rx_isr(void) /* 430069: 0x08074 */
 }
 
 /* boot_poll_irqs: polls the receive and CC13 interrupt requests and runs their handlers directly */
-#pragma c166cc isr off
 uint16 boot_poll_irqs(void) /* 430069: 0x08180 */
 {
     uint16 r;

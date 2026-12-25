@@ -2285,9 +2285,16 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
         g->fn_far = strcmp(map_get(&g_fndist, g->fname), "far") == 0;
     g_out_raw(g, cc_strf("; %s", g->fname));
     {
-        OptVal isr = opt_get(g, "isr");
-        if (F.ISRFRAME && isr.present && isr.is_str && isr.s && strcmp(isr.s, "off") != 0)
-            g->isr = isr.s;
+        if (F.ISRFRAME && fd->decl) {
+            int k, is_isr = 0;
+            const char *bank = "nobank";
+            for (k = 0; k < fd->decl->nfuncspec; k++) {
+                const char *fs = fd->decl->funcspec[k];
+                if (strcmp(fs, "_interrupt") == 0) is_isr = 1;
+                else if (strncmp(fs, "_using:", 7) == 0) bank = fs + 7;
+            }
+            if (is_isr) g->isr = bank;
+        }
         if (g->isr) {
             char up[32];
             int k;
