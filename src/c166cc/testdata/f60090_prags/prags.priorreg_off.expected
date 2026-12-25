@@ -40,8 +40,8 @@ mov r5, #0x00C8
 mov [0xE652], r5
 jnb 0xFD34.9, _L8
 movb rl4, #7
-movbz r5, [0xFC53]
-movb [r5+#0xFC94], rl4
+movbz r2, [0xFC53]
+movb [r2+#0xFC94], rl4
 _L8:
 _L7:
 mov r5, [0xFDEE]

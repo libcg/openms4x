@@ -461,28 +461,44 @@ FileResult cc_compile_file(const char *path, const char *only) {
         for (i = 0; i < np; i++) {
             Node *fd = pend[i].fd;
             const char *volatile name = fd->decl && fd->decl->name ? fd->decl->name : "";
-            Gen *g;
+            Gen *volatile g = NULL;
             volatile int raised = 0;
             char **volatile lines = NULL;
             int nlines = 0;
+            Map lbr_hit = {0};
+            volatile int pass;
             if (only && strcmp(name, only) != 0) continue;
-            g = g_new(&typedefs, &globals);
-            g->opts = pend[i].opts;
-            copy_set(&g->file_aliased, &file_aliased);
-            copy_set(&g->isr_calls, &isr_calls);
-            {
-                int k;
-                for (k = 0; k < file_aliased.n; k++) {
-                    const char *nm = file_aliased.keys[k];
-                    if (!set_has(&pragma_aliased, nm) && !set_has(&cast_aliased, nm))
-                        set_add(&g->plain_aliased, nm);
+            for (pass = 0; pass < 2; pass++) {
+                g = g_new(&typedefs, &globals);
+                g->opts = pend[i].opts;
+                copy_set(&g->file_aliased, &file_aliased);
+                copy_set(&g->isr_calls, &isr_calls);
+                {
+                    int k;
+                    for (k = 0; k < file_aliased.n; k++) {
+                        const char *nm = file_aliased.keys[k];
+                        if (!set_has(&pragma_aliased, nm) && !set_has(&cast_aliased, nm))
+                            set_add(&g->plain_aliased, nm);
+                    }
+                }
+                if (pass) copy_set(&g->lbr_labs, &lbr_hit);
+                CC_TRY(jf2) {
+                    lines = g_function(g, fd, &nlines);
+                } CC_CATCH(jf2) {
+                    raised = 1;
+                } CC_END;
+                if (raised || pass || !F.LBRCLR || g->if_bit_labs.n == 0) break;
+                {
+                    Map lbr = {0};
+                    int k, org = 0, seg = 0, off16 = 0;
+                    if (name[0]) { cc_func_target(name, &org, &seg, &off16); if (org < 0) org = 0; }
+                    cc_long_bit_labs(lines, nlines, org, &lbr);
+                    for (k = 0; k < lbr.n; k++)
+                        if (set_has(&g->if_bit_labs, lbr.keys[k]))
+                            set_add(&lbr_hit, lbr.keys[k]);
+                    if (lbr_hit.n == 0) break;
                 }
             }
-            CC_TRY(jf2) {
-                lines = g_function(g, fd, &nlines);
-            } CC_CATCH(jf2) {
-                raised = 1;
-            } CC_END;
             fr.fn[fr.n].name = cc_strdup(name);
             fr.fn[fr.n].run = -1;
             {

@@ -867,6 +867,28 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
     return OUT.s;
 }
 
+void cc_long_bit_labs(char **lines, int n, int org, Map *out) {
+    int n1 = n, n2 = 0, n3 = 0, i;
+    char **a = cc_peephole(lines, &n1);
+    char **b = cc_merge_extr(a, n1, &n2);
+    char **c = cc_relax(b, n2, org, &n3);
+    for (i = 0; i + 1 < n3; i++) {
+        char t[256], nxt[64];
+        strip_copy(c[i], t, sizeof t);
+        strip_copy(c[i + 1], nxt, sizeof nxt);
+        if (!strncmp(t, "jmpa cc_UC, ", 12) && nxt[0] == '_' && nxt[1] == 'R' &&
+            isdigit((unsigned char)nxt[2]) && nxt[strlen(nxt) - 1] == ':') {
+            set_add(out, t + 12);
+        }
+    }
+    for (i = 0; i < n1; i++) free(a[i]);
+    free(a);
+    for (i = 0; i < n2; i++) free(b[i]);
+    free(b);
+    for (i = 0; i < n3; i++) free(c[i]);
+    free(c);
+}
+
 static char **prep_keep;
 static int prep_n;
 

@@ -296,7 +296,6 @@ diff	testdata/f60090_prags	testdata/f60090_prags/prags.hugefpc_off.expected	err,
 diff	testdata/f60090_prags	testdata/f60090_prags/prags.farextp_off.expected	err,merge,env=C166CC_FAREXTP=0
 diff	testdata/f60090_prags	testdata/f60090_prags/prags.priorreg_off.expected	err,merge,env=C166CC_PRIORREG=0
 diff	testdata/f60090_prags	testdata/f60090_prags/prags.noepi_off.expected	err,merge,env=C166CC_NOEPI=0
-diff	testdata/f60090_prags	testdata/f60090_prags/prags.lbrclr_off.expected	err,merge,env=C166CC_LBRCLR=0
 diff	testdata/f609d2_prags	testdata/f609d2_prags/prags.expected	err,merge
 diff	testdata/f609d2_prags	testdata/f609d2_prags/prags.noxrnp_off.expected	err,merge,env=C166CC_NOXRNP=0
 diff	testdata/f609d2_prags	testdata/f609d2_prags/prags.novolb_off.expected	err,merge,env=C166CC_NOVOLB=0

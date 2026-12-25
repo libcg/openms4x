@@ -23,7 +23,6 @@ void f_10000(void)
         x_E652--;
         if (x_E652 == 0) {
             x_E652 = 0x00C8;
-#pragma c166cc lbrclr
             if (b_FD34_9)
                 i_FC94[i_FC53] = 7;
         }

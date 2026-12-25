@@ -601,7 +601,17 @@ static void s_if(Gen *g, Node *s) {
         return;
     }
     g_cond(g, s->cond, lf, 0, NULL);
-    if (g->lbrclr && F.LBRCLR) { g->lbrclr = 0; cache_clear(g); }
+    /* LBRCLR: inside a loop, a bit-branch that relaxes to a long-branch trampoline
+     * (inverted bit-branch + jmpa + fall-through label) clears the register cache */
+    if (F.LBRCLR && g->loopdepth > 0 && g->nout > 0) {
+        const char *last_ = g->out[g->nout - 1];
+        while (*last_ == ' ' || *last_ == '\t') last_++;
+        if (!strncmp(last_, "jb ", 3) || !strncmp(last_, "jnb ", 4)) {
+            set_add(&g->if_bit_labs, lf);
+            if (set_has(&g->lbr_labs, lf))
+                cache_clear(g);
+        }
+    }
     /* IFRELOAD: after a compound && if whose last term compares two plain variables with <, >, <= or >=,
      * and either the right operand is volatile or the body is a nested if, the left operand is forgotten */
     if (F.IFRELOAD && nk(s->cond, NK_BinaryOp) && s->cond->op && !strcmp(s->cond->op, "&&")) {
@@ -1162,8 +1172,6 @@ void g_stmt(Gen *g, Node *s) {
                 w[nw++] = tok;
             }
         }
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lbrclr"))
-            g->lbrclr = F.LBRCLR && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noxrnp"))
             g->noxrnp = F.NOXRNP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "cmpwreg"))

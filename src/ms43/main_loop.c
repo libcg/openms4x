@@ -178,7 +178,6 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
             x_E652--;
             if (x_E652 == 0) {
                 x_E652 = 0x00C8;
-#pragma c166cc lbrclr
                 if (b_FD34_9) {
                     ENQ_LO(7);
                     ENQ_LO(8);

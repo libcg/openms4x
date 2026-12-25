@@ -277,6 +277,7 @@ struct Gen {
     Map vars, uses, id_count, stackvars, opts;
     Map params, const_ptrs, zo_vars, zo_bvars, addr_taken;
     Map file_aliased, plain_aliased, isr_calls;
+    Map if_bit_labs, lbr_labs;
     Map frame_names;
     int has_frame_names;
     char **out;
@@ -325,7 +326,6 @@ struct Gen {
     int stmt_no;
     int lastv_on[16]; int lastv_addr[16];
     int in_ptrdiff;    /* CACHEPREF: inside ptr-ptr subtraction operand allocation */
-    int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
     int cmpwreg;       /* CMPWREG scoped pragma: load memory word RHS of word compare into a scratch register */
     int stmt_divs[40], nstmt_divs;
@@ -572,6 +572,7 @@ FileResult cc_compile_file(const char *path, const char *only);
 char **cc_peephole(char **lines, int *n);
 char **cc_merge_extr(char **lines, int n, int *nout);
 char **cc_relax(char **lines, int n, int org, int *nout);
+void cc_long_bit_labs(char **lines, int n, int org, Map *out);
 int cc_assemble_lines(char **lines, int n, int org, unsigned char **out, int *len, char *err, size_t errcap);
 /* Jump-table words from '; SWTAB <base> <index> <label>' comments. */
 int cc_swtab_words(char **lines, int n, int org, int *out_addr, unsigned *out_word, int cap);
