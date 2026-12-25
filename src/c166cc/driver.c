@@ -262,7 +262,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
         char *dir, *inc, *cmd, *cpp, *text, *src;
         char root[1024];
         Node *file, *ext;
-        Map typedefs, globals, opts, file_aliased, pragma_aliased, isr_calls, cast_aliased;
+        Map typedefs, globals, opts, file_aliased, bit_aliased, isr_calls, cast_aliased;
         typedef struct { Node *fd; Map opts; } Pend;
         Pend *volatile pend = NULL;
         volatile int np = 0, ncap = 0, i;
@@ -281,7 +281,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
         map_init(&globals);
         map_init(&opts);
         map_init(&file_aliased);
-        map_init(&pragma_aliased);
+        map_init(&bit_aliased);
         map_init(&isr_calls);
         map_init(&cast_aliased);
         sym_load_dir(dir);
@@ -351,14 +351,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
             } else if (nk(ext, NK_Pragma)) {
                 char *w[16];
                 int nw = split_words(ext->pragma ? ext->pragma : "", w, 16);
-                if (nw >= 3 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "aliased") == 0) {
-                    int k;
-                    for (k = 2; k < nw; k++) {
-                        set_add(&file_aliased, w[k]);
-                        set_add(&pragma_aliased, w[k]);
-                    }
-
-                } else if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0) {
+                if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0) {
                     char *ep = NULL;
                     long idx = strtol(w[2], &ep, 10);
                     if (!w[2][0] || *ep || idx < 0 || idx > 3)
@@ -411,6 +404,19 @@ FileResult cc_compile_file(const char *path, const char *only) {
                 Node *n = u.p[k];
                 if (n->expr && is_unop(n->expr, "&") && nk(n->expr->expr, NK_ID))
                     set_add(&cast_aliased, n->expr->expr->name);
+            }
+            for (k = 0; k < globals.n; k++) {
+                Var *v = globals.vals[k];
+                int m;
+                if (!v || v->has_bit || v->has_page || !v->has_addr) continue;
+                for (m = 0; m < globals.n; m++) {
+                    Var *bv = globals.vals[m];
+                    if (bv && bv->has_bit && bv->has_addr && bv->addr == v->addr) {
+                        set_add(&file_aliased, v->name);
+                        set_add(&bit_aliased, v->name);
+                        break;
+                    }
+                }
             }
         }
         {
@@ -480,7 +486,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
                     int k;
                     for (k = 0; k < file_aliased.n; k++) {
                         const char *nm = file_aliased.keys[k];
-                        if (!set_has(&pragma_aliased, nm) && !set_has(&cast_aliased, nm))
+                        if (!set_has(&bit_aliased, nm) && !set_has(&cast_aliased, nm))
                             set_add(&g->plain_aliased, nm);
                     }
                 }

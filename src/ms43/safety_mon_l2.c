@@ -31,7 +31,6 @@ extern uint8 f_51A16(uint8 a, uint8 b);
 extern bit f_11F94(uint8 *p, uint16 pad, uint8 inc, uint8 lim);
 extern void dec_u8_sat(uint8 *p, uint16 pad);
 
-#pragma c166cc aliased i_FD88
 /* Level-2 safety monitor torque/load plausibility check. */
 void mon_l2_torque_check(void) /* 430069: 0x11A1A */
 {
