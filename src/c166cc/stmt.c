@@ -1145,10 +1145,6 @@ void g_stmt(Gen *g, Node *s) {
         break;
     case NK_Empty: break;
     case NK_Pragma: {
-        /* LONGBR (support): '#pragma c166cc longbr' or '#pragma c166cc longbr ULE' marks the next
-           matching conditional jmpr so peep keeps it as jmpa (one-site stock quirk at the short/long
-           limit). Optional cc name (ULE, UGT, ...) or its inverse is matched; bare longbr marks the
-           next non-UC jmpr. */
         char *w[8];
         int nw, i;
         char buf[64], *text = s->pragma ? s->pragma : "";
@@ -1172,10 +1168,6 @@ void g_stmt(Gen *g, Node *s) {
             g->noxrnp = F.NOXRNP && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "cmpwreg"))
             g->cmpwreg = F.CMPWREG && !(nw >= 3 && !strcmp(w[2], "off"));
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "longbr")) {
-            if (nw >= 3) g_out_raw(g, cc_strf("; RELAX longbr %s", w[2]));
-            else g_out_raw(g, "; RELAX longbr");
-        }
         break;
     }
     case NK_Assignment:

@@ -72,7 +72,6 @@ diff	testdata/stcmpb	testdata/stcmpb/stcmpb.expected	err,drop
 diff	testdata/stcmpb	testdata/stcmpb/stcmpb.off.expected	err,drop,env=C166CC_STCMPB=0
 diff	testdata/tnestw	testdata/tnestw/tnestw.expected	err,drop
 diff	testdata/tnestw	testdata/tnestw/tnestw.off.expected	err,drop,env=C166CC_TNESTW=0
-diff	testdata/longbr	testdata/longbr/longbr.expected	err,drop
 diff	testdata/swsrc_exact	testdata/swsrc_exact/swsrc_exact.expected	err,drop
 diff	testdata/lcmpcall	testdata/lcmpcall/lcmpcall.expected	bar,drop
 diff	testdata/poplate	testdata/poplate/poplate.expected	bar,drop
@@ -266,7 +265,6 @@ diff	testdata/idxcopy	testdata/idxcopy/idxcopy.off.expected	err,merge,env=C166CC
 diff	testdata/bytezext	testdata/bytezext/bytezext.expected	err,merge
 diff	testdata/bytezext	testdata/bytezext/bytezext.off.expected	err,merge,env=C166CC_BYTEZEXT=0
 diff	testdata/swloop	testdata/swloop/swloop.expected	err,merge
-diff	testdata/longbruc	testdata/longbruc/longbruc.expected	err,merge
 diff	testdata/callstkeep	testdata/callstkeep/callstkeep.expected	err,merge
 diff	testdata/callstkeep	testdata/callstkeep/callstkeep.off.expected	err,merge,env=C166CC_CALLSTKEEP=0
 diff	testdata/bcmpiram	testdata/bcmpiram/bcmpiram.expected	err,merge

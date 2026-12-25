@@ -2012,8 +2012,6 @@ void lam_dn_o2_diag_bank(struct bank_b *p) /* 430069: 0x395A4; name inferred */
 		goto tail;
 	}
 	if (p->m_40D27 < c_70DBC) {
-		/* LONGBR: stock keeps jmpa cc_ULE at 0x3975C (e=248=lim); estimator would make jmpr. */
-#pragma c166cc longbr ULE
 	if (p->m_40DCA.w < c_70818 && (p->m_40C70 & 0x0100) && B395_ST5 && p->m_40DB5 == 0 && !B395_INH
 		    && x_E33A > c_7077E B395_FBD5) {
 			if (p->m_40CD4 >= c_70920) {
@@ -2038,7 +2036,6 @@ void lam_dn_o2_diag_bank(struct bank_b *p) /* 430069: 0x395A4; name inferred */
 		} else
 			B395_STEP(6);
 		B395_CLR;
-#pragma c166cc longbr off
 		} else if (p->m_40D27 > c_70D9F && p->m_40D27 < B395_HI) {
 		B395_DEC(p);
 #if SW_VERSION == 430069

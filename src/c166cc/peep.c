@@ -582,7 +582,7 @@ static void lay_add(Lay *Y, const char *name, size_t nlen, int pc) {
     Y->nl++;
 }
 
-static void layout_lines(char **lines, int n, int org, Lay *Y) {
+static void layout_lines(char **lines, int n, int org, Lay *Y, int relax_est) {
     int pc = org, ext_n = 0, i;
     Y->addrs = calloc((size_t)n + 1, sizeof(int));
     if (!Y->addrs) cc_raise("out of memory");
@@ -610,6 +610,7 @@ static void layout_lines(char **lines, int n, int org, Lay *Y) {
         }
         if (!body[0]) continue;
         pc += insn_len(body, pc, ext_n > 0);
+        if (relax_est && !strncmp(body, "extr ", 5)) pc += 2;
         while (body[mi] && !isspace((unsigned char)body[mi]) && mi + 1 < (int)sizeof mn) {
             mn[mi] = (char)tolower((unsigned char)body[mi]);
             mi++;
@@ -716,13 +717,22 @@ static int lab_is_next(char **lines, int n, int i, const char *lab) {
     return 0;
 }
 
+static int lab_before(char **lines, int i, const char *lab) {
+    int j;
+    size_t ln = strlen(lab);
+    for (j = i - 1; j >= 0; j--) {
+        const char *s = lines[j];
+        while (*s == ' ' || *s == '\t') s++;
+        if (!strncmp(s, lab, ln) && s[ln] == ':') return 1;
+    }
+    return 0;
+}
+
 char **cc_relax(char **lines, int n, int org, int *nout) {
     Lines LONG, OUT;
     int i, nb = 0, uclim = F.UCLIM;
-    typedef struct { int i, li, force; char kind[8], op[64], lab[64]; } Br;
+    typedef struct { int i, li; char kind[8], op[64], lab[64]; } Br;
     Br brs[4096];
-    char longbr_cc[16];
-    int longbr_pending = 0;
     Lay Y;
     int *dppw, nd = 0;
     lines_init(&LONG);
@@ -730,25 +740,6 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
     for (i = 0; i < n; i++) {
         char t[512], kind[8], op[64], lab[64];
         strip_copy(lines[i], t, sizeof t);
-        if (!strncmp(t, "; RELAX longbr", 14)) {
-            const char *rest = t + 14;
-            while (*rest == ' ' || *rest == '	') rest++;
-            if (!strcmp(rest, "off")) {
-                longbr_pending = 0;
-                longbr_cc[0] = 0;
-            } else {
-                longbr_cc[0] = 0;
-                if (*rest) {
-                    int k;
-                    for (k = 0; rest[k] && rest[k] != ' ' && rest[k] != '	' && k < 15; k++)
-                        longbr_cc[k] = rest[k];
-                    longbr_cc[k] = 0;
-                }
-                longbr_pending = 1;
-            }
-            lines_add(&LONG, sdup(lines[i]));
-            continue;
-        }
         if (parse_br(t, kind, op, lab) && F.RELAXNEAR && !strcmp(kind, "jmpr") && !strcmp(op, "cc_NE") &&
             i + 3 < n && !strncmp(skip_ws(lines[i + 1]), "cmp ", 4) && lab_within(lines, n, i, lab, 2) &&
             !strncmp(skip_ws(lines[i + 3]), "jmp", 3)) {
@@ -763,46 +754,15 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
             if (nb >= 4096) cc_raise("too many branches to relax");
             brs[nb].i = i;
             brs[nb].li = LONG.n;
-            brs[nb].force = 0;
             snprintf(brs[nb].kind, sizeof brs[nb].kind, "%s", kind);
             snprintf(brs[nb].op, sizeof brs[nb].op, "%s", op);
             snprintf(brs[nb].lab, sizeof brs[nb].lab, "%s", lab);
-            /* LONGBR UC: '#pragma c166cc longbr UC' also marks cc_UC jumps (a bare longbr still skips them) */
-            if (longbr_pending && !strcmp(kind, "jmpr") && (strcmp(op, "cc_UC") || strstr(longbr_cc, "UC"))) {
-                int match = 1;
-                if (longbr_cc[0]) {
-                    char want[32], inv[32];
-                    snprintf(want, sizeof want, "cc_%s", longbr_cc);
-                    /* inverse of ULE is UGT and vice versa (and the other signed/unsigned pairs) */
-                    if (!strcmp(longbr_cc, "ULE")) strcpy(inv, "cc_UGT");
-                    else if (!strcmp(longbr_cc, "UGT")) strcpy(inv, "cc_ULE");
-                    else if (!strcmp(longbr_cc, "UGE")) strcpy(inv, "cc_ULT");
-                    else if (!strcmp(longbr_cc, "ULT")) strcpy(inv, "cc_UGE");
-                    else if (!strcmp(longbr_cc, "EQ")) strcpy(inv, "cc_NE");
-                    else if (!strcmp(longbr_cc, "NE")) strcpy(inv, "cc_EQ");
-                    else if (!strcmp(longbr_cc, "SLE")) strcpy(inv, "cc_SGT");
-                    else if (!strcmp(longbr_cc, "SGT")) strcpy(inv, "cc_SLE");
-                    else if (!strcmp(longbr_cc, "SGE")) strcpy(inv, "cc_SLT");
-                    else if (!strcmp(longbr_cc, "SLT")) strcpy(inv, "cc_SGE");
-                    else inv[0] = 0;
-                    match = !strcmp(op, want) || (inv[0] && !strcmp(op, inv));
-                    /* LONGBR list: 'longbr EQ,UC' names several conditions */
-                    if (!match && strchr(longbr_cc, ',')) {
-                        char lst[48], want2[16];
-                        snprintf(lst, sizeof lst, ",%.40s,", longbr_cc);
-                        snprintf(want2, sizeof want2, ",%.8s,", op + 3);
-                        match = strstr(lst, want2) != NULL;
-                        if (!match && inv[0]) {
-                            snprintf(want2, sizeof want2, ",%.8s,", inv + 3);
-                            match = strstr(lst, want2) != NULL;
-                        }
-                    }
-                }
-                if (match) brs[nb].force = 1;   /* stay pending until longbr off */
-            }
             if (!strcmp(kind, "jmpr")) {
                 char buf[160];
-                snprintf(buf, sizeof buf, "    jmpa %s, %s", op, lab);
+                if (lab_before(lines, i, lab))
+                    snprintf(buf, sizeof buf, "    jmpr %s, %s", op, lab);
+                else
+                    snprintf(buf, sizeof buf, "    jmpa %s, %s", op, lab);
                 lines_add(&LONG, sdup(buf));
             } else {
                 char buf[160], sk[32];
@@ -823,7 +783,7 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
             lines_add(&LONG, sdup(lines[i]));
         }
     }
-    layout_lines(LONG.s, LONG.n, org, &Y);
+    layout_lines(LONG.s, LONG.n, org, &Y, 1);
     dppw = calloc((size_t)LONG.n + 1, sizeof(int));
     if (!dppw) cc_raise("out of memory");
     if (F.DPPLONG) {
@@ -868,7 +828,7 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
         if (!strcmp(brs[i].kind, "jmpr")) { ss = 2; ls = 4; }
         else { ss = 4; ls = 8; }
         e = tpc > a ? tpc - (a + ls) : (a + ss) - tpc;
-        lim = !strcmp(brs[i].kind, "jmpr") ? 248 : 240;
+        lim = !strcmp(brs[i].kind, "jmpr") ? (tpc > a ? 246 : 248) : 240;
         if (uclim && !strcmp(brs[i].kind, "jmpr") && !strcmp(brs[i].op, "cc_UC") && tpc > a)
             lim = F.UCLIM2 ? 246 : 242;
         /* BITLIM2: a forward JB/JNB keeps its short form up to E = 242 */
@@ -879,7 +839,6 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
             lim = 250;
         for (w = 0; w < nd; w++)
             if (dppw[w] >= (a < tpc ? a : tpc) && dppw[w] < (a > tpc ? a : tpc)) e = lim + 1;
-        if (brs[i].force) e = lim + 1;   /* LONGBR: '#pragma c166cc longbr' keeps this branch long */
         if (e > lim) {
             int at = brs[i].i;
             if (!strcmp(brs[i].kind, "jmpr")) {
@@ -914,7 +873,7 @@ static int prep_n;
 int cc_swtab_words(char **lines, int n, int org, int *out_addr, unsigned *out_word, int cap) {
     Lay Y;
     int i, k = 0;
-    layout_lines(lines, n, org, &Y);
+    layout_lines(lines, n, org, &Y, 0);
     for (i = 0; i < n; i++) {
         unsigned toff = 0, idx = 0;
         char lab[128];
@@ -940,7 +899,7 @@ char **cc_prepared_lines(int *n) {
 int cc_layout_labels(char **lines, int n, int org, char ***names, int **pcs, int *nout) {
     Lay Y;
     int i;
-    layout_lines(lines, n, org, &Y);
+    layout_lines(lines, n, org, &Y, 0);
     *nout = Y.nl;
     *names = Y.nl ? calloc((size_t)Y.nl, sizeof(char *)) : NULL;
     *pcs = Y.nl ? calloc((size_t)Y.nl, sizeof(int)) : NULL;

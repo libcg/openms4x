@@ -493,9 +493,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             vanos_bank_a_state = 0;
             vanos_cam_ctrl_en = 0;
             RESET_BANKS
-        #pragma c166cc longbr UGE,ULT
         } else if (tab_dcurve_b_u8(NT_f32C92_DCURVE, v_4007F) < v_4042F) {
-        #pragma c166cc longbr off
             vanos_bank_a_state = 1;
             v_40970 = c_70B09;
             i_FDA2 = 0;
@@ -812,9 +810,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                             v_414FF = c_70A93 >> 1;
                         } else if (v_414FF == 0) {
                             fmon_fault_type = 8;
-                            #pragma c166cc longbr EQ,UC
                             FLT_A(FLT_069, (const uint8 *)FD_f32C92_069, b_FDBA_5, v_41520, VSEL(~0x0020, ~0x0002))
-                            #pragma c166cc longbr off
                         }
                     } else {
                         b_FD38_13 = 1;
@@ -888,9 +884,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                             v_41523 = c_70A93 >> 1;
                         } else if (v_41523 == 0) {
                             fmon_fault_type = 8;
-                            #pragma c166cc longbr EQ,UC
                             FLT_A(FLT_072, (const uint8 *)FD_f32C92_072, b_FDBA_8, v_41544, VSEL(~0x0100, ~0x0010))
-                            #pragma c166cc longbr off
                         }
                     } else {
                         b_FD38_12 = 1;
