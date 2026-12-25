@@ -35,14 +35,12 @@ extern uint16 boot_block_sum(uint8 *p, sint16 n);
 
 #pragma c166cc isr FC40
 #pragma c166cc isrdpp on
-#pragma c166cc isrmd on
 void boot_cc13_isr(void) /* 430069: 0x08040; name inferred */
 {
     ((void (*)(void))i_F802)();
 }
 
 #pragma c166cc isr FC20
-#pragma c166cc isrmd off
 void boot_asc0_rx_isr(void) /* 430069: 0x08074 */
 {
     uint16 i;

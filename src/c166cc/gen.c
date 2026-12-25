@@ -1604,9 +1604,9 @@ static void epilogue(Gen *g) {
         g_emitf(g, "add r0, #%d", 2 * words);
     }
     if (g->isr) {
-        if (opt_true(g, "isrmd")) { g_emit(g, "pop MDH"); g_emit(g, "pop MDL"); }
+        if (g->isr_md) { g_emit(g, "pop MDH"); g_emit(g, "pop MDL"); }
         if (opt_true(g, "isrdpp")) { g_emit(g, "pop DPP2"); g_emit(g, "pop DPP0"); }
-        if (opt_true(g, "isrmd")) g_emit(g, "pop MDC");
+        if (g->isr_md) g_emit(g, "pop MDC");
         if (strcmp(g->isr, "nobank") != 0) g_emit(g, "pop CP");
         /* Boot-sector (near) ISRs restore the PSW interrupt level before RETI;
          * program-area (far) ISRs return with a bare RETI. */
@@ -2297,12 +2297,39 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 g_emitf(g, "mov [0x%s], r0", up);
                 g_emitf(g, "scxt CP, #0x%s", up);
             }
-            if (opt_true(g, "isrmd")) g_emit(g, "scxt MDC, #0x0000");
+            {
+                NVec ops;
+                int oi;
+                g->isr_md = g->has_calls;
+                if (!g->isr_md) {
+                    nvec_init(&ops);
+                    finder_collect(fd->body, NK_BinaryOp, &ops);
+                    for (oi = 0; oi < ops.n; oi++) {
+                        const char *op = ops.p[oi]->op;
+                        if (op && (!strcmp(op, "*") || !strcmp(op, "/") || !strcmp(op, "%"))) {
+                            g->isr_md = 1;
+                            break;
+                        }
+                    }
+                    if (!g->isr_md) {
+                        nvec_init(&ops);
+                        finder_collect(fd->body, NK_Assignment, &ops);
+                        for (oi = 0; oi < ops.n; oi++) {
+                            const char *op = ops.p[oi]->op;
+                            if (op && (!strcmp(op, "*=") || !strcmp(op, "/=") || !strcmp(op, "%="))) {
+                                g->isr_md = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if (g->isr_md) g_emit(g, "scxt MDC, #0x0000");
             if (opt_true(g, "isrdpp")) {
                 g_emit(g, "push DPP0"); g_emit(g, "mov DPP0, #0x0000");
                 g_emit(g, "push DPP2"); g_emit(g, "mov DPP2, #0x0002");
             }
-            if (opt_true(g, "isrmd")) { g_emit(g, "push MDL"); g_emit(g, "push MDH"); }
+            if (g->isr_md) { g_emit(g, "push MDL"); g_emit(g, "push MDH"); }
         }
     }
     {

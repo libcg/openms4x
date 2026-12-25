@@ -305,6 +305,7 @@ struct Gen {
     int nscr;
     int fn_far;
     const char *isr;
+    int isr_md;
     int boot_save;
     int fsize;
     char *endlab;
