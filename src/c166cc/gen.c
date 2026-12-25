@@ -1605,7 +1605,7 @@ static void epilogue(Gen *g) {
     }
     if (g->isr) {
         if (g->isr_md) { g_emit(g, "pop MDH"); g_emit(g, "pop MDL"); }
-        if (opt_true(g, "isrdpp")) { g_emit(g, "pop DPP2"); g_emit(g, "pop DPP0"); }
+        if (strcmp(g->isr, "nobank") != 0) { g_emit(g, "pop DPP2"); g_emit(g, "pop DPP0"); }
         if (g->isr_md) g_emit(g, "pop MDC");
         if (strcmp(g->isr, "nobank") != 0) g_emit(g, "pop CP");
         /* Boot-sector (near) ISRs restore the PSW interrupt level before RETI;
@@ -2325,9 +2325,9 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 }
             }
             if (g->isr_md) g_emit(g, "scxt MDC, #0x0000");
-            if (opt_true(g, "isrdpp")) {
-                g_emit(g, "push DPP0"); g_emit(g, "mov DPP0, #0x0000");
-                g_emit(g, "push DPP2"); g_emit(g, "mov DPP2, #0x0002");
+            if (strcmp(g->isr, "nobank") != 0) {
+                g_emit(g, "push DPP0"); g_emitf(g, "mov DPP0, #0x%04X", DPP[0] & 0xFFFF);
+                g_emit(g, "push DPP2"); g_emitf(g, "mov DPP2, #0x%04X", DPP[2] & 0xFFFF);
             }
             if (g->isr_md) { g_emit(g, "push MDL"); g_emit(g, "push MDH"); }
         }
