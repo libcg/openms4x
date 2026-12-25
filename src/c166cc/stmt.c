@@ -744,23 +744,6 @@ static const char *lab_for_val(SwCase *cs, int n, int val, const char *dl) {
     return lab;
 }
 
-static int swtab_at(const char *s, int k, int *out) {
-    int i = 0;
-    const char *p = s ? s : "";
-    while (*p) {
-        char *end;
-        while (*p == ',') p++;
-        if (!*p) break;
-        if (i == k) {
-            *out = (int)strtol(p, &end, 16);
-            return end != p;
-        }
-        while (*p && *p != ',') p++;
-        i++;
-    }
-    return 0;
-}
-
 /* LSWITCH: a switch on a 32-bit selector.  The selector is loaded into a register pair; each case tests the high
  * word, then the low word (`cmp hi, #h; jmpr cc_NE, next; cmp lo, #l; jmpr cc_EQ, case; next:`), the high test of
  * the first case reusing the flags of the high word's load when it compares with 0; the cases are tested in source
@@ -899,13 +882,9 @@ static void s_switch(Gen *g, Node *s) {
         }
         span = hi - lo + 1;
         if (span <= 2 * nc) {
-            OptVal ov = opt_get(g, "swtab");
-            int toff = 0, v;
+            int tid = g->swtab_n++, v;
+            char *tsym = cc_strf("swtab_%s_%d", g->fname ? g->fname : "fn", tid);
             char *dl;
-            if (!swtab_at(ov.present && ov.is_str ? ov.s : "", g->swtab_n, &toff))
-                cc_raise("switch needs a jump table: give its address with #pragma c166cc swtab <fileoff>");
-            g->swtab_n++;
-            toff = cc_vmap_swtab(toff);
             dl = dflt ? dflt : walias(end);
             if (strcmp(op.kind, "reg") == 0 && r == op.val && reg_has(g, r)) {
                 int t = g_alloc(g, 2, 0, 1);
@@ -926,11 +905,11 @@ static void s_switch(Gen *g, Node *s) {
             g_emitf(g, "jmpr cc_UGT, %s", dl);
             if (sz == 1) g_emitf(g, "movbz r%d, %s", r, cc_rname(r, 1));
             g_emitf(g, "shl r%d, #1", r);
-            g_emitf(g, "add r%d, #0x%04X", r, cc_near_addr(toff + 0x80000) & 0xFFFF);
+            g_emitf(g, "add r%d, #0xFFFF", r);
             g_emitf(g, "mov r%d, [r%d]", r, r);
             g_emitf(g, "jmpi cc_UC, [r%d]", r);
             for (v = lo; v < lo + span; v++)
-                g_out_raw(g, cc_strf("; SWTAB %05X %d %s", toff, v - lo, lab_for_val(cs, nc, v, dl)));
+                g_out_raw(g, cc_strf("; SWTAB %s %d %s", tsym, v - lo, lab_for_val(cs, nc, v, dl)));
             g_clobber(g, r);
             nc = 0;
         }

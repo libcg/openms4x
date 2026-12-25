@@ -10,7 +10,6 @@ extern uint8 i_F906;
 extern uint8 x_u8_E378;
 extern volatile uint32 x_u32_E378;
 
-#pragma c166cc swtab 6C250
 /* Build OBD-II Mode 09 Calibration ID (CALID) response from fc_0021C. */
 void obd_mode9_calid_reply(void) /* 430069: 0x1614C */
 {
@@ -135,4 +134,3 @@ void obd_mode9_calid_reply(void) /* 430069: 0x1614C */
 
     obd_tx_len = 11;
 }
-#pragma c166cc swtab off

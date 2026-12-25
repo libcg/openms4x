@@ -3,7 +3,6 @@
 #include "generated/tables_c_data.h"
 
 /* Segment 5 (physical 0xD0000-0xDFFFF) is not in the default DPP set; DPP3 is unused by the program tables. */
-#pragma c166cc dpp 3 0x34
 /* Zero sentinel word at the start of segment 5 (0x50000), where the program ROM-check range 4 and the
    code monitor range 0 start */
 const uint16 seg5_start_zero[1] = {   /* 430069: 0x50000 */
@@ -14,7 +13,6 @@ const uint16 seg5_start_zero[1] = {   /* 430069: 0x50000 */
 const uint16 mon0_end_zero[1] = {   /* 430069: 0x53BF8 */
 	0x0000
 };
-#pragma c166cc dpp 3 0x03
 
 
 typedef void (*tab_fn)(void);

@@ -94,7 +94,6 @@ extern bit b_FD1E_15, b_FD20_3, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b
         fmon_fault_type = 0;
 
 inline bit or2(bit a, bit b) { return a || b; }
-#pragma c166cc swtab 6C584
 /* volatile (file-local): the stores to the transmit bytes x_EFD6/x_EFD7 end rl4's use, so the following loads and
    constants take rl4 as stock does (x_EFD6 = 0x88 then v_40105/v_40106 loaded into rl4; x_EFD7 = ... then
    v_40106 = 2/3 via rl4). Without volatile those use rl5/rl3 (both versions differ from stock). */

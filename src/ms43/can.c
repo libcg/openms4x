@@ -119,7 +119,6 @@ void can_pend_mask_dispatch(void) /* 430069: 0x46D88 */
         v_41AEC &= ~(0x8000u >> _prior(v_41AEC));
 }
 
-#pragma c166cc swtab 6E232
 void can_cyl_data_select(void) /* 430069: 0x5E836 */
 {
     switch (cyl_idx_cur) {
@@ -132,7 +131,6 @@ void can_cyl_data_select(void) /* 430069: 0x5E836 */
     }
 }
 
-#pragma c166cc swtab off
 /* Dispatch internal CAN/communication service commands by opcode *p. */
 void can_comm_cmd_dispatch(uint8 *p) /* 430069: 0x61B86 */
 {

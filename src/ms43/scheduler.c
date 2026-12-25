@@ -31,7 +31,6 @@ extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
 extern sint16 mulfrac_s16(sint16 a, uint16 b);
 
-#pragma c166cc swtab 6CEE2
 void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
 {
     switch (v_4042D) {
@@ -391,7 +390,6 @@ extern const uint8 c_712F2, c_712E1, c_712EB;
 /* mon_l2_rpm_plaus_check (037 f37_51EDC): Level-2 engine speed monitor comparing v_4007F against
    937500 / x_E59C (saturated to u8 in v_40006), debouncing into b_FD08_6 / b_FDFC_7
    and updating the complement-checked pair mon_l2_rpm_cmp / v_40007. Program-flow x_E004: +13, >> 2. */
-#pragma c166cc nofark2 on
 /* Level-2 safety monitor: engine speed plausibility check (updates x_E004). */
 void mon_l2_rpm_plaus_check(void) /* 430069: 0x51F4C */
 {
@@ -455,7 +453,6 @@ void mon_l2_rpm_plaus_check(void) /* 430069: 0x51F4C */
     }
     x_E004 = x_E004 >> 2;
 }
-#pragma c166cc nofark2 off
 
 void mon_l2_fd08_78_init(void) /* 430069: 0x5206E */
 {
@@ -681,7 +678,6 @@ void mon_l2_v40079_zero_cb(void) /* 430069: 0x53554 */
         COPY_CHECK_FAIL();
 }
 
-#pragma c166cc swtab off
 
 extern const uint8 c_6D08E[];
 extern void fmon_report(uint8 *a, const uint8 *b);
@@ -1615,7 +1611,6 @@ void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
    to 5 through the two traps 0x68 / 0x69.  The 430037 twin differs only in bit addresses. */
 extern uint16 x_E572, x_E570, x_E64C;
 extern void f_49BEE(void), diag_timers_floor_if_ok(void), cb_i_fbd5_thresh_check_b(void), sys_state_crank_entry(void), sched_chain_5f3d2_5f3bc(void), hw_ign_dwell_schedule(void), hw_t3_timer_init(void), adc_pec7_scan_init(void), sys_state_vb_gate_check(void), sched_chain_5f3d2_5fdde(void), sys_state_afterrun_seed(void), sys_state_main_relay_on(void), sys_state_crank_warmup(void), cb_i_fbd5_thresh_check_full(void), sys_state_run_step(void), sys_state_hw_reinit(void), sys_state_crank_reinit(void), sys_state_start_defaults(void), sys_state_afterrun_clear(void), sys_state_afterrun_enter(void), cb_i_fbd5_thresh_check_a(void), sys_state_afterrun_exit(void), hw_shutdown_outputs_seq(void);
-#pragma c166cc swtab 6E4F2
 void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */
 {
 	vb_adc_raw = x_E572 >> 2;
@@ -1807,7 +1802,6 @@ void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */
 	}
 	b_FD84_4 = 0;
 }
-#pragma c166cc swtab off
 
 
 /* sched_task_air_load (037 f37_2DCB6, same task-table slot): runs opstate_amb_press_corr .. ee_load_tco_term_calc (fmon_load_cond_fsm_diag only while cfg_trans_auto is clear);

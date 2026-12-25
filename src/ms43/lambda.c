@@ -988,7 +988,6 @@ extern uint16 v_40508, v_40530;
 
 #define F1E3B0_NMASK(n) ((uint16)~(1u << ((n) & 0x0F)))
 
-#pragma c166cc swtab 6C58E
 /* Catalyst efficiency monitor state machine. */
 void lam_cat_monitor_fsm(void) /* 430069: 0x1E3B0 */
 {
@@ -1167,7 +1166,6 @@ void lam_cat_monitor_fsm(void) /* 430069: 0x1E3B0 */
         }
     }
 }
-#pragma c166cc swtab off
 
 /* lam_cat_monitor_step (037 f37_1E5B4): rear O2 / catalyst monitor enable & readiness conditions on current bank (v_40C68). */
 extern void vanos_vls_diag_dispatch(void);
@@ -2789,7 +2787,6 @@ extern const uint8 c_6CF38[], c_6CF44[], c_6D02C[], c_6D034[];
 	b_FD4C_12 = 0; b_FD4C_8 = 0; b_FD4C_10 = 0; b_FD9A_9 = 0; b_FD4E_7 = 0; b_FD4E_9 = 0; }
 #define F44_SEG(dst, frac, m0, m1) { a = tab_map_u8(m0); dst = ((sint16)(tab_map_u8(m1) - a) * frac + (a << 8)) >> 4; }
 
-#pragma c166cc swtab 6D06A,6D074
 void lam_bank_ramp_update(void) /* 430069: 0x44BA6; 430037: 0x492F0; name inferred */
 {
 	uint16 a;
@@ -2905,4 +2902,3 @@ void lam_bank_ramp_update(void) /* 430069: 0x44BA6; 430037: 0x492F0; name inferr
 		}
 	}
 }
-#pragma c166cc swtab off

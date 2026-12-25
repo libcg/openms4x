@@ -202,7 +202,6 @@ bit obd_mask_has_multi_bits(uint16 x) /* 430069: 0x142F4 */
 }
 
 /* obd_service_dispatch: OBD-II (SAE J1979) mode dispatcher on v_40094 (reply header x_E600..x_E603), see obd.h */
-#pragma c166cc swtab 6C1B2,6C1C4,6C1E6,6C1F8
 void obd_service_dispatch(void) /* 430069: 0x14324 */
 {
     struct rq *p;
@@ -421,7 +420,6 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
     x_E602 = OBD_ECU_ADDR;
 }
 
-#pragma c166cc swtab off
 
 /* obd_frame_rx_dispatch (037 f37_1403E): OBD-II request frame header check (0x68 0x6A 0xF1) and dispatch */
 extern uint8 i_FBF4, x_E611;
@@ -755,7 +753,6 @@ extern const uint8 c_70C97;
 		obd_tx_more = 1; \
 		v_40096++
 
-#pragma c166cc swtab 6C224
 void obd_m06_tid02_reply(void) /* 430069: 0x159D8; name inferred */
 {
 	if (obd_tx_more == 0)
@@ -861,7 +858,6 @@ void obd_m06_tid02_reply(void) /* 430069: 0x159D8; name inferred */
 	}
 	obd_tx_len = 11;
 }
-#pragma c166cc swtab off
 
 /* Mode 09 two-frame reply, second variant (frame ids 0x85, 0x86) */
 void obd_m06_tid03_reply(void) /* 430069: 0x15E2C; name inferred */
@@ -894,7 +890,6 @@ void obd_m06_tid03_reply(void) /* 430069: 0x15E2C; name inferred */
 }
 
 /* Mode 09 (OBD) frame builder, ten frames (ids 0x87, 0x88, 0x09, 0x92, 0x13, 0x14, 0x95, 0x96, 0x17, 0x98) */
-#pragma c166cc swtab 6C23C
 void obd_m06_tid05_reply(void) /* 430069: 0x15EC0; name inferred */
 {
 	if (obd_tx_more == 0)
@@ -947,7 +942,6 @@ void obd_m06_tid05_reply(void) /* 430069: 0x15EC0; name inferred */
 	}
 	obd_tx_len = 11;
 }
-#pragma c166cc swtab off
 
 /* obd_m09_inf_supp: Mode 09 "supported InfoTypes" reply; the support bitmask differs by version */
 void obd_m09_inf_supp(void) /* 430069: 0x1610E; name inferred */
@@ -1037,7 +1031,6 @@ extern uint8 *i_F912;
 extern void obd_frame_rx_dispatch(void);
 extern void f_11992(void);
 
-#pragma c166cc swtab 6C15A
 /* iso9141_tx_fsm (037 f37_115DA): ISO-9141 / KWP slow-init and OBD reply byte TX state machine. */
 void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
 {
@@ -1121,7 +1114,6 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
         break;
     }
 }
-#pragma c166cc swtab off
 
 void task_queue_hi_push_iso(void) /* 430069: 0x11864; name inferred */
 {

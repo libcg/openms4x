@@ -172,24 +172,30 @@ static int swtab_near(unsigned toff) {
      farptr_page?  immediate equal to the EXTP page of such a far object (candidate)
    C166CC_ANN=0 switches them off. <base> is the object's address in this SW_VERSION; the linker accepts a candidate only when the value matches it. */
 static void unit_anns(char **lines, int nlines) {
-    char buf[512], last[16] = "";
+    char buf[512], last[64] = "";
     int i, k;
     if (!F.ANNOT) return;
     for (i = 0; i < nlines; i++) {
         unsigned toff = 0, idx = 0;
-        char lab[128], tag[16];
+        char tsym[64], lab[128], ann_name[80];
         int near, j;
         if (strncmp(lines[i], "; SWTAB ", 8) != 0) continue;
-        if (sscanf(lines[i], "; SWTAB %x %u %127s", &toff, &idx, lab) != 3) continue;
-        snprintf(tag, sizeof tag, "%05X", toff);
-        if (strcmp(tag, last) == 0) continue;
-        snprintf(last, sizeof last, "%s", tag);
-        near = swtab_near(toff);
-        if (near < 0) continue;
+        if (sscanf(lines[i], "; SWTAB %63s %u %127s", tsym, &idx, lab) != 3) continue;
+        if (strcmp(tsym, last) == 0) continue;
+        snprintf(last, sizeof last, "%s", tsym);
+        if (strncmp(tsym, "swtab_", 6) == 0) {
+            near = 0xFFFF;
+            snprintf(ann_name, sizeof ann_name, "%s", tsym);
+        } else {
+            if (sscanf(tsym, "%x", &toff) != 1) continue;
+            near = swtab_near(toff);
+            if (near < 0) continue;
+            snprintf(ann_name, sizeof ann_name, "swtab_%05X", toff);
+        }
         for (j = i - 1; j >= 0; j--) {
             const char *t = trim_line(lines[j], buf, sizeof buf);
             if (imm_operand(t, 1) == near) {
-                fprintf(stdout, "ANN %d imm_near %X swtab_%05X 0 -\n", j, near, toff);
+                fprintf(stdout, "ANN %d imm_near %X %s 0 -\n", j, near, ann_name);
                 break;
             }
         }
@@ -231,7 +237,7 @@ static void unit_ok(int off, const unsigned char *code, int len, char **lines, i
     int *lpcs = NULL;
     int addrs[1024];
     unsigned words[1024];
-    unsigned toff[256];
+    char tsym[256][64];
     unsigned idx[256];
     char lab[256][128];
     volatile int raised = 0;
@@ -257,7 +263,7 @@ static void unit_ok(int off, const unsigned char *code, int len, char **lines, i
         if (!raised) {
             for (i = 0; i < nlines && nt < 256; i++) {
                 if (strncmp(lines[i], "; SWTAB ", 8) != 0) continue;
-                if (sscanf(lines[i], "; SWTAB %x %u %127s", &toff[nt], &idx[nt], lab[nt]) == 3)
+                if (sscanf(lines[i], "; SWTAB %63s %u %127s", tsym[nt], &idx[nt], lab[nt]) == 3)
                     nt++;
             }
         }
@@ -266,7 +272,7 @@ static void unit_ok(int off, const unsigned char *code, int len, char **lines, i
             cc_layout_labels(lines, nlines, org, &lnames, &lpcs, &nl);
             for (i = 0; i < nlines && nt < 256; i++)
                 if (strncmp(lines[i], "; SWTAB ", 8) == 0 &&
-                    sscanf(lines[i], "; SWTAB %x %u %127s", &toff[nt], &idx[nt], lab[nt]) == 3)
+                    sscanf(lines[i], "; SWTAB %63s %u %127s", tsym[nt], &idx[nt], lab[nt]) == 3)
                     nt++;
             if (nt) nw = cc_swtab_words(lines, nlines, org, addrs, words, 1024);
         } CC_CATCH(jf) {
@@ -288,7 +294,7 @@ static void unit_ok(int off, const unsigned char *code, int len, char **lines, i
     for (i = 0; i < nl; i++) fprintf(stdout, "LAB %s %X\n", lnames[i], lpcs[i]);
     fprintf(stdout, "ntabs %d\n", nt);
     for (k = 0; k < nt; k++)
-        fprintf(stdout, "TAB %X %u %s %X\n", toff[k], idx[k], lab[k], k < nw ? words[k] : 0);
+        fprintf(stdout, "TAB %s %u %s %X\n", tsym[k], idx[k], lab[k], k < nw ? words[k] : 0);
     if (!asm_lines) unit_anns(lines, nlines);
     else if (F.ANNOT)                         /* label-valued immediates of hand-written assembly (cc_asm_symbols) */
         for (i = 0; i < nlines; i++) {
@@ -357,6 +363,7 @@ static void place_code(const char *shown, int off, unsigned char *code, int len)
     for (k = 0; k < nw; k++) {
         unsigned char b[2];
         char nm[128];
+        if (addrs[k] < 0) continue;
         b[0] = (unsigned char)(words[k] & 0xFF);
         b[1] = (unsigned char)((words[k] >> 8) & 0xFF);
         snprintf(nm, sizeof nm, "%s swtab", shown);
@@ -386,6 +393,7 @@ static void asm_tables(const char *shown, int off, char **lines, int n) {
     for (k = 0; k < nw; k++) {
         unsigned char b[2];
         char nm[128];
+        if (addrs[k] < 0) continue;
         b[0] = (unsigned char)(words[k] & 0xFF);
         b[1] = (unsigned char)((words[k] >> 8) & 0xFF);
         snprintf(nm, sizeof nm, "%s swtab", shown);

@@ -434,16 +434,16 @@ char **cc_peephole(char **lines, int *n) {
                 }
             }
             if (F.SWTABTHR && !strncmp(t, "; SWTAB ", 8)) {
-                unsigned toff = 0, idx = 0;
-                char lab[128], k2[8], op2[64], lab2[64], nb[512];
-                if (sscanf(t, "; SWTAB %x %u %127s", &toff, &idx, lab) == 3) {
+                unsigned idx = 0;
+                char tsym[64], lab[128], k2[8], op2[64], lab2[64], nb[512];
+                if (sscanf(t, "; SWTAB %63s %u %127s", tsym, &idx, lab) == 3) {
                     const char *nx = first_insn_after_label(&L, lab);
                     nb[0] = 0;
                     if (nx) strip_copy(nx, nb, sizeof nb);
                     if (parse_br(nb, k2, op2, lab2) && !strcmp(k2, "jmpr") && !strcmp(op2, "cc_UC") &&
                         strcmp(lab2, lab) != 0) {
                         free(L.s[i]);
-                        L.s[i] = sdup(cc_strf("; SWTAB %05X %u %s", toff, idx, lab2));
+                        L.s[i] = sdup(cc_strf("; SWTAB %s %u %s", tsym, idx, lab2));
                         changed = 1;
                         break;
                     }
@@ -898,14 +898,19 @@ int cc_swtab_words(char **lines, int n, int org, int *out_addr, unsigned *out_wo
     layout_lines(lines, n, org, &Y, 0);
     for (i = 0; i < n; i++) {
         unsigned toff = 0, idx = 0;
-        char lab[128];
+        char tsym[64], lab[128];
         int pc = 0;
         if (strncmp(lines[i], "; SWTAB ", 8) != 0) continue;
-        if (sscanf(lines[i], "; SWTAB %x %u %127s", &toff, &idx, lab) != 3)
+        if (sscanf(lines[i], "; SWTAB %63s %u %127s", tsym, &idx, lab) != 3)
             cc_raise("bad jump table comment");
         if (!lab_pc(&Y, lab, &pc)) cc_raise("jump table label %s", lab);
         if (k >= cap) cc_raise("too many jump table words");
-        out_addr[k] = (int)toff + 2 * (int)idx;
+        if (strncmp(tsym, "swtab_", 6) == 0) {
+            out_addr[k] = -1;
+        } else {
+            if (sscanf(tsym, "%x", &toff) != 1) cc_raise("bad jump table address %s", tsym);
+            out_addr[k] = (int)toff + 2 * (int)idx;
+        }
         out_word[k] = (unsigned)((pc + (pc >= 0x10000 ? 0x80000 : 0)) & 0xFFFF);
         k++;
     }

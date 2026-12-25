@@ -335,7 +335,6 @@ void ds2_cmd_store_v40172_3b(void) /* 430069: 0x24D02 */
     ds2_reply_ack();
 }
 
-#pragma c166cc swtab 6C5F4
 void ds2_read_adaptations(void) /* 430069: 0x24D20; name inferred */
 {
     uint8 n;
@@ -520,7 +519,6 @@ void ds2_read_adaptations(void) /* 430069: 0x24D20; name inferred */
     }
 }
 
-#pragma c166cc swtab 6C608
 void ds2_write_adaptations(void) /* 430069: 0x251D0; name inferred */
 {
     uint16 b;
@@ -647,7 +645,6 @@ void ds2_write_adaptations(void) /* 430069: 0x251D0; name inferred */
     }
 }
 
-#pragma c166cc swtab off
 void ds2_cmd_lam_adapt_ctrl(void) /* 430069: 0x2586A */
 {
     switch (ds2_rx_cmd) {
@@ -864,7 +861,6 @@ void ds2_crc_status(void) /* 430069: 0x25BCA; name inferred */
         ds2_reply_busy();
 }
 
-#pragma c166cc swtab 6C61C
 /* far calibration objects read by the 0x03 freeze service */
 void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
 {
@@ -1451,7 +1447,6 @@ void ds2_read_memory(void) /* 430069: 0x26A38 */
     }
 }
 
-#pragma c166cc swtab off
 void ds2_write_memory(void) /* 430069: 0x26B64 */
 {
     uint8 *p;

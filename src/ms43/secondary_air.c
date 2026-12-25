@@ -55,7 +55,6 @@ extern void sa_signal_minmax_track(void);
 extern uint16 abs_s16_to_u16(sint16 x);
 
 
-#pragma c166cc swtab 6C18E
 /* Secondary-air injection diagnostic flow state machine. */
 void sa_diag_flow_fsm(void) /* 430069: 0x13876 */
 {
@@ -331,7 +330,6 @@ void sa_diag_flow_fsm(void) /* 430069: 0x13876 */
         break;
     }
 }
-#pragma c166cc swtab off
 
 /* Reset secondary-air diagnostic accumulators and flags. */
 void sa_diag_state_reset(void) /* 430069: 0x140B4 */

@@ -88,8 +88,9 @@ def parse_units(text):
             f = line.split()
             cur['anns'].append((int(f[1]), _ann_record(f)))
         elif line.startswith('TAB '):
-            toff, idx, lab, word = line[4:].split()
-            cur['tabs'].append((int(toff, 16), int(idx), lab, int(word, 16)))
+            tid, idx, lab, word = line[4:].split()
+            tname = tid if tid.startswith('swtab_') else 'swtab_%05X' % int(tid, 16)
+            cur['tabs'].append((tname, int(idx), lab, int(word, 16)))
     return units
 
 

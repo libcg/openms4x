@@ -329,20 +329,6 @@ void cc_vmap_data(int ph, int bit, int has_bit, const char *name, int *oph, int 
     if (map_has(&data_m, key)) *oph = map_int(&data_m, key, ph);
 }
 
-int cc_vmap_swtab_to(int toff) {
-    char key[16];
-    int near, n;
-    if (!on) return toff;
-    near = cc_near_addr(toff + 0x80000);
-    key_of(near, key, sizeof key);
-    if (!map_has(&imm_m, key))
-        cc_raise("NoCounterpart: jump table %05X has no learned counterpart", toff);
-    n = map_int(&imm_m, key, 0);
-    if (n < 0 || (n >> 14) > 3)
-        cc_raise("NoCounterpart: jump table %05X maps to out-of-range near address 0x%X", toff, n);
-    return ((DPP[n >> 14] << 14) | (n & 0x3FFF)) - 0x80000;
-}
-
 char *cc_vmap_helper(int seg, int off16) {
     int f, ph;
     if (!on) return cc_strf("calls 0x%02X:0x%04X", seg & 0xFF, off16 & 0xFFFF);
@@ -350,3 +336,4 @@ char *cc_vmap_helper(int seg, int off16) {
     ph = f < 0x10000 ? f : f + 0x80000;
     return cc_strf("calls 0x%02X:0x%04X", (ph >> 16) & 0xFF, ph & 0xFFFF);
 }
+

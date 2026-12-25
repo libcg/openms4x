@@ -3,7 +3,6 @@ extern uint16 i_FDAC;
 extern bit b_FDAC_1, b_FDAC_2, b_FDAC_3, b_FDAC_4, b_FDAC_5;
 extern void f_5844A(void);
 
-#pragma c166cc swtab 6D07E
 void f_5D12C(void)
 {
     if (b_FDAC_4) {
@@ -26,4 +25,3 @@ void f_5D12C(void)
     }
     f_5844A();
 }
-#pragma c166cc swtab off

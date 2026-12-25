@@ -28,8 +28,8 @@ A script is plain text, one statement per line, `#` starts a comment.  link/ms43
   FILE.c NAME ...                compiled functions of FILE.c (asm/FILE.s for hand-written assembly), in this order
   FILE.c NAME ... run=ADDR       the same for one RAM image the boot sector copies to ADDR and runs there (a routine
                                  boot_run_blocks loads): its functions are placed here (their load addresses) and
-                                 assembled to run one after the other from ADDR, as compiled (`#pragma c166cc run
-                                 ADDR` before the first; checked); the first NAME is the image's object.  A NAME that
+                                 assembled to run one after the other from ADDR, as compiled (c166cc reads
+                                 the `run=` groups from `link/boot.ld`); the first NAME is the image's object.  A NAME that
                                  is an initialised object of FILE.c (the next one in source order) is placed there as
                                  data and is part of the image (a word object word-aligned, after a fill byte; the image
                                  ends on a word boundary)
@@ -255,17 +255,31 @@ def build(sc, S, recs, names, ver=430069):
             if r.legacy is not None:
                 pc_spans.append((r.legacy, r.legacy + r.size))
     # jump tables placed by `jumptables` lines (compiled switch tables, `.swtab` blocks of hand-written assembly): a local
-    # data object inside one (the carved table at the same place) is superseded by it
+    # data object inside one (the carved table at the same place) is superseded by it.  Compiled switch tables carry
+    # symbolic names and follow the preceding C table (or jump table) directly in link order.
+    jt_cur = None
     for st in sc.order:
-        if st[0] == 'jt':
+        if st[0] == 'ds':
+            r_ = recs.get(st[2])
+            if r_ is not None and getattr(r_, 'prog', False) and r_.legacy is not None:
+                jt_cur = r_.legacy + r_.size
+            else:
+                jt_cur = None
+        elif st[0] == 'jt':
             for n in st[1]:
                 s_ = S.get(sym(n))
                 if s_ is not None and s_.tables:
                     ext = OrderedDict()
-                    for toff, idx, lab in s_.tables:
-                        ext[toff] = max(ext.get(toff, 0), idx + 1)
-                    for toff, k in ext.items():
-                        pc_spans.append((toff, toff + 2 * k))
+                    for tname, idx, lab in s_.tables:
+                        ext[tname] = max(ext.get(tname, 0), idx + 1)
+                    for tname, k in ext.items():
+                        m_ = re.fullmatch(r'swtab_([0-9A-F]{5})', tname) if isinstance(tname, str) else None
+                        toff = int(m_.group(1), 16) if m_ else jt_cur
+                        if toff is not None:
+                            pc_spans.append((toff, toff + 2 * k))
+                            jt_cur = toff + 2 * k
+        else:
+            jt_cur = None
     pc_spans = merge_spans(pc_spans)
     reserved = {st[1] for st in sc.order if st[0] == 'reserve'}
     data = any(not getattr(r, 'boot', False) for r in recs.values())
@@ -298,15 +312,15 @@ def build(sc, S, recs, names, ver=430069):
     # ---- jump tables of each compiled function, in emission order
     def tables_of(s):
         by = OrderedDict()
-        for toff, idx, lab in s.tables:
-            by.setdefault(toff, {})[idx] = lab
+        for tname, idx, lab in s.tables:
+            by.setdefault(tname, {})[idx] = lab
         out = []
-        for toff, d in by.items():
+        for tname, d in by.items():
             n = max(d) + 1
             if len(d) != n:
                 errors.append('jump table of %s has holes' % s.name)
                 continue
-            out.append((toff, [d[i] for i in range(n)]))
+            out.append((tname, [d[i] for i in range(n)]))
         return out
     # ---- pre-layout of the first section (the boot sector): addresses of its objects from the order and their sizes
     pre = {}
@@ -471,8 +485,11 @@ def build(sc, S, recs, names, ver=430069):
                 s = S.get(sym(n))
                 if s is None or not s.tables:
                     errors.append('%s: %s has no jump tables' % (where, n)); continue
-                for toff, labs in tables_of(s):
-                    secs.append({'op': 'obj', 'name': 'swtab_%05X' % toff, 'legacy': toff, 'size': 2 * len(labs), 'kind': 'table',
+                for tname, labs in tables_of(s):
+                    prev_obj = next((x for x in reversed(secs) if x.get('op') == 'obj'), None)
+                    m_ = re.fullmatch(r'swtab_([0-9A-F]{5})', tname) if isinstance(tname, str) else None
+                    toff = (prev_obj['legacy'] + prev_obj['size']) if prev_obj is not None else (int(m_.group(1), 16) if m_ else 0)
+                    secs.append({'op': 'obj', 'name': tname, 'legacy': toff, 'size': 2 * len(labs), 'kind': 'table',
                                  'owner': s.name, 'cls': 'jumptab', 'labels': labs})
     # ---- completeness
     for f, lst in ds_files.items():

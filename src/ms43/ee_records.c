@@ -688,7 +688,6 @@ void ee_store_rec_v406b2(void) /* 430069: 0x1BE20 */
     EE_STORE(EE_REC_V406B2, 8, 3);
 }
 
-#pragma c166cc swtab 6C478
 void ee_load_cat_variant(void) /* 430069: 0x1D968; name inferred */
 {
     uint16 *p;
@@ -1812,7 +1811,6 @@ void ee_store_rec_c6ffb2(void) /* 430069: 0x3DC92 */
     EE_STORE(EE_REC_C6FFB2, 10, 4);
 }
 
-#pragma c166cc swtab off
 void ee_load_sa_diag(void) /* 430069: 0x3EE68; name inferred */
 {
     register uint16 *p = i_F9C0;

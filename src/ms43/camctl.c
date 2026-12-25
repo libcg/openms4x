@@ -61,7 +61,6 @@ extern uint16 f_516E8(uint16 a, uint16 b);
 #define CC_OPPOSED(p) (((p)->m_40962 > 0 && (p)->m_4095E > 0) || ((p)->m_40962 < 0 && (p)->m_4095E < 0))
 #define CC_HOLD     (scratch_bit2 || b_FDAE_6 || (p->m_4095A < 0 && scratch_bit9) || (p->m_4095A >= 0 && !scratch_bit9))
 
-#pragma c166cc swtab 6CA68
 /* Closed-loop VANOS camshaft position controller for intake/exhaust bank. */
 void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint16 *f) /* 430069: 0x34C8C */
 {
@@ -465,4 +464,3 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
     }
     *f = i_FDAE;
 }
-#pragma c166cc swtab off

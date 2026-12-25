@@ -132,7 +132,6 @@ void dmtl_lam_diff_snapshot(void) /* 430069: 0x2005C */
     v_4073E = x_E3C8;
 }
 
-#pragma c166cc swtab 6E218
 void dmtl_main(void) /* 430069: 0x46F40 */
 {
     sint8 s;
@@ -1686,4 +1685,3 @@ void dmtl_pump_flags_reset(void) /* 430069: 0x49578 */
     dmtl_fsm_state = 0;
 }
 
-#pragma c166cc swtab off

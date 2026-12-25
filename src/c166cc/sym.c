@@ -155,9 +155,6 @@ char *cc_helper_calls(int seg, int off16) {
     return cc_vmap_helper(seg, off16);
 }
 
-int cc_vmap_swtab(int toff) {
-    return cc_vmap_swtab_to(toff);
-}
 
 /* ---------- address bindings ---------- */
 

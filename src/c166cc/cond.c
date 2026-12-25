@@ -1649,10 +1649,20 @@ static void huge_cmp(Gen *g, Node *e, const char *lab, int when) {
     }
     {
         LVal x, y, r;
-        NVec calls;
+        NVec calls, unops;
+        int has_call;
         nvec_init(&calls);
         finder_collect(e->right, NK_FuncCall, &calls);
-        if (F.LCMPCALLRF && calls.n && nk(e->left, NK_ID) && g_lookup(g, e->left->name) &&
+        has_call = calls.n > 0;
+        if (!has_call) {
+            int ui;
+            nvec_init(&unops);
+            finder_collect(e->right, NK_UnaryOp, &unops);
+            for (ui = 0; ui < unops.n; ui++) {
+                if (g_is_boot_far_long_deref(g, unops.p[ui])) { has_call = 1; break; }
+            }
+        }
+        if (F.LCMPCALLRF && has_call && nk(e->left, NK_ID) && g_lookup(g, e->left->name) &&
             strcmp(g_lookup(g, e->left->name)->where, "reg") == 0 && g_lookup(g, e->left->name)->ty &&
             g_lookup(g, e->left->name)->ty->size == 4) {
             /* LCMPCALLRF: a call on the right is evaluated first (it clobbers the caller-saved registers), then the left is

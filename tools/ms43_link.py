@@ -227,6 +227,17 @@ def imm_relocs(lines, org, addrs, dpp, lookup, unresolved):
             continue
         for a in an:
             if a[0] == 'imm_near' and a[1] == (v & 0xFFFF):
+                by_name = getattr(lookup, 'by_name', None)
+                if by_name is not None and a[2] in by_name:
+                    f = by_name[a[2]]
+                    pb = default_pbase(f)
+                    ph = f + pb
+                    pg = ph >> 14
+                    w = next((k for k in range(4) if dpp[k] == pg), None)
+                    if w is None:
+                        unresolved.append((i, body, 'jump table %s at %05X outside DPP' % (a[2], f))); continue
+                    out.append(Reloc(off, 'near', a[2], 0, pb, tmpl, xr, w, None))
+                    continue
                 w = v >> 14
                 if w > 3:
                     continue
@@ -413,7 +424,7 @@ class Src:
 
 def compile_sources(snap):
     import pickle
-    h = hashlib.sha256(b'ms43_link-cache-v4' + (b'' if VER == 430069 else b'-%d' % VER))
+    h = hashlib.sha256(b'ms43_link-cache-v5' + (b'' if VER == 430069 else b'-%d' % VER))
     cc_bin = os.path.join(ROOT, 'src', 'c166cc', 'c166cc')          # a rebuilt compiler invalidates the cache
     if os.path.isfile(cc_bin):
         h.update(open(cc_bin, 'rb').read())
@@ -532,6 +543,7 @@ def lookup_factory(doc):
         if i >= 0 and spans[i][0] <= f < spans[i][1]:
             return (spans[i][2], f - spans[i][0])
         return None
+    lookup.by_name = {e['name']: e['legacy'] for e in doc['sections'] if e['op'] == 'obj'}
     return lookup
 
 def apply_relocs(buf, base, relocs, addr_of, dpp, owner, report=None):
@@ -668,7 +680,6 @@ def run_link(doc, pack, S, mode='verified', insert=None, quiet=False, no_relocs=
     _NO_RELOCS[0] = no_relocs
     _NO_IMM[0] = no_imm
     # ---- gate
-    tabs_by_legacy = {o.legacy: o for o in objs.values() if o.kind == 'table'}
     for o in objs.values():
         if o.kind != 'text':
             continue
@@ -677,8 +688,8 @@ def run_link(doc, pack, S, mode='verified', insert=None, quiet=False, no_relocs=
             continue
         ok = len(s.code) == o.size
         if ok and s.tables:
-            for toff, idx, lab in s.tables:
-                t = tabs_by_legacy.get(toff)
+            for tname, idx, lab in s.tables:
+                t = objs.get(tname)
                 if t is None or lab not in s.labels or t.relocs[idx].sym != o.name or t.relocs[idx].addend != s.labels[lab]:
                     ok = False
         if ok:

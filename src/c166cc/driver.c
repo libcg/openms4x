@@ -534,18 +534,9 @@ FileResult cc_compile_file(const char *path, const char *only) {
                         map_put(&opts, "asmpro", o);
                     }
                 } else if (nw >= 3 && strcmp(w[0], "c166cc") == 0) {
-                    if (strcmp(w[1], "swtab") == 0 && strcmp(w[2], "off") == 0)
-                        map_del(&opts, "swtab");
-                    else {
-                        Opt *o = cc_alloc(sizeof *o);
-                        if (strcmp(w[1], "swtab") == 0) {
-                            o->is_str = 1;
-                            o->s = cc_strdup(w[2]);
-                        } else {
-                            o->b = strcmp(w[2], "on") == 0;
-                        }
-                        map_put(&opts, w[1], o);
-                    }
+                    Opt *o = cc_alloc(sizeof *o);
+                    o->b = strcmp(w[2], "on") == 0;
+                    map_put(&opts, w[1], o);
                 }
             }
         }

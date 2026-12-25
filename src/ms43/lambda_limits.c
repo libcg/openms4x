@@ -128,7 +128,6 @@ extern void lsh_pwm_duty_store(uint8 *p), lsh_pwm_slot_start(uint8 *p);
 #endif
 #define ldp_751F6 VSEL(0x001D11F6, 0x001D10BE)
 #define ip_759C6 VSEL(0x001D39C6, 0x001D393B)
-#pragma c166cc swtab 6CC44,6CC52
 void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 {
 	uint8 mask, step, last;
@@ -345,4 +344,3 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 		lam_ch0_diag_state_reset(); lam_ch1_diag_state_reset(); lam_ch2_diag_state_reset(); lam_ch3_diag_state_reset();
 	}
 }
-#pragma c166cc swtab off

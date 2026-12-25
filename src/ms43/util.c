@@ -90,7 +90,6 @@ void pvs_diag_state_init(void) /* 430069: 0x1371A */
 }
 
 #if SW_VERSION == 430069   /* 430069 only: no 430037 code has the '0'..'Z' case bodies */
-#pragma c166cc swtab 6C26A
 /* base36_to_ascii: base-36 digit n (0..35) as its ASCII character '0'..'9', 'A'..'Z'; out of range gives '0' */
 uint8 base36_to_ascii(uint8 n) /* 430069: 0x16A36 */
 {
@@ -136,7 +135,6 @@ uint8 base36_to_ascii(uint8 n) /* 430069: 0x16A36 */
     }
     return c;
 }
-#pragma c166cc swtab off
 #endif
 
 void opst_x_e13c_reset_max(void) /* 430069: 0x16B9C */
@@ -259,7 +257,6 @@ extern void fmon_report(uint8 *a, const uint8 *b);
 extern uint16 tab_dmap_bb_u16_idx(uint16 t, uint16 x, uint16 y);
 #define FDEF_2BE92(n)   (c_6D08E + 22 * (n))
 
-#pragma c166cc swtab 6C8B0
 void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
 {
     uint16 i;   /* the cylinder, then the count of set per-cylinder flags */
@@ -350,7 +347,6 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
     } else
         v_401CF = 0x1E;
 }
-#pragma c166cc swtab off
 
 void ign_trim_state_init(void) /* 430069: 0x2C27C */
 {

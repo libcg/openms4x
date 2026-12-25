@@ -167,7 +167,6 @@ void tps_calc(void) /* 430069: 0x190C6; name inferred */
     b_FD12_10 = 0;
 }
 
-#pragma c166cc swtab 6C436
 void tps_ad_main(void) /* 430069: 0x19A86 */
 {
     uint16 t;
@@ -687,7 +686,6 @@ extern uint8 v_403DC;
 extern const uint16 c_70966, c_70968, c_7074C;
 extern const uint8 c_70D97, c_70D9B;
 
-#pragma c166cc swtab 6CBF4
 void lam_postcat_v403da_fsm(void) /* 430069: 0x38BA6 */
 {
     switch (v_403DA) {
@@ -771,7 +769,6 @@ void lam_postcat_v403da_fsm(void) /* 430069: 0x38BA6 */
         break;
     }
 }
-#pragma c166cc swtab off
 
 void lam_bank_d4c_bit3_latch(void) /* 430069: 0x3C552 */
 {
@@ -837,7 +834,6 @@ extern void thr_adapt_airflow_step(void);
 #define TW(x) ((const uint16 *)(x))
 
 
-#pragma c166cc swtab 6CE80,6CE8E,6CE9A
 void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
 {
 #if SW_VERSION != 430037
@@ -1471,7 +1467,6 @@ void pvs_ratio_mon(void) /* 430069: 0x52088, 430037: 0x52018 */
     x_E005 = x_E005 << 1;
 }
 
-#pragma c166cc swtab off
 
 /* lam_postcat_active_fsm (430069: 0x38F34, 430037: 0x3BB5A): post-cat O2 sensor active check / trim state machine. */
 extern uint16 v_40528, v_4052A, v_4052C, v_4052E, v_40550, v_40552, v_40554, v_40556;
@@ -2130,9 +2125,6 @@ status:
    scales both against the learnt stops v_406A0/v_406A2 into x_u16_E156/x_u16_E158 and the signed x_E160, picks the channel by
    the fault bits flt_tps_ch1_latch/10/13 and b_FD16_6/7 (i_FB49 records the choice), then on alternate calls (b_FD12_14) steps
    the target tps_slew_filt against the i_FB67-selected map pair and produces the limited set point tps_sp_cmd. */
-#if SW_VERSION == 430069
-#pragma c166cc swtab 6C41E,6C42A
-#endif
 extern uint16 x_E14C, x_u16_E156, x_u16_E158;
 extern uint16 x_E15E, x_E162, x_E166, x_E168, x_E16C, x_E170, x_E0E4, x_E0FE;
 extern uint16 v_406A0, v_406A2, v_406A4;
@@ -2396,7 +2388,6 @@ void tps_dual_ch_filter(void) /* 430069: 0x19102; name inferred */
 		b_FD12_14 ^= 1;
 	}
 }
-#pragma c166cc swtab off
 
 /* ---- Throttle dispatch-table callbacks (0x58B00..0x58B1A in 430069) ---- */
 

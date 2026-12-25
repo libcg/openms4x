@@ -1679,7 +1679,6 @@ extern const uint8 c37_70B2B, c37_70B13;
 #define KNK_WIN() (x_E0E4 > x_E29C && x_E0E4 < c_707AA)
 #define KNK_FLAGS i_FC1C
 #endif
-#pragma c166cc swtab 6C6C0
 /* the knock reference tables of one cylinder: axes over v_4007F and x_E33B, the map (offset-binary) and the curve */
 #define KNK_SEL(ax, ay, mp, cv) { tab_axis_x_u8(ax, v_4007F); tab_axis_y_u8(ay, x_E33B); x_E226 = tab_map_u16(mp) + 0x8000; x_E1EC = tab_curve_u16(cv); }
 /* the knock fault report (FLT_085) */
@@ -2158,7 +2157,6 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
         }
     }
 }
-#pragma c166cc swtab off
 
 extern uint8 y_40433;
 

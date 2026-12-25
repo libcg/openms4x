@@ -572,7 +572,6 @@ void crk_sync_check(void) /* 430069: 0x24620; name inferred */
 }
 #endif
 
-#pragma c166cc swtab 6C62C
 uint16 temp_adc_sample(uint8 sel, uint16 v) /* 430069: 0x29320; name inferred */
 {
     switch (sel) {
@@ -835,7 +834,6 @@ void tia_plaus_diag(void) /* 430069: 0x4278A */
 }
 
 /* tco_plaus_diag: monitor with error-path reporting through fmon_report/fmon_report_tstinit */
-#pragma c166cc swtab off
 /* LAMBDA_PLAUS_FAULT: see faults.h */
 void tco_plaus_diag(void) /* 430069: 0x42B2C */
 {
@@ -1269,7 +1267,6 @@ extern const uint16 c_7070E;
 extern const sint16 c_70E78, c_70E7A;
 #define FDEF_5AF3C(n)   (c_6D08E + 22 * (n))   /* fault n's 22-byte definition in c_6D08E */
 extern uint16 i_FDAE;
-#pragma c166cc swtab 6CC00
 /* Run O2-sensor / heater diagnostic monitor across banks. */
 void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
 {
@@ -1404,7 +1401,6 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
         b_FD40_5 = 1;
     }
 }
-#pragma c166cc swtab off
 
 void t_dly_tco_calc(void) /* 430069: 0x5B858; name inferred */
 {
@@ -1580,7 +1576,6 @@ void saf_lookup(void) /* 430069: 0x5E516; name inferred */
     x_E50E = (const far_uint16 *)id_saf_tab__v_saf_1__v_saf_2;
 }
 
-#pragma c166cc swtab 6E23E
 /* Select cylinder bank cyl_idx_cur and copy up to max byte pointers from table p. */
 void sens_cyl_byte_copy_dispatch(uint16 *p, uint16 max) /* 430069: 0x5E9C0 */
 {
@@ -1608,7 +1603,6 @@ void sens_cyl_byte_copy_dispatch(uint16 *p, uint16 max) /* 430069: 0x5E9C0 */
     }
 }
 
-#pragma c166cc swtab off
 
 extern sint8 v_40101;
 /* teg_model_factors_calc (037 0x162C6): under the same condition as teg_model_update, the two factors it multiplies: v_40097 from the

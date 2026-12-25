@@ -22,10 +22,73 @@ def stock_path():
         return os.path.join(ROOT, STOCK_PATHS[VER])
     return v if os.path.isabs(v) else os.path.join(ROOT, v)
 
+def _resolve_swtabs(units):
+    """Resolve symbolic jump-table base immediates (#0xFFFF) using link/ms<VER>.ld so per-function digests
+    and STOCK compares see the linked bytes without c166cc needing hardcoded jump-table addresses."""
+    import struct
+    import ms43_ld as LD, ms43_dslink as DL
+    sys.path.insert(0, os.path.join(ROOT, 'third-party', 'therudywolf-MS4X', 'tools'))
+    import c166
+    DEFAULT_DPP = [0x1C, 0x3B, 0x10, 0x03]
+    sc = LD.parse(os.path.join(ROOT, 'link', 'ms%d.ld' % VER))
+    names = LD.source_names(os.path.join(ROOT, 'src', 'c166cc', 'c166cc'), os.path.join(ROOT, 'src', 'ms43'))
+    brecs, _ = DL.load_boot(ROOT)
+    for n, r in brecs.items():
+        if getattr(r, 'prog', False):
+            a69 = int(n.split('_', 1)[1], 16)
+            r.legacy = a69 if VER == 430069 else LD._v37_data(a69, n, [])
+    by_fn = {u['name']: u for u in units if u['status'] == 'OK'}
+    tab_addr = {}
+    jt_cur = None
+    for st in sc.order:
+        if st[0] == 'ds':
+            r_ = brecs.get(st[2])
+            jt_cur = (r_.legacy + r_.size) if (r_ is not None and getattr(r_, 'prog', False) and r_.legacy is not None) else None
+        elif st[0] == 'jt':
+            for nm in st[1]:
+                u = by_fn.get(names.get(nm, nm))
+                if not u or not u['tabs']:
+                    continue
+                ext = {}
+                order = []
+                for tname, idx, lab, _w in u['tabs']:
+                    if tname not in ext:
+                        order.append(tname)
+                    ext[tname] = max(ext.get(tname, 0), idx + 1)
+                for tname in order:
+                    if jt_cur is not None:
+                        tab_addr[tname] = jt_cur
+                        jt_cur += 2 * ext[tname]
+        else:
+            jt_cur = None
+    for u in units:
+        if u['status'] != 'OK' or not u['code'] or not u['tabs']:
+            continue
+        buf = bytearray(u['code'])
+        org = u['off'] if u.get('run') is None else u['run']
+        pc = org
+        for line in u['lines']:
+            text = str(line).split(';')[0].strip()
+            if not text or text.endswith(':'):
+                continue
+            size = c166.decode(buf, pc - org).size
+            for an in getattr(line, 'ann', ()):
+                if an[0] == 'imm_near' and an[1] == 0xFFFF and an[2] in tab_addr:
+                    f = tab_addr[an[2]]
+                    ph = f + (0x80000 if f >= 0x10000 else 0)
+                    w = DEFAULT_DPP.index(ph >> 14)
+                    near = (w << 14) | (ph & 0x3FFF)
+                    buf[pc - org + size - 2:pc - org + size] = struct.pack('<H', near)
+            pc += size
+        u['code'] = bytes(buf)
+
+
 def run(only=None, img=None, fun=None):
     digest = H.of(VER).get('functions') or {}
     rows = []
-    for u in ccunits.load_units(os.path.join(ROOT, 'src', 'ms43')):
+    units = ccunits.load_units(os.path.join(ROOT, 'src', 'ms43'))
+    _resolve_swtabs(units)
+    for u in units:
         base = os.path.basename(u['file'])
         if u['lang'] == 'asm':
             base = 'asm/' + base

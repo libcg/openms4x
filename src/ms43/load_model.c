@@ -67,7 +67,6 @@ extern uint16 f_5191A(uint16 a, uint16 b);
         f_51900(f_50168(m_hi), x_u8_E31C * v_40403), \
         f_51900(f_50168(m_lo), (0xFF - x_u8_E31C) * v_40403)))
 
-#pragma c166cc swtab 6CCE4
 /* Main engine load and cylinder air-mass model calculation. */
 void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
 {
@@ -215,4 +214,3 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     x_E346 = x_E33A;
     x_E322 = f_51BFE(load_airmass_filt, x_E31E);
 }
-#pragma c166cc swtab off

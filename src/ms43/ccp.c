@@ -35,7 +35,6 @@ extern uint16 ccp_copy_id_segments(uint8 *dst); /* 430069: 0x46DE8 */
 #define RP(i)   v_u8_arr_41B91[i]
 #define MTA0B(i) ((uint8 *)&v_41AE4)[i]
 
-#pragma c166cc swtab 6E166
 /* CAN Calibration Protocol (CCP) command handler and reply builder. */
 void ccp_cmd_dispatch(void) /* 430069: 0x45D28 */
 {
@@ -560,4 +559,3 @@ void ccp_cmd_dispatch(void) /* 430069: 0x45D28 */
         }
     }
 }
-#pragma c166cc swtab off

@@ -849,7 +849,6 @@ extern void ac_delay(void), pvs_grd_min_adapt(void);
 #else
 #define F3D3AA_GATE   1
 #endif
-#pragma c166cc swtab 6CEA6
 void opstate_ac_load_fsm(void) /* 430069: 0x3D3AA; name inferred */
 {
 	b_FD44_10 = 0;
@@ -971,7 +970,6 @@ void opstate_ac_load_fsm(void) /* 430069: 0x3D3AA; name inferred */
 		}
 	}
 }
-#pragma c166cc swtab off
 
 static inline bit any4(bit a, bit b, bit c, bit d) { return a || b || c || d; }
 static inline bit any2(bit a, bit b) { return a || b; }
@@ -992,9 +990,6 @@ extern const uint8 c_70B16, c_70DE1;
 extern sint8 f_5169A(sint8 a, uint8 b);
 extern sint8 f_51BEC(sint8 a, uint8 b);
 
-#if SW_VERSION == 430069
-#pragma c166cc swtab 6C468
-#endif
 void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 {
 	sint16 d;
@@ -1163,9 +1158,6 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 		}
 	}
 }
-#if SW_VERSION == 430069
-#pragma c166cc swtab off
-#endif
 
 void opstate_overrun_exit_a(void) /* 430069: 0x1D872; name inferred */
 {
@@ -1297,7 +1289,6 @@ extern uint8 v_40185, c_70C93, c_70DE3, c_70DE4, c_70C4E, c_70C54, c_70C55, c_70
 extern bit b_FD38_7;
 extern uint8 sub_u8_sat(uint16 a, uint16 b);
 #define F297_SET(v) { b_FDCE_6 = v; if (!b_FD8C_7) b_FDCC_6 = v; }
-#pragma c166cc swtab 6C662
 void opstate_fan_or_aux_req(void) /* 430069: 0x297F6; name inferred */
 {
 	if (c_70C93 > x_E29E) {
@@ -1358,7 +1349,6 @@ void opstate_fan_or_aux_req(void) /* 430069: 0x297F6; name inferred */
 		}
 	}
 }
-#pragma c166cc swtab off
 
 
 /* opstate_rpm_window_fsm (037 f37_2F610): engine-speed window state b_FD9A_15 with the step counters opstate_rpm_win_st / v_403EC. With

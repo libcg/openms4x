@@ -128,7 +128,6 @@ void vlim_brake_switch_read(void) /* 430069: 0x3051E */
     b_FD28_1 = 0;
 }
 
-#pragma c166cc swtab 6CC0A
 /* far calibration objects of n_max_limit (limit of eng_n_max_lim and its ramp rate) */
 void n_max_limit(void) /* 430069: 0x39F78; name inferred */
 {
@@ -689,7 +688,6 @@ void vs_filter(void) /* 430069: 0x59192; name inferred */
         v_400BD--;
 }
 
-#pragma c166cc swtab off
 uint8 cru_main_switch(void) /* 430069: 0x5D106; name inferred */
 {
     if (c_conf_cru_main_swi == 0) {
@@ -769,9 +767,6 @@ extern const uint8 c_70BF8, c_70BFF, c_70C0D, c_70B30;
 extern const uint16 c_706A2, c_707B2, c_707C4, c_707C6, c_70A28;
 extern uint16 abs_s16_to_u16(uint16 a);
 
-#if SW_VERSION == 430069
-#pragma c166cc swtab 6C6F0
-#endif
 /* Compute current gear from engine-to-vehicle speed ratio and max gear limits. */
 void vlim_gear_ratio_calc(void) /* 430069: 0x58BE2 */
 {
@@ -912,9 +907,6 @@ void vlim_gear_ratio_calc(void) /* 430069: 0x58BE2 */
     }
 #endif
 }
-#if SW_VERSION == 430069
-#pragma c166cc swtab off
-#endif
 
 extern uint16 abs_s16_to_u16(sint16 x);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
@@ -1688,7 +1680,6 @@ extern uint8 x_E33B;
 extern uint32 x_u32_E378;
 extern bit b_FDAC_2, b_FDAC_3, b_FDAC_4;
 
-#pragma c166cc swtab 6D07E
 /* Compute filtered vehicle speed and odometer distance from wheel pulses. */
 void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
 {
@@ -1942,4 +1933,3 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
     v_411CA = v_411D0;
 #endif
 }
-#pragma c166cc swtab off

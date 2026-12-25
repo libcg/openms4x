@@ -2001,7 +2001,6 @@ extern volatile uint16 CC0_FE80, CC1_FE82, CC2_FE84, CC3_FE86, CC4_FE88, CC5_FE8
         icw = icv; P2_FFC0_##b = 0; cc = T1_FE52 + t; _bfld(ccm, m, on); \
         if (t < 0x8000 && (uint16)(T1_FE52 - cc) <= 0x7FFF) { _bfld(ccm, m, 0); P2_FFC0_##b = 1; }
 
-#pragma c166cc swtab 6E262
 void hw_ign_capcom_ch_arm(uint8 ch, uint16 t) /* 430069: 0x5F0C8 */
 {
     switch (ch) {
@@ -2014,7 +2013,6 @@ void hw_ign_capcom_ch_arm(uint8 ch, uint16 t) /* 430069: 0x5F0C8 */
     }
 }
 
-#pragma c166cc swtab 6E26E
 void hw_ign_capcom_ch_off(uint8 ch) /* 430069: 0x5F264 */
 {
     switch (ch) {
@@ -2063,7 +2061,6 @@ void hw_ign_capcom_ch_off(uint8 ch) /* 430069: 0x5F264 */
     }
 }
 
-#pragma c166cc swtab off
 
 void hw_ign_dwell_schedule(void) /* 430069: 0x5EED2 */
 {
@@ -2154,7 +2151,6 @@ _interrupt(0x3F) void isr_pwm_ch2(void) /* 430069: 0x6BB2A; name inferred */
 	ic = icv; P2_FFC0_##b = 1; cc = T1_FE52 + t; _bfld(ccm, m, on); \
 	if (t < 0x8000 && (uint16)(T1_FE52 - cc) <= 0x7FFF) { _bfld(ccm, m, 0); P2_FFC0_##b = 0; }
 
-#pragma c166cc swtab 6E24A
 void hw_cc6_11_set_high(uint8 ch, uint16 t) /* 430069: 0x5ECB8; name inferred */
 {
 	switch (ch) {
@@ -2167,7 +2163,6 @@ void hw_cc6_11_set_high(uint8 ch, uint16 t) /* 430069: 0x5ECB8; name inferred */
 	}
 }
 
-#pragma c166cc swtab 6E256
 void hw_cc6_11_set_low(uint8 ch) /* 430069: 0x5EE54; name inferred */
 {
 	switch (ch) {
@@ -2179,7 +2174,6 @@ void hw_cc6_11_set_low(uint8 ch) /* 430069: 0x5EE54; name inferred */
 	case 5: CC_OFF_HI(CC9IC_FF8A, CCM2_FF56, CCM_CH1, 9) break;
 	}
 }
-#pragma c166cc swtab off
 
 void hw_ram_mirror_zero_all(void) /* 430069: 0x5FA34; name inferred */
 {

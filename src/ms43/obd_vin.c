@@ -14,7 +14,6 @@ extern uint8 i_F906;
 extern uint8 x_u8_E378;
 extern uint32 x_u32_E378;
 
-#pragma c166cc swtab 6C260
 /* Decode base-36 VIN from fc_0021C and build OBD-II Mode 09 VIN response. */
 void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
 {
@@ -175,6 +174,5 @@ void obd_mode9_vin_reply(void) /* 430069: 0x1653A */
     }
     obd_tx_len = 11;
 }
-#pragma c166cc swtab off
 
 #endif

@@ -511,6 +511,7 @@ typedef struct LVal {
     int addr;
 } LVal;
 int g_is_long(Gen *g, Node *e);
+int g_is_boot_far_long_deref(Gen *g, Node *e);
 int g_is_address(Gen *g, Node *e);
 LVal g_lalloc(Gen *g, int want);
 void g_lfree(Gen *g, LVal x);
@@ -555,12 +556,10 @@ void cc_opt_add_run(const char *file, const char *spec);
 void cc_opt_load_file_flags(const char *path);
 void cc_func_target(const char *name, int *off, int *seg, int *off16);
 char *cc_helper_calls(int seg, int off16);
-int cc_vmap_swtab(int toff);
 void cc_vmap_load(int ver);
 int cc_vmap_active(void);
 int cc_vmap_code(int off, const char *name);
 void cc_vmap_data(int ph, int bit, int has_bit, const char *name, int *oph, int *obit);
-int cc_vmap_swtab_to(int toff);
 char *cc_vmap_helper(int seg, int off16);
 char **cc_prepared_lines(int *n);
 

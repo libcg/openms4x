@@ -860,9 +860,6 @@ void idle_air_flow_ctrl_step(void) /* 430069: 0x30560 */
     }
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc swtab 6C95C
-#endif
 /* Compute idle torque reserve and air-mass target v_408AA. */
 void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
 {
@@ -998,9 +995,6 @@ void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
     tab_axis_x_u16(AX_v_4086E, idle_tq_reserve);
     x_E2F6 = (uint16)tab_curve_u8(TB_x_E2F6) << 1;
 }
-#if SW_VERSION == 430069
-#pragma c166cc swtab off
-#endif
 
 void isa_diag(void) /* 430069: 0x313E8; name inferred */
 {

@@ -23,23 +23,12 @@ SRC = os.path.join(ROOT, 'src', 'ms43')
 CC = os.path.join(ROOT, 'src', 'c166cc', 'c166cc')
 
 
-def drop_moved_jump_tables(bad, version):
-    """430037 moves some switch jump tables away from their 430069 address. c166cc --image lays those tables
-    and their base immediates out at the 430069 address; the link relocates them to the 430037 address.
-    Differences there are expected: drop bytes inside such a table (at either address) and the 2-byte base
-    immediate of an `add rN, #imm` annotated as a jump-table base. Any other difference is returned."""
+def drop_jump_table_relocs(bad):
+    """c166cc emits symbolic switch jump-table references with a #0xFFFF placeholder immediate; ms43_link.py
+    places the tables from link/ms*.ld and resolves those 2-byte immediates. Drop only those placeholder bytes."""
     import ccunits
     sys.path.insert(0, os.path.join(ROOT, 'third-party', 'therudywolf-MS4X', 'tools'))
     import c166
-    spans = []
-    cov = os.path.join(ROOT, 'link', 'reports', str(version), 'coverage.tsv')
-    for ln in open(cov) if os.path.isfile(cov) else []:
-        x = ln.rstrip('\n').split('\t')
-        if len(x) > 9 and x[0].startswith('0x') and x[4].startswith('swtab_'):
-            a, b, leg = int(x[0], 16), int(x[1], 16), int(x[9], 16)
-            if a != leg:
-                spans.append((a, b))
-                spans.append((leg, leg + b - a))
     imm = set()
     for u in ccunits.load_units(SRC):
         if u['status'] != 'OK' or not u['code']:
@@ -53,7 +42,7 @@ def drop_moved_jump_tables(bad, version):
             if any(an[0] == 'imm_near' for an in getattr(line, 'ann', ())):
                 imm.update((pc + size - 2, pc + size - 1))
             pc += size
-    return [a for a in bad if a not in imm and not any(s <= a <= e for s, e in spans)]
+    return [a for a in bad if a not in imm]
 
 
 def zerocal(code, version):
@@ -119,8 +108,8 @@ def main(argv=None):
     lp = os.path.join(ROOT, 'link', 'out', 'ms%d_code.bin' % version if version == 430069 else os.path.join('%d' % version, 'ms%d_code.bin' % version))
     linked = open(lp, 'rb').read()[:CODE_END]
     bad = [a for a in range(len(code)) if code[a] != 0xFF and code[a] != linked[a]]
-    if bad and version == 430037:
-        bad = drop_moved_jump_tables(bad, version)
+    if bad:
+        bad = drop_jump_table_relocs(bad)
     if bad:
         sys.stderr.write('ERROR: c166cc --image and the source-only link disagree at 0x%05X\n' % bad[0])
         return 1

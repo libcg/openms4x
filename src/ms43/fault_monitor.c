@@ -1298,7 +1298,6 @@ div:
    7 at once and reports. */
 extern const uint8 c_6DD1A[], c_70C0F, c_70BD1, c_70A85;
 extern const uint16 c_70872;
-#pragma c166cc swtab 6C5E6
 void fmon_load_cond_fsm_diag(void) /* 430069: 0x240B6; name inferred */
 {
 	if (fmon_load_fsm_state == 7)
@@ -1433,7 +1432,6 @@ void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
         }
     }
 }
-#pragma c166cc swtab off
 
 #if SW_VERSION == 430069   /* 430069 only: the task at 0x58740 calls it after fmon_flt012_cycle_diag; its 430037 twin (0x2DA3C) calls neither */
 /* fmon_cat_warm_diag: fault 13. Skipped while opst_stop or opst_start. Blocking conditions latch b_FD54_7; once b_FD54_6 (done)
