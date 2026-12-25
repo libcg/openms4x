@@ -113,9 +113,6 @@ void cppwm_calc(void) /* 430069: 0x20070; name inferred */
     x_E638 = ((uint32)(cppwm_cps << 4) * 0x493E) >> 16;
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s on
-#endif
 static inline bit cp_tmr_nz(uint8 x) { return x != 0; }
 
 /* Main canister-purge control and lambda-adaptation step. */
@@ -234,6 +231,9 @@ void cp_ctrl_main_step(void) /* 430069: 0x201AC, 430037: 0x201AC */
                     if (tgt >= cppwm) {
                         cppwm = tgt;
                         _bfld(i_FD94, 0x007F, 0x0008);
+#if SW_VERSION == 430069
+                        _atomic(1);
+#endif
                         _bfld(i_FD94, 0x0F00, 0x0200);
                         x_E418 = 0;
                         BANK_B(0).m_40C6E &= 0xBFFF;
@@ -303,13 +303,7 @@ void cp_ctrl_main_step(void) /* 430069: 0x201AC, 430037: 0x201AC */
         cppwm_cps = 0x28;
     x_E638 = ((uint32)(cppwm_cps << 4) * 0x493E) >> 16;
 }
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s off
-#endif
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s on
-#endif
 void cp_fac_ramp(uint8 m) /* 430069: 0x207FC; name inferred */
 {
     if (!b_FD94_0)
@@ -318,6 +312,9 @@ void cp_fac_ramp(uint8 m) /* 430069: 0x207FC; name inferred */
         cp_ramp_state = 0;
         cp_ctrl_mode = 0;
         _bfld(i_FD94, 0x007F, 0x0001);
+#if SW_VERSION == 430069
+        _atomic(1);
+#endif
         _bfld(i_FD94, 0x0F00, 0x0100);
         if (!b_FD94_15)
             cp_purge_fac = 0;
@@ -371,9 +368,6 @@ void cp_fac_ramp(uint8 m) /* 430069: 0x207FC; name inferred */
     }
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s off
-#endif
 /* Scale a by cp_purge_fac via mulfrac_u16 and clamp result to 0x0FFF. */
 uint16 cp_flow_scale_clamp(uint16 a) /* 430069: 0x209BC */
 {
@@ -472,9 +466,6 @@ void cp_adapt_state_clear(void) /* 430069: 0x20D96 */
     }
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s on
-#endif
 void cp_ramp_map(void) /* 430069: 0x20DD2; name inferred */
 {
     if (!b_FD94_1)
@@ -484,6 +475,9 @@ void cp_ramp_map(void) /* 430069: 0x20DD2; name inferred */
         cp_ramp_state = 1;
         cp_ctrl_mode = 0;
         _bfld(i_FD94, 0x007F, 0x0002);
+#if SW_VERSION == 430069
+        _atomic(1);
+#endif
         _bfld(i_FD94, 0x0F00, 0x0000);
         cppwm = v_4072A;
         lam_ti_update(cp_lam_adapt_err);
@@ -521,6 +515,9 @@ void cp_ramp_map(void) /* 430069: 0x20DD2; name inferred */
             fac_ramp_cp = tab_map_u8(ip_fac_ramp_cp__lamvdifcp__faccp);
         }
         b_FD24_13 = 0;
+#if SW_VERSION == 430069
+        _atomic(1);
+#endif
         _bfld(i_FD94, 0x007F, 0x0020);
 #if SW_VERSION == 430069   /* 430037: no CPU.21 bypass */
         _atomic(1);
@@ -644,9 +641,6 @@ void cp_diag(void) /* 430069: 0x20F1C; name inferred */
     }
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s off
-#endif
 void cp_lam_tra_limit(void) /* 430069: 0x214E2; name inferred */
 {
     uint16 t;

@@ -28,16 +28,19 @@ extern volatile uint16 v_40732, v_40734;
 extern uint16 limit_s16_signed(uint16 a, uint16 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s on
-#endif
 void cp_lam_adapt(void) /* 430069: 0x21264; name inferred */
 {
     uint16 d;
     uint16 t;
     cp_ramp_state = 2;
     cp_ctrl_mode = 0;
+#if SW_VERSION == 430069
+    _atomic(1);
+#endif
     _bfld(i_FD94, 0x007F, 0x0004);
+#if SW_VERSION == 430069
+    _atomic(1);
+#endif
     _bfld(i_FD94, 0x0F00, 0x0000);
     b_FD92_2 = 0;
     b_FD92_3 = 0;
@@ -95,9 +98,6 @@ void cp_lam_adapt(void) /* 430069: 0x21264; name inferred */
         cp_lam_tra(1);
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s off
-#endif
 /* Return unsigned absolute value of signed 16-bit integer x. */
 uint16 abs_s16_to_u16(sint16 x) /* 430069: 0x2FFEE */
 {

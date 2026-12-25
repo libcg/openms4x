@@ -281,12 +281,16 @@ void lam_bank_d25_bit4_check(void) /* 430069: 0x1E15A */
     }
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s on
-#endif
 void asc0_rx_reset(void) /* 430069: 0x1FA82; name inferred */
 {
-    _bfld(S0CON_FFB0, 0x0718, 0x0010);
+#if SW_VERSION == 430069
+    _atomic(1);
+#endif
+    _bfld(S0CON_FFB0, 0x0700, 0x0000);
+#if SW_VERSION == 430069
+    _atomic(1);
+#endif
+    _bfld(S0CON_FFB0, 0x0018, 0x0010);
     b_FD00_1 = 0;
     b_FD00_3 = 0;
     b_FD00_6 = 0;
@@ -351,7 +355,14 @@ void asc0_rx_restart(void) /* 430069: 0x1FB3E; name inferred */
 {
     x_E42C = 0;
     b_FD00_4 = 0;
-    _bfld(S0CON_FFB0, 0x0718, 0x0010);
+#if SW_VERSION == 430069
+    _atomic(1);
+#endif
+    _bfld(S0CON_FFB0, 0x0700, 0x0000);
+#if SW_VERSION == 430069
+    _atomic(1);
+#endif
+    _bfld(S0CON_FFB0, 0x0018, 0x0010);
     b_FD00_1 = 0;
     b_FD00_3 = 0;
     b_FD00_6 = 0;
@@ -394,9 +405,6 @@ void ds2_tx_pec1_start(void) /* 430069: 0x1FCAE */
     S0TIC_FF6C_6 = 1;
 }
 
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s off
-#endif
 void ds2_cmd_reset_ack(void) /* 430069: 0x1FFF0 */ { ds2_session_mode_reset(); asc0_rx_restart(); b_FD00_3 = 1; ds2_reply_ack(); }
 
 void v40135_mask_set(uint8 m) /* 430069: 0x20000 */

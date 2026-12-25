@@ -452,7 +452,6 @@ char **g_function(Gen *g, Node *fd, int *nlines);
 void g_stmt(Gen *g, Node *s);
 void g_expr_stmt(Gen *g, Node *e);
 int g_ends_with_return(Gen *g);
-int g_cpu21_hazard(Gen *g, int b3);
 
 /* expressions and assignment. want < 0 means no requested register.
    g_assignment returns a register, or -1 when it does not. */

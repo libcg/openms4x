@@ -68,65 +68,6 @@ static int stmt_starts(const char *s, const char *p) {
     return strncmp(s, p, n) == 0;
 }
 
-static int hexdig(char c) {
-    return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F') || (c >= 'a' && c <= 'f');
-}
-
-static void split_op_dst(const char *line, char *op, size_t op_n, char *dst, size_t dst_n) {
-    const char *t = stmt_lstrip(line);
-    const char *sp = strchr(t, ' ');
-    const char *rest, *comma;
-    size_t n;
-    if (!sp) {
-        snprintf(op, op_n, "%s", t);
-        dst[0] = 0;
-        return;
-    }
-    n = (size_t)(sp - t);
-    if (n >= op_n) n = op_n - 1;
-    memcpy(op, t, n);
-    op[n] = 0;
-    rest = sp + 1;
-    while (*rest == ' ' || *rest == '\t') rest++;
-    comma = strchr(rest, ',');
-    n = comma ? (size_t)(comma - rest) : strlen(rest);
-    while (n && (rest[n - 1] == ' ' || rest[n - 1] == '\t')) n--;
-    if (n >= dst_n) n = dst_n - 1;
-    memcpy(dst, rest, n);
-    dst[n] = 0;
-}
-
-static int dst_regn(const char *dst, int n) {
-    char b[16];
-    snprintf(b, sizeof b, "r%d", n);
-    if (strcmp(dst, b) == 0) return 1;
-    snprintf(b, sizeof b, "rl%d", n);
-    if (strcmp(dst, b) == 0) return 1;
-    snprintf(b, sizeof b, "rh%d", n);
-    return strcmp(dst, b) == 0;
-}
-
-static int dst_fd_word(const char *dst) {
-    if (*dst == '[') dst++;
-    return dst[0] == '0' && dst[1] == 'x' && (dst[2] == 'F' || dst[2] == 'f') &&
-           (dst[3] == 'D' || dst[3] == 'd') && hexdig(dst[4]) && hexdig(dst[5]);
-}
-
-static int dst_ind_reg(const char *dst) {
-    if (*dst != '[') return 0;
-    dst++;
-    if (*dst == '-') dst++;
-    if (*dst != 'r') return 0;
-    dst++;
-    return *dst >= '0' && *dst <= '9';
-}
-
-static int op_skips_hazard(const char *op) {
-    return stmt_starts(op, "cmp") || stmt_starts(op, "j") || stmt_starts(op, "bcmp") ||
-           stmt_starts(op, "atomic") || stmt_starts(op, "ext") || stmt_starts(op, "nop") ||
-           stmt_starts(op, "mul") || stmt_starts(op, "div") || stmt_starts(op, "ret");
-}
-
 static int bfld_same_word(const char *line, int addr) {
     char pat[40];
     const char *t = stmt_lstrip(line);
@@ -249,12 +190,9 @@ void g_expr_stmt(Gen *g, Node *e) {
             for (sh = 8; sh >= 0; sh -= 8) {
                 const char *part = sh ? "bfldh" : "bfldl";
                 int mb = (mask >> sh) & 0xFF;
-                int b3 = strcmp(part, "bfldl") == 0 ? mb : ((val >> sh) & 0xFF);
                 if (!mb) continue;
                 if (addr >= 0xF000 && addr < 0xF200)
                     g_emit(g, "extr #1");
-                else if (opt_true(g, "cpu21s") && g_cpu21_hazard(g, b3))
-                    g_emit(g, "atomic #1");
                 else if (F.BFLDADJ && addr >= 0xFD00 && addr < 0xFE00 && g->nout == n0 && g->nout &&
                          bfld_same_word(g->out[g->nout - 1], addr))
                     g_emit(g, "atomic #1");
@@ -1096,35 +1034,6 @@ int g_ends_with_return(Gen *g) {
     while (*t == ' ' || *t == '\t') t++;
     return strcmp(t, "rets") == 0 || strcmp(t, "ret") == 0;
 }
-
-int g_cpu21_hazard(Gen *g, int b3) {
-    int i;
-    const char *prev = NULL;
-    char op[32], dst[64];
-    for (i = g->nout - 1; i >= 0; i--) {
-        const char *t = stmt_lstrip(g->out[i]);
-        if (!*t || *t == ';') continue;
-        prev = t;
-        break;
-    }
-    if (!prev || prev[strlen(prev) - 1] == ':') return 1;
-    split_op_dst(prev, op, sizeof op, dst, sizeof dst);
-    if (b3 >= 0xF0)
-        return dst_regn(dst, b3 & 0xF) && !stmt_starts(op, "cmp") && !stmt_starts(op, "j") &&
-               !stmt_starts(op, "bcmp");
-    if (op_skips_hazard(op)) return 0;
-    if (dst_fd_word(dst)) return 1;
-    for (i = g->nout - 1; i >= 0; i--) {
-        const char *t = stmt_lstrip(g->out[i]);
-        char o2[32], d2[64];
-        if (!*t) continue;
-        if (t[strlen(t) - 1] == ':') return 0;
-        split_op_dst(t, o2, sizeof o2, d2, sizeof d2);
-        if (dst_ind_reg(d2) && !stmt_starts(o2, "cmp") && !stmt_starts(o2, "j")) return 1;
-    }
-    return 1;
-}
-
 
 void g_stmt(Gen *g, Node *s) {
     if (!s) return;

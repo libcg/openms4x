@@ -5,9 +5,6 @@
 #include "calapi.h"
 #include "faults.h"
 #include "fltrep.h"
-#if SW_VERSION == 430069
-#pragma c166cc cpu21s on
-#endif
 #include "bankst.h"
 #include "calobj.h"
 #include "e4bc.h"
@@ -490,7 +487,13 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             v_40136 = 1;
             b_FD94_13 = 1;
             b_FD94_7 = 1;
+#if SW_VERSION == 430069
+            _atomic(1);
+#endif
             _bfld(i_FD94, 0x007F, 0x0001);
+#if SW_VERSION == 430069
+            _atomic(1);
+#endif
             _bfld(i_FD94, 0x0F00, 0x0100);
             v_40720 = 0;
             cp_purge_fac = 0;

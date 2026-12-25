@@ -285,7 +285,6 @@ Each bullet gives the rule: what the compiler emits and when. Addresses in examp
 - R5.25b `C166CC_BITVC` — the byte cleared for `(uint8)bit` is allocated as a constant load, so R1.2c keeps a loaded variable's register.
 - R5.47 `C166CC_BYTEOF` — `((uint8 *)&g)[k]` on a plain global is the byte memory operand g+k (so `w += BYTE(x, 1)` is MOVBZ rX, [x+1]).
 - R5.49 `C166CC_CALLRV` — for `regvar = f op k` as a statement, the call result is moved into the variable's register first and the operation is done there.
-- R5.17c — cpu21s (`#pragma c166cc cpu21s on`) (Infineon C167CR errata CPU.21; FIT to the FD94 module 204EA-2127A, 13 BFLDs): in a module built with the selective CPU.21 bypass, ATOMIC #1 goes before a BFLDx whose third byte b3 (BFLDL mask8, BFLDH data8) meets one of these: - b3 = 0xFy and the previous instruction writes GPR Ry.
 - R5.48c `C166CC_BITOPEQ` — BITOPEQ [622E0]: `b |= c`, `b &= c` and `b ^= c` on two bit variables are single BOR / BAND / BXOR instructions.
 - R5.48d — BITTGL [58504]: `b ^= 1` is `bxor b, ONES.0` (ONES.0 is a constant 1 bit; 8 sites in 430069).
 - R5.50 `C166CC_SCAST` — SCAST [58504; 11 sites]: `(sint8)` of an unsigned byte variable loads the byte (`movb rl4, mem`) and then widens from the register (`movbs rX, rl4`, straight into an argument register).
