@@ -3,8 +3,6 @@
 #include "ms43.h"
 #include "boot.h"
 
-#pragma c166cc cachepref on
-
 /* ---- the job's page buffer: writes into an erased area collect in it and go to the flash a page at a time */
 #define PAGE_LEN        0x40            /* bytes of one flash page */
 #define PAGE_MASK       0x3F

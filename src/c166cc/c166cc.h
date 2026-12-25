@@ -324,6 +324,7 @@ struct Gen {
     int has_div_k, div_k_r, div_k_v, div_k_stmt;
     int stmt_no;
     int lastv_on[16]; int lastv_addr[16];
+    int in_ptrdiff;    /* CACHEPREF: inside ptr-ptr subtraction operand allocation */
     int lbrclr;        /* LBRCLR scoped pragma: clear register cache on entering next if body (long-branch trampoline) */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
     int cmpwreg;       /* CMPWREG scoped pragma: load memory word RHS of word compare into a scratch register */

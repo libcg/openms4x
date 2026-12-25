@@ -707,7 +707,6 @@ Per-unit options (boot units only):
 - `nouclim` — branch relaxation (R6) uses the common limit for forward `jmpr cc_UC` too (the program's UCLIM limit is off).
 - `icall <addr>` — a call through a far function pointer uses the helper at `<addr>` (the boot sector's own, at 0x03040) instead of the program's.
 - `lhomereg` (with `C166CC_LHOMEREG`) — a long parameter homed in its two registers is read from them while both are unchanged (as R3.5 does for words).
-- `cachepref` (`C166CC_CACHEPREF`) — a word temporary passes over a register that still holds a known value (a variable or a constant) while an empty one is free.
 - `copykeep` (`C166CC_COPYKEEP`) — models stock keeping byte scratch registers live across a run of byte copies into a frame local and the switch that follows it.
 - `zerokeep` (`C166CC_ZEROKEEP`) — a byte constant 0 is taken from a scratch register that an earlier `mov rX, #0` or `movb rlX, #0` in the same basic block set to 0 and that no later instruction wrote, even when the register's cache entry no longer says so.
 - `nofark` — the far-constant rule FARK (an immediate with a page above 0x0F loaded by halves) is off.

@@ -3,8 +3,6 @@
 #include "ms43.h"
 #include "boot.h"
 
-#pragma c166cc cachepref on
-
 extern uint32 flash_addr;               /* 430069: 0xF8DE; flash address of the job (name inferred) */
 extern const uint8 *flash_src;          /* 430069: 0xF8E2; next source byte of a write (name inferred) */
 #define FLASH_CMD_OFFSET 0x00100000L    /* the flash in its command window (chip select at 1 MB) (name inferred) */

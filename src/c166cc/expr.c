@@ -3099,7 +3099,12 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
                 l.sign = lt->sign;
             }
         }
-        dst = g_to_owned_reg(g, l, osz, want, 0);
+        {
+            int pd_ = !strcmp(op, "-") && ty_ptr_or_arr(lt) && ty_ptr_or_arr(g_etype(g, e->right));
+            if (pd_) g->in_ptrdiff++;
+            dst = g_to_owned_reg(g, l, osz, want, 0);
+            if (pd_) g->in_ptrdiff--;
+        }
         if (rc_set && op_addsub(op) && ty_ptr_or_arr(lt) && lt->base &&
             (lt->base->size ? lt->base->size : 1) > 1)
             rc *= lt->base->size;
@@ -3137,8 +3142,11 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
         else if (rc_set == 1) rhs = op_imm(rc, osz, NULL);
         if (!strcmp(op, "-") && strcmp(rhs.kind, "imm") == 0 && ty_ptr_or_arr(lt) &&
             ty_ptr_or_arr(g_etype(g, e->right))) {
-            int t = (!busy_has(g, 2) && !(F.CACHEPREF && opt_true(g, "cachepref") && g_protected(g, 2, 2)))
+            int t;
+            g->in_ptrdiff++;
+            t = (!busy_has(g, 2) && !(F.CACHEPREF && g_protected(g, 2, 2)))
                         ? 2 : g_alloc(g, 2, 0, 1);
+            g->in_ptrdiff--;
             busy_add(g, t);
             g_to_reg(g, rhs, t, 2, 0);
             g_clobber(g, t);

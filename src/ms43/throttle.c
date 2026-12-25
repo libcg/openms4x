@@ -2153,8 +2153,6 @@ extern uint16 slew_u16(uint16 t, uint16 v, uint16 d);
 extern uint16 clamp_u16(uint16 a, uint16 b, uint16 c);
 extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
 extern uint16 tab_dmap_bw_u16(uint16 t, uint8 x, uint16 y);
-
-#pragma c166cc cachepref on
 void tps_dual_ch_filter(void) /* 430069: 0x19102; name inferred */
 {
 	uint16 a;
@@ -2398,7 +2396,6 @@ void tps_dual_ch_filter(void) /* 430069: 0x19102; name inferred */
 		b_FD12_14 ^= 1;
 	}
 }
-#pragma c166cc cachepref off
 #pragma c166cc swtab off
 
 /* ---- Throttle dispatch-table callbacks (0x58B00..0x58B1A in 430069) ---- */

@@ -747,14 +747,23 @@ int g_protected(Gen *g, int r, int size) {
             return map_int(&live_last_nosw, c->name, -1) >= live_find(st_cur_node);
         return map_int(&g->live_last, c->name, -1) > g->stmt_no;
     }
-    /* CACHEPREF units: a register that still holds a known value (a variable or a constant) is passed over
-     * for a word while an empty one is free */
-    if (F.CACHEPREF && c && size == 2 && !g->has_req_class && opt_true(g, "cachepref")) {
-        if (strcmp(c->kind, "const") == 0) return 1;
+    /* CACHEPREF: a word temporary passes over a register holding a cached constant during ptr-ptr
+     * subtraction, or a non-volatile 16-bit variable loaded from memory that is read again later
+     * (except immediately after a var == 0 test where the fall-through value is known zero) */
+    if (F.CACHEPREF && c && size == 2 && !g->has_req_class) {
+        if (g->in_ptrdiff && strcmp(c->kind, "const") == 0) return 1;
         if (strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") && !c->key_int && c->size == 2) {
             Var *gv = map_get(g->globals, c->name);
             if (!gv) gv = map_get(&g->vars, c->name);
-            if (gv && gv->ty && gv->ty->size == 2) return 1;
+            if (gv && gv->ty && gv->ty->size == 2 && !gv->ty->is_vol && g_read_after(g, c->name)) {
+                int eqz = 0;
+                if (g->nout >= 2 && starts(lstrip(g->out[g->nout - 1]), "jmpr cc_NE, ")) {
+                    char pat[24];
+                    snprintf(pat, sizeof pat, "mov r%d, [", r);
+                    if (starts(lstrip(g->out[g->nout - 2]), pat)) eqz = 1;
+                }
+                if (!eqz) return 1;
+            }
         }
     }
     /* BYTEKEEP: a byte temporary passes over a register that still holds a non-volatile byte variable
