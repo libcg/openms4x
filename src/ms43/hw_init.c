@@ -2102,7 +2102,6 @@ extern volatile bit PWMCON0_FF30_14, P6_FFCC_5;
 extern bit b_FD82_12, b_FDF2_15;
 
 #pragma c166cc isr nobank
-#pragma c166cc isrpsw off
 /* isr_ssc_tx_disable - SSCTINT: clears the request and enable flags of SSCTIC (the interrupt switches itself off). */
 void isr_ssc_tx_disable(void) /* 430069: 0x6B526; name inferred */
 {

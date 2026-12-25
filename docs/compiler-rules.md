@@ -678,7 +678,7 @@ A code address outside the unit stays numeric under `#if SW_VERSION`, with a com
 ## R15 Interrupt functions
 
 - R15.1 `C166CC_ISRFRAME` — ISRFRAME (design from 430069; 7 boot ISRs 08020/08040/08074/080C8/080D4/080DE/080E8 end in BFLDH PSW + RETI): `#pragma c166cc isr <bank>|nobank|off`, `isrdpp on`, `isrmd on`.
-- R15.2 `isrpsw` on|off (per-unit pragma, default **on**) — the boot ISRs restore the interrupt level in PSW on exit (`bfldh PSW, #0xF0, #0xF0` before `reti`, R15.1).
+- R15.2 ISRPSW — near (boot-sector) ISRs restore the interrupt level in PSW on exit (`bfldh PSW, #0xF0, #0xF0` before `reti`); far (program-area) ISRs return with a bare `reti`.
 
 ## Other generator fixes
 

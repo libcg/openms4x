@@ -1608,15 +1608,10 @@ static void epilogue(Gen *g) {
         if (opt_true(g, "isrdpp")) { g_emit(g, "pop DPP2"); g_emit(g, "pop DPP0"); }
         if (opt_true(g, "isrmd")) g_emit(g, "pop MDC");
         if (strcmp(g->isr, "nobank") != 0) g_emit(g, "pop CP");
-        {
-            /* R15.2 ISRPSW: the boot ISRs restore the interrupt level in PSW on
-             * exit (BFLDH PSW); program-area ISRs return with a bare RETI. The
-             * per-unit option "isrpsw" (default on) selects this; "isrpsw off"
-             * omits the PSW restore. */
-            OptVal pw = opt_get(g, "isrpsw");
-            if (!(pw.present && !pw.is_str && !pw.b))
-                g_emit(g, "bfldh PSW, #0xF0, #0xF0");
-        }
+        /* Boot-sector (near) ISRs restore the PSW interrupt level before RETI;
+         * program-area (far) ISRs return with a bare RETI. */
+        if (!g->fn_far)
+            g_emit(g, "bfldh PSW, #0xF0, #0xF0");
         g_emit(g, "reti");
         return;
     }
