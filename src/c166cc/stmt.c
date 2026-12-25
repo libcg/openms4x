@@ -1040,7 +1040,6 @@ void g_stmt(Gen *g, Node *s) {
         if (s->init) g_assign_to(g, g_lookup(g, s->name), s->init);
         break;
     case NK_Empty: break;
-    case NK_Pragma: break;
     case NK_Assignment:
     case NK_UnaryOp:
     case NK_FuncCall:

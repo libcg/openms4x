@@ -7,7 +7,7 @@
 #include <stdarg.h>
 
 enum {
-    T_EOF = 0, T_IDENT = 256, T_NUM, T_CHAR, T_STR, T_PRAGMA,
+    T_EOF = 0, T_IDENT = 256, T_NUM, T_CHAR, T_STR,
     T_ARROW, T_INC, T_DEC, T_LSH, T_RSH, T_LE, T_GE, T_EQ, T_NE,
     T_LAND, T_LOR, T_ADDE, T_SUBE, T_MULE, T_DIVE, T_MODE,
     T_ANDE, T_ORE, T_XORE, T_LSHE, T_RSHE
@@ -88,28 +88,20 @@ static void next_tok(void) {
             if (*p) p += 2;
             continue;
         }
+        if (*p == '#' && L.at_bol) {
+            const char *q = p + 1;
+            while (*q == ' ' || *q == '\t') q++;
+            if (strncmp(q, "pragma", 6) == 0 && (q[6] == ' ' || q[6] == '\t' || q[6] == '\n' || q[6] == '\r' || q[6] == 0)) {
+                p = q + 6;
+                while (*p && *p != '\n') p++;
+                continue;
+            }
+            L.p = p;
+            die("directive left by cpp");
+        }
         break;
     }
     L.p = p;
-    if (*p == '#' && L.at_bol) {
-        p++;
-        while (*p == ' ' || *p == '\t') p++;
-        const char *st = p;
-        while (*p && *p != '\n') p++;
-        if (strncmp(st, "pragma", 6) == 0 && (st[6] == ' ' || st[6] == '\t' || st[6] == 0)) {
-            const char *q = st + 6;
-            while (*q == ' ' || *q == '\t') q++;
-            size_t n = (size_t)(p - q);
-            while (n && (q[n - 1] == ' ' || q[n - 1] == '\t' || q[n - 1] == '\r')) n--;
-            L.text = cc_strndup(q, n);
-            L.tok = T_PRAGMA;
-        } else {
-            die("directive left by cpp");
-        }
-        L.p = p;
-        L.at_bol = 0;
-        return;
-    }
     L.at_bol = 0;
     if (!*p) { L.tok = T_EOF; L.text = NULL; return; }
     if (isalpha((unsigned char)*p) || *p == '_') {
@@ -826,12 +818,6 @@ static Node *parse_decl_or_func(int *more) {
 
 static Node *parse_stmt(void) {
     if (is('{')) return parse_compound();
-    if (is(T_PRAGMA)) {
-        Node *n = node_new(NK_Pragma);
-        n->pragma = cc_strdup(L.text);
-        next_tok();
-        return n;
-    }
     if (is(T_IDENT) && !strcmp(L.text, "if")) {
         next_tok();
         expect('(', "'('");
@@ -1003,14 +989,6 @@ static Node *parse_translation(void) {
     Node *file = node_new(NK_FileAST);
     Node *head = NULL, **pp = &head;
     while (!is(T_EOF)) {
-        if (is(T_PRAGMA)) {
-            Node *n = node_new(NK_Pragma);
-            n->pragma = cc_strdup(L.text);
-            n->name = n->pragma;
-            next_tok();
-            *pp = n; pp = &n->next;
-            continue;
-        }
         if (is(';')) { next_tok(); continue; }
         int more = 0;
         Node *d = parse_decl_or_func(&more);

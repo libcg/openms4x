@@ -184,7 +184,6 @@ const char *nk_name(NKind k) {
     case NK_ArrayDecl: return "ArrayDecl";
     case NK_FuncDecl: return "FuncDecl";
     case NK_Struct: return "Struct";
-    case NK_Pragma: return "Pragma";
     case NK_InitList: return "InitList";
     case NK_ExprList: return "ExprList";
     case NK_ParamList: return "ParamList";
@@ -290,7 +289,6 @@ Node *node_clone(Node *n) {
     d->op = cc_strdup(n->op);
     d->value = cc_strdup(n->value);
     d->const_type = cc_strdup(n->const_type);
-    d->pragma = cc_strdup(n->pragma);
     d->left = node_clone(n->left);
     d->right = node_clone(n->right);
     d->expr = node_clone(n->expr);

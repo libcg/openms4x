@@ -1191,18 +1191,6 @@ Var *g_lookup(Gen *g, const char *name) {
     cc_raise("unknown identifier %s", name);
     return NULL;
 }
-static Opt *opt_slot(Gen *g, const char *k) { return map_get(&g->opts, k); }
-OptVal opt_get(Gen *g, const char *k) {
-    Opt *o = opt_slot(g, k);
-    OptVal v;
-    memset(&v, 0, sizeof v);
-    if (!o) return v;
-    v.present = 1;
-    v.is_str = o->is_str;
-    v.b = o->b;
-    v.s = o->s;
-    return v;
-}
 int stmt_divs_has(Gen *g, int v) {
     int i;
     for (i = 0; i < g->nstmt_divs; i++) if (g->stmt_divs[i] == v) return 1;
@@ -1405,7 +1393,6 @@ Gen *g_new(Map *typedefs, Map *globals) {
     map_init(&g->uses);
     map_init(&g->id_count);
     map_init(&g->stackvars);
-    map_init(&g->opts);
     map_init(&g->params);
     map_init(&g->const_ptrs);
     map_init(&g->zo_vars);
@@ -2378,23 +2365,6 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                     rs[j] = k;
                 }
             }
-            if (opt_get(g, "asmpro").is_str) {
-                /* ASMPRO (support): the hand-written prologue replaces the register saves one instruction for
-                   one, so the frame layout and the epilogue stay the compiler's */
-                char *txt = cc_strdup(opt_get(g, "asmpro").s), *ins, *sp = NULL;
-                int k = 0;
-                for (ins = strtok_r(txt, ";", &sp); ins; ins = strtok_r(NULL, ";", &sp)) {
-                    char *e;
-                    while (*ins == ' ' || *ins == '	') ins++;
-                    e = ins + strlen(ins);
-                    while (e > ins && (e[-1] == ' ' || e[-1] == '	')) *--e = 0;
-                    if (!*ins) continue;
-                    if (strncmp(ins, "mov [-r0], r", 12) != 0) cc_raise("asmpro: only register pushes ('mov [-r0], rN') are allowed");
-                    g_emit(g, ins);
-                    k++;
-                }
-                if (k != n) cc_raise("asmpro: %d pushes for %d saved registers", k, n);
-            } else
             for (i = 0; i < n; i++) g_emitf(g, "mov [-r0], r%d", rs[i]);
         }
         g->fsize = 0;

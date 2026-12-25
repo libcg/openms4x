@@ -114,7 +114,7 @@ typedef enum NKind {
     NK_If, NK_For, NK_While, NK_DoWhile, NK_Switch, NK_Case, NK_Default,
     NK_Return, NK_Goto, NK_Label, NK_Break, NK_Continue, NK_Decl,
     NK_FuncDef, NK_TypeDecl, NK_PtrDecl, NK_ArrayDecl, NK_FuncDecl,
-    NK_Struct, NK_Pragma, NK_InitList, NK_ExprList, NK_ParamList,
+    NK_Struct, NK_InitList, NK_ExprList, NK_ParamList,
     NK_IdentifierType, NK_Typename, NK_Typedef, NK_DeclList, NK_FileAST,
     NK_TNode, NK_Empty
 } NKind;
@@ -149,7 +149,6 @@ struct Node {
     Node *decl;
     Node *exprs;
     Node *stmts;
-    char *pragma;
     char **quals; int nquals;
     char **storage; int nstorage;
     char **funcspec; int nfuncspec;
@@ -238,17 +237,6 @@ typedef struct Cache {
     unsigned genid;
 } Cache;
 
-typedef struct Opt {
-    int is_str;
-    int b;
-    char *s;
-} Opt;
-typedef struct OptVal {
-    int present;
-    int is_str;
-    int b;
-    const char *s;
-} OptVal;
 
 typedef struct Move {
     int dst;
@@ -274,7 +262,7 @@ typedef struct Gen Gen;
 struct Gen {
     Map *typedefs;
     Map *globals;
-    Map vars, uses, id_count, stackvars, opts;
+    Map vars, uses, id_count, stackvars;
     Map params, const_ptrs, zo_vars, zo_bvars, addr_taken;
     Map file_aliased, plain_aliased, isr_calls;
     Map if_bit_labs, lbr_labs;
@@ -435,7 +423,6 @@ int g_st_straight(Gen *g, int addr);
 void g_hold(Gen *g, int r);
 void g_release_holds(Gen *g);
 Var *g_lookup(Gen *g, const char *name);
-OptVal opt_get(Gen *g, const char *k);
 int stmt_divs_has(Gen *g, int v);
 int g_kcmped(Gen *g, int r, const char *name);
 int g_kcmpedw(Gen *g, int r, const char *name);
@@ -571,7 +558,7 @@ typedef struct FnResult {
     int nlines;
     AddrImm *addr_imm;   /* &object immediates taken in the function (for --units ANN records) */
     int naddr_imm;
-    int run;             /* run address (--run ADDR:SYM,...): the code is copied there and run; -1 none */
+    int run;             /* run address (from link/boot.ld `run=ADDR`): the code is copied there and run; -1 none */
 } FnResult;
 typedef struct FileResult {
     FnResult *fn;

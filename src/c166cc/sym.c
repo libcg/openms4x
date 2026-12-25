@@ -87,7 +87,7 @@ void cc_phys_of_name(const char *name, int *phys, int *bit, int *has_bit) {
     *has_bit = hb;
 }
 
-/* RUNADDR: functions compiled for a run address (--run); their code address is the run address */
+/* RUNADDR: functions compiled for a run address (link/boot.ld `run=`); their code address is the run address */
 static Map runmap;
 static int runmap_ready;
 
@@ -658,72 +658,4 @@ char *sym_cpp_include(void) {
     return cc_strdup(bind_path);
 }
 
-char *sym_pragma_text(const char *text) {
-    const char *p = text;
-    char *out = cc_alloc(strlen(text) + 1);
-    size_t o = 0;
-    /* reallocate as we expand replacements */
-    size_t cap = strlen(text) + 64;
-    out = malloc(cap); /* replaced below: must be arena. use a grow helper */
-    if (!out) cc_raise("out of memory");
-    out[0] = 0;
-    while (*p) {
-        const char *nl = strchr(p, '\n');
-        size_t len = nl ? (size_t)(nl - p) : strlen(p);
-        int pragma = 0;
-        size_t i = 0;
-        while (i < len && (p[i] == ' ' || p[i] == '\t')) i++;
-        if (i < len && p[i] == '#') {
-            i++;
-            while (i < len && (p[i] == ' ' || p[i] == '\t')) i++;
-            if (i + 6 <= len && strncmp(p + i, "pragma", 6) == 0 &&
-                (i + 6 == len || p[i + 6] == ' ' || p[i + 6] == '\t'))
-                pragma = 1;
-        }
-        if (pragma) {
-            size_t k = 0;
-            while (k < len) {
-                if (isalpha((unsigned char)p[k]) || p[k] == '_') {
-                    size_t b = k;
-                    const char *rep;
-                    char tmp[256];
-                    while (k < len && (isalnum((unsigned char)p[k]) || p[k] == '_')) k++;
-                    if (k - b < sizeof tmp) {
-                        memcpy(tmp, p + b, k - b);
-                        tmp[k - b] = 0;
-                        rep = sym_lookup(tmp);
-                        if (!rep) rep = tmp;
-                    } else rep = NULL;
-                    if (rep) {
-                        size_t rn = strlen(rep);
-                        if (o + rn + 2 > cap) {
-                            cap = (o + rn + len + 64) * 2;
-                            out = realloc(out, cap);
-                            if (!out) cc_raise("out of memory");
-                        }
-                        memcpy(out + o, rep, rn);
-                        o += rn;
-                    }
-                } else {
-                    if (o + 2 > cap) { cap *= 2; out = realloc(out, cap); if (!out) cc_raise("out of memory"); }
-                    out[o++] = p[k++];
-                }
-            }
-        } else {
-            if (o + len + 2 > cap) { cap = (o + len + 64) * 2; out = realloc(out, cap); if (!out) cc_raise("out of memory"); }
-            memcpy(out + o, p, len);
-            o += len;
-        }
-        if (nl) {
-            if (o + 2 > cap) { cap *= 2; out = realloc(out, cap); }
-            out[o++] = '\n';
-            p = nl + 1;
-        } else break;
-    }
-    out[o] = 0;
-    {
-        char *a = cc_strdup(out);
-        free(out);
-        return a;
-    }
-}
+

@@ -67,7 +67,6 @@ diff	testdata/jstre	testdata/jstre/jstre.expected	err,drop
 diff	testdata/jstre	testdata/jstre/jstre.off.expected	err,drop,env=C166CC_JSTRE=0
 diff	testdata/ternarg0	testdata/ternarg0/ternarg0.expected	err,drop
 diff	testdata/ternarg0	testdata/ternarg0/ternarg0.off.expected	err,drop,env=C166CC_TERNARG0=0
-diff	testdata/asmpro	testdata/asmpro/asmpro.expected	err,drop
 diff	testdata/stcmpb	testdata/stcmpb/stcmpb.expected	err,drop
 diff	testdata/stcmpb	testdata/stcmpb/stcmpb.off.expected	err,drop,env=C166CC_STCMPB=0
 diff	testdata/tnestw	testdata/tnestw/tnestw.expected	err,drop
@@ -408,7 +407,7 @@ diff	testdata/tern0call	testdata/tern0call/tern0call.expected	bar,drop,flags=--u
 diff	testdata/tern0call	testdata/tern0call/tern0call.off.expected	bar,drop,env=C166CC_TERN0CALL=0,flags=--units --dpp 0=0 --dpp 2=2
 diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.expected	bar,drop,flags=--units --dpp 0=0 --dpp 2=2
 diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.off.expected	bar,drop,env=C166CC_WLOAD67=0,flags=--units --dpp 0=0 --dpp 2=2
-# Safety regression tests (long pragma, octal literal, DPP bounds, SW_VERSION/switch validation)
+# Safety regression tests (long pragma, octal literal, SW_VERSION/switch validation)
 diff	testdata/safety	testdata/safety/safety.expected	err,merge
 diag	testdata/safety	invalid SW_VERSION	err,merge,sw=430070
 diag	testdata/safety	invalid SW_VERSION	err,merge,sw=

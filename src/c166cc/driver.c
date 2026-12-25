@@ -12,7 +12,6 @@ Map g_fndist;
 extern Node *cc_parse_string(const char *src, const char *name);
 extern void sym_reset(void);
 extern void sym_load_dir(const char *dir);
-extern char *sym_pragma_text(const char *text);
 extern char *sym_cpp_include(void);
 extern void sym_root_of(const char *dir, char *root, size_t cap);
 
@@ -58,20 +57,6 @@ static void note_fndist(Node *d) {
     if (!F.FNDIST || !d || !d->name) return;
     if (has_spec(d->funcspec, d->nfuncspec, "_far")) map_put(&g_fndist, d->name, "far");
     else if (has_spec(d->funcspec, d->nfuncspec, "_near")) map_put(&g_fndist, d->name, "near");
-}
-
-static int split_words(const char *s, char **w, int max) {
-    int n = 0;
-    const char *p = s;
-    while (*p && n < max) {
-        const char *b;
-        while (*p == ' ' || *p == '\t') p++;
-        if (!*p) break;
-        b = p;
-        while (*p && *p != ' ' && *p != '\t') p++;
-        w[n++] = cc_strndup(b, (size_t)(p - b));
-    }
-    return n;
 }
 
 /* REDECLCHK: two declarations of one object must agree on its type (qualifiers and an array bound left open do
@@ -217,7 +202,10 @@ static void add_global(Map *typedefs, Map *globals, Node *d) {
         v->has_page = 1;
         v->page = phys >> 14;
     } else {
-        v->addr = cc_near_addr(phys);
+        int di, found = 0;
+        for (di = 0; di < 4; di++)
+            if ((phys >> 14) == DPP[di]) { v->addr = (di << 14) | (phys & 0x3FFF); found = 1; break; }
+        if (!found) { v->addr = phys & 0x3FFF; v->has_page = 1; v->page = phys >> 14; }
     }
     map_put(globals, d->name, v);
 }
@@ -232,14 +220,6 @@ static int ty_align(const Type *t) {
         return a;
     }
     return t->size >= 2 ? 2 : 1;
-}
-
-static Map snap_map(const Map *src) {
-    Map d;
-    int i;
-    map_init(&d);
-    for (i = 0; i < src->n; i++) map_put(&d, src->keys[i], src->vals[i]);
-    return d;
 }
 
 static void copy_set(Map *dst, const Map *src) {
@@ -441,13 +421,14 @@ FileResult cc_compile_file(const char *path, const char *only) {
     volatile int ok = 0;
     memset(&fr, 0, sizeof fr);
     CC_TRY(jf) {
-        char *dir, *inc, *cmd, *cpp, *text, *src;
+        char *dir, *inc, *cmd, *cpp, *src;
         char root[1024];
         Node *file, *ext;
-        Map typedefs, globals, opts, file_aliased, bit_aliased, isr_calls, cast_aliased;
-        typedef struct { Node *fd; Map opts; } Pend;
+        Map typedefs, globals, file_aliased, bit_aliased, isr_calls, cast_aliased;
+        typedef struct { Node *fd; } Pend;
         Pend *volatile pend = NULL;
         volatile int np = 0, ncap = 0, i;
+
         int ver = sw_version();
         cc_arena_reset();
         dir = dirname_of(path);
@@ -464,7 +445,6 @@ FileResult cc_compile_file(const char *path, const char *only) {
         map_init(&g_fndist);
         map_init(&typedefs);
         map_init(&globals);
-        map_init(&opts);
         map_init(&file_aliased);
         map_init(&bit_aliased);
         map_init(&isr_calls);
@@ -478,11 +458,10 @@ FileResult cc_compile_file(const char *path, const char *only) {
                 ver, dir, root, inc, path);
         cpp = read_pipe(cmd);
         free(cmd);
-        text = sym_pragma_text(cpp);
-        free(cpp);
-        src = malloc(strlen(text) + 32);
+        src = malloc(strlen(cpp) + 32);
         if (!src) cc_raise("out of memory");
-        sprintf(src, "typedef int bit;\n%s", text);
+        sprintf(src, "typedef int bit;\n%s", cpp);
+        free(cpp);
         file = cc_parse_string(src, path);
         free(src);
         for (ext = file->decls; ext; ext = ext->next) {
@@ -516,28 +495,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
                     if (!pend) cc_raise("out of memory");
                 }
                 pend[np].fd = ext;
-                pend[np].opts = snap_map(&opts);
                 np++;
-            } else if (nk(ext, NK_Pragma)) {
-                char *w[16];
-                int nw = split_words(ext->pragma ? ext->pragma : "", w, 16);
-                if (nw >= 3 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "asmpro") == 0) {
-                    /* ASMPRO (support): '#pragma c166cc asmpro INSN [; INSN...]' gives the following functions a
-                       hand-written register-save prologue; '#pragma c166cc asmpro off' ends it */
-                    if (strcmp(w[2], "off") == 0) map_del(&opts, "asmpro");
-                    else {
-                        Opt *o = cc_alloc(sizeof *o);
-                        const char *t = strstr(ext->pragma, "asmpro") + 6;
-                        while (*t == ' ' || *t == '	') t++;
-                        o->is_str = 1;
-                        o->s = cc_strdup(t);
-                        map_put(&opts, "asmpro", o);
-                    }
-                } else if (nw >= 3 && strcmp(w[0], "c166cc") == 0) {
-                    Opt *o = cc_alloc(sizeof *o);
-                    o->b = strcmp(w[2], "on") == 0;
-                    map_put(&opts, w[1], o);
-                }
             }
         }
         {
@@ -638,7 +596,6 @@ FileResult cc_compile_file(const char *path, const char *only) {
             if (only && strcmp(name, only) != 0) continue;
             for (pass = 0; pass < 2; pass++) {
                 g = g_new(&typedefs, &globals);
-                g->opts = pend[i].opts;
                 copy_set(&g->file_aliased, &file_aliased);
                 copy_set(&g->isr_calls, &isr_calls);
                 {
@@ -670,6 +627,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
             fr.fn[fr.n].name = cc_strdup(name);
             fr.fn[fr.n].run = -1;
             {
+                /* RUNADDR: a function compiled for a run address other than its load address */
                 int ro = 0;
                 if (cc_run_get(name, &ro)) fr.fn[fr.n].run = ro;
             }
@@ -957,7 +915,7 @@ static void cd_object(FILE *out, Map *globals, Map *typedefs, Type *t, Node *ini
 int cc_data_file(const char *path, FILE *out) {
     volatile int ok = 0;
     CC_TRY(jf) {
-        char *dir, *inc, *cmd, *cpp, *text, *src;
+        char *dir, *inc, *cmd, *cpp, *src;
         char root[1024];
         Node *file, *ext;
         Map typedefs, globals;
@@ -982,11 +940,10 @@ int cc_data_file(const char *path, FILE *out) {
                 ver, dir, root, inc, path);
         cpp = read_pipe(cmd);
         free(cmd);
-        text = sym_pragma_text(cpp);
-        free(cpp);
-        src = malloc(strlen(text) + 32);
+        src = malloc(strlen(cpp) + 32);
         if (!src) cc_raise("out of memory");
-        sprintf(src, "typedef int bit;\n%s", text);
+        sprintf(src, "typedef int bit;\n%s", cpp);
+        free(cpp);
         file = cc_parse_string(src, path);
         free(src);
         fprintf(out, "; FILE %s\n", base);
@@ -996,18 +953,6 @@ int cc_data_file(const char *path, FILE *out) {
             if (nk(ext, NK_Typedef)) {
                 if (ext->name && strcmp(ext->name, "bit") == 0) continue;
                 map_put(&typedefs, ext->name, cc_type(ext->type, &typedefs));
-                continue;
-            }
-            if (nk(ext, NK_Pragma)) {
-                char *w[16];
-                int nw = split_words(ext->pragma ? ext->pragma : "", w, 16);
-                if (nw >= 4 && strcmp(w[0], "c166cc") == 0 && strcmp(w[1], "dpp") == 0) {
-                    char *ep = NULL;
-                    long idx = strtol(w[2], &ep, 10);
-                    if (!w[2][0] || *ep || idx < 0 || idx > 3)
-                        cc_raise("invalid DPP index '%s' in #pragma c166cc dpp (expected 0..3)", w[2]);
-                    DPP[idx] = (int)strtol(w[3], NULL, 16);
-                }
                 continue;
             }
             if (!nk(ext, NK_Decl)) continue;
