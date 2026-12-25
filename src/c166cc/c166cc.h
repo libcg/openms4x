@@ -328,7 +328,6 @@ struct Gen {
     int lastv_on[16]; int lastv_addr[16];
     int in_ptrdiff;    /* CACHEPREF: inside ptr-ptr subtraction operand allocation */
     int noxrnp;        /* NOXRNP scoped pragma: disable XRNP cache drop on XRAM 0xE000..0xE7FF byte stores */
-    int cmpwreg;       /* CMPWREG scoped pragma: load memory word RHS of word compare into a scratch register */
     int stmt_divs[40], nstmt_divs;
     int has_mdl, mdl_r, mdl_line, mdl_stmt;
     int has_lmd, lmd_lo, lmd_hi, lmd_line, lmd_stmt, lmd_svw;   /* LMDPROT */

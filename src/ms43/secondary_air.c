@@ -840,10 +840,8 @@ void sa_o2_response_diag(void) /* 430069: 0x3E464 */
                                     if (tab_curve_u8(TB_f3E464_2) < v_4007F) {
                                         if (tab_curve_u16(TB_f3E464_3) > x_E324) {
                                             if (tab_curve_u8(TB_f3E464_4) < x_E33B) {
-#pragma c166cc cmpwreg
                                                 if ((sint16)v_41174 <= (sint16)c_7095C) {
                                                     if ((sint16)v_41174 >= (sint16)c_70E84) {
-#pragma c166cc cmpwreg off
                                                         if (tab_dcurve_b_u8(c_6CECA, v_4007F) > x_E33B) {
                                                             if (bkb_40C6A[0].m_40D12 > c_70D9C || bkb_40C6A[0].m_40D12 < c_70D98) {
                                                                 if (cfg_cat_2bank_2o2 || cfg_cat_2bank_4o2) {
@@ -1018,10 +1016,8 @@ after_11:
                     if (opst_idle || opst_part_load) {
                         if (v_4007F < c_70BF7) {
                             if (tab_curve_u16(TB_f3E464_3) > x_E324) {
-#pragma c166cc cmpwreg
                                 if ((sint16)v_41174 <= (sint16)c_7095C) {
                                     if ((sint16)v_41174 >= (sint16)c_70E84) {
-#pragma c166cc cmpwreg off
                                         v_40424 = 0;
                                         if (v_40422 == 0)
                                             v_40422 = p->m_40D2F;

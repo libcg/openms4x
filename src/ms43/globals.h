@@ -106,7 +106,7 @@ extern uint16 tps_ad_state;                  /* 430069: 0xE17A; TPS adaptation s
 extern uint8 tps_ad_reset_tmr;               /* 430069: 0xFB4C; TPS spring-return check timer */
 extern uint8 tps_ad_lih_tmr;                 /* 430069: 0xFB4D; TPS limp-home check debounce timer */
 extern uint16 idle_air_mass_sp;              /* 430069: 0x408B8; idle air-mass setpoint */
-extern uint16 idle_rpm_err;                  /* 430069: 0x408D4; signed idle speed error */
+extern sint16 idle_rpm_err;                  /* 430069: 0x408D4; signed idle speed error */
 extern volatile uint8 mon_l2_rpm_cmp;        /* 430069: 0x40004; Level-2 safety monitor RPM comparison byte */
 extern uint8 mon_l2_wdg_state;               /* 430069: 0xE027; Level-2 safety monitor watchdog state byte (0x12/0x3B/0xCF) */
 extern uint16 pvs_ch1_adc;                   /* 430069: 0xE0FA; 10-bit pedal position sensor channel 1 ADC sample */
@@ -541,7 +541,8 @@ extern uint16 v_40692;
 extern uint16 v_40694;
 extern uint16 v_40696;
 extern uint16 v_40698;
-extern uint16 v_4069A, v_4069C, v_406AA, v_406B8, v_406BA, v_406BC, v_406CC;
+extern uint16 v_4069A, v_4069C, v_406AA, v_406B8, v_406BC, v_406CC;
+extern sint16 v_406BA;
 extern uint16 v_406D6, v_406D8, v_406DA, v_406DC, v_406DE, v_406E0, v_406E2, v_406E4, v_406E6;
 extern uint16 v_406E8, v_406EA;
 extern uint16 v_406F4;
@@ -607,14 +608,15 @@ extern uint16 isapwm_dri_lgrd_inc; /* 430069: 0x4087C */
 extern uint16 isapwm_tia_fac;      /* 430069: 0x4087E */
 extern uint16 v_40880;
 extern uint16 v_40886;
-extern uint16 v_4088A;
+extern sint16 v_4088A;
 extern uint16 v_4088E;
 extern uint16 v_40890;
 extern uint16 v_40892;
 extern uint16 v_4089A;
 extern uint16 isapwm_tps; /* 430069: 0x408A0 */
 extern uint16 v_408A2, v_408A4, v_408A6, v_408AC, v_408AE, v_408BA, v_408BC, v_408BE;
-extern uint16 v_408C0, v_408C2, v_408C4, v_408CE, v_408D2, v_408D6, v_408D8, v_408DA, v_408DC;
+extern uint16 v_408C0, v_408CE, v_408D2, v_408D6, v_408D8, v_408DA;
+extern sint16 v_408C2, v_408C4, v_408DC;
 extern uint16 v_408E2;
 extern uint16 v_408E6;
 extern uint16 v_408E8;
@@ -1317,7 +1319,8 @@ extern sint8 v_400E0, v_4020C, v_s8_40101, v_s8_4020A, v_s8_4020B;
 extern uint16 CC18_FE64, CCM6_FF26, e_F164, fv_80000, i_F8DC, i_FDB0, i_u16_FDA0, v_404E6;
 extern uint16 v_404E8, v_404EA, v_404EC, v_404EE, v_4050A, v_40532, v_405BA, v_405BE;
 extern uint16 v_406A0, v_406A2, v_406A4, v_406A6, v_406A8, v_406B0, v_406B2, v_406B4;
-extern uint16 v_406FE, v_4070A, v_4070C, v_40720, v_4075A, v_40766, v_407EA, v_40856;
+extern uint16 v_406FE, v_4070A, v_4070C, v_40720, v_4075A, v_40766, v_407EA;
+extern sint16 v_40856;
 extern uint16 v_40878, v_40882, v_40888, v_4088C, v_40894, v_40904, v_40906, v_40908;
 extern uint16 v_4090A, v_40C0A, v_40C0C, v_40C24, v_40C26, v_40C6A, v_40C6E, v_40C70;
 extern uint16 v_40DA6, v_40DA8, v_40DC8, v_40DCA, v_40DD8, v_40DDC, v_40DDE, v_40F14;

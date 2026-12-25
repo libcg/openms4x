@@ -1489,9 +1489,9 @@ void isa_adapt_limit_diag(void) /* 430069: 0x317D8; name inferred */
 #else
 			v_408C0 = lerp_s16(v_408C0, x_E084, (uint16)c_70B32 << 8);
 #endif
-			if ((sint16)v_408C0 > (sint16)v_408C4)
+			if ((sint16)v_408C0 > v_408C4)
 				fmon_fault_type = 1;
-			else if ((sint16)v_408C0 < (sint16)v_408C2)
+			else if ((sint16)v_408C0 < v_408C2)
 				fmon_fault_type = 2;
 			v_401F2 = maf_kgh >> 4;
 			fmon_report(FMON_REC(FLT_064), c_6D60E);
@@ -1520,7 +1520,7 @@ extern const uint16 c_706D0, c_707A6, c_708D4, c_708E8, c_70E48, c_70E4A, c_70E4
 extern const sint16 c_isapwm_i_max, c_isapwm_i_min;
 extern const uint8 c_70BAC, c_dyw_cycnr_is;
 extern const sint8 c_70E2D, c_70E30;
-extern uint16 v_408E0, v_40856, v_40884, v_40888, x_E192, x_E194, x_E196, x_E198, x_E19A, x_E3A2, x_E3A4;
+extern uint16 v_408E0, v_40884, v_40888, x_E192, x_E194, x_E196, x_E198, x_E19A, x_E3A2, x_E3A4;
 extern bit b_FD38_2;
 extern void isa_ad_limit(void), isapwm_lgrd(sint16 a, sint16 lo, sint16 hi);
 extern uint16 abs_s16_to_u16(uint16 a);
@@ -1625,9 +1625,9 @@ void isa_pwm_ctrl_update(void) /* 430069: 0x31C86; name inferred */
 		s = ((uint16)tab_curve_u8(TB_f31C86_2) << 8) + 0x8000;
 	} else
 		s = 0;
-	if (s < (sint16)v_4088A) {
+	if (s < v_4088A) {
 		t = v_4088A - (c_70BAC << (is_ad_tps_shift + 4));
-		if (t >= s && t < (sint16)v_4088A)
+		if (t >= s && t < v_4088A)
 			v_4088A = t;
 		else
 			v_4088A = s;
@@ -1672,7 +1672,7 @@ void isa_pwm_ctrl_update(void) /* 430069: 0x31C86; name inferred */
 			else
 				isapwm_lgrd(v_40884, c_70E4A, c_70E48);
 		}
-		if (s > (sint16)v_40856 && v_40FF8 == 0)
+		if (s > v_40856 && v_40FF8 == 0)
 			v_40856 = s;
 		b_FD38_1 = 0;
 	}
@@ -1799,7 +1799,7 @@ void isa_speed_err_update(void) /* 430069: 0x32114; name inferred */
 				if ((sint16)idle_rpm_err >= 0) {
 					v_401F8 = 0;
 					b_FD36_15 = 0;
-				} else if ((sint16)v_408DA >= (sint16)idle_rpm_err) {
+				} else if ((sint16)v_408DA >= idle_rpm_err) {
 					v_401F8 = 0xFF;
 					b_FD36_15 = 0;
 				} else if (b_FD36_15 || (sint16)idle_rpm_err <= -150) {
@@ -1814,7 +1814,7 @@ void isa_speed_err_update(void) /* 430069: 0x32114; name inferred */
 			}
 			if ((sint16)v_408DC > 0)
 				v_408DC = 0;
-			else if (c_70E74 > (sint16)v_408DC)
+			else if (c_70E74 > v_408DC)
 				v_408DC = c_70E74;
 		} else {
 			v_408DC = 0;

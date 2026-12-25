@@ -1573,7 +1573,7 @@ void vlim_cruise_pid_step(void) /* 430069: 0x1BE7E, 430037: 0x1B3F2 */
             }
         } else if (cruise_fsm_state != 0) {
             v_400B9 = 2;
-            if (c_70A1E < (sint16)v_406BA) {
+            if (c_70A1E < v_406BA) {
                 tmp = 0;
             } else {
                 if (b_FD18_0)
@@ -1605,7 +1605,7 @@ void vlim_cruise_pid_step(void) /* 430069: 0x1BE7E, 430037: 0x1B3F2 */
             else
                 out = 0;
             if (st != 0) {
-                if (c_70E23 > (sint16)v_406BA && (!opst_puc || v_4115A >= vs_filt_u16)) {
+                if (c_70E23 > v_406BA && (!opst_puc || v_4115A >= vs_filt_u16)) {
                     tmp = tab_curve_u16(VSEL(0x001E3A58, 0x001E3200));
                     if (out < tmp) {
                         out = tmp;

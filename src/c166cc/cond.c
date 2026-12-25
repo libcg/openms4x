@@ -1354,8 +1354,10 @@ char *g_cond_leaf(Gen *g, Node *e) {
                 g_free(g, rhs);
                 rhs = op_reg(t, size);
             }
-            if (g->cmpwreg && F.CMPWREG && size == 2 && farcmp < 0 && strcmp(rhs.kind, "mem") == 0) {
-                /* CMPWREG (scoped pragma): load the memory word right operand of a word compare into a scratch register
+            if (F.CMPWREG && size == 2 && farcmp < 0 && strcmp(rhs.kind, "mem") == 0 &&
+                nk(e->right, NK_Cast) && g_etype(g, e->right) && g_etype(g, e->right)->sign &&
+                g_etype(g, e->right->expr) && !g_etype(g, e->right->expr)->sign && g_etype(g, e->right->expr)->size == 2) {
+                /* CMPWREG: load a (sint16)-cast uint16 memory word right operand of a word compare into a scratch register
                  * (069 f_3E464 0x3E5F8/0x3E9E2, 037 f37_46708 0x4689C/0x46C86; also carved f_45474 / f37_49BBE). */
                 int t = g_alloc(g, size, 0, 1);
                 g_to_reg(g, rhs, t, size, 0);
