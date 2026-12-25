@@ -2049,7 +2049,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         if (!cc || strcmp(cc->kind, "const") != 0) kc = -1;
     }
     r = g_to_some_reg(g, op, size, 0);
-    if (g->rvstore && size == 2 && kind_is(op, "reg") && reg_has(g, r)) {
+    if (F.RVSTORE && size == 2 && kind_is(op, "reg") && reg_has(g, r) && nk(rhs, NK_Cast) && op.ty && !ty_is_ptr(op.ty) && v->ty && v->ty->sign != op.ty->sign) {
         int t = g_alloc(g, 2, 0, 1);
         g_emitf(g, "mov r%d, r%d", t, r);
         g_clobber(g, t);

@@ -34,7 +34,8 @@ mov r4, #0x7FFF
 mov [0x86C4], r4
 jmpr cc_UC, _L2
 _L1:
-mov [0x86C4], r9
+mov r4, r9
+mov [0x86C4], r4
 _L2:
 mov r9, [r0+]
 add r0, #6

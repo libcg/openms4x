@@ -11,7 +11,5 @@ void f_45474(void)
     sint32 d;
     d = f_45C3A(x_E378, x_E364, v_40DA6, 0x0200);
     x_E378 = d >> 1;
-#pragma c166cc rvstore
     x_E364 = d;
-#pragma c166cc rvstore off
 }

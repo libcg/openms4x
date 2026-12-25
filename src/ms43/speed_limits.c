@@ -1589,9 +1589,7 @@ void vlim_cruise_pid_step(void) /* 430069: 0x1BE7E, 430037: 0x1B3F2 */
             if (tmp > 0x7FFF) {
                 v_406C4 = 0x7FFF;
             } else {
-#pragma c166cc rvstore
                 v_406C4 = (sint16)tmp;
-#pragma c166cc rvstore off
             }
             st = 1;
         } else {

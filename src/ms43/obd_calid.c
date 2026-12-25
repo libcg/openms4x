@@ -62,9 +62,7 @@ void obd_mode9_calid_reply(void) /* 430069: 0x1614C */
         do {
             p -= 0x002E;
             if (*p != 0xFF) {
-#pragma c166cc rvstore
                 i_hp_F906 = p;
-#pragma c166cc rvstore off
                 break;
             }
             n--;

@@ -1845,7 +1845,7 @@ void g_lassign(Gen *g, Var *v, Node *e) {
             g_invalidate_var(g, v->name);
             return;
         }
-        if (g->rvstore && is_kind(x, "pair") && reg_has(g, x.lo) && reg_has(g, x.hi)) {
+        if (F.RVSTORE && is_kind(x, "pair") && reg_has(g, x.lo) && reg_has(g, x.hi) && !v->has_page && v->ty && (v->ty->is_huge || (!ty_is_ptr(v->ty) && v->ty->sign))) {
             LVal t = g_lalloc(g, -1);
             g_emitf(g, "mov r%d, r%d", t.lo, x.lo);
             g_emitf(g, "mov r%d, r%d", t.hi, x.hi);

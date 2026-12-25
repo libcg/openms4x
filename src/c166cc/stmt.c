@@ -1166,8 +1166,6 @@ void g_stmt(Gen *g, Node *s) {
                 w[nw++] = tok;
             }
         }
-        if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "rvstore"))
-            g->rvstore = F.RVSTORE && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "lbrclr"))
             g->lbrclr = F.LBRCLR && !(nw >= 3 && !strcmp(w[2], "off"));
         if (nw >= 2 && !strcmp(w[0], "c166cc") && !strcmp(w[1], "noxrnp"))

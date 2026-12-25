@@ -1393,9 +1393,7 @@ void fuel_wall_film_trans_step(void) /* 430069: 0x45474 */
 
         if (abs_s32(d) <= abs_s32(x_s32_E378)) {
             x_s32_E37C = 0;
-#pragma c166cc rvstore
             x_s32_E378 = d;
-#pragma c166cc rvstore off
         } else {
             x_s32_E37C = d - x_s32_E378;
         }
