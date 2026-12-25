@@ -282,7 +282,7 @@ void lam_bank_d25_bit4_check(void) /* 430069: 0x1E15A */
 }
 
 #if SW_VERSION == 430069
-#pragma c166cc cpu21 on
+#pragma c166cc cpu21s on
 #endif
 void asc0_rx_reset(void) /* 430069: 0x1FA82; name inferred */
 {
@@ -395,7 +395,7 @@ void ds2_tx_pec1_start(void) /* 430069: 0x1FCAE */
 }
 
 #if SW_VERSION == 430069
-#pragma c166cc cpu21 off
+#pragma c166cc cpu21s off
 #endif
 void ds2_cmd_reset_ack(void) /* 430069: 0x1FFF0 */ { ds2_session_mode_reset(); asc0_rx_restart(); b_FD00_3 = 1; ds2_reply_ack(); }
 

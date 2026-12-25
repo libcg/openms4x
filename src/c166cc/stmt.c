@@ -253,8 +253,6 @@ void g_expr_stmt(Gen *g, Node *e) {
                 if (!mb) continue;
                 if (addr >= 0xF000 && addr < 0xF200)
                     g_emit(g, "extr #1");
-                else if (opt_true(g, "cpu21"))
-                    g_emit(g, "atomic #1");
                 else if (opt_true(g, "cpu21s") && g_cpu21_hazard(g, b3))
                     g_emit(g, "atomic #1");
                 else if (F.BFLDADJ && addr >= 0xFD00 && addr < 0xFE00 && g->nout == n0 && g->nout &&
