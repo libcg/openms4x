@@ -92,7 +92,7 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         x_E214 = 0;
         x_E216 = 0;
         x_E218 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
         RST0
         RST1
         RST2
@@ -173,7 +173,7 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
                 FLT_CHECK(FLT_152, c_6DD9E, c_abc_max_dmtl, c_abc_max_dmtl, flt_dmtl_pump_stage)
             }
         }
-#if SW_VERSION >= 430069   /* 430037 does not reset the banks again once started */
+#if SW_VERSION >= 430064   /* 430037 does not reset the banks again once started */
     } else {
         if (!b_FD3C_0) {
             RST0

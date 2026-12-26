@@ -201,7 +201,7 @@ after_FD1C_15:
                 can_rx_amt_timeout_reset();
             else {
                 can_rx_gear_sel = x_E1A3 & 7;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
                 if (can_rx_gear_sel == 6)
                     can_rx_gear_sel = 5;
 #endif
@@ -297,7 +297,7 @@ end_msg0:
             else {
                 i_FDAE = x_E1A3;
                 can_rx_gear_sel = x_E1A3 & 7;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
                 if (can_rx_gear_sel == 6)
                     can_rx_gear_sel = 5;
 #endif
@@ -579,7 +579,7 @@ end_msg0:
         i_FB62 = x_E0BA >> 2;
         fmon_fault_type = 1;
         FLT_RPTX(FLT_158, b_FDC4_14, v_410F2, FLT_NMASK(FLT_158))
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     } else if (!can_rx_cruise_btn && i_FB64 == 0 && i_FB66 == 0 && i_FB65 == 0) {
         FLT_RPTX(FLT_158, b_FDC4_14, v_410F2, FLT_NMASK(FLT_158))
 #endif
@@ -775,7 +775,7 @@ end_msg4:
         can_rx_clr_fd22_15();
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     if (flag_at_in_gear != b_FD20_14)
         b_FD20_15 = 1;
     b_FD20_14 = flag_at_in_gear;
@@ -925,14 +925,14 @@ end_msg4:
         scratch_bit2 = b_FD22_2;
         switch (v_40118) {
         case 2:
-            #if SW_VERSION >= 430069
+            #if SW_VERSION >= 430064
             scratch_bit5 = 1;
             #else
             scratch_bit4 = 1;
             #endif
             break;
         case 1:
-            #if SW_VERSION >= 430069
+            #if SW_VERSION >= 430064
             scratch_bit4 = 1;
             #else
             scratch_bit5 = 1;

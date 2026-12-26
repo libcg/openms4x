@@ -1288,7 +1288,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
         if (flt_tps_plaus || flt_crank_sensor || flt_crank_cam_sync || flt_tco_plaus || flt_maf_sensor || flt_cp_valve_stage || flt_cp_purge_flow || ds2_session_active
             || flt_sa_valve_stage || flt_sa_flow_diag || flt_knock_cyl1 || flt_knock_cyl2 || flt_knock_cyl3 || flt_knock_cyl4 || flt_knock_cyl5 || flt_knock_cyl6
             || lam_mv_dif_cp <= c_7070E
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
             || vb <= c_obd_vb_min
 #endif
             ) {
@@ -1348,7 +1348,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
                 p->m_40D90 = (uint8)(p->m_40D8E >> 4);
                 if (p == bkb_40C6A) {
                     if (p->m_40D3A != 5) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
                         if (c_70E04) {
                             FLT_REPORT(FLT_035, FDEF_5AF3C(FLT_035), b_FDB6_3)
                         }
@@ -1360,7 +1360,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
                     }
                 } else {
                     if (p->m_40D3A != 5) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
                         if (c_70E04) {
                             FLT_REPORT(FLT_044, FDEF_5AF3C(FLT_044), b_FDB6_12)
                         }

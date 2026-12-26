@@ -189,7 +189,7 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     f_59422();
     lam_bank_accum_init();
     lam_ls_diag_banks_init();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     lam_bank_accum_zero();
 #endif
     f_1E1B8();

@@ -41,7 +41,10 @@ extern void obd_pid_reply_air_stat(uint8 a);
 #define REPLY4_REC  v_4104A
 #define PID_LOAD_REPLY(a)  obd_pid_reply_u8(a)
 #else
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430064
+void f64_14FB4(uint16 a);
+#define PID_LOAD_REPLY(a)  f64_14FB4(a)
+#elif SW_VERSION >= 430056
 void f56_14FA4(uint16 a);
 #define PID_LOAD_REPLY(a)  f56_14FA4(a)
 #elif SW_VERSION >= 430055
@@ -88,7 +91,7 @@ void f55_14FA4(uint16 a)
         obd_tx_d0 = (uint8)(a / c55_70B63);
     obd_tx_len = 7;
 }
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430064
 extern const uint8 c56_70B65;
 /* f56_14FA4 (430056): OBD PID calculated load encoder (saturating a / c56_70B65). */
 void f56_14FA4(uint16 a)
@@ -97,6 +100,17 @@ void f56_14FA4(uint16 a)
         obd_tx_d0 = 0xFF;
     else
         obd_tx_d0 = (uint8)(a / c56_70B65);
+    obd_tx_len = 7;
+}
+#elif SW_VERSION < 430069
+extern const uint8 c64_70B7B;
+/* f64_14FB4 (430064): OBD PID calculated load encoder (saturating a / c64_70B7B). */
+void f64_14FB4(uint16 a)
+{
+    if ((uint8)(a >> 8) >= c64_70B7B)
+        obd_tx_d0 = 0xFF;
+    else
+        obd_tx_d0 = (uint8)(a / c64_70B7B);
     obd_tx_len = 7;
 }
 #endif
@@ -154,7 +168,7 @@ void obd_pid_reply_tps(uint16 a) /* 430069: 0x15102; 430037: 0x14F0A */
     obd_tx_len = 7;
 }
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 /* obd_pid_reply_speed: store one reply byte and the fixed reply length (7), the PID_SPEED reply. In 430069 this is a
  * second copy of the obd_pid_reply_u8 body. 430037 has only one such body (0x14EAC, obd_pid_reply_u8), and its callers of
  * obd_pid_reply_speed reach that body (150A4 -> 14EAC), so obd_pid_reply_speed is not defined separately there. */

@@ -659,7 +659,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     ch_2_timer_reset();
     iga_lgrd_ch();
     b_FD52_6 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     b_FD44_4 = 0;
     b_FD44_5 = 0;
 #endif
@@ -920,7 +920,7 @@ void lam_ch0_diag_state_reset(void) /* 430069: 0x3B2DA */
     lam_ch_e412_clear(0);
     b_FD40_14 = 0;
     v40135_mask_set(1);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     v_40F70 = 0;
     v_40F72 = 0;
 #endif
@@ -941,7 +941,7 @@ void lam_ch1_diag_state_reset(void) /* 430069: 0x3B318 */
     lam_ch_e412_clear(1);
     b_FD40_14 = 0;
     v40135_mask_set(1);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     v_40F88 = 0;
     v_40F8A = 0;
 #endif
@@ -961,7 +961,7 @@ void lam_ch2_diag_state_reset(void) /* 430069: 0x3B356 */
     BANK_B(0).m_40C6E &= 0xFFBF;
     lam_ch_e412_clear(2);
     b_FD40_13 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     v_40FB0 = 0;
     v_40FB2 = 0;
 #endif
@@ -981,7 +981,7 @@ void lam_ch3_diag_state_reset(void) /* 430069: 0x3B38E */
     BANK_B(1).m_40C6E &= 0xFFBF;
     lam_ch_e412_clear(3);
     b_FD40_13 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     v_40FC8 = 0;
     v_40FCA = 0;
 #endif

@@ -118,14 +118,14 @@ extern const uint8 c37_70D00, c37_70D01;
 extern uint8 v55_40491;
 extern const uint8 c55_70C22, c55_70C21;
 #endif
-#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#if SW_VERSION >= 430056 && SW_VERSION < 430064
 #define LAM_HOLD     v56_40496
 #define LAM_HOLD_OFF c56_70C24
 #define LAM_HOLD_ON  c56_70C23
 extern uint8 v56_40496;
 extern const uint8 c56_70C24, c56_70C23;
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 #define LAM_HOLD     v_41B6C
 #define LAM_HOLD_OFF c_t_dly_fuc_can_on
 #define LAM_HOLD_ON  c_t_dly_fuc_can_off

@@ -113,7 +113,7 @@ extern const sint16 c_70E52, c_70E72;
 extern const uint8 c_70DCD;
 extern const sint8 c_70E2E;
 extern bit b_FD16_8, b_FD16_10, b_FD16_11, b_FD16_12;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 #define F1AF9A_REP flag_igk_on
 #else
 #define F1AF9A_REP 1
@@ -229,7 +229,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         b_FD16_8 = 0;
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430064 only, no counterpart in 430037 */
 /* Reload throttle fault records 0x992A and 0x9936 and reset adaptation flags. */
 void thr_flt992a_9936_reload(void) /* 430069: 0x3F6B6 */
 {

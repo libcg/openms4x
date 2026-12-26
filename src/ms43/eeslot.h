@@ -6,6 +6,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/layout.h"
+#elif SW_VERSION == 430064
+#include "ver/430064/layout.h"
 #elif SW_VERSION == 430056
 #include "ver/430056/layout.h"
 #elif SW_VERSION == 430055

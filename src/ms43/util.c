@@ -369,7 +369,7 @@ void ign_trim_state_init(void) /* 430069: 0x2C27C */
     v_4021F = 0x80;
     v_4049C = 0x80;
     v_4049D = 0x80;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     x_E2C6 = v_40848 = x_E382 = 0x8000;
 #elif SW_VERSION >= 430055
     v_40848 = x_E382 = 0x8000;
@@ -746,7 +746,7 @@ void lam_adc_channels_sample(void) /* 430069: 0x5937A */
     }
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430064   /* 430069 only, no counterpart in 430037 */
 void lam_bank_accum_zero(void) /* 430069: 0x59408 */ { v_40CBA = 0; v_40CBC = 0; v_40CC0 = 0; v_40E28 = 0; v_40E2A = 0; v_40E2E = 0; }
 #endif
 

@@ -686,7 +686,7 @@ extern bit b56_FD34_9;
 void fmem_idle_adapt_diag(void) /* 430069: 0x41E32 */
 {
     if (flag_igk_on && n_425EC() != 0 && opst_idle
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
         && v_401B3 == 0
 #elif SW_VERSION >= 430056
         && b56_FD34_9

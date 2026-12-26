@@ -248,7 +248,7 @@ void ign_angle_ramp_limit(void) /* 430069: 0x2C2E0; 430037: f37_307DC */
 #else
             if (isa_pwm_ctrl_active || b_FD16_13) {
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
                 if (cfg_trans_smg)
                     goto alt_corr;
                 if (cfg_trans_auto)
@@ -410,7 +410,7 @@ corr_done:
         }
         /* common corrections */
         if (b_FD38_3 && !vanos_ex_timer_done) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
             b_FD32_15 = 1;
 #endif
             v_40840 = sub_u16_sat(v_40840, c_706B2 << v_40425);
@@ -418,11 +418,11 @@ corr_done:
                 HI_BYTE(v_40840) = v_401D5;
                 LO_BYTE(v_40840) = 0;
             }
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
             v_4084A = c_708C0;
 #endif
             v_4083E = mul_s16_shr8_sat(v_40840 + 0x8000, tab_dcurve_w_u8(c_6C70C, idle_rpm_err + 0x8000) << 1) + 0x8000;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
         } else if (v_4084A == 0) {
             b_FD32_15 = 0;
 #else
@@ -438,7 +438,7 @@ corr_done:
                 v_4083E = v_40840 = 0x8000;
             }
         }
-#if SW_VERSION >= 430069   /* 430037: no v_4084A / x_E2C6 / v_40848 block */
+#if SW_VERSION >= 430064   /* 430037: no v_4084A / x_E2C6 / v_40848 block */
         v_4084A = sub_u16_sat(v_4084A, TICK5);
         v_401DA = tab_dmap_bw_u8(c_6C89C, v_4040D, x_E0E4);
         if (v_401DA > HI_BYTE(x_E2C6))

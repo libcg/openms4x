@@ -53,7 +53,7 @@ void lam_adapt_limits_update(uint16 *p) /* 430069: 0x5CA2E */
             && !flt_tps_plaus && !flt_tia_plaus && !flt_crank_cam_sync && !flt_vanos_in_stage && !flt_vanos_ex_stage
             && !flt_tco_plaus && !b_FDC2_15 && !b_FDC2_13 && !flt_sa_valve_stage && !flt_sa_flow_diag && flag_sa_diag_done
             && ((lam_bank_sel && !flt_o2_heat_up_b2 && !b_FDB4_7 && !b_FDB4_11) || (!lam_bank_sel && !flt_o2_heat_up_b1 && !b_FDB4_5 && !b_FDB4_9))
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
             && ((lam_bank_sel && !b_FD3C_15) || (!lam_bank_sel && !b_FD3C_14))
 #endif
             ) {
@@ -119,7 +119,7 @@ extern void lsh_pwm_duty_store(uint8 *p), lsh_pwm_slot_start(uint8 *p);
 /* lsh_heater_bank_fsm: per-bank state machine over the four 24-byte bank records at 0x8F66/0x8F7E/0x8FA6/0x8FBE,
    bank range and step from b_FD1A_x, bank parameters from the pointer table c_6CC14. */
 /* 430069 passes these values through lsh_duty_vb_scale; 430037 uses them directly */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 #define V69_3B45C(x) lsh_duty_vb_scale(x)
 #else
 #define V69_3B45C(x) (x)
@@ -185,7 +185,7 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 				break;
 			case 2:
 				if (!b_FD42_4) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 					if (*c_6CC14[y_40402].p4 >= y_403FD && *c_6CC14[y_40402].pA < *c_6CC14[y_40402].p0
 					    && *c_6CC14[y_40402].pA > *c_6CC14[y_40402].p2) {
 						p->v6 = lsh_duty_vb_scale(0xFF);
@@ -212,7 +212,7 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 			case 4:
 				if (p->cnt < y_70CA0) {
 					p->cnt++;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 					p->v6 = lsh_duty_vb_scale(0xFF);
 					lsh_pwm_duty_store(&p->v6);
 #endif
@@ -320,7 +320,7 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 				break;
 			}
 			p->nxt = 8;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 			p->wA = mulfrac_u16(vb_adc_raw * vb_adc_raw, (uint16)p->v6 << 8);
 			switch (y_40402) {
 			case 0: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;

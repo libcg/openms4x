@@ -387,7 +387,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     else
         x_E04E = tab_curve_near_u16(T_402A, sub_u8_sat(v_40025, v_401C1));
 
-#if SW_VERSION < 430069
+#if SW_VERSION < 430064
     if (flt_tps_plaus) {
         w9 = x_E03C;
         w8 = 0x03FF;
@@ -398,7 +398,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         w9 = x_E060;
         w8 = x_E07A;
     } else {
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430064
         if (tq_limit_mode == 5) w9 = x_E0BA;
         else if (tq_limit_mode == 2) w9 = x_E062;
 #else
@@ -454,7 +454,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
 #else   /* fcut_req_misfire_cat, fcut_req_mon_l2_b: 430069 only */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     if ((uint16)fcut_req_tq_limit == 0x3F) {
         x_E038 = 0;
     } else {

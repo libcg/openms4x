@@ -10,6 +10,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/layout.h"
+#elif SW_VERSION == 430064
+#include "ver/430064/layout.h"
 #elif SW_VERSION == 430056
 #include "ver/430056/layout.h"
 #elif SW_VERSION == 430055
@@ -210,6 +212,191 @@ struct bank_b {
     uint8   m_40D27;
     uint8   m_40D28;
     uint8 pad20[0x1];
+    union w16b m_40D2A;
+    uint8 pad21[0x1];
+    uint8   m_40D2D;
+    uint8   m_40D2E;
+    uint8   m_40D2F;
+    uint8 pad23a[0x2];
+    uint8   m_40D32;
+    uint8 pad23b[0x1];
+    uint16  m_40D34;
+    uint16  m_40D36;
+    uint8   m_40D38;
+    uint8   m_40D39;
+    uint8   m_40D3A;
+    uint8   m_40D3B;   /* 430069 offset 0xD1 */
+    uint8   m_40D3C;
+    uint8   m_40D3D;
+    uint16  m_40D3E;
+    uint16  m_40D40;
+    uint16  m_40D42;
+    uint16  m_40D44;
+    sint16  m_40D46;
+    uint16  m_40D48;
+    uint16  m_40D4A;
+    uint8   m_40D4C;
+    uint8   m_40D4D;
+    uint8   m_40D4E;
+    uint8   m_40D4F;
+    uint8   m_40D50;
+    uint8   m_40D51;
+    uint8   m_40D52;
+    uint8 pad28[0x1];
+    uint16  m_40D54;
+    uint16  m_40D56;
+    uint16  m_40D58;
+    uint16  m_40D5A;
+    uint16  m_40D5C;
+    uint16  m_40D5E;
+    uint16  m_40D60;
+    uint8   m_40D62;   /* 430069 offset 0xF8 */
+    uint8 pad29[0x1];
+    uint16  m_40D64;
+    uint16  m_40D66;
+    uint32  m_40D68;
+    uint8   m_40D6C;
+    uint8 pad31[0x1];
+    uint8   m_40D6E;
+    uint8   m_40D6F;
+    uint8   m_40D70;
+    uint8 pad32[0x13];
+    uint16  m_40D84;
+    uint16  m_40D86;
+    uint16  m_40D88;
+    uint16  m_40D8A;
+    uint16  m_40D8C;
+    uint16  m_40D8E;
+    uint16  m_40D90;   /* 430069 offset 0x126 */
+    uint16  m_40D92;
+    uint16  m_40D94;
+    uint16  m_40D96;
+    uint16  m_40D98;
+    uint16  m_40D9A;
+    uint16  m_40D9C;
+    uint16  m_40D9E;
+    uint16  m_40DA0;
+    uint16  m_40DA2;
+    uint16  m_40DA4;
+    uint16  m_40DA6;
+    uint16  m_40DA8;
+    uint16  m_40DAA;
+    uint8 pad35[0x2];
+    uint16  m_40DAE;
+    uint8   m_40DB0;
+    uint8   m_40DB1;   /* 430069 offset 0x147 */
+    uint8   m_40DB2;
+    uint8   m_40DB3;
+    uint8   m_40DB4;
+    uint8   m_40DB5;
+    uint8   m_40DB6;
+    uint8   m_40DB7;
+    uint16  m_40DB8;
+    uint16  m_40DBA;
+    uint16  m_40DBC;
+    uint16  m_40DBE;
+    uint16  m_40DC0;   /* 430069 offset 0x156 */
+    uint16  m_40DC2;   /* 430069 offset 0x158 */
+    uint8 pad36b[0x4];
+    union w16b m_40DC8;   /* b.hi: byte 40DC9 */
+    union w16b m_40DCA;   /* b.hi: byte 40DCB */
+    uint16  m_40DCC;
+    uint16  m_40DCE;
+    uint8 pad38[0x8];
+};
+#elif SW_VERSION >= 430064
+struct bank_b {
+    struct bkb_w0 m_40C6A;   /* bit 8 is read on its own */
+    uint8 pad0[0x2];
+    uint16  m_40C6E;
+    uint16  m_40C70;
+    union w16b m_40C72;   /* b.hi: byte 40C73 */
+    uint16  m_40C74;
+    uint16  m_40C76;
+    uint16  m_40C78;
+    uint16  m_40C7A;
+    uint8 pad2[0x1];
+    uint8   m_40C7D;
+    uint16  m_40C7E;
+    uint16  m_40C80;
+    union w16b m_40C82;   /* b.hi: byte 40C83 */
+    uint16  m_40C84;
+    uint16  m_40C86;
+    uint16  m_40C88;
+    uint16  m_40C8A;
+    uint8 pad4[0x4];
+    union w16b m_40C90;   /* b.hi: byte 40C91 */
+    union w16b m_40C92;   /* b.hi: byte 40C93 */
+    uint16  m_40C94;
+    uint16  m_40C96;
+    uint16  m_40C98;
+    union w32w m_40C9A;
+    uint16  m_40C9E;
+    uint16  m_40CA0;
+    uint8 pad7[0x4];
+    uint16  m_40CA6;
+    uint16  m_40CA8;
+    uint8 pad8[0x2];
+    uint16  m_40CAC;
+    uint16  m_40CAE;
+    uint16  m_40CB0;
+    uint16  m_40CB2;
+    uint16  m_40CB4;
+    uint16  m_40CB6;
+    uint16  m_40CB8;
+    union w32w m_40CBA;
+    sint16  m_40CBE;   /* 430069 offset 0x54 */
+    uint16 m_40CC0;
+    uint16  m_40CC2;
+    uint16  m_40CC4;
+    uint16  m_40CC6;
+    uint16  m_40CC8;
+    union w32w m_40CCA;
+    uint16  m_40CCE;
+    uint16  m_40CD0;
+    uint8 pad13[0x2];
+    uint16  m_40CD4;
+    uint16  m_40CD6;
+    uint16  m_40CD8;
+    uint16  m_40CDA;
+    sint16  m_40CDC;
+    sint16  m_40CDE[8];
+    uint16  m_40CEE;
+    uint16  m_40CF0;
+    uint16  m_40CF2;
+    sint16  m_40CF4;
+    sint16  m_40CF6[8];
+    uint16  m_40D06;
+    uint16  m_40D08;
+    uint8   m_40D0A;
+    uint8   m_40D0B;
+    uint8   m_40D0C;
+    uint8   m_40D0D;
+    uint8   m_40D0E;
+    uint8   m_40D0F;
+    uint8   m_40D10;
+    uint8   m_40D11;
+    uint8   m_40D12;
+    uint8 pad16b[0x2];
+    uint8   m_40D16;
+    uint8   m_40D17;
+    uint8   m_40D18;
+    uint8   m_40D19;
+    uint8 pad17b[0x1];
+    uint8   m_40D1B;
+    uint8   m_40D1C;
+    uint8   m_40D1D;
+    uint8   ti_ad_fac_fac;
+    uint8   ti_ad_add_fac;
+    uint8 pad18[0x1];
+    uint8   m_40D21;
+    uint8 pad19[0x1];
+    uint8   m_40D23;
+    uint8   m_40D24;
+    uint8   m_40D25;
+    uint8   m_40D26;
+    uint8   m_40D27;
+    uint8   m_40D28;
     union w16b m_40D2A;
     uint8 pad21[0x1];
     uint8   m_40D2D;

@@ -8,6 +8,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/cal.h"
+#elif SW_VERSION == 430064
+#include "ver/430064/cal.h"
 #elif SW_VERSION == 430056
 #include "ver/430056/cal.h"
 #elif SW_VERSION == 430055

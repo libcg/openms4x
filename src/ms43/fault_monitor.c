@@ -662,12 +662,12 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 
 	if (flag_igk_on) {
 		if (flag_eol_mode_active) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 			if (vb_adc_raw > c_70C38)
 #endif
 			{
 				if (v_40F66.v6 != 0
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     && v_40F66.st3 == 5
 #endif
     ) {
@@ -679,7 +679,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				}
 				if (cfg_cat_2bank_2o2 || cfg_cat_2bank_4o2) {
 					if (v_40F7E.v6 != 0
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     && v_40F7E.st3 == 5
 #endif
     ) {
@@ -693,7 +693,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				if (b_FD40_13) {
 					if (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) {
 						if (v_40FA6.v6 != 0
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     && v_40FA6.st3 == 5
 #endif
     ) {
@@ -705,7 +705,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 						}
 					if (cfg_cat_2bank_4o2) {
 						if (v_40FBE.v6 != 0
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     && v_40FBE.st3 == 5
 #endif
     ) {
@@ -1502,7 +1502,7 @@ extern const uint16 c_70762, c_7075E;
 extern const uint8 c_6DBA4[], c_6DBBA[], c_6DB78[], c_6DB8E[], c_6DBD0[], c_6DBE6[];
 extern void fmon_report(uint8 *a, const uint8 *b);
 /* 430037/430056 have no vb_adc_raw > c_70C38 test */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
 #define FBD5_OK (vb_adc_raw > c_70C38)
 #else
 #define FBD5_OK 1
@@ -1823,9 +1823,12 @@ extern uint16 v37_40BEC, v37_40D4A;
 #elif SW_VERSION < 430056
 extern bit b55_FD4A_2;
 extern uint16 v55_40C36, v55_40D94;
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430064
 extern bit b56_FD4A_6;
 extern uint16 v56_40C3E, v56_40D9C;
+#elif SW_VERSION < 430069
+extern bit b64_FD4C_2;
+extern uint16 v64_40C4A, v64_40DB6;
 #endif
 extern uint16 v_40FE8;
 extern const uint8 c_70BFC, c_70C13, c_70BCE, c_70BD2, c_70C63, c_70C62;
@@ -1838,8 +1841,10 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 		    !b_FD94_7 && ((v37_40BEC | v37_40D4A) & 1) == 1 && !b37_FD48_5 && !b_FDB2_0 &&
 #elif SW_VERSION < 430056
 		    !b_FD94_7 && ((v55_40C36 | v55_40D94) & 1) == 1 && !b55_FD4A_2 && !b_FDB2_0 &&
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430064
 		    !b_FD94_7 && ((v56_40C3E | v56_40D9C) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
+#elif SW_VERSION < 430069
+		    !b_FD94_7 && ((v64_40C4A | v64_40DB6) & 1) == 1 && !b64_FD4C_2 && !b_FDB2_0 &&
 #endif
 		    !flt_tia_plaus && !flt_cp_valve_stage && vanos_bank_a_state != 3 && !flt_crank_cam_sync && !b_FDB2_3 && !flt_vanos_any && !flt_tps_plaus && !flt_cp_purge_flow
 #if SW_VERSION >= 430069

@@ -830,18 +830,24 @@ extern sint16 mulfrac_s16(uint16 a, uint16 b);
 extern sint16 mul_s16_shr12_sat(sint16 a, uint16 b);
 extern void thr_adapt_airflow_step(void);
 
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430064 && SW_VERSION < 430069
+#define TB(x) ((const uint8 *)((x) - 0x78))
+#define TW(x) ((const uint16 *)((x) - 0x78))
+#define T16(x) ((uint16)((x) - 0x78))
+#elif SW_VERSION >= 430055 && SW_VERSION < 430064
 #define TB(x) ((const uint8 *)((x) - 0xA4))
 #define TW(x) ((const uint16 *)((x) - 0xA4))
+#define T16(x) ((uint16)((x) - 0xA4))
 #else
 #define TB(x) ((const uint8 *)(x))
 #define TW(x) ((const uint16 *)(x))
+#define T16(x) ((uint16)(x))
 #endif
 
 
 void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
 {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     sint16 trim;
 #endif
 #if SW_VERSION >= 430055
@@ -849,7 +855,7 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
 #endif
     uint16 mapv;
     uint16 prev;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     auto sint16 tmp9;
 #else
     sint16 tmp9;
@@ -1062,7 +1068,7 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
     }
     if (x_vol_u16_E0FE <= v_4101E)
         v_41006 = x_vol_u16_E0FE;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
     if (!opst_stop && !opst_start) {
         if (!b_FD44_5) {
             if (vanos_in_timer_done) {
@@ -1105,17 +1111,17 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
     }
     if (!cfg_trans_auto && !cfg_trans_smg && opst_part_load && flag_clutch_pressed && !b_FDC4_2 && v_4047F < c_70DEC && v_40433 > c_70D11 && b_FD44_4) {
         v_4040C = tab_dmap_ww_u8(TB(0x4E38), x_E0E4, x_vol_u16_E0FE);
-        x_E354 = tab_dmap_bb_u16(0x4E50, (uint8)(eng_rpm_accel + 0x80), v_4040C);
+        x_E354 = tab_dmap_bb_u16(T16(0x4E50), (uint8)(eng_rpm_accel + 0x80), v_4040C);
         v_4040E = clamp_s16((sint16)(v_4040C + x_E354 - 0xFF), 0, 0xFF);
         v_4040D = v_4040C;
     } else {
         v_4040D = 0;
         v_4040E = 0xFF;
     }
-    x_E34E = tab_dmap_bw_u16(0x4E44, v_4040E, x_E0E4);
+    x_E34E = tab_dmap_bw_u16(T16(0x4E44), v_4040E, x_E0E4);
     v_4040F = tab_dmap_wb_u8(TB(0x4E5C), x_E0E4, v_4040E);
     v_40411 = tab_dmap_wb_u8(TB(0x4E74), v_404C8, v_4040E);
-    v_40412 = tab_dmap_bb_u8(0x4E68, v_4042F, v_4040E);
+    v_40412 = tab_dmap_bb_u8(TB(0x4E68), v_4042F, v_4040E);
     v_40410 = mul_s8_q8_sat((sint8)(v_40411 - 0x80), (uint16)v_4040F << 1) + 0x80;
     trim = add_s16_sat((sint8)(v_40410 - 0x80), (sint8)(v_40412 - 0x80));
     x_E350 = add_u16_s16_sat(x_E34E, trim << 5);
@@ -1499,7 +1505,7 @@ void lam_postcat_active_fsm(void) /* 430069: 0x38F34 */
         !b_FDC2_13 && !b_FDC2_15 && !flt_sa_flow_diag && !b_FDBC_14 &&
         !b_FDB4_9 && !flt_o2_heat_dn_b1 && !b_FDB6_0 && !flt_o2_up_b1_stuck && !flt_o2_dn_bank1 && !b_FDBC_15 &&
         !b_FDB4_11 && !flt_o2_heat_dn_b2 && !flt_o2_up_b2_diag && !b_FDB6_10 && !flt_o2_up_b2_stuck && !flt_o2_dn_bank2
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430064
         && vb_adc_raw > c_70C38
 #endif
     ) {
