@@ -15,13 +15,13 @@
 #define ldp_n_32__iga_maf_n_toil_is                            (0x001D04CF)   /* iga_base */
 #define ldpm_n_32_7                                            (0x001D0245)   /* util_maf_corr_div_map, cp_lam_cor */
 #define ldp_n_32__lam_dif_max_cp                               (0x001D05B0)   /* cp_diag, cp_lam_adapt, lam_ctl_limit */
-#define ldp_isapwm__pvs_isa_isapwm                             (0x001D1292)   /* idle_torque_reserve_calc */
-#define ip_pvs_isa_isapwm__isapwm                              (0x001E31D8)   /* idle_torque_reserve_calc */
-#define ldp_pvs_cor_rpl__fac_pvs_isa                           (0x001D0DF0)   /* idle_torque_reserve_calc */
-#define ldp_n_32__fac_pvs_isa                                  (0x001D0390)   /* idle_torque_reserve_calc */
-#define ip_fac_pvs_isa__pvs_cor_rpl__n                         (0x001D2989)   /* idle_torque_reserve_calc: map over pvs_cor_rpl x v_40080 */
-#define ldp_isapwm__fac_pq_isa                                 (0x001D0DD0)   /* idle_torque_reserve_calc */
-#define ip_fac_pq_isa__isapwm                                  (0x001D2985)   /* idle_torque_reserve_calc */
+#define ldp_isapwm__pvs_isa_isapwm                             (0x001D1292)   /* isa_load_and_pvs_calc */
+#define ip_pvs_isa_isapwm__isapwm                              (0x001E31D8)   /* isa_load_and_pvs_calc */
+#define ldp_pvs_cor_rpl__fac_pvs_isa                           (0x001D0DF0)   /* isa_load_and_pvs_calc */
+#define ldp_n_32__fac_pvs_isa                                  (0x001D0390)   /* isa_load_and_pvs_calc */
+#define ip_fac_pvs_isa__pvs_cor_rpl__n                         (0x001D2989)   /* isa_load_and_pvs_calc: map over pvs_cor_rpl x v_40080 */
+#define ldp_isapwm__fac_pq_isa                                 (0x001D0DD0)   /* isa_load_and_pvs_calc */
+#define ip_fac_pq_isa__isapwm                                  (0x001D2985)   /* isa_load_and_pvs_calc */
 #define ldpm_n_32_1                                            (0x001D0798)   /* vls_diag */
 #define ldpm_tam_dew_1                                         (0x001D07AF)   /* teg_dew_model */
 #define ldp_n_dif_spi__isapwm_n_sp_add_s                       (0x001D0559)   /* map_sched_rr */
@@ -282,13 +282,13 @@
 #define id_t_max_ls__tco_st                                    (0x001D1D91)
 #define ldp_f3BD0C                                             (0x001D083D)   /* opstate_amb_press_corr axis over (amb_press_norm >> 8) */
 #define ip_ti_amp_cor__fac_amp                                 (0x001F0838)   /* opstate_amb_press_corr curve read into ov_ti_amp_cor */
-#define ldp_n_grd__isapwm_d_is                                 (0x001D054D)   /* isa_pwm_ctrl_update axis over (eng_rpm_accel + 0x80) */
-#define ip_isapwm_d_is__n_grd                                  (0x001D37F9)   /* isa_pwm_ctrl_update curve read into isapwm_d_is */
-#define ldpm_n_dif_cor_2                                       (0x001D101E)   /* isa_pwm_ctrl_update axis over isa_rpm_err_corr */
-#define ip_isapwm_neg_i_is__n_dif_kor                          (0x001E22C2)   /* isa_pwm_ctrl_update curve added to v_40856 */
-#define ip_isapwm_pos_i_is__n_dif_cor                          (0x001E22D2)   /* isa_pwm_ctrl_update curve added to v_40856 */
-#define ldp_n_dif_cor__isapwm_p_is                             (0x001D1030)   /* isa_pwm_ctrl_update axis over isa_rpm_err_corr */
-#define ip_isapwm_p_is__n_dif_cor                              (0x001D3803)   /* isa_pwm_ctrl_update curve read into isapwm_p_is */
+#define ldp_n_grd__isapwm_d_is                                 (0x001D054D)   /* isa_idle_pid_update axis over (eng_rpm_accel + 0x80) */
+#define ip_isapwm_d_is__n_grd                                  (0x001D37F9)   /* isa_idle_pid_update curve read into isapwm_d_is */
+#define ldpm_n_dif_cor_2                                       (0x001D101E)   /* isa_idle_pid_update axis over isa_rpm_err_corr */
+#define ip_isapwm_neg_i_is__n_dif_kor                          (0x001E22C2)   /* isa_idle_pid_update curve added to v_40856 */
+#define ip_isapwm_pos_i_is__n_dif_cor                          (0x001E22D2)   /* isa_idle_pid_update curve added to v_40856 */
+#define ldp_n_dif_cor__isapwm_p_is                             (0x001D1030)   /* isa_idle_pid_update axis over isa_rpm_err_corr */
+#define ip_isapwm_p_is__n_dif_cor                              (0x001D3803)   /* isa_idle_pid_update curve read into isapwm_p_is */
 #define ldpm_tco_2                                             (0x001D05BF)   /* teg_model_update axis over tco */
 #define ip_lamb_ch_max_sa__tco                                 (0x001E26D4)   /* teg_model_update curve, the lamb_ch upper limit */
 #define ip_lamb_ch_min_sa__tco                                 (0x001E26E4)   /* teg_model_update curve, the lamb_ch lower limit */
@@ -307,20 +307,20 @@
 #define ldp_tco_dif__ectpwm_p                                  (0x001D02D1)   /* eng_thermal_rpm_limit axis over (v_40183 + 0x80) */
 #define ip_ectpwm_p__tco_dif                                   (0x001D24E4)   /* eng_thermal_rpm_limit curve read into ectpwm_tco_p */
 #define ip_ectpwm_i__tco_dif                                   (0x001D24DC)   /* eng_thermal_rpm_limit curve added to ectpwm_tco_i */
-#define ldp_n_32_mon__maf_sub_mon                              (0x001F1E76)   /* mon_l2_fd0a_10_check axis over mon_l2_rpm_cmp */
-#define ldp_tps_av_mon__maf_sub_mon                            (0x001F1E7F)   /* mon_l2_fd0a_10_check axis over the limited step */
-#define ip_maf_sub_mon                                         (0x001F1F68)   /* mon_l2_fd0a_10_check map */
-#define ldp_tps_av_mon__fac_tps_isa_mon                        (0x001F1E53)   /* mon_l2_fd0a_10_check axis over the limited step */
-#define ip_fac_tps_isa_mon                                     (0x001F1F20)   /* mon_l2_fd0a_10_check curve (divisor scale) */
-#define ldp_n_32_mon__pq_main_col_tq                           (0x001F1E88)   /* mon_l2_fd0a_10_check axis over mon_l2_rpm_cmp */
-#define ldp_tps_sum_av_mon__pq_main_col                        (0x001F1E91)   /* mon_l2_fd0a_10_check axis over the step byte */
-#define ip_pq_main_col_tq_mon                                  (0x001F1FA8)   /* mon_l2_fd0a_10_check map */
-#define ldp_isapwm__fac_pq_isa_mon                             (0x001F1F0A)   /* mon_l2_fd0a_10_check axis over idle_tq_reserve */
-#define ip_fac_pq_isa_mon                                      (0x001F1F1C)   /* mon_l2_fd0a_10_check curve (read twice) */
-#define ldp_pq_turb_sys_mon__fac_pq_isa                        (0x001F1E6C)   /* mon_l2_fd0a_10_check axis over the step byte */
-#define ip_maf_max_isa_mon                                     (0x001F20BE)   /* mon_l2_fd0a_10_check curve (muldiv factor) */
-#define ldp_maf_sub__maf_sub_mmv_thd_mon                       (0x001F1E73)   /* mon_l2_fd0a_10_check axis over the high byte */
-#define ip_maf_sub_mmv_thd_mon                                 (0x001F1F66)   /* mon_l2_fd0a_10_check curve (subtracted from the high byte) */
+#define ldp_n_32_mon__maf_sub_mon                              (0x001F1E76)   /* mon_l2_maf_error_check axis over mon_l2_rpm_cmp */
+#define ldp_tps_av_mon__maf_sub_mon                            (0x001F1E7F)   /* mon_l2_maf_error_check axis over the limited step */
+#define ip_maf_sub_mon                                         (0x001F1F68)   /* mon_l2_maf_error_check map */
+#define ldp_tps_av_mon__fac_tps_isa_mon                        (0x001F1E53)   /* mon_l2_maf_error_check axis over the limited step */
+#define ip_fac_tps_isa_mon                                     (0x001F1F20)   /* mon_l2_maf_error_check curve (divisor scale) */
+#define ldp_n_32_mon__pq_main_col_tq                           (0x001F1E88)   /* mon_l2_maf_error_check axis over mon_l2_rpm_cmp */
+#define ldp_tps_sum_av_mon__pq_main_col                        (0x001F1E91)   /* mon_l2_maf_error_check axis over the step byte */
+#define ip_pq_main_col_tq_mon                                  (0x001F1FA8)   /* mon_l2_maf_error_check map */
+#define ldp_isapwm__fac_pq_isa_mon                             (0x001F1F0A)   /* mon_l2_maf_error_check axis over idle_tq_reserve */
+#define ip_fac_pq_isa_mon                                      (0x001F1F1C)   /* mon_l2_maf_error_check curve (read twice) */
+#define ldp_pq_turb_sys_mon__fac_pq_isa                        (0x001F1E6C)   /* mon_l2_maf_error_check axis over the step byte */
+#define ip_maf_max_isa_mon                                     (0x001F20BE)   /* mon_l2_maf_error_check curve (muldiv factor) */
+#define ldp_maf_sub__maf_sub_mmv_thd_mon                       (0x001F1E73)   /* mon_l2_maf_error_check axis over the high byte */
+#define ip_maf_sub_mmv_thd_mon                                 (0x001F1F66)   /* mon_l2_maf_error_check curve (subtracted from the high byte) */
 #define ldp_n_32__iga_ref_mon                                  (0x001F1E5A)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
 #define ldp_maf__iga_ref_mon                                   (0x001F1E63)   /* mon_l2_ign_tq_limit axis over maf_mon */
 #define ip_iga_ref_mon                                         (0x001F1F26)   /* mon_l2_ign_tq_limit map */
@@ -329,9 +329,9 @@
 #define ldp_n_32__tqi_ref_mon                                  (0x001F1EF3)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
 #define ldp_maf__tqi_ref_mon                                   (0x001F1F04)   /* mon_l2_ign_tq_limit axis over maf_mon */
 #define ip_tqi_ref_mon                                         (0x001F207E)   /* mon_l2_ign_tq_limit map, the factor */
-#define ldp_n_32__tqi_dif_max_mon                              (0x001F1EE9)   /* mon_l2_fd08_9_check axis over mon_l2_rpm_cmp */
-#define ldp_tqi_sp__tqi_dif_max_mon                            (0x001F1EEE)   /* mon_l2_fd08_9_check axis over v_406AD */
-#define ip_tqi_dif_max_mon                                     (0x001F206E)   /* mon_l2_fd08_9_check map, the threshold tqi_dif_max_mon */
+#define ldp_n_32__tqi_dif_max_mon                              (0x001F1EE9)   /* mon_l2_tqi_av_check axis over mon_l2_rpm_cmp */
+#define ldp_tqi_sp__tqi_dif_max_mon                            (0x001F1EEE)   /* mon_l2_tqi_av_check axis over v_406AD */
+#define ip_tqi_dif_max_mon                                     (0x001F206E)   /* mon_l2_tqi_av_check map, the threshold tqi_dif_max_mon */
 #define ldp_n_32_mon__tqi_max_mon                              (0x001F1EC5)   /* mon_l2_load_limit_step axis over mon_l2_rpm_cmp */
 #define ldp_pvs_max_mon__tqi_max_mon                           (0x001F1ECE)   /* mon_l2_load_limit_step axis over the larger of pvs_cru_mon / pvs_av_mon */
 #define ip_tq_max_mon                                          (0x001F202E)   /* mon_l2_load_limit_step first map */

@@ -234,7 +234,7 @@ void diag_timers_floor_2(void) /* 430069: 0x226FE */
 void sys_x_e424_init(void) /* 430069: 0x244C0 */ { x_E424 = 3; }
 
 /* Build a 3-byte DS2 ACK reply containing v_40172..v_40174. */
-void ds2_reply_v40172_3b(void) /* 430069: 0x24CDA */
+void ds2_reply_saved_command_triplet(void) /* 430069: 0x24CDA */
 {
     DS2_REPLY.len = DS2_LEN(3);
     DS2_REPLY.status = DS2_ACK;
@@ -587,8 +587,8 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 #endif
 
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
-/* tco_v40450_diag_reset: tco_st_diag_reset with tco_st in place of tco_st, and flt_tco_model_ok cleared first */
-void tco_v40450_diag_reset(void) /* 430069: 0x42722 */
+/* tco_reset_diag_to_start_temperature: tco_st_diag_reset with tco_st in place of tco_st, and flt_tco_model_ok cleared first */
+void tco_reset_diag_to_start_temperature(void) /* 430069: 0x42722 */
 {
     flt_tco_model_ok = 0;
     v_40446 = v_40447 = tco_st;
@@ -823,7 +823,7 @@ void lam_ramp_step_clamped(uint16 a, uint8 b, uint16 *p) /* 430069: 0x5C32C */
 
 /* lam_lch_avg_check / lam_lch_delta_check (037 f37_42F3E / f37_42EF0): per-bank lambda channel record checks, called back to back from
    lam_ctrl_main_step with the same record.  lam_lch_avg_check averages w8/wA into w20 and, unless lv_ld && b_FD94_9, compares
-   f_51BD0(hi(w20), hi(w1E)) against c_lam_mv_dyw: below sets b_FDB0_10, otherwise clears it and re-latches w1E/w22/w24
+   absdiff_u16(hi(w20), hi(w1E)) against c_lam_mv_dyw: below sets b_FDB0_10, otherwise clears it and re-latches w1E/w22/w24
    (and copies bC5 to bB3 when the record is the active one, v_4071A).  lam_lch_delta_check does the same check on the
    x_E33B / n_engine deltas against c_maf_dyw / c_n_dyw with b_FDB0_11. */
 struct lch {
@@ -845,7 +845,7 @@ extern const uint16 c_n_dyw; /* 430069: 0x7079E */
 
 void lam_lch_delta_check(struct lch *p) /* 430069: 0x5C38A */
 {
-    if (f_51BD0(x_E33B, p->w24.b.hi) < c_maf_dyw && f_51BD0(n_engine, p->w22) < c_n_dyw) {
+    if (absdiff_u16(x_E33B, p->w24.b.hi) < c_maf_dyw && absdiff_u16(n_engine, p->w22) < c_n_dyw) {
         b_FDB0_11 = 1;
     } else {
         b_FDB0_11 = 0;
@@ -860,7 +860,7 @@ void lam_lch_avg_check(struct lch *p) /* 430069: 0x5C3D8 */
     p->w20.w = (p->w8 >> 1) + (p->wA >> 1);
     p->wA = p->w8;
     if (!lv_ld || !b_FD94_9) {
-        if (f_51BD0(p->w20.b.hi, p->w1E.b.hi) < c_lam_mv_dyw) {
+        if (absdiff_u16(p->w20.b.hi, p->w1E.b.hi) < c_lam_mv_dyw) {
             b_FDB0_10 = 1;
         } else {
             b_FDB0_10 = 0;
@@ -1138,9 +1138,9 @@ uint16 scale_u16_knee_0842(uint16 a, uint8 b) /* 430069: 0x19002; name inferred 
 {
     uint16 r;
     if (a <= 0x0842) {
-        r = f_51962(a, (uint16)b << 1);
+        r = mul_u16_shr8_sat_b(a, (uint16)b << 1);
     } else {
-        r = f_51184(0x0842, f_51962(f_51BFE(a, 0x0842), (uint16)b << 1));
+        r = add_u16_sat(0x0842, mul_u16_shr8_sat_b(sub_u16_sat(a, 0x0842), (uint16)b << 1));
     }
     return r;
 }

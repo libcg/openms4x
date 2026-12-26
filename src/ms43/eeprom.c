@@ -23,15 +23,15 @@ extern volatile bit b_FDE8_3, b_FDE8_11;
 /* ee_store_all_records (037 0x3F2FE): store every EEPROM record. Mode 4 only reports 1 (never stored, i_FB69 == 0) or 3; the
    other modes store all records and set i_FB69, and the return value is left unset as in stock (the only caller,
    sys_ee_fault_flags_update, passes 6 and ignores it). 037 stores v405a4 in v40f5c's slot and has no v401d8, v404c1 or bfd1c12 store. */
-extern void ee_store_rec_v404ca(void), ee_store_knk_ad(void), ee_store_rec_bfd10(void), ee_store_tps_ad_bol(void),
-    ee_store_rec_xe2bb(void), ee_store_ti_ad(void), ee_store_dly_ad(void), ee_store_rec_v40882(void),
+extern void ee_store_ambient_pressure(void), ee_store_knk_ad(void), ee_store_pvs_h_r_flags(void), ee_store_tps_ad_bol(void),
+    ee_store_rec_xe2bb(void), ee_store_ti_ad(void), ee_store_dly_ad(void), ee_store_idle_pwm_adaptation(void),
     ee_store_rec_v4046d(void), ee_store_rec_v410da(void), ee_store_rec_v40706(void), ee_store_rec_v40f5c(void),
     ee_store_rec_v400f7(void), ee_store_rec_v406b2(void), ee_store_sa_diag(void), ee_store_rec_v40c0c(void),
-    ee_store_rec_v40c65(void), ee_store_rec_bfd9c(void), ee_store_rec_xe238(void), ee_store_rec_v40588(void),
-    ee_store_rec_v40508(void), ee_store_rec_v405a4(void), ee_store_rec_v40172(void), ee_store_rec_xe092(void),
+    ee_store_fsd_stop_counter(void), ee_store_rec_bfd9c(void), ee_store_rec_xe238(void), ee_store_rec_v40588(void),
+    ee_store_rec_v40508(void), ee_store_rec_v405a4(void), ee_store_ds2_command_triplet(void), ee_store_rec_xe092(void),
     ee_store_rec_xe1d4(void), ee_store_rec_xe2a0(void), ee_store_rec_adapt(void), ee_store_rec_v40766(void),
-    ee_store_rec_v41fe2(void), ee_store_rec_v401f3(void), ee_store_rec_v40492(void), ee_store_rec_v40164(void),
-    ee_store_rec_v40830(void), ee_store_rec_v401d8(void), ee_store_rec_v404c1(void), ee_store_rec_bfd1c12(void),
+    ee_store_rec_v41fe2(void), ee_store_battery_charge_condition(void), ee_store_rec_v40492(void), ee_store_rec_v40164(void),
+    ee_store_fac_gr_mmv_av(void), ee_store_rec_v401d8(void), ee_store_rec_v404c1(void), ee_store_idle_heat_request(void),
     ee_store_fault_store(void), fmem_ee_save(void);
 /* Store all adaptation and fault records to EEPROM for given shutdown mode. */
 uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
@@ -43,14 +43,14 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
         else
             r = 3;
     } else {
-        ee_store_rec_v404ca();
+        ee_store_ambient_pressure();
         ee_store_knk_ad();
-        ee_store_rec_bfd10();
+        ee_store_pvs_h_r_flags();
         ee_store_tps_ad_bol();
         ee_store_rec_xe2bb();
         ee_store_ti_ad();
         ee_store_dly_ad();
-        ee_store_rec_v40882();
+        ee_store_idle_pwm_adaptation();
         ee_store_rec_v4046d();
         ee_store_rec_v410da();
         ee_store_rec_v40706();
@@ -63,7 +63,7 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
         ee_store_rec_v406b2();
         ee_store_sa_diag();
         ee_store_rec_v40c0c();
-        ee_store_rec_v40c65();
+        ee_store_fsd_stop_counter();
         ee_store_rec_bfd9c();
         ee_store_rec_xe238();
         ee_store_rec_v40588();
@@ -71,17 +71,17 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
 #if SW_GEN >= 430055
         ee_store_rec_v405a4();
 #endif
-        ee_store_rec_v40172();
+        ee_store_ds2_command_triplet();
         ee_store_rec_xe092();
         ee_store_rec_xe1d4();
         ee_store_rec_xe2a0();
         ee_store_rec_adapt();
         ee_store_rec_v40766();
         ee_store_rec_v41fe2();
-        ee_store_rec_v401f3();
+        ee_store_battery_charge_condition();
         ee_store_rec_v40492();
         ee_store_rec_v40164();
-        ee_store_rec_v40830();
+        ee_store_fac_gr_mmv_av();
 #if SW_GEN >= 430055
         ee_store_rec_v401d8();
 #endif
@@ -90,7 +90,7 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
 #endif
 #if SW_GEN >= 430055
         if (c_conf_cru_main_swi)
-            ee_store_rec_bfd1c12();
+            ee_store_idle_heat_request();
 #endif
         ee_store_fault_store();
         fmem_ee_save();
@@ -475,7 +475,7 @@ void ee_cmd_ewds(void) /* 430069: 0x5F6D2 */
     _bfld(CC7IC_F186, 0x0080, 0x0080);
 }
 
-extern void ee_load_rec_c6ffb2(void), ee_load_fault_store(void), rom_cal_ident_check(void), conf_init(void), ee_load_rec0_v40824(void), ee_load_rec_v404ca(void), ee_load_rec_v40c0c(void), ee_load_knk_ad(void), ee_load_rec_bfd10(void), ee_load_tps_ad_bol(void), ee_load_rec_xe2bb(void), ee_load_ti_ad(void), ee_load_dly_ad(void), ee_load_rec_v40882(void), ee_load_rec_v4046d(void), ee_load_rec_v410da(void), ee_load_km_ctr(void), km_ctr_supp_check(void), ee_load_er(void), ee_load_rec_v40c65(void), ee_load_rec_v40f58(void), ee_load_rec_v40588(void), ee_load_rec_v40508(void), ee_load_rec_v405a4(void), ee_load_rec_v41fe2(void), ee_load_rec_v40172(void), ee_load_rec_xe092(void), ee_load_rec_v40492(void), flash_tail_restore_call(void), ee_load_rec_xe1d4(void), ee_load_coding_block(void), ee_load_sa_diag(void), ee_load_rec_v40164(void), ee_load_rec_v40830(void), ee_load_rec_v404c1(void), fmem_ee_restore(void), vlim_brake_switch_read(void);
+extern void ee_load_rec_c6ffb2(void), ee_load_fault_store(void), rom_cal_ident_check(void), conf_init(void), ee_load_engine_run_time(void), ee_load_ambient_pressure(void), ee_load_rec_v40c0c(void), ee_load_knk_ad(void), ee_load_pvs_h_r_flags(void), ee_load_tps_ad_bol(void), ee_load_rec_xe2bb(void), ee_load_ti_ad(void), ee_load_dly_ad(void), ee_load_idle_pwm_adaptation(void), ee_load_rec_v4046d(void), ee_load_rec_v410da(void), ee_load_km_ctr(void), km_ctr_supp_check(void), ee_load_er(void), ee_load_fsd_stop_counter(void), ee_load_rpm_limit_counters(void), ee_load_rec_v40588(void), ee_load_rec_v40508(void), ee_load_rec_v405a4(void), ee_load_rec_v41fe2(void), ee_load_ds2_command_triplet(void), ee_load_rec_xe092(void), ee_load_rec_v40492(void), flash_tail_restore_call(void), ee_load_rec_xe1d4(void), ee_load_coding_block(void), ee_load_sa_diag(void), ee_load_rec_v40164(void), ee_load_fac_gr_mmv_av(void), ee_load_rec_v404c1(void), fmem_ee_restore(void), vlim_brake_switch_read(void);
 
 /* ee_startup_restore_all (037 0x2F2EE): start-up restore. Loads the EEPROM records (the full set only when b_FD1A_12
    is set), marks a missing 0xA8 ROM tag in sys_ee_fault_flags, latches the coolant ADC and runs the start checks.
@@ -490,16 +490,16 @@ void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 	if (b_FD1A_12) {
 		conf_init();
 		vanos_ti_as_timer_init();
-		ee_load_rec0_v40824();
-		ee_load_rec_v404ca();
+		ee_load_engine_run_time();
+		ee_load_ambient_pressure();
 		ee_load_rec_v40c0c();
 		ee_load_knk_ad();
-		ee_load_rec_bfd10();
+		ee_load_pvs_h_r_flags();
 		ee_load_tps_ad_bol();
 		ee_load_rec_xe2bb();
 		ee_load_ti_ad();
 		ee_load_dly_ad();
-		ee_load_rec_v40882();
+		ee_load_idle_pwm_adaptation();
 		ee_load_rec_v4046d();
 		ee_load_rec_v410da();
 		ee_load_km_ctr();
@@ -507,9 +507,9 @@ void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 		km_ctr_supp_check();
 #endif
 		ee_load_er();
-		ee_load_rec_v40c65();
+		ee_load_fsd_stop_counter();
 #if SW_GEN >= 430055
-		ee_load_rec_v40f58();
+		ee_load_rpm_limit_counters();
 #else
 		ee_load_rec_v405a4();
 #endif
@@ -519,7 +519,7 @@ void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 		ee_load_rec_v405a4();
 #endif
 		ee_load_rec_v41fe2();
-		ee_load_rec_v40172();
+		ee_load_ds2_command_triplet();
 		ee_load_rec_xe092();
 		ee_load_rec_v40492();
 		flash_tail_restore_call();
@@ -527,7 +527,7 @@ void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 		ee_load_coding_block();
 		ee_load_sa_diag();
 		ee_load_rec_v40164();
-		ee_load_rec_v40830();
+		ee_load_fac_gr_mmv_av();
 #if SW_GEN >= 430066
 		ee_load_rec_v404c1();
 #endif
@@ -557,7 +557,7 @@ uint8 ee_store_critical_recs(uint8 a) /* 430069: 0x3D6B2; name inferred */
         else
             r = 3;
     } else {
-        ee_store_rec0_v40824();
+        ee_store_engine_run_time();
         ee_store_rec_v401df();
         immo_ee_write_a();
         ee_store_rec_xe2dc();

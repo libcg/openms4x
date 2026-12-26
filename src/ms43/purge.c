@@ -773,7 +773,7 @@ void cp_diag_pwm_dispatch(void) /* 430069: 0x1F456 */
         break;
     case 1:
         if (cp_flow_scale_clamp(util_maf_corr_div_map(cps_flow_map_lookup())) < cppwm) {
-            cppwm = f_51BFE(cppwm, c_lgrd_cppwm_neg_diagcps);
+            cppwm = sub_u16_sat(cppwm, c_lgrd_cppwm_neg_diagcps);
         } else {
             b_FD96_0 = 0;
             b_FD96_2 = 0;
@@ -902,7 +902,7 @@ extern uint16 abs_s16_to_u16(sint16 x), f_515C2(uint16 a, uint16 b);
    Twin evidence for 037: the survey listed none, because the 037 code is carved as data. In both link orders it
    sits between cps_diag_tco_cond and cps_diag_flow_check (037 0x219D2); 037 0x217C4-0x219D2 (d_217C4 .. f37_21986) is 526
    bytes like 0x1F656-0x1F864 and decodes to the same 161 instructions, every one the same up to the address
-   maps (calls of the cps_diag_tco_cond, abs_s16_to_u16, f_51184, f_515C2, cps_flow_map_lookup, util_maf_corr_div_map, cp_flow_scale_clamp, f_51BFE and
+   maps (calls of the cps_diag_tco_cond, abs_s16_to_u16, add_u16_sat, f_515C2, cps_flow_map_lookup, util_maf_corr_div_map, cp_flow_scale_clamp, sub_u16_sat and
    fmon_report pairs, the FLT_125 mask 0xFF7F of fault 119). */
 extern uint16 n_diagcps; /* 430069: 0x40748 */
 extern uint16 v_40746;
@@ -932,7 +932,7 @@ void cps_diag_stuck_check(void) /* 430069: 0x1F656; name inferred */
 					b_FD96_2 = 1;
 					cp_diag_step_req = 0;
 					x_E408 = c_t_diagcps_n_2;
-					cppwm = f_515C2(f_51184(cppwm, c_cppwm_diagcps_n), 0, 0x0FFF);
+					cppwm = f_515C2(add_u16_sat(cppwm, c_cppwm_diagcps_n), 0, 0x0FFF);
 					v_40744 = c_t_diagcps_n_3;
 					v_40746 = c_t_diagcps_n_1;
 					ds2_session_active = 1;
@@ -951,7 +951,7 @@ void cps_diag_stuck_check(void) /* 430069: 0x1F656; name inferred */
 							v_40744--;
 						else
 							cppwm = cp_flow_scale_clamp(util_maf_corr_div_map(cps_flow_map_lookup()));
-						if (!b_FD96_12 && f_51BFE(n_engine, n_diagcps) >= c_n_diagcps) {
+						if (!b_FD96_12 && sub_u16_sat(n_engine, n_diagcps) >= c_n_diagcps) {
 							sum_diag_diagcps++;
 							b_FD96_12 = 1;
 						}

@@ -1202,7 +1202,7 @@ void sa_diag_release_ctrl(void) /* 430069: 0x3E2BA; name inferred */
 }
 
 
-extern void init_sa_xe3e6_latch(void), f_3EF8C(void);
+extern void init_sa_xe3e6_latch(void), sa_valve_on_timer(void);
 
 
 void sa_diag_active_step(void) /* 430069: 0x3ED54; name inferred */
@@ -1210,7 +1210,7 @@ void sa_diag_active_step(void) /* 430069: 0x3ED54; name inferred */
 	if (!cfg_sa_diag_dis) {
 		if (sa_diag_latch_set) {
 			if (lv_t_diag_sa || sa_diag_active) {
-				f_3EF8C();
+				sa_valve_on_timer();
 				return;
 			}
 			if (!flag_sa_timer_running) {
@@ -1240,10 +1240,10 @@ void sa_diag_active_step(void) /* 430069: 0x3ED54; name inferred */
 extern uint16 x_41156;
 extern const uint16 c_t_diag_sav; /* 430069: 0x7086E */   /* 430069: 0x7086E */
 extern const uint8 c_t_sap_wait_max; /* 430069: 0x70CBE */   /* 430069: 0x70CBE */
-extern void f_3EC4C(void);
+extern void sa_n_curve(void);
 
 /* Set secondary-air flag sa_diag_b1_active. */
-void sa_flag_b_fdaa4_set(void) /* 430069: 0x3EDAC */
+void sa_diag_activate_bank_1(void) /* 430069: 0x3EDAC */
 {
     sa_diag_b1_active = 1;
 }
@@ -1277,7 +1277,7 @@ void sa_valve_diag_step(void) /* 430069: 0x3EDCC */
                 x_E3EE = c_t_diag_sav;
             }
         } else {
-            f_3EC4C();
+            sa_n_curve();
         }
     } else {
         sa_diag_flow_abort = 0;
@@ -1296,7 +1296,7 @@ void sa_timer_delta_cb_a(void) /* 430069: 0x3EE10 */
     }
     x_E3F2 = 0;
     x_E3F0 = 0;
-    f_3EF8C();
+    sa_valve_on_timer();
     sa_diag_phase_tmr = 0;
     x_E3EA = 0;
     sa_diag_b1_active = 0;
@@ -1312,7 +1312,7 @@ void sa_timer_delta_cb_b(void) /* 430069: 0x3EE3C */
     }
     x_E3F2 = 0;
     x_E3F0 = 0;
-    f_3EF8C();
+    sa_valve_on_timer();
     sa_diag_phase_tmr = 0;
     x_E3EA = 0;
     sa_diag_b1_active = 0;

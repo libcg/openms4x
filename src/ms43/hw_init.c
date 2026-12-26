@@ -280,7 +280,7 @@ void lam_bank_d25_bit4_check(void) /* 430069: 0x1E15A */
             cat_diag_err_1 &= 0xEF;
             cat_diag_err_2 &= 0xEF;
         }
-    } else if (sub_u8_sat(c_temp_min_sub_cat, c_temp_hys_sub_cat) > x_E14B || f_51174(c_temp_max_sub_cat, c_temp_hys_sub_cat) < x_E14B) {
+    } else if (sub_u8_sat(c_temp_min_sub_cat, c_temp_hys_sub_cat) > x_E14B || add_u8_sat(c_temp_max_sub_cat, c_temp_hys_sub_cat) < x_E14B) {
         cat_diag_err_1 |= 0x10;
         cat_diag_err_2 |= 0x10;
     }
@@ -442,7 +442,7 @@ void ds2_session_mode_reset(void) /* 430069: 0x29022 */
             sa_diag_state = 0;
         }
     }
-    ds2_clr_fd66_45_v41b64();
+    ds2_reset_dmtl_eol_test();
     dmtl_diag_result = 0;
     v_40179 = 0;
     v_4017A = 0;
@@ -1671,7 +1671,7 @@ void hw_digital_inputs_debounce(void) /* 430069: 0x5F3E8 */
     b_FD70_6 = b_FD70_5;
 }
 
-void ext_store_fdca(void) /* 430069: 0x5F4BE; name inferred */
+void hw_write_port_shadow(void) /* 430069: 0x5F4BE; name inferred */
 {
     fv_80000 = hw_port_shadow_fdca;
 }

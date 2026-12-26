@@ -7,10 +7,10 @@
 /* records read back with EE_LOAD (ee_records.c); slots that are the same in both programs are plain literals */
 #define EE_REC_C6FFB2   0x0032                 /* ee_load_rec_c6ffb2: 8 bytes compared with c_6FFB2; a mismatch sets b_FD46_5 */
 #define EE_REC_XE2DC    0x0026                 /* ee_load_rec_xe2dc: x_E2DC, x_E2E0, x_E2E4 */
-#define EE_REC_V40172   0x003C                 /* ee_load_rec_v40172: v_40172..v_40175 */
+#define EE_REC_V40172   0x003C                 /* ee_load_ds2_command_triplet: v_40172..v_40175 */
 #define EE_REC_V404C1   0x03EA                 /* ee_load_rec_v404c1: v_404C1 (430069 only) */
 
-#define EE_REC_V40824   0                      /* ee_store_rec0_v40824 / ee_load_rec0_v40824: eng_run_time_ee (checked by ee_u16_seq_check) */
+#define EE_REC_V40824   0                      /* ee_store_engine_run_time / ee_load_engine_run_time: eng_run_time_ee (checked by ee_u16_seq_check) */
 #define EE_REC_V401DF   6                      /* ee_store_rec_v401df / tipr_syn_ee_check: tipr_syn_ee_code (checked by fuel_u8_seq_check) */
 #define EE_REC_V401E8   0x0018                 /* immo_ee_write_a / immo_ee_read: v_401E8 and scratch_u32 */
 #define EE_REC_V401E8_2 10                     /* immo_ee_write_a / immo_ee_read: second copy of EE_REC_V401E8 */

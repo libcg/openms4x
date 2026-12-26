@@ -35,7 +35,7 @@ ee_records.c ee_load_limit_calc ee_tco_st_curve_init ee_load_rec_xe092 ee_store_
 util.c asr_scc_state_init sys_e044_filter_init
 throttle.c thr_x_e06e_vars_init thr_ecfpwm_ramp_step
 ee_records.c ee_load_tco_term_calc
-state_helpers.c cb_clear_x_e0b2
+state_helpers.c cb_clear_tqi_limit_timer
 obd.c iso9141_tx_fsm task_queue_hi_push_iso
 hw_init.c hw_key_debounce_fsm asc0_init
 obd.c iso9141_state_reset
@@ -46,8 +46,8 @@ asm/helpers_misc.s add_sat_u8_flag
 util.c dec_u8_sat
 throttle.c tps_dif_diag_reset tps_dif_diag_init
 pedal_diag.c thr_pos_plaus_diag thr_safety_fault_diag
-state_helpers.c cb_clr_fd0c_6_fb40
-state_helpers.c cb_clr_fd0c_7_fb40 cb_clr_fd0c_8_load_fb41
+state_helpers.c cb_reset_mtc_ctl_1_error
+state_helpers.c cb_reset_mtc_ctl_2_error cb_reset_mtc_ctl_3_error_timer
 throttle_pid.c thr_pid_pwm_step
 hw_init.c rpm_crank_vars_reset rpm_crank_vars_reset_cb
 sensors.c engine_speed_calc sens_period_to_rpm_calc
@@ -57,17 +57,17 @@ pedal_diag.c pedal_adc_read_and_limp
 pedal_diag.c pedal_supply_plaus_diag
 pedal_diag.c pvs_diag
 util.c pvs_diag_state_init
-ee_records.c ee_load_rec_bfd10 ee_store_rec_bfd10
+ee_records.c ee_load_pvs_h_r_flags ee_store_pvs_h_r_flags
 init_copy.c init_sa_bank1_defaults
 init_copy.c init_sa_bank2_defaults
-flag_bits.c flag_clr_fd0e_12
-bit_leaves.c cb_clr_fd0e_13
+flag_bits.c flag_clear_v_ref_1_error
+bit_leaves.c cb_clear_v_ref_2_error
 bit_leaves.c cb_clr_fd10_8_fd0e_15
 bit_leaves.c cb_noop_1386e
 bit_leaves.c cb_noop_13870
-bit_leaves.c cb_clr_fd10_14
+bit_leaves.c cb_clear_sa_diag_start
 secondary_air.c sa_diag_flow_fsm
-ds2_diag.c ds2_flag_fd2c9_get
+ds2_diag.c ds2_is_idle
 secondary_air.c sa_diag_state_reset sa_noop_cb_0 sa_noop_cb_1 sa_noop_cb_2 sa_noop_cb_3 sa_noop_cb_4 sa_noop_cb_5
 secondary_air.c sa_signal_minmax_track
 secondary_air.c sa_diag_abort_cleanup
@@ -127,7 +127,7 @@ throttle.c tps_dual_ch_filter
 state_helpers.c cb_clr_fd12_9
 throttle_adapt.c tps_ad_cond
 state_helpers.c cb_clr_fd14_347_fb51
-throttle.c tps_ad_main thr_fd14_flags_init
+throttle.c tps_ad_main tps_diag_flags_init
 throttle_adapt.c tps_flagrec_update
 throttle.c tps_dual_ch_plaus_diag
 throttle_adapt.c thr_adapt_airflow_step
@@ -177,7 +177,7 @@ fuel.c fuel_ecf_pwm_temp_step
 sfr_leaves.c sfr_cc18_p82_disable
 purge.c cp_diag_pwm_dispatch
 ds2_diag.c ds2_diag_state_reset
-flag_bits.c flag_set_fd96_3
+flag_bits.c flag_request_cp_diag_step
 sensors.c cps_diag_tco_cond
 purge.c cps_diag_stuck_check
 purge.c cps_diag_flow_check
@@ -241,13 +241,13 @@ ee_records.c ee_cal_cb5_latch
 fault_monitor.c fmon_crank_req_latch
 sensors.c crk_sync_check
 throttle.c pvs_bls_plaus
-call_stubs.c fmon_chain_1dd58_3afa6_1e232
+call_stubs.c fmon_mil_select_and_lambda_reset
 fault_monitor.c fmon_crank_cam_sync_diag fmon_cam_sensor_diag
 ds2_diag.c ds2_ident_reply ds2_prog_request ds2_boot_entry_check ds2_put_rom_cal_addrs ds2_put_addr24
-ee_records.c ee_load_rec_v40172 ee_store_rec_v40172
-util.c ds2_reply_v40172_3b
-ds2_diag.c ds2_cmd_store_v40172_3b ds2_read_adaptations ds2_write_adaptations ds2_cmd_lam_adapt_ctrl ds2_reset_adaptations ds2_cmd_clear_e092_adapt ds2_cmd_clear_v40154_adapt
-ds2_diag.c ds2_cmd_boot_jump_check ds2_cmd_clear_v40f5c_adapt ds2_crc_status ds2_read_values ds2_read_memory ds2_write_memory
+ee_records.c ee_load_ds2_command_triplet ee_store_ds2_command_triplet
+util.c ds2_reply_saved_command_triplet
+ds2_diag.c ds2_store_command_triplet ds2_read_adaptations ds2_write_adaptations ds2_cmd_lam_adapt_ctrl ds2_reset_adaptations ds2_cmd_clear_e092_adapt ds2_clear_pvs_bls_counters
+ds2_diag.c ds2_cmd_boot_jump_check ds2_clear_amt_n_max_counters ds2_crc_status ds2_read_values ds2_read_memory ds2_write_memory
 ds2_diag.c ds2_actuator_control req_code_handler ds2_read_fault_status
 hw_init.c ds2_session_mode_reset
 ds2_diag.c ds2_cmd_read_e2d0_status ds2_cmd_check_fd28_12 ds2_cmd_adapt_reset_sel
@@ -306,7 +306,7 @@ sys_init.c sys_startup_module_init
 sys_init.c sys_powerup_state_init
 eeprom.c ee_startup_restore_all
 speed_limits.c vlim_brake_switch_read
-idle.c idle_air_flow_ctrl_step idle_torque_reserve_calc
+idle.c idle_air_flow_ctrl_step isa_load_and_pvs_calc
 idle.c isa_diag
 throttle.c is_ad_tps_cond
 idle.c isa_tco_cor
@@ -314,17 +314,17 @@ scheduler.c task_queue_lo_push_21
 idle.c isa_adapt_limit_diag
 call_stubs.c sched_chain_isa_pwm_ctrl
 state_helpers.c cb_clr_fd34_13
-ee_records.c ee_load_rec_v40882 ee_store_rec_v40882
-state_helpers.c idle_set_v401f1_1
+ee_records.c ee_load_idle_pwm_adaptation ee_store_idle_pwm_adaptation
+state_helpers.c isa_shutdown_enter_state_1
 idle_adapt.c isa_ad_update
 idle.c isapwm_tps_cor
 asm/helpers_misc.s shl1_s16_sat
 call_stubs.c stub_noop_31c10
 idle.c isa_state_slew_up
-init_copy.c init_v401f0_defaults
+init_copy.c isa_shutdown_init
 idle.c isa_state_slew_down isa_state_finish
-state_helpers.c idle_set_v401f1_6
-idle.c isa_pwm_ctrl_update
+state_helpers.c isa_shutdown_enter_state_6
+idle.c isa_idle_pid_update
 idle_adapt_limit.c isa_ad_limit
 idle.c isapwm_i_limit
 idle.c isa_speed_err_update
@@ -335,9 +335,9 @@ state_helpers.c cb_set_fd36_13_clr_14
 idle.c isa_vb_filter_step
 bit_leaves.c cb_clr_fd38_9
 idle.c isa_start_offset_calc
-ee_records.c ee_load_rec_v401f3 ee_store_rec_v401f3
+ee_records.c ee_load_battery_charge_condition ee_store_battery_charge_condition
 idle.c idle_n_sp_heat
-ee_records.c ee_load_rec_bfd1c12 ee_store_rec_bfd1c12
+ee_records.c ee_load_idle_heat_request ee_store_idle_heat_request
 idle.c isapwm_lgrd
 vanos_main.c vanos_bank_a_ctrl_init
 vanos.c vo_cor_calc
@@ -354,27 +354,27 @@ lambda.c lam_bank_diag_pass
 lambda.c lsh_down_cur_timer
 util.c lam_ls_diag_banks_init
 lambda.c lsh_diag
-state_helpers.c cb_lam_b0_clr_40cd4
-state_helpers.c cb_lam_b1_clr_40e42
-state_helpers.c cb_lam_b0_clr_40cd6_8
-state_helpers.c cb_lam_b1_clr_40e44_6 cb_lam_noop_37fcc cb_lam_noop_37fce cb_lam_noop_37fd0 cb_lam_noop_37fd2 cb_lam_noop_37fd4 cb_lam_noop_37fd6
+state_helpers.c cb_clear_vls_down_scg_count_1
+state_helpers.c cb_clear_vls_down_scg_count_2
+state_helpers.c cb_clear_vls_up_diag_counts_1
+state_helpers.c cb_clear_vls_up_diag_counts_2 cb_lam_noop_37fcc cb_lam_noop_37fce cb_lam_noop_37fd0 cb_lam_noop_37fd2 cb_lam_noop_37fd4 cb_lam_noop_37fd6
 lambda.c lam_up_o2_diag_bank
 ds2_diag.c ds2_lam_ch0_ready_check
 throttle.c eol_test_cond
-throttle.c lam_postcat_v403da_fsm
+throttle.c vls_eol_rich_lean_test_step
 throttle.c lam_postcat_active_fsm
 flag_bits.c flag_set_fd3c_13
 lambda.c lam_dn_o2_diag_bank
 speed_limits.c n_max_limit
 opstate.c opstate_rpm_window_fsm
-ee_records.c ee_load_rec_v40f58 ee_store_rec_v40f5c
+ee_records.c ee_load_rpm_limit_counters ee_store_rec_v40f5c
 lambda_limits.c lsh_heater_bank_fsm
 lambda.c lsh_heater_fault_reset
 hw_init.c lam_ch_e412_clear
-state_helpers.c cb_lam_b0_set_40c6a_b9
-state_helpers.c cb_lam_b1_set_40dd8_b9
-state_helpers.c cb_lam_b0_set_40c6a_b8
-bit_leaves.c cb_set_v40dd8_b8
+state_helpers.c cb_set_lam_1_word1_bit9
+state_helpers.c cb_set_lam_2_word1_bit9
+state_helpers.c cb_set_lam_1_word1_bit8
+bit_leaves.c cb_set_lam_2_word1_bit8
 hw_init.c lam_ch_ctrl_flags_init lam_ch_bank_reset_sel u8_ramp_toward_sat
 lambda.c lsh_duty_calc
 lambda.c lsh_pwm_duty_store lsh_pwm_slot_start
@@ -386,7 +386,7 @@ opstate.c opstate_amb_press_corr opstate_alt_load_corr
 sensors_map.c map_calc_tco
 fault_monitor.c fmon_maf_corr_plaus_diag
 state_helpers.c fmon_flt116_reset_hook
-ee_records.c ee_load_rec_v404ca ee_store_rec_v404ca
+ee_records.c ee_load_ambient_pressure ee_store_ambient_pressure
 fault_monitor.c fmon_o2_heater_diag
 util.c fmon_noop_cb_3c454 fmon_noop_cb_3c456 fmon_noop_cb_3c458 fmon_noop_cb_3c45a fmon_noop_cb_3c45c fmon_noop_cb_3c45e fmon_reset_cb_a fmon_reset_cb_b lam_bank_d4c_bit3_init lam_bank_d4c_bit4_init
 fault_memory.c fmem_bank_b_flags_clear fmem_bank_b_flags_reload
@@ -394,7 +394,7 @@ util.c lam_bank_d52_reset
 throttle.c lam_bank_d4c_bit3_latch lam_bank_d4c_bit4_latch
 throttle.c lam_postcat_trim_update
 throttle.c pvs_fac_shift_calc
-opstate.c opstate_ac_load_fsm
+opstate.c opstate_full_load_and_ac_step
 state_helpers.c cb_set_fd44_6
 util.c flash_tab_noop_hook
 eeprom.c ee_store_critical_recs
@@ -410,8 +410,8 @@ secondary_air.c sa_diag_timers sa_pump_delay_arm
 secondary_air_curve.c sa_n_curve
 secondary_air.c sa_valve_pump_ctrl_step
 secondary_air.c sa_diag_active_step
-state_helpers.c cb_sai_clr_e3ec_set_fdaa45
-secondary_air.c sa_flag_b_fdaa4_set
+state_helpers.c cb_start_both_sa_diag_banks
+secondary_air.c sa_diag_activate_bank_1
 secondary_air.c sa_pump_relay_enable
 secondary_air.c sa_valve_diag_step
 secondary_air.c sa_timer_delta_cb_a
@@ -470,10 +470,10 @@ util.c flt_env_box_contains n_424EC n_4250C n_425D2
 fault_memory.c n_425EC
 throttle.c fmon_flt1210_reset_hook fmon_v41246_flag_sync
 util.c tco_diag_bounds_init_a
-state_helpers.c cb_clr_fd4a_9
+state_helpers.c cb_clear_tia_plaus_flag
 pedal_diag.c pedal_flt007_tco_latch
-util.c tco_st_diag_reset tco_v40450_diag_reset
-state_helpers.c cb_clr_fd4a_11
+util.c tco_st_diag_reset tco_reset_diag_to_start_temperature
+state_helpers.c cb_clear_tco_model_ok
 state_helpers.c cb_clr_fd4a_12
 util.c tco_diag_bounds_init_b
 sensors.c tia_tco_bol_check tia_plaus_diag tco_plaus_diag toil_diag
@@ -513,15 +513,15 @@ dmtl.c dmtl_main
 util.c dmtl_evap_flags_reset
 ee_records.c ee_store_rec_adapt ee_load_coding_block
 dmtl.c dmtl_diag_state_clear dmtl_eol_cp_test
-ds2_diag.c ds2_clr_fd66_45_v41b64 ds2_check_fd2c7_fd6415
+ds2_diag.c ds2_reset_dmtl_eol_test ds2_dmtl_leak_test_ready
 util.c opst_flag_fd5c1_set
 throttle.c thr_clr_fd5e11_v404ab
 dmtl.c dmtl_es_time_check dmtl_timeout dmtl_pump_flags_reset
 sys_init.c sys_state_crank_entry
 sys_init.c sys_state_main_relay_on
 sys_init.c sys_state_afterrun_seed
-call_stubs.c sched_chain_5f3d2_5f3bc
-call_stubs.c sched_chain_5f3d2_5fdde
+call_stubs.c sched_disable_cc5_cc7_both
+call_stubs.c sched_disable_cc5_cc7_and_clear_relay
 sys_init.c sys_state_run_step
 sys_init.c sys_state_crank_warmup
 sys_init.c sys_state_hw_reinit sys_state_crank_reinit
@@ -576,27 +576,27 @@ asm/mathlib_50002.s ashr_s32 shl_u32 sub_u16_s16_sat sub_s16_sat absdiff_s16_nos
 asm/mathlib_50002.s sub_u32_sat sub_s8_sat_lo sub_u16_sat sub_s8_sat
 asm/mathlib_50002.s sub_s16_sat_pos absdiff_s16 sub_s16_sat_lo
 throttle.c mon_l2_ctr_inc_check mon_l2_ctr_dec_check
-scheduler.c mon_l2_fd08_0_init mon_l2_fd08_0_check
-scheduler.c mon_l2_fd08_123_init mon_l2_fd08_123_check
-scheduler.c mon_l2_fd08_5_init mon_l2_fd08_5_check
-scheduler.c mon_l2_fd08_6_init
+scheduler.c mon_l2_conversion_init mon_l2_conversion_check
+scheduler.c mon_l2_mtc_iv_shutdown_init mon_l2_mtc_iv_shutdown_check
+scheduler.c mon_l2_tqi_n_max_init mon_l2_tqi_n_max_check
+scheduler.c mon_l2_rpm_error_init
 scheduler.c mon_l2_rpm_plaus_check
-scheduler.c mon_l2_fd08_78_init
+scheduler.c mon_l2_pvs_ratio_init
 throttle.c pvs_ratio_mon
 scheduler.c mon_l2_fault_flag_clear mon_l2_tco_mirror_init mon_l2_tco_plaus_check
 ignition.c iga_ch_mon
 safety_mon_l2.c mon_l2_ign_tq_limit
-scheduler.c mon_l2_fd08_9_init mon_l2_fd08_9_check
+scheduler.c mon_l2_tqi_av_init mon_l2_tqi_av_check
 speed_limits.c amt_ctr_mon
 speed_limits.c vlim_l2_speed_monitor
-scheduler.c mon_l2_fd0a_9_init
+scheduler.c mon_l2_cruise_inhibit_init
 speed_limits.c cru_mon
-scheduler.c mon_l2_fd0a_10_init
-throttle.c mon_l2_fd0a_10_check
+scheduler.c mon_l2_maf_error_init
+throttle.c mon_l2_maf_error_check
 scheduler.c func_mon_run
 scheduler.c mon_l2_sched_round_robin
 safety_mon_l2.c mon_l2_init_mirrors
-scheduler.c mon_l2_v40079_zero_cb
+scheduler.c mon_l2_reset_and_check_environment
 safety_mon_l2.c mon_l2_fault_env_check
 fuel.c tqi_mon
 safety_mon_l2.c mon_l2_load_limit_step
@@ -616,10 +616,10 @@ speed_limits.c vlim_can_speed_latch km_ctr_update
 hw_init.c can_v41162_max_update
 init_copy.c init_xe1ae_can_defaults
 util.c fmon_flt160_diag fmon_flt161_diag can_rx_amt_timeout_reset
-state_helpers.c can_rx_flags_fd22_reset
-state_helpers.c can_rx_clr_fd22_15
+state_helpers.c can_reset_wheel_and_asr_msr_plausibility
+state_helpers.c can_clear_esp_control_plausibility
 util.c can_rx_amt_state_reset
-state_helpers.c can_amt_clr_x_e1ac
+state_helpers.c can_clear_steering_angle
 sensors.c er_calc
 hw_init.c hw_cam_vanos_vars_init
 ignition.c knk_diag_window_update
@@ -643,9 +643,9 @@ call_stubs.c stub_noop_58b4e
 util.c flt_env_box_update
 scheduler.c sched_knk_axis_idx_update
 speed_limits.c vlim_gear_ratio_calc
-eeprom_rec0.c ee_load_rec0_v40824 ee_store_rec0_v40824
+eeprom_rec0.c ee_load_engine_run_time ee_store_engine_run_time
 hw_init.c adc_mux_sample_update
-ee_records.c ee_load_rec_v40830 ee_store_rec_v40830
+ee_records.c ee_load_fac_gr_mmv_av ee_store_fac_gr_mmv_av
 speed_limits.c vs_filter
 util.c lam_v401ba_map_update
 util.c lam_adc_channels_sample lam_bank_accum_zero
@@ -655,8 +655,8 @@ lambda.c lam_ctrl_main_step
 lambda.c lam_sensor_diag_step
 lambda.c lam_bank_trim_clamp_step
 fuel.c fuel_lam_closed_loop_step
-state_helpers.c cb_clr_fd3e_9_12
-state_helpers.c cb_clr_fda8_1
+state_helpers.c cb_clear_cat_afr_sap_both
+state_helpers.c cb_clear_lam_slow
 fuel.c fuel_lam_ch_ctrl_step
 util.c lam_bank_ctrl_bit14_clr
 fuel.c ti_ad_add_update
@@ -675,7 +675,7 @@ sensors.c maf_int_dly_puc_max_calc
 sensors.c sens_o2_heater_diag
 ee_records.c ee_load_ti_ad ee_store_ti_ad ee_load_dly_ad
 ee_records_dly_ad.c ee_store_dly_ad
-ee_records.c ee_load_rec_v40c65 ee_store_rec_v40c65
+ee_records.c ee_load_fsd_stop_counter ee_store_fsd_stop_counter
 sensors.c t_dly_tco_calc
 hw_init.c lam_bank_accum_init
 lambda.c lam_bank_ctrl_init_step
@@ -700,7 +700,7 @@ speed_limits.c km_ctr_supp_check
 asm/helpers_misc.s divmod_u32_u16
 vanos.c ch_timers_reset ch_time_calc
 state_helpers.c cb_clr_fd52_13_14_e3c6
-flag_bits.c flag_clr_fd52_14
+flag_bits.c flag_clear_ti_ch
 ignition.c iga_tco_ch
 vanos.c ch_2_timer_reset ch_2_time_calc
 flag_bits.c flag_clr_fd52_10
@@ -737,7 +737,7 @@ hw_init.c hw_cc16_stop
 hw_init.c xp0_frame_checksum_step
 hw_init.c hw_cc_ch5_ch7_disable_a hw_cc_ch5_ch7_disable_b
 hw_init.c hw_digital_inputs_debounce
-hw_init.c ext_store_fdca wait_e520_t8
+hw_init.c hw_write_port_shadow wait_e520_t8
 hw_init.c port_init
 sfr_leaves.c sfr_ssc_irq_init
 hw_init.c ssc_init
@@ -914,7 +914,7 @@ tables_c.c .. pc_6C700
 jumptables fmon_misfire_cyl_check
 tables_c.c .. pc_6C8BC
 tables_c.c .. pc_6C8C8
-jumptables idle_torque_reserve_calc
+jumptables isa_load_and_pvs_calc
 tables_c.c .. pc_6C96A
 tables_c.c .. pc_6CA66
 jumptables camctl_position_ctrl
@@ -927,7 +927,7 @@ tables_c.c .. pc_6CAB6
 tables_c.c .. pc_6CACC
 tables_c.c .. pc_6CACE
 tables_c.c .. pc_6CAE4
-jumptables lam_postcat_v403da_fsm sens_o2_heater_diag
+jumptables vls_eol_rich_lean_test_step sens_o2_heater_diag
 jumptables n_max_limit
 tables_c.c .. pc_6CC14
 jumptables lsh_heater_bank_fsm
@@ -935,7 +935,7 @@ tables_c.c .. pc_6CC60
 jumptables load_model_airmass_calc
 tables_c.c .. pc_6CCF4
 jumptables lam_postcat_trim_update
-jumptables opstate_ac_load_fsm
+jumptables opstate_full_load_and_ac_step
 tables_c.c .. pc_6CEB0
 jumptables map_sched_rr
 tables_c.c .. pc_6CEEC

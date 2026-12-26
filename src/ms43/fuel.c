@@ -125,7 +125,7 @@ void crlc_saf_calc(void) /* 430069: 0x16B3A; name inferred */
 void fuel_rpm_accum_event_push(void) /* 430069: 0x1887A */
 {
 	if (!opst_stop) {
-		maf_int_temp_down = f_51184(maf_int_temp_down, maf_kgh >> 4);
+		maf_int_temp_down = add_u16_sat(maf_int_temp_down, maf_kgh >> 4);
 		if (!opst_start) {
 			task_q_lo_buf[task_q_lo_wr] = 0x23;
 			task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
@@ -1279,7 +1279,7 @@ void fuel_ecf_pwm_temp_step(void) /* 430069: 0x1F0AE */
             if (v_40124 == 0)
                 n_ecf_cor_fil = 0;
             else if (v_40126 != 0)
-                n_ecf_cor_fil = f_51174(v_40126, c_n_ecf_hys);
+                n_ecf_cor_fil = add_u8_sat(v_40126, c_n_ecf_hys);
             else
                 n_ecf_cor_fil = v_40124;
             tab_axis_x_u8(ldp_n_ecf_cor_fil__n_perc_ecf, n_ecf_cor_fil);
@@ -1295,7 +1295,7 @@ void fuel_ecf_pwm_temp_step(void) /* 430069: 0x1F0AE */
                 w = (uint16)c_n_perc_act_ecf << 2;
             } else
                 w = (uint16)n_perc_ecf << 2;
-            if (f_51BD0(w, v_40712) < c_n_perc_ecf_lgrd)
+            if (absdiff_u16(w, v_40712) < c_n_perc_ecf_lgrd)
                 v_40712 = w;
             else if (w < v_40712)
                 v_40712 -= c_n_perc_ecf_lgrd;
@@ -1447,7 +1447,7 @@ void fuel_wall_film_trans_step(void) /* 430069: 0x45474 */
 #if SW_GEN >= 430055
         x_s32_E36C = lerp_s16_q16(x_s32_E36C, (sint16)ti_dif_pvs_wf, x_E372);
 #else
-        x_s32_E36C = (sint32)(f_51250((uint32)x_s32_E36C + 0x80000000UL, (uint16)(ti_dif_pvs_wf + 0x8000), x_E372) + 0x80000000UL);
+        x_s32_E36C = (sint32)(lerp_u16_q16((uint32)x_s32_E36C + 0x80000000UL, (uint16)(ti_dif_pvs_wf + 0x8000), x_E372) + 0x80000000UL);
 #endif
 
         tab_axis_x_u8(ldpm_maf_7, maf_hi8);

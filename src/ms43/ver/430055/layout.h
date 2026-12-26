@@ -26,29 +26,29 @@
 #define EE15714_CHK          (2)   /* word index of the checksum */
 
 /* from eeslot.h */
-#define EE_REC_V40830        (0x03C4)   /* ee_store_rec_v40830: fac_gr_mmv_av */
+#define EE_REC_V40830        (0x03C4)   /* ee_store_fac_gr_mmv_av: fac_gr_mmv_av */
 #define EE_REC_V40164        (0x03BC)   /* ee_store_rec_v40164: v_40164, v_40165 */
 #define EE_REC_XE2A0         (0x0342)   /* ee_store_rec_xe2a0: t_ast_rest */
-#define EE_REC_V401F3        (0x03C0)   /* ee_store_rec_v401f3: bat_charge_cond */
-#define EE_REC_V404CA        (0x02EE)   /* ee_store_rec_v404ca: amb_press_norm */
+#define EE_REC_V401F3        (0x03C0)   /* ee_store_battery_charge_condition: bat_charge_cond */
+#define EE_REC_V404CA        (0x02EE)   /* ee_store_ambient_pressure: amb_press_norm */
 #define EE_REC_V4046D        (0x0318)   /* ee_store_rec_v4046d: v_4046D, v_40453 */
 #define EE_REC_V40492        (0x036C)   /* ee_store_rec_v40492: v_40492, v_40493 */
 #define EE_REC_V405A4        (0x03D0)   /* ee_store_rec_v405a4: v_405A4, v_405A6 (+ n_lim_ctr in 430037) */
 #define EE_REC_V40766        (0x0236)   /* ee_store_rec_v40766: km_ctr_pvs_bls, v_4015F, v_40160, ctr_pvs_bls */
-#define EE_REC_V40C65        (0x026A)   /* ee_load_rec_v40c65: ctr_stop_fsd */
-#define EE_REC_BFD10         (0x0308)   /* ee_load_rec_bfd10: lv_pvs_h_r_1, lv_pvs_h_r_2 */
+#define EE_REC_V40C65        (0x026A)   /* ee_load_fsd_stop_counter: ctr_stop_fsd */
+#define EE_REC_BFD10         (0x0308)   /* ee_load_pvs_h_r_flags: lv_pvs_h_r_1, lv_pvs_h_r_2 */
 #define EE_REC_V406B2        (0x004E)   /* ee_load_rec_v406b2: v_406B2 and b_FD9C_5 */
 #define EE_REC_V410DA        (0x0196)   /* ee_load_rec_v410da: 6 bytes to v_410DA */
 #define EE_REC_XE2BB         (0x0310)   /* ee_load_rec_xe2bb: x_E2BB..x_E2C3 */
-#define EE_REC_BFD1C12       (0x03CC)   /* ee_load_rec_bfd1c12: b_FD1C_12 */
+#define EE_REC_BFD1C12       (0x03CC)   /* ee_load_idle_heat_request: b_FD1C_12 */
 #define EE_REC_V40588        (0x019E)   /* ee_load_rec_v40588: 14 bytes v_40588, 14 bytes v_40596, checksum */
 #define EE_REC_V40420        (0x030C)   /* ee_store_sa_diag / ee_load_sa_diag: ctr_rest_sa, v_400F5 */
 #define EE_REC_V400F7        (0x004A)   /* ee_store_rec_v400f7 / ee_load_cat_variant: cat_conf_variant */
-#define EE_REC_V40882        (0x026E)   /* ee_store_rec_v40882 / ee_load_rec_v40882: isapwm_ad_mmv_is, isapwm_dri_ad_mmv_is, v_401EE */
+#define EE_REC_V40882        (0x026E)   /* ee_store_idle_pwm_adaptation / ee_load_idle_pwm_adaptation: isapwm_ad_mmv_is, isapwm_dri_ad_mmv_is, v_401EE */
 #define EE_REC_XE176         (0x0336)   /* ee_store_tps_ad_bol / ee_load_tps_ad_bol: v_tps_ad_bol_1..v_tps_ad_lih_2, tps_ad_bol_req as EE_FLAG_ON/OFF */
 #define EE_REC_V401D8        (0x03C8)   /* ee_store_rec_v401d8 / ee_load_rec_v401d8: v_401D8 */
 #define EE_REC_V40508        (0x01BC)   /* ee_store_rec_v40508 / ee_load_rec_v40508: v_40508 block */
-#define EE_REC_V40F58        (0x02F2)   /* ee_store_rec_v40f5c / ee_load_rec_v40f58: n_lim, trt_n_lim */
+#define EE_REC_V40F58        (0x02F2)   /* ee_store_rec_v40f5c / ee_load_rpm_limit_counters: n_lim, trt_n_lim */
 #define EE_REC_XE092         (0x0346)   /* ee_store_rec_xe092 / ee_load_rec_xe092: t_tqi_lim_max_save, tqi_lim_ctr, tqi_lim_dif_ctl_act_max, v_404E6.. */
 #define EE_REC_V41FE2        (0x03A0)   /* ee_store_rec_v41fe2 / ee_load_rec_v41fe2: v_41FE2.. */
 #define EE_REC_XE304         (0x028E)   /* ee_store_knk_ad / ee_load_knk_ad: fac_ron_ad and a table */

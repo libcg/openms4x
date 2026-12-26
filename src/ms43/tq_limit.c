@@ -465,7 +465,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     } else {
         v_40024 = 0;
     }
-    f_5844A();
+    fcut_pattern();
 #if SW_GEN >= 430055
     if ((lv_asr_act && tqi_asr_can == 0 && tco >= c_tco_min_ti_asr) ||
         (lv_amt_act && tqi_amt_can == 0 && tco > c_tco_min_ti_amt && state_amt != 0) ||

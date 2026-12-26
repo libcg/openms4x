@@ -132,14 +132,14 @@ void f64_14FB4(uint16 a)
 /* obd_pid_reply_temp: OBD PID coolant/IAT temperature encoder (0.75 * raw + offset). */
 void obd_pid_reply_temp(uint8 a) /* 430069: 0x1504A; 430037: 0x14E52 */
 {
-    obd_tx_d0 = f_51BC4(f_518F6(a, 0xC0), 8);
+    obd_tx_d0 = sub_u8_sat(f_518F6(a, 0xC0), 8);
     obd_tx_len = 7;
 }
 
 /* obd_pid_reply_fuel_trim: OBD PID fuel-trim encoder ((a >> 9) + 0x40 saturating). */
 void obd_pid_reply_fuel_trim(uint16 a) /* 430069: 0x1506E; 430037: 0x14E76 */
 {
-    obd_tx_d0 = f_51174((uint8)(a >> 9), 0x40);
+    obd_tx_d0 = add_u8_sat((uint8)(a >> 9), 0x40);
     obd_tx_len = 7;
 }
 
@@ -155,7 +155,7 @@ void obd_pid_reply_rpm(uint16 a) /* 430069: 0x1508C; 430037: 0x14E94 */
 /* obd_pid_reply_ign_adv: OBD PID ignition timing advance encoder. */
 void obd_pid_reply_ign_adv(uint8 a) /* 430069: 0x150B2; 430037: 0x14EBA */
 {
-    obd_tx_d0 = f_518F6(f_51174(a, 0x6C), 0xC0);
+    obd_tx_d0 = f_518F6(add_u8_sat(a, 0x6C), 0xC0);
     obd_tx_len = 7;
 }
 
@@ -171,13 +171,13 @@ void obd_pid_reply_maf(uint16 a) /* 430069: 0x150D8; 430037: 0x14EE0 */
     obd_tx_len = 8;
 }
 
-/* obd_pid_reply_tps: OBD PID throttle position encoder (430069: a >> 2; 430037: scaled via f_51434). */
+/* obd_pid_reply_tps: OBD PID throttle position encoder (430069: a >> 2; 430037: scaled via div_frac_u8_sat). */
 void obd_pid_reply_tps(uint16 a) /* 430069: 0x15102; 430037: 0x14F0A */
 {
 #if SW_GEN >= 430066
     obd_tx_d0 = (uint8)(a >> 2);
 #else
-    obd_tx_d0 = f_51434(a, 0xB333);
+    obd_tx_d0 = div_frac_u8_sat(a, 0xB333);
 #endif
     obd_tx_len = 7;
 }
@@ -612,7 +612,7 @@ void obd_pid_o2_sensor(uint16 arg1, uint16 arg2) /* 430069: 0x1514E; name inferr
 	if (arg2 == 0xFFFF)
 		obd_tx_d1 = 0xFF;
 	else
-		obd_tx_d1 = f_51174((uint8)(arg2 >> 9), 0x40);
+		obd_tx_d1 = add_u8_sat((uint8)(arg2 >> 9), 0x40);
 	obd_tx_len = 8;
 }
 
@@ -1098,7 +1098,7 @@ extern volatile uint8 i_FBF1, i_FBF6;
 extern uint8 i_FBF4;
 extern uint8 *i_F912;
 extern void obd_frame_rx_dispatch(void);
-extern void f_11992(void);
+extern void obd_tx_start(void);
 
 /* iso9141_tx_fsm (037 f37_115DA): ISO-9141 / KWP slow-init and OBD reply byte TX state machine. */
 void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
@@ -1138,7 +1138,7 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
         if (obd_tx_more != 2) {
             if ((i_FBF2 == 1 || i_F902 > 22) && !b_FD80_12) {
                 i_FBF6 = 0;
-                f_11992();
+                obd_tx_start();
             } else {
                 i_FBF5 = 9;
                 x_E3BA = 4;
@@ -1156,7 +1156,7 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
                 obd_frame_rx_dispatch();
                 if (obd_tx_more != 2) {
                     i_FBF6 = 0;
-                    f_11992();
+                    obd_tx_start();
                 } else {
                     i_FBF2 = 0;
                     i_FBF5 = 10;
@@ -1172,7 +1172,7 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
                 }
                 i_FBF1--;
             } else
-                f_11992();
+                obd_tx_start();
         } else {
             i_FBF2 = 0;
             x_E3BA = 4;
@@ -1196,7 +1196,7 @@ void task_queue_hi_push_iso(void) /* 430069: 0x11864; name inferred */
 
 
 extern volatile uint8 i_FBF6;
-extern void asc0_uart_hw_init(void), f_1FA82(void);
+extern void asc0_uart_hw_init(void), asc0_rx_reset(void);
 
 extern uint16 r_ls_up_1; /* 430069: 0x40DC8 */
 extern uint16 r_ls_up_2; /* 430069: 0x40F36 */
@@ -1216,5 +1216,5 @@ void iso9141_state_reset(void) /* 430069: 0x11974; name inferred */
     i_FBF2 = 0;
     i_FBF6 = 0;
     asc0_uart_hw_init();
-    f_1FA82();
+    asc0_rx_reset();
 }

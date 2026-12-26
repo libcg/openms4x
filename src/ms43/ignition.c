@@ -1543,7 +1543,7 @@ void iga_lgrd_ch(void) /* 430069: 0x5D9D4; name inferred */
 extern const uint8 c_6C69C[];
 extern const uint16 c_6C6A8[6];
 extern const uint8 c_6C690[], c_6C66C[], c_6C684[], tab_6C678[12];
-extern uint16 f_51BFE(uint16 a, uint16 b), f_51184(uint16 a, uint16 b), add_u16_s16_sat(uint16 a, sint16 b), mul_u16_shr8_sat15(uint16 a, uint16 b);
+extern uint16 sub_u16_sat(uint16 a, uint16 b), add_u16_sat(uint16 a, uint16 b), add_u16_s16_sat(uint16 a, sint16 b), mul_u16_shr8_sat15(uint16 a, uint16 b);
 extern void tab_axis_y_u16_idx(uint32 p, uint16 v);
 extern sint16 mulfrac_s16(sint16 a, sint16 b);
 extern uint16 i_FDD4;
@@ -1711,13 +1711,13 @@ extern const uint16 c_mis_a_min_nr; /* 430069: 0x70784 */
 extern uint16 er_igcfb_iv_sum; /* 430069: 0xE268 */
 extern uint16 x_arr_E284[], x_arr_E290[], x_arr_E20E[];
 extern bit b_FDB8_11, b_FD2A_8;
-extern void f_41F08(uint8 n);
-extern void f_4209A(uint8 n);
+extern void fault_entry_flags_a(uint8 n);
+extern void fault_entry_flags_b(uint8 n);
 extern const uint16 schw_auss_b4; /* 430069: 0x70A36 */
 extern const uint16 schw_auss_b1; /* 430069: 0x70A34 */
 extern const uint16 c_mis_b_min_nr; /* 430069: 0x70788 */
 extern bit fmem_env_slot_bit4_get(uint8 a);
-extern uint8 f_51AA6(uint16 *p, uint16 n);
+extern uint8 argmax_u16(uint16 *p, uint16 n);
 extern void flt_env_box_update(uint8 *p);
 
 
@@ -1787,7 +1787,7 @@ extern const uint8 c37_70B2B, c37_70B13;
 /* cylinder i's knock fault: entered when its count passed c_mis_a_min_nr or it is the cylinder found */
 #define KNK_CYL(i, n, t, tb) { \
         if (x_arr_E284[i] > c_mis_a_min_nr || b == (i)) { \
-            f_41F08(n); \
+            fault_entry_flags_a(n); \
             if (FMON(n).st & FMON_ST_MIL) \
                 v_401A1 |= (uint8)c_6C6A8[i]; \
             if (fmem_env_slot_bit4_get(n)) { \
@@ -1803,7 +1803,7 @@ extern const uint8 c37_70B2B, c37_70B13;
 /* cylinder i's second knock check (every 3000 calls): its count passed c_mis_b_min_nr or it is the cylinder found */
 #define KNK_CYL2(i, n, t, tb) { \
         if (x_arr_E290[i] > c_mis_b_min_nr || b == (i)) { \
-            f_4209A(n); \
+            fault_entry_flags_b(n); \
             if (FMON(n).st & FMON_ST_MIL) \
                 v_401A2 |= (uint8)c_6C6A8[i]; \
             if (lv_er_carb_b4) \
@@ -1838,7 +1838,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
         if (cycnr_dly_er > 0)
             cycnr_dly_er--;
         if (lv_er_n_min_const == 0) {
-            n_min_er = f_51BFE(n_sp_is, tab_dmap_bb_u16(c_6C6B4, tco, v_40192));
+            n_min_er = sub_u16_sat(n_sp_is, tab_dmap_bb_u16(c_6C6B4, tco, v_40192));
             if (n_min_er < c_n_min_er) {
                 n_min_er = c_n_min_er;
                 lv_er_n_min_const = 1;
@@ -2038,7 +2038,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                     x_arr_E236[b] = a;
                 }
                 if (!lv_seg_ad_state) {
-                    thd_er_ad = f_51BFE(thd_er_ad, x_E25A);
+                    thd_er_ad = sub_u16_sat(thd_er_ad, x_E25A);
                     if (thd_er_ad == 0)
                         lv_seg_ad_state = 1;
                 }
@@ -2090,10 +2090,10 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
             b = 0;
             a = 0;
             do
-                b = f_51184(b, x_arr_E284[a]);
+                b = add_u16_sat(b, x_arr_E284[a]);
             while (a++ < 5);
             if (b > c_mis_a_thd) {
-                b = f_51AA6(x_arr_E284, 6);
+                b = argmax_u16(x_arr_E284, 6);
                 lv_mis_state = 1;
                 if (v_407F0 < anz_a_ftp_min)
                     mis_a_obd_ctr = 3;
@@ -2182,7 +2182,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                 v_401A3++;
             if (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) {
                 if ((lv_er_carb_b4 && mis_sum_b > schw_auss_b4) || (!lv_er_carb_b4 && mis_sum_b > schw_auss_b1)) {
-                    b = f_51AA6(x_arr_E290, 6);
+                    b = argmax_u16(x_arr_E290, 6);
                     lv_mis_state = 1;
                     mis_nr_b++;
                     if (lv_er_carb_b4 && mis_b4_obd_ctr < 4)

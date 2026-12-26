@@ -295,7 +295,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
         if (scratch_bit9) {
             if (p->m_40A8B < p->cam_av) {
                 if (p->cam_av - p->m_40A8B > 1) {
-                    p->m_40A8C = f_51174(p->m_40A8C, (uint8)(p->cam_av - p->m_40A8B));
+                    p->m_40A8C = add_u8_sat(p->m_40A8C, (uint8)(p->cam_av - p->m_40A8B));
                     p->m_40A8B = p->cam_av;
                 }
             } else
@@ -303,7 +303,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
         } else {
             if (p->m_40A8B > p->cam_av) {
                 if (p->m_40A8B - p->cam_av > 1) {
-                    p->m_40A8C = f_51174(p->m_40A8C, (uint8)(p->m_40A8B - p->cam_av));
+                    p->m_40A8C = add_u8_sat(p->m_40A8C, (uint8)(p->m_40A8B - p->cam_av));
                     p->m_40A8B = p->cam_av;
                 }
             } else
@@ -315,8 +315,8 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
                     p->m_40944 = 0;
                     p->m_40A8B = p->cam_av;
                     p->m_40A8C = 0;
-                    p->t_add_min_adh = f_51174(p->t_add_min_adh, *c->m_8);
-                    p->m_40A8E = f_51174(p->m_40A8E, *c->m_8);
+                    p->t_add_min_adh = add_u8_sat(p->t_add_min_adh, *c->m_8);
+                    p->m_40A8E = add_u8_sat(p->m_40A8E, *c->m_8);
                 } else {
                     p->t_add_min_adh = *c->m_A;
                     p->lv_ivvt_state_act = 4;

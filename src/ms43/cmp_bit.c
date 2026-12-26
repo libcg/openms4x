@@ -7,10 +7,10 @@
 #include "globals.h"
 
 
-/* Call f_22264 and set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_vb_min_sync. */
+/* Call crk_diag and set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_vb_min_sync. */
 void cb_i_fbd5_thresh_check_full(void) /* 430069: 0x49A20 */
 {
-    f_22264();
+    crk_diag();
     if (vb_adc_raw < c_vb_min_sync) ecu_diag_mode_flags |= 0x08; else ecu_diag_mode_flags &= (uint8)~0x08;
 }
 

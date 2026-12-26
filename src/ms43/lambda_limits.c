@@ -143,7 +143,7 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 		else if (b_FD1A_5) { step = 1; last = 0; mask = 1; }
 		else { step = 0; last = 0; }
 		if (y_40433 >= y_70CED && (!teg_dew_b2_dry || !teg_dew_b1_dry))
-			y_403FD = f_51174(y_403FD, 1);
+			y_403FD = add_u8_sat(y_403FD, 1);
 		for (y_40402 = 0; last >= y_40402; y_40402 += step) {
 			switch (y_40402) {
 			case 0:
@@ -331,10 +331,10 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 #if SW_GEN >= 430064
 			p->wA = mulfrac_u16(vb_adc_raw * vb_adc_raw, (uint16)p->v6 << 8);
 			switch (y_40402) {
-			case 0: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
-			case 1: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
-			case 2: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
-			case 3: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
+			case 0: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
+			case 1: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
+			case 2: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
+			case 3: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
 			}
 #endif
 			switch (y_40402) {

@@ -30,12 +30,12 @@ extern uint8 x37_E19F;
 
 extern void can_rx_amt_timeout_reset(void);
 extern void can_rx_amt_state_reset(void);
-extern void can_rx_flags_fd22_reset(void);
-extern void can_rx_clr_fd22_15(void);
-extern void can_amt_clr_x_e1ac(void);
+extern void can_reset_wheel_and_asr_msr_plausibility(void);
+extern void can_clear_esp_control_plausibility(void);
+extern void can_clear_steering_angle(void);
 extern void tq_limit_init_step(void);
 extern void f37_10210(void);
-extern void f_2B27C(uint8 *o, const uint8 *t, uint8 c, uint8 d);
+extern void fmon_report_tstinit(uint8 *o, const uint8 *t, uint8 c, uint8 d);
 extern const uint8 c_6D08E[];
 #define FDEF_543F4(n)   (c_6D08E + 22 * (n))
 extern uint8 sub_u8_sat(uint16 v, uint16 n);
@@ -115,7 +115,7 @@ extern bit b_FD1E_15, b_FD20_3, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b
 #define FLT_NMASK(n) ((uint16)~(1u << ((n) & 0x0F)))
 #define FLT_RPT4X(n, k1, k2, b, fw, mask) \
     if (flag_igk_on) { \
-        f_2B27C(FMON_REC(n), FDEF_543F4(n), k1, k2); \
+        fmon_report_tstinit(FMON_REC(n), FDEF_543F4(n), k1, k2); \
         b = fmon_fault_active; \
         if (FMON(n).st & FMON_ST_TESTED) \
             fw &= mask; \
@@ -124,7 +124,7 @@ extern bit b_FD1E_15, b_FD20_3, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b
 
 #define FLT_RPTX(n, b, fw, mask) \
     if (flag_igk_on) { \
-        f_2B46E(FMON_REC(n), FDEF_543F4(n)); \
+        fmon_report(FMON_REC(n), FDEF_543F4(n)); \
         b = fmon_fault_active; \
         if (FMON(n).st & FMON_ST_TESTED) \
             fw &= mask; \
@@ -590,7 +590,7 @@ end_msg0:
             else
                 i_FB65 = 0;
         }
-        if ((uint8)~f_51174((uint8)RX_E1A6, i_FB55) != i_FB5C) {
+        if ((uint8)~add_u8_sat((uint8)RX_E1A6, i_FB55) != i_FB5C) {
             i_FB66 += c_abc_inc_tqi_amt_1;
             if (i_FB66 < c_abc_inc_tqi_amt_1)
                 i_FB66 = 0xFF;
@@ -633,7 +633,7 @@ end_msg0:
         if (can_rx_cruise_btn && state_amt != 0) {
             lv_amt_act = 1;
             if (state_amt == 2)
-                n_max_amt = f_51174(muldiv_u16_sat(i_FB5F, 0x23E7, 0x2710), c_n_max_amt_add);
+                n_max_amt = add_u8_sat(muldiv_u16_sat(i_FB5F, 0x23E7, 0x2710), c_n_max_amt_add);
             else
                 n_max_amt = 0xFF;
         } else {
@@ -661,7 +661,7 @@ end_msg0:
             }
             b_FD22_4 = 1;
             if (flt_can_rx_slot3)
-                can_rx_flags_fd22_reset();
+                can_reset_wheel_and_asr_msr_plausibility();
             else {
                 i_FDAE = x_E1A3;
                 lv_plaus_asr = scratch_bit0;
@@ -710,7 +710,7 @@ end_msg0:
                     FLT_RPT4X(FLT_079, c_abc_inc_tout_asr_1, c_abc_max_tout_asr_1, flt_can_rx_slot3, v_410E8, FLT_NMASK(FLT_079))
                     v_4010B = 0;
                     if (flt_can_rx_slot3)
-                        can_rx_flags_fd22_reset();
+                        can_reset_wheel_and_asr_msr_plausibility();
                 }
             } else
                 v_4010B = 0;
@@ -736,7 +736,7 @@ end_msg0:
                 FLT_RPT4X(FLT_080, c_abc_inc_tout_asr_3, c_abc_max_tout_asr_3, b_FDBC_0, CAN_RX_FLT_WORD, FLT_NMASK(FLT_080))
             }
             if (b_FDBC_0)
-                can_rx_clr_fd22_15();
+                can_clear_esp_control_plausibility();
             else {
                 i_FDAE = RX_E1A7;
                 lv_plaus_esp_ctl = scratch_bit2;
@@ -749,7 +749,7 @@ end_msg0:
                     FLT_RPT4X(FLT_080, c_abc_inc_tout_asr_3, c_abc_max_tout_asr_3, b_FDBC_0, CAN_RX_FLT_WORD, FLT_NMASK(FLT_080))
                     v_4010C = 0;
                     if (b_FDBC_0)
-                        can_rx_clr_fd22_15();
+                        can_clear_esp_control_plausibility();
                 }
             } else
                 v_4010C = 0;
@@ -762,12 +762,12 @@ end_msg0:
         }
         goto end_msg4;
 call_56272:
-        can_rx_clr_fd22_15();
+        can_clear_esp_control_plausibility();
 end_msg4:
         ;
     } else {
-        can_rx_flags_fd22_reset();
-        can_rx_clr_fd22_15();
+        can_reset_wheel_and_asr_msr_plausibility();
+        can_clear_esp_control_plausibility();
     }
 
     /* message 6 */
@@ -779,9 +779,9 @@ end_msg4:
             }
             if (b_FDBC_2)
                 #if SW_GEN >= 430055
-                can_amt_clr_x_e1ac();
+                can_clear_steering_angle();
 #else
-                can_rx_clr_fd22_15();
+                can_clear_esp_control_plausibility();
 #endif
             else if ((uint8)(x_E1A8 & 0x0F) == 1 && (uint16)(x_E1A3 + (x_E1A4 << 8)) != 0x8000) {
                 if ((uint16)(x_E1A3 + (x_E1A4 << 8)) > 0x7FFF)
@@ -799,9 +799,9 @@ end_msg4:
                     v_40113 = 0;
                     if (b_FDBC_2)
                         #if SW_GEN >= 430055
-                        can_amt_clr_x_e1ac();
+                        can_clear_steering_angle();
 #else
-                        can_rx_clr_fd22_15();
+                        can_clear_esp_control_plausibility();
 #endif
                 }
             } else
@@ -815,9 +815,9 @@ end_msg4:
         }
     } else
         #if SW_GEN >= 430055
-        can_amt_clr_x_e1ac();
+        can_clear_steering_angle();
 #else
-        can_rx_clr_fd22_15();
+        can_clear_esp_control_plausibility();
 #endif
 
 #if SW_GEN >= 430064
@@ -836,7 +836,7 @@ end_msg4:
             }
             b_FD22_4 = 1;
             if (flt_can_rx_slot3)
-                can_rx_flags_fd22_reset();
+                can_reset_wheel_and_asr_msr_plausibility();
             else {
                 i_FDAE = x_E1A3;
                 lv_plaus_asr = scratch_bit0;
@@ -885,7 +885,7 @@ end_msg4:
                     FLT_RPT4X(FLT_079, c_abc_inc_tout_asr_1, c_abc_max_tout_asr_1, flt_can_rx_slot3, v_410E8, FLT_NMASK(FLT_079))
                     v_4010B = 0;
                     if (flt_can_rx_slot3)
-                        can_rx_flags_fd22_reset();
+                        can_reset_wheel_and_asr_msr_plausibility();
                 }
             } else
                 v_4010B = 0;
@@ -911,7 +911,7 @@ end_msg4:
                 FLT_RPT4X(FLT_080, c_abc_inc_tout_asr_3, c_abc_max_tout_asr_3, b_FDBC_0, CAN_RX_FLT_WORD, FLT_NMASK(FLT_080))
             }
             if (b_FDBC_0)
-                can_rx_clr_fd22_15();
+                can_clear_esp_control_plausibility();
             else {
                 i_FDAE = RX_E1A7;
                 lv_plaus_esp_ctl = scratch_bit2;
@@ -924,7 +924,7 @@ end_msg4:
                     FLT_RPT4X(FLT_080, c_abc_inc_tout_asr_3, c_abc_max_tout_asr_3, b_FDBC_0, CAN_RX_FLT_WORD, FLT_NMASK(FLT_080))
                     v_4010C = 0;
                     if (b_FDBC_0)
-                        can_rx_clr_fd22_15();
+                        can_clear_esp_control_plausibility();
                 }
             } else
                 v_4010C = 0;
@@ -937,12 +937,12 @@ end_msg4:
         }
         goto end_msg4;
 call_56272:
-        can_rx_clr_fd22_15();
+        can_clear_esp_control_plausibility();
 end_msg4:
         ;
     } else {
-        can_rx_flags_fd22_reset();
-        can_rx_clr_fd22_15();
+        can_reset_wheel_and_asr_msr_plausibility();
+        can_clear_esp_control_plausibility();
     }
 #endif
     }

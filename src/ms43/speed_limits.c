@@ -506,7 +506,7 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
         if (lv_amt_act && !b_FD0A_4) {
             if (!lv_amt_inh_mon) {
                 a = c_t_amt_inh_mon;
-                if (state_err_amt_mon != 0 || v_4002E == 0 || (uint8)~f_51174(i_FB5B, i_FB55) != i_FB5C ||
+                if (state_err_amt_mon != 0 || v_4002E == 0 || (uint8)~add_u8_sat(i_FB5B, i_FB55) != i_FB5C ||
                     (vb_adc_raw > c_can_vb_min_diag_mon && lv_boff_mon)) {
                     if (mon_l2_ctr_inc_check(&abc_amt_mon, &v_4003F, c_abc_inc_amt_mon, c_abc_max_amt_mon)) {
                         lv_amt_inh_mon = 1;
@@ -792,7 +792,7 @@ void vlim_gear_ratio_calc(void) /* 430069: 0x58BE2 */
     t = muldiv_u16_sat(n_engine, 0x80, vs_filt_u16);
     if (t > 0x1FE0)
         t = 0x1FE0;
-    n_vs_cru_grd = f_51B8E(t, n_vs_cru);
+    n_vs_cru_grd = sub_u16_s16_sat(t, n_vs_cru);
     n_vs_cru = t;
     if (cfg_trans_auto) {
         if (can_rx_gear_sel == 7)
@@ -1770,7 +1770,7 @@ void vlim_cruise_pid_step(void) /* 430069: 0x1BE7E, 430037: 0x1B3F2 */
 }
 
 extern uint32 divmod_u32_u16(uint32 num, uint16 den);
-extern uint16 f_51380(uint16 a, uint16 b, uint16 c);
+extern uint16 muldiv_u16_sat(uint16 a, uint16 b, uint16 c);
 extern uint16 f_5114A(uint16 a, uint16 b);
 extern const uint16 c_6D0E6[];
 extern const uint16 c_acr_diag_vs_fil_max; /* 430069: 0x700C4 */
@@ -1798,7 +1798,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
     uint8 lim;
 
     if (vs_mes >= 3) {
-        vs = clamp_u16(f_51380(vs_mes, 0x0E10, c_vs_fac), 0, 0x00FF);
+        vs = clamp_u16(muldiv_u16_sat(vs_mes, 0x0E10, c_vs_fac), 0, 0x00FF);
         x_u32_E378 = divmod_u32_u16((uint32)vs_mes * 1000UL + v_411BE, c_vs_fac);
         v_411C0 = add_u16_sat(v_411C0, lsh_diag_res_tmp);
         v_411BE = x_E378;
@@ -2017,7 +2017,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
         }
     }
 
-    f_5844A();
+    fcut_pattern();
     if (vs <= c_vs_max_cat && vs >= c_vs_min_cat) {
         cat_diag_err_1 &= 0xDF;
         cat_diag_err_2 &= ~0x20;

@@ -1451,12 +1451,12 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
                     }
                 }
                 if (p->t_dly_ad > c_t_dly_ad_diag_max) {
-                    p->m_40D3C = f_51174(p->m_40D3C, c_abc_inc_dly_ad_diag);
+                    p->m_40D3C = add_u8_sat(p->m_40D3C, c_abc_inc_dly_ad_diag);
                 } else {
                     if (p->m_40D3C > 0)
                         p->m_40D3C--;
                     if (p->t_dly_ad < c_t_dly_ad_diag_min)
-                        p->m_40D3D = f_51174(p->m_40D3D, c_abc_inc_dly_ad_diag);
+                        p->m_40D3D = add_u8_sat(p->m_40D3D, c_abc_inc_dly_ad_diag);
                     else if (p->m_40D3D > 0)
                         p->m_40D3D--;
                 }

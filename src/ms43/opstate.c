@@ -610,7 +610,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             x_E586 = c_t_tooth_max >> 13;
             lv_ebr_det_act = 0;
             crk_vld_teeth = c_crk_vld_tooth;
-            v_40157 = f_51174(v_40157, sub_u8_sat(c_nr_cam_1_cam_2_ebr_det, i_FBE0));
+            v_40157 = add_u8_sat(v_40157, sub_u8_sat(c_nr_cam_1_cam_2_ebr_det, i_FBE0));
             v_40156 = c_nr_cam_1_edge_ebr_det;
             i_FBE0 = c_nr_cam_1_cam_2_ebr_det;
 #endif
@@ -864,7 +864,7 @@ void disa_flap_ctrl_update(void) /* 430069: 0x2FED6; name inferred */
 	}
 }
 
-/* opstate_ac_load_fsm (037 f37_3EFC8): per-call checks of thr against the curves id_pvs_fl_ivvt__n/2 (b_FD38_14, b_FD42_13
+/* opstate_full_load_and_ac_step (037 f37_3EFC8): per-call checks of thr against the curves id_pvs_fl_ivvt__n/2 (b_FD38_14, b_FD42_13
    with ac_delay on its rising edge, lv_rly_acc_trig_vl at c_pvs_fl_accin), the five-state machine v_4117E (0 wait for
    !b_FD34_10, 1 armed, 2 release lv_fl / gear-dependent limit t_max_fl, 3 holding, 4 done) and the difference
    pvs_grd of pvs and v_40FFC with its limit flags (b_FD42_14/15, b_FD44_0/10, lv_lam_slow, b_FD2A_12).  Twin by its
@@ -891,7 +891,7 @@ extern void ac_delay(void), pvs_grd_min_adapt(void);
 #else
 #define F3D3AA_GATE   1
 #endif
-void opstate_ac_load_fsm(void) /* 430069: 0x3D3AA; name inferred */
+void opstate_full_load_and_ac_step(void) /* 430069: 0x3D3AA; name inferred */
 {
 	b_FD44_10 = 0;
 	b_FD42_14 = 0;
@@ -1045,7 +1045,7 @@ extern const uint8 c_conf_aj_maf; /* 430069: 0x70B16 */
 extern const uint8 c_vs_min_aj_amt; /* 430069: 0x70DE1 */
 #endif
 extern sint8 f_5169A(sint8 a, uint8 b);
-extern sint8 f_51BEC(sint8 a, uint8 b);
+extern sint8 sub_s8_sat_lo(sint8 a, uint8 b);
 
 void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 {
@@ -1070,7 +1070,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 			a = x_E0F6;
 			b = x_E0F8;
 		}
-		d = f_51B8E(a, b);
+		d = sub_u16_s16_sat(a, b);
 		if (d >= 0) {
 			if (d < 0x1FFF) d <<= 2;
 			else d = 0x7FFF;
@@ -1181,7 +1181,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 		}
 		if (lv_aj_act) {
 			tab_axis_x_u8_idx(ldpm_n_32_2, n_32);
-			d = f_51BEC(iga_aj_cor, tab_curve_u8_idx(id_iga_lgrd_st_aj__n));
+			d = sub_s8_sat_lo(iga_aj_cor, tab_curve_u8_idx(id_iga_lgrd_st_aj__n));
 			tab_axis_x_u8(ldpm_n_32_53, n_32);
 #if SW_GEN >= 430055
 			if (c_conf_aj_maf != 0)
@@ -1506,7 +1506,7 @@ void opstate_rpm_window_fsm(void) /* 430069: 0x3A296; name inferred */
 		b_FD4C_13 = 0;
 	} else if (b_FDAC_9 && sub_u8_sat(n_max_av, v_403F5) > n_32)
 		b_FDAC_9 = 0;
-	f_5844A();
+	fcut_pattern();
 	if (lv_n_max) {
 		if (n_engine > c_n_lim_min) {
 			xl_E378 = (uint32)(uint16)(n_engine << 3) * 0xCCCC;

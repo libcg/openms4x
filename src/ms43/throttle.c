@@ -573,7 +573,7 @@ void tps_ad_main(void) /* 430069: 0x19A86 */
     }
 }
 
-void thr_fd14_flags_init(void) /* 430069: 0x1A858 */
+void tps_diag_flags_init(void) /* 430069: 0x1A858 */
 {
     lv_n_lim_tps_ad = 0;
     lv_tps_ad_diag_cur_off = 0;
@@ -680,7 +680,7 @@ bit eol_test_cond(void) /* 430069: 0x38B26; name inferred */
     return ok != 0;
 }
 
-/* lam_postcat_v403da_fsm (037 f37_3B7CC): EOL test sequence step, run from the main task while ds2_act_etc_state == 1.  Twin: link
+/* vls_eol_rich_lean_test_step (037 f37_3B7CC): EOL test sequence step, run from the main task while ds2_act_etc_state == 1.  Twin: link
    order (right after eol_test_cond, before lam_postcat_active_fsm / d_3BB5A) and the shared caller in functions.c; the two
    versions differ only in addresses.  v_40C2A.w is the word sum of maf_kgh / 4 (globals.h). */
 extern uint8 v_403DC;
@@ -690,7 +690,7 @@ extern const uint16 c_maf_int_min_vls_eol; /* 430069: 0x7074C */
 extern const uint8 c_vls_afl_eol; /* 430069: 0x70D97 */
 extern const uint8 c_vls_afr_eol; /* 430069: 0x70D9B */
 
-void lam_postcat_v403da_fsm(void) /* 430069: 0x38BA6 */
+void vls_eol_rich_lean_test_step(void) /* 430069: 0x38BA6 */
 {
     switch (v_403DA) {
     case 0:
@@ -1543,10 +1543,10 @@ extern const uint8 c_6D08E[];
 extern bit b_FDB2_3;
 extern bit b_FDB6_0, b_FDB6_4, b_FDB6_5, b_FDB6_10;
 extern bit b_FDBC_14, b_FDBC_15;
-extern uint16 f_51184(uint16 a, uint16 b);
+extern uint16 add_u16_sat(uint16 a, uint16 b);
 
 #if SW_GEN >= 430055
-#define ADD_MAF_38F34(a, b) f_51184(a, b)
+#define ADD_MAF_38F34(a, b) add_u16_sat(a, b)
 #else
 #define ADD_MAF_38F34(a, b) add_u16_sat(a, b)
 #endif
@@ -1801,7 +1801,7 @@ void lam_postcat_active_fsm(void) /* 430069: 0x38F34 */
 }
 
 
-/** mon_l2_fd0a_10_check (037 f37_5283C): monitor-level plausibility of the two pedal-sensor channels (x_E536 / x_E534, 10-bit
+/** mon_l2_maf_error_check (037 f37_5283C): monitor-level plausibility of the two pedal-sensor channels (x_E536 / x_E534, 10-bit
    ADC, read as bytes >> 2) against their limits; computes the monitored load chain v_tps_1_mon..pq_turb_sys_mon, maf_add_isa_sub_diag_mon,
    maf_sub_mon and the limited value maf_sub_mmv_mon (complement-checked in v_404F8), and debounces the channel faults
    lv_err_maf_mon / lv_err_tps_mon through mon_l2_ctr_inc_check / mon_l2_ctr_dec_check.  Program-flow counter x_E005: +7, then doubled. */
@@ -1829,12 +1829,12 @@ extern const uint16 c_fac_tqi_cor_min_mon; /* 430069: 0x712CA */
 extern const uint16 c_maf_sub_mmv_crlc_mon; /* 430069: 0x712CC */
 extern const uint16 c_tps_slop_mon; /* 430069: 0x712D0 */
 extern uint16 f_515C2(uint16 a, uint16 b, uint16 c), mul_u16_shr13_sat(uint16 a, uint16 b);
-extern uint8 f_51174(uint8 a, uint8 b);
+extern uint8 add_u8_sat(uint8 a, uint8 b);
 extern void tab_axis_y_u8(uint32 p, uint16 v);
 extern uint8 tab_map_u8(uint32 p);
 
 /* Level-2 safety monitor: check lv_err_maf_mon mirror pair and update x_E005. */
-void mon_l2_fd0a_10_check(void) /* 430069: 0x52E70 */
+void mon_l2_maf_error_check(void) /* 430069: 0x52E70 */
 {
     uint16 c, n;
     uint8 b, a;
@@ -1876,7 +1876,7 @@ void mon_l2_fd0a_10_check(void) /* 430069: 0x52E70 */
         tab_axis_y_u8(ldp_tps_av_mon__maf_sub_mon, (uint8)n);
         maf_sub_tps_mon = c = (uint16)tab_map_u8(ip_maf_sub_mon);
         tab_axis_x_u8(ldp_tps_av_mon__fac_tps_isa_mon, (uint8)n);
-        tps_sum_av_mon = n = (uint16)f_51174(div_frac_u16_sat(idle_tq_reserve >> 8, tab_curve_u8(ip_fac_tps_isa_mon) << 7) >> 8, (uint8)n);
+        tps_sum_av_mon = n = (uint16)add_u8_sat(div_frac_u16_sat(idle_tq_reserve >> 8, tab_curve_u8(ip_fac_tps_isa_mon) << 7) >> 8, (uint8)n);
         tab_axis_x_u8(ldp_n_32_mon__pq_main_col_tq, mon_l2_rpm_cmp);
         tab_axis_y_u8(ldp_tps_sum_av_mon__pq_main_col, (uint8)n);
         n = tab_map_u8(ip_pq_main_col_tq_mon);
@@ -2224,7 +2224,7 @@ status:
 
 
 /* tps_dual_ch_filter: two-channel position filter. Masks the two 10-bit inputs x_E536/x_E534 into tps_ch1_adc/tps_ch2_adc (bytes into
-   i_FB4A/i_FB4B), runs f_19A86, holds each channel in x_E166/x_E168 against single-sample steps (b_FD12_12/13),
+   i_FB4A/i_FB4B), runs tps_ad_main, holds each channel in x_E166/x_E168 against single-sample steps (b_FD12_12/13),
    scales both against the learnt stops v_tps_ad_el_bol_1/v_tps_ad_el_bol_2 into tps_av_1_u16/tps_av_2_u16 and the signed tps_av_ctl, picks the channel by
    the fault bits flt_tps_ch1_latch/10/13 and b_FD16_6/7 (state_tps_diag records the choice), then on alternate calls (b_FD12_14) steps
    the target tps_slew_filt against the gear_req_ltc-selected map pair and produces the limited set point tps_sp_cmd. */
@@ -2266,7 +2266,7 @@ extern const uint16 c_6C37E[], c_6C38A[], c_6C396[], c_6C3A2[], c_6C3AE[], c_6C3
 extern const uint16 c_6C3C6[], c_6C3D2[], c_6C3DE[], c_6C3EA[], c_6C3F6[], c_6C402[];
 extern const uint8 c_6C40E[], c_6C416[];
 extern bit b_FD12_12, b_FD12_13, b_FD12_14, b_FD12_15;
-extern void f_19A86(void);
+extern void tps_ad_main(void);
 extern sint16 mul_s16_shr11_sat(sint16 a, uint16 b);
 extern uint8 tab_dcurve_b_u8_idx(uint16 t, uint16 x);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
@@ -2286,7 +2286,7 @@ void tps_dual_ch_filter(void) /* 430069: 0x19102; name inferred */
 	tps_ch2_adc = x_E534 & 0x03FF;
 	i_FB4A = tps_ch1_adc >> 2;
 	i_FB4B = tps_ch2_adc >> 2;
-	f_19A86();
+	tps_ad_main();
 	if (absdiff_u16(tps_ch1_adc, x_E166) > c_v_tps_grd_max) {
 		if (b_FD12_12) {
 			b_FD12_12 = 0;

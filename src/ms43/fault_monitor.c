@@ -459,7 +459,7 @@ extern const uint8 c_abc_inc_rly_efp; /* 430069: 0x70A5A */
 extern const uint8 c_abc_max_rly_efp; /* 430069: 0x70AA5 */
 extern bit b_FDE4_6, b_FDE2_6, b_FDE0_6;
 extern bit b_FDEA_5, b_FDEC_5, b_FDBA_2;
-extern void fmon_chain_1dd58_3afa6_1e232(void);
+extern void fmon_mil_select_and_lambda_reset(void);
 
 extern void f_2B666(struct fmon *o, const uint8 *t, uint8 c, uint8 d);
 extern const uint8 c_6D5E2[], c_6D5F8[], c_6D650[], c_6D692[];
@@ -765,7 +765,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 						flag_eol_mode_active = 1;
 						eol_test_mode = 1;
 						cfg_cat_obd_en = 0;
-						fmon_chain_1dd58_3afa6_1e232();
+						fmon_mil_select_and_lambda_reset();
 					}
 				} else if (cfg_cat_2bank_2o2) {
 					if (v_40F66.v6 != 0 && v_40F7E.v6 != 0) {
@@ -781,7 +781,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 						flag_eol_mode_active = 1;
 						eol_test_mode = 2;
 						cfg_cat_obd_en = 0;
-						fmon_chain_1dd58_3afa6_1e232();
+						fmon_mil_select_and_lambda_reset();
 					}
 				} else if (cfg_cat_2bank_4o2) {
 					if (v_40F66.v6 != 0 && v_40F7E.v6 != 0 && v_40FA6.v6 != 0 && v_40FBE.v6 != 0) {
@@ -809,7 +809,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 							cfg_cat_2bank_2o2 = 1;
 						}
 					}
-					fmon_chain_1dd58_3afa6_1e232();
+					fmon_mil_select_and_lambda_reset();
 				}
 			} else {
 				cfg_cat_obd_en = 0;
@@ -820,7 +820,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				cfg_cat_2bank_4o2 = 0;
 				cat_conf_variant = 1;
 				cat_conf_submode = 1;
-				fmon_chain_1dd58_3afa6_1e232();
+				fmon_mil_select_and_lambda_reset();
 			}
 		} else {
 			if (i_FC06 <= 2)
@@ -1202,7 +1202,7 @@ void fmon_crank_cam_sync_diag(void) /* 430069: 0x24758; name inferred */
 		}
 	} else {
 		if (v_40152 < c_abc_max_cam) {
-			v_40152 = f_51174(v_40152, c_abc_inc_cam);
+			v_40152 = add_u8_sat(v_40152, c_abc_inc_cam);
 			if (v_40152 >= c_abc_max_cam) {
 				FLT_REPORT(FLT_002, c_6D0BA, flt_crank_cam_sync)
 			} else {
@@ -1296,23 +1296,23 @@ void fmon_misfire_cyl_diag(void) /* 430069: 0x2BC4A; name inferred */
 			if (i_FBB1[i] == v_401CE)
 				goto div;
 			if (i_FBB1[i] > v_401CE) {
-				misfire_cyl_metric[i] = f_51BFE(misfire_cyl_metric[i], c_cur_igc_dec);
+				misfire_cyl_metric[i] = sub_u16_sat(misfire_cyl_metric[i], c_cur_igc_dec);
 				if (misfire_cyl_metric[i] >= c_cur_igc_fac_min)
 					goto div;
 				goto low;
 			}
-			misfire_cyl_metric[i] = f_51184(misfire_cyl_metric[i], c_cur_igc_inc);
+			misfire_cyl_metric[i] = add_u16_sat(misfire_cyl_metric[i], c_cur_igc_inc);
 			if (misfire_cyl_metric[i] > c_cur_igc_fac_max)
 				misfire_cyl_metric[i] = c_cur_igc_fac_max;
 			goto div;
 		}
 		misfire_cyl_metric[i] = f_515C2(mul_u16_q15_sat(x_E2B8[i], misfire_cyl_metric[0]), c_cur_igc_fac_min, c_cur_igc_fac_max);
 	} else if (misfire_cyl_metric[i] > 0x8000) {
-		misfire_cyl_metric[i] = f_51BFE(misfire_cyl_metric[i], c_cur_igc_dec);
+		misfire_cyl_metric[i] = sub_u16_sat(misfire_cyl_metric[i], c_cur_igc_dec);
 		if (misfire_cyl_metric[i] < 0x8000)
 			misfire_cyl_metric[i] = 0x8000;
 	} else if (misfire_cyl_metric[i] < 0x8000) {
-		misfire_cyl_metric[i] = f_51184(misfire_cyl_metric[i], c_cur_igc_inc);
+		misfire_cyl_metric[i] = add_u16_sat(misfire_cyl_metric[i], c_cur_igc_inc);
 		if (misfire_cyl_metric[i] > 0x8000)
 			misfire_cyl_metric[i] = 0x8000;
 	}
@@ -1422,7 +1422,7 @@ to3:
 }
 
 /* fmon_ee_fault_debounce (037 f37_247BE): two EEPROM error debouncers.  On its request bit the counter v_40480 / v_40481 rises
-   by c_abc_inc_spi (f_51174, saturating) and at c_abc_max_spi latches sys_ee_fault_flags bit 10 / 11; with no request it counts down and
+   by c_abc_inc_spi (add_u8_sat, saturating) and at c_abc_max_spi latches sys_ee_fault_flags bit 10 / 11; with no request it counts down and
    clears the bit at 0.  Each change is reported (fmon_report_ee) into b_FDBA_10, its v_410E8 bit cleared once
    tested.  The second counter is skipped while b_FD7E_10 or b_FD7E_11 is set. */
 extern const uint8 c_abc_inc_spi; /* 430069: 0x70A5E */
@@ -1438,7 +1438,7 @@ void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
 {
     if (b_FD84_1) {
         b_FD84_1 = 0;
-        v_40480 = f_51174(v_40480, c_abc_inc_spi);
+        v_40480 = add_u8_sat(v_40480, c_abc_inc_spi);
         if (v_40480 >= c_abc_max_spi) {
             v_40480 = c_abc_max_spi;
             sys_ee_fault_flags |= 0x0400;
@@ -1455,7 +1455,7 @@ void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
         return;
     if (b_FD82_8) {
         b_FD82_8 = 0;
-        v_40481 = f_51174(v_40481, c_abc_inc_spi);
+        v_40481 = add_u8_sat(v_40481, c_abc_inc_spi);
         if (v_40481 >= c_abc_max_spi) {
             v_40481 = c_abc_max_spi;
             sys_ee_fault_flags |= 0x0800;
@@ -1625,7 +1625,7 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 									if (p->ctr_vls_cat_diag < 1)
 										p->ctr_vls_cat_diag = (uint8)ONES_FF1E;
 									tab_axis_x_u16(ldp_maf_kgh__vls_cat_max_cycnr, v_40FEE);
-									p->vls_cat_cycnr_quo_sum = f_51184(p->vls_cat_cycnr_quo_sum, div_frac_u16_sat(p->vls_cat_cycnr_av >> 1, tab_curve_u8(ip_vls_cat_max_cycnr__maf_kgh)) >> 8);
+									p->vls_cat_cycnr_quo_sum = add_u16_sat(p->vls_cat_cycnr_quo_sum, div_frac_u16_sat(p->vls_cat_cycnr_av >> 1, tab_curve_u8(ip_vls_cat_max_cycnr__maf_kgh)) >> 8);
 									p->vls_cat_cycnr = p->vls_cat_cycnr_quo_sum / p->ctr_vls_cat_diag;
 									if (p->ctr_vls_cat_diag > c_sum_vls_cat_diag_min) {
 										if (!b_FD42_12) {
@@ -1797,16 +1797,16 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 
 
 extern sint8 tam; /* 430069: 0x40101 */
-extern void f_2B954(uint8 *p), vanos_intake_target_step(void), vanos_exhaust_target_step(void);
+extern void flagrec_load(uint8 *p), vanos_intake_target_step(void), vanos_exhaust_target_step(void);
 extern uint8 f_51A16(uint16 a, uint16 b);
 
 
-/* fmon_crank_flag_sync - run the two-byte FDA0 handshake (f_2B954) on this module's buffer
+/* fmon_crank_flag_sync - run the two-byte FDA0 handshake (flagrec_load) on this module's buffer
  * and latch the outcome bit into its status flag. Both programs build from
  * this file; per-version addresses come from the shared version map. */
 void fmon_crank_flag_sync(void) /* 430069: 0x223E6; name inferred */
 {
-    f_2B954(v_411E6);
+    flagrec_load(v_411E6);
     flt_crank_sensor = fmon_fault_active;
 }
 
@@ -1865,7 +1865,7 @@ void fmon_cam_pulse_count(void) /* 430069: 0x22404; name inferred */
  * programs build from this file. */
 void fmon_crank_cam_step(void) /* 430069: 0x224FA; name inferred */
 {
-    f_22264();
+    crk_diag();
     if (b_FD7C_0) {
         fmon_crank_cam_sync_diag();
         vanos_intake_target_step();
@@ -2011,7 +2011,7 @@ run:
 			b_FD6A_11 = 1;
 		if (c_70848 > t_ast && !b_FD6A_7 && t_es > c_708B6 && opst_idle && tco > c_70D09 &&
 		    tam > c_70E38 && tam < c_70E34) {
-			v_404BE = absdiff_s16((uint8)(f_51184(tco, tco_raw) >> 1), (uint16)sens_signed_u8_scale_4_3(tam));
+			v_404BE = absdiff_s16((uint8)(add_u16_sat(tco, tco_raw) >> 1), (uint16)sens_signed_u8_scale_4_3(tam));
 			if (v_404BE > c_70CCF) {
 				if (v_404BF < 0xFF)
 					v_404BF++;

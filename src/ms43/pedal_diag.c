@@ -68,7 +68,7 @@ extern uint16 pedal_stuck_limit_diag(uint16 a, uint16 b);
 #define PVS_LIMP(src) do { \
     tab_axis_x_u8(ldp_n_32__pvs_av_lih_max, n_32); \
     x_vol_u16_E378 = tab_curve_u16(ip_pvs_av_lih_max__n); \
-    x_vol_u16_E0FE = f_51184(x_vol_u16_E0FE, c_pvs_grd_lih_max); \
+    x_vol_u16_E0FE = add_u16_sat(x_vol_u16_E0FE, c_pvs_grd_lih_max); \
     if ((src) < x_vol_u16_E0FE) \
         x_vol_u16_E0FE = (src); \
     if (x_vol_u16_E0FE > x_vol_u16_E378) \
@@ -81,8 +81,8 @@ void pedal_adc_read_and_limp(void) /* 430069: 0x12BC4 */
     pvs_ch1_adc = ADC_VALUE(x_E532);
     pvs_ch2_adc = ADC_VALUE(x_E52A);
 
-    if (f_51BD0(pvs_ch1_adc, v_pvs_fil_1) >= c_v_pvs_hys_fil) {
-        if (f_51BD0(pvs_ch1_adc, v_pvs_fil_1) > c_v_pvs_grd_max) {
+    if (absdiff_u16(pvs_ch1_adc, v_pvs_fil_1) >= c_v_pvs_hys_fil) {
+        if (absdiff_u16(pvs_ch1_adc, v_pvs_fil_1) > c_v_pvs_grd_max) {
             if (b_FD0E_5) {
                 b_FD0E_5 = 0;
                 v_pvs_fil_1 = pvs_ch1_adc;
@@ -95,8 +95,8 @@ void pedal_adc_read_and_limp(void) /* 430069: 0x12BC4 */
         }
     }
 
-    if (f_51BD0(pvs_ch2_adc, v_pvs_fil_2) >= c_v_pvs_hys_fil) {
-        if (f_51BD0(pvs_ch2_adc, v_pvs_fil_2) > c_v_pvs_grd_max) {
+    if (absdiff_u16(pvs_ch2_adc, v_pvs_fil_2) >= c_v_pvs_hys_fil) {
+        if (absdiff_u16(pvs_ch2_adc, v_pvs_fil_2) > c_v_pvs_grd_max) {
             if (b_FD0E_6) {
                 b_FD0E_6 = 0;
                 v_pvs_fil_2 = pvs_ch2_adc;
@@ -109,8 +109,8 @@ void pedal_adc_read_and_limp(void) /* 430069: 0x12BC4 */
         }
     }
 
-    pvs_av_1_vol_u16 = f_51822(f_51BFE(v_pvs_fil_1, c_v_pvs_ofs_1), c_pvs_slop_1);
-    pvs_av_2_vol_u16 = f_51822(f_51BFE(v_pvs_fil_2, c_v_pvs_ofs_2), c_pvs_slop_2);
+    pvs_av_1_vol_u16 = mul_u16_shr8_sat(sub_u16_sat(v_pvs_fil_1, c_v_pvs_ofs_1), c_pvs_slop_1);
+    pvs_av_2_vol_u16 = mul_u16_shr8_sat(sub_u16_sat(v_pvs_fil_2, c_v_pvs_ofs_2), c_pvs_slop_2);
 
     if (!flag_igk_on) {
         lv_pvs_av_stat = 0;
@@ -673,13 +673,13 @@ uint16 pedal_stuck_limit_diag(uint16 a, uint16 b) /* 430069: 0x12A84; name infer
 				} else
 					fmon_fault_type = 0;
 			}
-			b = f_51BFE(a, c_pvs_av_bls_not_plaus_lgrd);
+			b = sub_u16_sat(a, c_pvs_av_bls_not_plaus_lgrd);
 			if (b < c_pvs_av_bls_not_plaus)
 				b = c_pvs_av_bls_not_plaus;
 		} else
 			ctr_pvs_bls_bts_plaus++;
 	} else if (lv_pvs_bls_bts_not_plaus) {
-		a = f_51184(a, c_pvs_av_bls_not_plaus_lgrd);
+		a = add_u16_sat(a, c_pvs_av_bls_not_plaus_lgrd);
 		if (a > b) {
 			lv_pvs_bls_bts_not_plaus = 0;
 			ctr_pvs_bls_bts_plaus = 0;

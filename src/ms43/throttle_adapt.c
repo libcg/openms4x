@@ -94,7 +94,7 @@ void tps_flagrec_update(void) /* 430069: 0x1A884; name inferred */
     b_FDBE_7 = fmon_fault_active;
     flagrec_load(FLAGREC_96BA);
     b_FDBE_8 = fmon_fault_active;
-    thr_fd14_flags_init();
+    tps_diag_flags_init();
 }
 
 /* thr_adapt_airflow_step (430037 f37_1A5EE; same place after tps_flagrec_update in both link orders, called from lam_postcat_trim_update /

@@ -1677,7 +1677,7 @@ extern uint8 v_4083D, v_40852, v_40863, v_40883, v_40889, v_4088D, v_40895;
 extern uint8 cam_ad_ex; /* 430069: 0x40ABF */
 extern uint8 ctr_stop_fsd; /* 430069: 0x40C65 */
 extern uint8 v_40C0B, v_40C0D;
-extern union w16b v_40C2A;   /* EOL sequence (lam_postcat_v403da_fsm): maf_kgh / 4 accumulated per step; DS2 sends both bytes */
+extern union w16b v_40C2A;   /* EOL sequence (vls_eol_rich_lean_test_step): maf_kgh / 4 accumulated per step; DS2 sends both bytes */
 extern uint8 v_40DAB, v_40DB0;
 extern uint8 v_40DB1, v_40DB2, v_40DB3;
 extern uint8 v_40F1E, v_40F1F, v_40F20;

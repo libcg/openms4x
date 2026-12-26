@@ -691,7 +691,7 @@ tables_c.c .. pc_6C700
 jumptables fmon_misfire_cyl_check
 tables_c.c .. pc_6C8BC
 tables_c.c .. pc_6C8C8
-jumptables idle_torque_reserve_calc
+jumptables isa_load_and_pvs_calc
 tables_c.c .. pc_6C96A
 tables_c.c .. pc_6CA66
 jumptables camctl_position_ctrl
@@ -704,7 +704,7 @@ tables_c.c .. pc_6CAB6
 tables_c.c .. pc_6CACC
 tables_c.c .. pc_6CACE
 tables_c.c .. pc_6CAE4
-jumptables lam_postcat_v403da_fsm sens_o2_heater_diag
+jumptables vls_eol_rich_lean_test_step sens_o2_heater_diag
 jumptables n_max_limit
 tables_c.c .. pc_6CC14
 jumptables lsh_heater_bank_fsm
@@ -712,7 +712,7 @@ tables_c.c .. pc_6CC60
 jumptables load_model_airmass_calc
 tables_c.c .. pc_6CCF4
 jumptables lam_postcat_trim_update
-jumptables opstate_ac_load_fsm
+jumptables opstate_full_load_and_ac_step
 tables_c.c .. pc_6CEB0
 jumptables map_sched_rr
 tables_c.c .. pc_6CEEC

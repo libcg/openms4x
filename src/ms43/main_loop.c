@@ -4,7 +4,7 @@
  * 100 ms, 1 s) calling their ROM callback tables, feeds the watchdog, enqueues
  * periodic tasks into the three priority rings (task_q_hi_buf high, task_q_med_buf mid,
  * task_q_lo_buf low), dispatches bit-mask immediate events (i_FDEE -> c_6E4BE) and
- * ring-queued tasks (-> c_6E3BE), and runs the idle counter/hook f_23F00.
+ * ring-queued tasks (-> c_6E3BE), and runs the idle counter/hook rom_crc_report.
  */
 #include "ms43.h"
 #include "globals.h"
@@ -29,8 +29,8 @@ extern uint16 x_u16_arr_E39A[2], x_E39E[0x13], x_u16_arr_E3C4[0x26], x_u16_arr_E
 extern uint16 x_E5EA, x_E5FE, x_E64E, x_E650, i_FDEE;
 extern sched_fn_t c_6E286[], c_6E28E[], c_6E2DA[], c_6E372[], c_6E3BE[], c_6E4BE[];
 
-extern void cal_blk_chk_bank0(void), cal_blk_chk_bank1(void), cal_blk_chk_next_slot(void), f_23F00(void);
-extern void f_2D63C(void), f_2DD6C(void), f_2EAD8(void), f_31558(void);
+extern void cal_blk_chk_bank0(void), cal_blk_chk_bank1(void), cal_blk_chk_next_slot(void), rom_crc_report(void);
+extern void iga_puc_limit(void), immo_main(void), immo_run_check(void), is_ad_tps_cond(void);
 extern void task_ring_push_2e(void), can_ch6_pend_set(void), can_tx_service_poll(void);
 extern uint8 can_ch_tx_service(uint16);
 extern void adc_mux_sample_update(void), lam_adc_channels_sample(void);
@@ -48,7 +48,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
             ENQ_HI(TASKQ_CODE_33);
             if (b_FD34_9) {
                 if (b_FD34_0)
-                    f_2DD6C();
+                    immo_main();
                 adc_mux_sample_update();
             }
             for (i = 0; i < 2; i++) {
@@ -101,7 +101,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     ENQ_MID(5);
                     ENQ_HI(0x19);
                     ENQ_MID(TASKQ_CODE_36);
-                    f_31558();
+                    is_ad_tps_cond();
                     lam_adc_channels_sample();
                     ENQ_MID(10);
                     ENQ_MID(0x1C);
@@ -119,7 +119,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                         }
                     }
                     ENQ_MID(0x1B);
-                    f_2D63C();
+                    iga_puc_limit();
                     if (!b_FD96_10 && (main_loop_tick & 1) == 1)
                         ENQ_LO(TASKQ_CODE_30);
                     if (b_FD80_12) {
@@ -162,7 +162,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     if (c37_70A48 == 2 && !b37_FD4A_8 && b37_FD4A_12)
                         ENQ_MID(0x2A);
 #endif
-                    f_2EAD8();
+                    immo_run_check();
                 }
                 for (i = 0; i < MAIN_LOOP_COUNT_26; i++) {
                     n = x_u16_arr_E3C4[i];
@@ -220,7 +220,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
             c_6E3BE[task_q_lo_buf[i]]();
         } else {
             x_E64E++;
-            f_23F00();
+            rom_crc_report();
         }
     }
 }

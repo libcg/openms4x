@@ -202,7 +202,7 @@ void fmon_reset_all(void) /* 430069: 0x1FE9A; name inferred */
         b_FD34_11 = 0;
     }
     b_FDAC_10 = 0;
-    thr_fd14_flags_init();
+    tps_diag_flags_init();
     tps_dif_diag_reset();
     fmem_active_cnt = 0;
     fmem_stored_cnt = 0;

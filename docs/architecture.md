@@ -217,7 +217,7 @@ values. A lookup is an axis call followed by a read.
 
 - Functional monitoring: `func_mon_run` (`0x53234`) runs `iga_ch_mon`,
   `amt_ctr_mon`, `tqi_mon`, `pvs_ratio_mon`, `cru_mon`.
-- Closed-loop lambda per bank: `ti_lam_1/2`, `lam_limit` (`0x5ABE8`),
+- Closed-loop lambda per bank: `lam_1/2`, `lam_limit` (`0x5ABE8`),
   `lam_ctl_limit` (`0x5C182`), `lam_ctl_init` (`0x59422`).
 - Mixture adaptation: additive `ti_ad_add_update` (`0x5A982`), multiplicative
   `ti_ad_fac_update` (`0x5AAEC`); stored by `ee_load_ti_ad`/`ee_store_ti_ad`.

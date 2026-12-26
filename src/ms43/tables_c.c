@@ -26,14 +26,14 @@ struct tab_ccp { uint16 addr; uint8 seg; uint8 idx; uint16 flags; };
 struct tab_fn_u16 { tab_fn fn; uint16 arg; };
 struct tab_can_svc { tab_fn fn; uint16 w4; uint16 w6; uint8 b8; uint8 b9; uint8 b10; uint8 b11; };
 struct tab_can_svc_tail { tab_fn fn; uint16 w4; uint16 w6; };
-extern _far void cb_clear_x_e0b2(void); /* 430069: 0x11714 */
-extern _far void cb_clr_fd0c_6_fb40(void); /* 430069: 0x1227E */
-extern _far void cb_clr_fd0c_7_fb40(void); /* 430069: 0x12286 */
-extern _far void cb_clr_fd0c_8_load_fb41(void); /* 430069: 0x1228E */
+extern _far void cb_clear_tqi_limit_timer(void); /* 430069: 0x11714 */
+extern _far void cb_reset_mtc_ctl_1_error(void); /* 430069: 0x1227E */
+extern _far void cb_reset_mtc_ctl_2_error(void); /* 430069: 0x12286 */
+extern _far void cb_reset_mtc_ctl_3_error_timer(void); /* 430069: 0x1228E */
 extern _far void init_sa_bank1_defaults(void); /* 430069: 0x13808 */
 extern _far void init_sa_bank2_defaults(void); /* 430069: 0x13834 */
-extern _far void flag_clr_fd0e_12(void); /* 430069: 0x13860 */
-extern _far void cb_clr_fd0e_13(void); /* 430069: 0x13864 */
+extern _far void flag_clear_v_ref_1_error(void); /* 430069: 0x13860 */
+extern _far void cb_clear_v_ref_2_error(void); /* 430069: 0x13864 */
 extern _far void cb_clr_fd10_8_fd0e_15(void); /* 430069: 0x13868 */
 extern _far void cb_noop_1386e(void); /* 430069: 0x1386E */
 extern _far void sa_noop_cb_0(void); /* 430069: 0x140FE */
@@ -48,10 +48,10 @@ extern _far void f_170A2(void);
 extern _far void cb_clr_fd14_347_fb51(void); /* 430069: 0x19A7A */
 extern _far void cb_clear_v40480_pair(void); /* 430069: 0x243BC */
 extern _far void fmon_flt097_reset_hook(void); /* 430069: 0x24436 */
-extern _far void cb_lam_b0_clr_40cd4(void); /* 430069: 0x37FAC */
-extern _far void cb_lam_b1_clr_40e42(void); /* 430069: 0x37FB2 */
-extern _far void cb_lam_b0_clr_40cd6_8(void); /* 430069: 0x37FB8 */
-extern _far void cb_lam_b1_clr_40e44_6(void); /* 430069: 0x37FC2 */
+extern _far void cb_clear_vls_down_scg_count_1(void); /* 430069: 0x37FAC */
+extern _far void cb_clear_vls_down_scg_count_2(void); /* 430069: 0x37FB2 */
+extern _far void cb_clear_vls_up_diag_counts_1(void); /* 430069: 0x37FB8 */
+extern _far void cb_clear_vls_up_diag_counts_2(void); /* 430069: 0x37FC2 */
 extern _far void cb_lam_noop_37fcc(void); /* 430069: 0x37FCC */
 extern _far void cb_lam_noop_37fce(void); /* 430069: 0x37FCE */
 extern _far void cb_lam_noop_37fd0(void); /* 430069: 0x37FD0 */
@@ -67,13 +67,13 @@ extern _far void fmon_reset_cb_a(void); /* 430069: 0x3C460 */
 extern _far void fmon_reset_cb_b(void); /* 430069: 0x3C466 */
 extern _far void thr_flt9936_reload(void); /* 430069: 0x3F6EC */
 extern _far void fmon_flt1210_reset_hook(void); /* 430069: 0x4262A */
-extern _far void cb_clr_fd4a_9(void); /* 430069: 0x426CA */
-extern _far void tco_v40450_diag_reset(void); /* 430069: 0x42722 */
-extern _far void cb_clr_fd4a_11(void); /* 430069: 0x42748 */
+extern _far void cb_clear_tia_plaus_flag(void); /* 430069: 0x426CA */
+extern _far void tco_reset_diag_to_start_temperature(void); /* 430069: 0x42722 */
+extern _far void cb_clear_tco_model_ok(void); /* 430069: 0x42748 */
 extern _far void cb_clr_fd4a_12(void); /* 430069: 0x4274C */
 extern _far void dmtl_diag_state_clear(void); /* 430069: 0x492FC */
 extern _far void mon_l2_init_mirrors(void); /* 430069: 0x5353A */
-extern _far void mon_l2_v40079_zero_cb(void); /* 430069: 0x53554 */
+extern _far void mon_l2_reset_and_check_environment(void); /* 430069: 0x53554 */
 extern _far void init_xe1ae_can_defaults(void); /* 430069: 0x5613A */
 extern _far void sens_tco_ex_plaus_reset(void); /* 430069: 0x5DF7C */
 extern _far void ee_load_limit_calc(void); /* 430069: 0x10F24 */
@@ -84,7 +84,7 @@ extern _far void sens_period_to_rpm_calc(void); /* 430069: 0x129F6 */
 extern _far void pedal_adc_read_and_limp(void); /* 430069: 0x12BC4 */
 extern _far void pedal_supply_plaus_diag(void); /* 430069: 0x13162 */
 extern _far void cb_noop_13870(void); /* 430069: 0x13870 */
-extern _far void cb_clr_fd10_14(void); /* 430069: 0x13872 */
+extern _far void cb_clear_sa_diag_start(void); /* 430069: 0x13872 */
 extern _far void tabcalc_load_torque_step(void); /* 430069: 0x170A4 */
 extern _far void fuel_rpm_accum_event_push(void); /* 430069: 0x1887A */
 extern _far void cb_clr_fd12_9(void); /* 430069: 0x19892 */
@@ -102,14 +102,14 @@ extern _far void cb_clr_fd1a_4(void); /* 430069: 0x1D960 */
 extern _far void cb_clr_fd1a_1(void); /* 430069: 0x1D964 */
 extern _far void cal_blk_chk_slot(void); /* 430069: 0x1DCC8 */
 extern _far void lam_cat_monitor_step(void); /* 430069: 0x1DD90 */
-extern _far void f_1E1B8(void);
+extern _far void filter_first_order(void); /* 430069: 0x1E1B8 */
 extern _far void task_queue_lo_push_2f(void); /* 430069: 0x1F076 */
 extern _far void fuel_ecf_pwm_temp_step(void); /* 430069: 0x1F0AE */
 extern _far void sfr_cc18_p82_disable(void); /* 430069: 0x1F444 */
 extern _far void cp_diag_pwm_dispatch(void); /* 430069: 0x1F456 */
-extern _far void flag_set_fd96_3(void); /* 430069: 0x1F5DA */
+extern _far void flag_request_cp_diag_step(void); /* 430069: 0x1F5DA */
 extern _far void ds2_rx_timeout_check(void); /* 430069: 0x1FAAE */
-extern _far void f_1FB3E(void);
+extern _far void asc0_rx_restart(void); /* 430069: 0x1FB3E */
 extern _far void cp_ctrl_main_step(void); /* 430069: 0x201AC */
 extern _far void cp_diag_flags_clear(void); /* 430069: 0x20718 */
 extern _far void cp_lam_diff_latch(void); /* 430069: 0x20756 */
@@ -140,22 +140,22 @@ extern _far void vanos_bank_a_ctrl_init(void); /* 430069: 0x32C92 */
 extern _far void flag_set_fd3a_1(void); /* 430069: 0x34BA2 */
 extern _far void flag_set_fd3a_2(void); /* 430069: 0x34BA6 */
 extern _far void flag_set_fd3c_13(void); /* 430069: 0x395A0 */
-extern _far void cb_lam_b0_set_40c6a_b9(void); /* 430069: 0x3AF60 */
-extern _far void cb_lam_b1_set_40dd8_b9(void); /* 430069: 0x3AF6A */
-extern _far void cb_lam_b0_set_40c6a_b8(void); /* 430069: 0x3AF74 */
-extern _far void cb_set_v40dd8_b8(void); /* 430069: 0x3AF7E */
+extern _far void cb_set_lam_1_word1_bit9(void); /* 430069: 0x3AF60 */
+extern _far void cb_set_lam_2_word1_bit9(void); /* 430069: 0x3AF6A */
+extern _far void cb_set_lam_1_word1_bit8(void); /* 430069: 0x3AF74 */
+extern _far void cb_set_lam_2_word1_bit8(void); /* 430069: 0x3AF7E */
 extern _far void fmon_o2_heater_diag(void); /* 430069: 0x3BF6A */
 extern _far void lam_postcat_trim_update(void); /* 430069: 0x3C5BA */
 extern _far void cb_set_fd44_6(void); /* 430069: 0x3D6AC */
-extern _far void f_3D88E(void);
+extern _far void ee_read_word(void); /* 430069: 0x3D88E */
 extern _far void ee_event_3e_enqueue(void); /* 430069: 0x3D8E6 */
 extern _far void ee_block_write_step(void); /* 430069: 0x3DB28 */
 extern _far void ee_event_3f_enqueue(void); /* 430069: 0x3DBFA */
 extern _far void sa_o2_response_diag(void); /* 430069: 0x3E464 */
 extern _far void sa_valve_pump_ctrl_step(void); /* 430069: 0x3EC70 */
 extern _far void sa_diag_active_step(void); /* 430069: 0x3ED54 */
-extern _far void cb_sai_clr_e3ec_set_fdaa45(void); /* 430069: 0x3EDA2 */
-extern _far void sa_flag_b_fdaa4_set(void); /* 430069: 0x3EDAC */
+extern _far void cb_start_both_sa_diag_banks(void); /* 430069: 0x3EDA2 */
+extern _far void sa_diag_activate_bank_1(void); /* 430069: 0x3EDAC */
 extern _far void sa_pump_relay_enable(void); /* 430069: 0x3EDB0 */
 extern _far void sa_valve_diag_step(void); /* 430069: 0x3EDCC */
 extern _far void sa_timer_delta_cb_a(void); /* 430069: 0x3EE10 */
@@ -167,9 +167,9 @@ extern _far void sched_task_cyl_diag(void); /* 430069: 0x3F43E */
 extern _far void sched_chain_ign_lam_diag(void); /* 430069: 0x3F53E */
 extern _far void ds2_flash_timer_step(void); /* 430069: 0x3FAAC */
 extern _far void flag_set_fd4a_14(void); /* 430069: 0x433D4 */
-extern _far void f_433D8(void);
+extern _far void map_sched_rr(void); /* 430069: 0x433D8 */
 extern _far void flag_set_fd4a_15(void); /* 430069: 0x43D56 */
-extern _far void f_4403C(void);
+extern _far void tipr_calc(void); /* 430069: 0x4403C */
 extern _far void task_ring_push_17(void); /* 430069: 0x441B4 */
 extern _far void fuel_bank_adapt_step(void); /* 430069: 0x441EC */
 extern _far void cb_v4046d_ff_clr_fd4e4(void); /* 430069: 0x453E8 */
@@ -189,7 +189,7 @@ extern _far void sched_set_relay_hold_bit(void); /* 430069: 0x580BE */
 extern _far void sched_o2_heater_pwm_task(void); /* 430069: 0x580DE */
 extern _far void sys_ee_fault_flags_update(void); /* 430069: 0x582DE */
 extern _far void sched_task_watchdog_tick(void); /* 430069: 0x584D8 */
-extern _far void f_58504(void);
+extern _far void ivvt_pwm_vb_cor(void); /* 430069: 0x58504 */
 extern _far void sched_task_100ms_engine(void); /* 430069: 0x58740 */
 extern _far void sched_task_air_load(void); /* 430069: 0x58A18 */
 extern _far void sched_task_o2_heater_env(void); /* 430069: 0x58A56 */
@@ -200,15 +200,15 @@ extern _far void lam_bank_ctrl_step(void); /* 430069: 0x59630 */
 extern _far void lam_ctrl_main_step(void); /* 430069: 0x59842 */
 extern _far void lam_sensor_diag_step(void); /* 430069: 0x59E68 */
 extern _far void lam_bank_trim_clamp_step(void); /* 430069: 0x5A376 */
-extern _far void cb_clr_fd3e_9_12(void); /* 430069: 0x5A844 */
-extern _far void cb_clr_fda8_1(void); /* 430069: 0x5A84A */
+extern _far void cb_clear_cat_afr_sap_both(void); /* 430069: 0x5A844 */
+extern _far void cb_clear_lam_slow(void); /* 430069: 0x5A84A */
 extern _far void cb_clr_fda8_4(void); /* 430069: 0x5AC70 */
 extern _far void cb_clr_v40dac_if_idle(void); /* 430069: 0x5AD7A */
 extern _far void cb_clr_v40f1a_if_idle(void); /* 430069: 0x5AD8E */
 extern _far void flag_set_fd3e_15(void); /* 430069: 0x5ADE6 */
 extern _far void cb_clr_fdac_5(void); /* 430069: 0x5D668 */
 extern _far void cb_clr_fd52_13_14_e3c6(void); /* 430069: 0x5D81E */
-extern _far void flag_clr_fd52_14(void); /* 430069: 0x5D828 */
+extern _far void flag_clear_ti_ch(void); /* 430069: 0x5D828 */
 extern _far void flag_clr_fd52_10(void); /* 430069: 0x5D976 */
 extern _far void flag_set_fd52_11(void); /* 430069: 0x5DA40 */
 extern _far void iga_ch3_delay_step(void); /* 430069: 0x5DA44 */
@@ -219,8 +219,8 @@ extern _far void can_service_e436_step(void); /* 430069: 0x61B7C */
 extern _far void can_startup_timer_1f(void); /* 430069: 0x62AD6 */
 extern _far void can_send_msg_30(void); /* 430069: 0x62C42 */
 #if SW_GEN >= 430055
-extern _far void f_2DB9E(void);
-extern _far void idle_set_v401f1_1(void); /* 430069: 0x31A30 */
+extern _far void ign_coil_v_check(void); /* 430069: 0x2DB9E */
+extern _far void isa_shutdown_enter_state_1(void); /* 430069: 0x31A30 */
 extern _far void cb_clr_fd38_9(void); /* 430069: 0x328BA */
 #endif
 #if SW_GEN < 430055
@@ -553,19 +553,19 @@ const struct {
 } tab_6D124 = {   /* 430069: 0x6D124 */
 	cb_clr_fd4a_12,
 	{ GEN_tab_6D124_b_1 },
-	tco_v40450_diag_reset,
+	tco_reset_diag_to_start_temperature,
 	{ GEN_tab_6D124_b_3 },
-	cb_clr_fd4a_11,
+	cb_clear_tco_model_ok,
 	{ GEN_tab_6D124_b_5 },
 	fmon_flt1210_reset_hook,
 	{ GEN_tab_6D124_b_7 },
-	cb_clr_fd4a_9,
+	cb_clear_tia_plaus_flag,
 	{ GEN_tab_6D124_b_9 },
 	sens_tco_ex_plaus_reset,
 	{ GEN_tab_6D124_b_11 },
-	cb_lam_b0_clr_40cd6_8,
+	cb_clear_vls_up_diag_counts_1,
 	{ GEN_tab_6D124_b_13 },
-	cb_lam_b1_clr_40e44_6,
+	cb_clear_vls_up_diag_counts_2,
 	{ GEN_tab_6D124_b_15 },
 	cb_lam_noop_37fcc,
 	{ GEN_tab_6D124_b_17 },
@@ -575,13 +575,13 @@ const struct {
 	{ GEN_tab_6D124_b_21 },
 	cb_lam_noop_37fd2,
 	{ GEN_tab_6D124_b_23 },
-	cb_lam_b0_clr_40cd4,
+	cb_clear_vls_down_scg_count_1,
 	{ GEN_tab_6D124_b_25 },
 	cb_lam_noop_37fd4,
 	{ GEN_tab_6D124_b_27 },
 	cb_lam_noop_37fd6,
 	{ GEN_tab_6D124_b_29 },
-	cb_lam_b1_clr_40e42,
+	cb_clear_vls_down_scg_count_2,
 };
 #elif SW_GEN >= 430055
 const struct {
@@ -605,9 +605,9 @@ const struct {
 	uint8 b_17[40];
 	tab_fn fn_18;
 } tab_6D124 = {   /* 430069: 0x6D124 */
-	cb_lam_b0_clr_40cd6_8,
+	cb_clear_vls_up_diag_counts_1,
 	{ GEN_tab_6D124_b_1 },
-	cb_lam_b1_clr_40e44_6,
+	cb_clear_vls_up_diag_counts_2,
 	{ GEN_tab_6D124_b_3 },
 #if SW_GEN >= 430064
 	cb_lam_noop_37fcc,
@@ -618,7 +618,7 @@ const struct {
 	{ GEN_tab_6D124_b_9 },
 	cb_lam_noop_37fd2,
 	{ GEN_tab_6D124_b_11 },
-	cb_lam_b0_clr_40cd4,
+	cb_clear_vls_down_scg_count_1,
 	{ GEN_tab_6D124_b_13 },
 	cb_lam_noop_37fd4,
 	{ GEN_tab_6D124_b_15 },
@@ -632,14 +632,14 @@ const struct {
 	{ GEN_tab_6D124_b_9 },
 	cb_lam_noop_37fd4,
 	{ GEN_tab_6D124_b_11 },
-	cb_lam_b0_clr_40cd4,
+	cb_clear_vls_down_scg_count_1,
 	{ GEN_tab_6D124_b_13 },
 	cb_lam_noop_37fd6,
 	{ GEN_tab_6D124_b_15 },
 	cb_lam_noop_37fcc,
 #endif
 	{ GEN_tab_6D124_b_17 },
-	cb_lam_b1_clr_40e42,
+	cb_clear_vls_down_scg_count_2,
 };
 #else
 const struct {
@@ -663,9 +663,9 @@ const struct {
 	uint8 b_17[40];
 	tab_fn fn_18;
 } tab_6D124 = {   /* 430069: 0x6D124 */
-	cb_lam_b0_clr_40cd6_8,
+	cb_clear_vls_up_diag_counts_1,
 	{ GEN_tab_6D124_b_1 },
-	cb_lam_b1_clr_40e44_6,
+	cb_clear_vls_up_diag_counts_2,
 	{ GEN_tab_6D124_b_3 },
 	cb_lam_noop_37fcc,
 	{ GEN_tab_6D124_b_5 },
@@ -675,13 +675,13 @@ const struct {
 	{ GEN_tab_6D124_b_9 },
 	cb_lam_noop_37fd2,
 	{ GEN_tab_6D124_b_11 },
-	cb_lam_b0_clr_40cd4,
+	cb_clear_vls_down_scg_count_1,
 	{ GEN_tab_6D124_b_13 },
 	cb_lam_noop_37fd4,
 	{ GEN_tab_6D124_b_15 },
 	cb_lam_noop_37fd6,
 	{ GEN_tab_6D124_b_17 },
-	cb_lam_b1_clr_40e42,
+	cb_clear_vls_down_scg_count_2,
 };
 #endif
 
@@ -791,21 +791,21 @@ const struct {
 	{ GEN_tab_6D6F4_b_10 },
 	cb_clr_fd10_8_fd0e_15,
 	{ GEN_tab_6D6F4_b_12 },
-	flag_clr_fd0e_12,
+	flag_clear_v_ref_1_error,
 	{ GEN_tab_6D6F4_b_14 },
-	cb_clr_fd0e_13,
+	cb_clear_v_ref_2_error,
 	{ GEN_tab_6D6F4_b_16 },
 	cb_clr_fd14_347_fb51,
 	{ GEN_tab_6D6F4_b_18 },
 	cb_clr_fd14_347_fb51,
 	{ GEN_tab_6D6F4_b_20 },
-	cb_clr_fd0c_6_fb40,
+	cb_reset_mtc_ctl_1_error,
 	{ GEN_tab_6D6F4_b_22 },
-	cb_clr_fd0c_7_fb40,
+	cb_reset_mtc_ctl_2_error,
 	{ GEN_tab_6D6F4_b_24 },
 	cb_clr_fd14_347_fb51,
 	{ GEN_tab_6D6F4_b_26 },
-	cb_clear_x_e0b2,
+	cb_clear_tqi_limit_timer,
 	{ GEN_tab_6D6F4_b_28 },
 	fmon_flt116_reset_hook,
 	{ GEN_tab_6D6F4_b_30 },
@@ -839,11 +839,11 @@ const struct {
 	{ GEN_tab_6D6F4_b_58 },
 	sa_noop_cb_5,
 	{ GEN_tab_6D6F4_b_60 },
-	mon_l2_v40079_zero_cb,
+	mon_l2_reset_and_check_environment,
 	{ GEN_tab_6D6F4_b_62 },
-	mon_l2_v40079_zero_cb,
+	mon_l2_reset_and_check_environment,
 	{ GEN_tab_6D6F4_b_64 },
-	mon_l2_v40079_zero_cb,
+	mon_l2_reset_and_check_environment,
 	{ GEN_tab_6D6F4_b_66 },
 	mon_l2_init_mirrors,
 	{ GEN_tab_6D6F4_b_68 },
@@ -938,23 +938,23 @@ const struct {
 	{ GEN_tab_6D6F4_b_10 },
 	cb_clr_fd10_8_fd0e_15,
 	{ GEN_tab_6D6F4_b_12 },
-	flag_clr_fd0e_12,
+	flag_clear_v_ref_1_error,
 	{ GEN_tab_6D6F4_b_14 },
-	cb_clr_fd0e_13,
+	cb_clear_v_ref_2_error,
 	{ GEN_tab_6D6F4_b_16 },
 	cb_clr_fd14_347_fb51,
 	{ GEN_tab_6D6F4_b_18 },
 	cb_clr_fd14_347_fb51,
 	{ GEN_tab_6D6F4_b_20 },
-	cb_clr_fd0c_6_fb40,
+	cb_reset_mtc_ctl_1_error,
 	{ GEN_tab_6D6F4_b_22 },
-	cb_clr_fd0c_7_fb40,
+	cb_reset_mtc_ctl_2_error,
 	{ GEN_tab_6D6F4_b_24 },
-	cb_clr_fd0c_8_load_fb41,
+	cb_reset_mtc_ctl_3_error_timer,
 	{ GEN_tab_6D6F4_b_26 },
 	cb_clr_fd14_347_fb51,
 	{ GEN_tab_6D6F4_b_28 },
-	cb_clear_x_e0b2,
+	cb_clear_tqi_limit_timer,
 	{ GEN_tab_6D6F4_b_30 },
 	fmon_flt116_reset_hook,
 	{ GEN_tab_6D6F4_b_32 },
@@ -982,11 +982,11 @@ const struct {
 	{ GEN_tab_6D6F4_b_54 },
 	sa_noop_cb_5,
 	{ GEN_tab_6D6F4_b_56 },
-	mon_l2_v40079_zero_cb,
+	mon_l2_reset_and_check_environment,
 	{ GEN_tab_6D6F4_b_58 },
-	mon_l2_v40079_zero_cb,
+	mon_l2_reset_and_check_environment,
 	{ GEN_tab_6D6F4_b_60 },
-	mon_l2_v40079_zero_cb,
+	mon_l2_reset_and_check_environment,
 	{ GEN_tab_6D6F4_b_62 },
 	mon_l2_init_mirrors,
 	{ GEN_tab_6D6F4_b_64 },
@@ -1068,87 +1068,87 @@ const tab_fn tab_6E28E[19] = {   /* 430069: 0x6E28E */
 
 #if SW_GEN >= 430055
 const tab_fn tab_6E2DA[38] = {   /* 430069: 0x6E2DA */
-	sched_set_relay_hold_bit, flag_clr_fd52_14, cp_lam_diff_latch, cb_ac_noop_1d2d6,
+	sched_set_relay_hold_bit, flag_clear_ti_ch, cp_lam_diff_latch, cb_ac_noop_1d2d6,
 	cb_ac_event_16_enqueue, cb_clr_fd52_13_14_e3c6, flag_set_fd4a_15, task_ring_push_17,
 	task_queue_lo_push_18, flag_clr_fd52_10, flag_set_fd52_11, iga_ch3_delay_step,
-	ign_deacc_puc_dispatch, cb_clr_fd34_13, flag_set_fd3e_15, cb_clr_fda8_1,
-	flag_set_fd3c_13, sa_diag_active_step, sa_valve_pump_ctrl_step, cb_sai_clr_e3ec_set_fdaa45,
-	sa_flag_b_fdaa4_set, sa_valve_diag_step, sa_timer_delta_cb_a, sa_timer_delta_cb_b,
-	cb_clr_fd10_14, task_queue_lo_push_21, flag_clr_fd1a_2, flag_set_fd3a_1,
+	ign_deacc_puc_dispatch, cb_clr_fd34_13, flag_set_fd3e_15, cb_clear_lam_slow,
+	flag_set_fd3c_13, sa_diag_active_step, sa_valve_pump_ctrl_step, cb_start_both_sa_diag_banks,
+	sa_diag_activate_bank_1, sa_valve_diag_step, sa_timer_delta_cb_a, sa_timer_delta_cb_b,
+	cb_clear_sa_diag_start, task_queue_lo_push_21, flag_clr_fd1a_2, flag_set_fd3a_1,
 	flag_set_fd3a_2, fuel_rpm_accum_event_push, cb_req_flags_delay_collect, immo_timeout_fault_handle,
-	task_queue_lo_push_2f, flag_set_fd4a_14, flag_set_fd96_3, can_rx_slot1_process,
-	cb_clr_fd38_9, f_2DB9E
+	task_queue_lo_push_2f, flag_set_fd4a_14, flag_request_cp_diag_step, can_rx_slot1_process,
+	cb_clr_fd38_9, ign_coil_v_check
 };
 #else
 const tab_fn tab_6E2DA[37] = {   /* 430069: 0x6E2DA */
-	sched_set_relay_hold_bit, flag_clr_fd52_14, cp_lam_diff_latch, cb_ac_noop_1d2d6,
+	sched_set_relay_hold_bit, flag_clear_ti_ch, cp_lam_diff_latch, cb_ac_noop_1d2d6,
 	cb_ac_event_16_enqueue, cb_clr_fd52_13_14_e3c6, flag_set_fd4a_15, task_ring_push_17,
 	task_queue_lo_push_18, flag_clr_fd52_10, flag_set_fd52_11, iga_ch3_delay_step,
-	ign_deacc_puc_dispatch, cb_clr_fd34_13, flag_set_fd3e_15, cb_clr_fda8_1,
-	flag_set_fd3c_13, sa_diag_active_step, sa_valve_pump_ctrl_step, cb_sai_clr_e3ec_set_fdaa45,
-	sa_flag_b_fdaa4_set, sa_valve_diag_step, sa_timer_delta_cb_a, sa_timer_delta_cb_b,
-	cb_clr_fd10_14, task_queue_lo_push_21, flag_clr_fd1a_2, flag_set_fd3a_1,
+	ign_deacc_puc_dispatch, cb_clr_fd34_13, flag_set_fd3e_15, cb_clear_lam_slow,
+	flag_set_fd3c_13, sa_diag_active_step, sa_valve_pump_ctrl_step, cb_start_both_sa_diag_banks,
+	sa_diag_activate_bank_1, sa_valve_diag_step, sa_timer_delta_cb_a, sa_timer_delta_cb_b,
+	cb_clear_sa_diag_start, task_queue_lo_push_21, flag_clr_fd1a_2, flag_set_fd3a_1,
 	flag_set_fd3a_2, fuel_rpm_accum_event_push, cb_req_flags_delay_collect, immo_timeout_fault_handle,
-	task_queue_lo_push_2f, flag_set_fd4a_14, flag_set_fd96_3, can_rx_slot1_process,
+	task_queue_lo_push_2f, flag_set_fd4a_14, flag_request_cp_diag_step, can_rx_slot1_process,
 	f37_35A7A
 };
 #endif
 
 #if SW_GEN >= 430055
 const tab_fn tab_6E372[19] = {   /* 430069: 0x6E372 */
-	sched_task_watchdog_tick, cb_lam_b0_set_40c6a_b9, cb_lam_b1_set_40dd8_b9, cb_v4046d_ff_clr_fd4e4,
-	cp_diag_flags_clear, cb_clr_fd9e_14, cb_clr_fd3e_9_12, immo_exchange_start,
+	sched_task_watchdog_tick, cb_set_lam_1_word1_bit9, cb_set_lam_2_word1_bit9, cb_v4046d_ff_clr_fd4e4,
+	cp_diag_flags_clear, cb_clr_fd9e_14, cb_clear_cat_afr_sap_both, immo_exchange_start,
 	flag_clr_fd26_10, cb_clr_fdac_5, ee_reset_cause_report, cb_set_fd44_6,
-	cb_lam_b0_set_40c6a_b8, cb_set_v40dd8_b8, f_1FB3E, cb_clr_v40dac_if_idle,
-	cb_clr_v40f1a_if_idle, sfr_cc18_p82_disable, idle_set_v401f1_1
+	cb_set_lam_1_word1_bit8, cb_set_lam_2_word1_bit8, asc0_rx_restart, cb_clr_v40dac_if_idle,
+	cb_clr_v40f1a_if_idle, sfr_cc18_p82_disable, isa_shutdown_enter_state_1
 };
 #else
 const tab_fn tab_6E372[18] = {   /* 430069: 0x6E372 */
-	sched_task_watchdog_tick, cb_lam_b0_set_40c6a_b9, cb_lam_b1_set_40dd8_b9, cb_v4046d_ff_clr_fd4e4,
-	cp_diag_flags_clear, cb_clr_fd9e_14, cb_clr_fd3e_9_12, immo_exchange_start,
+	sched_task_watchdog_tick, cb_set_lam_1_word1_bit9, cb_set_lam_2_word1_bit9, cb_v4046d_ff_clr_fd4e4,
+	cp_diag_flags_clear, cb_clr_fd9e_14, cb_clear_cat_afr_sap_both, immo_exchange_start,
 	flag_clr_fd26_10, cb_clr_fdac_5, ee_reset_cause_report, cb_set_fd44_6,
-	cb_lam_b0_set_40c6a_b8, cb_set_v40dd8_b8, f_1FB3E, cb_clr_v40dac_if_idle,
+	cb_set_lam_1_word1_bit8, cb_set_lam_2_word1_bit8, asc0_rx_restart, cb_clr_v40dac_if_idle,
 	cb_clr_v40f1a_if_idle, sfr_cc18_p82_disable
 };
 #endif
 
 #if SW_GEN >= 430055
 const tab_fn tab_6E3BE[64] = {   /* 430069: 0x6E3BE */
-	sys_startup_module_init, sys_powerup_state_init, f_433D8, idle_rpm_setpoint_calc,
-	sched_chain_isa_pwm_ctrl, f_58504, sched_task_100ms_engine, sched_task_air_load,
+	sys_startup_module_init, sys_powerup_state_init, map_sched_rr, idle_rpm_setpoint_calc,
+	sched_chain_isa_pwm_ctrl, ivvt_pwm_vb_cor, sched_task_100ms_engine, sched_task_air_load,
 	sched_task_o2_heater_env, sched_o2_heater_pwm_task, lam_ctrl_main_step, cp_ctrl_main_step,
 	sched_task_supply_mon, sched_task_slow_diag, sens_period_to_rpm_calc, ign_angle_ramp_limit,
 	ee_cyl_adapt_step, fuel_bank_adapt_step, cal_blk_chk_slot, fmon_crank_cam_step,
-	sched_task_cyl_diag, sched_chain_ign_lam_diag, cb_ac_delay_curve_arm, f_4403C,
+	sched_task_cyl_diag, sched_chain_ign_lam_diag, cb_ac_delay_curve_arm, tipr_calc,
 	fmon_mil_status_scan, lam_postcat_trim_update, ds2_flash_timer_step, vlim_cruise_ctrl_fsm,
 	lam_bank_ctrl_step, lam_sensor_diag_step, lam_bank_trim_clamp_step, fmon_output_stage_diag,
 	fmon_cam_sensor_step, isa_adapt_limit_diag, mon_l2_torque_check, tabcalc_load_torque_step,
-	mon_l2_watchdog_step, mon_l2_sched_round_robin, fuel_rom_chk_step, f_1E1B8,
+	mon_l2_watchdog_step, mon_l2_sched_round_robin, fuel_rom_chk_step, filter_first_order,
 	lam_cat_monitor_step, fmon_o2_heater_diag, vanos_bank_a_ctrl_init, ds2_rx_timeout_check,
-	f_1FB3E, can_rx_service_poll, sa_o2_response_diag, fuel_ecf_pwm_temp_step,
+	asc0_rx_restart, can_rx_service_poll, sa_o2_response_diag, fuel_ecf_pwm_temp_step,
 	cp_diag_pwm_dispatch, iso9141_tx_fsm, pedal_supply_plaus_diag, cb_thr_safety_fault_diag,
 	cb_thr_tps_pos_plaus_diag, pedal_adc_read_and_limp, ee_load_limit_calc, can_startup_timer_1f,
 	ccp_cmd_dispatch, can_send_msg_30, can_ch_cur_pend_set, can_ch6_pend_set,
-	can_tx_service_poll, can_pend_mask_dispatch, f_3D88E, ee_block_write_step
+	can_tx_service_poll, can_pend_mask_dispatch, ee_read_word, ee_block_write_step
 };
 #else
 const tab_fn tab_6E3BE[65] = {   /* 430069: 0x6E3BE */
-	sys_startup_module_init, sys_powerup_state_init, f_433D8, idle_rpm_setpoint_calc,
-	sched_chain_isa_pwm_ctrl, f_58504, sched_task_100ms_engine, sched_task_air_load,
+	sys_startup_module_init, sys_powerup_state_init, map_sched_rr, idle_rpm_setpoint_calc,
+	sched_chain_isa_pwm_ctrl, ivvt_pwm_vb_cor, sched_task_100ms_engine, sched_task_air_load,
 	sched_task_o2_heater_env, sched_o2_heater_pwm_task, lam_ctrl_main_step, cp_ctrl_main_step,
 	sched_task_supply_mon, sched_task_slow_diag, sens_period_to_rpm_calc, ign_angle_ramp_limit,
 	ee_cyl_adapt_step, fuel_bank_adapt_step, cal_blk_chk_slot, fmon_crank_cam_step,
-	sched_task_cyl_diag, sched_chain_ign_lam_diag, cb_ac_delay_curve_arm, f_4403C,
+	sched_task_cyl_diag, sched_chain_ign_lam_diag, cb_ac_delay_curve_arm, tipr_calc,
 	fmon_mil_status_scan, lam_postcat_trim_update, ds2_flash_timer_step, vlim_cruise_ctrl_fsm,
 	lam_bank_ctrl_step, lam_sensor_diag_step, lam_bank_trim_clamp_step, fmon_output_stage_diag,
 	fmon_cam_sensor_step, isa_adapt_limit_diag, mon_l2_torque_check, tabcalc_load_torque_step,
-	mon_l2_watchdog_step, mon_l2_sched_round_robin, fuel_rom_chk_step, f_1E1B8,
+	mon_l2_watchdog_step, mon_l2_sched_round_robin, fuel_rom_chk_step, filter_first_order,
 	lam_cat_monitor_step, fmon_o2_heater_diag, f37_3FA8C, vanos_bank_a_ctrl_init,
-	ds2_rx_timeout_check, f_1FB3E, can_rx_service_poll, sa_o2_response_diag,
+	ds2_rx_timeout_check, asc0_rx_restart, can_rx_service_poll, sa_o2_response_diag,
 	fuel_ecf_pwm_temp_step, cp_diag_pwm_dispatch, iso9141_tx_fsm, pedal_supply_plaus_diag,
 	cb_thr_safety_fault_diag, cb_thr_tps_pos_plaus_diag, pedal_adc_read_and_limp, ee_load_limit_calc,
 	can_startup_timer_1f, ccp_cmd_dispatch, can_send_msg_30, can_ch_cur_pend_set,
-	can_ch6_pend_set, can_tx_service_poll, can_pend_mask_dispatch, f_3D88E,
+	can_ch6_pend_set, can_tx_service_poll, can_pend_mask_dispatch, ee_read_word,
 	ee_block_write_step
 };
 #endif
@@ -1317,8 +1317,8 @@ extern _far void f37_3FF6A(void);
 #endif
 extern _far void flash_hdr_block_erase_write(void); /* 430069: 0x4A314 */
 extern _far void hw_t4_start_and_maf_read(void); /* 430069: 0x6386E */
-extern _far void f_6387A(void);
-extern _far void f_5E444(void);
+extern _far void periph_reinit(void); /* 430069: 0x6387A */
+extern _far void adc_stop(void); /* 430069: 0x5E444 */
 extern _far void ds2_i_f8f8_state_step(void); /* 430069: 0x61156 */
 extern _far void cb_boot_prog_noop(void); /* 430069: 0x2FFEC */
 extern const uint8 __prog_part_num[];
@@ -1356,8 +1356,8 @@ const struct boot_prog_iface boot_prog_iface = {   /* 430069: 0x6ED00 */
 #endif
 	flash_hdr_block_erase_write,
 	hw_t4_start_and_maf_read,
-	f_6387A,
-	f_5E444,
+	periph_reinit,
+	adc_stop,
 	ds2_i_f8f8_state_step,
 	{ cb_boot_prog_noop, cb_boot_prog_noop, cb_boot_prog_noop },
 	__prog_hw_ident,

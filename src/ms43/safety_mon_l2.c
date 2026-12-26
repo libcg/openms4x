@@ -50,11 +50,11 @@ extern bit b_FD86_0, b_FD86_1, b_FD86_2, b_FD86_3, b_FD86_4, b_FD86_5, b_FD86_6,
 extern bit b_FD86_8, b_FD86_9, b_FD86_10, b_FD86_11, b_FD86_13, b_FD86_14, b_FD86_15;
 extern bit b_FD88_10, b_FD88_11, b_FD88_12, b_FD88_13, b_FD88_14, b_FD88_15;
 
-extern uint8 f_5042E(uint32 tab);
-extern uint8 f_5029A(uint32 tab);
+extern uint8 tab_curve_u8_idx(uint32 tab);
+extern uint8 tab_map_u8(uint32 tab);
 extern uint8 f_5115E(uint8 a, sint8 b);
 extern uint8 f_51A16(uint8 a, uint8 b);
-extern bit f_11F94(uint8 *p, uint16 pad, uint8 inc, uint8 lim);
+extern bit add_sat_u8_flag(uint8 *p, uint16 pad, uint8 inc, uint8 lim);
 extern void dec_u8_sat(uint8 *p, uint16 pad);
 
 /* Level-2 safety monitor torque/load plausibility check. */
@@ -74,24 +74,24 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
     auto uint16 ramp;
     auto uint8 tmr;
 
-    f_50462(0x001D0000UL, tst_rec_idx_mon2);
-    pvs_av_mon2 = f_5042E(id_pvs_av_mon2__idx);
-    pvs_cru_mon2 = f_5042E(id_pvs_cru_mon2__idx);
-    n_32_mon2 = f_5042E(id_n_32_mon2__idx);
-    tqi_msr_mon2 = f_5042E(id_tqi_msr_mon2__idx);
+    tab_axis_x_u8_idx(0x001D0000UL, tst_rec_idx_mon2);
+    pvs_av_mon2 = tab_curve_u8_idx(id_pvs_av_mon2__idx);
+    pvs_cru_mon2 = tab_curve_u8_idx(id_pvs_cru_mon2__idx);
+    n_32_mon2 = tab_curve_u8_idx(id_n_32_mon2__idx);
+    tqi_msr_mon2 = tab_curve_u8_idx(id_tqi_msr_mon2__idx);
 #if SW_GEN >= 430055
-    tqi_amt_mon2 = f_5042E(id_tqi_amt_mon2__idx);
+    tqi_amt_mon2 = tab_curve_u8_idx(id_tqi_amt_mon2__idx);
 #endif
-    v_404FF = f_5042E(id_tqi_sp_mon2__idx);
+    v_404FF = tab_curve_u8_idx(id_tqi_sp_mon2__idx);
     tqi_sp_mon2_u8 = 0;
-    t_tqi_mon2 = f_5042E(id_t_tqi_mon2__idx);
-    tco_mon2 = f_5042E(id_tco_mon2__idx);
-    maf_mon2 = f_5042E(id_maf_mon2__idx);
-    iga_igc_mon2 = f_5042E(id_iga_igc_mon2__idx);
-    iga_egr_mon2 = f_5042E(id_iga_egr_mon2__idx);
+    t_tqi_mon2 = tab_curve_u8_idx(id_t_tqi_mon2__idx);
+    tco_mon2 = tab_curve_u8_idx(id_tco_mon2__idx);
+    maf_mon2 = tab_curve_u8_idx(id_maf_mon2__idx);
+    iga_igc_mon2 = tab_curve_u8_idx(id_iga_igc_mon2__idx);
+    iga_egr_mon2 = tab_curve_u8_idx(id_iga_egr_mon2__idx);
     t_iga_ch_mon2 = f_50454(id_t_iga_ch_mon2__idx);
-    abc_tqi_av_mon2 = f_5042E(id_abc_tqi_av_mon2__idx);
-    abc_tqi_n_max_mon2 = f_5042E(id_abc_tqi_n_max_mon2__idx);
+    abc_tqi_av_mon2 = tab_curve_u8_idx(id_abc_tqi_av_mon2__idx);
+    abc_tqi_n_max_mon2 = tab_curve_u8_idx(id_abc_tqi_n_max_mon2__idx);
     state_iv_mon2 = f_50454(id_state_iv_mon2__idx);
     sf_1_mon2 = f_50454(id_sf_1_mon2__idx);
     sf_2_mon2 = f_50454(id_sf_2_mon2__idx);
@@ -102,30 +102,30 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
     if (lv_tqi_mon_act_mon2) {
         if (pvs_cru_mon2 > pvs_av_mon2) {
             f_50060(ldp_n_32_mon__tqi_max_mon2, n_32_mon2);
-            f_50002(ldp_pvs_max_mon__tqi_max_mon2, pvs_cru_mon2);
-            a = f_5029A(ip_tq_max_mon2);
+            tab_axis_y_u8(ldp_pvs_max_mon__tqi_max_mon2, pvs_cru_mon2);
+            a = tab_map_u8(ip_tq_max_mon2);
             pvs_max_mon2 = pvs_cru_mon2;
         } else {
             f_50060(ldp_n_32_mon__tqi_max_mon2, n_32_mon2);
-            f_50002(ldp_pvs_max_mon__tqi_max_mon2, pvs_av_mon2);
-            a = f_5029A(ip_tq_max_mon2);
+            tab_axis_y_u8(ldp_pvs_max_mon__tqi_max_mon2, pvs_av_mon2);
+            a = tab_map_u8(ip_tq_max_mon2);
             pvs_max_mon2 = pvs_av_mon2;
         }
 
         f_50060(ldp_n_32_mon__tq_loss_mon2, n_32_mon2);
-        f_50002(ldp_tco_mon__tq_loss_mon2, tco_mon2);
-        a = f_51174(a, f_5029A(ip_tq_loss_mon2));
+        tab_axis_y_u8(ldp_tco_mon__tq_loss_mon2, tco_mon2);
+        a = add_u8_sat(a, tab_map_u8(ip_tq_loss_mon2));
 
-        if (a > f_51174(tqi_msr_mon2, c_tqi_msr_ofs_mon2))
+        if (a > add_u8_sat(tqi_msr_mon2, c_tqi_msr_ofs_mon2))
             ;
         else
-            a = f_51174(tqi_msr_mon2, c_tqi_msr_ofs_mon2);
+            a = add_u8_sat(tqi_msr_mon2, c_tqi_msr_ofs_mon2);
         tqi_req_tot_mon2 = a;
 #if SW_GEN >= 430055
-        if (a > f_51174(tqi_amt_mon2, c_tqi_msr_ofs_mon2))
+        if (a > add_u8_sat(tqi_amt_mon2, c_tqi_msr_ofs_mon2))
             ;
         else
-            a = f_51174(tqi_amt_mon2, c_tqi_msr_ofs_mon2);
+            a = add_u8_sat(tqi_amt_mon2, c_tqi_msr_ofs_mon2);
         tqi_req_tot_mon2 = a;
 #endif
 
@@ -135,7 +135,7 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
         } else if (tmr != 0) {
             tmr--;
         } else {
-            ramp = f_51BFE(ramp, (uint16)c_tqi_sp_dec_max_mon2 << 4);
+            ramp = sub_u16_sat(ramp, (uint16)c_tqi_sp_dec_max_mon2 << 4);
             if (ramp < ((uint16)a << 8))
                 ramp = (uint16)a << 8;
         }
@@ -146,8 +146,8 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
     cnt = t_iga_ch_mon2;
     if (lv_tqi_mon_act_mon2) {
         f_50060(ldp_n_32__iga_ref_mon2, n_32_mon2);
-        f_50002(ldp_maf__iga_ref_mon2, maf_mon2);
-        b = f_5115E(f_5029A(ip_iga_ref_mon2), (sint8)(iga_egr_mon2 - 0x80));
+        tab_axis_y_u8(ldp_maf__iga_ref_mon2, maf_mon2);
+        b = f_5115E(tab_map_u8(ip_iga_ref_mon2), (sint8)(iga_egr_mon2 - 0x80));
 
         v_40077 = (uint8)(avg = ~((uint16)(iga_igc_mon2 + iga_igc_mon2 + iga_igc_mon2 + iga_igc_mon2 + iga_igc_mon2 + iga_igc_mon2) / 6));
         v_40078 = b;
@@ -158,7 +158,7 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
         v_40075 = b;
 
         f_50060(ldp_iga_dif_av__eff_iga_mon2, b);
-        b = f_50262(ip_eff_iga_mon2);
+        b = tab_curve_u8(ip_eff_iga_mon2);
         v_40076 = b;
 
         if (cnt == 0 || !lv_ch_act_iga_mon2) {
@@ -171,19 +171,19 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
             cnt--;
 
         f_50060(ldp_n_32__tqi_ref_mon2, n_32_mon2);
-        f_50002(ldp_maf__tqi_ref_mon2, maf_mon2);
-        b = f_51A16(b, f_5029A(ip_tqi_ref_mon2));
+        tab_axis_y_u8(ldp_maf__tqi_ref_mon2, maf_mon2);
+        b = f_51A16(b, tab_map_u8(ip_tqi_ref_mon2));
         tqi_av_mon2 = b;
         t_iga_ch_mon2 = cnt;
     }
 
     if (lv_tqi_mon_act_mon2) {
-        tqi_dif_mon2 = dif = f_51BC4(tqi_av_mon2, v_404FF);
+        tqi_dif_mon2 = dif = sub_u8_sat(tqi_av_mon2, v_404FF);
         f_50060(ldp_n_32__tqi_dif_max_mon2, n_32_mon2);
-        f_50002(ldp_tqi_sp__tqi_dif_max_mon2, v_404FF);
-        tqi_dif_max_mon2 = lim = f_5029A(ip_tqi_dif_max_mon2);
+        tab_axis_y_u8(ldp_tqi_sp__tqi_dif_max_mon2, v_404FF);
+        tqi_dif_max_mon2 = lim = tab_map_u8(ip_tqi_dif_max_mon2);
         if (dif > lim) {
-            if (f_11F94(&abc_tqi_av_mon2, 0, c_abc_inc_tqi_av_mon2, c_abc_max_tqi_av_mon2))
+            if (add_sat_u8_flag(&abc_tqi_av_mon2, 0, c_abc_inc_tqi_av_mon2, c_abc_max_tqi_av_mon2))
                 lv_err_tqi_av_mon2 = 1;
         } else {
             dec_u8_sat(&abc_tqi_av_mon2, 0);
@@ -191,7 +191,7 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
     }
 
     if (lv_n_lim_etc_mon2 && (state_iv_mon2 & 0x003F) && n_32_mon2 > c_n_max_mtc_lih_thd_mon2) {
-        if (f_11F94(&abc_tqi_n_max_mon2, 0, c_abc_inc_tqi_n_max_mon2, c_abc_max_tqi_n_max_mon2))
+        if (add_sat_u8_flag(&abc_tqi_n_max_mon2, 0, c_abc_inc_tqi_n_max_mon2, c_abc_max_tqi_n_max_mon2))
             lv_err_tqi_n_max_mon2 = 1;
     } else {
         dec_u8_sat(&abc_tqi_n_max_mon2, 0);
@@ -292,14 +292,14 @@ void mon_l2_ign_tq_limit(void) /* 430069: 0x523AE; name inferred */
 }
 
 /* mon_l2_load_limit_step: the mirrored pairs tqi_sp_mon/v_406AE (a 16-bit level) and v_400B1/v_400B2 (its hold counter); with
-   lv_tqi_mon_act_mon the byte from two maps (combined by f_51174, then at least f_51174 of tqi_msr_mon and, in 430069, of
+   lv_tqi_mon_act_mon the byte from two maps (combined by add_u8_sat, then at least add_u8_sat of tqi_msr_mon and, in 430069, of
    tqi_amt_mon with c_tqi_msr_ofs_mon) into tqi_req_tot_mon; the level follows it up at once, holds for c_t_tqi_mon passes, then falls by
    c_tqi_sp_dec_max_mon * 16 per pass, not below it. x_E007 marks entry (+7) and exit (<<1). */
 extern const uint8 c_tqi_msr_ofs_mon; /* 430069: 0x7130A */
 extern const uint8 c_t_tqi_mon; /* 430069: 0x71303 */
 extern const uint8 c_tqi_sp_dec_max_mon; /* 430069: 0x7130B */
-/* at least f_51174(a, c_tqi_msr_ofs_mon), spelled as the stock keeps it (an empty then-arm) */
-#define MAX_F51174(v, a) if ((v) > f_51174(a, c_tqi_msr_ofs_mon)) { } else (v) = f_51174(a, c_tqi_msr_ofs_mon)
+/* at least add_u8_sat(a, c_tqi_msr_ofs_mon), spelled as the stock keeps it (an empty then-arm) */
+#define MAX_F51174(v, a) if ((v) > add_u8_sat(a, c_tqi_msr_ofs_mon)) { } else (v) = add_u8_sat(a, c_tqi_msr_ofs_mon)
 void mon_l2_load_limit_step(void) /* 430069: 0x53A3A; name inferred */
 {
 	uint16 lim;
@@ -327,7 +327,7 @@ void mon_l2_load_limit_step(void) /* 430069: 0x53A3A; name inferred */
 		tab_axis_y_u8(ldp_tco_mon__tq_loss_mon, tco_mon);
 #if SW_GEN >= 430055
 		v_400AE = w = tab_map_u8(ip_tq_loss_mon);
-		v = f_51174(v, w);
+		v = add_u8_sat(v, w);
 		(void)tqi_max_mon;
 		if ((uint8)~v_400B4 != tqi_max_mon)
 			COPY_CHECK_FAIL();
@@ -340,7 +340,7 @@ void mon_l2_load_limit_step(void) /* 430069: 0x53A3A; name inferred */
 		MAX_F51174(v, tqi_amt_mon);
 		tqi_req_tot_mon = v;
 #else
-		v = f_51174(v, tab_map_u8(ip_tq_loss_mon));
+		v = add_u8_sat(v, tab_map_u8(ip_tq_loss_mon));
 		MAX_F51174(v, tqi_msr_mon);
 		tqi_req_tot_mon = v;
 #endif

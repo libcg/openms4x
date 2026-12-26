@@ -372,7 +372,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             if (++v_41B64 > c_t_dmtl_eol_max || (!opst_stop && !opst_start) || (!lv_dmtl_eol && !flag_igk_on)) {
                 dmtl_timeout();
                 dmtl_diag_result = 2;
-                ds2_clr_fd66_45_v41b64();
+                ds2_reset_dmtl_eol_test();
             }
         }
         b_FD60_13 = flag_igk_on && !b_FD58_10;
@@ -960,7 +960,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                 if (dmtl_eol_test_req) {
                     dmtl_timeout();
                     dmtl_diag_result = 2;
-                    ds2_clr_fd66_45_v41b64();
+                    ds2_reset_dmtl_eol_test();
                 }
                 dmtl_pump_flags_reset();
                 if (lv_cyc_rough_leak || lv_cyc_small_leak)
@@ -1147,7 +1147,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                         if (dmtl_eol_test_req) {
                             dmtl_timeout();
                             dmtl_diag_result = 2;
-                            ds2_clr_fd66_45_v41b64();
+                            ds2_reset_dmtl_eol_test();
                         }
                         dmtl_fsm_state = 12;
                     }
@@ -1330,7 +1330,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                     break;
                 case 12:
                     if (dmtl_eol_test_req)
-                        ds2_clr_fd66_45_v41b64();
+                        ds2_reset_dmtl_eol_test();
                     if (!lv_cur_dmtl_ref_dif_max && !lv_thd_cur_dmtl_dif_mes) {
                         lv_ena_osc_rough_leak_mes = 0;
                         lv_ena_osc_small_leak_mes = 0;
@@ -1358,7 +1358,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                 if (dmtl_eol_test_req && (!lv_dmtl_eol || !opst_start)) {
                     dmtl_timeout();
                     dmtl_diag_result = 2;
-                    ds2_clr_fd66_45_v41b64();
+                    ds2_reset_dmtl_eol_test();
                 }
                 dmtl_pump_flags_reset();
                 if (!lv_cyc_rough_leak && !lv_cyc_small_leak)

@@ -14,20 +14,20 @@ extern uint8 tia;
 extern sint16 cha_cdn_bat_grd; /* 430069: 0x40900 */
 
 
-extern uint8 f_4276A(void);
+extern uint8 tia_tco_bol_check(void);
 
-extern void asr_scc_state_init(void), sys_e044_filter_init(void), pvs_diag_state_init(void), f_17012(void), adc_e534_e536_latch_init(void);
-extern void f_1BCA8(void), f_1E1B8(void), f_20070(void), f_23E0C(void);
-extern void f_24396(void), f_2449A(void), sys_x_e424_init(void), f_29B6A(void), f_2B112(void);
-extern void f_2BBB4(void), fmon_misfire_delay_init(void), ign_trim_state_init(void), f_2DA30(void);
-extern void immo_rom_record_select(void), f_2F328(void), f_2F8FC(void), f_2F9F8(void), f_313E8(void);
-extern void f_32A94(void), f_32B98(void), f_35B78(void), lam_ls_diag_banks_init(void), f_3BD70(void);
-extern void lam_bank_d4c_bit3_init(void), lam_bank_d4c_bit4_init(void), f_3D328(void), fmon_flt157_flag_sync(void);
-extern void tco_diag_bounds_init_a(void), f_4278A(void);
-extern void f_42B2C(void), f_43180(void), f_432DA(void), f_433D8(void), fuel_ti_banks_init(void);
-extern void f_4403C(void), f_53F14(void), fmem_immo_codeword_diag(void), can_amt_state_init(void);
-extern void f_562D6(void), f_58504(void), f_59422(void);
-extern void f_5E010(void);
+extern void asr_scc_state_init(void), sys_e044_filter_init(void), pvs_diag_state_init(void), teg_adc_convert(void), adc_e534_e536_latch_init(void);
+extern void vs_max_limit(void), filter_first_order(void), cppwm_calc(void), ee_load_rec_v40766(void);
+extern void spi_diag(void), fuc_v_range_check(void), sys_x_e424_init(void), warm_reinit(void), ee_load_rec_xe2a0(void);
+extern void igc_cur_fac_calc(void), fmon_misfire_delay_init(void), ign_trim_state_init(void), ee_load_rec_v401d8(void);
+extern void immo_rom_record_select(void), immo_ee_read(void), ee_load_rec_xe2dc(void), tipr_syn_ee_check(void), isa_diag(void);
+extern void ee_load_battery_charge_condition(void), ee_load_idle_heat_request(void), knk_ron_ad(void), lam_ls_diag_banks_init(void), map_calc_tco(void);
+extern void lam_bank_d4c_bit3_init(void), lam_bank_d4c_bit4_init(void), pvs_fac_shift_calc(void), fmon_flt157_flag_sync(void);
+extern void tco_diag_bounds_init_a(void), tia_plaus_diag(void);
+extern void tco_plaus_diag(void), toil_diag(void), tco_raw_diag(void), map_sched_rr(void), fuel_ti_banks_init(void);
+extern void tipr_calc(void), amb_press_read(void), fmem_immo_codeword_diag(void), can_amt_state_init(void);
+extern void er_calc(void), ivvt_pwm_vb_cor(void), lam_ctl_init(void);
+extern void tco_ex_plaus_dly_b(void);
 
 /* Power-up initialization of CAN/AMT, ASR/SCC, ADC latches, and diagnostic timers. */
 void sys_powerup_state_init(void) /* 430069: 0x30030 */
@@ -49,26 +49,26 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     v_4043E = c_abc_max_tco;
 #endif
     tia = c_tia_sub_tol;
-    f_4278A();
-    tco = f_4276A();
-    f_42B2C();
+    tia_plaus_diag();
+    tco = tia_tco_bol_check();
+    tco_plaus_diag();
     tco_model_est = tco;
     if (cfg_o2_dn_present) {
         tco_raw = tco;
-        f_432DA();
+        tco_raw_diag();
     }
     toil = tco;
-    f_43180();
+    toil_diag();
     b_FD34_10 = 1;
-    f_433D8();
-    f_433D8();
-    f_433D8();
-    f_433D8();
-    f_433D8();
-    f_2F9F8();
+    map_sched_rr();
+    map_sched_rr();
+    map_sched_rr();
+    map_sched_rr();
+    map_sched_rr();
+    tipr_syn_ee_check();
     immo_rom_record_select();
-    f_2F328();
-    f_2F8FC();
+    immo_ee_read();
+    ee_load_rec_xe2dc();
     if ((uint8)(ecu_diag_mode_flags & 2) || b_FD34_3) {
         immo_isn_cur = ~immo_isn_inv;
         x_E402 = c_tout_imob;
@@ -79,20 +79,20 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
         FLT_REPORT4C(FLT_084, c_6D7C6, c_abc_inc_tout_imob, c_abc_max_tout_imob, flt_immo_timeout)
         immo_cc_rx_arm();
     }
-    f_2449A();
+    fuc_v_range_check();
     gear = 0;
 #if SW_GEN >= 430055
     fmem_immo_codeword_diag();
 #endif
-    f_53F14();
+    amb_press_read();
     adc_e534_e536_latch_init();
-    f_3D328();
+    pvs_fac_shift_calc();
     pvs_diag_state_init();
-    f_17012();
+    teg_adc_convert();
 #if SW_GEN >= 430055
-    f_2DA30();
+    ee_load_rec_v401d8();
     if (c_conf_cru_main_swi != 0)
-        f_32B98();
+        ee_load_idle_heat_request();
 #endif
     diag_timers_floor_2();
     if (i_FC19 <= 2)
@@ -101,18 +101,18 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
         i_FC1A = 2;
     if (i_FC1B <= 2)
         i_FC1B = 2;
-    f_23E0C();
+    ee_load_rec_v40766();
     if (c_conf_cha_cdn_bat == 3 || (c_conf_cha_cdn_bat == 2 && cfg_trans_auto) ||
         (c_conf_cha_cdn_bat == 1 && !cfg_trans_auto)) {
-        f_32A94();
+        ee_load_battery_charge_condition();
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40908 = f_5022A(ip_acin_n_sp_add_ccb__cha_cdn_ba);
+        v_40908 = tab_curve_u16(ip_acin_n_sp_add_ccb__cha_cdn_ba);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_4090A = f_5022A(ip_dri_acin_n_sp_add_ccb__cha_cd);
+        v_4090A = tab_curve_u16(ip_dri_acin_n_sp_add_ccb__cha_cd);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40906 = f_5022A(ip_dri_n_sp_add_cha_cdn_bat__cha);
+        v_40906 = tab_curve_u16(ip_dri_n_sp_add_cha_cdn_bat__cha);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40904 = f_5022A(ip_n_sp_add_cha_cdn_bat__cha_cdn);
+        v_40904 = tab_curve_u16(ip_n_sp_add_cha_cdn_bat__cha_cdn);
     } else {
         bat_charge_cond = 0;
         v_4090C = 0;
@@ -128,7 +128,7 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
 #if SW_VARIANT_70
     f70_1C942();
 #endif
-    f_2B112();
+    ee_load_rec_xe2a0();
     fmem_readiness_masks_init();
     fmem_snapshot_mask_init();
     fmon_flt086_088_clr();
@@ -142,16 +142,16 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     v_403EF = c_n_max_hys;
     v_403F5 = c_n_max_hys_ti_cor;
     v_403F1 = 0xFF;
-    f_1BCA8();
-    f_24396();
+    vs_max_limit();
+    spi_diag();
     x_E3D4 = 1;
     fmon_misfire_delay_init();
     ign_trim_state_init();
-    f_35B78();
-    f_2BBB4();
-    f_2D4A6();
+    knk_ron_ad();
+    igc_cur_fac_calc();
+    iga_base();
     b_FD46_11 = 1;
-    f_562D6();
+    er_calc();
     hw_cam_vanos_vars_init();
     v_407E8 = (uint16)(((uint32)100 * 0x1900) >> 16);
     b_FD28_13 = 1;
@@ -184,27 +184,27 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     lam_bank_d4c_bit3_init();
     lam_bank_d4c_bit4_init();
     fmem_bank_b_flags_clear();
-    f_58504();
+    ivvt_pwm_vb_cor();
     x_E3D2 = 2;
-    f_4403C();
+    tipr_calc();
     fuel_ti_banks_init();
-    f_3BD70();
-    f_59422();
+    map_calc_tco();
+    lam_ctl_init();
     lam_bank_accum_init();
     lam_ls_diag_banks_init();
 #if SW_GEN >= 430064
     lam_bank_accum_zero();
 #endif
-    f_1E1B8();
-    f_313E8();
-    f_20070();
+    filter_first_order();
+    isa_diag();
+    cppwm_calc();
     if (cfg_o2_dn_present)
         x_E404 = 2;
     asr_scc_state_init();
     sys_e044_filter_init();
     sys_x_e424_init();
 #if SW_GEN >= 430066
-    f_5E010();
+    tco_ex_plaus_dly_b();
     fmon_flt157_flag_sync();
     tco_diag_bounds_init_a();
 #endif
@@ -219,7 +219,7 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
             flag_afterrun_out = 0;
     }
     x_E3C4 = c_t_efp_prev;
-    f_29B6A();
+    warm_reinit();
     b_FD34_9 = 1;
 }
 
@@ -229,7 +229,7 @@ extern const struct t22w c_6D08E[];
 extern const uint16 c_t_efp; /* 430069: 0x708A6 */
 extern uint16 v_40508, v_40530, w_4051C, w_4051E, w_40544, w_40546, w_40510, w_40512, w_40518, w_4051A, w_40528, w_4052A, w_4052C, w_4052E, w_40538, w_4053A, w_40540, w_40542, w_40550, w_40552, w_40554, w_40556, w_40558, w_4055A, w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566, w_40568, w_4056A, w_40570, w_40572, w_40574, w_40576, w_40578, w_4057A, w_4057C, w_4057E;
 extern uint8 y_4056C, y_4056E;
-extern void asc0_uart_hw_init(void), f_1FA82(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void);
+extern void asc0_uart_hw_init(void), asc0_rx_reset(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void);
 
 
 void sys_startup_module_init(void) /* 430069: 0x30000; name inferred */
@@ -237,7 +237,7 @@ void sys_startup_module_init(void) /* 430069: 0x30000; name inferred */
 	can_xef00_ctrl_init();
 	ds2_flash_timer_start();
 	asc0_uart_hw_init();
-	f_1FA82();
+	asc0_rx_reset();
 	i_F904 = 1;
 	i_F910 = 4;
 	x_E3AE = 1;
@@ -249,7 +249,7 @@ void sys_startup_module_init(void) /* 430069: 0x30000; name inferred */
 
 void sys_state_main_relay_on(void) /* 430069: 0x49646; name inferred */
 {
-	f_22264();
+	crk_diag();
 	x_E3C4 = 0;
 	v_401AF &= 0xFE;
 	if (v_401AF == 0) {
@@ -380,13 +380,13 @@ void sys_state_hw_reinit(void) /* 430069: 0x49752; name inferred */
 {
 	hw_cc_ch5_ch7_disable_b();
 	hw_relay_pin_clear();
-	f_29B6A();
+	warm_reinit();
 	task_ring_push_17();
 	x_E3C4 = c_t_efp;
 	hw_cc_ch5_ch7_disable_a();
 }
 
-/* sys_state_crank_reinit (037 0x4ECBE): sys_state_hw_reinit with the crank diagnosis (f_22264) before the last step. 430069 then, with
+/* sys_state_crank_reinit (037 0x4ECBE): sys_state_hw_reinit with the crank diagnosis (crk_diag) before the last step. 430069 then, with
  * lv_ebr_det_act and b_FD7C_7, reloads the sync state: ctr_t_sync_lock = c_t_sync_lock, ctr_t_es_sync_max = c_t_es_sync_max, and while
  * ctr_t_sync_lock > 0 the sync-lock tooth count (crk_vld_teeth, ecu_diag_mode_flags bit 6) as in crk_diag; v_40158 counts up and sticks at 0xFF. */
 extern const uint8 c_t_sync_lock; /* 430069: 0x70CC2 */
@@ -394,10 +394,10 @@ void sys_state_crank_reinit(void) /* 430069: 0x49770; name inferred */
 {
 	hw_cc_ch5_ch7_disable_b();
 	hw_relay_pin_clear();
-	f_29B6A();
+	warm_reinit();
 	task_ring_push_17();
 	x_E3C4 = c_t_efp;
-	f_22264();
+	crk_diag();
 	hw_cc_ch5_ch7_disable_a();
 #if SW_GEN >= 430056
 	if (lv_ebr_det_act && b_FD7C_7) {
@@ -573,7 +573,7 @@ void sys_state_afterrun_clear(void) /* 430069: 0x498A6; name inferred */
 
 void sys_state_vb_gate_check(void) /* 430069: 0x499D8; name inferred */
 {
-	f_22264();
+	crk_diag();
 	if (vb_adc_raw < c_vb_min_sync)
 		ecu_diag_mode_flags |= 8;
 	else
@@ -599,7 +599,7 @@ void sys_state_vb_gate_check(void) /* 430069: 0x499D8; name inferred */
    Otherwise b_FD84_5 is set. x_E39E = 1 at the end. The goto gives stock's layout: the else block sits
    between the T1 wait and the b_FD78_14 wait. */
 extern uint8 ee_store_critical_recs(uint8 a);
-extern void f_41ABE(void), f_6387A(void), immo_flash_record_program(void), flash_cal_ident_verify_write(void), hw_t4_start_and_maf_read(void);
+extern void fault_rec_startup_clear(void), periph_reinit(void), immo_flash_record_program(void), flash_cal_ident_verify_write(void), hw_t4_start_and_maf_read(void);
 extern uint8 ee_store_all_records(uint8 mode);
 #if SW_GEN >= 430066
 extern void fmem_immo_codeword_program(void);
@@ -636,7 +636,7 @@ void sys_ee_fault_flags_update(void) /* 430069: 0x582DE; name inferred */
 			FLT_CLR(v_410E0, FLT_074);
 		ds2_i_f8f8_state_step();
 		if (i_F8F8 == 2 || i_F8F8 == 3) {
-			f_41ABE();
+			fault_rec_startup_clear();
 			if (b_FD1A_12) {
 				ee_store_critical_recs(6);
 				x_E7D8 = 0;
@@ -646,7 +646,7 @@ void sys_ee_fault_flags_update(void) /* 430069: 0x582DE; name inferred */
 				x_E7DA = 0x55;
 				ee_store_all_records(6);
 			}
-			f_6387A();
+			periph_reinit();
 			b_FDD8_6 = 0;
 			if (!b_FD6C_9)
 				P6_FFCC_6 = 1;
@@ -718,7 +718,7 @@ void sys_io_diag_init(void) /* 430069: 0x5E772; name inferred */
 extern uint16 x_E7F0, x_E7F2;
 extern volatile uint16 BUSCON4_FF1A, WDT_FEAE;
 extern volatile bit PSW_FF10_6;
-extern void can_clear_phase_check(void), sys_chain_comm_init(void), f_5F4F2(void), sfr_t1_t8_start(void), f_5E516(void), f_5E272(void), f_5F58C(void), sfr_ssc_irq_init(void), hw_cc16_stop_reload(void), sys_io_diag_init(void), hw_pec2_pec3_spi_init(void), f_5F746(void), hw_ram_mirror_zero_all(void), f_53234(void), ee_startup_restore_all(void), sfr_cc30_p76_arm(uint16 n), sfr_cc22_p86_init(void), hw_p7_io_and_cc_init(void), sfr_cc28_p74_reset(void), fmon_crank_flag_sync(void), ee_cal_cb5_latch(void), ram_mirror_u16_store(uint16 *a, uint16 *b, uint16 k);
+extern void can_clear_phase_check(void), sys_chain_comm_init(void), port_init(void), sfr_t1_t8_start(void), saf_lookup(void), maf_adc_read(void), ssc_init(void), sfr_ssc_irq_init(void), hw_cc16_stop_reload(void), sys_io_diag_init(void), hw_pec2_pec3_spi_init(void), t4_start(void), hw_ram_mirror_zero_all(void), func_mon_run(void), ee_startup_restore_all(void), sfr_cc30_p76_arm(uint16 n), sfr_cc22_p86_init(void), hw_p7_io_and_cc_init(void), sfr_cc28_p74_reset(void), fmon_crank_flag_sync(void), ee_cal_cb5_latch(void), ram_mirror_u16_store(uint16 *a, uint16 *b, uint16 k);
 extern bit hw_ram_mirror_pair_a(void), hw_ram_mirror_pair_b(void), ram_mirror_u16_mismatch(uint16 *a, uint16 *b);
 void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */
 {
@@ -728,24 +728,24 @@ void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */
 			_bfld(BUSCON4_FF1A, 0xFFFF, 0x0648);
 		sys_chain_comm_init();
 	}
-	f_5F4F2();
+	port_init();
 	hw_relay_pin_config();
 	sfr_t1_t8_start();
-	f_5E516();
-	f_5E272();
-	f_5F58C();
+	saf_lookup();
+	maf_adc_read();
+	ssc_init();
 	sfr_ssc_irq_init();
 	hw_cc16_stop_reload();
 	xp0_status_latch_clear();
 	sys_io_diag_init();
 	hw_pec2_pec3_spi_init();
 	xp0_isr_frame_check();
-	f_5F746();
+	t4_start();
 	PSW_FF10_11 = 1;
 	if (hw_ram_mirror_pair_a() || hw_ram_mirror_pair_b())
 		hw_ram_mirror_zero_all();
-	f_53234();
-	f_5E646();
+	func_mon_run();
+	timer_irq_init();
 #if SW_GEN >= 430056
 	crk_vld_teeth = c_crk_vld_tooth;
 	v_40156 = c_nr_cam_1_edge_ebr_det;

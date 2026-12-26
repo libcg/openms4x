@@ -469,7 +469,7 @@ void ac_delay(void) /* 430069: 0x1D254; name inferred */
     }
 }
 
-/* idle_torque_reserve_calc: idle valve (ISA) duty.  With fault reporting on, the air-mass correction isapwm_load_pq_cor (from idle_air_mass_sp and isapwm_is, the
+/* isa_load_and_pvs_calc: idle valve (ISA) duty.  With fault reporting on, the air-mass correction isapwm_load_pq_cor (from idle_air_mass_sp and isapwm_is, the
    map c_6C8E8 over x_E0E6) and the load part isapwm_load_tot; the curve value pvs_isa_1 times the map v_401EC gives pvs_isa (x4,
    saturated).  In the ISA fault / state-4 case (flt_vanos_in_stage/15, ecu_sys_state == 4) without b_FD90_0 the duty idle_tq_reserve is a
    substitute and isapwm_cor_isa a fixed sequence (430069: the v_401F1 state machine while opst_stop); otherwise the duty
@@ -499,9 +499,9 @@ extern sint16 shl1_s16_sat(sint16 a);
 extern sint16 mul_s16_shr12_sat(sint16 a, uint16 b);
 extern uint16 slew_up_u16(uint16 a, uint16 b, uint16 c);
 extern uint16 slew_down_u16(uint16 a, uint16 b, uint16 c);
-extern uint16 f_51BD0(uint16 a, uint16 b);
-extern sint16 f_51B8E(uint16 a, uint16 b);
-extern void isa_state_slew_up(void), init_v401f0_defaults(void), isa_state_slew_down(void), isa_state_finish(void), idle_set_v401f1_6(void), isa_ad_update(void);
+extern uint16 absdiff_u16(uint16 a, uint16 b);
+extern sint16 sub_u16_s16_sat(uint16 a, uint16 b);
+extern void isa_state_slew_up(void), isa_shutdown_init(void), isa_state_slew_down(void), isa_state_finish(void), isa_shutdown_enter_state_6(void), isa_ad_update(void);
 
 /* idle_air_flow_ctrl_step (430069: 0x30560-0x30FC7; 430037: f37_33A7E 0x33A7E-0x343D1) */
 extern uint16 state_engine_2; /* 430069: 0xFD9C */
@@ -901,7 +901,7 @@ void idle_air_flow_ctrl_step(void) /* 430069: 0x30560 */
 }
 
 /* Compute idle torque reserve and air-mass target isapwm_load_pq_cor. */
-void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
+void isa_load_and_pvs_calc(void) /* 430069: 0x30FC8 */
 {
     uint16 t;
     sint32 s;
@@ -910,7 +910,7 @@ void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
         isapwm_load_pq_cor = isapwm_load = add_u16_s16_sat(idle_air_mass_sp, isapwm_is_s16 >> 2);
         t = tab_dmap_ww_u16(c_6C8E8, x_E0E6, isapwm_load);
         isapwm_load_pq_cor = mul_u16_shr12_sat(isapwm_load_pq_cor, add_u16_s16_sat(t, mul_s16_shr12_sat(div_frac_s16_sat(
-            shl1_s16_sat(f_51B8E(c_fac_cor_amp, mul_u16_shr13_sat(c_fac_cor_amp, fac_tqi_cor))), fac_tqi_cor), t)));
+            shl1_s16_sat(sub_u16_s16_sat(c_fac_cor_amp, mul_u16_shr13_sat(c_fac_cor_amp, fac_tqi_cor))), fac_tqi_cor), t)));
         v_40898 = tab_dmap_ww_u16(c_6C8BC, pvs_cor_rpl, x_E0E6);
         isapwm_load_1 = mulfrac_u16(isapwm_load_pq_cor, v_40898);
         isapwm_load_tot = add_u16_sat(isapwm_load_1, isapwm_load_accin);
@@ -944,13 +944,13 @@ void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
                 break;
             case 1:
                 if ((v_401EF = c_cycnr_isa_off) == 0)
-                    idle_set_v401f1_6();
+                    isa_shutdown_enter_state_6();
                 else
                     isa_state_slew_up();
                 break;
             case 2:
                 if (v_408D0 == c_isapwm_off_high)
-                    init_v401f0_defaults();
+                    isa_shutdown_init();
                 else
                     v_408D0 = slew_up_u16(c_isapwm_off_high, v_408D0, c_lgrd_isapwm_off);
                 break;
@@ -975,7 +975,7 @@ void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
                     v_401F0 = 0;
                 if (v_401F0 == 0) {
                     if (v_401EF == 0)
-                        idle_set_v401f1_6();
+                        isa_shutdown_enter_state_6();
                     else
                         isa_state_slew_up();
                 }
@@ -1019,7 +1019,7 @@ void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
     if (opst_idle) {
         if (!b_FD96_10) {
             isapwm_mmv_diagcps = lerp_u16(isapwm_mmv_diagcps, idle_tq_reserve, c_crlc_isapwm_diagcps);
-            if (f_51BD0(idle_tq_reserve, isapwm_mmv_diagcps) < (uint16)c_isapwm_dyw_diagcps << 8)
+            if (absdiff_u16(idle_tq_reserve, isapwm_mmv_diagcps) < (uint16)c_isapwm_dyw_diagcps << 8)
                 b_FD36_4 = 1;
             else {
                 b_FD36_4 = 0;
@@ -1571,7 +1571,7 @@ void isa_adapt_limit_diag(void) /* 430069: 0x317D8; name inferred */
 		b_FD34_11 = 0;
 }
 
-/* isa_pwm_ctrl_update: idle air control: adaptation-enable state machine (isa_pwm_ctrl_active), ramp isapwm_d_is, the
+/* isa_idle_pid_update: idle air control: adaptation-enable state machine (isa_pwm_ctrl_active), ramp isapwm_d_is, the
    isapwm_lgrd limits and the sum into isapwm_is. 430037 holds lv_iscl inverted in b37_FD18_1. */
 extern const uint16 c_isapwm_add_i; /* 430069: 0x706D0 */
 extern const uint16 c_n_isapwm_add_on; /* 430069: 0x707A6 */
@@ -1615,7 +1615,7 @@ extern uint16 v_40902;
 extern const uint8 c_vs_iga_is_cor; /* 430069: 0x70DCB */
 extern const uint16 c_t_iga_min_ris; /* 430069: 0x708C4 */
 extern const uint16 c_t_min_ris; /* 430069: 0x708EC */
-void isa_pwm_ctrl_update(void) /* 430069: 0x31C86; name inferred */
+void isa_idle_pid_update(void) /* 430069: 0x31C86; name inferred */
 {
 	sint16 t, s;
 
@@ -1843,10 +1843,10 @@ extern const uint16 c_crlc_dec_cat_ecf; /* 430069: 0x700EC */
 extern const uint16 c_n_max_vb_mmv; /* 430069: 0x707B0 */
 extern const uint8 c_crlc_n_sp_min_vb; /* 430069: 0x70B34 */
 extern uint16 v_40710;
-extern uint16 f_511B6(uint16 a, uint16 b, uint16 c), f_516E8(uint16 a, uint16 b);
+extern uint16 lerp_u16(uint16 a, uint16 b, uint16 c), f_516E8(uint16 a, uint16 b);
 
 /* fn_1f038.c - a standalone routine (0x1F038) that, unless two status bits
- * are set, raises v_40710 toward teg_dew_acc_dn_b2 through the saturating helper f_511B6
+ * are set, raises v_40710 toward teg_dew_acc_dn_b2 through the saturating helper lerp_u16
  * with one of two calibration rates depending on which value is larger.
  * Purpose not otherwise identified, so it keeps its address name. Both programs
  * build from this file; the 037 twin is at 0x1F868. */
@@ -1856,9 +1856,9 @@ void isa_load_slew_update(void) /* 430069: 0x1F038; name inferred */
     if (opst_start) return;
     b_FD24_7 = 1;
     if (teg_dew_acc_dn_b2 > v_40710) {
-        v_40710 = f_511B6(v_40710, teg_dew_acc_dn_b2, c_crlc_inc_cat_ecf);
+        v_40710 = lerp_u16(v_40710, teg_dew_acc_dn_b2, c_crlc_inc_cat_ecf);
     } else {
-        v_40710 = f_511B6(v_40710, teg_dew_acc_dn_b2, c_crlc_dec_cat_ecf);
+        v_40710 = lerp_u16(v_40710, teg_dew_acc_dn_b2, c_crlc_dec_cat_ecf);
     }
 }
 
@@ -1974,5 +1974,5 @@ flag:
 void isa_vb_filter_step(void) /* 430069: 0x3288E; name inferred */
 {
 	if (n_engine < c_n_max_vb_mmv && !opst_stop && !opst_start)
-		vb_mmv = f_511B6(vb_mmv, (uint16)vb_adc_raw << 8, (uint16)c_crlc_n_sp_min_vb << 8);
+		vb_mmv = lerp_u16(vb_mmv, (uint16)vb_adc_raw << 8, (uint16)c_crlc_n_sp_min_vb << 8);
 }

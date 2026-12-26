@@ -44,11 +44,11 @@ extern const sint16 c_tps_sp_ctl_max; /* 430069: 0x70E8A */
 
 extern uint16 abs_s16_to_u16(sint16 x);
 extern sint16 f_5111E(sint16 a, sint16 b);
-extern sint16 f_51584(sint16 a, sint16 b, sint16 c);
-extern sint32 f_5164C(sint32 a, uint16 b);
+extern sint16 clamp_s16(sint16 a, sint16 b, sint16 c);
+extern sint32 mul_s32_u16_sat(sint32 a, uint16 b);
 extern uint16 f_516E8(sint16 a, uint16 b);
-extern sint16 f_51716(sint16 a, uint16 b);
-extern sint16 f_518BA(sint16 a, uint16 b);
+extern sint16 mul_s16_shr13_sat(sint16 a, uint16 b);
+extern sint16 mul_s16_q15_sat(sint16 a, uint16 b);
 extern uint16 f_51B12(sint16 a);
 extern sint16 f_51BAA(sint16 a, sint16 b);
 
@@ -155,15 +155,15 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
             tab_axis_x_u16(ldp_tps_dif_mtcpwm_i, tps_dif);
             v7 = tab_curve_u16(ip_mtcpwm_i__tps_dif) - 0x8000;
             tab_axis_x_u16(ldp_tps_av_lih_dif__mtcpwm_i_fac, tps_av_lih_dif);
-            v7 = f_51716(v7, (uint16)tab_curve_u8(ip_mtcpwm_i_fac__tps_av_lih_dif) << 8);
+            v7 = mul_s16_shr13_sat(v7, (uint16)tab_curve_u8(ip_mtcpwm_i_fac__tps_av_lih_dif) << 8);
             v7 = f_5111E(mtcpwm_i_add, v7);
-            mtcpwm_i = f_51584(v7, c_mtcpwm_i_max_neg, c_mtcpwm_i_max_pos);
+            mtcpwm_i = clamp_s16(v7, c_mtcpwm_i_max_neg, c_mtcpwm_i_max_pos);
         }
 
         tab_axis_x_u16(ldp_tps_dif_grd_mtcpwm_d, tps_dif_grd);
         mtcpwm_d = tab_curve_u16(ip_mtcpwm_d__tps_dif_grd) - 0x8000;
 
-        if ((mtcpwm_ctl_s32 = f_510EC(((sint32)mtcpwm_p << 1) << 1, f_510EC((sint32)mtcpwm_i, ((sint32)mtcpwm_d << 1) << 1))) < -131072L)
+        if ((mtcpwm_ctl_s32 = add_s32_sat(((sint32)mtcpwm_p << 1) << 1, add_s32_sat((sint32)mtcpwm_i, ((sint32)mtcpwm_d << 1) << 1))) < -131072L)
             mtcpwm_ctl_s32 = -131072L;
         else if (mtcpwm_ctl_s32 > 131071L)
             mtcpwm_ctl_s32 = 131071L;
@@ -177,7 +177,7 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
         v8 = tab_curve_u8(ip_mtcpwm_vb_fac__vb);
 
         if (tps_sp_cmd <= c_tps_sp_stop_max) {
-            if (abs_s16_to_u16(mtcpwm) >= f_51BFE(abs_s16_to_u16(f_518BA(c_mtcpwm_close, v8 << 8)), c_mtcpwm_hys)) {
+            if (abs_s16_to_u16(mtcpwm) >= sub_u16_sat(abs_s16_to_u16(mul_s16_q15_sat(c_mtcpwm_close, v8 << 8)), c_mtcpwm_hys)) {
                 if (t_mtcpwm_close_act != 0xFFFF)
                     t_mtcpwm_close_act++;
             }
@@ -187,10 +187,10 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
         }
 
         if (t_mtcpwm_close_act > c_t_mtcpwm_close_act_max) {
-            mtcpwm = f_518BA(c_mtcpwm_close, v8 << 8);
+            mtcpwm = mul_s16_q15_sat(c_mtcpwm_close, v8 << 8);
             lv_mtcpwm_close_act = 1;
         } else {
-            x_s32_E378 = f_5164C(f_510EC(mtcpwm_ctl_s32, (sint32)mtcpwm_add), v8) >> 7;
+            x_s32_E378 = mul_s32_u16_sat(add_s32_sat(mtcpwm_ctl_s32, (sint32)mtcpwm_add), v8) >> 7;
             if (x_s32_E378 < -32768L)
                 mtcpwm = -32768;
             else if (x_s32_E378 > 32767L)
@@ -198,7 +198,7 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
             else
                 mtcpwm = (sint16)x_s32_E378;
 
-            v7 = f_518BA(c_mtcpwm_close_max, v8 << 8);
+            v7 = mul_s16_q15_sat(c_mtcpwm_close_max, v8 << 8);
             if (t_mtcpwm_close_act != 0 && f_51B12(mtcpwm) > f_51B12(v7))
                 mtcpwm = v7;
             else

@@ -177,7 +177,7 @@ extern void fmon_report(uint8 *a, const uint8 *b);
 extern void (*fc_00224)(void);
 extern void ds2_can_cmd22_dispatch(uint8 a);
 
-bit ds2_flag_fd2c9_get(void) /* 430069: 0x1409E */
+bit ds2_is_idle(void) /* 430069: 0x1409E */
 {
     sint16 t;
     t = !opst_idle ? 0 : -1;
@@ -326,7 +326,7 @@ void ds2_put_addr24(uint32 p, uint16 n) /* 430069: 0x24BE4 */
     DS2_REPLY.data[(uint8)n + 2] = BYTE(scratch_u32, 0);
 }
 
-void ds2_cmd_store_v40172_3b(void) /* 430069: 0x24D02 */
+void ds2_store_command_triplet(void) /* 430069: 0x24D02 */
 {
     v_40172 = ds2_rx_cmd;
     v_40173 = ds2_rx_arg1;
@@ -818,7 +818,7 @@ void ds2_cmd_clear_e092_adapt(void) /* 430069: 0x25B48 */
     ds2_reply_ack();
 }
 
-void ds2_cmd_clear_v40154_adapt(void) /* 430069: 0x25B76 */ { ctr_pvs_bls = 0; km_ctr_pvs_bls = 0; ds2_reply_ack(); }
+void ds2_clear_pvs_bls_counters(void) /* 430069: 0x25B76 */ { ctr_pvs_bls = 0; km_ctr_pvs_bls = 0; ds2_reply_ack(); }
 
 void ds2_cmd_boot_jump_check(void) /* 430069: 0x25B84 */
 {
@@ -829,7 +829,7 @@ void ds2_cmd_boot_jump_check(void) /* 430069: 0x25B84 */
 }
 
 #if SW_GEN >= 430055   /* no counterpart in 430037 */
-void ds2_cmd_clear_v40f5c_adapt(void) /* 430069: 0x25BA0 */
+void ds2_clear_amt_n_max_counters(void) /* 430069: 0x25BA0 */
 {
     ctr_n_max_amt_gs = 0;
     v_40F5E = 0;
@@ -1661,7 +1661,7 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
             break;
         case 2:
             if (cfg_sa_diag_dis) {
-                if (!sa_pump_relay_cmd && NO_CTL_ACTIVE && ds2_flag_fd2c9_get()) {
+                if (!sa_pump_relay_cmd && NO_CTL_ACTIVE && ds2_is_idle()) {
                     sa_diag_state = ds2_act_test_active = 1;
                     sa_diag_timers();
                     sa_diag();
@@ -1679,7 +1679,7 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
             break;
         case 3:
             if (c_conf_dmtl != 0) {
-                if (ds2_check_fd2c7_fd6415() && NO_CTL_ACTIVE) {
+                if (ds2_dmtl_leak_test_ready() && NO_CTL_ACTIVE) {
                     dmtl_diag_result = ds2_act_test_active = 1;
                     dmtl_eol_cp_test();
                 } else
@@ -2295,7 +2295,7 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
         if (c_conf_dmtl != 0) {
             ds2_act_test_active = 0;
             dmtl_diag_result = 0;
-            ds2_clr_fd66_45_v41b64();
+            ds2_reset_dmtl_eol_test();
         } else
             ds2_reply_param_err();
         break;
@@ -3148,11 +3148,11 @@ void ds2_cmd_adapt_reset_sel(void) /* 430069: 0x292E4 */
 {
     switch (ds2_rx_cmd) {
     case 1: ds2_cmd_clear_e092_adapt(); break;
-    case 2: ds2_cmd_clear_v40154_adapt(); break;
+    case 2: ds2_clear_pvs_bls_counters(); break;
 #if SW_GEN >= 430055
     case 3: v_406B2 = 0; v_406B4 = 0; ds2_reply_ack(); break;
-    case 4: ds2_cmd_clear_v40f5c_adapt(); break;
-#else   /* 430037: no ds2_reply_ack call, no case 4 (ds2_cmd_clear_v40f5c_adapt is 430069 only) */
+    case 4: ds2_clear_amt_n_max_counters(); break;
+#else   /* 430037: no ds2_reply_ack call, no case 4 (ds2_clear_amt_n_max_counters is 430069 only) */
     case 3: v_406B2 = 0; v_406B4 = 0; break;
 #endif
     default: ds2_reply_param_err(); break;
@@ -3265,9 +3265,9 @@ void fmon_mark_tested_slot(uint8 k) /* 430069: 0x423EC */
     }
 }
 
-void ds2_clr_fd66_45_v41b64(void) /* 430069: 0x49482 */ { dmtl_eol_test_req = 0; lv_dmtl_eol = 0; v_41B64 = 0; }
+void ds2_reset_dmtl_eol_test(void) /* 430069: 0x49482 */ { dmtl_eol_test_req = 0; lv_dmtl_eol = 0; v_41B64 = 0; }
 
-bit ds2_check_fd2c7_fd6415(void) /* 430069: 0x4948C */
+bit ds2_dmtl_leak_test_ready(void) /* 430069: 0x4948C */
 {
     sint16 t;
     t = (opst_stop && lv_vb_range_dmtl && lv_ena_leak_dmtl) ? -1 : 0;
@@ -3632,7 +3632,7 @@ void ds2_status_bits_latch(void) /* 430069: 0x62C36 */
    SWSRC_EXACT: stock compares 0,5,4,0x14,0x24,6,... (#5 before the shared {4,0x14,0x24} group).
    SWSHRGRP would emit 0,4,0x14,0x24,5,...; a global source-order rule breaks matched lam_ch_bank_reset_sel.
    Census over both images: SBLG at 1FB76/1FDD6 only (one family). */
-extern void ds2_reply_v40172_3b(void), ds2_cmd_reset_ack(void);
+extern void ds2_reply_saved_command_triplet(void), ds2_cmd_reset_ack(void);
 /* Top-level DS2 diagnostic command dispatcher (switches on command byte i_F7CD). */
 void ds2_cmd_dispatch(void) /* 430069: 0x1FB76 */
 {
@@ -3647,8 +3647,8 @@ void ds2_cmd_dispatch(void) /* 430069: 0x1FB76 */
 	case 0x0A: ds2_crc_status(); break;
 	case 0x0B: ds2_read_values(); break;
 	case 0x0D: ds2_put_rom_cal_addrs(); break;
-	case 0x0E: ds2_reply_v40172_3b(); break;
-	case 0x0F: ds2_cmd_store_v40172_3b(); break;
+	case 0x0E: ds2_reply_saved_command_triplet(); break;
+	case 0x0F: ds2_store_command_triplet(); break;
 	case 0x22: ds2_actuator_control(); break;
 	case 0x23: req_code_handler(); break;
 	case 0x2B: ds2_read_fault_status(); break;
@@ -3728,7 +3728,7 @@ void ds2_read_fault_memory(void) /* 430069: 0x1FD16; name inferred */
 extern uint16 f_511A6(uint16 a, sint16 b);
 extern uint16 f_5114A(uint16 a, sint16 b);
 extern sint16 f_5135C(uint16 a, uint16 b);
-extern uint16 f_51798(uint16 a, uint16 b);
+extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
 extern uint16 f_51A04(uint16 a, sint16 b, uint16 c);
 
 struct s3fc24 {
@@ -3769,7 +3769,7 @@ void f37_3FC58(struct s3fc24 *p);
 /* f37_3FC24 (430037 only): update p->f106 from p->f102 and half-scaled difference p->f104 - p->f102. */
 bit f37_3FC24(struct s3fc24 *p, uint16 b)
 {
-    p->f106 = f_511A6(p->f102, f_51308(f_51B8E(p->f104, p->f102) >> 1, b));
+    p->f106 = f_511A6(p->f102, f_51308(sub_u16_s16_sat(p->f104, p->f102) >> 1, b));
     return 1;
 }
 
@@ -3862,19 +3862,19 @@ void f37_3FC58(struct s3fc24 *p)
             k2 = c37_708B8;
             k3 = c37_70872;
         }
-        v37_410D0 = f_5135C(f_51900(x37_E304, 0x8924) + (x37_E132 >> 4), 0x3840);
+        v37_410D0 = f_5135C(mul_u16_q15_sat(x37_E304, 0x8924) + (x37_E132 >> 4), 0x3840);
         if (eol_test_mode == 2)
             v37_410D0 = v37_410D0 >> 1;
         if (p->f106 == 0x8000)
             p->f106++;
         p->f106 = f_511A6(
-            f_51838(f_5114A(p->f102, -p->f106), f_51838(v37_410D0, k2)),
+            mulfrac_u16(f_5114A(p->f102, -p->f106), mulfrac_u16(v37_410D0, k2)),
             f_51A04(p->f106, (sint16)tam << 6, k1));
         if (p->f106 == 0x8000)
             p->f106++;
         x37_E350 = f_5114A(p->f102, -p->f106);
         if (x37_E350 != 0)
-            x37_E354 = f_51BFE(p->f102, f_51900(x37_E350, k3));
+            x37_E354 = sub_u16_sat(p->f102, mul_u16_q15_sat(x37_E350, k3));
         else
             x37_E354 = p->f102;
         if (p->f10A < x37_E354) {
@@ -3882,22 +3882,22 @@ void f37_3FC58(struct s3fc24 *p)
             p->f108 = x37_E354;
         }
         p->f10E = p->f10C;
-        x37_E354 = f_51BFE(p->f104, p->f108);
+        x37_E354 = sub_u16_sat(p->f104, p->f108);
         if (x37_E354 != 0)
-            p->f10C = f_51822(x37_E354, f_51838(0x8CA2, v37_410D0));
+            p->f10C = mul_u16_shr8_sat(x37_E354, mulfrac_u16(0x8CA2, v37_410D0));
         else
             p->f10C = 0;
-        x37_E350 = f_51BFE(p->f108, p->f10A);
-        x37_E354 = f_51184(p->f10C, p->f10E);
+        x37_E350 = sub_u16_sat(p->f108, p->f10A);
+        x37_E354 = add_u16_sat(p->f10C, p->f10E);
         if (x37_E350 != 0)
-            p->f110 = f_51184(f_51798(x37_E350, x37_E354), p->f110);
+            p->f110 = add_u16_sat(mul_u16_shr10_sat(x37_E350, x37_E354), p->f110);
         p->f112++;
     } else if (p == &v37_40BE6) {
         b37_FD4A_10 = 1;
         if (p->f110 < c37_700D0) {
             fmon_fault_type = 1;
             if (flag_igk_on) {
-                f_2B46E(FMON_REC(FLT37_138), c37_6D8C6);
+                fmon_report(FMON_REC(FLT37_138), c37_6D8C6);
                 b37_FDBA_10 = fmon_fault_active;
                 if (FMON(FLT37_138).st & FMON_ST_TESTED)
                     FLT_CLR(v_410E0, FLT37_138);
@@ -3906,7 +3906,7 @@ void f37_3FC58(struct s3fc24 *p)
             }
         } else {
             if (flag_igk_on) {
-                f_2B46E(FMON_REC(FLT37_138), c37_6D8C6);
+                fmon_report(FMON_REC(FLT37_138), c37_6D8C6);
                 b37_FDBA_10 = fmon_fault_active;
                 if (FMON(FLT37_138).st & FMON_ST_TESTED)
                     FLT_CLR(v_410E0, FLT37_138);
@@ -3919,7 +3919,7 @@ void f37_3FC58(struct s3fc24 *p)
         if (p->f110 < c37_700D0) {
             fmon_fault_type = 1;
             if (flag_igk_on) {
-                f_2B46E(FMON_REC(FLT37_139), c37_6D8DC);
+                fmon_report(FMON_REC(FLT37_139), c37_6D8DC);
                 b37_FDBA_11 = fmon_fault_active;
                 if (FMON(FLT37_139).st & FMON_ST_TESTED)
                     FLT_CLR(v_410E0, FLT37_139);
@@ -3928,7 +3928,7 @@ void f37_3FC58(struct s3fc24 *p)
             }
         } else {
             if (flag_igk_on) {
-                f_2B46E(FMON_REC(FLT37_139), c37_6D8DC);
+                fmon_report(FMON_REC(FLT37_139), c37_6D8DC);
                 b37_FDBA_11 = fmon_fault_active;
                 if (FMON(FLT37_139).st & FMON_ST_TESTED)
                     FLT_CLR(v_410E0, FLT37_139);

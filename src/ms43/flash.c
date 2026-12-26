@@ -180,7 +180,7 @@ void flash_cal_ident_verify_write(void) /* 430069: 0x62ED6 */
     }
     if (b_FD52_2 || b_FD52_3) {
         if (b_FD52_3 && !b_FD52_2) {
-            f_62FAE();
+            cal_pages_to_ram();
             b_FD52_2 = 1;
         } else if (b_FD52_2 && !b_FD52_3) {
             flash_tail_restore_call();
