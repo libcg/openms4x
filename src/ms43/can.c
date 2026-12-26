@@ -122,7 +122,7 @@ void can_pend_mask_dispatch(void) /* 430069: 0x46D88 */
 void can_cyl_data_select(void) /* 430069: 0x5E836 */
 {
     switch (cyl_idx_cur) {
-    case 0: SEL(knks_1, nl_1, v_403A2, seg_ad_1, x_E1F6, c_6CA84, lv_knk_1) break;
+    case 0: SEL(knks_1, nl_1, iga_knk_by_firing_order, seg_ad_1, x_E1F6, c_6CA84, lv_knk_1) break;
     case 1: SEL(knks_5, nl_5, iga_knk_5, seg_ad_5, x_E1F8, c_6CA86, lv_knk_5) break;
     case 2: SEL(knks_3, nl_3, iga_knk_3, seg_ad_3, x_E1FA, c_6CA88, lv_knk_3) break;
     case 3: SEL(knks_6, nl_6, iga_knk_6, seg_ad_6, x_E1FC, c_6CA8A, lv_knk_6) break;

@@ -250,8 +250,8 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                         b_FD3E_15 = 0; lv_cat_afr_puc_2 = 0; lv_cat_afr_puc_1 = 0; lv_cat_afr_hst_1 = 0; lv_cat_afr_ch_1 = 0; lv_cat_afr_sap_1 = 0;
                         lv_cat_afr_hst_2 = 0; lv_cat_afr_ch_2 = 0; lv_cat_afr_sap_2 = 0;
                         v_40C2C = 0; maf_int_puc = 0; maf_int_dly_sap_ch = 0; maf_int_dly_hst = 0;
-                        v_40C70 &= 0xFFEF;
-                        v_40DDE &= 0xFFEF;
+                        lam_state_2_bank_1 &= 0xFFEF;
+                        lam_state_2_bank_2 &= 0xFFEF;
                         x_E3E0 = c_t_puc_dly_min;
                         x_E400 = c_t_mis_min_puc;
                         b_FD2C_5 = 0;
@@ -774,7 +774,7 @@ void eng_thermal_rpm_limit(void) /* 430069: 0x293DC; name inferred */
 
 /* eng_rough_run_segment_calc: per-cylinder step (k = c_6C69C[cyl_idx_bank_ofs]) unless flt_crank_sensor, flt_crank_cam_sync, flt_maf_sensor or x_E1F2 = 0xFFFF:
    v_40800[cyl_idx_knock] from the map over n_engine and maf_hi8, v_4080C[k] from the differences of the samples v_40818,
-   and v_407F4[k] filtered towards v_4080C[k] / v_40800[k] while the cylinder's bit is set in v_407F2.
+   and er_quo_by_firing_order[k] filtered towards v_4080C[k] / v_40800[k] while the cylinder's bit is set in v_407F2.
    Otherwise the bit is cleared and v_40800[cyl_idx_knock] = 0x8000. */
 extern uint16 v_407F2, v_40818[];
 extern sint16 v_40800[];
@@ -801,9 +801,9 @@ void eng_rough_run_segment_calc(void) /* 430069: 0x29A00; name inferred */
 		v_4080C[k] = sub_s16_sat(d, e);
 		if (c_6C6A8[c_6C66C[cyl_idx_bank_ofs]] & v_407F2) {
 #if SW_GEN >= 430055
-			v_407F4[k] = lerp_s16(v_407F4[k], div_frac_s16_sat(v_4080C[k] >> 4, -v_40800[k]), (uint16)c_crlc_is_er_diag << 8);
+			er_quo_by_firing_order[k] = lerp_s16(er_quo_by_firing_order[k], div_frac_s16_sat(v_4080C[k] >> 4, -v_40800[k]), (uint16)c_crlc_is_er_diag << 8);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
-			v_407F4[k] = lerp_u16(v_407F4[k] + OFS16_ZERO, div_frac_s16_sat(v_4080C[k] >> 4, -v_40800[k]) + OFS16_ZERO,
+			er_quo_by_firing_order[k] = lerp_u16(er_quo_by_firing_order[k] + OFS16_ZERO, div_frac_s16_sat(v_4080C[k] >> 4, -v_40800[k]) + OFS16_ZERO,
 				(uint16)c_crlc_is_er_diag << 8) + OFS16_ZERO;
 #endif
 		}

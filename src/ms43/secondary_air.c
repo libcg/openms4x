@@ -1017,7 +1017,7 @@ after_11:
         if (!scratch_bit1) {
             if (sa_diag_flow_abort)
                 goto after_12;
-            if (p->m_40C6E & 8) {
+            if (p->lam_state_1 & 8) {
                 x_E3EE = 0;
                 if (sa_diag_state != 1) {
                     tab_axis_x_u16(ldpm_fac_amp_1, amb_press_norm);

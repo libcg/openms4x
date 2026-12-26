@@ -1286,16 +1286,16 @@ void fmon_misfire_cyl_diag(void) /* 430069: 0x2BC4A; name inferred */
 		i += 6;
 	if (!flag_igk_on)
 		return;
-	if (x_E4C0[i] & 0x8000)
+	if (t_igcfb_by_firing_order[i] & 0x8000)
 		return;
 	if (v_401CB != 0)
 		return;
 	if (!flt_crank_sensor && !flt_crank_cam_sync && !b_FDB8_10 && !b_FDB8_11 &&
 	    !(i_FDB2[FLT_WORD(FLT_052 + i)] & FLT_BIT(FLT_052 + i))) {
 		if (i == 0 || !b_FD32_10) {
-			if (i_FBB1[i] == v_401CE)
+			if (v_cur_igc_by_firing_order[i] == v_401CE)
 				goto div;
-			if (i_FBB1[i] > v_401CE) {
+			if (v_cur_igc_by_firing_order[i] > v_401CE) {
 				misfire_cyl_metric[i] = sub_u16_sat(misfire_cyl_metric[i], c_cur_igc_dec);
 				if (misfire_cyl_metric[i] >= c_cur_igc_fac_min)
 					goto div;
@@ -1583,7 +1583,7 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 		    !b_FDC2_15 && !sa_pump_relay_cmd && !flt_sa_flow_diag &&
 		    !((b_FD42_12 || b_FDBC_14 || b_FDB4_9 || flt_o2_heat_dn_b1 || b_FDB6_0 || flt_o2_up_b1_stuck || flt_o2_dn_bank1) &&
 		      (!b_FD42_12 || b_FDBC_15 || b_FDB4_11 || flt_o2_heat_dn_b2 || b_FDB6_10 || flt_o2_up_b2_stuck || flt_o2_dn_bank2))) {
-			if ((p->cat_diag_err & 0x60) == 0 && (p->m_40C6E & 0x40) != 0 && x_E14B > c_temp_min_sub_down_diag && FBD5_OK) {
+			if ((p->cat_diag_err & 0x60) == 0 && (p->lam_state_1 & 0x40) != 0 && x_E14B > c_temp_min_sub_down_diag && FBD5_OK) {
 				scratch_bit0 = 1;
 				if (scratch_bit4) {
 					if (maf_int_down_puc_post >= c_maf_int_vls_cat_post_puc && maf_int_down_puc >= c_maf_int_vls_cat_puc && FBD5_OK) {
@@ -1679,13 +1679,13 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 }
 
 /* fmon_ign_coil_bank_diag (037 f37_399CA, twin by its caller call_stubs sched_chain_ign_lam_diag, compiled for both; bodies differ only in bit and
-   data addresses): the mean of the six high bytes of x_u16_arr_E2F8 scaled by curve ip_nl_sp__n corrects nl_fac_mmv
+   data addresses): the mean of the six high bytes of nl_by_firing_order scaled by curve ip_nl_sp__n corrects nl_fac_mmv
    (add_u16_s16_sat, limited to c_nl_fac_mmv_min..c_nl_fac_mmv_max in the high byte; 0x8000 while opst_stop/8 or b_FDB8_12/13);
-   knk_pwm from curve ip_gain_knk__n times the high byte (saturating); the mean iga_mv_knk of v_403A2[0..5] drives the
+   knk_pwm from curve ip_gain_knk__n times the high byte (saturating); the mean iga_mv_knk of iga_knk_by_firing_order[0..5] drives the
    hysteresis counters v_403D0 / v_403D1 (b_FD3A_11 low, b_FD3A_12 high), the count cycnr_fac_ron_low (knk_ad_ee_loaded) and the
    fault reports 60 / 61 on bank masks 0x15 / 0x2A of diag_stat_knk. */
 struct f369da_hl { uint8 lo, hi; };
-extern struct f369da_hl x_E2F8_hl[6];   /* 430069: 0xE2F8, x_u16_arr_E2F8 as low/high bytes */
+extern struct f369da_hl x_E2F8_hl[6];   /* 430069: 0xE2F8, nl_by_firing_order as low/high bytes */
 extern uint8 diag_stat_knk; /* 430069: 0x403D8 */
 extern uint8 x_E307, v_403A2[6];
 extern uint16 fac_ron_ad; /* 430069: 0xE304 */
@@ -1733,7 +1733,7 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 	i_FE36 = ((uint32)knk_pwm * 0x12C0) >> 16;
 	s = 0;
 	for (t = 0; t < 6; t++)
-		s += v_403A2[t];
+		s += iga_knk_by_firing_order[t];
 	iga_mv_knk = s = (uint16)(uint8)(s / 6);
 	if (s > 0x0080)
 		s = 0x0080;
@@ -1927,11 +1927,11 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 #elif SW_GEN < 430056
 		    !b_FD94_7 && ((v55_40C36 | v55_40D94) & 1) == 1 && !b55_FD4A_2 && !b_FDB2_0 &&
 #elif SW_GEN < 430064
-		    !b_FD94_7 && ((v56_40C3E | v56_40D9C) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
+		    !b_FD94_7 && ((lam_state_2_bank_1_v56 | lam_state_2_bank_2_v56) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
 #elif SW_GEN < 430066
 		    !b_FD94_7 && ((v64_40C4A | v64_40DB6) & 1) == 1 && !b64_FD4C_2 && !b_FDB2_0 &&
 #elif SW_GEN < 430069
-		    !b_FD94_7 && ((v_40C70 | v_40DDE) & 1) == 1 && !b66_FD4C_14 && !b_FDB2_0 &&
+		    !b_FD94_7 && ((lam_state_2_bank_1 | lam_state_2_bank_2) & 1) == 1 && !b66_FD4C_14 && !b_FDB2_0 &&
 #endif
 		    !flt_tia_plaus && !flt_cp_valve_stage && vanos_bank_a_state != 3 && !flt_crank_cam_sync && !b_FDB2_3 && !flt_vanos_any && !flt_tps_plaus && !flt_cp_purge_flow
 #if SW_GEN >= 430069

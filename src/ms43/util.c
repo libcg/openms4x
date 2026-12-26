@@ -245,9 +245,9 @@ void ds2_reply_saved_command_triplet(void) /* 430069: 0x24CDA */
 
 void fmon_misfire_delay_init(void) /* 430069: 0x2BE88 */ { v_401CF = 0x1E; }
 
-/* fmon_misfire_cyl_check: per-cylinder diagnostic for cylinder cyl_idx_misfire on the x_E4C0 values.  Blocked (and the delay
+/* fmon_misfire_cyl_check: per-cylinder diagnostic for cylinder cyl_idx_misfire on the t_igcfb_by_firing_order values.  Blocked (and the delay
    v_401CF restarted) while any of the suppressing conditions holds; once the delay has run out: in state
-   cyl_idx_cur == 3, b_FD32_9 = every i_FBB1[k] is above c_cur_igc_max_diag, and when no x_E4C0 entry carries 0x8000 the
+   cyl_idx_cur == 3, b_FD32_9 = every v_cur_igc_by_firing_order[k] is above c_cur_igc_max_diag, and when no t_igcfb_by_firing_order entry carries 0x8000 the
    all-cylinder fault FLT_058 is reported.  Above the temperature c_tco_min_igcfb the cylinder's value is classified
    (fmon_fault_type 1/2/4, v_401DD bit), its fault FLT_052 + cylinder reported, and FLT_059 reported with type 8
    when three or more of the six per-cylinder flags are set. */
@@ -280,40 +280,40 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
         !opst_stop && !opst_start && flag_igk_on && !flt_crank_cam_sync && !b_FD76_13) {
         if (v_401CF == 0) {
             if (cyl_idx_cur == 3) {
-                if (i_FBB1[0] > c_cur_igc_max_diag && i_FBB1[1] > c_cur_igc_max_diag && i_FBB1[2] > c_cur_igc_max_diag && i_FBB1[3] > c_cur_igc_max_diag &&
-                    i_FBB1[4] > c_cur_igc_max_diag && i_FBB1[5] > c_cur_igc_max_diag)
+                if (v_cur_igc_by_firing_order[0] > c_cur_igc_max_diag && v_cur_igc_by_firing_order[1] > c_cur_igc_max_diag && v_cur_igc_by_firing_order[2] > c_cur_igc_max_diag && v_cur_igc_by_firing_order[3] > c_cur_igc_max_diag &&
+                    v_cur_igc_by_firing_order[4] > c_cur_igc_max_diag && v_cur_igc_by_firing_order[5] > c_cur_igc_max_diag)
                     b_FD32_9 = 1;
                 else
                     b_FD32_9 = 0;
-                if ((x_E4C0[0] & 0x8000) == 0 && (x_E4C0[1] & 0x8000) == 0 && (x_E4C0[2] & 0x8000) == 0 &&
-                    (x_E4C0[3] & 0x8000) == 0 && (x_E4C0[4] & 0x8000) == 0 && (x_E4C0[5] & 0x8000) == 0) {
+                if ((t_igcfb_by_firing_order[0] & 0x8000) == 0 && (t_igcfb_by_firing_order[1] & 0x8000) == 0 && (t_igcfb_by_firing_order[2] & 0x8000) == 0 &&
+                    (t_igcfb_by_firing_order[3] & 0x8000) == 0 && (t_igcfb_by_firing_order[4] & 0x8000) == 0 && (t_igcfb_by_firing_order[5] & 0x8000) == 0) {
                     if ((uint8)b_FD32_9 == 1)
                         fmon_fault_type = 4;
                     FLT_REPORT4(FLT_058, FDEF_2BE92(FLT_058), c_abc_inc_r_igcfb, c_abc_max_r_igcfb, b_FDB8_10)
                 }
             }
             if (tco >= c_tco_min_igcfb) {
-                if (n_32 < c_n_max_igcfb_diag && (x_E4C0[i] & 0x8000)) {
-                    if (!b_FD32_9 && x_E4C0[i] < 0xFFFF)
+                if (n_32 < c_n_max_igcfb_diag && (t_igcfb_by_firing_order[i] & 0x8000)) {
+                    if (!b_FD32_9 && t_igcfb_by_firing_order[i] < 0xFFFF)
                         fmon_fault_type = 1;
                     else
                         i = 6;
-                } else if (x_E4C0[i] == 0) {
+                } else if (t_igcfb_by_firing_order[i] == 0) {
                     fmon_fault_type = 4;
                     v_401DD |= 1 << i;
                 }
 #if SW_GEN >= 430055
                 else if (lv_ign_coil) {
-                    if (x_E4C0[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
+                    if (t_igcfb_by_firing_order[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
                         fmon_fault_type = 2;
                         v_401DD |= 1 << i;
                     }
-                } else if (x_E4C0[i] < tab_dmap_bb_u16_idx(DTAB_472C, n_32, maf_hi8)) {
+                } else if (t_igcfb_by_firing_order[i] < tab_dmap_bb_u16_idx(DTAB_472C, n_32, maf_hi8)) {
                     fmon_fault_type = 2;
                     v_401DD |= 1 << i;
                 }
 #else   /* one threshold map (near 0x459C); 430069 picks one of two by lv_ign_coil */
-                else if (x_E4C0[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
+                else if (t_igcfb_by_firing_order[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
                     fmon_fault_type = 2;
                     v_401DD |= 1 << i;
                 }
@@ -789,9 +789,9 @@ uint16 lam_bank_ctrl_bit14_clr(void) /* 430069: 0x5A95C */
     i_vol_u16_FDAE &= 0x8FF8;
     scratch_bit4 = 1;
     if (lam_bank_sel)
-        BANK_B(0).m_40C6E &= 0xBFFF;
+        BANK_B(0).lam_state_1 &= 0xBFFF;
     else
-        BANK_B(1).m_40C6E &= 0xBFFF;
+        BANK_B(1).lam_state_1 &= 0xBFFF;
     lam_cat_mon_active = 0;
     return 0;
 }

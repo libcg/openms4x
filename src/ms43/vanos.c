@@ -99,33 +99,33 @@ extern void fmon_report(uint8 *a, const uint8 *b);
 
 /* far calibration objects of ivvt_pwm_vb_cor (axis set by tab_axis_x_u8/tab_axis_y_u8, value read by tab_curve_u16/tab_curve_u8/tab_map_u8) */
 
-/* Initialize VANOS post-start timers v_400EF/v_400F0 and compute x_E470. */
+/* Initialize VANOS post-start timers ti_as_0/ti_as_1 and compute x_E470. */
 void vanos_ti_as_timer_init(void) /* 430069: 0x1DC06 */
 {
     if (!b_FD1C_0) {
-        v_400EF = t_ti_as_0;
-        v_400F0 = t_ti_as_1;
-        v_400F1 = t_ti_as_2;
-        v_400F2 = t_ti_as_3;
-        v_400F3 = t_ti_as_4;
-        v_400F4 = t_ti_as_5;
-        v_400EC = t_soi_as;
-        v_400ED = t_td_as;
-        v_400DF = t_cam_sp_as_in;
-        v_400DE = t_cam_sp_as_ex;
-        v_400E7 = t_isapwm_erg_as;
-        v_400EA = t_lshpwm_as_up_1;
-        v_400EB = t_lshpwm_as_up_2;
-        v_400E8 = t_lshpwm_as_down_1;
-        v_400E9 = t_lshpwm_as_down_2;
-        v_u8_400E0 = t_cppwm_as;
-        v_400E1 = t_iga_as_0;
-        v_400E2 = t_iga_as_1;
-        v_400E3 = t_iga_as_2;
-        v_400E4 = t_iga_as_3;
-        v_400E5 = t_iga_as_4;
-        v_400E6 = t_iga_as_5;
-        v_400EE = t_n_perc_ecf_as;
+        ti_as_0 = t_ti_as_0;
+        ti_as_1 = t_ti_as_1;
+        ti_as_2 = t_ti_as_2;
+        ti_as_3 = t_ti_as_3;
+        ti_as_4 = t_ti_as_4;
+        ti_as_5 = t_ti_as_5;
+        soi_as = t_soi_as;
+        td_as = t_td_as;
+        cam_sp_as_in = t_cam_sp_as_in;
+        cam_sp_as_ex = t_cam_sp_as_ex;
+        isapwm_erg_as = t_isapwm_erg_as;
+        lshpwm_as_up_1 = t_lshpwm_as_up_1;
+        lshpwm_as_up_2 = t_lshpwm_as_up_2;
+        lshpwm_as_down_1 = t_lshpwm_as_down_1;
+        lshpwm_as_down_2 = t_lshpwm_as_down_2;
+        cppwm_as_u8 = t_cppwm_as;
+        iga_as_0 = t_iga_as_0;
+        iga_as_1 = t_iga_as_1;
+        iga_as_2 = t_iga_as_2;
+        iga_as_3 = t_iga_as_3;
+        iga_as_4 = t_iga_as_4;
+        iga_as_5 = t_iga_as_5;
+        n_perc_ecf_as = t_n_perc_ecf_as;
     }
     vanos_xe470_scale_calc();
 }
@@ -284,17 +284,17 @@ void vo_cor_calc(void) /* 430069: 0x348AC; name inferred */
 /* Compute scaled VANOS timing product x_E470 from ti_cyl_lam_1_1_u16 + ti_ad_cyl_lam_1_1. */
 void vanos_xe470_scale_calc(void) /* 430069: 0x45B38 */
 {
-    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_1_u16 + ti_ad_cyl_lam_1_1, (uint16)v_400EF << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_1_u16 + ti_ad_cyl_lam_1_1, (uint16)ti_as_0 << 5);
     x_E470 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_5 + ti_ad_cyl_lam_2_5, (uint16)v_400F0 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_5 + ti_ad_cyl_lam_2_5, (uint16)ti_as_1 << 5);
     x_E472 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_3 + ti_ad_cyl_lam_1_3, (uint16)v_400F1 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_3 + ti_ad_cyl_lam_1_3, (uint16)ti_as_2 << 5);
     x_E474 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_6 + ti_ad_cyl_lam_2_6, (uint16)v_400F2 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_6 + ti_ad_cyl_lam_2_6, (uint16)ti_as_3 << 5);
     x_E476 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_2 + ti_ad_cyl_lam_1_2, (uint16)v_400F3 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_2 + ti_ad_cyl_lam_1_2, (uint16)ti_as_4 << 5);
     x_E478 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_4 + ti_ad_cyl_lam_2_4, (uint16)v_400F4 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_4 + ti_ad_cyl_lam_2_4, (uint16)ti_as_5 << 5);
     x_E47A = (uint16)(scratch_u32 >> 16);
 }
 
@@ -304,12 +304,12 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
     ti_add_dly = (uint16)tab_curve_u8(ip_ti_add_dly__vb) << 3;
 #if SW_GEN >= 430055
     if (lv_ign_coil)
-        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_pc__vb), (sint8)v_400ED << 4);
+        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_pc__vb), (sint8)td_as << 4);
     else
-        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)v_400ED << 4);
+        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)td_as << 4);
     ign_xe4bc_update();
 #else   /* one curve; the td_mpl request (ign_xe4bc_update in 430069) is written inline */
-    ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)v_400ED << 4);
+    ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)td_as << 4);
     E4BC_UPDATE()
 #endif
     if (flag_vb_low_supply)

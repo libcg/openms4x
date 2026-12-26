@@ -128,8 +128,8 @@ extern uint8 v70_40497;
 extern const uint8 c70_70C2B, c70_70C2A;
 #else
 #define LAM_HOLD     v56_40496
-#define LAM_HOLD_OFF c56_70C24
-#define LAM_HOLD_ON  c56_70C23
+#define LAM_HOLD_OFF c_t_dly_fuc_can_on_v56
+#define LAM_HOLD_ON  c_t_dly_fuc_can_off_v56
 extern uint8 v56_40496;
 extern const uint8 c56_70C24, c56_70C23;
 #endif
@@ -1551,7 +1551,7 @@ void dmtl_diag_state_clear(void) /* 430069: 0x492FC */
 #if SW_VARIANT_70
     v70_4010F = 0;
 #else
-    v56_40102 = 0;
+    ftl_v56 = 0;
 #endif
 #endif
     v_404B8 = 0;

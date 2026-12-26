@@ -1635,7 +1635,7 @@ void lam_postcat_active_fsm(void) /* 430069: 0x38F34 */
                 if (!lv_vls_down_maf_int) {
                     if (maf_int_vls_down >= c_maf_int_vls_down)
                         lv_vls_down_maf_int = 1;
-                    else if ((v_40C6E & 8) && (v_40DDC & 8))
+                    else if ((lam_state_1_bank_1 & 8) && (lam_state_1_bank_2 & 8))
                         maf_int_vls_down = ADD_MAF_38F34(maf_int_vls_down, maf_kgh >> 2);
                     else
                         maf_int_vls_down = 0;

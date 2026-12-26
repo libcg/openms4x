@@ -921,7 +921,7 @@ void lam_ch0_diag_state_reset(void) /* 430069: 0x3B2DA */
         b_FDD2_0 = 1;
     lshwpm_up_1 = 0;
     v_40F67 = 0;
-    BANK_B(0).m_40C6E &= 0xFFDF;
+    BANK_B(0).lam_state_1 &= 0xFFDF;
     lam_ch_e412_clear(0);
     b_FD40_14 = 0;
     v40135_mask_set(1);
@@ -942,7 +942,7 @@ void lam_ch1_diag_state_reset(void) /* 430069: 0x3B318 */
         b_FDD2_1 = 1;
     lshwpm_up_2 = 0;
     v_40F7F = 0;
-    BANK_B(1).m_40C6E &= 0xFFDF;
+    BANK_B(1).lam_state_1 &= 0xFFDF;
     lam_ch_e412_clear(1);
     b_FD40_14 = 0;
     v40135_mask_set(1);
@@ -963,7 +963,7 @@ void lam_ch2_diag_state_reset(void) /* 430069: 0x3B356 */
         b_FDD2_2 = 1;
     lshwpm_down_1 = 0;
     v_40FA7 = 0;
-    BANK_B(0).m_40C6E &= 0xFFBF;
+    BANK_B(0).lam_state_1 &= 0xFFBF;
     lam_ch_e412_clear(2);
     b_FD40_13 = 0;
 #if SW_GEN >= 430064
@@ -983,7 +983,7 @@ void lam_ch3_diag_state_reset(void) /* 430069: 0x3B38E */
         b_FDD2_3 = 1;
     lshwpm_down_2 = 0;
     v_40FBF = 0;
-    BANK_B(1).m_40C6E &= 0xFFBF;
+    BANK_B(1).lam_state_1 &= 0xFFBF;
     lam_ch_e412_clear(3);
     b_FD40_13 = 0;
 #if SW_GEN >= 430064

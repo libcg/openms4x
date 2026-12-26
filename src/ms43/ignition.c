@@ -74,10 +74,10 @@ void igc_cur_fac_calc(void) /* 430069: 0x2BBB4; name inferred */
     v_401CB = (uint8)(c_cur_igc_cycnr * 6);
     b_FD32_10 = 0;
     misfire_cyl_metric[0] = 0x8000;
-    x_u16_arr_E2B8[0] = 0x8000;
+    cur_igc_cor_by_firing_order[0] = 0x8000;
     for (i = 1; i < 6; i++) {
-        ((uint8 *)x_u16_arr_E2B8)[i * 2] = 0;
-        misfire_cyl_metric[i] = clamp_u16(x_u16_arr_E2B8[i], c_cur_igc_fac_min, c_cur_igc_fac_max);
+        ((uint8 *)cur_igc_cor_by_firing_order)[i * 2] = 0;
+        misfire_cyl_metric[i] = clamp_u16(cur_igc_cor_by_firing_order[i], c_cur_igc_fac_min, c_cur_igc_fac_max);
     }
 }
 
@@ -1031,8 +1031,8 @@ void knk_ron_ad(void) /* 430069: 0x35B78; name inferred */
     tab_axis_x_u8_idx(ldpm_n_32_8, n_knk);
     tab_axis_y_u8_idx(ldpm_maf_5, maf_knk);
     for (i = 0; i < 6; i++) {
-        x_u16_arr_E2F8[i] = nl_fac_mmv;
-        v_u8_arr_403A2[i] = 0x80;
+        nl_by_firing_order[i] = nl_fac_mmv;
+        iga_knk_by_firing_order_u8[i] = 0x80;
         v_403C3[i] = 0;
         v_403B9[i] = 0;
         i_FC45[i] = tab_map_u8_idx(c_6CAB4[i]);
@@ -1212,7 +1212,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
         d = c_nl_crlc_tra;
     } else
         lv_tra_knk = 0;
-    d = lerp_u16(x_u16_arr_E2F8[c], (uint16)i_arr_FC39[c] << 8, d);
+    d = lerp_u16(nl_by_firing_order[c], (uint16)knks_by_firing_order[c] << 8, d);
     if (d > c_nl_max)
         d = c_nl_max;
     if (d < c_nl_min) {
@@ -1223,7 +1223,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
             diag_stat_knk &= c_6CAA8[c];
     } else
         diag_stat_knk &= c_6CAA8[c];
-    x_u16_arr_E2F8[c] = d;
+    nl_by_firing_order[c] = d;
     if (knk_ad_ee_loaded)
         v_403D2 = c_iga_knk_ad_max_ron;
     else
@@ -1240,17 +1240,17 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
             else
                 d = mul_u16_shr13_sat(d, t << 8) >> 8;
             if (v_403D5 == 0)
-                v = v_u8_arr_403A2[c];
+                v = iga_knk_by_firing_order_u8[c];
             else {
-                v = v_40221[v_403BF + c * 64];
+                v = iga_ad_0__n__maf[v_403BF + c * 64];
                 v_403B9[c] = v_403BF;
                 v_403CA[c] = v_403C9;
                 v_403D5--;
             }
-            if (i_arr_FC39[c] >= d) {
+            if (knks_by_firing_order[c] >= d) {
                 v_40C1E |= c_6CA84[c];
                 v_40C1E |= c_6CA72[c];
-                if (i_arr_FC39[c] > mul_u16_q15_sat(d, (uint16)v_40438 << 8))
+                if (knks_by_firing_order[c] > mul_u16_q15_sat(d, (uint16)v_40438 << 8))
                     v = add_u16_s16_sat(v, v_403C1);
                 else
                     v = add_u16_s16_sat(v, v_403C0);
@@ -1290,15 +1290,15 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
                     knk_ad_circuit_1 = 1;
                     if (v_403CA[c] == 0) {
                         if ((uint8)v < v_403D2)
-                            v_40221[v_403B9[c] + (c << 6)] = v_403D2;
+                            iga_ad_0__n__maf[v_403B9[c] + (c << 6)] = v_403D2;
                         else
-                            v_40221[v_403B9[c] + (c << 6)] = v;
+                            iga_ad_0__n__maf[v_403B9[c] + (c << 6)] = v;
                     } else {
                         for (d = 0; d <= v_403CA[c]; d += 4) {
                             if ((uint8)v < v_403D2)
-                                v_40221[(v_403B9[c] - d) + (c << 6)] = v_403D2;
+                                iga_ad_0__n__maf[(v_403B9[c] - d) + (c << 6)] = v_403D2;
                             else
-                                v_40221[(v_403B9[c] - d) + (c << 6)] = v;
+                                iga_ad_0__n__maf[(v_403B9[c] - d) + (c << 6)] = v;
                         }
                     }
                 }
@@ -1308,7 +1308,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
                     knk_ad_ron = 1;
             }
             if (v_403B9[c] != v_403BF) {
-                d = v_40221[v_403BF + c * 64];
+                d = iga_ad_0__n__maf[v_403BF + c * 64];
                 if (absdiff_u16(d, v) > c_iga_ad_dif_max) {
                     if (d > v)
                         v += c_iga_ad_dif_max;
@@ -1324,15 +1324,15 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
                     if (knk_ad_circuit_1) {
                         if (v_403C9 == 0) {
                             if ((uint8)v < v_403D2)
-                                v_40221[v_403BF + c * 64] = v_403D2;
+                                iga_ad_0__n__maf[v_403BF + c * 64] = v_403D2;
                             else
-                                v_40221[v_403BF + c * 64] = v;
+                                iga_ad_0__n__maf[v_403BF + c * 64] = v;
                         } else {
                             for (d = 0; d <= v_403C9; d += 4) {
                                 if ((uint8)v < v_403D2)
-                                    v_40221[(v_403BF - d) + (c << 6)] = v_403D2;
+                                    iga_ad_0__n__maf[(v_403BF - d) + (c << 6)] = v_403D2;
                                 else
-                                    v_40221[(v_403BF - d) + (c << 6)] = v;
+                                    iga_ad_0__n__maf[(v_403BF - d) + (c << 6)] = v;
                             }
                         }
                     }
@@ -1350,7 +1350,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
                 v_403CA[c] = v_403C9;
             }
         } else {
-            if ((uint8)(v = add_u16_s16_sat(v_u8_arr_403A2[c], v_403C0)) < v_403D6)
+            if ((uint8)(v = add_u16_s16_sat(iga_knk_by_firing_order_u8[c], v_403C0)) < v_403D6)
                 v = v_403D6;
             if ((uint16)(uint8)v > (uint16)knk_ron_adapt_idx) {
                 if ((sint16)((uint8)v - knk_ron_adapt_idx) > (sint16)c_iga_knk_dif_max_min)
@@ -1360,9 +1360,9 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
             knk_ad_circuit_1 = 0;
             v_40C1E |= c_6CA72[c];
         }
-        v_u8_arr_403A2[c] = v;
+        iga_knk_by_firing_order_u8[c] = v;
     } else {
-        d = v_u8_arr_403A2[c];
+        d = iga_knk_by_firing_order_u8[c];
         v = v_403C3[c] + c_iga_lgrd_3;
         v_403C3[c] = v;
         d += v >> 8;
@@ -1381,23 +1381,23 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
         knk_ad_circuit_1 = 0;
         knk_ad_ron = 0;
         v_40C1E &= c_6CA90[c];
-        v_u8_arr_403A2[c] = d;
+        iga_knk_by_firing_order_u8[c] = d;
     }
 
     if (!opst_overrun && !opst_puc) {
-        iga_1 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(v_u8_arr_403A2[0] - 0x80), v_s8_400E1));
-        iga_5 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(v_u8_arr_403A2[1] - 0x80), v_s8_400E2));
-        iga_3 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(v_u8_arr_403A2[2] - 0x80), v_s8_400E3));
-        iga_6 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(v_u8_arr_403A2[3] - 0x80), v_s8_400E4));
-        iga_2 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(v_u8_arr_403A2[4] - 0x80), v_s8_400E5));
-        iga_4 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(v_u8_arr_403A2[5] - 0x80), v_s8_400E6));
+        iga_1 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(iga_knk_by_firing_order_u8[0] - 0x80), iga_as_0_s8));
+        iga_5 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(iga_knk_by_firing_order_u8[1] - 0x80), iga_as_1_s8));
+        iga_3 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(iga_knk_by_firing_order_u8[2] - 0x80), iga_as_2_s8));
+        iga_6 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(iga_knk_by_firing_order_u8[3] - 0x80), iga_as_3_s8));
+        iga_2 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(iga_knk_by_firing_order_u8[4] - 0x80), iga_as_4_s8));
+        iga_4 = ~add_u8_s16_sat(x_E2B5, add_s8_sat((sint8)(iga_knk_by_firing_order_u8[5] - 0x80), iga_as_5_s8));
     } else {
-        iga_1 = ~add_u8_s16_sat(x_E2B5, v_s8_400E1);
-        iga_5 = ~add_u8_s16_sat(x_E2B5, v_s8_400E2);
-        iga_3 = ~add_u8_s16_sat(x_E2B5, v_s8_400E3);
-        iga_6 = ~add_u8_s16_sat(x_E2B5, v_s8_400E4);
-        iga_2 = ~add_u8_s16_sat(x_E2B5, v_s8_400E5);
-        iga_4 = ~add_u8_s16_sat(x_E2B5, v_s8_400E6);
+        iga_1 = ~add_u8_s16_sat(x_E2B5, iga_as_0_s8);
+        iga_5 = ~add_u8_s16_sat(x_E2B5, iga_as_1_s8);
+        iga_3 = ~add_u8_s16_sat(x_E2B5, iga_as_2_s8);
+        iga_6 = ~add_u8_s16_sat(x_E2B5, iga_as_3_s8);
+        iga_2 = ~add_u8_s16_sat(x_E2B5, iga_as_4_s8);
+        iga_4 = ~add_u8_s16_sat(x_E2B5, iga_as_5_s8);
     }
     if (lv_iga_cor_asr_act) {
         d = (uint8)~iga_asr;
@@ -1786,7 +1786,7 @@ extern const uint8 c37_70B2B, c37_70B13;
             fmon_fault_type = 0;
 /* cylinder i's knock fault: entered when its count passed c_mis_a_min_nr or it is the cylinder found */
 #define KNK_CYL(i, n, t, tb) { \
-        if (x_arr_E284[i] > c_mis_a_min_nr || b == (i)) { \
+        if (mis_a_by_firing_order[i] > c_mis_a_min_nr || b == (i)) { \
             fault_entry_flags_a(n); \
             if (FMON(n).st & FMON_ST_MIL) \
                 v_401A1 |= (uint8)c_6C6A8[i]; \
@@ -1802,7 +1802,7 @@ extern const uint8 c37_70B2B, c37_70B13;
         KNK_REP(fmon_report_notype, n, t, tb) }
 /* cylinder i's second knock check (every 3000 calls): its count passed c_mis_b_min_nr or it is the cylinder found */
 #define KNK_CYL2(i, n, t, tb) { \
-        if (x_arr_E290[i] > c_mis_b_min_nr || b == (i)) { \
+        if (mis_b_by_firing_order[i] > c_mis_b_min_nr || b == (i)) { \
             fault_entry_flags_b(n); \
             if (FMON(n).st & FMON_ST_MIL) \
                 v_401A2 |= (uint8)c_6C6A8[i]; \
@@ -1854,12 +1854,12 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
     if (b_FD26_1)
         lv_t_seg_tooth_err = 1;
     if (!flt_crank_sensor && x_E1F2 != 0xFFFF)
-        x_E260 = add_u16_s16_sat(x_E1F2, -((sint16)mulfrac_s16(x_arr_E236[cyl_idx_knock], x_E1F2) >> 6));
+        x_E260 = add_u16_s16_sat(x_E1F2, -((sint16)mulfrac_s16(seg_ad_by_firing_order[cyl_idx_knock], x_E1F2) >> 6));
     else if ((sint16)cycnr_dly_er < 7)
         cycnr_dly_er = 7;
     if ((uint8)c_6C6A8[cyl_idx_knock] & i_FDD4) {
         v_4018B &= ~c_6C6A8[cyl_idx_knock];
-        if (v_u8_arr_4018C[cyl_idx_knock] == 0) {
+        if (iv_off_count_er_by_firing_order[cyl_idx_knock] == 0) {
             tab_axis_x_u8(ldp_n_32__maf_min_er, n_32);
             if (!b_FD2A_12 && !flt_crank_cam_sync && !flt_maf_sensor && vanos_bank_a_state != 3 && KNK_WIN() &&
                 tab_curve_u8(ip_maf_min_er__n_32) < x_E33B && cycnr_dly_er == 0) {
@@ -1896,23 +1896,23 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                     tab_axis_x_u8(ldp_n_32__mis_fac_thd_iv_er, n_32);
                     a = mulfrac_s16(a, tab_curve_u16(ip_mis_fac_thd_iv_er__n_32));
                 }
-                x_arr_E24E[cyl_idx_knock] = -a;
+                thd_er_by_firing_order[cyl_idx_knock] = -a;
             } else {
                 x_E1F0 &= ~c_6C6A8[c_6C690[cyl_idx_bank_ofs]];
-                x_arr_E24E[cyl_idx_knock] = 0x8000;
+                thd_er_by_firing_order[cyl_idx_knock] = 0x8000;
             }
         } else {
-            v_u8_arr_4018C[cyl_idx_knock]--;
+            iv_off_count_er_by_firing_order[cyl_idx_knock]--;
             x_E1F0 &= ~c_6C6A8[c_6C690[cyl_idx_bank_ofs]];
-            x_arr_E24E[cyl_idx_knock] = 0x8000;
+            thd_er_by_firing_order[cyl_idx_knock] = 0x8000;
         }
     } else {
-        if (v_u8_arr_4018C[cyl_idx_knock] == 2)
+        if (iv_off_count_er_by_firing_order[cyl_idx_knock] == 2)
             v_4018B |= c_6C6A8[cyl_idx_knock];
         else
-            v_u8_arr_4018C[cyl_idx_knock] = 2;
+            iv_off_count_er_by_firing_order[cyl_idx_knock] = 2;
         x_E1F0 &= ~c_6C6A8[c_6C690[cyl_idx_bank_ofs]];
-        x_arr_E24E[cyl_idx_knock] = 0x8000;
+        thd_er_by_firing_order[cyl_idx_knock] = 0x8000;
     }
     drv0_er = mul_s16_u16_sat(sub_u16_s16_sat(x_arr_E1F6[c_6C66C[cyl_idx_bank_ofs]], x_arr_E1F6[tab_6C678[cyl_idx_bank_ofs]]), 6);
     drv1_er = sub_u16_s16_sat(x_arr_E1F6[c_6C684[cyl_idx_bank_ofs]], x_E260);
@@ -1983,11 +1983,11 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
         a = -mul_u16_shr8_sat15(x_E1EC, -a);
     else
         a = mul_u16_shr8_sat15(x_E1EC, a);
-    er_1_6 = x_arr_E228[d] = add_s16_sat(a, drv2_mmv_er);
+    er_1_6 = er_by_firing_order[d] = add_s16_sat(a, drv2_mmv_er);
     if (c_6C6A8[c_6C66C[cyl_idx_bank_ofs]] & x_E1F0) {
         mis_det_l++;
-        if (x_arr_E228[d] < x_arr_E24E[d]) {
-            x_arr_E202[d]++;
+        if (er_by_firing_order[d] < thd_er_by_firing_order[d]) {
+            id_mis_by_firing_order[d]++;
             state_mis_er |= c_6C6A8[d];
         } else
             state_mis_er &= ~c_6C6A8[d];
@@ -2005,15 +2005,15 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
             for (b = 1; b < 6; b++) {
                 KNK_DEV(a, b, w)
 #if SW_GEN >= 430055
-                a = lerp_s16(x_arr_E242[b], a, c_t_seg_ad_crlc_er_raw);
+                a = lerp_s16(seg_ad_raw_by_firing_order[b], a, c_t_seg_ad_crlc_er_raw);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
-                a = lerp_u16(x_arr_E242[b] + OFS16_ZERO, a + OFS16_ZERO, c_t_seg_ad_crlc_er_raw) + OFS16_ZERO;
+                a = lerp_u16(seg_ad_raw_by_firing_order[b] + OFS16_ZERO, a + OFS16_ZERO, c_t_seg_ad_crlc_er_raw) + OFS16_ZERO;
 #endif
-                x_arr_E242[b] = a;
+                seg_ad_raw_by_firing_order[b] = a;
             }
-            seg_ad_dif_0_3 = sub_s16_sat(x_arr_E242[0], x_arr_E242[3]);
-            seg_ad_dif_1_4 = sub_s16_sat(x_arr_E242[1], x_arr_E242[4]);
-            seg_ad_dif_2_5 = sub_s16_sat(x_arr_E242[2], x_arr_E242[5]);
+            seg_ad_dif_0_3 = sub_s16_sat(seg_ad_raw_by_firing_order[0], seg_ad_raw_by_firing_order[3]);
+            seg_ad_dif_1_4 = sub_s16_sat(seg_ad_raw_by_firing_order[1], seg_ad_raw_by_firing_order[4]);
+            seg_ad_dif_2_5 = sub_s16_sat(seg_ad_raw_by_firing_order[2], seg_ad_raw_by_firing_order[5]);
             a = sub_u16_s16_sat(x_E1F2, x_E21A[0]);
             if (abs_s16_to_u16(a) < c_dyn_max_t_seg_ad_er && abs_s16_to_u16(seg_ad_dif_0_3) < c_dif_max_t_seg_ad_er << 6 && abs_s16_to_u16(seg_ad_dif_1_4) < c_dif_max_t_seg_ad_er << 6 &&
                 abs_s16_to_u16(seg_ad_dif_2_5) < c_dif_max_t_seg_ad_er << 6) {
@@ -2022,9 +2022,9 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                 for (b = 1; b < 6; b++) {
                     KNK_DEV(a, b, w)
 #if SW_GEN >= 430055
-                    a = lerp_s16(x_arr_E236[b], a, c_t_seg_ad_crlc_er);
+                    a = lerp_s16(seg_ad_by_firing_order[b], a, c_t_seg_ad_crlc_er);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
-                    a = lerp_u16(x_arr_E236[b] + OFS16_ZERO, a + OFS16_ZERO, c_t_seg_ad_crlc_er) + OFS16_ZERO;
+                    a = lerp_u16(seg_ad_by_firing_order[b] + OFS16_ZERO, a + OFS16_ZERO, c_t_seg_ad_crlc_er) + OFS16_ZERO;
 #endif
                     if (a > (sint16)(c_crk_dif_max_er << 6)) {
                         a = c_crk_dif_max_er << 6;
@@ -2035,7 +2035,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                         lv_t_seg_ad_err = 1;
                         fmon_fault_type = 1;
                     }
-                    x_arr_E236[b] = a;
+                    seg_ad_by_firing_order[b] = a;
                 }
                 if (!lv_seg_ad_state) {
                     thd_er_ad = sub_u16_sat(thd_er_ad, x_E25A);
@@ -2075,10 +2075,10 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
         if ((er_igcfb_iv_sum = b) >= 100) {
             tab_axis_x_u8(ldp_n_32__mis_a_fac, n_32);
             tab_axis_y_u8(ldp_maf__mis_a_fac, x_E33B);
-            x_arr_E284[cyl_idx_cur] += tab_map_u8(ip_mis_a_fac__n__maf);
-            x_arr_E290[cyl_idx_cur]++;
+            mis_a_by_firing_order[cyl_idx_cur] += tab_map_u8(ip_mis_a_fac__n__maf);
+            mis_b_by_firing_order[cyl_idx_cur]++;
             mis_sum_b++;
-            x_arr_E20E[cyl_idx_cur]++;
+            mis_sum_carb_by_firing_order[cyl_idx_cur]++;
             flt_env_box_update(&mis_a_win_n_32_bol_u8);
             flt_env_box_update(&mis_b_win_n_32_bol_u8);
         }
@@ -2090,10 +2090,10 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
             b = 0;
             a = 0;
             do
-                b = add_u16_sat(b, x_arr_E284[a]);
+                b = add_u16_sat(b, mis_a_by_firing_order[a]);
             while (a++ < 5);
             if (b > c_mis_a_thd) {
-                b = argmax_u16(x_arr_E284, 6);
+                b = argmax_u16(mis_a_by_firing_order, 6);
                 lv_mis_state = 1;
                 if (v_407F0 < anz_a_ftp_min)
                     mis_a_obd_ctr = 3;
@@ -2159,12 +2159,12 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
             mis_a_win_n_32_tol = 0;
             mis_a_win_maf_bol = 0;
             mis_a_win_maf_tol = 0;
-            x_arr_E284[0] = 0;
-            x_arr_E284[1] = 0;
-            x_arr_E284[2] = 0;
-            x_arr_E284[3] = 0;
-            x_arr_E284[4] = 0;
-            x_arr_E284[5] = 0;
+            mis_a_by_firing_order[0] = 0;
+            mis_a_by_firing_order[1] = 0;
+            mis_a_by_firing_order[2] = 0;
+            mis_a_by_firing_order[3] = 0;
+            mis_a_by_firing_order[4] = 0;
+            mis_a_by_firing_order[5] = 0;
         }
         lv_mis_state_off_iv = mis_nr_off_iv > 0;
         mis_nr_tdc_b++;
@@ -2182,7 +2182,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                 v_401A3++;
             if (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) {
                 if ((lv_er_carb_b4 && mis_sum_b > schw_auss_b4) || (!lv_er_carb_b4 && mis_sum_b > schw_auss_b1)) {
-                    b = argmax_u16(x_arr_E290, 6);
+                    b = argmax_u16(mis_b_by_firing_order, 6);
                     lv_mis_state = 1;
                     mis_nr_b++;
                     if (lv_er_carb_b4 && mis_b4_obd_ctr < 4)
@@ -2221,12 +2221,12 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
             mis_b_win_maf_bol = 0;
             mis_b_win_maf_tol = 0;
             mis_sum_b = 0;
-            x_arr_E290[0] = 0;
-            x_arr_E290[1] = 0;
-            x_arr_E290[2] = 0;
-            x_arr_E290[3] = 0;
-            x_arr_E290[4] = 0;
-            x_arr_E290[5] = 0;
+            mis_b_by_firing_order[0] = 0;
+            mis_b_by_firing_order[1] = 0;
+            mis_b_by_firing_order[2] = 0;
+            mis_b_by_firing_order[3] = 0;
+            mis_b_by_firing_order[4] = 0;
+            mis_b_by_firing_order[5] = 0;
         }
     }
 }

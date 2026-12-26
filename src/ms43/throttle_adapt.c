@@ -206,7 +206,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         lv_tps_close_dir = 1;
     tab_axis_x_u16(ldpm_pvs_2, pvs);
     tab_axis_y_u8(ldpm_n_32_3, n_32);
-    v_406AA = add_u16_s16_sat(add_u16_sat(tab_map_u16(ip_isapwm_pvs__pvs__n), isapwm_pvs_add_low_n), (sint8)v_400E7 << 8);
+    v_406AA = add_u16_s16_sat(add_u16_sat(tab_map_u16(ip_isapwm_pvs__pvs__n), isapwm_pvs_add_low_n), (sint8)isapwm_erg_as << 8);
     tab_axis_x_u16(ldp_tps_av__fac_tps_isa, tps_av_prj);
     t = div_frac_u16_sat(v_406AA >> 8, tab_curve_u8(ip_fac_tps_isa__tps_av) << 7);
     tps_sum_av = add_u16_sat(tps_av_prj, t);

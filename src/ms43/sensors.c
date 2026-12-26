@@ -1275,7 +1275,7 @@ void er_calc(void) /* 430069: 0x562D6; name inferred */
 #endif
 }
 
-/* sens_maf_accum_step (037 0x419C0): integrators of maf_kgh / 4. Normally, once bit 4 is set in either bank's m_40C70:
+/* sens_maf_accum_step (037 0x419C0): integrators of maf_kgh / 4. Normally, once bit 4 is set in either bank's lam_state_2:
  * maf_int_dly_puc counted down (lv_cat_afr_puc_1 or lv_cat_afr_puc_2), maf_int_dly_sap_ch up (lv_cat_afr_sap_1..12) and maf_int_dly_hst up (lv_cat_afr_hst_1 or lv_cat_afr_hst_2);
  * with opst_puc maf_int_puc counted up and t_puc_cat_purge = x_E3E0. Then both banks' maf_int_dly_p_i up, and their maf_int_cat
  * while bit 3 of x_E1BE is set. All saturating. */
@@ -1283,7 +1283,7 @@ extern uint8 t_puc_cat_purge; /* 430069: 0x403E8 */
 void sens_maf_accum_step(void) /* 430069: 0x5ADEA */
 {
     if (!opst_puc) {
-        if (((BANK_B(0).m_40C70 | BANK_B(1).m_40C70) & 0x0010) == 0x0010) {
+        if (((BANK_B(0).lam_state_2 | BANK_B(1).lam_state_2) & 0x0010) == 0x0010) {
             if (lv_cat_afr_puc_1 || lv_cat_afr_puc_2)
                 maf_int_dly_puc = sub_u16_sat(maf_int_dly_puc, maf_kgh >> 2);
             if (lv_cat_afr_sap_1 || lv_cat_afr_sap_2 || lv_cat_afr_ch_1 || lv_cat_afr_ch_2)
@@ -1314,8 +1314,8 @@ void maf_int_dly_puc_max_calc(void) /* 430069: 0x5AECA */
         if (maf_int_dly_puc > 0) {
             lv_cat_afr_puc_2 = 1;
             lv_cat_afr_puc_1 = 1;
-            BANK_B(0).m_40C70 |= 0x0030;
-            BANK_B(1).m_40C70 |= 0x0030;
+            BANK_B(0).lam_state_2 |= 0x0030;
+            BANK_B(1).lam_state_2 |= 0x0030;
         }
     }
     v_403E9 = c_t_min_puc_dly;
@@ -1324,7 +1324,7 @@ void maf_int_dly_puc_max_calc(void) /* 430069: 0x5AECA */
 }
 
 /* sens_o2_heater_diag: per-bank step of a fault pair (faults 34/35 for bank 0, 43/44 for bank 1), run for banks 1..eol_test_mode
-   with b_FD40_5 selecting the bank.  The bank's status words m_40C6E/cat_diag_sf are worked on in the bit RAM
+   with b_FD40_5 selecting the bank.  The bank's status words lam_state_1/cat_diag_sf are worked on in the bit RAM
    i_FDAE/i_FDB0 and written back.  b_FDB0_14 (enable) needs none of the blocking bits set; then the state
    m_40D3A steps 0..5 on vls_down against m_40D3B, the counters m_40D3C/m_40D3D count n against t_dly_ad limits,
    and once either reaches c_abc_max_dly_ad_diag the faults are reported (fmon_fault_type = 1 or 2). */
@@ -1347,11 +1347,11 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
     while (k <= eol_test_mode) {
         if (b_FD40_5) {
             p = bkb_40C6A + 1;
-            i_FDAE = p->m_40C6E;
+            i_FDAE = p->lam_state_1;
             i_FDB0 = p->cat_diag_sf;
         } else {
             p = bkb_40C6A;
-            i_FDAE = p->m_40C6E;
+            i_FDAE = p->lam_state_1;
             i_FDB0 = p->cat_diag_sf;
         }
         if (flt_tps_plaus || flt_crank_sensor || flt_crank_cam_sync || flt_tco_plaus || flt_maf_sensor || flt_cp_valve_stage || flt_cp_purge_flow || ds2_session_active
@@ -1366,7 +1366,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
             if (!(FMON(FLT_034).st & FMON_ST_CYCLED) && !(FMON(FLT_035).st & FMON_ST_CYCLED)
                 && !flt_o2_up_bank1 && !flt_o2_up_b1_diag && !flt_o2_up_b1_stuck && !b_FDB6_0 && !flt_o2_heat_up_b1 && !b_FDB4_5 && !flt_o2_dn_bank1
                 && !flt_o2_heat_dn_b1 && !b_FDB4_9 && !b_FDB4_14 && !b_FDB4_15 && !b_FDB4_12
-                && (BANK_B(0).m_40C70 & 0x0300) == 0x0300 && b_FDB0_13)
+                && (BANK_B(0).lam_state_2 & 0x0300) == 0x0300 && b_FDB0_13)
                 b_FDB0_14 = 1;
             else
                 b_FDB0_14 = 0;
@@ -1374,7 +1374,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
             if (!(FMON(FLT_043).st & FMON_ST_CYCLED) && !(FMON(FLT_044).st & FMON_ST_CYCLED)
                 && !flt_o2_up_bank2 && !flt_o2_up_b2_diag && !flt_o2_up_b2_stuck && !b_FDB6_10 && !flt_o2_heat_up_b2 && !b_FDB4_7 && !flt_o2_dn_bank2
                 && !flt_o2_heat_dn_b2 && !b_FDB4_11 && !b_FDB6_8 && !b_FDB6_9 && !b_FDB6_6
-                && (BANK_B(1).m_40C70 & 0x0300) == 0x0300 && b_FDB0_13)
+                && (BANK_B(1).lam_state_2 & 0x0300) == 0x0300 && b_FDB0_13)
                 b_FDB0_14 = 1;
             else
                 b_FDB0_14 = 0;
@@ -1464,7 +1464,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
         } else {
             p->m_40D3A = 0;
         }
-        p->m_40C6E = i_FDAE;
+        p->lam_state_1 = i_FDAE;
         p->cat_diag_sf = i_FDB0;
         k++;
         b_FD40_5 = 1;
@@ -1652,7 +1652,7 @@ void sens_cyl_byte_copy_dispatch(uint16 *p, uint16 max) /* 430069: 0x5E9C0 */
     uint16 a;
     uint16 d;
     switch (cyl_idx_cur) {
-    case 0: SEL(knks_1, nl_1, v_403A2, seg_ad_1, x_E1F6, c_6CA84, lv_knk_1) break;
+    case 0: SEL(knks_1, nl_1, iga_knk_by_firing_order, seg_ad_1, x_E1F6, c_6CA84, lv_knk_1) break;
     case 1: SEL(knks_5, nl_5, iga_knk_5, seg_ad_5, x_E1F8, c_6CA86, lv_knk_5) break;
     case 2: SEL(knks_3, nl_3, iga_knk_3, seg_ad_3, x_E1FA, c_6CA88, lv_knk_3) break;
     case 3: SEL(knks_6, nl_6, iga_knk_6, seg_ad_6, x_E1FC, c_6CA8A, lv_knk_6) break;

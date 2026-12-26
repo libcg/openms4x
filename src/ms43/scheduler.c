@@ -1191,7 +1191,7 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
 			if (!b_FD70_4)
 				sfr_cc26_t7_arm();
 		} else {
-			v_4074E[cyl_idx_cur] = 0x8000;
+			ti_cyl_lam_by_firing_order[cyl_idx_cur] = 0x8000;
 			if (b_FD70_4)
 				sfr_cc26_disable();
 		}

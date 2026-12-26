@@ -63,8 +63,8 @@ struct bkb_w0 { uint16 b0:1, b1:1, lo:6, b8:1, b9:1, hi:6; };   /* word 0 of a b
 struct bank_b {
     struct bkb_w0 lam_bitword_1;   /* bit 8 is read on its own */
     uint8 pad0[0x2];
-    uint16  m_40C6E;
-    uint16  m_40C70;
+    uint16  lam_state_1;
+    uint16  lam_state_2;
     union w16b lam;   /* b.hi: byte 40C73 */
     uint16  lam_old;
     uint16  lam_i;
@@ -249,8 +249,8 @@ struct bank_b {
 struct bank_b {
     struct bkb_w0 lam_bitword_1;   /* bit 8 is read on its own */
     uint8 pad0[0x2];
-    uint16  m_40C6E;
-    uint16  m_40C70;
+    uint16  lam_state_1;
+    uint16  lam_state_2;
     union w16b lam;   /* b.hi: byte 40C73 */
     uint16  lam_old;
     uint16  lam_i;
@@ -434,8 +434,8 @@ struct bank_b {
 struct bank_b {
     struct bkb_w0 lam_bitword_1;   /* bit 8 is read on its own */
     uint8 pad0[0x2];
-    uint16  m_40C6E;
-    uint16  m_40C70;
+    uint16  lam_state_1;
+    uint16  lam_state_2;
     union w16b lam;   /* b.hi: byte 40C73 */
     uint16  lam_old;
     uint16  lam_i;

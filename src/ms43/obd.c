@@ -107,13 +107,13 @@ void f70_16BDA(uint16 a)
 }
 #elif SW_GEN < 430064
 extern const uint8 c56_70B65;
-/* f56_14FA4 (430056): OBD PID calculated load encoder (saturating a / c56_70B65). */
+/* f56_14FA4 (430056): OBD PID calculated load encoder (saturating a / c_maf_max_v56). */
 void f56_14FA4(uint16 a)
 {
-    if ((uint8)(a >> 8) >= c56_70B65)
+    if ((uint8)(a >> 8) >= c_maf_max_v56)
         obd_tx_d0 = 0xFF;
     else
-        obd_tx_d0 = (uint8)(a / c56_70B65);
+        obd_tx_d0 = (uint8)(a / c_maf_max_v56);
     obd_tx_len = 7;
 }
 #elif SW_GEN < 430066
@@ -280,7 +280,7 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
         switch (x_E612) {
         case PID_SUPPORTED_01_20: obd_m01_pid_supp_01_20(); break;
         case PID_MONITOR_STATUS: obd_pid01_monitor_status(); break;
-        case PID_FUEL_SYS: obd_pid_fuel_sys(BANK_B(0).m_40C6E, BANK_B(1).m_40C6E, BANK_B(0).m_40C70, BANK_B(1).m_40C70); break;
+        case PID_FUEL_SYS: obd_pid_fuel_sys(BANK_B(0).lam_state_1, BANK_B(1).lam_state_1, BANK_B(0).lam_state_2, BANK_B(1).lam_state_2); break;
         case PID_LOAD: PID_LOAD_REPLY(REPLY4_CUR); break;
         case PID_COOLANT:
             tab_axis_x_u16(ldp_v_tco__tco, v_tco);

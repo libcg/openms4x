@@ -45,8 +45,8 @@ void cp_lam_adapt(void) /* 430069: 0x21264; name inferred */
     _bfld(cps_flags, 0x0F00, 0x0000);
     b_FD92_2 = 0;
     b_FD92_3 = 0;
-    BANK_B(0).m_40C70 |= 0x2000;
-    BANK_B(1).m_40C70 |= 0x2000;
+    BANK_B(0).lam_state_2 |= 0x2000;
+    BANK_B(1).lam_state_2 |= 0x2000;
     cppwm = cp_flow_scale_clamp(cppwm_max_cor);
     if ((uint8)(v_4071A->bC5 - v_4071A->bB3) > 1 && maf_kgh < c_maf_lam_tol_tra && maf_kgh > c_maf_lam_tra_bol && cppwm > 0 &&
         lam_cp >= c_lam_min_tra_ld && cppwm_max_cor < c_cppwm_max_cor_max) {

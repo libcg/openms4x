@@ -621,12 +621,12 @@ void fmon_capture_env(uint8 n) /* 430069: 0x41010; name inferred */
         v_41030 = lam_2;
         v_41032 = BANK_B(0).lam_i;
         v_41034 = BANK_B(1).lam_i;
-        v_41036 = BANK_B(0).m_40C6E;
-        v_41038 = BANK_B(1).m_40C6E;
+        v_41036 = BANK_B(0).lam_state_1;
+        v_41038 = BANK_B(1).lam_state_1;
         v_4103A = ti_ad_fac_1;
         v_4103C = ti_ad_fac_2;
-        v_4103E = BANK_B(0).m_40C70;
-        v_41040 = BANK_B(1).m_40C70;
+        v_4103E = BANK_B(0).lam_state_2;
+        v_41040 = BANK_B(1).lam_state_2;
         v_41042 = n_engine;
 #if SW_GEN >= 430066   /* fields for replies 0x0E..0x12: 430069 only */
         v_41044 = maf_flow;
@@ -698,7 +698,7 @@ void fmem_idle_adapt_diag(void) /* 430069: 0x41E32 */
 #elif SW_VARIANT_70
         && b70_FD36_14
 #elif SW_GEN >= 430056
-        && b56_FD34_9
+        && lv_cycnr_is_v56
 #elif SW_GEN >= 430055
         && b55_FD34_5
 #else

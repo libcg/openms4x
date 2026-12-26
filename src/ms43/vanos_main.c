@@ -690,7 +690,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                 v_40971 = v_40A7C;
                 v_40971 = clamp_u16_bounds(v_40971, (uint8)(c_cam_ini_in - c_cam_adj_rng_max_in), c_cam_ini_in);
             } else {
-                v_40215 = add_u8_s16_sat(v_40215, v_400DF);
+                v_40215 = add_u8_s16_sat(v_40215, cam_sp_as_in);
                 v_40215 = clamp_u16_bounds(v_40215, (uint8)(c_cam_ini_in - c_cam_adj_rng_max_in), c_cam_ini_in);
                 if (b_FDA2_12) {
                     while ((uint16)(main_loop_tick - v_4093E) >= c_t_cam_sp_lgrd) {
@@ -738,7 +738,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                 v_40ADF = v_40BEA;
                 v_40ADF = clamp_u16_bounds(v_40ADF, (uint8)(c_cam_ini_ex - c_cam_adj_rng_max_ex), c_cam_ini_ex);
             } else {
-                v_40213 = add_u8_s16_sat(v_40213, v_400DE);
+                v_40213 = add_u8_s16_sat(v_40213, cam_sp_as_ex);
                 v_40213 = clamp_u16_bounds(v_40213, (uint8)(c_cam_ini_ex - c_cam_adj_rng_max_ex), c_cam_ini_ex);
                 if (b_FDA4_12) {
                     while ((uint16)(main_loop_tick - v_40AAC) >= c_t_cam_sp_lgrd) {
