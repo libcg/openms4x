@@ -1,0 +1,87 @@
+; Structural layout for src/ms43/asm/helpers_misc.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x58B16 mul_ss16_q15_sat:    ; 430069: 0x58B1A
+I
+I 1=!L58B24
+I
+L L58B24
+I*5
+I 1=!L58B42
+I 1=!L58B4C
+I*2
+L L58B42
+I
+I 1=!L58B4C
+I
+L L58B4C
+I
+F 0x5D73A divmod_u32_u16:    ; 430069: 0x5D73E
+I*3
+I 1=!L5D754
+I*2
+I 1=!L5D75C
+L L5D754
+I*2
+L L5D75C
+I
+F 0x31BFA shl1_s16_sat:    ; 430069: 0x31BFA
+I
+I 1=!L31C06
+I*3
+L L31C06
+I*4
+F 0x3FABA call_far_indirect:    ; 430069: 0x3FBAE
+I*3
+F 0x63018 copy_words_unrolled:    ; 430069: 0x63018
+L L63018
+I*17
+I 1=!L63018
+I
+F 0x63642 crc16_table_update:    ; 430069: 0x63642
+I*3
+L L6364A
+I*5
+I 0=!#crc16_a001_tab
+I 1=![r5+#crc16_a001_tab]
+I*3
+I 1=!L6364A
+I*3
+F 0x2BB9A scale_centered_u8:    ; 430069: 0x2BBA2
+I*6
+F 0x11F94 add_sat_u8_flag:    ; 430069: 0x11F94
+I*6
+I 1=!L11FA6
+I
+I 1=!L11FAA
+L L11FA6
+I*2
+L L11FAA
+I*6
+F 0x5F0FC tick_delta_u16:    ; 430069: 0x5F09A
+I
+I 1=![x_E4A6]
+I 1=![x_E4A8]
+I 1=![x_E4A2]
+I 1=![x_E4A4]
+I
+I 1=!L5F0B4
+I
+L L5F0B4
+I 1=!L5F0BC
+I*2
+L L5F0BC
+I 0=![x_E4A2]
+I 0=![x_E4A4]
+I*2
+F 0x46E5E store_u32_huge:    ; 430069: 0x46F36
+I*5
+F 0x5D04C mul_s32_u16_hi:    ; 430069: 0x5D050
+I
+I 1=!L5D062
+I*4
+L L5D062
+I*6
+I 1=!L5D084
+I*4
+L L5D084
+I

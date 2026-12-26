@@ -1,0 +1,46 @@
+; Structural layout for src/ms43/asm/isr_bank_F6A8.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x6570C f_656D2:    ; 430069: 0x656D2
+I 1=!#i_F6A8
+I 0=!b_FD7E_6
+I 1=!cc28int_6573C
+I 0=!b_FD7E_6
+I 0=!b_FD7E_7 1=!cc28int_65740
+I 0=!b_FD7E_6 1=!cc28int_656EE
+I 1=![CC28]
+I 1=!cc28int_65740
+L cc28int_656EE
+I 1=![CC28]
+I*2
+I 1=!cc28int_6572A
+I
+I 1=!cc28int_65708
+I*3
+I 1=!cc28int_65740
+L cc28int_65708
+I
+I 1=!cc28int_65722
+I
+I 1=!cc28int_65722
+I
+I 1=!cc28int_65722
+I 0=![i_FBEB]
+I 0=!b_FD7E_4
+I 1=!cc28int_65724
+L cc28int_65722
+I 0=!b_FD7E_5
+L cc28int_65724
+I*2
+I 1=!cc28int_65740
+L cc28int_6572A
+I
+I 1=!cc28int_65736
+I*2
+I 1=!cc28int_65740
+L cc28int_65736
+I 0=![i_FBEC]
+I 1=!cc28int_65740
+L cc28int_6573C
+I 0=![i_FBEC]
+L cc28int_65740
+I*2

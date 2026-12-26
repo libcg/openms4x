@@ -106,7 +106,7 @@ static int label_binding(const char *s, size_t n, char *name, size_t ncap, char 
     p++;
     while ((size_t)(p - s) < n && (*p == ' ' || *p == '\t')) p++;
     if ((size_t)(p - s) + 7 > n) return 0;
-    if (strncmp(p, "430069:", 7) != 0 && strncmp(p, "430064:", 7) != 0 && strncmp(p, "430056:", 7) != 0 && strncmp(p, "430055:", 7) != 0 && strncmp(p, "430037:", 7) != 0) return 0;
+    if (strncmp(p, "430069:", 7) != 0 && strncmp(p, "430066:", 7) != 0 && strncmp(p, "430064:", 7) != 0 && strncmp(p, "430056:", 7) != 0 && strncmp(p, "430055:", 7) != 0 && strncmp(p, "430037:", 7) != 0) return 0;
     p += 7;
     while ((size_t)(p - s) < n && (*p == ' ' || *p == '\t')) p++;
     if ((size_t)(p - s) + 2 > n || p[0] != '0' || p[1] != 'x') return 0;
@@ -684,7 +684,7 @@ static int far_name(const char *s, size_t sn, int i, char (*labs)[128], int nlab
         snprintf(mlab[i], 128, "%s", nm);
     } else if ((pc = file_label(nm)) >= 0) {
         far_of(pc, &seg, &o16);
-    } else if (cc_asm_collect && islower((unsigned char)nm[0]) && strncmp(nm, "f_", 2) && strncmp(nm, "f37_", 4) && strncmp(nm, "f55_", 4) && strncmp(nm, "f56_", 4) && strncmp(nm, "f64_", 4)) {
+    } else if (cc_asm_collect && islower((unsigned char)nm[0]) && strncmp(nm, "f_", 2) && strncmp(nm, "f37_", 4) && strncmp(nm, "f55_", 4) && strncmp(nm, "f56_", 4) && strncmp(nm, "f64_", 4) && strncmp(nm, "f66_", 4)) {
         /* first pass: a label of a later unit */
     } else {
         int oo = 0;

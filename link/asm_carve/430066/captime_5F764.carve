@@ -1,0 +1,42 @@
+; Structural layout for src/ms43/asm/captime_5F764.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x5F7C6 cap_time32_t1:    ; 430069: 0x5F764
+I
+I 1=!captime_5F776
+I
+I 1=![x_E640]
+I 1=!captime_5F78E
+I
+I 1=!captime_5F78E
+L captime_5F776
+I 1=![x_E640]
+I 1=![T1]
+I 1=!captime_5F78E
+I
+I 1=!captime_5F788
+I 1=!captime_5F78E
+L captime_5F788
+I 1=![x_E640]
+I
+L captime_5F78E
+I
+F 0x5F7F2 cap_time32_t8:    ; 430069: 0x5F790
+I
+I 1=!captime_5F7A2
+I
+I 1=![x_E642]
+I 1=!captime_5F7BA
+I
+I 1=!captime_5F7BA
+L captime_5F7A2
+I 1=![x_E642]
+I 1=![T8]
+I 1=!captime_5F7BA
+I
+I 1=!captime_5F7B4
+I 1=!captime_5F7BA
+L captime_5F7B4
+I 1=![x_E642]
+I
+L captime_5F7BA
+I
