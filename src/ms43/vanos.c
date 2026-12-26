@@ -302,15 +302,15 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
 {
     tab_axis_x_u8(ldpm_vb_1, vb);
     x_E47C = (uint16)tab_curve_u8(ip_ti_add_dly__vb) << 3;
-#if SW_VERSION == 430037   /* one curve; the x_E4BC request (ign_xe4bc_update in 430069) is written inline */
-    x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8), (sint8)v_400ED << 4);
-    E4BC_UPDATE()
-#else
+#if SW_VERSION >= 430069
     if (b_FD32_3)
         x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8_FD32), (sint8)v_400ED << 4);
     else
         x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8), (sint8)v_400ED << 4);
     ign_xe4bc_update();
+#else   /* one curve; the x_E4BC request (ign_xe4bc_update in 430069) is written inline */
+    x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8), (sint8)v_400ED << 4);
+    E4BC_UPDATE()
 #endif
     if (flag_vb_low_supply)
         x_E4B6 = 0x8000;
@@ -358,7 +358,7 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
     if (c_conf_dmtl == 1)
         dmtl_main();
     vanos_xe470_scale_calc();
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     crk_sync_check();
 #endif
 }

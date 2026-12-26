@@ -16,7 +16,7 @@ void init_sa_bank2_defaults(void) /* 430069: 0x13834 */ { b_FD0E_14 = 0; b_FD0E_
 void init_sa_xe3e6_latch(void) /* 430069: 0x3EF80 */ { sa_diag_latch_set = 1; x_E3E6 = v_4114C; }
 void init_obd_xe605_default(void) /* 430069: 0x15184 */ { obd_tx_d0 = c_70C37; obd_tx_len = 7; }
 
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 /* 430069-only: no counterpart object in the 037 layout (NoCounterpart). */
 void init_v401f0_defaults(void) /* 430069: 0x31C42 */ { v_401F0 = c_70C9C; v_401F1 = 0x3; }
 void init_xe1ae_can_defaults(void) /* 430069: 0x5613A */ { can_rx_egs_status = 0; can_rx_asc_mode = 0; x_E1AE = 0; x_E1B0 = 0; x_E1B2 = 0; i_FB63 = 0; x_E1B6 = 0; b_FD20_1 = 0; x_E1BA = c_708BE; x_E1B8 = c_708CC; b_FD20_11 = 0; i_FB64 = 0; i_FB65 = 0; i_FB66 = 0; }

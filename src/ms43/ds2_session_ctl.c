@@ -37,11 +37,11 @@ extern uint8 v_4288A[3];
 
 extern void fmon_report(uint8 *a, const uint8 *b);
 
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 extern void f37_3F984(void);
 #endif
 
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 /* 430037 bank records (bankrec.h): count, sum and mean; cleared field by field over the four banks */
 #define RST37 \
     v_40F66.n = 0; v_40F7E.n = 0; v_40FA6.n = 0; v_40FBE.n = 0; \
@@ -90,7 +90,16 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         x_E214 = 0;
         x_E216 = 0;
         x_E218 = 0;
-#if SW_VERSION == 430037
+#if SW_VERSION >= 430069
+        RST0
+        RST1
+        RST2
+        RST3
+        b_FD3C_0 = 0;
+        b_FD3C_1 = 0;
+        b_FD3C_2 = 0;
+        b_FD3C_3 = 0;
+#else
         RST37
         b_FD3C_0 = 0;
         b_FD3C_1 = 0;
@@ -100,15 +109,6 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         v_40F20 = c_nr_r_ls_up_mes;
         v_40DB3 = c_nr_r_ls_down_mes;
         v_40F21 = c_nr_r_ls_down_mes;
-#else
-        RST0
-        RST1
-        RST2
-        RST3
-        b_FD3C_0 = 0;
-        b_FD3C_1 = 0;
-        b_FD3C_2 = 0;
-        b_FD3C_3 = 0;
 #endif
         v40133_mask_clr(1);
         b_FD3C_13 = 0;
@@ -126,7 +126,7 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         v_40C22 = 0;
         BANK_A(1).m_40AB6 = 0;
         BANK_A(1).m_40AB8 = 0;
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
         f37_3F984();
 #endif
         ds2_bank0_flt028_031_clr();
@@ -171,7 +171,7 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
                 FLT_CHECK(FLT_152, c_6DD9E, c_abc_max_dmtl, c_abc_max_dmtl, flt_dmtl_pump_stage)
             }
         }
-#if SW_VERSION == 430069   /* 430037 does not reset the banks again once started */
+#if SW_VERSION >= 430069   /* 430037 does not reset the banks again once started */
     } else {
         if (!b_FD3C_0) {
             RST0

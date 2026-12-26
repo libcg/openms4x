@@ -14,7 +14,7 @@ extern const uint8 c_6C744[], c_6C74C[], c_bd_ign_mpl_300, c_bd_ign_mpl_pc;
 
 extern uint16 tab_curve_near_u16(const uint8 *t, uint16 x);
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 /* Update auxiliary ignition state x_E4BC via E4BC_UPDATE. */
 void ign_xe4bc_update(void) /* 430069: 0x2D922 */
 {

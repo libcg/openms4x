@@ -20,7 +20,7 @@ typedef unsigned int huge_uint16;
 /* i_FD9C bits 0-5 as a 6-bit field */
 struct fd9c { uint16 lo6 : 6; uint16 : 10; };
 /* One tree, two programs.  The build passes -DSW_VERSION=430069 (default) or 430037 (the 430037 reference image).
-   Real differences are guarded with #if SW_VERSION == ...; a literal that differs between the programs (EEPROM
+   Real differences are guarded with #if SW_VERSION >= ... (version order 430037 < 430069); a literal that differs between the programs (EEPROM
    address, calibration far pointer, flag mask, ...) is a named macro defined per version in src/ms43/ver/<SW_VERSION>/:
    cal.h (calibration far addresses), faults.h (fault-record numbers), layout.h (EEPROM/record layout, near tables,
    other constants).  The headers below include the set of the version being built. */

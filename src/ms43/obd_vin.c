@@ -3,7 +3,7 @@
 
 #include "globals.h"
 #include "protos.h"
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 
 extern void (*fc_0021C)(void);
 extern uint8 base36_to_ascii(uint8 n);

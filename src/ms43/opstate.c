@@ -19,7 +19,7 @@ extern bit b_FD36_6, b_FD36_7, b_FD38_2, b_FD38_4, b_FD38_5, b_FD38_8, b_FD44_0;
 /* mixed byte/word use:  */
 
 
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 extern uint16 x37_E384;
 extern const uint16 c37_7012E;
 extern bit b37_FD28_8;
@@ -31,13 +31,13 @@ extern void opst_x_e13c_reset_max(void), iga_puc_deacc(void), isa_ad_limit(void)
 
 inline bit nzw(uint16 x) { return x != 0; }
 
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 #define ST_ON       (b_FD44_3 && tq_limit_mode != 2 && tq_limit_mode != 5)
 #else
 #define ST_ON       (b_FD44_3 && tq_limit_mode != 2)
 #endif
 
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 #define ST_NOTB20   !cfg_trans_smg &&
 #else
 #define ST_NOTB20
@@ -48,7 +48,7 @@ inline bit nzw(uint16 x) { return x != 0; }
 #define ST_CLRDIAG \
     b_FD2C_0 = 0; b_FD2C_1 = 0; b_FD2C_4 = 0; b_FD30_3 = 0; b_FD2E_11 = 0; b_FD2E_13 = 0; \
     x_E2B0 = 0; x_E2AE = 0; x_E2AC = 0
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 #define FLTACC      fcut_req_misfire_cat
 #define ST_FLTOR    cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock
 #else
@@ -390,7 +390,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             b_FD4E_0 = 1;
             x_E3C2 = 0;
             b_FD38_8 = 0;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             v_40189 = 0;
 #endif
         } else if (x_E0E4 >= v_408E0) {
@@ -412,7 +412,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             b_FD4E_0 = 1;
             x_E3C2 = 0;
             b_FD38_8 = 0;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             v_40189 = 0;
 #endif
         } else if (b_FD9A_12)
@@ -461,11 +461,11 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             v_40136 = 1;
             b_FD94_13 = 1;
             b_FD94_7 = 1;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             _atomic(1);
 #endif
             _bfld(i_FD94, 0x007F, 0x0001);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             _atomic(1);
 #endif
             _bfld(i_FD94, 0x0F00, 0x0100);
@@ -487,7 +487,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             x_E3FA = tab_curve_u8_idx(TB_f2A3EC_14);
             tab_axis_x_u8(TB_f2A3EC_15, v_40450);
             tab_axis_y_u16(TB_f2A3EC_16, v_406FE);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             if (cfg_trans_auto) {
                 v_40A93 = tab_map_u8(TB_f2A3EC_17) - 0x80;
                 v_40C01 = tab_map_u8(TB_f2A3EC_18) - 0x80;
@@ -503,7 +503,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             x_E3FC = c_70846;
             ac_delay_curve_armed = 1;
             x_E3CC = c_70ACA;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             v_40189 = c_70B44;
             if ((v_40188 = tab_dcurve_b_u8(c_6C6CC, v_40450)) == 0)
                 b_FD2A_13 = 0;
@@ -551,7 +551,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             }
             v_40910 = v_4090E;
             opst_flag_fd5c1_set();
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             b_FD50_12 = 0;
             lam_bank_accum_zero();
             tco_st_diag_reset();
@@ -568,7 +568,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             map_calc_tco();
     }
     b_FD2E_0 = tq_limit_mode == 2;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     b_FD2E_1 = tq_limit_mode == 5;
 #endif
 }
@@ -731,11 +731,11 @@ void eng_rough_run_segment_calc(void) /* 430069: 0x29A00; name inferred */
 		e = sub_u16_s16_sat(v_40818[c_6C684[cyl_idx_bank_ofs]], s);
 		v_4080C[k] = sub_s16_sat(d, e);
 		if (c_6C6A8[c_6C66C[cyl_idx_bank_ofs]] & v_407F2) {
-#if SW_VERSION == 430037   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
+#if SW_VERSION >= 430069
+			v_407F4[k] = lerp_s16(v_407F4[k], div_frac_s16_sat(v_4080C[k] >> 4, -v_40800[k]), (uint16)c_70B31 << 8);
+#else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
 			v_407F4[k] = lerp_u16(v_407F4[k] + OFS16_ZERO, div_frac_s16_sat(v_4080C[k] >> 4, -v_40800[k]) + OFS16_ZERO,
 				(uint16)c_70B31 << 8) + OFS16_ZERO;
-#else
-			v_407F4[k] = lerp_s16(v_407F4[k], div_frac_s16_sat(v_4080C[k] >> 4, -v_40800[k]), (uint16)c_70B31 << 8);
 #endif
 		}
 		v_40818[cyl_idx_knock] = s;
@@ -806,7 +806,7 @@ extern const uint8 c_70C3E, c_70C12, c_70BF4, c_70DD8, c_70BFB, c_70C48, c_70C44
 extern const uint16 c_70712, c_707F8;
 extern bit b_FD44_10, b_FD44_2;
 extern void ac_delay(void), pvs_grd_min_adapt(void);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 #define F3D3AA_GATE   (!v_40189)
 #else
 #define F3D3AA_GATE   1
@@ -946,7 +946,7 @@ extern sint16 v_406EC, v_406EE, v_406F0;
 extern uint16 x_E3B6;
 extern const uint16 c_70774;
 extern const uint8 c_70B68, c_70B69, c_70BEF, c_70C0E, c_70C26, c_70C70, c_70C88, c_70CA2, c_70CF6, c_70DD0, c_70DE0;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 extern const uint8 c_70B16, c_70DE1;
 #endif
 extern sint8 f_5169A(sint8 a, uint8 b);
@@ -962,7 +962,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 	    !b_FDB6_14 && !b_FDB6_15 && !b_FDB8_0 && !b_FDB8_1 && !b_FDB8_2 && !b_FDB8_3 &&
 	    v_40433 > c_70CF6 &&
 	    v_4007F > c_70C0E && v_4007F < c_70BEF &&
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 	    v_4047F < c_70DD0 && (sint16)v_4047F > (cfg_trans_smg ? (sint16)c_70DE1 : (sint16)c_70DE0) &&
 #else
 	    v_4047F > c_70DE0 && v_4047F < c_70DD0 &&
@@ -993,7 +993,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 			v_400DC = 0;
 		} else if (!b_FD18_15) {
 			if (!b_FD1A_1 && b_FD1E_7) {
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 				if (c_70B16 != 0)
 					tab_axis_y_u8(0x001D0815UL, (uint8)(x_E336 >> 8));
 				else
@@ -1021,14 +1021,14 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 							v_400DD = 1;
 							iga_ramp_lim_active = 0;
 							b_FD18_15 = 1;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 							if (!cfg_trans_smg) {
 #endif
 								if (flag_clutch_pressed)
 									v_401AD = 0;
 								else
 									v_401AD = v_401AC;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 							} else {
 								switch (can_rx_gear_sel) {
 								case 0: v_401AD = 0; break;
@@ -1088,7 +1088,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 			tab_axis_x_u8_idx(CAL_1D007D, v_4007F);
 			d = f_51BEC(v_400DC, tab_curve_u8_idx(CAL_1D198E));
 			tab_axis_x_u8(CAL_1D048A, v_4007F);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 			if (c_70B16 != 0)
 				tab_axis_y_u16(0x001D0F52UL, x_E336);
 			else
@@ -1172,10 +1172,10 @@ void opstate_start_seq_update(void) /* 430069: 0x2EB2E; name inferred */
 		v_401E6 = 0;
 		b_FD34_3 = 1;
 		fcut_req_overrun = 0x3F;
-#if SW_VERSION == 430037   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
-		cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
-#else
+#if SW_VERSION >= 430069
 		cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
+#else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
+		cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #endif
 		fcut_cyl1_req = 1;
 		fcut_cyl2_req = 1;
@@ -1183,20 +1183,20 @@ void opstate_start_seq_update(void) /* 430069: 0x2EB2E; name inferred */
 		fcut_cyl4_req = 1;
 		fcut_cyl5_req = 1;
 		fcut_cyl6_req = 1;
-#if SW_VERSION == 430037
-		fcut_cyl1_active = any2(fcut_cyl1_ign_req, fcut_cyl1_req);
-		fcut_cyl2_active = any2(fcut_cyl2_ign_req, fcut_cyl2_req);
-		fcut_cyl3_active = any2(fcut_cyl3_ign_req, fcut_cyl3_req);
-		fcut_cyl4_active = any2(fcut_cyl4_ign_req, fcut_cyl4_req);
-		fcut_cyl5_active = any2(fcut_cyl5_ign_req, fcut_cyl5_req);
-		fcut_cyl6_active = any2(fcut_cyl6_ign_req, fcut_cyl6_req);
-#else
+#if SW_VERSION >= 430069
 		fcut_cyl1_active = any4(fcut_cyl1_ign_req, fcut_cyl1_req, fcut_all_req_ign, fcut_all_req_km);
 		fcut_cyl2_active = any4(fcut_cyl2_ign_req, fcut_cyl2_req, fcut_all_req_ign, fcut_all_req_km);
 		fcut_cyl3_active = any4(fcut_cyl3_ign_req, fcut_cyl3_req, fcut_all_req_ign, fcut_all_req_km);
 		fcut_cyl4_active = any4(fcut_cyl4_ign_req, fcut_cyl4_req, fcut_all_req_ign, fcut_all_req_km);
 		fcut_cyl5_active = any4(fcut_cyl5_ign_req, fcut_cyl5_req, fcut_all_req_ign, fcut_all_req_km);
 		fcut_cyl6_active = any4(fcut_cyl6_ign_req, fcut_cyl6_req, fcut_all_req_ign, fcut_all_req_km);
+#else
+		fcut_cyl1_active = any2(fcut_cyl1_ign_req, fcut_cyl1_req);
+		fcut_cyl2_active = any2(fcut_cyl2_ign_req, fcut_cyl2_req);
+		fcut_cyl3_active = any2(fcut_cyl3_ign_req, fcut_cyl3_req);
+		fcut_cyl4_active = any2(fcut_cyl4_ign_req, fcut_cyl4_req);
+		fcut_cyl5_active = any2(fcut_cyl5_ign_req, fcut_cyl5_req);
+		fcut_cyl6_active = any2(fcut_cyl6_ign_req, fcut_cyl6_req);
 #endif
 		ecu_diag_mode_flags &= 0xFD;
 		ds2_mem_write_tmr = 2;

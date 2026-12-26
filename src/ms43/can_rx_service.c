@@ -19,7 +19,7 @@ extern sint32 x_E378;
 extern volatile uint16 i_FDAE;
 /* Message data bytes 0xE1A6..0xE1AA: 430069 0xE1A6 is also the boot loader's ldr_crc_tab (RAM reused after start-up),
    which stays at 0xE1A6 in 430037, so no address map (as in can.c): 430037 names its own addresses. */
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 #define RX_E1A9 x_E1A9
 #define RX_E1A6 x_E1A6
 #else
@@ -45,7 +45,7 @@ extern uint8 i_FB61, i_FB62;
 extern uint8 v_40105, v_40106, v_40109, v_4010B, v_4010C, v_4010D, v_40112, v_40113;
 extern uint16 v_40700, v_4070E;
 extern uint16 x_E1B4, x_E1BC;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 extern uint8 RX_E1A7, RX_E1AA;
 #define RX_E1A7 RX_E1A7
 #define RX_E1AA RX_E1AA
@@ -93,13 +93,13 @@ inline bit or2(bit a, bit b) { return a || b; }
 extern volatile uint8 x_EFD6;
 extern volatile uint8 x_EFD7;
 /* 430037 counterparts whose 069 names map elsewhere in link/v37-addrs.json (c_709B0 -> 708E9, c_70D52 -> 70C84) */
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 extern const uint8 c37_70C3E;
 #define c_709B0 c37_708F0
 #define c_70D52 c37_70C3E
 #endif
 
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 extern bit b37_FD1C_14, b37_FD1E_0;
 extern uint16 x37_EFCE;   /* 430037 bits at 0xFD1C.14 / 0xFD1E.0 (the 069 names b_FD1C_14, b_FD1E_0 map elsewhere) */
 #endif
@@ -110,7 +110,7 @@ void can_rx_service_poll(void) /* 430069: 0x543F4 */
     uint16 w;
 
     if (!b_FD1E_2 || b_FD1C_15) {
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (!cfg_trans_auto && !cfg_trans_smg) {
 #else
         if (!cfg_trans_auto) {
@@ -131,7 +131,7 @@ void can_rx_service_poll(void) /* 430069: 0x543F4 */
                     v_40904 = tab_curve_u16(CAL_1E3614);
                 }
             }
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             if ((x_EF60 & 0x0300) == 0x0200)
                 cfg_trans_smg = 1;
 #endif
@@ -144,7 +144,7 @@ void can_rx_service_poll(void) /* 430069: 0x543F4 */
             if ((x_EF40 & 0x0300) == 0x0200 || (x_EF50 & 0x0300) == 0x0200)
                 cfg_can_asc_present = 1;
         }
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (!b_FD22_0) {
             if ((x_EF70 & 0x0300) == 0x0200)
                 b_FD22_0 = 1;
@@ -201,7 +201,7 @@ after_FD1C_15:
                 can_rx_amt_timeout_reset();
             else {
                 can_rx_gear_sel = x_E1A3 & 7;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
                 if (can_rx_gear_sel == 6)
                     can_rx_gear_sel = 5;
 #endif
@@ -280,7 +280,7 @@ end_msg0:
         ;
 
 
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     /* message 5 */
     if (cfg_trans_smg) {
         if (can_xef10_slot_read(5) == 5) {
@@ -289,7 +289,7 @@ end_msg0:
                 FLT_RPT4X(FLT_081, c_70A68, c_70AB3, b_FDBC_1, v_410EA, FLT_NMASK(FLT_081))
             }
             if (b_FDBC_1)
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
                 can_rx_amt_state_reset();
 #else
 ;
@@ -370,7 +370,7 @@ end_msg0:
                     FLT_RPT4X(FLT_081, c_70A68, c_70AB3, b_FDBC_1, v_410EA, FLT_NMASK(FLT_081))
                     v_40112 = 0;
                     if (b_FDBC_1)
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
                         can_rx_amt_state_reset();
 #else
 ;
@@ -386,7 +386,7 @@ end_msg0:
                 b_FD24_1 = 1;
         }
     } else
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         can_rx_amt_state_reset();
 #else
 ;
@@ -729,7 +729,7 @@ end_msg4:
                 FLT_RPT4X(FLT_082, c_70A6F, c_70ABA, b_FDBC_2, v_410EA, FLT_NMASK(FLT_082))
             }
             if (b_FDBC_2)
-                #if SW_VERSION == 430069
+                #if SW_VERSION >= 430069
                 can_amt_clr_x_e1ac();
 #else
                 can_rx_clr_fd22_15();
@@ -749,7 +749,7 @@ end_msg4:
                     FLT_RPT4X(FLT_082, c_70A6F, c_70ABA, b_FDBC_2, v_410EA, FLT_NMASK(FLT_082))
                     v_40113 = 0;
                     if (b_FDBC_2)
-                        #if SW_VERSION == 430069
+                        #if SW_VERSION >= 430069
                         can_amt_clr_x_e1ac();
 #else
                         can_rx_clr_fd22_15();
@@ -765,7 +765,7 @@ end_msg4:
                 b_FD24_2 = 1;
         }
     } else
-        #if SW_VERSION == 430069
+        #if SW_VERSION >= 430069
         can_amt_clr_x_e1ac();
 #else
         can_rx_clr_fd22_15();
@@ -896,7 +896,7 @@ end_msg4:
 #endif
     }
 
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     tq_limit_init_step();
 #else
     f37_10210();
@@ -919,14 +919,14 @@ end_msg4:
         scratch_bit2 = b_FD22_2;
         switch (v_40118) {
         case 2:
-            #if SW_VERSION == 430069
+            #if SW_VERSION >= 430069
             scratch_bit5 = 1;
             #else
             scratch_bit4 = 1;
             #endif
             break;
         case 1:
-            #if SW_VERSION == 430069
+            #if SW_VERSION >= 430069
             scratch_bit4 = 1;
             #else
             scratch_bit5 = 1;
@@ -945,7 +945,7 @@ end_msg4:
         x_EFE9 = w;
         x_EFEA = w >> 8;
         x_EFEC = div_frac_u8_sat(x_E040, c_709B0);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         i_FDAE = 0;
         if (can_rx_asc_mode == 3) {
             b_FDAE_6 = 1;
@@ -1089,7 +1089,7 @@ end_msg4:
         x_EFD0 = 0x6595;
         x_EFC6 = 0x88;
         i_FDAE = 0;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (!b_FD8C_10)
             scratch_bit1 = or2(b_FD1C_9, b_FD22_1);
         else
@@ -1110,7 +1110,7 @@ end_msg4:
         tab_axis_x_u8(CAL_1D0470, v_40404);
         xl_E378 = tick_delta_u16() * (uint16)div_u32_u16_sat((uint32)tab_curve_u16(CAL_1E22C4) * (uint16)((sint8)(uint8)v_40175 + 0x0400), 0x0400) + v_4070C;
         v_4070A += lsh_diag_res_tmp;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         v_4070C = x_E378;
         x_EFC8 = v_4070A;
         vl_40700 += lsh_diag_res_tmp;
@@ -1141,7 +1141,7 @@ done_FD1E_3:
         else
             b_FDAE_3 = b_FD1E_4;
         x_EFCA = i_FDAE;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (b_FDB2_5)
             x_EFCB = 0xFF;
         else

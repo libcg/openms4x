@@ -512,7 +512,7 @@ extern const uint8 c_6D08E[];
 #define FDEF_5599C(n)   (c_6D08E + 22 * (n))
 /* message 1 word / message 2 signed byte: 430069 0xE1A6 is also the boot loader's ldr_crc_tab (RAM reused after
    start-up), which stays at 0xE1A6 in 430037, so no address map: 430037 names its own address */
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 #define RX_E1A6 x_E1A6
 #else
 #define RX_E1A6 x37_E19C
@@ -540,7 +540,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                 if (!b_FD1E_8)
                     v_406F8 = v_406F6;
                 b_FD1E_8 = 1;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
                 if (flag_igk_on) {
                     if ((x_E1A5 & 0x7F) != 0x7F) {
                         can_rx_fuel_level = x_E1A5 & 0x7F;
@@ -622,14 +622,14 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                 if (!cfg_can_egs_present && flag_ac_req)
                     cfg_can_egs_present = 1;
                 i_vol_u16_FDAE = x_E1A4;
-#if SW_VERSION != 430069
+#if SW_VERSION < 430069
                 if (scratch_bit0)
                     flag_idle_heat_req = 1;
                 else
                     flag_idle_heat_req = 0;
 #endif
                 t = (uint8)RX_E1A6;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
                 if (t == 0xFF || b_FDC4_13)
 #else
                 if (t == 0xFF)
@@ -644,7 +644,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                         v_40101 = t;
                 }
                 i_vol_u16_FDAE = x_E1A4;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
                 if (c_70B1B == 0) {
                     if (cfg_can_egs_present) {
                         if (scratch_bit0)
@@ -751,7 +751,7 @@ void can_rx_slot1_timeout_reset(void) /* 430069: 0x55E74 */
     b_FD1C_10 = 1;
     v_406F6 = 0;
     b_FD1E_8 = 0;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     can_rx_fuel_level &= 0x80;
     b_FD24_4 = 1;
     v_40103 = 0;

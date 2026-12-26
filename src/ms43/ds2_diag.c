@@ -699,7 +699,7 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
     }
     if ((ds2_rx_arg1 & 1) == 1) {
         cfg_trans_auto = 0;
-#if SW_VERSION == 430069   /* cfg_trans_smg: b_FD22_0: 430069 only */
+#if SW_VERSION >= 430069   /* cfg_trans_smg: b_FD22_0: 430069 only */
         cfg_trans_smg = 0;
         b_FD22_0 = 0;
 #endif
@@ -716,7 +716,7 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
         v_400B8 = 0;
         cruise_cmd_state = 0;
         b_FD1C_6 = 1;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         v_401D8 = 0;
 #endif
         v_4082E = 0;
@@ -828,7 +828,7 @@ void ds2_cmd_boot_jump_check(void) /* 430069: 0x25B84 */
         ds2_reply_rejected();
 }
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 void ds2_cmd_clear_v40f5c_adapt(void) /* 430069: 0x25BA0 */
 {
     v_40F5C = 0;
@@ -1005,7 +1005,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
                 DS2_REPLY.data[12] = tab_curve_u8(ip_tco_raw__v_tco);
             }
         } else {
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             t = ADC_VALUE(x_E53E);
             tab_axis_x_u16(ldp_v_tco__tco, t);
             DS2_REPLY.data[12] = tab_curve_u8(ip_tco_raw__v_tco);
@@ -1085,7 +1085,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         if (tq_limit_mode == 1) t |= 2;
         if (b_FDCE_13) t |= 4;
         if (dmtl_cp_pwm_cmd > 0) t |= 0x08;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (!b_FD8C_10 && (b_FD1C_9 || b_FD22_1) || b_FD8C_10 && b_FD1C_11) t |= 0x10;
 #else
         if (!b_FD8C_10 && b_FD1C_9 || b_FD8C_10 && b_FD1C_11) t |= 0x10;
@@ -1217,7 +1217,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         if (cfg_cat_2bank_2o2 || cfg_cat_2bank_4o2 || b_FD1A_10) t |= 2;
         if (flag_eol_mode_active) t |= 4;
         if (cfg_cat_obd_en) t |= 0x08;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (cfg_trans_auto) t |= 0x10; else if (!cfg_trans_smg) t |= 0x80;
 #else
         if (cfg_trans_auto) t |= 0x10; else t |= 0x80;
@@ -1250,7 +1250,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[2] = t;
         t = 0;
         if (b_FD56_1) t = 1;
-#if SW_VERSION == 430069   /* status bits 1..5 of byte 3 are 430069 only */
+#if SW_VERSION >= 430069   /* status bits 1..5 of byte 3 are 430069 only */
         if (cfg_trans_smg) t |= 4; else if (!cfg_trans_auto) t |= 0x08;
         if (!cfg_trans_smg && !b_FD1E_2) t |= 2;
         if (v_401D8 == 1 || v_401D8 == 2) t |= 0x10;
@@ -1339,7 +1339,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[18] = v_40581;
         DS2_REPLY.data[19] = v_40580;
         break;
-#if SW_VERSION == 430069   /* service 0x9A (cfg_trans_smg record) is 430069 only */
+#if SW_VERSION >= 430069   /* service 0x9A (cfg_trans_smg record) is 430069 only */
     case 0x9A:
         DS2_REPLY.len = DS2_LEN(14);
         DS2_REPLY.status = DS2_ACK;
@@ -1748,10 +1748,10 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
                 if (n >= 1 && n <= 0x3F) {
                     b_FD8C_1 = 1;
                     fcut_req_ds2_acr = n;
-#if SW_VERSION == 430037   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
-                    cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
-#else
+#if SW_VERSION >= 430069
                     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
+#else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
+                    cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #endif
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
@@ -2337,10 +2337,10 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
         if (b_FD8C_1) {
             b_FD8C_1 = 0;
             fcut_req_ds2_acr = 0;
-#if SW_VERSION == 430037   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
-            cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
-#else
+#if SW_VERSION >= 430069
             cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
+#else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
+            cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #endif
         }
         break;
@@ -3149,11 +3149,11 @@ void ds2_cmd_adapt_reset_sel(void) /* 430069: 0x292E4 */
     switch (ds2_rx_cmd) {
     case 1: ds2_cmd_clear_e092_adapt(); break;
     case 2: ds2_cmd_clear_v40154_adapt(); break;
-#if SW_VERSION == 430037   /* 430037: no ds2_reply_ack call, no case 4 (ds2_cmd_clear_v40f5c_adapt is 430069 only) */
-    case 3: v_406B2 = 0; v_406B4 = 0; break;
-#else
+#if SW_VERSION >= 430069
     case 3: v_406B2 = 0; v_406B4 = 0; ds2_reply_ack(); break;
     case 4: ds2_cmd_clear_v40f5c_adapt(); break;
+#else   /* 430037: no ds2_reply_ack call, no case 4 (ds2_cmd_clear_v40f5c_adapt is 430069 only) */
+    case 3: v_406B2 = 0; v_406B4 = 0; break;
 #endif
     default: ds2_reply_param_err(); break;
     }
@@ -3182,7 +3182,7 @@ bit ds2_lam_ch0_ready_check(void) /* 430069: 0x38A9E */
     return ok != 0;
 }
 
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 /* f37_3F984 (430037 only): plausibility of the converted inputs of teg_adc_convert against the 4x scaled reference
    v_40101.  Result: b37_FD4A_12 = plausible, b37_FD4A_8 = implausible. */
 extern sint8 v_40101;
@@ -3724,7 +3724,7 @@ void ds2_read_fault_memory(void) /* 430069: 0x1FD16; name inferred */
     DS2_REPLY.len = 4 + out;
 }
 
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 extern uint16 f_511A6(uint16 a, sint16 b);
 extern uint16 f_5114A(uint16 a, sint16 b);
 extern sint16 f_5135C(uint16 a, uint16 b);

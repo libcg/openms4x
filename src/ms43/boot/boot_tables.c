@@ -114,7 +114,7 @@ struct blkent {                         /* as boot.c declares it (name inferred)
     uint16 sum;                         /* XOR of the image words */
 };
 void ldr_asc0_baud_calc(void), ldr_cc13_pin_toggle(void), ldr_p36_pulse_adc_meas(void), ldr_pwm3_duty_set(void), ldr_dump_list_validate(void), ldr_cc13_pin_seq_play(void), ldr_adc_mux_read(void), ldr_adc_chan_read(void), ldr_mem_wordsum_verify(void), ldr_four_pin_pulse_ssc(void), ldr_ssc_cmd4_exec(void), ldr_ssc_cmd1_exec(void), ldr_ssc_cmd2_exec(void), ldr_ssc_cmd3_exec(void), ldr_ssc_mem_read(void), ldr_ssc_words_write(void), ldr_ssc_words_read(void), ldr_ssc_words_fill(void), ldr_mem_words_write(void), ldr_mem_words_read(void), ldr_flash_sector_erase(void), ldr_flash_ram_server(void), ldr_loader_ram_write(void), ldr_loader_ram_exec(void), ldr_flash_program(void), ldr_mem_mode_read(void), ldr_ports_and_ssc_init(void);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 void ldr_p74_pulse_word_rx(void);
 #endif
 
@@ -128,7 +128,7 @@ const struct blkent loader_block_table[] = {   /* 430069: 0x0BDF8 */
     {  32, 0, (uint8 *)ldr_pin_pulse_drive, _size(ldr_pin_pulse_drive), _xsum(ldr_pin_pulse_drive) },
     {  35, 0, (uint8 *)ldr_dump_list_validate, _size(ldr_dump_list_validate), _xsum(ldr_dump_list_validate) },
     {  36, 0, (uint8 *)ldr_cc13_pin_seq_play, _size(ldr_cc13_pin_seq_play), _xsum(ldr_cc13_pin_seq_play) },
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     {  60, 0, (uint8 *)ldr_p74_pulse_word_rx, _size(ldr_p74_pulse_word_rx), _xsum(ldr_p74_pulse_word_rx) },
 #endif
     {  61, 0, (uint8 *)ldr_adc_mux_read, _size(ldr_adc_mux_read), _xsum(ldr_adc_mux_read) },

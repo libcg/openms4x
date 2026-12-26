@@ -476,7 +476,7 @@ void fmem_readiness_masks_init(void) /* 430069: 0x40C1A */
     }
     if (c_conf_dmtl == 0) {
         CLR_BOTH(FLT_155)
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         CLR_BOTH(FLT_161) CLR_BOTH(FLT_125)
 #endif
     }
@@ -504,7 +504,7 @@ void fmem_clear(void) /* 430069: 0x40DAC; name inferred */
         }
         if (c_conf_dmtl == 0) {
             FLT_CLR(v_4110C, FLT_155);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             FLT_CLR(v_4110C, FLT_161);
             FLT_CLR(v_4110C, FLT_125);
 #endif
@@ -538,12 +538,12 @@ void fmem_snapshot_mask_init(void) /* 430069: 0x40E7A */
         }
         if (c_conf_dmtl == 0) {
             FLT_CLR(v_41122, FLT_155);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             FLT_CLR(v_41122, FLT_161);
             FLT_CLR(v_41122, FLT_125);
 #endif
         }
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (lc_diag_actchk_vls_down_ready != 0)
             FLT_CLR(v_41122, FLT_036);
 #endif
@@ -551,7 +551,7 @@ void fmem_snapshot_mask_init(void) /* 430069: 0x40E7A */
             FLT_CLR(v_41122, FLT_095);
             FLT_CLR3(v_41122, FLT_038, FLT_040, FLT_041);
             FLT_CLR2(v_41122, FLT_023, FLT_027);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
             if (lc_diag_actchk_vls_down_ready != 0)
                 FLT_CLR(v_41122, FLT_037);
 #endif
@@ -614,7 +614,7 @@ void fmon_capture_env(uint8 n) /* 430069: 0x41010; name inferred */
     } else
         ok = 0;
     if (ok) {
-#if SW_VERSION == 430037   /* 430037 loads the axis first */
+#if SW_VERSION < 430069   /* 430037 loads the axis first */
         tab_axis_x_u16(ldp_v_tco__tco, v_tco);
 #endif
         v_4102E = ti_lam_1;
@@ -628,7 +628,7 @@ void fmon_capture_env(uint8 n) /* 430069: 0x41010; name inferred */
         v_4103E = BANK_B(0).m_40C70;
         v_41040 = BANK_B(1).m_40C70;
         v_41042 = n_engine;
-#if SW_VERSION == 430069   /* fields for replies 0x0E..0x12: 430069 only */
+#if SW_VERSION >= 430069   /* fields for replies 0x0E..0x12: 430069 only */
         v_41044 = maf_flow;
         v_41046 = tps_ch1_adc;
         v_41048 = iga_cyl_1;
@@ -636,11 +636,11 @@ void fmon_capture_env(uint8 n) /* 430069: 0x41010; name inferred */
 #endif
         v_4104A = FMEM_REPLY4_VALUE;   /* reply 4 value; 430037 keeps the high byte of eng_load */
         v_4104B = vs;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         tab_axis_x_u16(ldp_v_tco__tco, v_tco);
 #endif
         ff_tco_raw = tab_curve_u8(ip_tco_raw__v_tco);
-#if SW_VERSION == 430069   /* 430037 freezes no second curve value */
+#if SW_VERSION >= 430069   /* 430037 freezes no second curve value */
         tab_axis_x_u8(ldp_v_tia__tia, v_tia);
         ff_tia = tab_curve_u8(ip_tia__v_tia);
         v_4104E = 0;
@@ -675,14 +675,14 @@ extern const uint8 c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
 extern const uint16 c_700E0;
 sint16 n_425EC(void);
 extern bit b_FDC0_14;
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 extern bit b37_FD32_6;
 #endif
 /* Run idle-adaptation diagnostic check and report to fault monitor. */
 void fmem_idle_adapt_diag(void) /* 430069: 0x41E32 */
 {
     if (flag_igk_on && n_425EC() != 0 && opst_idle
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         && v_401B3 == 0
 #else
         && b37_FD32_6
@@ -724,7 +724,7 @@ sint16 n_425EC(void)
 }
 
 /* fmem_immo_codeword_diag: immobilizer code word check from the ROM table at fc_00250 and the far bytes fc_03F7E/F */
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 /* Validate immobilizer code word in fc_00250 / fc_03F7E-F and report fault. */
 void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
 {
@@ -869,7 +869,7 @@ void fmem_readiness_snapshot_update(void) /* 430069: 0x4120A */
         for (i = 0; i < FAULT_WORDS; i++)
             v_41122[i] = v_4110C[i];
     }
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     if (!b_FDBA_12 && !b_FDBC_1) {
 #else
     if (!b_FDBA_12) {

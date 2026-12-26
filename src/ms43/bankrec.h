@@ -2,7 +2,7 @@
  * shared by lsh_diag (lambda.c) and its init ds2_adapt_init_and_reset. */
 #ifndef BANKREC_H
 #define BANKREC_H
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 struct bk {
     uint8 pad0[6];
     uint8 b6;

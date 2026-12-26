@@ -5,12 +5,12 @@
 #define LOOKUP404D0_H
 #include "calapi.h"
 extern uint16 tab_curve_u16(uint32 p);
-#if SW_VERSION == 430037
+#if SW_VERSION >= 430069
+extern uint16 amp_ref_calc(uint16 a);
+#define LOOKUP_404D0(dst, x)  ((dst) = amp_ref_calc(x))
+#else
 #define L404D0_AXIS   0x001D0B26
 #define L404D0_CURVE  0x001E12BC
 #define LOOKUP_404D0(dst, x)  (tab_axis_x_u16(L404D0_AXIS, (x)), (dst) = tab_curve_u16(L404D0_CURVE))
-#else
-extern uint16 amp_ref_calc(uint16 a);
-#define LOOKUP_404D0(dst, x)  ((dst) = amp_ref_calc(x))
 #endif
 #endif

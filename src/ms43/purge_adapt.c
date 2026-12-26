@@ -34,11 +34,11 @@ void cp_lam_adapt(void) /* 430069: 0x21264; name inferred */
     uint16 t;
     cp_ramp_state = 2;
     cp_ctrl_mode = 0;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     _atomic(1);
 #endif
     _bfld(i_FD94, 0x007F, 0x0004);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     _atomic(1);
 #endif
     _bfld(i_FD94, 0x0F00, 0x0000);

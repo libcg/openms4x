@@ -89,7 +89,7 @@ void pvs_diag_state_init(void) /* 430069: 0x1371A */
     v_4008F = c_abc_max_pvs_h_r_2;
 }
 
-#if SW_VERSION == 430069   /* 430069 only: no 430037 code has the '0'..'Z' case bodies */
+#if SW_VERSION >= 430069   /* 430069 only: no 430037 code has the '0'..'Z' case bodies */
 /* base36_to_ascii: base-36 digit n (0..35) as its ASCII character '0'..'9', 'A'..'Z'; out of range gives '0' */
 uint8 base36_to_ascii(uint8 n) /* 430069: 0x16A36 */
 {
@@ -263,10 +263,10 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
 
     i = cyl_idx_misfire;
     v_401DD &= ~(uint8)(1 << i);
-#if SW_VERSION == 430037   /* fcut_req_misfire_cat: 430069 only; 430037 tests fcut_req_ign_coil in its place */
-    if (((fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tq_limit | fcut_req_overrun) & 0x3F) == 0 && (x_E47E & 0x1FFF) == 0 &&
-#else
+#if SW_VERSION >= 430069
     if (((fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tq_limit | fcut_req_overrun) & 0x3F) == 0 && (x_E47E & 0x1FFF) == 0 &&
+#else   /* fcut_req_misfire_cat: 430069 only; 430037 tests fcut_req_ign_coil in its place */
+    if (((fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tq_limit | fcut_req_overrun) & 0x3F) == 0 && (x_E47E & 0x1FFF) == 0 &&
 #endif
         !opst_stop && !opst_start && flag_igk_on && !flt_crank_cam_sync && !b_FD76_13) {
         if (v_401CF == 0) {
@@ -293,18 +293,18 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
                     fmon_fault_type = 4;
                     v_401DD |= 1 << i;
                 }
-#if SW_VERSION == 430037   /* one threshold map (near 0x459C); 430069 picks one of two by b_FD32_3 */
-                else if (x_E4C0[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
-                    fmon_fault_type = 2;
-                    v_401DD |= 1 << i;
-                }
-#else
+#if SW_VERSION >= 430069
                 else if (b_FD32_3) {
                     if (x_E4C0[i] < tab_dmap_bb_u16_idx(0x4738, n_32, maf_hi8)) {
                         fmon_fault_type = 2;
                         v_401DD |= 1 << i;
                     }
                 } else if (x_E4C0[i] < tab_dmap_bb_u16_idx(0x472C, n_32, maf_hi8)) {
+                    fmon_fault_type = 2;
+                    v_401DD |= 1 << i;
+                }
+#else   /* one threshold map (near 0x459C); 430069 picks one of two by b_FD32_3 */
+                else if (x_E4C0[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
                     fmon_fault_type = 2;
                     v_401DD |= 1 << i;
                 }
@@ -369,7 +369,7 @@ void ign_trim_state_init(void) /* 430069: 0x2C27C */
     v_4021F = 0x80;
     v_4049C = 0x80;
     v_4049D = 0x80;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     x_E2C6 = v_40848 = x_E382 = 0x8000;
 #else
     x_E382 = 0x8000;
@@ -428,11 +428,11 @@ void task_ring_push_2e(void) /* 430069: 0x3EFEC */
     }
 }
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 void fmon_flt157_flag_sync(void) /* 430069: 0x3F6A8 */ { flagrec_load(FMON_REC(FLT_157)); b_FDC4_13 = fmon_fault_active; }
 #endif
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 extern const uint8 c_70A5F, c_70AAA, c_70CE1;
 extern const uint16 c_7084A, c_708B0;
 
@@ -540,11 +540,11 @@ void n_425D2(uint8 *p)
     p[5] = 0;
 }
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 void tco_diag_bounds_init_a(void) /* 430069: 0x426B0 */ { v_4044B = v_4044C = v_401A4; v_40441 = v_40442 = tco; }
 #endif
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 void tco_st_diag_reset(void) /* 430069: 0x426FE */
 {
     v_40446 = v_40447 = tco_st;
@@ -555,7 +555,7 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 }
 #endif
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 /* tco_v40450_diag_reset: tco_st_diag_reset with v_40450 in place of tco_st, and flt_tco_model_ok cleared first */
 void tco_v40450_diag_reset(void) /* 430069: 0x42722 */
 {
@@ -568,7 +568,7 @@ void tco_v40450_diag_reset(void) /* 430069: 0x42722 */
 }
 #endif
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 void tco_diag_bounds_init_b(void) /* 430069: 0x42750 */ { v_4044C = v_4044B = v_401A4; v_40441 = v_40442 = tco; }
 #endif
 
@@ -666,7 +666,7 @@ void can_amt_state_init(void) /* 430069: 0x5427A */
     v_406F4 = 0;
     v_40111 = c_t_err_wheel;
     v_4011C = c_tq_conv_can;
-#if SW_VERSION == 430069   /* 430037 initialises only the part above */
+#if SW_VERSION >= 430069   /* 430037 initialises only the part above */
     can_rx_egs_status = 0;
     can_rx_asc_mode = 0;
     x_E1AE = 0;
@@ -744,7 +744,7 @@ void lam_adc_channels_sample(void) /* 430069: 0x5937A */
     }
 }
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 void lam_bank_accum_zero(void) /* 430069: 0x59408 */ { v_40CBA = 0; v_40CBC = 0; v_40CC0 = 0; v_40E28 = 0; v_40E2A = 0; v_40E2E = 0; }
 #endif
 
@@ -980,7 +980,7 @@ void fmon_flt097_diff_diag(void) /* 430069: 0x243C6 */
         v_4016E = 0;
 }
 
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 /* fmon_flt160_diag / fmon_flt161_diag: the 430069-only monitors of faults 160 and 161, enabled by c_70B1C == 1 while fault reporting is
    on (flag_igk_on) and opst_stop / opst_start are clear; 161 also needs c_70E02 and b_FD5E_7.  b_FD24_3 / dmtl_fault_latched give
    error type 8; without dmtl_fault_latched, fault 161 is cleared in the second fault-word array first */
@@ -1015,7 +1015,7 @@ void fmon_flt161_diag(void) /* 430069: 0x561CC */
 extern const uint8 c_70D67;
 void can_rx_amt_timeout_reset(void) /* 430069: 0x5622C */
 {
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     if (!cfg_trans_smg) {
         can_rx_gear_sel = 0;
         v_400FB = 0;
@@ -1043,7 +1043,7 @@ void can_rx_amt_timeout_reset(void) /* 430069: 0x5622C */
     v_4011C = c_70D67;
 }
 
-#if SW_VERSION == 430069   /* 430069 only: can_rx_service_poll's 430037 twin f37_1D336 has none of its calls */
+#if SW_VERSION >= 430069   /* 430069 only: can_rx_service_poll's 430037 twin f37_1D336 has none of its calls */
 /* can_rx_amt_state_reset: reset the E1AE..E1BA counters as the init routine above does, then, unless cfg_trans_auto, the can_rx_amt_timeout_reset
    clears with b_FD1E_7 = !(cfg_trans_smg && c_70C51 == 0) */
 void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
@@ -1073,7 +1073,7 @@ void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
 }
 #endif
 
-#if SW_VERSION == 430069   /* 430069 only: sched_task_100ms_engine's 430037 twin has no such call */
+#if SW_VERSION >= 430069   /* 430069 only: sched_task_100ms_engine's 430037 twin has no such call */
 /* lam_v401ba_map_update: unless opst_stop, v_401BA = f_51A16 of the two lookups (map c_6C6E4 over v_4007F / x_E31E, curve c_6C6DC
    over v_404C8) */
 extern const uint8 c_6C6E4[], c_6C6DC[];

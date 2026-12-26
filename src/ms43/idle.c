@@ -102,14 +102,14 @@ bit idle_acr_stopped_timer_dec(void) /* 430069: 0x1C9EC */
 /* Check full ACR idle diagnostic enable conditions. */
 bit idle_acr_diag_cond_check(void) /* 430069: 0x1CA16 */
 {
-#if SW_VERSION == 430069   /* no cfg_trans_smg variant in 430037 */
+#if SW_VERSION >= 430069   /* no cfg_trans_smg variant in 430037 */
     if (cfg_trans_smg)
         return (opst_idle || opst_part_load) && n_32 < c_acr_diag_n_max && vs == 0 &&
                !(flag_brake_sw || flag_brake_test_sw) && (can_rx_gear_sel == 0 || can_rx_gear_sel == 8);
 #endif
     return (opst_idle || opst_part_load) && n_32 < c_acr_diag_n_max && vs == 0 &&
            !flag_clutch_pressed && (can_rx_gear_sel == 0 ||
-#if SW_VERSION == 430037   /* 430037 also accepts state 6 */
+#if SW_VERSION < 430069   /* 430037 also accepts state 6 */
                          can_rx_gear_sel == 6 ||
 #endif
                          can_rx_gear_sel == 8);
@@ -150,7 +150,7 @@ void acr_test_dispatch(void) /* 430069: 0x1CB2E; name inferred */
 {
     if (i_FD8C != 0 || i_FD8E != 0 || i_FD90 != 0) {
         flag_acr_abort |= !flag_igk_on;
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
         b37_FD1A_3 = 1;
 #endif
         v_40870 = 0x0DAC;
@@ -162,10 +162,10 @@ void acr_test_dispatch(void) /* 430069: 0x1CB2E; name inferred */
         if (b_FD8C_1 && (flag_acr_abort || !idle_acr_idle_stopped())) {
             b_FD8C_1 = 0;
             fcut_req_ds2_acr = 0;
-#if SW_VERSION == 430037   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
-            cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
-#else
+#if SW_VERSION >= 430069
             cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
+#else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
+            cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #endif
         }
         if (b_FD8C_2 && (flag_acr_abort || !idle_acr_rpm_below_max())) {
@@ -420,7 +420,7 @@ void acr_test_dispatch(void) /* 430069: 0x1CB2E; name inferred */
 void idle_ac_clutch_delay_update(void) /* 430069: 0x1D1B0 */
 {
     if (cfg_can_egs_present && !opst_stop && !opst_start && !ds2_session_active) {
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         if (flag_ac_req && b_FD9C_7 && !b_FD4A_7 && x_E3CA == 0 && !b_FDC0_7) {
 #else
         if (flag_ac_req && b_FD9C_7 && !b_FD4A_7 && x_E3CA == 0) {
@@ -698,7 +698,7 @@ void idle_air_flow_ctrl_step(void) /* 430069: 0x30560 */
     idle_air_mass_sp = add_u16_s16_sat(idle_air_mass_sp, v_41158);
 
     if (idle_sp_mode == 1 || idle_sp_mode == 2 || idle_sp_mode == 3
-#if SW_VERSION != 430037
+#if SW_VERSION >= 430069
         || idle_sp_mode == 9
 #endif
         || idle_sp_mode == 4) {
@@ -759,7 +759,7 @@ void idle_air_flow_ctrl_step(void) /* 430069: 0x30560 */
         idle_air_mass_sp = add_u16_sat(idle_air_mass_sp, v_4089C);
     }
 
-#if SW_VERSION != 430037
+#if SW_VERSION >= 430069
     if (b_FD20_4) {
         w7 = tab_curve_near_u16(c_6C934, v_4007F);
         if (b_FD36_5 && w7 > v_408CC) {
@@ -894,12 +894,7 @@ void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
             idle_tq_reserve = 0;
         else
             idle_tq_reserve = v_406AA;
-#if SW_VERSION == 430037   /* no state machine: opst_stop also gives 0 */
-        if ((flt_vanos_ex_stage && (uint8)(v_40151 & 5) && !flt_vanos_in_stage) || opst_stop)
-            isapwm_cor_isa = 0;
-        else
-            isapwm_tps_cor();
-#else
+#if SW_VERSION >= 430069
         if (flt_vanos_ex_stage && (uint8)(v_40151 & 5) && !flt_vanos_in_stage)
             isapwm_cor_isa = 0;
         else if (opst_stop) {
@@ -952,6 +947,11 @@ void idle_torque_reserve_calc(void) /* 430069: 0x30FC8 */
             tab_axis_x_u8(ldpm_vb_1, vb);
             isapwm_cor_isa = mul_u16_q15_sat(v_408D0, (uint16)tab_curve_u8(ip_fac_isapwm_vb__vb) << 8);
         } else
+            isapwm_tps_cor();
+#else   /* no state machine: opst_stop also gives 0 */
+        if ((flt_vanos_ex_stage && (uint8)(v_40151 & 5) && !flt_vanos_in_stage) || opst_stop)
+            isapwm_cor_isa = 0;
+        else
             isapwm_tps_cor();
 #endif
     } else {
@@ -1061,7 +1061,7 @@ void isa_diag(void) /* 430069: 0x313E8; name inferred */
         isapwm_cor_isa = 0xF603;
     x_E63A = ((uint32)isapwm_cor_isa * 0x0753) >> 16;
     v_401F7 = 0;
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     v_401F1 = 0;
     x_E434 = 0;
 #endif
@@ -1073,7 +1073,7 @@ sint16 isa_tco_cor(sint16 a, sint16 lo, sint16 hi, uint8 m) /* 430069: 0x3163E; 
         !flt_o2_up_b2_stuck && !b_FDB6_14 && !b_FDB6_15 && !b_FDB8_0 && !b_FDB8_1 && !b_FDB8_2 && !b_FDB8_3 &&
         m < tco && tco < c_tco_ad_max_is && vs == 0 && !flt_vs_sensor && !b_FDBA_1 && !flt_cp_valve_stage &&
         v_401F7 != 6 &&
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
         v_401F7 != 9 && v_408CE <= c_isapwm_pste_add_max && v_40849 >= c_iga_pste_add_min &&
 #endif
         !flt_cp_purge_flow &&
@@ -1214,10 +1214,7 @@ void idle_rpm_setpoint_calc(void) /* 430069: 0x32230 */
         if (!b_FD38_3) {
             b_FD38_3 = 1;
             tab_axis_x_u8(CAL_1D04C7, toil);
-#if SW_VERSION == 430037
-            v_40914 = tab_curve_u16(0x001E30D4);
-            v_401D5 = tab_curve_u8(0x001D2E2E);
-#else
+#if SW_VERSION >= 430069
             if (cfg_trans_smg) {
                 v_401D5 = tab_curve_u8(0x001D2E1F);
                 v_40914 = tab_curve_u16(0x001E362C);
@@ -1225,6 +1222,9 @@ void idle_rpm_setpoint_calc(void) /* 430069: 0x32230 */
                 v_401D5 = tab_curve_u8(0x001D2E19);
                 v_40914 = tab_curve_u16(0x001E3620);
             }
+#else
+            v_40914 = tab_curve_u16(0x001E30D4);
+            v_401D5 = tab_curve_u8(0x001D2E2E);
 #endif
         }
         if (v_40924 < v_40914)
@@ -1314,7 +1314,7 @@ void idle_rpm_setpoint_calc(void) /* 430069: 0x32230 */
         v_4091E = slew_u16(v_4091C, v_4091E, (uint16)c_70C25 << 3);
         b_FD38_10 = flag_at_in_gear;
     }
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     if (b_FD22_0) {
         v_40920 = tab_dmap_wb_u16(0x49B6, x_E1AC + 0x8000, toil);
         if (v_40920 >= v_40922) {
@@ -1345,7 +1345,7 @@ void idle_rpm_setpoint_calc(void) /* 430069: 0x32230 */
         v_40924 = v_4091E;
         idle_sp_mode = 5;
     }
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
     if (v_40922 > v_40924) {
         v_40924 = v_40922;
         idle_sp_mode = 9;
@@ -1394,7 +1394,7 @@ void idle_rpm_setpoint_calc(void) /* 430069: 0x32230 */
         v_40878 = b;
 }
 
-#if SW_VERSION == 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
 void idle_n_sp_heat(void) /* 430069: 0x32B4A; name inferred */
 {
     if (!flag_idle_heat_req) {
@@ -1429,7 +1429,7 @@ void isapwm_lgrd(sint16 a, sint16 lo, sint16 hi) /* 430069: 0x32C36; name inferr
     }
 }
 
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
 extern uint8 v_401F1;
 /* isa_state_slew_up / isa_state_slew_down: step v_408D0 toward c_706E0 (slew_up_u16) or c_706E2 (slew_down_u16) by c_70722 and set the state
    v_401F1 to 2 / 4; isa_state_slew_up also counts v_401EF down to 0 */
@@ -1478,10 +1478,10 @@ void isa_adapt_limit_diag(void) /* 430069: 0x317D8; name inferred */
 	if (!flt_maf_sensor && !flt_vanos_any && !flt_tia_plaus && !(flt_tps_ch1_latch && flt_tps_ch2_latch) && n_32 > c_70BEC && v_40405 < c_70C3C &&
 	    v_408A1 > c_70BAA && v_408A1 < c_70BA9 && abs_s16_to_u16(v_41174) < c_7095E && b_FD36_0 && b_FD34_12) {
 		if (b_FD34_11) {
-#if SW_VERSION == 430037   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
-			v_408C0 = lerp_u16(v_408C0 + OFS16_ZERO, x_E084 + OFS16_ZERO, (uint16)c_70B32 << 8) + OFS16_ZERO;
-#else
+#if SW_VERSION >= 430069
 			v_408C0 = lerp_s16(v_408C0, x_E084, (uint16)c_70B32 << 8);
+#else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
+			v_408C0 = lerp_u16(v_408C0 + OFS16_ZERO, x_E084 + OFS16_ZERO, (uint16)c_70B32 << 8) + OFS16_ZERO;
 #endif
 			if ((sint16)v_408C0 > v_408C4)
 				fmon_fault_type = 1;
@@ -1520,14 +1520,14 @@ extern void isa_ad_limit(void), isapwm_lgrd(sint16 a, sint16 lo, sint16 hi);
 extern uint16 abs_s16_to_u16(uint16 a);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b), add_s16_sat_hi(uint16 a, uint16 b);
-#if SW_VERSION == 430037
-extern bit b37_FD18_1;
-#define F31_GATE   !b37_FD18_1
-#define F31_GATE_SET() (b37_FD18_1 = 0)
-#else
+#if SW_VERSION >= 430069
 extern bit b_FD16_13;
 #define F31_GATE   b_FD16_13
 #define F31_GATE_SET() (b_FD16_13 = 1)
+#else
+extern bit b37_FD18_1;
+#define F31_GATE   !b37_FD18_1
+#define F31_GATE_SET() (b37_FD18_1 = 0)
 #endif
 extern uint16 v_40902;
 extern const uint8 c_70DCB;
@@ -1830,21 +1830,7 @@ void isa_speed_err_update(void) /* 430069: 0x32114; name inferred */
 }
 
 
-#if SW_VERSION == 430037
-extern bit b37_FD18_1;
-extern uint16 v37_40882;
-extern const uint16 c37_7071C;
-extern uint8 v37_40428;
-extern const uint8 c37_70CB4;
-extern const uint16 c37_7081E, c37_70834;
-#define GATE   !b37_FD18_1
-#define REF    v37_40882
-#define REF_OF c37_7071C
-#define CNT    v37_40428
-#define CNT_TH c37_70CB4
-#define VAL_GE c37_7081E
-#define VAL_LT c37_70834
-#else
+#if SW_VERSION >= 430069
 extern bit b_FD16_13;
 extern uint16 v_40902;
 extern const uint16 c_7079C;
@@ -1858,6 +1844,20 @@ extern const uint16 c_708C4, c_708EC;
 #define CNT_TH c_70DCB
 #define VAL_GE c_708C4
 #define VAL_LT c_708EC
+#else
+extern bit b37_FD18_1;
+extern uint16 v37_40882;
+extern const uint16 c37_7071C;
+extern uint8 v37_40428;
+extern const uint8 c37_70CB4;
+extern const uint16 c37_7081E, c37_70834;
+#define GATE   !b37_FD18_1
+#define REF    v37_40882
+#define REF_OF c37_7071C
+#define CNT    v37_40428
+#define CNT_TH c37_70CB4
+#define VAL_GE c37_7081E
+#define VAL_LT c37_70834
 #endif
 void isa_load_ref_gate(void) /* 430069: 0x32848; name inferred */
 {

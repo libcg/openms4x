@@ -15,7 +15,7 @@ typedef void (*sched_fn_t)(void);
 #define ENQ_MID(code) { task_q_med_buf[task_q_med_wr] = (code); task_q_med_wr = (task_q_med_wr + 1) & 0x1F; if (task_q_med_wr == task_q_med_rd) { b_FD84_7 = 1; task_q_med_rd = (task_q_med_rd + 1) & 0x1F; } }
 #define ENQ_LO(code) { task_q_lo_buf[task_q_lo_wr] = (code); task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F; if (task_q_lo_wr == task_q_lo_rd) { b_FD84_8 = 1; task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F; } }
 
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
 extern uint8 c37_70A48;
 #endif
 
@@ -68,7 +68,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                 _srvwdt();
                 b_FD84_4 = 1;
                 ENQ_HI(9);
-#if SW_VERSION == 430069
+#if SW_VERSION >= 430069
                 if (v_40171 == 0) {
                     if (x_E7E9 != 4) {
                         x_E7DD = vb_adc_raw;
@@ -156,7 +156,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     ENQ_LO(11);
                     ENQ_LO(0x1D);
                     ENQ_LO(0x1F);
-#if SW_VERSION == 430037
+#if SW_VERSION < 430069
                     if (c37_70A48 == 2 && !b37_FD4A_8 && b37_FD4A_12)
                         ENQ_MID(0x2A);
 #endif
