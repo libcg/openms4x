@@ -1,6 +1,6 @@
 /* fmemrec.h - EEPROM record of the fault memory (written by fmem_ee_save, read back by fmem_ee_restore).
  * The record is built in the EEPROM buffer i_F9C0 (adrec.h style: byte offsets per version, because
- * 430056 and 430037 have one fault word less and a shorter freeze block than 430069).
+ * 430037 and 430056 have one fault word less and a shorter freeze block than 430069).
  *
  * Environment frames: faults whose definition has FDEF_ENV6 keep three 6-byte frames, one in each of the
  * tables v_41052 / v_41076 / v_4109A (6 slots); faults with FDEF_ENV4 keep one in v_410BE (4 slots).

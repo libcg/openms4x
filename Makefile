@@ -1,4 +1,4 @@
-# MS43 matching decompilation (MS430069, MS430066, MS430064, MS430056, MS430055, MS430070, and MS430037).
+# MS43 matching decompilation (MS430037, MS430055, MS430056, MS430064, MS430066, MS430069, and MS430070).
 #
 #   make                       extract local stock tables & asm (if needed), compile src/ms43 and write
 #                              images/ms43_<ver>_{code,zerocal}.bin. Verified against link/hashes.json.

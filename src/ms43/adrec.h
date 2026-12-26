@@ -1,5 +1,5 @@
 /* adrec.h - EEPROM record of the adaptation values (written by ee_store_rec_adapt, read back by ee_load_coding_block).
- * The record is built in the EEPROM buffer i_F9C0.  430056 and 430037 keep the four words w41B0E..w41B14
+ * The record is built in the EEPROM buffer i_F9C0.  430037 and 430056 keep the four words w41B0E..w41B14
  * after the byte block instead of before it, so the byte offsets differ from 430069.
  */
 #ifndef ADREC_H

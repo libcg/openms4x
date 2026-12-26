@@ -19,7 +19,7 @@ typedef unsigned char huge_uint8;
 typedef unsigned int huge_uint16;
 /* i_FD9C bits 0-5 as a 6-bit field */
 struct fd9c { uint16 lo6 : 6; uint16 : 10; };
-/* One tree, several programs.  The build passes -DSW_VERSION=430069 (default), 430066, 430064, 430056, 430055, 430070 or 430037.
+/* One tree, several programs.  The build passes -DSW_VERSION=430037, 430055, 430056, 430064, 430066, 430069 (default) or 430070.
    Codebase lineage is expressed via SW_GEN (version order 430037 < 430055 < 430056 < 430064 < 430066 < 430069; 430070 is a special 43261N10 variant built on the
    430056 program codebase with the 430037 boot sector, so SW_GEN == 430056 and SW_BOOT_GEN == 430037).  Real differences
    are guarded with #if SW_GEN >= ... (or #if SW_BOOT_GEN >= ... in src/ms43/boot/, or #if SW_VARIANT_70 for
