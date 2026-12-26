@@ -4,25 +4,6 @@
 #ifndef EESLOT_H
 #define EESLOT_H
 
-#if SW_VERSION == 430069
-#include "ver/430069/layout.h"
-#elif SW_VERSION == 430066
-#include "ver/430066/layout.h"
-#elif SW_VERSION == 430064
-#include "ver/430064/layout.h"
-#elif SW_VERSION == 430056
-#include "ver/430056/layout.h"
-#elif SW_VERSION == 430055
-#include "ver/430055/layout.h"
-#elif SW_VERSION == 430070
-#include "ver/430070/layout.h"
-#elif SW_VERSION == 430037
-#include "ver/430037/layout.h"
-#else
-#error "Unsupported SW_VERSION"
-#endif
-
-
 /* records read back with EE_LOAD (ee_records.c); slots that are the same in both programs are plain literals */
 #define EE_REC_C6FFB2   0x0032                 /* ee_load_rec_c6ffb2: 8 bytes compared with c_6FFB2; a mismatch sets b_FD46_5 */
 #define EE_REC_XE2DC    0x0026                 /* ee_load_rec_xe2dc: x_E2DC, x_E2E0, x_E2E4 */

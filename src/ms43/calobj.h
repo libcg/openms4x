@@ -6,23 +6,6 @@
 #ifndef CALOBJ_H
 #define CALOBJ_H
 
-#if SW_VERSION == 430069
-#include "ver/430069/cal.h"
-#elif SW_VERSION == 430066
-#include "ver/430066/cal.h"
-#elif SW_VERSION == 430064
-#include "ver/430064/cal.h"
-#elif SW_VERSION == 430056
-#include "ver/430056/cal.h"
-#elif SW_VERSION == 430055
-#include "ver/430055/cal.h"
-#elif SW_VERSION == 430070
-#include "ver/430070/cal.h"
-#elif SW_VERSION == 430037
-#include "ver/430037/cal.h"
-#else
-#error "Unsupported SW_VERSION"
-#endif
 #include "calapi.h"
 #define ldp_n_32__deacc_n         0x001D0031                     /* iga_puc_limit */
 #define ldp_n_32__crlc_maf_diag      0x001D0027                     /* maf_diag */

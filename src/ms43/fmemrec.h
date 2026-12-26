@@ -8,24 +8,6 @@
 #ifndef FMEMREC_H
 #define FMEMREC_H
 
-#if SW_VERSION == 430069
-#include "ver/430069/layout.h"
-#elif SW_VERSION == 430066
-#include "ver/430066/layout.h"
-#elif SW_VERSION == 430064
-#include "ver/430064/layout.h"
-#elif SW_VERSION == 430056
-#include "ver/430056/layout.h"
-#elif SW_VERSION == 430055
-#include "ver/430055/layout.h"
-#elif SW_VERSION == 430070
-#include "ver/430070/layout.h"
-#elif SW_VERSION == 430037
-#include "ver/430037/layout.h"
-#else
-#error "Unsupported SW_VERSION"
-#endif
-
 /* fault definition flags (c_6D08F[n].f, byte 1 of the 22-byte definition c_6D08E[n]) */
 #define FDEF_OBD            0x10    /* OBD (emission) code: counted in PID 01, reported in modes 3/7, copied to FMON flags */
 #define FDEF_ENV6           0x20    /* frames in the three 6-slot tables */

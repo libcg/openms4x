@@ -8,24 +8,6 @@
 #ifndef FAULTS_H
 #define FAULTS_H
 
-#if SW_VERSION == 430069
-#include "ver/430069/faults.h"
-#elif SW_VERSION == 430066
-#include "ver/430066/faults.h"
-#elif SW_VERSION == 430064
-#include "ver/430064/faults.h"
-#elif SW_VERSION == 430056
-#include "ver/430056/faults.h"
-#elif SW_VERSION == 430055
-#include "ver/430055/faults.h"
-#elif SW_VERSION == 430070
-#include "ver/430070/faults.h"
-#elif SW_VERSION == 430037
-#include "ver/430037/faults.h"
-#else
-#error "Unsupported SW_VERSION"
-#endif
-
 #define FAULT_REC_ACTIVE    0x01                /* c_6D080[n].flags: fault in use */
 
 /* the four fault-word arrays, one bit per fault number */

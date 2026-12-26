@@ -8,24 +8,6 @@
 #ifndef BANKST_H
 #define BANKST_H
 
-#if SW_VERSION == 430069
-#include "ver/430069/layout.h"
-#elif SW_VERSION == 430066
-#include "ver/430066/layout.h"
-#elif SW_VERSION == 430064
-#include "ver/430064/layout.h"
-#elif SW_VERSION == 430056
-#include "ver/430056/layout.h"
-#elif SW_VERSION == 430055
-#include "ver/430055/layout.h"
-#elif SW_VERSION == 430070
-#include "ver/430070/layout.h"
-#elif SW_VERSION == 430037
-#include "ver/430037/layout.h"
-#else
-#error "Unsupported SW_VERSION"
-#endif
-
 /* union w16b (a word whose bytes are also read on their own) is in ms43.h */
 union w32w { uint32 l; sint32 s; struct { uint16 lo, hi; } w; };
 
