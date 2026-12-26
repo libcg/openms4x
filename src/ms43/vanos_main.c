@@ -38,7 +38,7 @@ struct camctl_cal {
 
 /* far calibration tables */
 /* mul_u16_sat (069 0x51840) has no 037 counterpart under that name; 037 calls f37_2DDA0 (as functions.c) */
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 #define MUL_U16_SAT mul_u16_sat
 #else
 #define MUL_U16_SAT f37_2DDA0
@@ -50,12 +50,12 @@ extern const uint8 c_6CA66, c_70E2C, c_70B08, c_70B09, c_70B0B, c_70BB0, c_70BB1
 extern const uint8 c_70A38, c_70A7D, c_70AFF, c_70B00, c_70B03, c_70B04, c_70B05, c_70B07, c_70B0C;
 extern const uint8 c_70B2E, c_70B2F, c_70B37, c_70B53, c_70B6F, c_70B95, c_70BE2, c_70C75, c_70C76, c_70C77, c_70C9A;
 extern const uint8 c_70D55, c_70D87, c_70D8A;
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 extern const uint8 c_70C47;
 #endif
 extern const sint8 c_70E24, c_70E25;
 extern const uint16 c_700BC, c_700BE, c_700CE;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 extern const uint8 c_70D5B, c_70D5C;
 #endif
 
@@ -100,7 +100,7 @@ extern struct camctl_rec v_40928, v_40A96;
 #define IGN_SCALE  0x0753
 #define TO_FE3X(v) (((uint32)((uint16)(v) << 8) * IGN_SCALE) >> 16)
 
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 #define ATOM1   _atomic(1);
 #else
 #define ATOM1
@@ -202,7 +202,7 @@ inline bit any2(bit a, bit b) { return a || b; }
 void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
 {
     uint16 i;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     uint8 lim;
 #endif
 
@@ -269,7 +269,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
         goto end;
     }
 
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (cfg_trans_auto)
         lim = c_70D5B;
     else
@@ -277,7 +277,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
 #endif
     switch (vanos_bank_a_state) {
     case 0:
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (!opst_start && b_FD3A_1 && v_40153 == 0 && lim <= v_4042F && vb_adc_raw >= c_70D8A && vb_adc_raw <= c_70D87) {
 #else
         if (!opst_start && b_FD3A_1 && v_40153 == 0 && v_4042F >= c_70C47 && vb_adc_raw >= c_70D8A && vb_adc_raw <= c_70D87) {
@@ -295,7 +295,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
         }
         break;
     case 1:
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (sub_u8_sat(lim, c_70D55) > v_4042F || vb_adc_raw < c_70D8A || vb_adc_raw > c_70D87) {
 #else
         if (sub_u8_sat(c_70C47, c_70D55) > v_4042F || vb_adc_raw < c_70D8A || vb_adc_raw > c_70D87) {
@@ -446,7 +446,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
         }
         break;
     case 2:
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (sub_u8_sat(lim, c_70D55) > v_4042F || vb_adc_raw > c_70D87 || vb_adc_raw < c_70D8A) {
 #else
         if (sub_u8_sat(c_70C47, c_70D55) > v_4042F || vb_adc_raw > c_70D87 || vb_adc_raw < c_70D8A) {

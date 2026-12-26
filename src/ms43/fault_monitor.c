@@ -209,7 +209,7 @@ void fmem_heal(void) /* 430069: 0x412AC; name inferred */
             }
         }
     }
-#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430069
     fmon_obd_cycle_en = 0;
 #else
     b_FD3C_4 = 0;
@@ -252,7 +252,7 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     b_FDB6_12 = fmon_fault_active;
     BANK_B(1).m_40D3C = 0;
     BANK_B(1).m_40D3D = 0;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     flagrec_load(&v_41942);
     b_FDC4_14 = fmon_fault_active;
 #endif
@@ -471,7 +471,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 	} else
 		i_FC1B--;
 	if (flag_igk_on) {
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 		v_401F2 = x_E324 >> 4;
 #endif
 		if (i_FC0A == 0) {
@@ -922,7 +922,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 		} else if (b_FD1C_8) {
 			if (v_4015B < 10) {
 				v_4015B++;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 				if (!b_FDEC_12)
 #else
 				if (!b_FDEA_12 && !b_FDEC_12)
@@ -1034,7 +1034,7 @@ done152: ;
 	b_FDE4_10 = 0;
 	b_FDE2_10 = 0;
 	b_FDE0_10 = 0;
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 	b_FDEC_13 = 0;
 	b_FDEA_13 = 0;
 #endif
@@ -1052,7 +1052,7 @@ done152: ;
 	b_FDEA_1 = 0;
 	b_FDEC_7 = 0;
 	b_FDEA_7 = 0;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 	b_FDEC_13 = 0;
 	b_FDEA_13 = 0;
 #endif
@@ -1817,9 +1817,12 @@ void fmon_cam_sensor_step(void) /* 430069: 0x22522; name inferred */
    ratio v_40FE8 = div_frac_u16_sat(x_E33B, x_E334) outside (c_7068A, c_70688) counts in v_4040A; every pass counts
    in v_40409.  After c_70C63 passes the fault is reported (error type 1 when v_4040A reached c_70C62; in 430037 only
    with flt_o2_up_b1_stuck or flt_o2_up_b2_stuck) and both counters restart.  Reporting off clears both counters. */
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 extern bit b37_FD48_5;
 extern uint16 v37_40BEC, v37_40D4A;
+#elif SW_VERSION < 430056
+extern bit b55_FD4A_2;
+extern uint16 v55_40C36, v55_40D94;
 #elif SW_VERSION < 430069
 extern bit b56_FD4A_6;
 extern uint16 v56_40C3E, v56_40D9C;
@@ -1831,8 +1834,10 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 {
 	if (flag_igk_on) {
 		if (v_4007F < c_70BFC && v_4007F > c_70C13 && x_E33B < c_70BCE && x_E33B > c_70BD2 &&
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 		    !b_FD94_7 && ((v37_40BEC | v37_40D4A) & 1) == 1 && !b37_FD48_5 && !b_FDB2_0 &&
+#elif SW_VERSION < 430056
+		    !b_FD94_7 && ((v55_40C36 | v55_40D94) & 1) == 1 && !b55_FD4A_2 && !b_FDB2_0 &&
 #elif SW_VERSION < 430069
 		    !b_FD94_7 && ((v56_40C3E | v56_40D9C) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
 #endif

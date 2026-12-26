@@ -43,7 +43,7 @@ extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern uint16 limit_s16_signed(sint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
 
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 extern const uint16 c37_7078A;   /* upper limit of the mean */
 #define C_LSH_MAX_DIAG c37_7078A
 #elif SW_VERSION < 430069
@@ -374,7 +374,7 @@ void lam_ctl_init(void) /* 430069: 0x59422; name inferred */
     BANK_B(0).m_40CC2 = 0;
     BANK_B(0).m_40CB4 = 0;
     BANK_B(0).m_40CB6 = 0;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     v_40F54 = c_t_dly_reac_fsd_maf;
     v_40F56 = c_t_maf_min_fsd;
     b_FD40_3 = 0;
@@ -720,7 +720,7 @@ void lam_ctrl_main_step(void) /* 430069: 0x59842 */
             b_FD40_1 = 0;
         }
 
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (x_E33A < c_70778) {
             if (v_40F56 > 0) {
                 v_40F56--;
@@ -973,7 +973,7 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
 
 
 /* lam_cat_monitor_fsm (037 f37_1EBCA): rear O2 / catalyst monitor state machine on current bank (v_40C68). */
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 #define F1E3B0_ADD_U32_SAT add_u32_sat
 #define F1E3B0_MUL_U16_SAT mul_u16_sat
 #else
@@ -1770,6 +1770,11 @@ extern uint8 v56_40F60, v56_40F50;
 extern uint16 v56_40F5C, v56_40F5E, v56_40F62, v56_40F4C, v56_40F4E, v56_40F52;
 extern const uint8 c56_70D42;
 #define B395_HI         c56_70D42
+#elif SW_VERSION >= 430055 && SW_VERSION < 430056
+extern uint8 v55_40F58, v55_40F48;
+extern uint16 v55_40F54, v55_40F56, v55_40F5A, v55_40F44, v55_40F46, v55_40F4A;
+extern const uint8 c55_70D40;
+#define B395_HI         c55_70D40
 #else
 extern uint8 v37_40F00, v37_40EF0;
 extern uint16 v37_40EFC, v37_40EFE, v37_40F02, v37_40EEC, v37_40EEE, v37_40EF2;
@@ -1802,6 +1807,9 @@ extern const uint8 c_6D1C2[], c_6D21A[];
 #if SW_VERSION >= 430056 && SW_VERSION < 430069
 extern uint8 v56_40F30, v56_40F20;
 extern uint16 v56_40F2C, v56_40F2E, v56_40F32, v56_40F1C, v56_40F1E, v56_40F22;
+#elif SW_VERSION >= 430055 && SW_VERSION < 430056
+extern uint8 v55_40F28, v55_40F18;
+extern uint16 v55_40F24, v55_40F26, v55_40F2A, v55_40F14, v55_40F16, v55_40F1A;
 #else
 extern uint8 v37_40ED0, v37_40EC0;
 extern uint16 v37_40ECC, v37_40ECE, v37_40ED2, v37_40EBC, v37_40EBE, v37_40EC2;
@@ -1811,6 +1819,9 @@ extern uint16 v37_40ECC, v37_40ECE, v37_40ED2, v37_40EBC, v37_40EBE, v37_40EC2;
 #if SW_VERSION >= 430056 && SW_VERSION < 430069
 #define B37F_RESET1 	{ v56_40F30 = 0; v56_40F2C = 0; v56_40F2E = 0; v56_40F32 = 0; BANK_B(1).m_40DB2 = c_70C33; }
 #define B37F_RESET0 	{ v56_40F20 = 0; v56_40F1C = 0; v56_40F1E = 0; v56_40F22 = 0; BANK_B(0).m_40DB2 = c_70C33; }
+#elif SW_VERSION >= 430055 && SW_VERSION < 430056
+#define B37F_RESET1 	{ v55_40F28 = 0; v55_40F24 = 0; v55_40F26 = 0; v55_40F2A = 0; BANK_B(1).m_40DB2 = c_70C33; }
+#define B37F_RESET0 	{ v55_40F18 = 0; v55_40F14 = 0; v55_40F16 = 0; v55_40F1A = 0; BANK_B(0).m_40DB2 = c_70C33; }
 #else
 #define B37F_RESET1 	{ v37_40ED0 = 0; v37_40ECC = 0; v37_40ECE = 0; v37_40ED2 = 0; BANK_B(1).m_40DB2 = c_70C33; }
 #define B37F_RESET0 	{ v37_40EC0 = 0; v37_40EBC = 0; v37_40EBE = 0; v37_40EC2 = 0; BANK_B(0).m_40DB2 = c_70C33; }
@@ -2279,7 +2290,7 @@ void lam_adapt_limit_diag(uint16 *p) /* 430069: 0x5C7A4; name inferred */
 		}
 	}
 	if (
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 	    !b_FD40_3 &&
 #endif
 	    (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) && !b_FD94_6 && !b_FD94_3 && !b_FD94_5 && !b_FD94_1 && !b_FD94_4

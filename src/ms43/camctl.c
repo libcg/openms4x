@@ -232,7 +232,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
     else
         u = p->m_4096A;
     if (t == 0 || (t < u && CC_HOLD) || b_FDAE_14) {
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         _atomic(1);
 #endif
         _bfld(i_FDAE, 0x0007, 0x0004);
@@ -251,7 +251,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
                     p->m_40960 = p->m_4096B;
             }
             p->m_4095A = sub_s16_sat(p->m_4095A, p->m_40960);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
             _atomic(1);
 #endif
             _bfld(i_FDAE, 0x0007, 0x0001);
@@ -267,7 +267,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
                     p->m_40960 = p->m_4096C;
             }
             p->m_4095A = add_s16_sat(p->m_4095A, p->m_40960);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
             _atomic(1);
 #endif
             _bfld(i_FDAE, 0x0007, 0x0002);
@@ -434,7 +434,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
                 if (!b_FDAE_10) {
                     p->m_4095C = 0;
                     p->m_40962 = 0;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
                     _atomic(1);
 #endif
                     _bfld(i_FDAE, 0x0007, 0x0004);

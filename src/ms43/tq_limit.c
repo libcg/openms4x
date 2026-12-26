@@ -36,7 +36,7 @@ extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
 
 
 /* 430037 counterparts whose 069 names map elsewhere in link/v37-addrs.json (c_709B0 -> 708E9) */
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 #define c_709B0 c37_708F0
 #endif
 
@@ -47,7 +47,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     uint8 hi;
 
     if (b_FD1E_14 || flt_can_rx_slot3 || flt_tps_plaus) b_FD0A_0 = 1; else b_FD0A_0 = 0;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (b_FDC4_14 || b_FDBC_1 || flt_tps_plaus) b_FD0A_4 = 1; else b_FD0A_4 = 0;
 #endif
 
@@ -71,7 +71,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         v_404DB = 0;
     }
 
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (!cfg_trans_smg || b_FD0A_4 || b_FD0A_6) {
         hi = (uint8)((w9 = div_frac_u16_sat(x_E032, c_709B0)) >> 8);
         if (w9 > v_404E0) w8 = c_709B6; else w8 = c_709B4;
@@ -175,7 +175,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     }
     if (tq_limit_mode == 1) {
         x_E030 = div_frac_u16_sat(x_E05E, x_E04C);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     } else if (tq_limit_mode == 5) {
         x_E030 = div_frac_u16_sat(x_E0BA, x_E0BC);
 #endif
@@ -186,7 +186,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     if ((uint16)(c_709AE + x_E040) < x_E062) x_E062 = c_709AE + x_E040;
     x_E064 = div_u32_u16_sat((uint32)x_E062 << 13, x_E05C);
     if (x_E064 > c_709B0) x_E064 = c_709B0;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     x_E0BA = mulfrac_u16(c_709B0, (uint16)i_FB5A << 8);
     x_E0BC = mulfrac_u16(c_709B0, (uint16)i_FB5D << 8) > x_E0BA ? mulfrac_u16(c_709B0, (uint16)i_FB5D << 8) : x_E0BA;
     x_E0BE = div_u32_u16_sat((uint32)x_E0BA << 13, x_E05C) < c_709B0 ? div_u32_u16_sat((uint32)x_E0BA << 13, x_E05C) : c_709B0;
@@ -221,7 +221,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         tq_limit_mode = 2;
     }
     if (flag_igk_on && !opst_stop && !opst_start && !b_FD16_4 && b_FD08_14 && (w8 >= x_E042 || (opst_puc && tq_limit_mode == 0))) {
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         w9 = w8 = x_E042;
 #else
         w9 = x_E042;
@@ -231,7 +231,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     } else {
         b_FD0A_2 = 0;
     }
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (b_FD20_6 && !b_FD20_1 && i_FB58 != 0) {
         if (i_FB58 == 2 || tq_limit_mode == 0 ||
             (((tq_limit_mode == 1 || tq_limit_mode == 4 || tq_limit_mode == 3) && w8 > x_E0BE) ||
@@ -268,14 +268,14 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
 
     if (b_FD16_9) {
         if (tq_limit_mode == 3) w9 = tab_dcurve_w_u8(T_4066, x_E15E);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         else if (tq_limit_mode == 5) w9 = tab_dcurve_w_u8(T_4136, x_E15E);
 #endif
         else w9 = tab_dcurve_w_u8(T_4076, x_E15E);
         x_E07C = lerp_u16(x_E07C, x_E06C << 6, w9 << 8);
     } else {
         if (tq_limit_mode == 3) w9 = tab_dcurve_w_u8(T_406E, x_E15E);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         else if (tq_limit_mode == 5) w9 = tab_dcurve_w_u8(T_413E, x_E15E);
 #endif
         else w9 = tab_dcurve_w_u8(T_407E, x_E15E);
@@ -321,7 +321,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         x_E056 = x_E050;
         if (x_E056 < 0x03FF) {
             if (tq_limit_mode == 3) w9 = tab_dcurve_w_u16(T_408E, x_E042);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
             else if (tq_limit_mode == 5) w9 = tab_curve_near_u16(T_4146, i_FB5A);
 #endif
             else w9 = tab_curve_near_u16(T_4096, v_40119);
@@ -343,12 +343,12 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     b_FD0A_1 = 0;
     v_40118 = 0;
     if (b_FD08_13 || tq_limit_mode == 1 || tq_limit_mode == 3 ||
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         tq_limit_mode == 5 ||
 #endif
         flt_tps_plaus) {
         if ((x_E02A >> 6) > x_E07A) b_FD0A_1 = 1;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (tq_limit_mode == 5) w8 = tab_dmap_bb_u8(T_414E, v_4007F, x_E33B);
         else w8 = tab_dmap_bb_u8(T_409E, v_4007F, x_E33B);
 #else
@@ -375,7 +375,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
             v_40021 = v_40020;
         }
     } else {
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (tq_limit_mode == 5 || !b_FD2E_1) v_40020 = v_401C1;
 #else
         v_40020 = v_401C1;
@@ -398,7 +398,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         w9 = x_E060;
         w8 = x_E07A;
     } else {
-#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430069
         if (tq_limit_mode == 5) w9 = x_E0BA;
         else if (tq_limit_mode == 2) w9 = x_E062;
 #else
@@ -413,7 +413,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         x_E038 = mulfrac_u16(mulfrac_u16(x_E038, v_404DC), v_404DE);
     }
 #endif
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (i_FB5B < i_FB5E) {
         if (x_E1BA != 0) x_E1BA = x_E1BA - 1;
     } else {
@@ -437,7 +437,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         v_40024 = 0;
     }
     f_5844A();
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if ((b_FD1E_11 && v_40119 == 0 && v_40433 >= c_70D0B) ||
         (b_FD20_6 && i_FB5A == 0 && v_40433 > c_70D0A && i_FB58 != 0) ||
         b_FD20_1) {
@@ -449,7 +449,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     } else {
         fcut_req_tq_limit = 0;
     }
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat, fcut_req_mon_l2_b: 430069 only */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -482,7 +482,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
 #endif
     if (flt_tps_plaus || flt_vanos_any || b_FD7E_13 || b_FD08_1 || b_FD0A_5) {
         v_40118 = 3;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     } else if (tq_limit_mode == 3 || tq_limit_mode == 5) {
 #else
     } else if (tq_limit_mode == 3) {

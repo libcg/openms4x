@@ -40,7 +40,7 @@ extern const uint8 c_t_etc_predrive;    /* 430069: 0x70C96 */
 extern void flagrec_load(uint8 *o);
 extern void fmon_report(struct fmon *o, const struct t22f *t);
 
-#if SW_VERSION >= 430056   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
+#if SW_VERSION >= 430055   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
 #define ANY_REQ(a, b)   any4(a, b, fcut_all_req_ign, fcut_all_req_km)
 #else
 inline bit any2(bit a, bit b) { return a || b; }

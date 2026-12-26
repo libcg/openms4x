@@ -22,7 +22,7 @@ void tps_ad_cond(void) /* 430069: 0x19896; name inferred */
                       tco >= c_tco_min_tps_ad && tco <= c_tco_max_tps_ad && tia >= c_tia_min_tps_ad && !flt_tps_plaus &&
                       !b_FD16_0 && !b_FD08_2 && !b_FD7E_13 && (tps_ad_bol_req || !b_FD14_13))) {
         fcut_req_tps_adapt = 0x3F;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock | 0x3F;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock | 0x3F;
@@ -123,7 +123,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
 {
     uint16 t;
 
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (x_E19A >= 1)
         x_E19A = x_E19A - 1;
     else
@@ -143,7 +143,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         x_E196 = x_E198 / c_7086A;
         if (x_E196 == 0)
             x_E196 = 1;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         b_FD16_13 = 0;
 #else
         b_FD16_13 = 1;
@@ -154,7 +154,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
             x_E194 = sub_u16_sat(x_E194, x_E192);
         if (x_E198)
             x_E198 = sub_u16_sat(x_E198, x_E196);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (x_E19A <= 0) {
             if (!b_FD16_13 && opst_idle) {
                 if (v_4047F >= c_70DCB)
@@ -211,7 +211,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
     } else
         b_FD16_11 = 0;
     x_E19E = x_E042;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (b_FD20_6) {
         if (sub_u16_sat(x_E14C, v_406A4) >= c_70980 || x_E0BC + c_709C0 <= x_E1A0)
             b_FD16_12 = 1;

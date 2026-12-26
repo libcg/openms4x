@@ -26,34 +26,34 @@ void sched_chain_5f3d2_5f3bc(void) /* 430069: 0x49698 */ { hw_cc_ch5_ch7_disable
 void sched_chain_5f3d2_5fdde(void) /* 430069: 0x496A2 */ { hw_cc_ch5_ch7_disable_b(); hw_relay_pin_clear(); }
 void sys_chain_comm_init(void) /* 430069: 0x61B6E */ { can_v4200e_state_init(); comm_desc_table_init(); f_62532(); }
 
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 /* stub_noop_1709e, l_170A0, l_170A2: three empty far-table callbacks (430069 only). */
 void stub_noop_1709e(void) /* 430069: 0x1709E */ { }
 void l_170A0(void) /* 430069: 0x170A0 */ { }
 void l_170A2(void) /* 430069: 0x170A2 */ { }
 #endif
 
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 /* f37_3FF68, l37_3FF6A: two empty far-table callbacks (430037 only). */
 void f37_3FF68(void) { }
 void f37_3FF6A(void) { }
 #endif
 
 /* Empty (rets-only) stubs left between routines; each is one rets (DB 00), stub_noop_54276 two in a row. */
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 void f37_1020E(void) { }
 #endif
 void stub_noop_2b972(void) /* 430069: 0x2B972 */ { }
 void stub_noop_31c10(void) /* 430069: 0x31C10 */ { }
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 void f37_51310(void) { }
 #endif
 void stub_noop_51514(void) /* 430069: 0x51514 */ { }
 void stub_noop_51570(void) /* 430069: 0x51570 */ { }
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 void f37_51AC4(void) { }
 #endif
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 void stub_noop_54276(void) /* 430069: 0x54276 */ { }
 void stub_noop_54278(void) /* 430069: 0x54278 */ { }
 #endif
@@ -65,7 +65,7 @@ void stub_noop_609bc(void) /* 430069: 0x609BC */ { }
 extern uint8 i_F8FE;
 extern void f_6387A(void);
 
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 /* Empty far-table callback stub at 0x3FB3C. */
 void cb_noop_3fb3c(void) /* 430069: 0x3FB3C */
 {

@@ -12,6 +12,8 @@
 #include "ver/430069/faults.h"
 #elif SW_VERSION == 430056
 #include "ver/430056/faults.h"
+#elif SW_VERSION == 430055
+#include "ver/430055/faults.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/faults.h"
 #else

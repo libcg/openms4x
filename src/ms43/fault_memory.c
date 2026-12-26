@@ -675,8 +675,10 @@ extern const uint8 c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
 extern const uint16 c_700E0;
 sint16 n_425EC(void);
 extern bit b_FDC0_14;
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 extern bit b37_FD32_6;
+#elif SW_VERSION < 430056
+extern bit b55_FD34_5;
 #elif SW_VERSION < 430069
 extern bit b56_FD34_9;
 #endif
@@ -688,6 +690,8 @@ void fmem_idle_adapt_diag(void) /* 430069: 0x41E32 */
         && v_401B3 == 0
 #elif SW_VERSION >= 430056
         && b56_FD34_9
+#elif SW_VERSION >= 430055
+        && b55_FD34_5
 #else
         && b37_FD32_6
 #endif
@@ -728,7 +732,7 @@ sint16 n_425EC(void)
 }
 
 /* fmem_immo_codeword_diag: immobilizer code word check from the ROM table at fc_00250 and the far bytes fc_03F7E/F */
-#if SW_VERSION >= 430056   /* no counterpart in 430037 */
+#if SW_VERSION >= 430055   /* no counterpart in 430037 */
 /* Validate immobilizer code word in fc_00250 / fc_03F7E-F and report fault. */
 void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
 {
@@ -873,7 +877,7 @@ void fmem_readiness_snapshot_update(void) /* 430069: 0x4120A */
         for (i = 0; i < FAULT_WORDS; i++)
             v_41122[i] = v_4110C[i];
     }
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (!b_FDBA_12 && !b_FDBC_1) {
 #else
     if (!b_FDBA_12) {

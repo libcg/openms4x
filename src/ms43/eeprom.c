@@ -54,7 +54,7 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
         ee_store_rec_v4046d();
         ee_store_rec_v410da();
         ee_store_rec_v40706();
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         ee_store_rec_v40f5c();
 #else
         ee_store_rec_v405a4();
@@ -68,7 +68,7 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
         ee_store_rec_xe238();
         ee_store_rec_v40588();
         ee_store_rec_v40508();
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         ee_store_rec_v405a4();
 #endif
         ee_store_rec_v40172();
@@ -82,13 +82,13 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
         ee_store_rec_v40492();
         ee_store_rec_v40164();
         ee_store_rec_v40830();
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         ee_store_rec_v401d8();
 #endif
 #if SW_VERSION >= 430069
         ee_store_rec_v404c1();
 #endif
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         if (c_conf_cru_main_swi)
             ee_store_rec_bfd1c12();
 #endif
@@ -503,19 +503,19 @@ void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 		ee_load_rec_v4046d();
 		ee_load_rec_v410da();
 		ee_load_km_ctr();
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 		km_ctr_supp_check();
 #endif
 		ee_load_er();
 		ee_load_rec_v40c65();
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 		ee_load_rec_v40f58();
 #else
 		ee_load_rec_v405a4();
 #endif
 		ee_load_rec_v40588();
 		ee_load_rec_v40508();
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
 		ee_load_rec_v405a4();
 #endif
 		ee_load_rec_v41fe2();

@@ -263,7 +263,7 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
 
     i = cyl_idx_misfire;
     v_401DD &= ~(uint8)(1 << i);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (((fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tq_limit | fcut_req_overrun) & 0x3F) == 0 && (x_E47E & 0x1FFF) == 0 &&
 #else   /* fcut_req_misfire_cat: 430069 only; 430037 tests fcut_req_ign_coil in its place */
     if (((fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tq_limit | fcut_req_overrun) & 0x3F) == 0 && (x_E47E & 0x1FFF) == 0 &&
@@ -293,7 +293,7 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
                     fmon_fault_type = 4;
                     v_401DD |= 1 << i;
                 }
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
                 else if (b_FD32_3) {
                     if (x_E4C0[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
                         fmon_fault_type = 2;
@@ -371,7 +371,7 @@ void ign_trim_state_init(void) /* 430069: 0x2C27C */
     v_4049D = 0x80;
 #if SW_VERSION >= 430069
     x_E2C6 = v_40848 = x_E382 = 0x8000;
-#elif SW_VERSION >= 430056
+#elif SW_VERSION >= 430055
     v_40848 = x_E382 = 0x8000;
 #else
     x_E382 = 0x8000;
@@ -668,7 +668,7 @@ void can_amt_state_init(void) /* 430069: 0x5427A */
     v_406F4 = 0;
     v_40111 = c_t_err_wheel;
     v_4011C = c_tq_conv_can;
-#if SW_VERSION >= 430056   /* 430037 initialises only the part above */
+#if SW_VERSION >= 430055   /* 430037 initialises only the part above */
     can_rx_egs_status = 0;
     can_rx_asc_mode = 0;
     x_E1AE = 0;
@@ -1017,7 +1017,7 @@ void fmon_flt161_diag(void) /* 430069: 0x561CC */
 extern const uint8 c_70D67;
 void can_rx_amt_timeout_reset(void) /* 430069: 0x5622C */
 {
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
     if (!cfg_trans_smg) {
         can_rx_gear_sel = 0;
         v_400FB = 0;
@@ -1045,7 +1045,7 @@ void can_rx_amt_timeout_reset(void) /* 430069: 0x5622C */
     v_4011C = c_70D67;
 }
 
-#if SW_VERSION >= 430056   /* can_rx_service_poll's 430037 twin f37_1D336 has none of its calls */
+#if SW_VERSION >= 430055   /* can_rx_service_poll's 430037 twin f37_1D336 has none of its calls */
 /* can_rx_amt_state_reset: reset the E1AE..E1BA counters as the init routine above does, then, unless cfg_trans_auto, the can_rx_amt_timeout_reset
    clears with b_FD1E_7 = !(cfg_trans_smg && c_70C51 == 0) */
 void can_rx_amt_state_reset(void) /* 430069: 0x56276 */

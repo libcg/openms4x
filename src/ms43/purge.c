@@ -231,7 +231,7 @@ void cp_ctrl_main_step(void) /* 430069: 0x201AC, 430037: 0x201AC */
                     if (tgt >= cppwm) {
                         cppwm = tgt;
                         _bfld(i_FD94, 0x007F, 0x0008);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
                         _atomic(1);
 #endif
                         _bfld(i_FD94, 0x0F00, 0x0200);
@@ -312,7 +312,7 @@ void cp_fac_ramp(uint8 m) /* 430069: 0x207FC; name inferred */
         cp_ramp_state = 0;
         cp_ctrl_mode = 0;
         _bfld(i_FD94, 0x007F, 0x0001);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         _atomic(1);
 #endif
         _bfld(i_FD94, 0x0F00, 0x0100);
@@ -475,7 +475,7 @@ void cp_ramp_map(void) /* 430069: 0x20DD2; name inferred */
         cp_ramp_state = 1;
         cp_ctrl_mode = 0;
         _bfld(i_FD94, 0x007F, 0x0002);
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         _atomic(1);
 #endif
         _bfld(i_FD94, 0x0F00, 0x0000);
@@ -515,11 +515,11 @@ void cp_ramp_map(void) /* 430069: 0x20DD2; name inferred */
             fac_ramp_cp = tab_map_u8(ip_fac_ramp_cp__lamvdifcp__faccp);
         }
         b_FD24_13 = 0;
-#if SW_VERSION >= 430056
+#if SW_VERSION >= 430055
         _atomic(1);
 #endif
         _bfld(i_FD94, 0x007F, 0x0020);
-#if SW_VERSION >= 430056   /* 430037: no CPU.21 bypass */
+#if SW_VERSION >= 430055   /* 430037: no CPU.21 bypass */
         _atomic(1);
 #endif
     }

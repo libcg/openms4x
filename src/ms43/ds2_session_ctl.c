@@ -38,7 +38,7 @@ extern uint8 v_4288A[3];
 extern void fmon_report(uint8 *a, const uint8 *b);
 
 #if SW_VERSION < 430069
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
 extern void f37_3F984(void);
 #endif
 #endif
@@ -128,7 +128,7 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         v_40C22 = 0;
         BANK_A(1).m_40AB6 = 0;
         BANK_A(1).m_40AB8 = 0;
-#if SW_VERSION < 430056
+#if SW_VERSION < 430055
         f37_3F984();
 #endif
         ds2_bank0_flt028_031_clr();
@@ -187,7 +187,7 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         if (!b_FD3C_3) {
             RST3
         }
-#elif SW_VERSION >= 430056
+#elif SW_VERSION >= 430055
     } else {
         if (!b_FD3C_0) {
             v_40F66.n = 0; v_40F66.l08 = 0; v_40F66.w0E = 0; v_40DB2 = c_nr_r_ls_up_mes;
