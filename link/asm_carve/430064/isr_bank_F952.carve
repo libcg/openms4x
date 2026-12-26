@@ -1,0 +1,307 @@
+; Structural layout for src/ms43/asm/isr_bank_F952.s (SW_VERSION 430064; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x67B36 f_6B076:    ; 430069: 0x6B076
+I 1=!#i_F952
+I 0=!b_FD82_10 1=!b_FD82_10
+I 1=!xp0int_exit
+I 1=![i_FDE8]
+I 1=![x_E634]
+I 1=!xp0int_exit
+I*2
+I 0=!b_FD82_10
+I 1=![r5+#d_6E822]
+I
+L xp0int_job0
+I*10
+I 0=!b_FDCA_4
+I
+I 1=!#i_FDCA
+I*4
+I 1=![i_FDCC]
+I 1=![x_E626]
+I 1=!xp0int_6B0F8
+I*3
+I 0=![x_E626]
+I*2
+I 1=!xp0int_6B0F2
+I*2
+I 1=!xp0int_6B0F8
+L xp0int_6B0F2
+I
+I 0=!b_FD82_5
+I 1=!xp0int_6B0FA
+L xp0int_6B0F8
+I
+L xp0int_6B0FA
+I 1=![x_E646]
+I 0=![x_E648]
+I 0=![x_E646]
+I 0=![i_FC21]
+I 0=![i_FC20]
+I 1=!#i_FC21
+I*5
+I 1=!xp0int_exit
+L xp0int_job1
+I*10
+I 0=!b_FDCA_4
+I
+I 1=!#i_FDCA
+I*4
+I 1=![x_E636]
+I
+I 0=![x_E634]
+I 1=![x_E646]
+I 0=![x_E648]
+I
+I 0=![x_E646]
+I 0=![i_FC21]
+I 0=![i_FC20]
+I 1=!#i_FC21
+I*2
+I 0=![SSCTB]
+I*3
+I 1=!xp0int_exit
+L xp0int_job2
+I*10
+I 0=!b_FDCA_3
+I
+I 1=!#i_FDCA
+I*9
+I 1=!xp0int_exit
+L xp0int_job3
+I 0=!b_FD80_7 1=!xp0int_6B256
+I*13
+I 1=!#i_FC30
+I 0=![i_FCEC]
+I 1=!#i_FC27
+I 0=![i_FCEA]
+I
+I 0=![PECC3]
+I
+I 0=![PECC2]
+I*4
+I 0=!b_FD80_3
+I
+I 0=!b_FDCA_6
+I
+I 1=!#i_FDCA
+I*4
+I 1=![x_E52A]
+I*2
+I 0=![x_E013]
+I 1=!xp0int_exit
+L xp0int_6B256
+I*10
+I 0=![SSCTB]
+I
+I 1=!xp0int_exit
+L xp0int_job4
+I*10
+I 0=!b_FDCA_7
+I
+I 1=!#i_FDCA
+I*4
+I 1=![T1]
+L xp0int_6B2B8
+I 1=![T1]
+I*2
+I 1=!xp0int_6B2B8
+I 1=!xp0int_6B2E8
+I 0=!b_FDE8_11
+I 0=!b_FDE8_3
+I 0=!b_FDCA_7
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FD82_10
+I*2
+I 1=!xp0int_6B2F4
+L xp0int_6B2E8
+I
+I 1=![x_E630]
+I*2
+L xp0int_6B2F4
+I 1=!xp0int_exit
+L xp0int_exit
+I*2
+S d_6E822
+W xp0int_job0, xp0int_job1, xp0int_job2, xp0int_job3
+W xp0int_job4
+E
+F 0x67DBA f_6B2FA:    ; 430069: 0x6B2FA
+I 1=!#i_F952
+I
+I 1=![r5+#d_6E82C]
+I
+L sscrint_job0
+I 1=![SSCRB]
+I 0=![r6+#i_FC1D]
+I
+I 1=!sscrint_6B352
+I 0=!b_FDCA_4
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FDE8_15
+I 0=!b_FD82_10
+I 0=!b_FD82_5 1=!sscrint_6B34A
+I*2
+I 1=![T8]
+I 0=![CC16]
+I
+I 0=!b_FD82_5
+I
+I 0=![x_E634]
+I 1=!sscrint_6B358
+L sscrint_6B34A
+I*2
+I 1=!sscrint_6B358
+L sscrint_6B352
+I 0=![SSCTB]
+I
+L sscrint_6B358
+I 1=!sscrint_exit
+L sscrint_job1
+I 1=![SSCRB]
+I 0=![r6+#i_FC1D]
+I
+I 1=!sscrint_6B388
+I 0=!b_FDCA_4
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FDE8_14
+I 0=!b_FD82_10
+I*2
+I 1=!sscrint_6B38E
+L sscrint_6B388
+I 0=![SSCTB]
+I
+L sscrint_6B38E
+I 1=!sscrint_exit
+L sscrint_job2
+I 1=![SSCRB]
+I 0=![r6+#i_FC22]
+I
+I 1=!sscrint_6B3BC
+I 0=!b_FDCA_3
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FDE8_13
+I 0=!b_FD82_10
+I*2
+I 1=!sscrint_6B3C0
+L sscrint_6B3BC
+I 0=![SSCTB]
+L sscrint_6B3C0
+I 1=!sscrint_exit
+L sscrint_job3
+I 1=!sscrint_6B402
+I 0=!b_FD80_7 1=!sscrint_6B3CC
+I 0=!b_FDE8_12
+L sscrint_6B3CC
+I*7
+I 1=![x_E636]
+I
+I 0=![x_E634]
+I 0=!b_FDCA_6
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FD82_10
+I*2
+I 1=!sscrint_exit
+L sscrint_6B402
+I
+I 0=!b_FD80_3
+I*5
+I 0=![SSCTB]
+I
+I 1=!sscrint_exit
+L sscrint_job4
+I
+I 0=![x_E62E]
+I 0=!b_FD82_7 1=!sscrint_6B44A
+I 0=!b_FDE8_11
+I 0=!b_FDCA_7
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FD82_10
+I*2
+I 1=!sscrint_6B46A
+L sscrint_6B44A
+I 0=!b_FD82_6 1=!sscrint_6B464
+I 0=!b_FD82_6
+I*9
+L sscrint_6B464
+I
+I 1=![x_E632]
+L sscrint_6B46A
+I 1=!sscrint_exit
+L sscrint_exit
+I*2
+S d_6E82C
+W sscrint_job0, sscrint_job1, sscrint_job2, sscrint_job3
+W sscrint_job4
+E
+F 0x67F30 f_6B470:    ; 430069: 0x6B470
+I 1=!#i_F952
+I
+I 1=![r5+#d_6E836]
+I
+L ssceint_job0
+I 0=!b_FDCA_4
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FDE8_7
+I 0=!b_FDE8_15
+I 0=!b_FD82_10
+I*2
+I 1=!ssceint_exit
+L ssceint_job1
+I 0=!b_FDCA_4
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FDE8_6
+I 0=!b_FDE8_14
+I 0=!b_FD82_10
+I*2
+I 1=!ssceint_exit
+L ssceint_job2
+I 0=!b_FDCA_3
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FDE8_5
+I 0=!b_FDE8_13
+I 0=!b_FD82_10
+I*2
+I 1=!ssceint_exit
+L ssceint_job3
+I 0=!b_FDE8_4
+I 1=![SSCCON]
+I*2
+I 0=![x_E7EC]
+I
+I 0=![x_E7ED]
+I 1=!ssceint_exit
+L ssceint_job4
+I 0=!b_FDCA_7
+I
+I 1=!#i_FDCA
+I*4
+I 0=!b_FDE8_3
+I 0=!b_FDE8_11
+I 0=!b_FD82_10
+I*2
+I 1=!ssceint_exit
+L ssceint_exit
+I*3
+S d_6E836
+W ssceint_job0, ssceint_job1, ssceint_job2, ssceint_job3
+W ssceint_job4
+E

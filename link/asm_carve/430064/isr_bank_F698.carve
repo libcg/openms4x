@@ -1,0 +1,387 @@
+; Structural layout for src/ms43/asm/isr_bank_F698.s (SW_VERSION 430064; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x606FE f_5FE42:    ; 430069: 0x5FE42
+I 1=!#i_F698
+I 0=![x_E5AC]
+I 0=!b_FD7C_6
+I 0=!b_FD7A_12 1=!cc13int_5FED4
+L cc13int_5FE52
+I 1=![CC13]
+I 1=!cc13int_5FE66
+I
+I 1=![x_E640]
+I 1=!cc13int_5FE7E
+I
+I 1=!cc13int_5FE7E
+L cc13int_5FE66
+I 1=![x_E640]
+I 1=![T1]
+I 1=!cc13int_5FE7E
+I
+I 1=!cc13int_5FE78
+I 1=!cc13int_5FE7E
+L cc13int_5FE78
+I 1=![x_E640]
+I
+L cc13int_5FE7E
+I 0=![x_E5A2]
+I 0=![x_E5A4]
+I 1=![i_FCFE]
+I
+L cc13int_5FE8E
+I*3
+I 1=!cc13int_5FEA0
+I 1=![x_E5D8]
+I 1=!cc13int_5FEA4
+L cc13int_5FEA0
+I 0=![x_E5D8]
+L cc13int_5FEA4
+I 1=![T0]
+I 1=![CC15]
+I 1=!cc13int_5FEC0
+I
+I 1=!cc13int_5FEB4
+I
+L cc13int_5FEB4
+I 1=![T0]
+I
+I 1=!cc13int_5FEC0
+I
+L cc13int_5FEC0
+I
+I 1=!cc13int_5FEC8
+I
+L cc13int_5FEC8
+I 0=![i_FBDF]
+I 0=![x_E59E]
+I 0=![x_E5A0]
+L cc13int_5FED4
+I 0=!b_FD7C_5
+I*2
+F 0x602AE f_63918:    ; 430069: 0x63918
+I 1=!#i_F698
+I 0=![x_E5AA]
+I 0=!b_FD7C_1 1=!cc14int_63928
+I 1=!cc14int_63A7A
+L cc14int_63928
+I*3
+I 0=!b_FD7A_7
+I 1=!cc14int_63A70
+I 0=!b_FD7A_7
+I
+I 1=![x_E5E3]
+I 1=![x_E5E4]
+I 1=![CC14]
+I 1=!cc14int_6395A
+I
+I 1=![x_E640]
+I 1=!cc14int_63972
+I
+I 1=!cc14int_63972
+L cc14int_6395A
+I 1=![x_E640]
+I 1=![T1]
+I 1=!cc14int_63972
+I
+I 1=!cc14int_6396C
+I 1=!cc14int_63972
+L cc14int_6396C
+I 1=![x_E640]
+I
+L cc14int_63972
+I 0=![MDL]
+I 1=![x_E594]
+I 0=![MDH]
+I 1=![x_E596]
+I 0=![x_E594]
+I 0=![x_E596]
+I 0=!b_FD7A_7 1=!cc14int_63998
+I 1=![i_FBDE]
+I 1=![i_FBDD]
+I 1=!cc14int_639A0
+L cc14int_63998
+I 1=![i_FBDD]
+I 1=![i_FBDE]
+L cc14int_639A0
+I 1=!cc14int_639A6
+I
+L cc14int_639A6
+I
+I 0=![x_E5DA]
+I*2
+I 0=![i_FBE9]
+I
+I 1=![MDL]
+I
+I 0=![x_E5E2]
+I 0=![x_E5E4]
+I 1=![x_E5DA]
+I
+I 1=!cc14int_63A34
+I
+I 1=!cc14int_63A34
+I 1=![x_E5E2]
+I 1=![x_E5E4]
+I
+I 1=!cc14int_639E8
+I 1=![ONES]
+L cc14int_639E8
+I 1=![MDL]
+I
+I 1=!cc14int_63A34
+I
+I 1=!cc14int_63A34
+I 1=![PECC5]
+I 1=!cc14int_63A0E
+I 1=![x_E5DA]
+I 1=![i_FBE9]
+I
+I 0=![PECC5]
+I 1=!cc14int_63A24
+L cc14int_63A0E
+I
+I 0=!b_FD7E_0
+I*2
+I 1=![i_FBE9]
+I
+I 0=![x_E5DA]
+L cc14int_63A24
+I 1=![x_E5DA]
+I 0=![x_E5D8]
+I 1=![CAPREL]
+I
+I 1=!cc14int_63A70
+L cc14int_63A34
+I*11
+I 0=!b_FD7A_5
+I 0=!b_FD7A_2
+I 0=!b_FD7E_1
+I 0=![x_E578]
+I 0=![x_E57A]
+I 0=!b_FD7C_4
+I 0=![x_E5E6]
+I 0=![x_E59C]
+I 1=!cc14int_63A70
+L cc14int_63A70
+I*3
+I 1=!cc14int_63D64
+L cc14int_63A7A
+I 0=!b_FD7A_4 1=!cc14int_63B08
+I 0=!b_FD7A_7
+I 0=!b_FD7A_12 1=!cc14int_63B02
+I 1=![CC14]
+I 1=!cc14int_63A9A
+I
+I 1=![x_E640]
+I 1=!cc14int_63AB2
+I
+I 1=!cc14int_63AB2
+L cc14int_63A9A
+I 1=![x_E640]
+I 1=![T1]
+I 1=!cc14int_63AB2
+I
+I 1=!cc14int_63AAC
+I 1=!cc14int_63AB2
+L cc14int_63AAC
+I 1=![x_E640]
+I
+L cc14int_63AB2
+I 0=![x_E594]
+I 0=![x_E596]
+I 1=![i_FCFE]
+I*4
+I 1=!cc14int_63AD4
+I 1=![x_E5D8]
+I 1=!cc14int_63AD8
+L cc14int_63AD4
+I 0=![x_E5D8]
+L cc14int_63AD8
+I 1=![T0]
+I 1=![CC15]
+I 1=!cc14int_63AEE
+I
+I 1=!cc14int_63AE8
+I
+L cc14int_63AE8
+I 1=![T0]
+I
+L cc14int_63AEE
+I
+I 1=!cc14int_63AF6
+I
+L cc14int_63AF6
+I 0=![i_FBDC]
+I 0=![x_E590]
+I 0=![x_E592]
+L cc14int_63B02
+I 0=!b_FD7A_6
+I 1=!cc14int_63D64
+L cc14int_63B08
+I 1=![i_FBEA]
+I 1=!cc14int_63B52
+I 0=!b_FD7A_7
+I 0=!b_FD7C_12
+I
+I 1=![CC14]
+I 1=!cc14int_63B2A
+I
+I 1=![x_E640]
+I 1=!cc14int_63B42
+I
+I 1=!cc14int_63B42
+L cc14int_63B2A
+I 1=![x_E640]
+I 1=![T1]
+I 1=!cc14int_63B42
+I
+I 1=!cc14int_63B3C
+I 1=!cc14int_63B42
+L cc14int_63B3C
+I 1=![x_E640]
+I
+L cc14int_63B42
+I 0=![x_E594]
+I 0=![x_E596]
+I 0=![i_FBEA]
+I 1=!cc14int_63D64
+L cc14int_63B52
+I*3
+I 0=!b_FD7A_7
+I 1=!cc14int_63D5E
+I 0=!b_FD7A_7
+I 1=![x_E5E3]
+I 1=![x_E5E4]
+I 1=![CC14]
+I 1=!cc14int_63B82
+I
+I 1=![x_E640]
+I 1=!cc14int_63B9A
+I
+I 1=!cc14int_63B9A
+L cc14int_63B82
+I 1=![x_E640]
+I 1=![T1]
+I 1=!cc14int_63B9A
+I
+I 1=!cc14int_63B94
+I 1=!cc14int_63B9A
+L cc14int_63B94
+I 1=![x_E640]
+I
+L cc14int_63B9A
+I 0=![MDL]
+I 1=![x_E594]
+I 0=![MDH]
+I 1=![x_E596]
+I 0=![x_E594]
+I 0=![x_E596]
+I 0=!b_FD7A_7 1=!cc14int_63BC0
+I 1=![i_FBDE]
+I 1=![i_FBDD]
+I 1=!cc14int_63BC8
+L cc14int_63BC0
+I 1=![i_FBDD]
+I 1=![i_FBDE]
+L cc14int_63BC8
+I 1=!cc14int_63BCE
+I
+L cc14int_63BCE
+I
+I 0=![x_E5DA]
+I*2
+I 0=![i_FBE9]
+I
+I 1=![MDL]
+I
+I 0=![x_E5E2]
+I 0=![x_E5E4]
+I 1=![x_E5DA]
+I
+I 1=!cc14int_63D22
+I
+I 1=!cc14int_63D22
+I 1=![i_FBEA]
+I
+I 1=!cc14int_63C12
+I
+I 1=!cc14int_63C26
+L cc14int_63C12
+I 1=![x_E5E2]
+I 1=![x_E5E4]
+I
+I 1=!cc14int_63C22
+I 1=![ONES]
+L cc14int_63C22
+I 1=![MDL]
+L cc14int_63C26
+I
+I 1=!cc14int_63D22
+I
+I 1=!cc14int_63D22
+I 0=!b_FD7C_12
+I 0=![i_FBEA]
+I 1=![i_FBEA]
+I
+I 1=!cc14int_63C4E
+I 1=!cc14int_63D5E
+I 0=!b_FD7A_3 1=!cc14int_63C4E
+I 1=!cc14int_63D5E
+L cc14int_63C4E
+I 0=!b_FD7C_1
+I 0=!b_FD7A_13 1=!cc14int_63C90
+I*11
+I 0=!b_FD7A_5
+I 0=!b_FD7A_2
+I 0=!b_FD7E_1
+I 0=![x_E578]
+I 0=![x_E57A]
+I 0=!b_FD7C_4
+I 0=![x_E5E6]
+I 0=![x_E59C]
+I 1=!cc14int_63D5E
+L cc14int_63C90
+I*8
+I 0=!b_FD7A_5
+I 0=!b_FD7A_3
+I 0=!b_FD7C_8
+I*7
+I 0=!b_FD7A_7 1=!cc14int_63CD0
+I 1=![i_FBDE]
+I 1=!cc14int_63CD4
+L cc14int_63CD0
+I 1=![i_FBDD]
+L cc14int_63CD4
+I
+I 1=!cc14int_63CDE
+I
+L cc14int_63CDE
+I 0=![CC24]
+I*5
+I 1=![x_E5DA]
+I 1=![CAPREL]
+I 0=![x_E5D8]
+I 1=!#T1
+I 0=![i_FCF4]
+I 1=!#CC15
+I 0=![i_FCF6]
+I 1=![i_FBE9]
+I
+I 0=![PECC5]
+I*2
+I 1=!cc14int_63D5E
+L cc14int_63D22
+I*11
+I 0=!b_FD7A_5
+I 0=!b_FD7A_2
+I 0=!b_FD7E_1
+I 0=![x_E578]
+I 0=![x_E57A]
+I 0=!b_FD7C_4
+I 0=![x_E5E6]
+I 0=![x_E59C]
+I 1=!cc14int_63D5E
+L cc14int_63D5E
+I*3
+L cc14int_63D64
+I*2

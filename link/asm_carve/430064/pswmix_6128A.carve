@@ -1,0 +1,108 @@
+; Structural layout for src/ms43/asm/pswmix_6128A.s (SW_VERSION 430064; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x5DB0E f_6128A:    ; 430069: 0x6128A
+I*3
+I 1=!pswmix_start
+I*2
+L pswmix_start
+I
+I 1=!#x_E68E
+L pswmix_scan
+I
+I 1=![PSW]
+I
+I 1=!pswmix_scan
+I 1=!#x_E690
+I 1=![r1+#x_E68E]
+I 1=![PSW]
+I 1=!#x_E692
+I 1=!#v_41CE4
+I 0=![x_E692]
+I 1=![PSW]
+I 0=![i_FDDE]
+I 1=![PSW]
+I 1=![i_FDDE]
+I 1=![PSW]
+I
+I 1=![PSW]
+I 0=![v_41CE4]
+I 1=![PSW]
+I*3
+I 0=![v_41CE6]
+I 0=![v_41CE7]
+I 0=!b_FDDE_6
+I 1=![PSW]
+I 0=!b_FDDE_12 1=!b_FDDE_0
+I 1=![PSW]
+I*2
+I 0=!b_FDDE_8 1=!pswmix_ror3
+I
+L pswmix_ror3
+I*2
+I 1=![PSW]
+I
+I 1=![PSW]
+I*2
+L pswmix_step
+I
+I 1=![PSW]
+I
+I 1=![PSW]
+I*3
+I 1=![v_41CE7]
+I 1=!pswmix_ne
+I*3
+I 1=!pswmix_step
+L pswmix_ne
+I 1=!pswmix_above
+I
+I 1=!pswmix_check
+I*3
+I 1=!pswmix_step
+L pswmix_above
+I 1=!pswmix_check
+I 1=!pswmix_exit
+L pswmix_check
+I
+I 0=![x_E693]
+I 1=![PSW]
+I 0=![x_E692]
+I 1=![PSW]
+L l_6137C
+I*3
+I 1=![v_41CE4]
+I 1=!pswmix_exit
+I
+I 1=!pswmix_exit
+I*2
+I 1=!pswmix_exit
+I
+I 1=![PSW]
+I*2
+I 1=![PSW]
+I*4
+I 1=![PSW]
+I 0=![x_E690]
+I 1=![MDH]
+I 1=![v_41CE6]
+I
+I 1=![PSW]
+I 1=!pswmix_nov
+I 1=![ONES]
+I 1=![ZEROS]
+L pswmix_nov
+I*3
+I 1=![PSW]
+I 1=![v_41CE6]
+I 1=![PSW]
+I*3
+I 1=![MDL]
+I*2
+I 1=![i_FDDE]
+I
+I 1=![MDH]
+I
+I 0=![v_41CE6]
+I*2
+L pswmix_exit
+I

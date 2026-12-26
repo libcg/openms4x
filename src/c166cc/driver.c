@@ -555,7 +555,7 @@ FileResult cc_compile_file(const char *path, const char *only) {
                     const char *volatile asym = sym_lookup(syms[j]);
                     if (!asym) continue;
                     if ((asym[0] == 'n' || asym[0] == 'f') &&
-                        (asym[1] == '_' || strncmp(asym + 1, "37_", 3) == 0 || strncmp(asym + 1, "55_", 3) == 0 || strncmp(asym + 1, "56_", 3) == 0)) {
+                        (asym[1] == '_' || strncmp(asym + 1, "37_", 3) == 0 || strncmp(asym + 1, "55_", 3) == 0 || strncmp(asym + 1, "56_", 3) == 0 || strncmp(asym + 1, "64_", 3) == 0)) {
                         int off = 0;
                         volatile int fbad = 0;
                         CC_TRY(jr2) {
@@ -683,7 +683,7 @@ static int cd_addr_of_name(Map *globals, const char *name, const char **sym, lon
         *sym = cc_strf("%s_%05X", off < 0x10000 ? "n" : "f", off);
         return 1;
     }
-    if (strncmp(name, "f37_", 4) == 0 || strncmp(name, "f55_", 4) == 0 || strncmp(name, "f56_", 4) == 0) {
+    if (strncmp(name, "f37_", 4) == 0 || strncmp(name, "f55_", 4) == 0 || strncmp(name, "f56_", 4) == 0 || strncmp(name, "f64_", 4) == 0) {
         int off = (int)strtol(name + 4, NULL, 16);
         *sym = cc_strf("%.4s%05X", name, off);
         return 1;

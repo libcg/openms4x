@@ -67,7 +67,7 @@ static int native37(const char *name) {
     int i = 0;
     if (!name) return 0;
     while (name[i] && name[i] >= 'a' && name[i] <= 'z') i++;
-    return i > 0 && (strncmp(name + i, "37_", 3) == 0 || strncmp(name + i, "55_", 3) == 0 || strncmp(name + i, "56_", 3) == 0);
+    return i > 0 && (strncmp(name + i, "37_", 3) == 0 || strncmp(name + i, "55_", 3) == 0 || strncmp(name + i, "56_", 3) == 0 || strncmp(name + i, "64_", 3) == 0);
 }
 
 void cc_phys_of_name(const char *name, int *phys, int *bit, int *has_bit) {
@@ -132,6 +132,7 @@ void cc_func_load(const char *name, int *off, int *seg, int *off16) {
     if (strncmp(p, "37_", 3) == 0) { nat = 430037; p += 3; }
     else if (strncmp(p, "55_", 3) == 0) { nat = 430055; p += 3; }
     else if (strncmp(p, "56_", 3) == 0) { nat = 430056; p += 3; }
+    else if (strncmp(p, "64_", 3) == 0) { nat = 430064; p += 3; }
     else if (*p == '_') p++;
     else cc_raise("function name must be f_<fileoffset>: %s", name);
     n = strlen(p);
@@ -340,7 +341,7 @@ static void scan_c_text(const char *text, const char *where) {
         size_t wn;
         int cut, bi, bl, init_open = 0;
         while (*q == ' ' || *q == '\t') q++;
-        if (!((strncmp(q, "430069:", 7) == 0 || strncmp(q, "430056:", 7) == 0 || strncmp(q, "430055:", 7) == 0 || strncmp(q, "430037:", 7) == 0))) {
+        if (!((strncmp(q, "430069:", 7) == 0 || strncmp(q, "430064:", 7) == 0 || strncmp(q, "430056:", 7) == 0 || strncmp(q, "430055:", 7) == 0 || strncmp(q, "430037:", 7) == 0))) {
             p += 2;
             continue;
         }
@@ -461,6 +462,7 @@ static void scan_asm_text(const char *text) {
             while (isalnum((unsigned char)line[i]) || line[i] == '_') i++;
             if (line[i] == ':') {
                 const char *c = strstr(line + i, "430069:");
+                if (!c) c = strstr(line + i, "430064:");
                 if (!c) c = strstr(line + i, "430056:");
                 if (!c) c = strstr(line + i, "430055:");
                 if (!c) c = strstr(line + i, "430037:");

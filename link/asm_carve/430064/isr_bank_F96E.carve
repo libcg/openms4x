@@ -1,0 +1,25 @@
+; Structural layout for src/ms43/asm/isr_bank_F96E.s (SW_VERSION 430064; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x68612 f_6BB46:    ; 430069: 0x6BB46
+I 1=!#i_F96E
+I 1=!cc23int_6BB6E
+I 1=![x_E638]
+I 1=![CC23]
+I 0=![CC23]
+I
+I 1=![T8]
+I
+I 1=!cc23int_6BB8E
+I*3
+I 1=!cc23int_6BB8E
+L cc23int_6BB6E
+I*2
+I 1=![CC23]
+I 0=![CC23]
+I
+I 1=![T8]
+I
+I 1=!cc23int_6BB8E
+I*3
+L cc23int_6BB8E
+I*2

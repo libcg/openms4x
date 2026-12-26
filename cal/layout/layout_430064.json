@@ -1,0 +1,98 @@
+{
+ "_comment": "MS43 flash/calibration layout (hex strings). Verified against MS430064.",
+ "sw_version": 430064,
+ "status": "verified",
+ "image_size": "0x80000",
+ "code_region": {
+  "start": "0x00000",
+  "end": "0x6FFFF",
+  "_note": "boot (0x0-0xFFFF), program, and the linker-emitted trailer 0x6FDE0-0x6FFFF (range tables, ident strings, 90 48 24 42 marker). Built from C/asm; identical in all stock images of one version."
+ },
+ "cal_region": {
+  "start": "0x70000",
+  "end": "0x7EFFF",
+  "_note": "Area reprogrammed by the firmware's flash routine (copies 0x70000..0x7EFFF in 0x80-byte chunks). Zeroed in the zero-cal build."
+ },
+ "tail_sector": {
+  "start": "0x7F000",
+  "end": "0x7FFFF",
+  "_note": "Not calibration. Stock = 0xFF except marker 42 24 48 90 at 0x7FFF0 (written after a cal flash). Persistent-data area read from 0x7F004+. Kept as built in every image; copied from a donor only with --copy-tail."
+ },
+ "tail_marker": {
+  "addr": "0x7FFF0",
+  "bytes": "42244890"
+ },
+ "cal_used_end": "0x7ED07",
+ "cal_gap": {
+  "start": "0x73000",
+  "end": "0x73FFF",
+  "_note": "Inside cal region, outside both CRC ranges; constant across stock images of a version except the CRC word at 0x73FE0."
+ },
+ "ident": {
+  "cal_version_ascii": [
+   {
+    "addr": "0x70008",
+    "len": 6
+   },
+   {
+    "addr": "0x70042",
+    "len": 6
+   }
+  ],
+  "cal_dataset_id": {
+   "addr": "0x70000",
+   "len": 8,
+   "_note": "8 ASCII bytes; informational."
+  },
+  "crc_seed": {
+   "addr": "0x7000C",
+   "len": 2,
+   "_note": "two ASCII digits of the version ('64'); the firmware reads them little-endian (0x3436) as the CRC16 seed."
+  },
+  "code_trailer_version": {
+   "addr": "0x6FFBA",
+   "len": 24,
+   "_note": "informational ident strings in the program trailer"
+  }
+ },
+ "cal_crc16": {
+  "addr": "0x73FE0",
+  "_note": "u16 LE. CRC-16 poly 0xA001 reflected (ARC step), seed = u16 LE at 0x7000C (0x3436), over ranges in the cal header: count byte at 0x73FE2, entries {u32 start, u32 end INCLUSIVE} at 0x73FE4.",
+  "seed_addr": "0x7000C",
+  "count_addr": "0x73FE2",
+  "entries_addr": "0x73FE4",
+  "expected_ranges": [
+   [
+    "0x70000",
+    "0x72FFF"
+   ],
+   [
+    "0x74000",
+    "0x7ED07"
+   ]
+  ],
+  "range_end_inclusive": true
+ },
+ "cal_monitor_sum": {
+  "addr": "0x72FFC",
+  "_note": "u32 LE. seed + sum of u16 LE words over two ranges {u32 start, u32 end EXCLUSIVE} in the code-region table at 0x6FDCE; seed u32 at 0x6FDB2 (0xA5A5A5A5). Skipped when cal byte 0x70E07 == 0xA5.",
+  "seed_addr": "0x6FDB2",
+  "ranges_addr": "0x6FDCE",
+  "range_count": 2,
+  "expected_ranges": [
+   [
+    "0x71258",
+    "0x712A8"
+   ],
+   [
+    "0x7EA84",
+    "0x7ED06"
+   ]
+  ],
+  "range_end_inclusive": false,
+  "disable_switch": {
+   "addr": "0x70E07",
+   "value": "0xA5"
+  }
+ }
+}
