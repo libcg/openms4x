@@ -31,7 +31,6 @@ union w32w { uint32 l; sint32 s; struct { uint16 lo, hi; } w; };
 
 #define BANK_A_STRIDE       0x16E                /* block A, both versions */
 
-#if SW_GEN >= 430056
 struct bank_a {
     uint16  m_40950;
     uint8 pad0[0x4];
@@ -74,50 +73,6 @@ struct bank_a {
     uint16  m_40AB8;
     uint8 pad10[0x4];
 };
-#else
-struct bank_a {
-    uint16  m_40950;
-    uint8 pad0[0x4];
-    uint16  m_40956;
-    uint8 pad1[0x2];
-    uint16  m_4095A;
-    uint16  m_4095C;
-    uint16  m_4095E;
-    uint8 pad2[0xB];
-    uint8   m_4096B;
-    uint8   m_4096C;
-    uint8 pad3[0x2];
-    uint8   m_4096F;
-    uint8   m_40970;
-    uint8 pad4[0x1];
-    uint8   m_40972;
-    uint8   m_40973;
-    uint8   m_40974;
-    uint8 pad5[0x103];
-    uint8   m_40A78;
-    uint8   m_40A79;
-    uint8 pad6[0x1];
-    uint8   m_40A7B;
-    uint8   m_40A7C;
-    uint8   m_40A7D;
-    uint8   m_40A7E;
-    uint8   m_40A7F;
-    uint8   m_40A80;
-    uint8   m_40A81;
-    uint8   m_40A82;
-    uint8   m_40A83;
-    uint8   m_40A84;
-    uint8 pad7[0xC];
-    uint8   m_40A91;
-    uint8   m_40A92;
-    uint8 pad8[0x2];
-    uint8   m_40A95;
-    uint8 pad9[0x20];
-    uint16  m_40AB6;
-    uint16  m_40AB8;
-    uint8 pad10[0x4];
-};
-#endif
 extern struct bank_a bka_40950[2];
 #define BANK_A(k)           (bka_40950[k])
 

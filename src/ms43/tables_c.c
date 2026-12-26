@@ -270,25 +270,13 @@ const uint32 tab_6E1AC[9] = {   /* 430069: 0x6E1AC */
 };
 #endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6C16A[36] = {   /* 430069: 0x6C16A */
 	GEN_tab_6C16A
 };
-#else
-const uint8 tab_6C16A[36] = {   /* 430069: 0x6C16A */
-	GEN_tab_6C16A
-};
-#endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6C198[26] = {   /* 430069: 0x6C198 */
 	GEN_tab_6C198
 };
-#else
-const uint8 tab_6C198[26] = {   /* 430069: 0x6C198 */
-	GEN_tab_6C198
-};
-#endif
 
 #if SW_GEN >= 430066
 const uint8 tab_6C206[12] = {   /* 430069: 0x6C206 */
@@ -300,15 +288,9 @@ const uint8 tab_6C206[10] = {   /* 430069: 0x6C206 */
 };
 #endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6C212[9] = {   /* 430069: 0x6C212 */
 	GEN_tab_6C212
 };
-#else
-const uint8 tab_6C212[9] = {   /* 430069: 0x6C212 */
-	GEN_tab_6C212
-};
-#endif
 
 #if SW_GEN >= 430066
 const uint8 tab_6C21B[9] = {   /* 430069: 0x6C21B */
@@ -330,37 +312,19 @@ const uint8 tab_6C2B2[184] = {   /* 430069: 0x6C2B2 */
 };
 #endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6C448[32] = {   /* 430069: 0x6C448 */
 	GEN_tab_6C448
 };
-#else
-const uint8 tab_6C448[32] = {   /* 430069: 0x6C448 */
-	GEN_tab_6C448
-};
-#endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6C48C[248] = {   /* 430069: 0x6C48C */
 	GEN_tab_6C48C
 };
-#else
-const uint8 tab_6C48C[248] = {   /* 430069: 0x6C48C */
-	GEN_tab_6C48C
-};
-#endif
 
 /* 0x6C598: three words (0x0200, 0x0800, 0x2000), then 18 far pointers into the calibration area; the switch table
    of fmon_load_cond_fsm_diag follows. */
-#if SW_GEN >= 430055
 const uint8 tab_6C598[78] = {   /* 430069: 0x6C598 */
 	GEN_tab_6C598
 };
-#else
-const uint8 tab_6C598[78] = {   /* 430069: 0x6C598 */
-	GEN_tab_6C598
-};
-#endif
 
 const uint8 tab_6C66C[12] = {   /* 430069: 0x6C66C */
 	GEN_tab_6C66C
@@ -468,45 +432,21 @@ const uint16 tab_6CAA8[6] = {   /* 430069: 0x6CAA8 */
 	GEN_tab_6CAA8
 };
 
-#if SW_GEN >= 430055
 const uint16 tab_6CAB4[1] = {   /* 430069: 0x6CAB4 */
 	GEN_tab_6CAB4
 };
-#else
-const uint16 tab_6CAB4[1] = {   /* 430069: 0x6CAB4 */
-	GEN_tab_6CAB4
-};
-#endif
 
-#if SW_GEN >= 430055
 const uint16 tab_6CAB6[11] = {   /* 430069: 0x6CAB6 */
 	GEN_tab_6CAB6
 };
-#else
-const uint16 tab_6CAB6[11] = {   /* 430069: 0x6CAB6 */
-	GEN_tab_6CAB6
-};
-#endif
 
-#if SW_GEN >= 430055
 const uint16 tab_6CACC[1] = {   /* 430069: 0x6CACC */
 	GEN_tab_6CACC
 };
-#else
-const uint16 tab_6CACC[1] = {   /* 430069: 0x6CACC */
-	GEN_tab_6CACC
-};
-#endif
 
-#if SW_GEN >= 430055
 const uint16 tab_6CACE[11] = {   /* 430069: 0x6CACE */
 	GEN_tab_6CACE
 };
-#else
-const uint16 tab_6CACE[11] = {   /* 430069: 0x6CACE */
-	GEN_tab_6CACE
-};
-#endif
 
 #if SW_GEN >= 430064
 const uint16 tab_6CAE4[136] = {   /* 430069: 0x6CAE4 */
@@ -522,25 +462,13 @@ const uint16 tab_6CAE4[120] = {   /* 430069: 0x6CAE4 */
 };
 #endif
 
-#if SW_GEN >= 430055
 const uint16 tab_6CC14[24] = {   /* 430069: 0x6CC14 */
 	GEN_tab_6CC14
 };
-#else
-const uint16 tab_6CC14[24] = {   /* 430069: 0x6CC14 */
-	GEN_tab_6CC14
-};
-#endif
 
-#if SW_GEN >= 430055
 const uint16 tab_6CC60[66] = {   /* 430069: 0x6CC60 */
 	GEN_tab_6CC60
 };
-#else
-const uint16 tab_6CC60[66] = {   /* 430069: 0x6CC60 */
-	GEN_tab_6CC60
-};
-#endif
 
 #if SW_GEN >= 430064
 const uint16 tab_6CCF4[198] = {   /* 430069: 0x6CCF4 */
@@ -566,29 +494,17 @@ const uint8 tab_6CEB0[42] = {   /* 430069: 0x6CEB0 */
 };
 #endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6CEEC[376] = {   /* 430069: 0x6CEEC */
 	GEN_tab_6CEEC
 };
-#else
-const uint8 tab_6CEEC[376] = {   /* 430069: 0x6CEEC */
-	GEN_tab_6CEEC
-};
-#endif
 
 const uint8 tab_6D064[6] = {   /* 430069: 0x6D064 */
 	GEN_tab_6D064
 };
 
-#if SW_GEN >= 430055
 const uint8 tab_6D08E[20] = {   /* 430069: 0x6D08E */
 	GEN_tab_6D08E
 };
-#else
-const uint8 tab_6D08E[20] = {   /* 430069: 0x6D08E */
-	GEN_tab_6D08E
-};
-#endif
 
 #if SW_GEN >= 430066
 const uint16 tab_6D0A2[65] = {   /* 430069: 0x6D0A2 */
@@ -769,15 +685,9 @@ const struct {
 };
 #endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6D3FE[749] = {   /* 430069: 0x6D3FE */
 	GEN_tab_6D3FE
 };
-#else
-const uint8 tab_6D3FE[749] = {   /* 430069: 0x6D3FE */
-	GEN_tab_6D3FE
-};
-#endif
 
 const uint8 tab_6D6EB[9] = {   /* 430069: 0x6D6EB */
 	GEN_tab_6D6EB
@@ -1093,7 +1003,6 @@ const uint32 tab_6E1D0[15] = {   /* 430069: 0x6E1D0 */
 	GEN_tab_6E1D0_70
 };
 #else
-#if SW_GEN >= 430055
 const struct {
 	uint8 b_0[26];
 	uint32 u_1;
@@ -1103,17 +1012,6 @@ const struct {
 	GEN_tab_6DE7A_u_1,
 	{ GEN_tab_6DE7A_b_2 },
 };
-#else
-const struct {
-	uint8 b_0[26];
-	uint32 u_1;
-	uint8 b_2[102];
-} tab_6DE7A = {   /* 430069: 0x6DE7A */
-	{ GEN_tab_6DE7A_b_0 },
-	GEN_tab_6DE7A_u_1,
-	{ GEN_tab_6DE7A_b_2 },
-};
-#endif
 
 const struct tab_ccp tab_6E0FE[7] = {   /* 430069: 0x6E0FE */
 	GEN_tab_6E0FE
@@ -1274,15 +1172,9 @@ const uint16 tab_6E4FE[1] = {   /* 430069: 0x6E4FE */
 	GEN_tab_6E4FE
 };
 
-#if SW_GEN >= 430055
 const uint16 tab_6E500[43] = {   /* 430069: 0x6E500 */
 	GEN_tab_6E500
 };
-#else
-const uint16 tab_6E500[43] = {   /* 430069: 0x6E500 */
-	GEN_tab_6E500
-};
-#endif
 
 #if SW_GEN >= 430055
 const struct tab_fn_u16 tab_6E556 = {   /* 430069: 0x6E556 */
@@ -1294,15 +1186,9 @@ const struct tab_fn_u16 tab_6E556 = {   /* 430069: 0x6E556 */
 };
 #endif
 
-#if SW_GEN >= 430055
 const uint16 tab_6E55C[9] = {   /* 430069: 0x6E55C */
 	GEN_tab_6E55C
 };
-#else
-const uint16 tab_6E55C[9] = {   /* 430069: 0x6E55C */
-	GEN_tab_6E55C
-};
-#endif
 
 #if SW_GEN >= 430069
 const struct {
@@ -1370,39 +1256,21 @@ const uint16 tab_6E58E[4] = {   /* 430069: 0x6E58E */
 	GEN_tab_6E58E
 };
 
-#if SW_GEN >= 430055
 const uint8 tab_6E596[10] = {   /* 430069: 0x6E596 */
 	GEN_tab_6E596
 };
-#else
-const uint8 tab_6E596[10] = {   /* 430069: 0x6E596 */
-	GEN_tab_6E596
-};
-#endif
 
-#if SW_GEN >= 430055
 const uint8 tab_6E5A0[48] = {   /* 430069: 0x6E5A0 */
 	GEN_tab_6E5A0
 };
-#else
-const uint8 tab_6E5A0[48] = {   /* 430069: 0x6E5A0 */
-	GEN_tab_6E5A0
-};
-#endif
 
 const uint8 tab_6E5D0[12] = {   /* 430069: 0x6E5D0 */
 	GEN_tab_6E5D0
 };
 
-#if SW_GEN >= 430055
 const uint16 tab_6E5DC[68] = {   /* 430069: 0x6E5DC */
 	GEN_tab_6E5DC
 };
-#else
-const uint16 tab_6E5DC[68] = {   /* 430069: 0x6E5DC */
-	GEN_tab_6E5DC
-};
-#endif
 
 const uint8 tab_6E664[5] = {   /* 430069: 0x6E664 */
 	GEN_tab_6E664
