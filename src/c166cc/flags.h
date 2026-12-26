@@ -65,7 +65,6 @@ typedef struct Flags {
     int WFALL;
     int RETJ;
     int IRNP;
-    int ANDB;
     int ASGEXPR;
     int CALLSAVE;
     int NEGWANT;
@@ -362,7 +361,6 @@ typedef struct Flags {
     int RELAXNEAR;
     int LSTDIRECT;
     int FARELEM;
-    int CACHEPREFB;
     int LWIDKEEP;
     int BYTEWID;
     int ASGZ;
@@ -621,7 +619,6 @@ typedef struct Flags {
     int ADDIND;  /* indirect word += indexed array member through pointer: rhs address first, add r, [r] */
     int LTRARG;  /* (uint16)long_reg_var in a word call-argument expression keeps the argument register as target */
     int PSTOREMEM;/* *p = x (p near pointer in memory, x byte in memory): mov r, [p]; movb [r], [x] */
-    int V37_LOOSE;
     int SW_VERSION;
     int CHAINBK;
     int BYTE8SR;

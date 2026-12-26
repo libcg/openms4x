@@ -80,7 +80,6 @@ void flags_load(void) {
     F.WFALL = env_on("WFALL", 1);
     F.RETJ = env_on("RETJ", 1);
     F.IRNP = env_on("IRNP", 0);
-    F.ANDB = env_on("ANDB", 1);
     F.ASGEXPR = env_on("ASGEXPR", 1);
     F.CALLSAVE = env_on("CALLSAVE", 1);
     F.NEGWANT = env_on("NEGWANT", 1);
@@ -390,7 +389,6 @@ void flags_load(void) {
     F.RELAXNEAR = env_on("C166CC_RELAXNEAR", 1);
     F.LSTDIRECT = env_on("C166CC_LSTDIRECT", 1);
     F.FARELEM = env_on("C166CC_FARELEM", 1);
-    F.CACHEPREFB = env_on("C166CC_CACHEPREFB", 1);
     F.LWIDKEEP = env_on("C166CC_LWIDKEEP", 1);
     F.BYTEWID = env_on("C166CC_BYTEWID", 1);
     F.ASGZ = env_on("C166CC_ASGZ", 1);
@@ -650,7 +648,6 @@ void flags_load(void) {
     F.ADDIND = env_on("C166CC_ADDIND", 1);
     F.LTRARG = env_on("C166CC_LTRARG", 1);
     F.PSTOREMEM = env_on("C166CC_PSTOREMEM", 1);
-    F.V37_LOOSE = env_on("V37_LOOSE", 0);
     {
         const char *v = getenv("SW_VERSION");
         if (!v) F.SW_VERSION = 430069;
