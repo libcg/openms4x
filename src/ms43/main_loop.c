@@ -71,7 +71,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                 b_FD84_4 = 1;
                 ENQ_HI(9);
 #if SW_GEN >= 430055
-                if (v_40171 == 0) {
+                if (predrive_delay_timer == 0) {
                     if (err_code_mu_mu != 4) {
                         x_E7DD = vb_adc_raw;
                         x_E7DE = igk_adc_raw;
@@ -80,9 +80,9 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     ENQ_MID(0x26);
                     ENQ_HI(0x25);
                 } else {
-                    v_40171--;
-                    if ((uint8)b_FDDA_6 != 1 || v_40171 == 0)
-                        v_40171 = 0;
+                    predrive_delay_timer--;
+                    if ((uint8)b_FDDA_6 != 1 || predrive_delay_timer == 0)
+                        predrive_delay_timer = 0;
                 }
 #else
                 ENQ_HI(0x24);

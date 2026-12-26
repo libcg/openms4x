@@ -72,7 +72,7 @@ void tps_ad_cond(void) /* 430069: 0x19896; name inferred */
                 fmon_fault_type = 0;
                 goto set7;
             }
-            FLT_CLR(v_410E0, FLT_114);
+            FLT_CLR(fault_bits_1, FLT_114);
         }
     set7:
         tps_ad_state = 7;
@@ -148,7 +148,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         lv_iscl = 0;
     else
 #endif
-    if (flag_clutch_pressed && v_4047F <= c_vs_low_n && eng_rpm_accel <= c_n_grd_low_n && pvs_av <= c_pvs_av_low_n && (sint16)idle_rpm_err >= c_n_dif_low_n && F1AF9A_REP) {
+    if (flag_clutch_pressed && vehicle_speed_u8 <= c_vs_low_n && eng_rpm_accel <= c_n_grd_low_n && pvs_av <= c_pvs_av_low_n && (sint16)idle_rpm_err >= c_n_dif_low_n && F1AF9A_REP) {
         tps_sp_pvs_add_low_n = mulfrac_u16(tab_dmap_wb_u16(DTAB_4450, idle_rpm_err + 0x8000, (uint8)(eng_rpm_accel + 0x80)),
                              tab_dcurve_b_u8(DTAB_4448, toil) << 8);
         x_E192 = tps_sp_pvs_add_low_n / c_t_dec_low_n;
@@ -173,11 +173,11 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
 #if SW_GEN >= 430055
         if (x_E19A <= 0) {
             if (!lv_iscl && opst_idle) {
-                if (v_4047F >= c_vs_iga_is_cor)
+                if (vehicle_speed_u8 >= c_vs_iga_is_cor)
                     x_E3A0 = c_t_iga_min_ris;
                 else
                     x_E3A0 = c_t_min_ris;
-                v_40902 = n_engine;
+                isa_enable_min_rpm = n_engine;
             }
             if (F1AF9A_REP)
                 lv_iscl = 1;
@@ -187,11 +187,11 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
             x_E19A = x_E19A - 1;
         else {
             if (lv_iscl && opst_idle) {
-                if (v_4047F >= c_vs_iga_is_cor)
+                if (vehicle_speed_u8 >= c_vs_iga_is_cor)
                     x_E3A0 = c_t_iga_min_ris;
                 else
                     x_E3A0 = c_t_min_ris;
-                v_40902 = n_engine;
+                isa_enable_min_rpm = n_engine;
             }
             lv_iscl = 0;
         }

@@ -278,7 +278,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         b_FD0A_3 = 0;
     }
 
-    w8 = muldiv_u16_sat(v_406AA, tab_curve_near_u16(T_403E, div_frac_u8_sat(sub_u16_sat((uint16)tab_dmap_bw_u8(T_4032, n_32, tps_sum_av) + x_E2F6, 0x0100), x_E2F6)), n_engine);
+    w8 = muldiv_u16_sat(v_406AA, tab_curve_near_u16(T_403E, div_frac_u8_sat(sub_u16_sat((uint16)tab_dmap_bw_u8(T_4032, n_32, tps_sum_av) + fac_pq_isa, 0x0100), fac_pq_isa)), n_engine);
     if (!flt_tps_ch1_latch || !flt_tps_ch2_latch) {
         tab_axis_x_u8(ldpm_n_32_6, n_32);
         tab_axis_y_u16(ldp_tps_av__maf_1_diag, tps_av_prj);
@@ -312,7 +312,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     }
     tqi_tps_av_mmv = x_E07C >> 6;
 
-    w8 = muldiv_u16_sat(v_406AA, tab_curve_near_u16(T_403E, div_frac_u8_sat(sub_u16_sat((uint16)tab_dmap_bw_u8(T_4032, n_32, tps_sum_sp) + x_E2F6, 0x0100), x_E2F6)), n_engine);
+    w8 = muldiv_u16_sat(v_406AA, tab_curve_near_u16(T_403E, div_frac_u8_sat(sub_u16_sat((uint16)tab_dmap_bw_u8(T_4032, n_32, tps_sum_sp) + fac_pq_isa, 0x0100), fac_pq_isa)), n_engine);
     if (!flt_tps_ch1_latch || !flt_tps_ch2_latch) {
         tab_axis_x_u8(ldpm_n_32_6, n_32);
         tab_axis_y_u16(ldp_tps_av__maf_1_diag, tps_sp_pvs);
@@ -323,7 +323,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     }
     tab_axis_y_u8(ldp_maf__tqi_maf, (mul_u16_shr13_sat(add_u16_sat(w9, w8), fac_tqi_cor) >> 8));
     tqi_tps_sp = tab_map_u16(ip_tqi_maf__n__maf);
-    tab_axis_y_u8(ldp_maf__tqi_maf, x_E33B);
+    tab_axis_y_u8(ldp_maf__tqi_maf, maf_high_byte);
     tqi_tps_maf = tab_map_u16(ip_tqi_maf__n__maf);
     tqi_tps_maf_cor = div_u32_u16_sat((uint32)tqi_tps_maf << 6, mulfrac_u16(amb_press_norm, v_4042E));
 
@@ -378,10 +378,10 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
         flt_tps_plaus) {
         if ((fac_iga_tqr >> 6) > tqd_fac) lv_tqr_iga_act = 1;
 #if SW_GEN >= 430055
-        if (tq_limit_mode == 5) w8 = tab_dmap_bb_u8(T_414E, n_32, x_E33B);
-        else w8 = tab_dmap_bb_u8(T_409E, n_32, x_E33B);
+        if (tq_limit_mode == 5) w8 = tab_dmap_bb_u8(T_414E, n_32, maf_high_byte);
+        else w8 = tab_dmap_bb_u8(T_409E, n_32, maf_high_byte);
 #else
-        w8 = tab_dmap_bb_u8(T_414E, n_32, x_E33B);
+        w8 = tab_dmap_bb_u8(T_414E, n_32, maf_high_byte);
 #endif
         if (b_FD08_13) {
             iga_asr = sub_u8_sat(iga_optm, tab_dcurve_w_u8(T_40AA, fac_tqd_etcu));

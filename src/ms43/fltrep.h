@@ -8,7 +8,7 @@
  * FLT_REPORT(n, def, flag)
  *   When fault reporting is enabled (b_FD78_6): debounce fault n with its definition def (fmon_report), copy the
  *   result b_FDA0_6 into flag, and once the record's test is complete (FMON_ST_TESTED) clear fault n in the
- *   first fault-word array (v_410E0).  When reporting is disabled, fmon_fault_type = 0.
+ *   first fault-word array (fault_bits_1).  When reporting is disabled, fmon_fault_type = 0.
  * FLT_REPORT4(n, def, k1, k2, flag): the same with the counting debounce fmon_report_tstinit (increment k1, limit k2).
  *
  * The callers declare fmon_report / fmon_report_tstinit themselves (the pointer types differ between modules).  Not a
@@ -57,7 +57,7 @@ extern struct fmon v_411DA[];
         fmon_report(FMON_REC(n), c); \
         b = b_FDA0_6; \
         if (FMON(n).st & FMON_ST_TESTED) \
-            FLT_CLR(v_410E0, n); \
+            FLT_CLR(fault_bits_1, n); \
     } else \
         fmon_fault_type = 0;
 
@@ -66,7 +66,7 @@ extern struct fmon v_411DA[];
     fmon_report_notype(FMON_REC(n), c, k1, k2); \
     b = b_FDA0_6; \
     if (FMON(n).st & FMON_ST_TESTED) \
-        FLT_CLR(v_410E0, n);
+        FLT_CLR(fault_bits_1, n);
 
 /* FLT_REPORT4C: as FLT_REPORT4 but with the fmon_report_notype debounce (conditional, unlike FLT_CHECK) */
 #define FLT_REPORT4C(n, c, k1, k2, b) \
@@ -74,7 +74,7 @@ extern struct fmon v_411DA[];
         fmon_report_notype(FMON_REC(n), c, k1, k2); \
         b = b_FDA0_6; \
         if (FMON(n).st & FMON_ST_TESTED) \
-            FLT_CLR(v_410E0, n); \
+            FLT_CLR(fault_bits_1, n); \
     } else \
         fmon_fault_type = 0;
 
@@ -83,7 +83,7 @@ extern struct fmon v_411DA[];
         fmon_report_tstinit(FMON_REC(n), c, k1, k2); \
         b = b_FDA0_6; \
         if (FMON(n).st & FMON_ST_TESTED) \
-            FLT_CLR(v_410E0, n); \
+            FLT_CLR(fault_bits_1, n); \
     } else \
         fmon_fault_type = 0;
 

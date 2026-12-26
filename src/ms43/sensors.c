@@ -171,7 +171,7 @@ void engine_speed_calc(void) /* 430069: 0x127DA; name inferred */
         n_engine = div_u32_u16_sat(0x00393870, x_E578);
         cyl_period_ticks[cyl_idx_cur] = x_E578;
     }
-    x_E0E6 = n_engine;
+    rpm_from_period = n_engine;
     if (n_engine > 0x1FE0) {
         n_32 = 0xFF;
         v_40080 = 0xFF;
@@ -201,18 +201,18 @@ void engine_speed_calc(void) /* 430069: 0x127DA; name inferred */
     v_40081 = n_32;
 }
 
-/* sens_period_to_rpm_calc (037 0x12868): x_E0E6 = 0x393870 / the 32-bit period x_E57E:x_E57C, normalised like engine_speed_calc
-   when the high word is set. x_E57E is volatile: the capture ISR writes it, and stock reloads it. */
+/* sens_period_to_rpm_calc (037 0x12868): rpm_from_period = 0x393870 / the 32-bit period rpm_period_hi:rpm_period_lo, normalised like engine_speed_calc
+   when the high word is set. rpm_period_hi is volatile: the capture ISR writes it, and stock reloads it. */
 extern uint16 x_E57C;
 extern volatile uint16 x_E57E;
 void sens_period_to_rpm_calc(void) /* 430069: 0x129F6 */
 {
     uint16 i;
-    if (x_E57E) {
-        i = 16 - _prior(x_E57E);
-        x_E0E6 = div_u32_u16_sat(shr_u32(0x00393870, i), shr_u32_u16_sat(x_E57C, x_E57E, i));
+    if (rpm_period_hi) {
+        i = 16 - _prior(rpm_period_hi);
+        rpm_from_period = div_u32_u16_sat(shr_u32(0x00393870, i), shr_u32_u16_sat(rpm_period_lo, rpm_period_hi, i));
     } else
-        x_E0E6 = div_u32_u16_sat(0x00393870, x_E57C);
+        rpm_from_period = div_u32_u16_sat(0x00393870, rpm_period_lo);
 }
 
 /* sens_teg_diag_step (037 0x164FC, carved there as d_164FC + f37_1651A): range and step diagnosis of the teg inputs ahead of
@@ -265,7 +265,7 @@ extern const uint8 c37_6D816[];
         fmon_fault_type = 0; \
         return; \
     } \
-    FLT_CLR(v_410E0, n);
+    FLT_CLR(fault_bits_1, n);
 /* Run exhaust-gas temperature sensor diagnostics and fault reporting. */
 void sens_teg_diag_step(void) /* 430069: 0x16DC2 */
 {
@@ -660,7 +660,7 @@ void maf_diag(void) /* 430069: 0x3B518 */
             fmon_fault_type = 0;
             return;
         }
-        FLT_CLR(v_410E0, FLT_000);
+        FLT_CLR(fault_bits_1, FLT_000);
     }
 }
 
@@ -904,7 +904,7 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
         fmon_report_tstinit(FMON_REC(FLT_008), c_6D13E, c_abc_inc_tco, c_abc_max_tco);
         b_FDB2_8 = fmon_fault_active;
         if (FMON(FLT_008).st & FMON_ST_TESTED)
-            FLT_CLR(v_410E0, FLT_008);
+            FLT_CLR(fault_bits_1, FLT_008);
     } else
         fmon_fault_type = 0;
 #if SW_GEN >= 430066   /* 430037 has no b_FD4A_10 range check */
@@ -1055,7 +1055,7 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
                                     fmon_report(FMON_REC(FLT_147), c_6DD30);
                                     b_FDC4_3 = b_FDA0_6;
                                     if (FMON(FLT_147).st & FMON_ST_TESTED)
-                                        FLT_CLR(v_410E0, FLT_147);
+                                        FLT_CLR(fault_bits_1, FLT_147);
                                     goto tco_c0_done;
                                 }
                                 goto tco_c0_else;
@@ -1156,7 +1156,7 @@ void toil_diag(void) /* 430069: 0x43180 */
         fmon_report_tstinit(FMON_REC(FLT_005), c_6D0FC, c_abc_inc_toil, c_abc_max_toil);
         b_FDB2_5 = fmon_fault_active;
         if (FMON(FLT_005).st & FMON_ST_TESTED)
-            FLT_CLR(v_410E0, FLT_005);
+            FLT_CLR(fault_bits_1, FLT_005);
     } else
         fmon_fault_type = 0;
     if (b_FDB2_5) {
@@ -1194,7 +1194,7 @@ void tco_raw_diag(void) /* 430069: 0x432DA */
         fmon_report_tstinit(FMON_REC(FLT_006), c_6D112, c_abc_inc_tco_ex, c_abc_max_tco_ex);
         b_FDB2_6 = fmon_fault_active;
         if (FMON(FLT_006).st & FMON_ST_TESTED)
-            FLT_CLR(v_410E0, FLT_006);
+            FLT_CLR(fault_bits_1, FLT_006);
     } else
         fmon_fault_type = 0;
 #if SW_GEN >= 430066
@@ -1782,7 +1782,7 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
    c_v_amp_min_diag..c_v_amp_max_diag window b_FD08_10 is set; otherwise v_404D2 follows amp_ref_calc unless the
    step exceeds c_amp_hys. FLT_133 reports the window (error type 1 high, 2 low). amb_press (high word of
    vl_404C6) is filtered every 10 calls from the sum vl_404CC of the v_404D4 values (v_404D2 corrected by a
-   near curve over v_4047F), and amb_press_norm is its ratio to c_amp_ref, limited to c_fac_amp_min..c_fac_amp_max.
+   near curve over vehicle_speed_u8), and amb_press_norm is its ratio to c_amp_ref, limited to c_fac_amp_min..c_fac_amp_max.
    No 430037 twin: its only caller, the task at 0x58740, calls it after sens_teg_diag_step; in the 430037 task (0x2DA3C)
    that slot calls f37_10000, which also sits right before amb_press_read in the 430037 link order and does the
    same job, but is other code: no immo_codeword_diag self test (amp_ref_calc and the immo_codeword_diag..v_4001F state are 430069
@@ -1838,7 +1838,7 @@ void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 		v_40019 = amb_press_adc >> 2;
 		FLT_REPORT4(FLT_133, c_6DBFC, c_abc_inc_amp, c_abc_max_amp, lv_err_amp)
 	}
-	v_404D4 = add_u16_s16_sat(v_404D2, tab_curve_near_u16(c_6C016, v_4047F) - 0x8000);
+	v_404D4 = add_u16_s16_sat(v_404D2, tab_curve_near_u16(c_6C016, vehicle_speed_u8) - 0x8000);
 	if (v_4001F) {
 		v_4001F--;
 		vl_404CC += v_404D4;
@@ -1902,7 +1902,7 @@ void f37_10000(void)
 		v37_4001A = 0;
 		amb_press_norm = 0x8000;
 	} else {
-		tab_axis_x_u8(0x001D0205, v_4047F);
+		tab_axis_x_u8(0x001D0205, vehicle_speed_u8);
 		vl37_4046E += (v37_40476 = add_u16_s16_sat(v_404D2, tab_curve_u16(0x001E12CC) - 0x8000));
 		if (++v37_4001A >= 10) {
 			vl_404C6 = lerp_u16_q16(vl_404C6, div_u32_u16_sat(vl37_4046E, 10), (uint16)c37_70A1B << 8);

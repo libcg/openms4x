@@ -444,10 +444,10 @@ end_msg0:
     if (b_FD20_13) {
         if (i_FB55 != i_FB56) {
             i_FB56 = i_FB55;
-            x_E1B8 = c_t_max_ctr_amt_diag;
+            amt_diag_counter_timer = c_t_max_ctr_amt_diag;
         }
-        if (x_E1B8 != 0) {
-            x_E1B8--;
+        if (amt_diag_counter_timer != 0) {
+            amt_diag_counter_timer--;
             if (i_FB64 >= c_abc_inc_tqi_amt_1)
                 i_FB64 = i_FB64 - c_abc_inc_tqi_amt_1;
             else
@@ -691,13 +691,13 @@ end_msg0:
                 i_FDAE = x_E1A4;
                 lv_plaus_asr_ctl = scratch_bit1;
                 if (b_FD24_0 = scratch_bit2) {
-                    if (v_40111 == 0) {
+                    if (wheel_error_timer == 0) {
                         lv_err_wheel = 1;
                         wheel = 0;
                     } else
-                        v_40111--;
+                        wheel_error_timer--;
                 } else {
-                    v_40111 = c_t_err_wheel;
+                    wheel_error_timer = c_t_err_wheel;
                     lv_err_wheel = 0;
                     wheel = (((uint16)x_E1A5 << 5) + (x_E1A4 >> 3)) << 3;
                 }
@@ -715,11 +715,11 @@ end_msg0:
             } else
                 v_4010B = 0;
             if (b_FD24_0 && !flt_can_rx_slot3) {
-                if (v_40111 == 0) {
+                if (wheel_error_timer == 0) {
                     lv_err_wheel = 1;
                     wheel = 0;
                 } else
-                    v_40111--;
+                    wheel_error_timer--;
             }
         } else {
             x_EF42 = 0x602A;
@@ -866,13 +866,13 @@ end_msg4:
                 i_FDAE = x_E1A4;
                 lv_plaus_asr_ctl = scratch_bit1;
                 if (b_FD24_0 = scratch_bit2) {
-                    if (v_40111 == 0) {
+                    if (wheel_error_timer == 0) {
                         lv_err_wheel = 1;
                         wheel = 0;
                     } else
-                        v_40111--;
+                        wheel_error_timer--;
                 } else {
-                    v_40111 = c_t_err_wheel;
+                    wheel_error_timer = c_t_err_wheel;
                     lv_err_wheel = 0;
                     wheel = (((uint16)x_E1A5 << 5) + (x_E1A4 >> 3)) << 3;
                 }
@@ -890,11 +890,11 @@ end_msg4:
             } else
                 v_4010B = 0;
             if (b_FD24_0 && !flt_can_rx_slot3) {
-                if (v_40111 == 0) {
+                if (wheel_error_timer == 0) {
                     lv_err_wheel = 1;
                     wheel = 0;
                 } else
-                    v_40111--;
+                    wheel_error_timer--;
             }
         } else {
             x_EF42 = 0x602A;

@@ -22,6 +22,6 @@ void init_obd_xe605_default(void) /* 430069: 0x15184 */ { obd_tx_d0 = c_obd_diag
 
 #if SW_GEN >= 430055
 /* no counterpart in 430037: no counterpart object in the 037 layout (NoCounterpart). */
-void isa_shutdown_init(void) /* 430069: 0x31C42 */ { v_401F0 = c_t_isapwm_off; v_401F1 = 0x3; }
-void init_xe1ae_can_defaults(void) /* 430069: 0x5613A */ { can_rx_egs_status = 0; can_rx_asc_mode = 0; t_state_amt_1_diag = 0; t_state_amt_2_diag = 0; t_state_amt_3_diag = 0; state_amt_old = 0; t_tqi_amt_diag = 0; lv_eng_stop = 0; x_E1BA = c_t_iga_amt; x_E1B8 = c_t_max_ctr_amt_diag; b_FD20_11 = 0; i_FB64 = 0; i_FB65 = 0; i_FB66 = 0; }
+void isa_shutdown_init(void) /* 430069: 0x31C42 */ { isa_shutdown_timer = c_t_isapwm_off; isa_shutdown_state = 0x3; }
+void init_xe1ae_can_defaults(void) /* 430069: 0x5613A */ { can_rx_egs_status = 0; can_rx_asc_mode = 0; t_state_amt_1_diag = 0; t_state_amt_2_diag = 0; t_state_amt_3_diag = 0; state_amt_old = 0; t_tqi_amt_diag = 0; lv_eng_stop = 0; x_E1BA = c_t_iga_amt; amt_diag_counter_timer = c_t_max_ctr_amt_diag; b_FD20_11 = 0; i_FB64 = 0; i_FB65 = 0; i_FB66 = 0; }
 #endif

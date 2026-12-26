@@ -13,7 +13,7 @@ extern sint16 isa_tco_cor(uint16 a, uint16 b, uint16 c, uint8 d);
 void isa_ad_limit(void) /* 430069: 0x32056; name inferred */
 {
     isapwm_mmv_diagcps = 0;
-    v_40856 = add_s16_sat(v_40856, add_s16_sat(isapwm_p_is, isapwm_d_is));
+    isapwm_i_is = add_s16_sat(isapwm_i_is, add_s16_sat(isapwm_p_is, isapwm_d_is));
     isapwm_p_is = 0;
     isapwm_d_is = 0;
     if (b_FD36_1) {

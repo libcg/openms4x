@@ -189,7 +189,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                         w = c_gr_max_slow_pu_at;
                     else
                         w = c_gr_max_slow_pu_mt;
-                    if (n_32 > c_n_min_slow_pu && v_4047F > c_vs_min_slow_pu && tco > c_tco_min_slow_pu && w > n_vs_cru) {
+                    if (n_32 > c_n_min_slow_pu && vehicle_speed_u8 > c_vs_min_slow_pu && tco > c_tco_min_slow_pu && w > n_vs_cru) {
                         ign_ramp_init_flag = 1;
                         tab_axis_x_u8_idx(ldpm_n_32_45, n_32);
                         x_E3DC = tab_curve_u8_idx(id_t_slow_pu_iga__n);
@@ -568,7 +568,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             maf_kgh_diag = c_maf_kgh_diag_ini;
             b_FD48_3 = 1;
             ch_2_time_calc();
-            if (v_4047F <= c_vs_max_ch_2) {
+            if (vehicle_speed_u8 <= c_vs_max_ch_2) {
                 tab_axis_x_u8(tbl_ldpm_tco_st_2, tco_st);
                 tab_axis_y_u16(ldpm_km_ctr_1, km_ctr);
                 if ((x_E40C = tab_map_u16(ip_t_ch_2_n_sp__tco_st__km_ctr)) != 0) {
@@ -579,7 +579,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                     else
                         v_4090E = tab_map_u16(ip_n_sp_add_ch_2__tco_st__km_ctr);
                     b_FD38_9 = 1;
-                    if (v_4047F > c_vs_max_ch_2_intr) {
+                    if (vehicle_speed_u8 > c_vs_max_ch_2_intr) {
                         b_FD38_4 = 1;
                         v_4090E = mulfrac_u16(v_4090E, (uint16)c_fac_ch_2_n_sp_red << 8);
                     } else
@@ -864,10 +864,10 @@ void disa_flap_ctrl_update(void) /* 430069: 0x2FED6; name inferred */
 	}
 }
 
-/* opstate_full_load_and_ac_step (037 f37_3EFC8): per-call checks of thr against the curves id_pvs_fl_ivvt__n/2 (b_FD38_14, b_FD42_13
-   with ac_delay on its rising edge, lv_rly_acc_trig_vl at c_pvs_fl_accin), the five-state machine v_4117E (0 wait for
+/* opstate_full_load_and_ac_step (037 f37_3EFC8): per-call checks of thr against the curves id_pvs_fl_ivvt__n/2 (pvs_above_ivvt_full_load_threshold, pvs_at_full_load_threshold
+   with ac_delay on its rising edge, lv_rly_acc_trig_vl at c_pvs_fl_accin), the five-state machine full_load_state (0 wait for
    !b_FD34_10, 1 armed, 2 release lv_fl / gear-dependent limit t_max_fl, 3 holding, 4 done) and the difference
-   pvs_grd of pvs and v_40FFC with its limit flags (b_FD42_14/15, b_FD44_0/10, lv_lam_slow, b_FD2A_12).  Twin by its
+   pvs_grd of pvs and pvs_history_3 with its limit flags (b_FD42_14/15, b_FD44_0/10, lv_lam_slow, b_FD2A_12).  Twin by its
    caller sched_task_slow_diag's C (both versions) and link order; the only real difference is the v_40189 gate, 430069 only. */
 extern uint8 v_40418;
 extern uint16 t_max_fl; /* 430069: 0xE426 */
@@ -900,15 +900,15 @@ void opstate_full_load_and_ac_step(void) /* 430069: 0x3D3AA; name inferred */
 	if (!lv_ct) {
 		tab_axis_y_u16_idx(ldpm_n_11, n_engine);
 		if (tab_curve_u8_idx(id_pvs_fl_ivvt__n) < thr)
-			b_FD38_14 = 1;
+			pvs_above_ivvt_full_load_threshold = 1;
 		else
-			b_FD38_14 = 0;
+			pvs_above_ivvt_full_load_threshold = 0;
 		if (tab_curve_u8_idx(id_pvs_fl__n) <= thr) {
-			if (!b_FD42_13)
+			if (!pvs_at_full_load_threshold)
 				ac_delay();
-			b_FD42_13 = 1;
+			pvs_at_full_load_threshold = 1;
 		} else
-			b_FD42_13 = 0;
+			pvs_at_full_load_threshold = 0;
 		if (thr >= c_pvs_fl_accin) {
 			if (!lv_rly_acc_trig_vl) {
 				ac_delay();
@@ -916,41 +916,41 @@ void opstate_full_load_and_ac_step(void) /* 430069: 0x3D3AA; name inferred */
 			}
 		} else
 			lv_rly_acc_trig_vl = 0;
-		switch (v_4117E) {
+		switch (full_load_state) {
 		case 0:
 			if (!b_FD34_10)
-				v_4117E = 1;
+				full_load_state = 1;
 			break;
 		case 1:
-			if (b_FD42_13 && n_32 >= c_n_min_fl && (lam_mv_dif_cp >= c_lam_mv_dif_cp_fl || n_32 >= c_n_max_cp_fl)) {
+			if (pvs_at_full_load_threshold && n_32 >= c_n_min_fl && (lam_mv_dif_cp >= c_lam_mv_dif_cp_fl || n_32 >= c_n_max_cp_fl)) {
 				lv_fl = 1;
-				v_4117E = 2;
+				full_load_state = 2;
 			}
 			break;
 		case 2:
-			if (!b_FD42_13 || n_32 < c_n_min_fl) {
+			if (!pvs_at_full_load_threshold || n_32 < c_n_min_fl) {
 				lv_fl = 0;
 				ti_fl = 0;
-				v_4117E = 1;
-			} else if (v_4047F > c_vs_max_fl && n_32 < c_n_max_fl) {
+				full_load_state = 1;
+			} else if (vehicle_speed_u8 > c_vs_max_fl && n_32 < c_n_max_fl) {
 				if (cfg_trans_auto)
 					t_max_fl = tab_dcurve_b_u8_idx(TB_f3D3AA_3, gear);
 				else
 					t_max_fl = tab_dcurve_b_u8_idx(TB_f3D3AA_4, gear);
 				b_FD44_6 = 0;
-				v_4117E = 3;
+				full_load_state = 3;
 				if (cfg_trans_auto)
 					v_40418 = gear;
 			}
 			break;
 		case 3:
-			if (!b_FD42_13 || n_32 < c_n_min_fl) {
+			if (!pvs_at_full_load_threshold || n_32 < c_n_min_fl) {
 				lv_fl = 0;
 				ti_fl = 0;
-				v_4117E = 1;
+				full_load_state = 1;
 			} else if (n_32 > c_n_max_fl) {
 				t_max_fl = 0;
-				v_4117E = 2;
+				full_load_state = 2;
 			} else if (cfg_trans_auto && v_40418 != gear) {
 				t_max_fl = tab_dcurve_b_u8_idx(TB_f3D3AA_4, gear);
 				b_FD44_6 = 0;
@@ -958,14 +958,14 @@ void opstate_full_load_and_ac_step(void) /* 430069: 0x3D3AA; name inferred */
 			} else if (b_FD44_6) {
 				lv_fl = 0;
 				ti_fl = 0;
-				v_4117E = 4;
+				full_load_state = 4;
 			}
 			break;
 		case 4:
-			if (!b_FD42_13 || n_32 < c_n_min_fl)
-				v_4117E = 1;
+			if (!pvs_at_full_load_threshold || n_32 < c_n_min_fl)
+				full_load_state = 1;
 			else if (n_32 > c_n_max_fl) {
-				v_4117E = 2;
+				full_load_state = 2;
 				lv_fl = 1;
 			}
 			break;
@@ -974,9 +974,9 @@ void opstate_full_load_and_ac_step(void) /* 430069: 0x3D3AA; name inferred */
 		lv_fl = 0;
 		ti_fl = 0;
 	}
-	if (pvs < v_40FFC) {
+	if (pvs < pvs_history_3) {
 		b_FD42_15 = 1;
-		pvs_grd = v_40FFC - pvs;
+		pvs_grd = pvs_history_3 - pvs;
 		if (x_E349 >= c_pvs_grd_pu)
 			b_FD44_0 = 1;
 		if (x_E349 > c_pvs_grd_lam_pu && !lv_lam_slow) {
@@ -991,7 +991,7 @@ void opstate_full_load_and_ac_step(void) /* 430069: 0x3D3AA; name inferred */
 			}
 		}
 	} else {
-		pvs_grd = pvs - v_40FFC;
+		pvs_grd = pvs - pvs_history_3;
 		tab_axis_x_u8_idx(tbl_ldpm_n_32_16, n_32);
 		if (tab_curve_u8_idx(id_pvs_grd_iga_tra__n) <= x_E349)
 			b_FD42_14 = 1;
@@ -1058,9 +1058,9 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 	    tco > c_tco_min_aj &&
 	    n_32 > c_n_min_aj && n_32 < c_n_max_aj &&
 #if SW_GEN >= 430055
-	    v_4047F < c_vs_max_aj && (sint16)v_4047F > (cfg_trans_smg ? (sint16)c_vs_min_aj_amt : (sint16)c_vs_min_aj) &&
+	    vehicle_speed_u8 < c_vs_max_aj && (sint16)vehicle_speed_u8 > (cfg_trans_smg ? (sint16)c_vs_min_aj_amt : (sint16)c_vs_min_aj) &&
 #else
-	    v_4047F > c_vs_min_aj && v_4047F < c_vs_max_aj &&
+	    vehicle_speed_u8 > c_vs_min_aj && vehicle_speed_u8 < c_vs_max_aj &&
 #endif
 	    !flt_knock_cyl1 && !flt_knock_cyl2 && !flt_knock_cyl3 && !flt_knock_cyl4 && !flt_knock_cyl5 && !flt_knock_cyl6) {
 		if (n_32 <= c_n_thd_aj) {
@@ -1093,7 +1093,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 					tab_axis_y_u8(ldpm_maf_12, (uint8)(maf_sub_diag_ref >> 8));
 				else
 #endif
-					tab_axis_y_u8(ldpm_maf_12, x_E33B);
+					tab_axis_y_u8(ldpm_maf_12, maf_high_byte);
 				if (aj_trig < c_sum_trig_aj && aj_trig != 0) {
 					t_seg_grd_st_thd = tab_map_u16(ip_t_seg_grd_st_2_aj__n__maf) + 0x8000;
 					if (t_seg_grd < t_seg_grd_st_thd) {
@@ -1335,12 +1335,12 @@ extern uint8 v_40FE7;   /* the high byte of maf_add */
 void opstate_alt_load_corr(void) /* 430069: 0x3BD32; name inferred */
 {
 	maf_add = mul_ss16_q15_sat(tab_dmap_bw_u16(T_4CC8, n_32, 0xFFFF), sub_u16_s16_sat(0x7FFF, amb_press_norm));
-	maf_add_cor = add_u8_s16_sat(x_E33B, (sint8)v_40FE7);
+	maf_add_cor = add_u8_s16_sat(maf_high_byte, (sint8)v_40FE7);
 }
 
 /* opstate_fan_or_aux_req (037 f37_29D62): request flag lv_im_ef, copied to b_FDCC_6 unless b_FD8C_7. Cleared while t_ast is
    below c_t_ef_ast. Otherwise a threshold ov_pvs_min_ef is read from a curve over n_32, the curve picked by gear_ef
-   (cfg_trans_auto set) or gear; below the v_4047F limit the flag is the calibration switch (picked by b_FD38_7),
+   (cfg_trans_auto set) or gear; below the vehicle_speed_u8 limit the flag is the calibration switch (picked by b_FD38_7),
    above it the flag is cleared while x_E34D <= ov_pvs_min_ef and set once x_E34D is below ov_pvs_min_ef - c_pvs_hys_ef. */
 extern uint8 ov_pvs_min_ef; /* 430069: 0x40185 */
 extern uint8 c_t_ef_ast; /* 430069: 0x70C93 */
@@ -1368,7 +1368,7 @@ void opstate_fan_or_aux_req(void) /* 430069: 0x297F6; name inferred */
 			case 6: ov_pvs_min_ef = tab_curve_u8(ip_pvs_min_at_5_ef__n_32); break;
 			default: ov_pvs_min_ef = tab_curve_u8(ip_pvs_min_at_1_ef__n_32); break;
 			}
-			if (v_4047F < c_vs_min_ef_at) {
+			if (vehicle_speed_u8 < c_vs_min_ef_at) {
 				if (b_FD38_7) {
 					if (!c_state_ch_2_ef)
 						F297_SET(0)
@@ -1393,7 +1393,7 @@ void opstate_fan_or_aux_req(void) /* 430069: 0x297F6; name inferred */
 			case 5: ov_pvs_min_ef = tab_curve_u8(ip_pvs_min_mt_5_ef__n_32); break;
 			default: ov_pvs_min_ef = tab_curve_u8(ip_pvs_min_mt_1_ef__n_32); break;
 			}
-			if (v_4047F < c_vs_min_ef_mt) {
+			if (vehicle_speed_u8 < c_vs_min_ef_mt) {
 				if (b_FD38_7) {
 					if (!c_state_ch_2_ef)
 						F297_SET(0)

@@ -97,6 +97,6 @@ struct fd9c { uint16 lo6 : 6; uint16 : 10; };
 /* offset-binary encodings: the stored value is the signed value + OFS16_ZERO (OFS8_ZERO for bytes) */
 #define OFS16_ZERO  0x8000
 #define OFS8_ZERO   0x80
-/* a word whose high or low byte is also read on its own (bank records, v_40C2A) */
+/* a word whose high or low byte is also read on its own (bank records, vls_eol_maf_integral) */
 union w16b { uint16 w; struct { uint8 lo, hi; } b; };
 #include "views.h"

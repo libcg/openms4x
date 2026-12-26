@@ -206,10 +206,10 @@ void lsh_diag(uint8 k) /* 430069: 0x37B40; name inferred */
                     if (fmon_fault_type)
                         b_FD3C_4 = 1;
                     else
-                        FLT_CLR(v_4110C, FLT_021);
+                        FLT_CLR(fault_bits_2, FLT_021);
 #else
                     if (!fmon_fault_type)
-                        FLT_CLR(v_4110C, FLT_021);
+                        FLT_CLR(fault_bits_2, FLT_021);
 #endif
                     FLT_REPORT(FLT_021, c_6D25C, b_FDB4_5)
                     v_40520 = p->w08;
@@ -221,10 +221,10 @@ void lsh_diag(uint8 k) /* 430069: 0x37B40; name inferred */
                     if (fmon_fault_type)
                         b_FD3C_5 = 1;
                     else
-                        FLT_CLR(v_4110C, FLT_023);
+                        FLT_CLR(fault_bits_2, FLT_023);
 #else
                     if (!fmon_fault_type)
-                        FLT_CLR(v_4110C, FLT_023);
+                        FLT_CLR(fault_bits_2, FLT_023);
 #endif
                     FLT_REPORT(FLT_023, c_6D288, b_FDB4_7)
                     v_40548 = p->w08;
@@ -233,7 +233,7 @@ void lsh_diag(uint8 k) /* 430069: 0x37B40; name inferred */
                 case 2:
                     b_FD3C_2 = 1;
                     if (!fmon_fault_type)
-                        FLT_CLR(v_4110C, FLT_025);
+                        FLT_CLR(fault_bits_2, FLT_025);
                     FLT_REPORT(FLT_025, c_6D2B4, b_FDB4_9)
                     v_40522 = p->w08;
                     v_40526 = v_40C28;
@@ -241,7 +241,7 @@ void lsh_diag(uint8 k) /* 430069: 0x37B40; name inferred */
                 case 3:
                     b_FD3C_3 = 1;
                     if (!fmon_fault_type)
-                        FLT_CLR(v_4110C, FLT_027);
+                        FLT_CLR(fault_bits_2, FLT_027);
                     FLT_REPORT(FLT_027, c_6D2E0, b_FDB4_11)
                     v_4054A = p->w08;
                     v_4054E = v_40C28;
@@ -292,7 +292,7 @@ out:
             case 0:
                 b_FD3C_0 = 1;
                 if (!fmon_fault_type)
-                    FLT_CLR(v_4110C, FLT_021);
+                    FLT_CLR(fault_bits_2, FLT_021);
                 FLT_REPORT(FLT_021, c_6D25C, b_FDB4_5)
                 v_40520 = p->w0E;
                 v_40524 = v_40C28;
@@ -300,7 +300,7 @@ out:
             case 1:
                 b_FD3C_1 = 1;
                 if (!fmon_fault_type)
-                    FLT_CLR(v_4110C, FLT_023);
+                    FLT_CLR(fault_bits_2, FLT_023);
                 FLT_REPORT(FLT_023, c_6D288, b_FDB4_7)
                 v_40548 = p->w0E;
                 v_4054C = v_40C28;
@@ -308,7 +308,7 @@ out:
             case 2:
                 b_FD3C_2 = 1;
                 if (!fmon_fault_type)
-                    FLT_CLR(v_4110C, FLT_025);
+                    FLT_CLR(fault_bits_2, FLT_025);
                 FLT_REPORT(FLT_025, c_6D2B4, b_FDB4_9)
                 v_40522 = p->w0E;
                 v_40526 = v_40C28;
@@ -316,7 +316,7 @@ out:
             case 3:
                 b_FD3C_3 = 1;
                 if (!fmon_fault_type)
-                    FLT_CLR(v_4110C, FLT_027);
+                    FLT_CLR(fault_bits_2, FLT_027);
                 FLT_REPORT(FLT_027, c_6D2E0, b_FDB4_11)
                 v_4054A = p->w0E;
                 v_4054E = v_40C28;
@@ -707,7 +707,7 @@ void lam_ctrl_main_step(void) /* 430069: 0x59842 */
 
         if (b_FDB0_8) {
             tab_axis_x_u16(cal_ldpm_n_7, n_engine);
-            tab_axis_y_u8(cal_ldpm_maf_4, x_E33B);
+            tab_axis_y_u8(cal_ldpm_maf_4, maf_high_byte);
             p->m_40D3B = tab_map_u8(ip_vls_sp_dly__n__maf);
             p->m_40D2A.w = lerp_u16(p->m_40D2A.w, (uint16)p->vls_down << 8, v_40C5C);
             p->vls_dif_dly = f_51C0A(p->m_40D3B, p->m_40D2A.b.hi) + 0x80;
@@ -893,7 +893,7 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
                 fmon_report(FMON_REC(FLT_017), c_6D08E + 22 * FLT_017);
                 flt_o2_up_b1_diag = fmon_fault_active;
                 if (FMON(FLT_017).st & FMON_ST_TESTED)
-                    FLT_CLR(v_410E0, FLT_017);
+                    FLT_CLR(fault_bits_1, FLT_017);
                 goto do_5bccc;
             }
             p->ctr_lam_afl_afr = p->sum_p_jump - c_lam_p_sum_diag;
@@ -1504,7 +1504,7 @@ void lam_cat_osc_thresh_calc(void) /* 430069: 0x1EEBE */
     if (b_FDB0_11 && p->o2_cat_mv < c_o2_cat_mv_max && p->o2_cat_mv > c_o2_cat_mv_min &&
         absdiff_s16(p->o2_cat_mv, p->o2_cat_mv_old) < c_o2_cat_mv_dif_max) {
         tab_axis_x_u8_idx(ldp_n__o2_int_max_at, n_32);
-        tab_axis_y_u8_idx(ldp_maf__o2_int_max_at, x_E33B);
+        tab_axis_y_u8_idx(ldp_maf__o2_int_max_at, maf_high_byte);
         if (cfg_trans_auto)
             m = tab_map_u16_idx(id_o2_int_max_at__n__maf);
         else
@@ -1771,7 +1771,7 @@ void lam_adapt_target_upd(struct bank_b *p, uint8 k) /* 430069: 0x5CD9E; name in
 		p->ctr_lam_dly = 0;
 		p->t_lam_dly = sat_s32_s16((sint32)(sint16)p->t_dly_p + (sint32)((sint16)p->m_40CBA.w.hi >> 2) + (sint32)(p->t_dly_ad >> 2));
 		tab_axis_x_u16(ldpm_n_7, n_engine);
-		tab_axis_y_u8(ldpm_maf_4, x_E33B);
+		tab_axis_y_u8(ldpm_maf_4, maf_high_byte);
 		p->t_lam_dly = mul_s16_q15_sat(p->t_lam_dly, tab_map_u16(ip_fac_lam_dly__n__maf));
 		p->t_dly = add_u16_s16_sat(0x8000, sat_s32_s16((sint32)(sint16)p->t_lam_dly + (sint32)(sint16)(p->m_40D44 - 0x3FFF) +
 							     (sint32)(sint16)(r - 0x8000)));
@@ -2415,7 +2415,7 @@ void lam_adapt_limit_diag(uint16 *p) /* 430069: 0x5C7A4; name inferred */
 	    && (sint8)cru_main_switch() > c_tam_min_fsd) {
 		b_FDB0_2 = 1;
 		t = add_s16_sat(p[4] + 0x8000, p[0xC] + 0x8000);
-		if (n_32 > c_n_min_ti_ad_fsd && x_E33B > c_maf_min_ti_ad_fsd)
+		if (n_32 > c_n_min_ti_ad_fsd && maf_high_byte > c_maf_min_ti_ad_fsd)
 			t = add_s16_sat(t, p[0xB]);
 		t += 0x8000;
 		if (t > c_lam_max_fsd || t < c_lam_min_fsd) {
@@ -2918,7 +2918,7 @@ void lam_adapt_ready_check(void) /* 430069: 0x5C9F0; name inferred */
 
 /* lam_bank_ramp_update (037 f37_492F0): two-bank ramp of BANK_B(k).ti_cop_cbk.  Per bank k (enable lv_cop_cdn_beg_1 / lv_cop_cdn_beg_2) the
  * curve position nr_ip_ti_cop_1 / nr_ip_ti_cop_2 (high byte = segment 1..5, low byte = fraction) selects two of the five
- * maps on the axes set from n_32 and x_E33B; the interpolated step goes to ov_ti_cop_1 / ov_ti_cop_2.  The ramp
+ * maps on the axes set from n_32 and maf_high_byte; the interpolated step goes to ov_ti_cop_1 / ov_ti_cop_2.  The ramp
  * value ti_cop_1 / ti_cop_2 rises by tab_dmap_bb_u8 steps up to it, ti_cop_step_2_add_1 / ti_cop_step_2_add_2 by c_ti_lgrd_cop_step_2 up to
  * ov_ti_cop_step_2_add, and the sum (optionally scaled by two near curves when knk_ad_ee_loaded) is the bank's ti_cop_cbk.
  * Below c_ti_lgrd_cop_step_2 .. c_ti_min_cop the bank is reset as in hw_init. */
@@ -2953,23 +2953,23 @@ void lam_bank_ramp_update(void) /* 430069: 0x44BA6; 430037: 0x492F0; name inferr
 		nr_ip_ti_cop_2 = tab_curve_near_u16(c_6CF44, (uint8)iga_dif_2);
 	if ((lv_cop_cdn_beg_1 && !lv_cd_cop_1) || (lv_cop_cdn_beg_2 && !lv_cd_cop_2)) {
 		tab_axis_x_u8(ldpm_n_32_4, n_32);
-		tab_axis_y_u8(cal_ldpm_maf_11, x_E33B);
+		tab_axis_y_u8(cal_ldpm_maf_11, maf_high_byte);
 		if (lv_cop_cdn_beg_1) {
 			switch (v_u8_41181) {
-			case 1: F44_SEG(ov_ti_cop_1, v_u8_41180, ip_ti_cop_nr_1_1__n__maf, ip_ti_cop_nr_2_1__n__maf); break;
-			case 2: F44_SEG(ov_ti_cop_1, v_u8_41180, ip_ti_cop_nr_2_1__n__maf, ip_ti_cop_nr_3_1__n__maf); break;
-			case 3: F44_SEG(ov_ti_cop_1, v_u8_41180, ip_ti_cop_nr_3_1__n__maf, ip_ti_cop_nr_4_1__n__maf); break;
-			case 4: F44_SEG(ov_ti_cop_1, v_u8_41180, ip_ti_cop_nr_4_1__n__maf, ip_ti_cop_nr_5_1__n__maf); break;
+			case 1: F44_SEG(ov_ti_cop_1, nr_ip_ti_cop_1_lo_u8, ip_ti_cop_nr_1_1__n__maf, ip_ti_cop_nr_2_1__n__maf); break;
+			case 2: F44_SEG(ov_ti_cop_1, nr_ip_ti_cop_1_lo_u8, ip_ti_cop_nr_2_1__n__maf, ip_ti_cop_nr_3_1__n__maf); break;
+			case 3: F44_SEG(ov_ti_cop_1, nr_ip_ti_cop_1_lo_u8, ip_ti_cop_nr_3_1__n__maf, ip_ti_cop_nr_4_1__n__maf); break;
+			case 4: F44_SEG(ov_ti_cop_1, nr_ip_ti_cop_1_lo_u8, ip_ti_cop_nr_4_1__n__maf, ip_ti_cop_nr_5_1__n__maf); break;
 			case 5: ov_ti_cop_1 = tab_map_u8(ip_ti_cop_nr_5_1__n__maf) << 4; break;
 			default: ov_ti_cop_1 = 0; break;
 			}
 		}
 		if (lv_cop_cdn_beg_2) {
 			switch (v_u8_41183) {
-			case 1: F44_SEG(ov_ti_cop_2, v_u8_41182, ip_ti_cop_nr_1_2__n__maf, ip_ti_cop_nr_2_2__n__maf); break;
-			case 2: F44_SEG(ov_ti_cop_2, v_u8_41182, ip_ti_cop_nr_2_2__n__maf, ip_ti_cop_nr_3_2__n__maf); break;
-			case 3: F44_SEG(ov_ti_cop_2, v_u8_41182, ip_ti_cop_nr_3_2__n__maf, ip_ti_cop_nr_4_2__n__maf); break;
-			case 4: F44_SEG(ov_ti_cop_2, v_u8_41182, ip_ti_cop_nr_4_2__n__maf, ip_ti_cop_nr_5_2__n__maf); break;
+			case 1: F44_SEG(ov_ti_cop_2, nr_ip_ti_cop_2_lo_u8, ip_ti_cop_nr_1_2__n__maf, ip_ti_cop_nr_2_2__n__maf); break;
+			case 2: F44_SEG(ov_ti_cop_2, nr_ip_ti_cop_2_lo_u8, ip_ti_cop_nr_2_2__n__maf, ip_ti_cop_nr_3_2__n__maf); break;
+			case 3: F44_SEG(ov_ti_cop_2, nr_ip_ti_cop_2_lo_u8, ip_ti_cop_nr_3_2__n__maf, ip_ti_cop_nr_4_2__n__maf); break;
+			case 4: F44_SEG(ov_ti_cop_2, nr_ip_ti_cop_2_lo_u8, ip_ti_cop_nr_4_2__n__maf, ip_ti_cop_nr_5_2__n__maf); break;
 			case 5: ov_ti_cop_2 = tab_map_u8(ip_ti_cop_nr_5_2__n__maf) << 4; break;
 			default: ov_ti_cop_2 = 0; break;
 			}

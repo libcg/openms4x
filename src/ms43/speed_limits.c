@@ -252,18 +252,18 @@ void n_max_limit(void) /* 430069: 0x39F78; name inferred */
 
 void amt_ctr_mon(void) /* 430069: 0x525BE; name inferred */
 {
-    CHK(lv_msr_inh_mon, b_FDFC_11)
+    CHK(lv_msr_inh_mon, lv_msr_inh_mon_inv)
     CLR_INV(t_msr_inh_mon, v_4003B);
     if (t_msr_inh_mon != 0) COPY_CHECK_FAIL();
     CLR_INV(tqi_msr_mon, v_4003C);
-    CLR_INV(abc_msr_mon, v_4003D);
+    CLR_INV(abc_msr_mon, abc_msr_mon_inv);
     if (abc_msr_mon != 0) COPY_CHECK_FAIL();
 #if SW_GEN >= 430055
-    CHK(lv_amt_inh_mon, b_FDFC_12)
+    CHK(lv_amt_inh_mon, lv_amt_inh_mon_inv)
     CHK(b_FD0A_7, b_FDFC_13)
     CLR_INV(t_amt_inh_mon, v_40042);
     CLR_INV(tqi_amt_mon, v_40041);
-    CLR_INV(abc_amt_mon, v_4003F);
+    CLR_INV(abc_amt_mon, abc_amt_mon_inv);
     CLR_INV(v_4002D, v_40043);
     v_4002E = c_t_max_ctr_amt_diag_mon;
     v_40044 = ~c_t_max_ctr_amt_diag_mon;
@@ -285,7 +285,7 @@ void amt_ctr_mon(void) /* 430069: 0x525BE; name inferred */
    c_t_msr_inh_mon and the debounce mon_l2_ctr_inc_check latches lv_msr_inh_mon when the tqi_asr_can/tqi_msr_can pair is not a valid complement pair
    (or vb_adc_raw is above c_can_vb_min_diag_mon with lv_boff_mon); otherwise the counter runs down.  430069 then runs a second state
    machine (part 2: the selector state_amt against its last value v_4002F, the error code state_err_amt_mon/v_40046, the debounce
-   counters v_40031..v_40035) and a third debounce (lv_amt_inh_mon, mon_l2_ctr_inc_check over abc_amt_mon/v_4003F).  x_E006 marks entry
+   counters v_40031..v_40035) and a third debounce (lv_amt_inh_mon, mon_l2_ctr_inc_check over abc_amt_mon/abc_amt_mon_inv).  x_E006 marks entry
    (+7) and exit (doubled). */
 extern bit b_FD0A_8;
 extern const uint8 c_tqi_stnd_mon; /* 430069: 0x7130C */
@@ -328,7 +328,7 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
     a = t_msr_inh_mon;
     CHECK_INV(t_msr_inh_mon, v_4003B)
     CHECK_INV(tqi_msr_mon, v_4003C)
-    if (lv_msr_inh_mon ^ !b_FDFC_11)
+    if (lv_msr_inh_mon ^ !lv_msr_inh_mon_inv)
         COPY_CHECK_FAIL();
 #if SW_GEN < 430055
     if (x_u8_EF01 & 0x80)
@@ -343,9 +343,9 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
                 a = c_t_msr_inh_mon;
                 if (lv_plaus_asr || !lv_plaus_msr || tqi_msr_can == 0 || tqi_asr_can + tqi_msr_can != 0xFF ||
                     (vb_adc_raw > c_can_vb_min_diag_mon && lv_boff_mon)) {
-                    if (mon_l2_ctr_inc_check(&abc_msr_mon, &v_4003D, c_abc_inc_msr_mon, c_abc_max_msr_mon)) {
+                    if (mon_l2_ctr_inc_check(&abc_msr_mon, &abc_msr_mon_inv, c_abc_inc_msr_mon, c_abc_max_msr_mon)) {
                         lv_msr_inh_mon = 1;
-                        b_FDFC_11 = 0;
+                        lv_msr_inh_mon_inv = 0;
                         if (!lv_msr_inh_mon)
                             COPY_CHECK_FAIL();
                     }
@@ -497,7 +497,7 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
         if (b_FD0A_7)
             COPY_CHECK_FAIL();
     }
-    if (lv_amt_inh_mon ^ !b_FDFC_12)
+    if (lv_amt_inh_mon ^ !lv_amt_inh_mon_inv)
         COPY_CHECK_FAIL();
     CHECK_INV(state_err_amt_mon, v_40046)
     a = t_amt_inh_mon;
@@ -508,14 +508,14 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
                 a = c_t_amt_inh_mon;
                 if (state_err_amt_mon != 0 || v_4002E == 0 || (uint8)~add_u8_sat(i_FB5B, i_FB55) != i_FB5C ||
                     (vb_adc_raw > c_can_vb_min_diag_mon && lv_boff_mon)) {
-                    if (mon_l2_ctr_inc_check(&abc_amt_mon, &v_4003F, c_abc_inc_amt_mon, c_abc_max_amt_mon)) {
+                    if (mon_l2_ctr_inc_check(&abc_amt_mon, &abc_amt_mon_inv, c_abc_inc_amt_mon, c_abc_max_amt_mon)) {
                         lv_amt_inh_mon = 1;
-                        b_FDFC_12 = 0;
+                        lv_amt_inh_mon_inv = 0;
                         if (!lv_amt_inh_mon)
                             COPY_CHECK_FAIL();
                     }
                 } else
-                    mon_l2_ctr_dec_check(&abc_amt_mon, &v_4003F);
+                    mon_l2_ctr_dec_check(&abc_amt_mon, &abc_amt_mon_inv);
             } else {
                 CLR_INV(tqi_amt_mon, v_40041);
             }
@@ -536,7 +536,7 @@ void cru_mon(void) /* 430069: 0x52D08, 430037: 0x526D4; name inferred */
     uint8 c, a;
     x_E006 += 13;
     e = (uint16)lv_cru_inh_mon;
-    if (lv_cru_inh_mon ^ !b_FDFC_14) {
+    if (lv_cru_inh_mon ^ !lv_cru_inh_mon_inv) {
         mon_l2_fault_latch = 1;
         mon_l2_fault_latch_inv = 0;
     }
@@ -567,7 +567,7 @@ void cru_mon(void) /* 430069: 0x52D08, 430037: 0x526D4; name inferred */
         if (e != 0)
             a = 0;
         lv_cru_inh_mon = e != 0;
-        b_FDFC_14 = !nzw(e);
+        lv_cru_inh_mon_inv = !nzw(e);
         if (lv_cru_inh_mon ^ nzw(e)) {
             mon_l2_fault_latch = 1;
             mon_l2_fault_latch_inv = 0;
@@ -1164,7 +1164,7 @@ void vlim_cruise_ctrl_fsm(void) /* 430069: 0x1B3FC, 430037: 0x1A9C8 */
                     fmon_fault_type = 0;
                     goto done_124;
                 clr_124:
-                    FLT_CLR(v_410E0, FLT_124);
+                    FLT_CLR(fault_bits_1, FLT_124);
                 }
             done_124:;
             }
@@ -1836,7 +1836,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
 
     if (flag_igk_on) {
         if (vs == 0) {
-            if (n_32 >= c_n_vs_min_diag && x_E33B >= c_maf_vs_min_diag &&
+            if (n_32 >= c_n_vs_min_diag && maf_high_byte >= c_maf_vs_min_diag &&
                 (cyl_fuel_cut_mask & 0x003F) == 0 && (inh_swi_iv & 0x1FFF) == 0) {
                 if (v_411D4 >= c_t_vs_min_diag) {
                     fmon_fault_type = 8;

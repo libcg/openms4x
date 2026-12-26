@@ -1,7 +1,7 @@
 /* faults.h - fault-record numbering shared by 430069 and 430037.
  *
  * A fault number n indexes the fault-record table c_6D080 and is bit (n & 15) of word (n >> 4) in
- * each of the fault-word arrays (v_410E0, v_410F6, v_4110C, v_41122).  430037 has fewer records and
+ * each of the fault-word arrays (fault_bits_1, v_410F6, fault_bits_2, v_41122).  430037 has fewer records and
  * numbers them differently, so each fault is named by its 430069 number and its value is defined per
  * version in ver/<SW_VERSION>/faults.h.
  */

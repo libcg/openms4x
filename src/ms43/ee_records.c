@@ -318,7 +318,7 @@ void ee_load_tco_term_calc(void) /* 430069: 0x116FE */
 void ee_load_rec_xe092(void) /* 430069: 0x114CC */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_XE092, 20, 9)) {
         t_tqi_lim_max_save = *p;
         tqi_lim_ctr = p[1];
@@ -348,7 +348,7 @@ void ee_load_rec_xe092(void) /* 430069: 0x114CC */
 void ee_store_rec_xe092(void) /* 430069: 0x1158C */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = t_tqi_lim_max_save;
     p[1] = tqi_lim_ctr;
     p[2] = tqi_lim_dif_ctl_act_max;
@@ -365,7 +365,7 @@ void ee_store_rec_xe092(void) /* 430069: 0x1158C */
 void ee_load_pvs_h_r_flags(void) /* 430069: 0x13748 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_BFD10, 4, 1)) {
         lv_pvs_h_r_1 = nzb(*(uint8 *)p);
         lv_pvs_h_r_2 = nzb(((uint8 *)p)[1]);
@@ -378,7 +378,7 @@ void ee_load_pvs_h_r_flags(void) /* 430069: 0x13748 */
 void ee_store_pvs_h_r_flags(void) /* 430069: 0x137A6 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (lv_pvs_h_r_1 && b_FD10_4)
         *(uint8 *)p = 1;
     else
@@ -395,7 +395,7 @@ void ee_load_rec_v40588(void) /* 430069: 0x1525A */
     uint8 *d, *s;
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40588, 30, 14)) {
         d = v_40588;
         s = (uint8 *)p;
@@ -421,7 +421,7 @@ void ee_store_rec_v40588(void) /* 430069: 0x152E4 */
     uint8 *s, *d;
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     s = v_40588;
     d = (uint8 *)p;
     for (i = 0; i < 14; i++) {
@@ -445,7 +445,7 @@ void ee_load_rec_v40508(void) /* 430069: 0x15388 */
     uint8 *s;
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40508, EE_V40508_LEN, FLT_064)) {
         d = v_40508;
         s = (uint8 *)p;
@@ -477,7 +477,7 @@ void ee_store_rec_v40508(void) /* 430069: 0x1542A */
     uint8 *s, *d;
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     s = v_40508;
     d = (uint8 *)p;
     for (i = 0; i < FLT_040; i++) {
@@ -589,7 +589,7 @@ void ee_init20_init24_zero(void) /* 430069: 0x154BA */
 void ee_load_rec_v405a4(void) /* 430069: 0x156BC */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
 #if SW_GEN >= 430055
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V405A4, 6, 2)) {
         v_405A4 = *p;
@@ -614,20 +614,20 @@ void ee_load_rec_v405a4(void) /* 430069: 0x156BC */
 void ee_store_rec_v405a4(void) /* 430069: 0x15714 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = v_405A4;
     p[1] = v_405A6;
 #if SW_GEN < 430055   /* 430037 adds n_lim_ctr and a zero pad byte to the record */
     ((uint8 *)p)[4] = n_lim_ctr;
     ((uint8 *)p)[5] = 0;
 #endif
-    p[EE15714_CHK] = crc16_far((const far_uint8 *)i_F9C0, EE15714_PAYLOAD);
+    p[EE15714_CHK] = crc16_far((const far_uint8 *)ee_record_scratch, EE15714_PAYLOAD);
     ee_write_block(EE_REC_V405A4, EE15714_PAYLOAD + 2, 1);
 }
 
 void ee_load_tps_ad_bol(void) /* 430069: 0x1B2F2; name inferred */
 {
-    register uint16 *p = i_F9C0;
+    register uint16 *p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_XE176, 12, 5)) {
         v_tps_ad_bol_1 = *p;
         v_tps_ad_bol_2 = p[1];
@@ -649,7 +649,7 @@ void ee_load_tps_ad_bol(void) /* 430069: 0x1B2F2; name inferred */
 void ee_store_tps_ad_bol(void) /* 430069: 0x1B38C; name inferred */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = v_tps_ad_bol_1;
     p[1] = v_tps_ad_bol_2;
     p[2] = v_tps_ad_lih_1;
@@ -664,7 +664,7 @@ void ee_store_tps_ad_bol(void) /* 430069: 0x1B38C; name inferred */
 void ee_load_rec_v406b2(void) /* 430069: 0x1BDBE */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V406B2, 8, 3)) {
 #if SW_GEN >= 430066
         if (((uint8 *)p)[4] == 0x40)
@@ -688,7 +688,7 @@ void ee_load_rec_v406b2(void) /* 430069: 0x1BDBE */
 void ee_store_rec_v406b2(void) /* 430069: 0x1BE20 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
 #if SW_GEN >= 430066
     if (b_FD9C_5)
         ((uint8 *)p)[4] = 0x40;
@@ -712,8 +712,8 @@ void ee_store_rec_v406b2(void) /* 430069: 0x1BE20 */
 void ee_load_cat_variant(void) /* 430069: 0x1D968; name inferred */
 {
     uint16 *p;
-    p = i_F9C0;
-    if (!ee_load_inhibit && ee_read_block(EE_REC_V400F7, 4, 1) == 1 && p[1] == crc16_far((const far_uint8 *)i_F9C0, 2)) {
+    p = ee_record_scratch;
+    if (!ee_load_inhibit && ee_read_block(EE_REC_V400F7, 4, 1) == 1 && p[1] == crc16_far((const far_uint8 *)ee_record_scratch, 2)) {
         switch (*(uint8 *)p) {
         case 6:
             if (c_conf_cat == 0)
@@ -781,7 +781,7 @@ void ee_store_rec_v400f7(void) /* 430069: 0x1DA76 */
         x = 0;
     else
         x = cat_conf_variant;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = x;
     ((uint8 *)p)[1] = 0;
     EE_STORE(EE_REC_V400F7, 4, 1);
@@ -877,8 +877,8 @@ void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
 
     tab_axis_x_u16(ldpm_n_15, n_engine);
     if (toil > c_toil_min_cyl_lam
-        && tab_curve_u8(ip_maf_max_cyl_lam__n) > x_E33B
-        && tab_curve_u8(ip_maf_min_cyl_lam__n) < x_E33B) {
+        && tab_curve_u8(ip_maf_max_cyl_lam__n) > maf_high_byte
+        && tab_curve_u8(ip_maf_min_cyl_lam__n) < maf_high_byte) {
         if ((c_EC598[cyl_idx_cur] == 0 && (lam_state_1_bank_1 & 8) != 0 && vls_cyc_ratio_mv_1 < c_vls_cyc_ratio_mv_max
              && !flt_misfire_cyl1 && !flt_misfire_cyl3 && !flt_misfire_cyl5 && !flt_o2_heat_up_b1 && !b_FDB4_5
              && !b_FDBC_14 && !flt_o2_up_b1_stuck && !b_FDB6_0 && !flt_o2_up_bank1 && !b_FDB4_15
@@ -929,8 +929,8 @@ void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
                         ti_cyl_lam_by_firing_order[cyl_idx_misfire] = x_u16_E37C;
 
                     tab_axis_x_u16(ldpm_n_15, n_engine);
-                    if (tab_curve_u8(ip_maf_min_cyl_lam_ad__n) < x_E33B
-                        && tab_curve_u8(ip_maf_max_cyl_lam_ad__n) > x_E33B
+                    if (tab_curve_u8(ip_maf_min_cyl_lam_ad__n) < maf_high_byte
+                        && tab_curve_u8(ip_maf_max_cyl_lam_ad__n) > maf_high_byte
                         && v_40719 < c_fac_cp_cyl_lam_ad_max)
 #if SW_GEN >= 430064
                         if (vb_adc_raw > c_70C38)
@@ -1012,8 +1012,8 @@ void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
                         ti_cyl_lam_by_firing_order[cyl_idx_misfire] = x_u16_E37C;
 
                     tab_axis_x_u16(ldpm_n_15, n_engine);
-                    if (tab_curve_u8(ip_maf_min_cyl_lam_ad__n) < x_E33B
-                        && tab_curve_u8(ip_maf_max_cyl_lam_ad__n) > x_E33B
+                    if (tab_curve_u8(ip_maf_min_cyl_lam_ad__n) < maf_high_byte
+                        && tab_curve_u8(ip_maf_max_cyl_lam_ad__n) > maf_high_byte
                         && v_40719 < c_fac_cp_cyl_lam_ad_max)
 #if SW_GEN >= 430064
                         if (vb_adc_raw > c_70C38)
@@ -1081,10 +1081,10 @@ void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
 void ee_load_rec_xe1d4(void) /* 430069: 0x220AC */
 {
     struct cal22 *p;
-    p = (struct cal22 *)i_F9C0;
+    p = (struct cal22 *)ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD_CHK(EE_REC_XE1D4, 18, p)) {
-        x_u16_arr_E1D4[0] = p->w0;
-        x_u16_arr_E1D4[1] = p->w1;
+        vls_cyc_ratio_mv_by_bank[0] = p->w0;
+        vls_cyc_ratio_mv_by_bank[1] = p->w1;
         ti_ad_cyl_lam_by_firing_order[0] = p->w2;
         ti_ad_cyl_lam_by_firing_order[1] = p->w3;
         ti_ad_cyl_lam_by_firing_order[2] = p->w4;
@@ -1092,8 +1092,8 @@ void ee_load_rec_xe1d4(void) /* 430069: 0x220AC */
         ti_ad_cyl_lam_by_firing_order[4] = p->w6;
         ti_ad_cyl_lam_by_firing_order[5] = p->w7;
     } else {
-        x_u16_arr_E1D4[0] = 0;
-        x_u16_arr_E1D4[1] = 0;
+        vls_cyc_ratio_mv_by_bank[0] = 0;
+        vls_cyc_ratio_mv_by_bank[1] = 0;
         ti_ad_cyl_lam_by_firing_order[0] = OFS16_ZERO;
         ti_ad_cyl_lam_by_firing_order[1] = OFS16_ZERO;
         ti_ad_cyl_lam_by_firing_order[2] = OFS16_ZERO;
@@ -1116,7 +1116,7 @@ void ee_load_rec_xe1d4(void) /* 430069: 0x220AC */
 void ee_store_rec_xe1d4(void) /* 430069: 0x221EC */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = vls_cyc_ratio_mv_1;
     p[1] = vls_cyc_ratio_mv_2;
     p[2] = ti_ad_cyl_lam_1_1;
@@ -1154,7 +1154,7 @@ void ee_v41fe2_buf_clear(void) /* 430069: 0x2253C */
 void ee_load_rec_v41fe2(void) /* 430069: 0x2257E */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V41FE2, EE_V41FE2_LEN, EE_V41FE2_CHK)) {
         v_41FE2 = *p;
         v_41FE4 = p[1];
@@ -1181,7 +1181,7 @@ void ee_load_rec_v41fe2(void) /* 430069: 0x2257E */
 void ee_store_rec_v41fe2(void) /* 430069: 0x22646 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = v_41FE2;
     p[1] = v_41FE4;
     p[2] = v_41FE6;
@@ -1208,7 +1208,7 @@ void ee_store_rec_v41fe2(void) /* 430069: 0x22646 */
 void ee_load_rec_v40766(void) /* 430069: 0x23E0C */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40766, 8, 3)) {
 #if SW_GEN >= 430066
         v_4015F = ((uint8 *)p)[2];
@@ -1237,12 +1237,12 @@ void ee_load_rec_v40766(void) /* 430069: 0x23E0C */
 void ee_store_rec_v40766(void) /* 430069: 0x23EAC */
 {
     struct ee_rec_40766 *r;
-    r = (struct ee_rec_40766 *)i_F9C0;
+    r = (struct ee_rec_40766 *)ee_record_scratch;
     r->b4015F = v_4015F;
     r->b40160 = v_40160;
     r->b40154 = ctr_pvs_bls;
     r->w40766 = km_ctr_pvs_bls;
-    r->chk = crc16_far((const far_uint8 *)i_F9C0, EE_REC_40766_PAYLOAD);
+    r->chk = crc16_far((const far_uint8 *)ee_record_scratch, EE_REC_40766_PAYLOAD);
     ee_write_block(EE_REC_V40766, EE_REC_40766_PAYLOAD + 2, 1);
 }
 
@@ -1277,7 +1277,7 @@ void ee_reset_cause_report(void) /* 430069: 0x244C8 */
 void ee_load_rec_v40164(void) /* 430069: 0x24550 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40164, 4, 1)) {
         v_40164 = *(uint8 *)p;
         v_40165 = ((uint8 *)p)[1];
@@ -1290,20 +1290,20 @@ void ee_load_rec_v40164(void) /* 430069: 0x24550 */
 void ee_store_rec_v40164(void) /* 430069: 0x245A8 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = v_40164;
     ((uint8 *)p)[1] = v_40165;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(EE_REC_V40164, 4, 1);
 }
 
 #if SW_GEN >= 430055
-/* ee_cal_cb5_latch (430069 only): copy calibration byte c_t_predrive_dly_max to v_40171 and latch vb_adc_raw/igk_adc_raw unless err_code_mu_mu == 4 */
+/* ee_cal_cb5_latch (430069 only): copy calibration byte c_t_predrive_dly_max to predrive_delay_timer and latch vb_adc_raw/igk_adc_raw unless err_code_mu_mu == 4 */
 extern const uint8 c_t_predrive_dly_max; /* 430069: 0x70CB5 */
 extern uint8 x_E7DD;
 void ee_cal_cb5_latch(void) /* 430069: 0x245EC */
 {
-    v_40171 = c_t_predrive_dly_max;
+    predrive_delay_timer = c_t_predrive_dly_max;
     if (err_code_mu_mu != 4) {
         x_E7DD = vb_adc_raw;
         x_E7DE = igk_adc_raw;
@@ -1314,16 +1314,16 @@ void ee_cal_cb5_latch(void) /* 430069: 0x245EC */
 void ee_load_ds2_command_triplet(void) /* 430069: 0x24C16 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40172, 6, 2)) {
-        v_40172 = *(uint8 *)p;
-        v_40173 = ((uint8 *)p)[1];
-        v_40174 = ((uint8 *)p)[2];
+        ds2_saved_cmd = *(uint8 *)p;
+        ds2_saved_arg1 = ((uint8 *)p)[1];
+        ds2_saved_arg2 = ((uint8 *)p)[2];
         v_40175 = ((uint8 *)p)[3];
     } else {
-        v_40172 = 0xFF;
-        v_40173 = 0xFF;
-        v_40174 = 0xFF;
+        ds2_saved_cmd = 0xFF;
+        ds2_saved_arg1 = 0xFF;
+        ds2_saved_arg2 = 0xFF;
         v_40175 = 0;
     }
 }
@@ -1331,10 +1331,10 @@ void ee_load_ds2_command_triplet(void) /* 430069: 0x24C16 */
 void ee_store_ds2_command_triplet(void) /* 430069: 0x24C86 */
 {
     uint16 *p;
-    p = i_F9C0;
-    *(uint8 *)p = v_40172;
-    ((uint8 *)p)[1] = v_40173;
-    ((uint8 *)p)[2] = v_40174;
+    p = ee_record_scratch;
+    *(uint8 *)p = ds2_saved_cmd;
+    ((uint8 *)p)[1] = ds2_saved_arg1;
+    ((uint8 *)p)[2] = ds2_saved_arg2;
     ((uint8 *)p)[3] = v_40175;
     EE_STORE(EE_REC_V40172, 6, 2);
 }
@@ -1342,7 +1342,7 @@ void ee_store_ds2_command_triplet(void) /* 430069: 0x24C86 */
 void ee_load_rec_xe2a0(void) /* 430069: 0x2B112 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_XE2A0, 4, 1))
         t_ast_rest = *p;
     else
@@ -1352,9 +1352,9 @@ void ee_load_rec_xe2a0(void) /* 430069: 0x2B112 */
 void ee_store_rec_xe2a0(void) /* 430069: 0x2B15E */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = t_ast_rest;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(EE_REC_XE2A0, 4, 1);
 }
 
@@ -1364,7 +1364,7 @@ void ee_load_fault_store(void) /* 430069: 0x2B974 */
     uint16 i;
     struct fmon *o;
     uint8 j;
-    p = (struct cal2b *)i_F9C0;
+    p = (struct cal2b *)ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD_CHK(EE_REC_V41972, 128, p)) {
         v_41972 = p->w0;
         sys_ee_fault_flags = p->w2;
@@ -1396,7 +1396,7 @@ void ee_store_fault_store(void) /* 430069: 0x2BA94; name inferred */
     uint8 *q;
     uint8 i;
     uint8 j;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *p = v_41972;
     p[1] = sys_ee_fault_flags;
     if (fmem_active_cnt <= 10)
@@ -1411,14 +1411,14 @@ void ee_store_fault_store(void) /* 430069: 0x2BA94; name inferred */
             *((uint8 *)p + 14 + (j + i * 11)) = *(q + j);
     }
     ((uint8 *)p)[0x7D] = 0;
-    p[63] = crc16_far((const far_uint8 *)i_F9C0, 0x007E);
+    p[63] = crc16_far((const far_uint8 *)ee_record_scratch, 0x007E);
     ee_write_block(EE_REC_V41972, 0x0080, 1);
 }
 
 void ee_load_rec_xe2bb(void) /* 430069: 0x2D556 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_XE2BB, 8, 3)) {
         x_E2BB = *(uint8 *)p;
         x_E2BD = ((uint8 *)p)[1];
@@ -1437,7 +1437,7 @@ void ee_load_rec_xe2bb(void) /* 430069: 0x2D556 */
 void ee_store_rec_xe2bb(void) /* 430069: 0x2D5D6 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = x_E2BB;
     ((uint8 *)p)[1] = x_E2BD;
     ((uint8 *)p)[2] = x_E2BF;
@@ -1451,7 +1451,7 @@ void ee_store_rec_xe2bb(void) /* 430069: 0x2D5D6 */
 void ee_load_rec_v401d8(void) /* 430069: 0x2DA30 */
 {
     struct cal2d *p;
-    p = (struct cal2d *)i_F9C0;
+    p = (struct cal2d *)ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD_CHK(EE_REC_V401D8, 4, p))
         v_401D8 = p->mode;
     else
@@ -1474,9 +1474,9 @@ void ee_load_rec_v401d8(void) /* 430069: 0x2DA30 */
 void ee_store_rec_v401d8(void) /* 430069: 0x2DB62 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = v_401D8;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(EE_REC_V401D8, 4, 1);
 }
 #endif
@@ -1484,7 +1484,7 @@ void ee_store_rec_v401d8(void) /* 430069: 0x2DB62 */
 void ee_load_rec_xe2dc(void) /* 430069: 0x2F8FC */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (EE_LOAD(EE_REC_XE2DC, 12, 5)) {
         x_E2DC = ((uint32 *)p)[0];
         x_E2E0 = ((uint32 *)p)[1];
@@ -1499,7 +1499,7 @@ void ee_load_rec_xe2dc(void) /* 430069: 0x2F8FC */
 void ee_store_rec_xe2dc(void) /* 430069: 0x2F976 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (x_E2E4 == 0x55AA) {
         *(uint32 *)p = x_E2DC;
         ((uint32 *)p)[1] = x_E2E0;
@@ -1526,7 +1526,7 @@ void ee_store_rec_v401df(void) /* 430069: 0x2FAEA; name inferred */
 
 void ee_load_idle_pwm_adaptation(void) /* 430069: 0x31928 */
 {
-    register uint16 *p = i_F9C0;
+    register uint16 *p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40882, 10, 4)) {
         isapwm_ad_mmv_is = *p;
         isapwm_dri_ad_mmv_is = p[1];
@@ -1552,7 +1552,7 @@ void ee_store_idle_pwm_adaptation(void) /* 430069: 0x319C6 */
     uint16 *p;
     uint16 t;
     t = mulfrac_s16(isapwm_accin_ad_mmv_is, (uint16)c_fac_isapwm_accin_ad << 8);
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = isapwm_ad_mmv_is;
     p[1] = isapwm_dri_ad_mmv_is;
     p[2] = t;
@@ -1564,7 +1564,7 @@ void ee_store_idle_pwm_adaptation(void) /* 430069: 0x319C6 */
 void ee_load_battery_charge_condition(void) /* 430069: 0x32A94 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V401F3, 4, 1))
         bat_charge_cond = *(uint8 *)p;
     else
@@ -1576,10 +1576,10 @@ void ee_load_battery_charge_condition(void) /* 430069: 0x32A94 */
 void ee_store_battery_charge_condition(void) /* 430069: 0x32B08 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = bat_charge_cond;
     ((uint8 *)p)[1] = 0;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(EE_REC_V401F3, 4, 1);
 }
 
@@ -1587,7 +1587,7 @@ void ee_store_battery_charge_condition(void) /* 430069: 0x32B08 */
 void ee_load_idle_heat_request(void) /* 430069: 0x32B98 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_BFD1C12, 4, 1)) {
         if (*(uint8 *)p)
             flag_idle_heat_req = 1;
@@ -1602,7 +1602,7 @@ void ee_load_idle_heat_request(void) /* 430069: 0x32B98 */
 void ee_store_idle_heat_request(void) /* 430069: 0x32BE8 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (flag_idle_heat_req)
         *(uint8 *)p = 1;
     else
@@ -1616,8 +1616,8 @@ void ee_load_rec_v40c0c(void) /* 430069: 0x3496E */
 {
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
-    if (!ee_load_inhibit && ee_read_block(EE_REC_V40C0C, 0x0016, 1) == 1 && p[10] == crc16_far((const far_uint8 *)i_F9C0, 0x0014)) {
+    p = ee_record_scratch;
+    if (!ee_load_inhibit && ee_read_block(EE_REC_V40C0C, 0x0016, 1) == 1 && p[10] == crc16_far((const far_uint8 *)ee_record_scratch, 0x0014)) {
         v_40C0C = *p;
         cam_ad_in = ((uint8 *)p)[4];
         for (i = 0; i < 6; i++)
@@ -1667,7 +1667,7 @@ void ee_store_rec_v40c0c(void) /* 430069: 0x34AE8 */
     uint16 *p;
     uint8 i;
     if (vanos_bank_a_state != 3) {
-        p = i_F9C0;
+        p = ee_record_scratch;
         *p = v_40C0C;
         *(uint16 *)((uint8 *)p + 2) = v_40C0A;
         *((uint8 *)p + 4) = cam_ad_in;
@@ -1694,7 +1694,7 @@ void ee_load_knk_ad(void) /* 430069: 0x36D00 */
     uint16 *p;
     uint8 i;
     uint8 v;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_XE304, 70, 34)) {
         fac_ron_ad = *p;
         if (p[1])
@@ -1725,7 +1725,7 @@ void ee_store_knk_ad(void) /* 430069: 0x36DCC */
     uint16 sum;
     uint16 j;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *p = fac_ron_ad;
     if (knk_ad_ee_loaded)
         p[1] = 0xFFFF;
@@ -1750,7 +1750,7 @@ void ee_store_knk_ad(void) /* 430069: 0x36DCC */
 void ee_load_rpm_limit_counters(void) /* 430069: 0x3A4C0 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40F58, 22, 10)) {
         n_lim = p[7];
         trt_n_lim = p[8];
@@ -1779,7 +1779,7 @@ void ee_load_rpm_limit_counters(void) /* 430069: 0x3A4C0 */
 void ee_store_rec_v40f5c(void) /* 430069: 0x3A57C */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = ctr_n_max_amt_gs;
     p[1] = v_40F5E;
     p[2] = v_40F60;
@@ -1793,7 +1793,7 @@ void ee_store_rec_v40f5c(void) /* 430069: 0x3A57C */
     p[8] = trt_n_lim;
     ((uint8 *)p)[18] = n_lim_ctr;
     ((uint8 *)p)[19] = 0;
-    p[10] = crc16_far((const far_uint8 *)i_F9C0, 0x0014);
+    p[10] = crc16_far((const far_uint8 *)ee_record_scratch, 0x0014);
     ee_write_block(EE_REC_V40F58, 0x0016, 1);
 }
 #endif
@@ -1801,7 +1801,7 @@ void ee_store_rec_v40f5c(void) /* 430069: 0x3A57C */
 void ee_load_ambient_pressure(void) /* 430069: 0x3BEDE */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V404CA, 4, 1))
         amb_press_norm = *p;
     else
@@ -1811,9 +1811,9 @@ void ee_load_ambient_pressure(void) /* 430069: 0x3BEDE */
 void ee_store_ambient_pressure(void) /* 430069: 0x3BF2E */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = amb_press_norm;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(EE_REC_V404CA, 4, 1);
 }
 
@@ -1821,7 +1821,7 @@ void ee_load_rec_c6ffb2(void) /* 430069: 0x3DC2C */
 {
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (EE_LOAD(EE_REC_C6FFB2, 10, 4)) {
         ee_load_inhibit = 0;
         for (i = 0; i < 8; i++)
@@ -1835,7 +1835,7 @@ void ee_store_rec_c6ffb2(void) /* 430069: 0x3DC92 */
 {
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     for (i = 0; i < 8; i++)
         ((uint8 *)p)[i] = c_6FFB2[i];
     EE_STORE(EE_REC_C6FFB2, 10, 4);
@@ -1843,7 +1843,7 @@ void ee_store_rec_c6ffb2(void) /* 430069: 0x3DC92 */
 
 void ee_load_sa_diag(void) /* 430069: 0x3EE68; name inferred */
 {
-    register uint16 *p = i_F9C0;
+    register uint16 *p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40420, 4, 1)) {
         ctr_rest_sa = *(uint8 *)p;
         v_400F5 = ((uint8 *)p)[1];
@@ -1878,7 +1878,7 @@ void ee_load_sa_diag(void) /* 430069: 0x3EE68; name inferred */
 void ee_store_sa_diag(void) /* 430069: 0x3EF00; name inferred */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = ctr_rest_sa;
     if (v_400F5 == 2 && !b_FD1C_6)
         ((uint8 *)p)[1] = 2;
@@ -1891,7 +1891,7 @@ void ee_load_rec_v40492(void) /* 430069: 0x3F5F0 */
 {
     uint16 *p;
     b_FD52_4 = 0;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40492, 4, 1)) {
         v_40492 = *(uint8 *)p;
         v_40493 = ((uint8 *)p)[1];
@@ -1912,10 +1912,10 @@ void ee_load_rec_v40492(void) /* 430069: 0x3F5F0 */
 void ee_store_rec_v40492(void) /* 430069: 0x3F664 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = v_40492;
     ((uint8 *)p)[1] = v_40493;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(EE_REC_V40492, 4, 1);
 }
 
@@ -1924,12 +1924,12 @@ void ee_load_rec_v404c1(void) /* 430069: 0x3F8E6 */
 {
     uint16 *p;
     uint16 id;
-    p = i_F9C0;
+    p = ee_record_scratch;
     id = EE_REC_V404C1;
     if (!ee_load_inhibit && EE_LOAD(id, 4, 1))
-        v_404C1 = *(uint8 *)p;
+        tam_latched_ee = *(uint8 *)p;
     else
-        v_404C1 = 0;
+        tam_latched_ee = 0;
 }
 #endif
 
@@ -1937,10 +1937,10 @@ void ee_load_rec_v404c1(void) /* 430069: 0x3F8E6 */
 void ee_store_rec_v404c1(void) /* 430069: 0x3F94C */
 {
     uint16 *p;
-    p = i_F9C0;
-    *(uint8 *)p = v_404C1;
+    p = ee_record_scratch;
+    *(uint8 *)p = tam_latched_ee;
     ((uint8 *)p)[1] = 0;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(0x03EA, 4, 1);
 }
 #endif
@@ -1950,10 +1950,10 @@ void ee_load_rec_v410da(void) /* 430069: 0x40000 */
     uint8 *d, *s;
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V410DA, 8, 3)) {
         d = v_410DA;
-        s = (uint8 *)i_F9C0;
+        s = (uint8 *)ee_record_scratch;
         for (i = 0; i < 6; i++) {
             *d = *s;
             d++;
@@ -1973,9 +1973,9 @@ void ee_store_rec_v410da(void) /* 430069: 0x40078 */
     uint8 *s, *d;
     uint16 *p;
     uint8 i;
-    p = i_F9C0;
+    p = ee_record_scratch;
     s = v_410DA;
-    d = (uint8 *)i_F9C0;
+    d = (uint8 *)ee_record_scratch;
     for (i = 0; i < 6; i++) {
         *d = *s;
         s++;
@@ -1987,7 +1987,7 @@ void ee_store_rec_v410da(void) /* 430069: 0x40078 */
 void ee_load_rec_v4046d(void) /* 430069: 0x43D5A */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V4046D, 4, 1)) {
         v_4046D = *(uint8 *)p;
         v_40453 = ((uint8 *)p)[1];
@@ -2000,18 +2000,18 @@ void ee_load_rec_v4046d(void) /* 430069: 0x43D5A */
 void ee_store_rec_v4046d(void) /* 430069: 0x43DB2 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint8 *)p = v_4046D;
     ((uint8 *)p)[1] = v_40453;
-    p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
+    p[1] = crc16_far((const far_uint8 *)ee_record_scratch, 2);
     ee_write_block(EE_REC_V4046D, 4, 1);
 }
 
 void ee_load_km_ctr(void) /* 430069: 0x43DF6; name inferred */
 {
     struct cal43 *p;
-    p = (struct cal43 *)i_F9C0;
-    if (!ee_load_inhibit && ee_read_block(EE_REC_V40706, EE_V40706_LEN, 1) == 1 && p->chk == crc16_far((const far_uint8 *)i_F9C0, EE_V40706_CHKLEN)) {
+    p = (struct cal43 *)ee_record_scratch;
+    if (!ee_load_inhibit && ee_read_block(EE_REC_V40706, EE_V40706_LEN, 1) == 1 && p->chk == crc16_far((const far_uint8 *)ee_record_scratch, EE_V40706_CHKLEN)) {
         t_rel_can_es = p->w0;
         temp_mmv_wall_stop_up = p->w2;
         temp_mmv_wall_stop_down = p->w4;
@@ -2055,7 +2055,7 @@ void ee_load_km_ctr(void) /* 430069: 0x43DF6; name inferred */
 void ee_store_rec_v40706(void) /* 430069: 0x43EF8 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = t_rel_can_es;
     p[3] = temp_mmv_sub_ex_stop_up;
     p[4] = temp_mmv_sub_ex_stop_down;
@@ -2071,11 +2071,11 @@ void ee_store_rec_v40706(void) /* 430069: 0x43EF8 */
     p[7] = v_41162;
     p[10] = v_411D0;
     p[11] = v_411D2;
-    p[12] = crc16_far((const far_uint8 *)i_F9C0, 0x0018);
+    p[12] = crc16_far((const far_uint8 *)ee_record_scratch, 0x0018);
     ee_write_block(EE_REC_V40706, 0x001A, 1);
 #else   /* 430037: shorter record, no v_411D0/v_411D2 */
     p[9] = v_41162;
-    p[10] = crc16_far((const far_uint8 *)i_F9C0, 0x0014);
+    p[10] = crc16_far((const far_uint8 *)ee_record_scratch, 0x0014);
     ee_write_block(0x030C, 0x0016, 1);
 #endif
 }
@@ -2116,7 +2116,7 @@ void ee_store_rec_adapt(void) /* 430069: 0x48CEA; name inferred */
     SETB(w2, dmtl_ref_chk_done, 0x0400);
     SETB(w2, dmtl_pump_chk_done, 0x0800);
 #endif
-    p = (struct adapt_rec *)i_F9C0;
+    p = (struct adapt_rec *)ee_record_scratch;
     p->w41B32 = fco_av_dmtl;
     p->w41B5E = v_41B5E;
     p->flags1 = w1;
@@ -2145,7 +2145,7 @@ void ee_store_rec_adapt(void) /* 430069: 0x48CEA; name inferred */
     p->w41B10 = v_41B10;
     p->w41B12 = v_41B12;
     p->w41B14 = v_41B14;
-    p->chk = crc16_far((const far_uint8 *)i_F9C0, ADREC_CHK_LEN);
+    p->chk = crc16_far((const far_uint8 *)ee_record_scratch, ADREC_CHK_LEN);
     ee_write_block(ADREC_EE_ADDR, ADREC_LEN, 1);
 }
 
@@ -2155,8 +2155,8 @@ void ee_load_coding_block(void) /* 430069: 0x48F84; name inferred */
     uint16 a;
     uint16 b;
     if (c_conf_dmtl == 1) {
-        p = i_F9C0;
-        if (!ee_load_inhibit && ee_read_block(ADREC_EE_ADDR, ADREC_LEN, 1) == 1 && REC->chk == crc16_far((const far_uint8 *)i_F9C0, ADREC_CHK_LEN)) {
+        p = ee_record_scratch;
+        if (!ee_load_inhibit && ee_read_block(ADREC_EE_ADDR, ADREC_LEN, 1) == 1 && REC->chk == crc16_far((const far_uint8 *)ee_record_scratch, ADREC_CHK_LEN)) {
             a = REC->flags1;
             if ((1 & a) == 1)
                 lv_vb_dif_max = 1;
@@ -2312,7 +2312,7 @@ void ee_load_coding_block(void) /* 430069: 0x48F84; name inferred */
             b_FD56_2 = 1;
         b_FD60_3 = 1;
         t_dly_stop_refu = c_t_dly_stop_refu;
-        v_41B46 = c_t_v_dmtl_max_diag;
+        dmtl_voltage_diag_timer = c_t_v_dmtl_max_diag;
         t_dly_ena_dr_dmtl = c_t_ena_dr_dmtl_max;
         vb_dmtl_fil = 0x75B1;
         v_41B60 = 0x8000;
@@ -2370,7 +2370,7 @@ void ee_ac_load_comp_calc(void) /* 430069: 0x55E96 */
 
 void ee_load_rec_bfd9c(void) /* 430069: 0x55F58 */
 {
-    register uint16 *p = i_F9C0;
+    register uint16 *p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_BFD9C, EE_BFD9C_LEN, EE_BFD9C_CHK)) {
         if (((uint8 *)p)[0] == 0x10)
             cfg_trans_auto = 1;
@@ -2390,7 +2390,7 @@ void ee_load_rec_bfd9c(void) /* 430069: 0x55F58 */
 void ee_store_rec_bfd9c(void) /* 430069: 0x55FF0 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (cfg_trans_auto) *(uint8 *)p = 0x10; else *(uint8 *)p = 8;
     if (b_FD9C_1) ((uint8 *)p)[1] = 0x20; else ((uint8 *)p)[1] = 4;
     if (cfg_can_asc_present) ((uint8 *)p)[2] = 0x40; else ((uint8 *)p)[2] = 2;
@@ -2399,15 +2399,15 @@ void ee_store_rec_bfd9c(void) /* 430069: 0x55FF0 */
     if (cfg_trans_smg) ((uint8 *)p)[4] = 0x40; else ((uint8 *)p)[4] = 2;
     if (lv_dev_pste) ((uint8 *)p)[5] = 0x55; else ((uint8 *)p)[5] = 0xAA;
 #endif
-    p[EE_BFD9C_CHK] = crc16_far((const far_uint8 *)i_F9C0, EE_BFD9C_CHKLEN);
+    p[EE_BFD9C_CHK] = crc16_far((const far_uint8 *)ee_record_scratch, EE_BFD9C_CHKLEN);
     ee_write_block(0x0042, EE_BFD9C_LEN, 1);
 }
 
 void ee_load_er(void) /* 430069: 0x57EB8; name inferred */
 {
     struct cal57 *p;
-    p = (struct cal57 *)i_F9C0;
-    if (!ee_load_inhibit && ee_read_block(EE_REC_XE238, 0x2C, 1) == 1 && p->chk == crc16_far((const far_uint8 *)i_F9C0, 0x2A)) {
+    p = (struct cal57 *)ee_record_scratch;
+    if (!ee_load_inhibit && ee_read_block(EE_REC_XE238, 0x2C, 1) == 1 && p->chk == crc16_far((const far_uint8 *)ee_record_scratch, 0x2A)) {
         seg_ad_5 = p->w0;
         seg_ad_3 = p->w1;
         seg_ad_6 = p->w2;
@@ -2438,7 +2438,7 @@ void ee_load_er(void) /* 430069: 0x57EB8; name inferred */
 void ee_store_rec_xe238(void) /* 430069: 0x57FB8 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = seg_ad_5;
     p[1] = seg_ad_3;
     p[2] = seg_ad_6;
@@ -2463,14 +2463,14 @@ void ee_store_rec_xe238(void) /* 430069: 0x57FB8 */
     else
         ((uint8 *)p)[40] = 0;
     ((uint8 *)p)[41] = 0;
-    p[21] = crc16_far((const far_uint8 *)i_F9C0, 0x002A);
+    p[21] = crc16_far((const far_uint8 *)ee_record_scratch, 0x002A);
     ee_write_block(EE_REC_XE238, 0x002C, 1);
 }
 
 void ee_load_fac_gr_mmv_av(void) /* 430069: 0x590F2 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40830, 4, 1)) {
         fac_gr_mmv_av = *p;
         v_4082E = 0;
@@ -2485,7 +2485,7 @@ void ee_load_fac_gr_mmv_av(void) /* 430069: 0x590F2 */
 void ee_store_fac_gr_mmv_av(void) /* 430069: 0x59156 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = fac_gr_mmv_av;
     EE_STORE(EE_REC_V40830, 4, 1);
 }
@@ -2493,7 +2493,7 @@ void ee_store_fac_gr_mmv_av(void) /* 430069: 0x59156 */
 void ee_load_ti_ad(void) /* 430069: 0x5B310 */
 {
     struct cal5c *p;
-    p = (struct cal5c *)i_F9C0;
+    p = (struct cal5c *)ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD_CHK(EE_REC_V40C7C, 12, p)) {
         if (p->a == EE_NO_VALUE)
             v_40C36 = v_40C66 = OFS16_ZERO;
@@ -2529,7 +2529,7 @@ void ee_load_ti_ad(void) /* 430069: 0x5B310 */
 void ee_store_ti_ad(void) /* 430069: 0x5B472 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!flag_eol_mode_active) {
         *p = v_40C66;
         p[1] = BANK_B(0).m_40CCE;
@@ -2543,14 +2543,14 @@ void ee_store_ti_ad(void) /* 430069: 0x5B472 */
         p[3] = ti_ad_add_2;
         p[4] = ti_ad_fac_2;
     }
-    p[5] = crc16_far((const far_uint8 *)i_F9C0, 10);
+    p[5] = crc16_far((const far_uint8 *)ee_record_scratch, 10);
     ee_write_block(EE_REC_V40C7C, 12, 1);
 }
 
 void ee_load_dly_ad(void) /* 430069: 0x5B4F8; name inferred */
 {
     struct ee_rec_v40d60 *p;
-    p = (struct ee_rec_v40d60 *)i_F9C0;
+    p = (struct ee_rec_v40d60 *)ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD_CHK(EE_REC_V40D60, 14, p)) {
         if (p->v40cbe == -1)
             t_dly_ad_1_s16 = 0;
@@ -2599,7 +2599,7 @@ void ee_load_dly_ad(void) /* 430069: 0x5B4F8; name inferred */
 void ee_load_fsd_stop_counter(void) /* 430069: 0x5B79C */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40C65, 4, 1))
         ctr_stop_fsd = *(uint8 *)p;
     else
@@ -2609,7 +2609,7 @@ void ee_load_fsd_stop_counter(void) /* 430069: 0x5B79C */
 void ee_store_fsd_stop_counter(void) /* 430069: 0x5B7E8 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (b_FD40_0) {
         tab_axis_x_u8_idx(0x0157, 0x001D, toil_max);
         ctr_stop_fsd = sub_u8_sat(ctr_stop_fsd, tab_curve_u8_idx(id_stop_dec_fsd__toil_max_ofs, 0x001D));

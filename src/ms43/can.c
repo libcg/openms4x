@@ -356,12 +356,12 @@ void can_v4200e_state_init(void) /* 430069: 0x6250C */
 
 void can_v4287c_proto_fsm(uint8 *p) /* 430069: 0x62962 */
 {
-    switch (v_4287C) {
+    switch (can_protocol_state) {
     case 0:
         if (p[0] == 0x22 && p[2] == 0x6F) {
             b_FD6E_7 = 0;
             b_FD6E_3 = 1;
-            v_4287C = 0x20;
+            can_protocol_state = 0x20;
         } else
             v_42002++;
         break;
@@ -370,10 +370,10 @@ void can_v4287c_proto_fsm(uint8 *p) /* 430069: 0x62962 */
         case 0x22:
             if (p[2] == 0x6E) {
                 b_FD6E_3 = 0;
-                v_4287C = 0;
+                can_protocol_state = 0;
             } else if (p[2] == 0x70) {
                 b_FD6E_3 = 0;
-                v_4287C = 0x30;
+                can_protocol_state = 0x30;
             } else
                 v_42002++;
             break;
@@ -403,12 +403,12 @@ void can_v4287c_proto_fsm(uint8 *p) /* 430069: 0x62962 */
     case 0x30:
         if (p[0] == 0x22) {
             if (p[2] == 0x6E)
-                v_4287C = 0;
+                can_protocol_state = 0;
             else if (p[2] == 0x6F) {
                 b_FD6E_7 = 0;
                 b_FD6E_3 = 1;
                 can_v41bb8_buf_clear();
-                v_4287C = 0x20;
+                can_protocol_state = 0x20;
             } else
                 v_42002++;
         } else

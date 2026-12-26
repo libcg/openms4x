@@ -19,7 +19,7 @@ extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
 void ee_load_engine_run_time(void) /* 430069: 0x58FB2 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (ee_read_block(0, 6, 1) == 1 && ee_u16_seq_check(p, 1) == 1)
         eng_run_time_ee = *p;
     else
@@ -30,7 +30,7 @@ void ee_load_engine_run_time(void) /* 430069: 0x58FB2 */
 void ee_store_engine_run_time(void) /* 430069: 0x58FE0 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = eng_run_time_ee;
     p[1] = eng_run_time_ee + 1;
     p[2] = eng_run_time_ee + 2;

@@ -543,7 +543,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     v_40215 = add_u8_s16_sat(v_40215, (sint8)(cam_sp_in_lgrd - 0x80));
                     b_FD30_5 = 0;
                 } else {
-                    v_40C10 = (uint16)tab_dmap_bb_u8(NT_f32C92_DMAP1, v_4086F, x_E33B) << 8;
+                    v_40C10 = (uint16)tab_dmap_bb_u8(NT_f32C92_DMAP1, v_4086F, maf_high_byte) << 8;
                     if (absdiff_u16(v_40C10, v_40C1A) < c_cam_sp_in_isapwm_min_lgrd)
                         v_40C1A = v_40C10;
                     else if (v_40C10 < v_40C1A)
@@ -554,7 +554,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                 }
             } else {
                 tab_axis_x_u16(ldpm_n_5, n_engine);
-                if (b_FD38_14) {
+                if (pvs_above_ivvt_full_load_threshold) {
                     v_40215 = lerp_u8_q5(tab_curve_u8(ip_cam_sp_tco_1_in_fl__n), tab_curve_u8(ip_cam_sp_tco_2_in_fl__n), v_40209);
                     v_40213 = lerp_u8_q5(tab_curve_u8(ip_cam_sp_tco_1_ex_fl__n), tab_curve_u8(ip_cam_sp_tco_2_ex_fl__n), v_40208);
                 } else {
@@ -592,7 +592,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             if (!b_FD3A_9) {
                 if (!opst_idle)
                     v_40C14 = main_loop_tick;
-                if (v_4047F > c_vs_max_ch_2_intr || flag_at_in_gear || (uint16)(main_loop_tick - v_40C14) > (uint16)c_t_is_ivvt_ch_2_red * 100)
+                if (vehicle_speed_u8 > c_vs_max_ch_2_intr || flag_at_in_gear || (uint16)(main_loop_tick - v_40C14) > (uint16)c_t_is_ivvt_ch_2_red * 100)
                     b_FD3A_9 = 1;
             }
             if (!lv_ch_2_intr && b_FD52_10 && b_FD3A_2) {

@@ -164,7 +164,7 @@ void rpm_crank_vars_reset(void) /* 430069: 0x1279C */
     n_32 = 0;
     n_engine = 0;
     v_40080 = 0;
-    x_E0E6 = 0;
+    rpm_from_period = 0;
     for (i = 0; i < 6; i++)
         cyl_period_ticks[i] = 0xFFFF;
     x_E0E8 = 0xFFFF;
@@ -449,7 +449,7 @@ void ds2_session_mode_reset(void) /* 430069: 0x29022 */
     if (ds2_act_etc_state != 0) {
         if (ds2_act_etc_state != 2) {
             v40133_mask_clr(2);
-            v_403DA = 0;
+            vls_eol_test_state = 0;
             ds2_act_thr_state = 0;
             BANK_B(0).m_40D0F = 0x80;
             BANK_B(1).m_40D0F = 0x80;
@@ -646,7 +646,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     ti_ast = 0;
     b_FD4E_2 = 0;
     b_FD4E_3 = 0;
-    v_4117E = 0;
+    full_load_state = 0;
     iga_tra_knk = 0x80;
     lv_tra_iga = 0;
     ign_tq_red_req_b = 0;
@@ -1032,7 +1032,7 @@ void lam_ch_cal_limit_load(uint8 c) /* 430069: 0x3B3C6 */
 }
 
 #if SW_GEN >= 430066   /* 430066+ */
-void tam_v404c1_latch(void) /* 430069: 0x3F942 */ { v_404C1 = tam; }
+void tam_v404c1_latch(void) /* 430069: 0x3F942 */ { tam_latched_ee = tam; }
 #endif
 
 #if SW_GEN >= 430066   /* 430066+: no counterpart in 430037/430056 */

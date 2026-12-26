@@ -42,7 +42,7 @@ void ee_store_dly_ad(void) /* 430069: 0x5B62E; name inferred */
         if (!b_FDB4_7 && !flt_o2_up_b2_diag)
             ADAPT_STEP(t_dly_ad_2_s16, t_dly_ad_mmv_2_s16)
     }
-    p = (struct ee_rec_v40d60 *)i_F9C0;
+    p = (struct ee_rec_v40d60 *)ee_record_scratch;
     p->v40cbe = t_dly_ad_1_s16;
     p->v40d60 = cat_diag_1;
     p->m40cc8[0] = BANK_B(0).m_40CC8;

@@ -233,14 +233,14 @@ void diag_timers_floor_2(void) /* 430069: 0x226FE */
 
 void sys_x_e424_init(void) /* 430069: 0x244C0 */ { x_E424 = 3; }
 
-/* Build a 3-byte DS2 ACK reply containing v_40172..v_40174. */
+/* Build a 3-byte DS2 ACK reply containing ds2_saved_cmd..ds2_saved_arg2. */
 void ds2_reply_saved_command_triplet(void) /* 430069: 0x24CDA */
 {
     DS2_REPLY.len = DS2_LEN(3);
     DS2_REPLY.status = DS2_ACK;
-    DS2_REPLY.data[0] = v_40172;
-    DS2_REPLY.data[1] = v_40173;
-    DS2_REPLY.data[2] = v_40174;
+    DS2_REPLY.data[0] = ds2_saved_cmd;
+    DS2_REPLY.data[1] = ds2_saved_arg1;
+    DS2_REPLY.data[2] = ds2_saved_arg2;
 }
 
 void fmon_misfire_delay_init(void) /* 430069: 0x2BE88 */ { v_401CF = 0x1E; }
@@ -335,7 +335,7 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
                 case 4: FLT_REPORT4(FLT_052 + 4, FDEF_2BE92(FLT_052 + 4), c_abc_inc_igcfb, c_abc_max_igcfb, flt_misfire_cyl5) break;
                 case 5: FLT_REPORT4(FLT_052 + 5, FDEF_2BE92(FLT_052 + 5), c_abc_inc_igcfb, c_abc_max_igcfb, flt_misfire_cyl6) break;
                 clr0:   /* cylinder 0's clear is placed after the last case (as in 430069 0x2C1D6) */
-                    FLT_CLR(v_410E0, FLT_052);
+                    FLT_CLR(fault_bits_1, FLT_052);
                 }
                 i = 0;
                 if (flt_misfire_cyl1) i = 1;
@@ -700,7 +700,7 @@ void can_amt_state_init(void) /* 430069: 0x5427A */
     b_FD1E_5 = 0;
     b_FD24_0 = 0;
     wheel = 0;
-    v_40111 = c_t_err_wheel;
+    wheel_error_timer = c_t_err_wheel;
     tq_conv_can = c_tq_conv_can;
 #if SW_GEN >= 430055   /* 430037 initialises only the part above */
     can_rx_egs_status = 0;
@@ -712,7 +712,7 @@ void can_amt_state_init(void) /* 430069: 0x5427A */
     t_tqi_amt_diag = 0;
     lv_eng_stop = 0;
     x_E1BA = c_t_iga_amt;
-    x_E1B8 = c_t_max_ctr_amt_diag;
+    amt_diag_counter_timer = c_t_max_ctr_amt_diag;
     i_FB56 = 0;
     b_FD20_11 = 0;
     i_FB5B = 0;
@@ -825,7 +825,7 @@ void lam_ramp_step_clamped(uint16 a, uint8 b, uint16 *p) /* 430069: 0x5C32C */
    lam_ctrl_main_step with the same record.  lam_lch_avg_check averages w8/wA into w20 and, unless lv_ld && b_FD94_9, compares
    absdiff_u16(hi(w20), hi(w1E)) against c_lam_mv_dyw: below sets b_FDB0_10, otherwise clears it and re-latches w1E/w22/w24
    (and copies bC5 to bB3 when the record is the active one, v_4071A).  lam_lch_delta_check does the same check on the
-   x_E33B / n_engine deltas against c_maf_dyw / c_n_dyw with b_FDB0_11. */
+   maf_high_byte / n_engine deltas against c_maf_dyw / c_n_dyw with b_FDB0_11. */
 struct lch {
     uint16 w0, w2, w4, w6, w8, wA;
     uint8 padC[0x1E - 0xC];
@@ -845,7 +845,7 @@ extern const uint16 c_n_dyw; /* 430069: 0x7079E */
 
 void lam_lch_delta_check(struct lch *p) /* 430069: 0x5C38A */
 {
-    if (absdiff_u16(x_E33B, p->w24.b.hi) < c_maf_dyw && absdiff_u16(n_engine, p->w22) < c_n_dyw) {
+    if (absdiff_u16(maf_high_byte, p->w24.b.hi) < c_maf_dyw && absdiff_u16(n_engine, p->w22) < c_n_dyw) {
         b_FDB0_11 = 1;
     } else {
         b_FDB0_11 = 0;
@@ -1043,7 +1043,7 @@ void fmon_flt161_diag(void) /* 430069: 0x561CC */
         if (dmtl_fault_latched)
             fmon_fault_type = 8;
         else
-            FLT_CLR(v_4110C, FLT_161);
+            FLT_CLR(fault_bits_2, FLT_161);
         FLT_REPORT(FLT_161, FDEF_56178(FLT_161), b_FDC6_1)
     }
 }
@@ -1097,7 +1097,7 @@ void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
     state_amt_old = 0;
     t_tqi_amt_diag = 0;
     x_E1BA = c_t_iga_amt;
-    x_E1B8 = c_t_max_ctr_amt_diag;
+    amt_diag_counter_timer = c_t_max_ctr_amt_diag;
     b_FD20_11 = 0;
     lv_hpa = 0;
     i_FB5B = 0;
@@ -1115,14 +1115,14 @@ void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
 #endif
 
 #if SW_GEN >= 430066   /* 430069 only: sched_task_100ms_engine's 430037 twin has no such call */
-/* lam_v401ba_map_update: unless opst_stop, v_401BA = f_51A16 of the two lookups (map c_6C6E4 over n_32 / maf_mes, curve c_6C6DC
+/* lam_v401ba_map_update: unless opst_stop, obd_calculated_load = f_51A16 of the two lookups (map c_6C6E4 over n_32 / maf_mes, curve c_6C6DC
    over amp_mes) */
 extern const uint8 c_6C6E4[], c_6C6DC[];
 extern uint8 tab_dmap_bw_u8(const uint8 *t, uint16 x, uint16 y), f_51A16(uint16 a, uint16 b);
 void lam_v401ba_map_update(void) /* 430069: 0x59348 */
 {
     if (!opst_stop)
-        v_401BA = f_51A16(tab_dcurve_w_u8(c_6C6DC, amp_mes), tab_dmap_bw_u8(c_6C6E4, n_32, maf_mes));
+        obd_calculated_load = f_51A16(tab_dcurve_w_u8(c_6C6DC, amp_mes), tab_dmap_bw_u8(c_6C6E4, n_32, maf_mes));
 }
 #endif
 

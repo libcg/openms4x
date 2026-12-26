@@ -50,7 +50,7 @@ void immo_main(void) /* 430069: 0x2DD6C; name inferred */
                         fmon_report_notype(FMON_REC(FLT_084), c_6D7C6, c_abc_inc_tout_imob, c_abc_max_tout_imob);
                         flt_immo_timeout = fmon_fault_active;
                         if (FMON(FLT_084).st & FMON_ST_TESTED)
-                            FLT_CLR(v_410E0, FLT_084);
+                            FLT_CLR(fault_bits_1, FLT_084);
                     } else
                         fmon_fault_type = 0;
                 }
@@ -59,7 +59,7 @@ void immo_main(void) /* 430069: 0x2DD6C; name inferred */
                     fmon_report_notype(FMON_REC(FLT_084), c_6D7C6, c_abc_inc_tout_imob, c_abc_max_tout_imob);
                     flt_immo_timeout = fmon_fault_active;
                     if (FMON(FLT_084).st & FMON_ST_TESTED)
-                        FLT_CLR(v_410E0, FLT_084);
+                        FLT_CLR(fault_bits_1, FLT_084);
                 } else
                     fmon_fault_type = 0;
                 b_FD80_15 = 0;
@@ -72,7 +72,7 @@ void immo_main(void) /* 430069: 0x2DD6C; name inferred */
                         fmon_report_notype(FMON_REC(FLT_084), c_6D7C6, c_abc_inc_tout_imob, c_abc_max_tout_imob);
                         flt_immo_timeout = fmon_fault_active;
                         if (FMON(FLT_084).st & FMON_ST_TESTED)
-                            FLT_CLR(v_410E0, FLT_084);
+                            FLT_CLR(fault_bits_1, FLT_084);
                     } else
                         fmon_fault_type = 0;
                 }
@@ -160,7 +160,7 @@ void immo_main(void) /* 430069: 0x2DD6C; name inferred */
                         fmon_report_notype(FMON_REC(FLT_083), c_6D7B0, c_abc_inc_imob, c_abc_max_imob);
                         b_FDBC_3 = fmon_fault_active;
                         if (FMON(FLT_083).st & FMON_ST_TESTED)
-                            FLT_CLR(v_410E0, FLT_083);
+                            FLT_CLR(fault_bits_1, FLT_083);
                     } else
                         fmon_fault_type = 0;
                     if (!b_FDBC_3) {
@@ -211,7 +211,7 @@ void immo_main(void) /* 430069: 0x2DD6C; name inferred */
                     fmon_report_notype(FMON_REC(FLT_084), c_6D7C6, c_abc_inc_tout_imob, c_abc_max_tout_imob);
                     flt_immo_timeout = fmon_fault_active;
                     if (FMON(FLT_084).st & FMON_ST_TESTED)
-                        FLT_CLR(v_410E0, FLT_084);
+                        FLT_CLR(fault_bits_1, FLT_084);
                 } else
                     fmon_fault_type = 0;
                 b_FD80_14 = 0;
@@ -580,7 +580,7 @@ void immo_flash_record_program(void) /* 430069: 0x2EF40 */
     }
 }
 
-/* immo_ee_read: immobilizer: restore the stored code from the two EEPROM-image blocks read into i_F9C0 */
+/* immo_ee_read: immobilizer: restore the stored code from the two EEPROM-image blocks read into ee_record_scratch */
 void immo_ee_read(void) /* 430069: 0x2F328; name inferred */
 {
     struct ecode *p;
@@ -588,7 +588,7 @@ void immo_ee_read(void) /* 430069: 0x2F328; name inferred */
     b_FD34_4 = 0;
     b_FD34_5 = 0;
     if (immo_code_word == 0xFEFE || immo_code_word == 0xECEC || immo_code_word == 0xC8C8) {
-        p = &i_F9C0;
+        p = &ee_record_scratch;
         if (ee_read_block(0x18, 14, 1) == 1) {
             v_401E8 = p->n;
             scratch_u32 = p->b;

@@ -285,15 +285,15 @@
 #define ldp_n_grd__isapwm_d_is                                 (0x001D0596)   /* isa_idle_pid_update axis over (eng_rpm_accel + 0x80) */
 #define ip_isapwm_d_is__n_grd                                  (0x001D37FC)   /* isa_idle_pid_update curve read into isapwm_d_is */
 #define ldpm_n_dif_cor_2                                       (0x001D1100)   /* isa_idle_pid_update axis over isa_rpm_err_corr */
-#define ip_isapwm_neg_i_is__n_dif_kor                          (0x001E2546)   /* isa_idle_pid_update curve added to v_40856 */
-#define ip_isapwm_pos_i_is__n_dif_cor                          (0x001E2556)   /* isa_idle_pid_update curve added to v_40856 */
+#define ip_isapwm_neg_i_is__n_dif_kor                          (0x001E2546)   /* isa_idle_pid_update curve added to isapwm_i_is */
+#define ip_isapwm_pos_i_is__n_dif_cor                          (0x001E2556)   /* isa_idle_pid_update curve added to isapwm_i_is */
 #define ldp_n_dif_cor__isapwm_p_is                             (0x001D1112)   /* isa_idle_pid_update axis over isa_rpm_err_corr */
 #define ip_isapwm_p_is__n_dif_cor                              (0x001D3806)   /* isa_idle_pid_update curve read into isapwm_p_is */
 #define ldpm_tco_2                                             (0x001D060D)   /* teg_model_update axis over tco */
 #define ip_lamb_ch_max_sa__tco                                 (0x001E2978)   /* teg_model_update curve, the lamb_ch upper limit */
 #define ip_lamb_ch_min_sa__tco                                 (0x001E2988)   /* teg_model_update curve, the lamb_ch lower limit */
 #define ldp_n__tps_max_tps_ratio_diag                          (0x001D0A62)   /* thr_pos_plaus_diag axis over n_32 */
-#define ip_tps_max_tps_ratio_diag__n                           (0x001F2154)   /* thr_pos_plaus_diag curve, the x_E156/x_E158 limit */
+#define ip_tps_max_tps_ratio_diag__n                           (0x001F2154)   /* thr_pos_plaus_diag curve, the tps_av_1_lo_u8/tps_av_2_lo_u8 limit */
 #define ldpm_n_32_28                                           (0x001D01B8)   /* eng_thermal_rpm_limit map axis over n_32 */
 #define ldpm_maf_sub_diag_1                                    (0x001D01C5)   /* eng_thermal_rpm_limit map axis over maf_sub_diag >> 8 */
 #define id_tco_sp_ect_acin__n__maf_sub                         (0x001D1E95)   /* eng_thermal_rpm_limit map read into tco_sp (cfg_can_egs_present set) */
@@ -394,7 +394,7 @@
 #define ip_t_vls_cyc_afl_max__n__maf                           (0x001E02F8)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
 #define ip_t_vls_cyc_afr_max__n__maf                           (0x001E0338)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
 #define ldp_n__o2_int_max_at                                   (0x001D00F8)   /* lam_cat_osc_thresh_calc axis over n_32 */
-#define ldp_maf__o2_int_max_at                                 (0x001D00FF)   /* lam_cat_osc_thresh_calc axis over x_E33B */
+#define ldp_maf__o2_int_max_at                                 (0x001D00FF)   /* lam_cat_osc_thresh_calc axis over maf_high_byte */
 #define id_o2_int_max_at__n__maf                               (0x001E11F4)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 set */
 #define id_o2_int_max_mt__n__maf                               (0x001E123C)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 clear */
 #define ldp_vls_cat_o2_sum__o2_cat_int_m                       (0x001D134E)   /* lam_cat_osc_thresh_calc axis over high word of vls_cat_o2_sum_long */

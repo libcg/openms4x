@@ -16,7 +16,7 @@
         fmon_report_ee(err); \
         b_FDBA_10 = fmon_fault_active; \
         if (FMON(FLT_074).st & FMON_ST_TESTED) \
-            FLT_CLR(v_410E0, FLT_074); \
+            FLT_CLR(fault_bits_1, FLT_074); \
         b_FD7E_15 = 1; \
     }
 

@@ -595,7 +595,7 @@ void cp_diag(void) /* 430069: 0x20F1C; name inferred */
                 flt_cp_purge_flow = fmon_fault_active;
                 if (!(FMON(FLT_125).st & FMON_ST_TESTED))
                     goto upd;
-                FLT_CLR(v_410E0, FLT_125);
+                FLT_CLR(fault_bits_1, FLT_125);
                 goto upd;
             lo:
                 if (tco <= c_tco_min_diagcps || !b_FD96_7)
@@ -610,7 +610,7 @@ void cp_diag(void) /* 430069: 0x20F1C; name inferred */
             clr:
                 fmon_fault_type = 0;
             upd:
-                FLT_CLR(v_4110C, FLT_125);
+                FLT_CLR(fault_bits_2, FLT_125);
                 v_40574 = v_4071C;
                 v_40576 = c_lam_mv_dif_cp_diagcps;
                 v_40578 = 0xFFFF;
@@ -851,10 +851,10 @@ void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 						fmon_report(FMON_REC(FLT_125), c_6DB4C);
 						flt_cp_purge_flow = fmon_fault_active;
 						if (FMON(FLT_125).st & FMON_ST_TESTED)
-							FLT_CLR(v_410E0, FLT_125);
+							FLT_CLR(fault_bits_1, FLT_125);
 					} else
 						fmon_fault_type = 0;
-					FLT_CLR(v_4110C, FLT_125);
+					FLT_CLR(fault_bits_2, FLT_125);
 					v_40574 = v_4071C;
 					v_40576 = c_lam_mv_dif_cp_diagcps;
 					v_40578 = sum_diag_diagcps;
@@ -870,7 +870,7 @@ void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 					fmon_report(FMON_REC(FLT_125), c_6DB4C);
 					flt_cp_purge_flow = fmon_fault_active;
 					if (FMON(FLT_125).st & FMON_ST_TESTED)
-						FLT_CLR(v_410E0, FLT_125);
+						FLT_CLR(fault_bits_1, FLT_125);
 				} else
 					fmon_fault_type = 0;
 				v_40574 = v_4071C;
@@ -893,7 +893,7 @@ void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 extern uint8 x_E33B;
 extern uint16 abs_s16_to_u16(sint16 x), f_515C2(uint16 a, uint16 b);
 /* cps_diag_stuck_check: canister purge diagnosis, the step before cps_diag_flow_check (037 twin at 0x217C4). While the pass count sum_cppwm_diagcps
-   is below c_sum_cppwm_diagcps_max and the test conditions hold (cps_diag_tco_cond, |idle_rpm_err| below c_n_dif_diagcps, x_E33B below c_maf_max_diagcps,
+   is below c_sum_cppwm_diagcps_max and the test conditions hold (cps_diag_tco_cond, |idle_rpm_err| below c_n_dif_diagcps, maf_high_byte below c_maf_max_diagcps,
    and ds2_act_purge_state == 1 if any of vanos_in_timer_done / vanos_ex_timer_done / flag_iga_overrun_act), b_FD96_13 runs the test: start (x_E408 =
    c_t_diagcps_n_2, cppwm cppwm limited to 0x0FFF, the two timers v_40744 / v_40746, the n_engine reference n_diagcps),
    then the cppwm ramp after v_40744 and the engine-speed check that counts sum_diag_diagcps, and the end when v_40746
@@ -925,7 +925,7 @@ extern bit b_FD96_12;
 void cps_diag_stuck_check(void) /* 430069: 0x1F656; name inferred */
 {
 	if (sum_cppwm_diagcps < c_sum_cppwm_diagcps_max) {
-		if (cps_diag_tco_cond() && abs_s16_to_u16(idle_rpm_err) < c_n_dif_diagcps && x_E33B < c_maf_max_diagcps
+		if (cps_diag_tco_cond() && abs_s16_to_u16(idle_rpm_err) < c_n_dif_diagcps && maf_high_byte < c_maf_max_diagcps
 		    && (!(vanos_in_timer_done || vanos_ex_timer_done || flag_iga_overrun_act) || ds2_act_purge_state == 1)) {
 			if (b_FD96_13) {
 				if (!b_FD96_2 && !cp_diag_step_req) {
@@ -986,10 +986,10 @@ void cps_diag_stuck_check(void) /* 430069: 0x1F656; name inferred */
 					fmon_report(FMON_REC(FLT_125), c_6DB4C);
 					flt_cp_purge_flow = fmon_fault_active;
 					if (FMON(FLT_125).st & FMON_ST_TESTED)
-						FLT_CLR(v_410E0, FLT_125);
+						FLT_CLR(fault_bits_1, FLT_125);
 				} else
 					fmon_fault_type = 0;
-				FLT_CLR(v_4110C, FLT_125);
+				FLT_CLR(fault_bits_2, FLT_125);
 				F1F656_FRAME();
 			} else {
 				b_FD96_8 = 0;

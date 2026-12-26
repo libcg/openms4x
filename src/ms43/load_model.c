@@ -139,7 +139,7 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
 
     x_E340 = muldiv_u16_sat(maf, n_engine, 0x8000) >> 1;
     pq_main_col = div_frac_u8_sat(map_, amp_mes);
-    pq_turb_sys = div_frac_u8_sat(sub_u16_sat((uint16)pq_main_col + x_E2F6, 0x0100), x_E2F6);
+    pq_turb_sys = div_frac_u8_sat(sub_u16_sat((uint16)pq_main_col + fac_pq_isa, 0x0100), fac_pq_isa);
     x_E31A = tab_curve_near_u16(T_4C9C, pq_turb_sys);
     maf_add_isa_sub_diag = muldiv_u16_sat(v_406AA, x_E31A, n_engine);
     if (!b_FD14_9 || !b_FD14_10)
@@ -180,7 +180,7 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     if (v_40189 == 0)
 #endif
     {
-        if (tab_curve_near_u16(T_4CA4, x_E33B) < x_E33E && ac_load_delay_tmr < c_maf_dif_dly_er) {
+        if (tab_curve_near_u16(T_4CA4, maf_high_byte) < x_E33E && ac_load_delay_tmr < c_maf_dif_dly_er) {
             ac_load_delay_tmr = c_maf_dif_dly_er;
             b_FD2A_12 = 1;
         }

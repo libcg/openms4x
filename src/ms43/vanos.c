@@ -225,9 +225,9 @@ void vls_diag(uint8 k) /* 430069: 0x1E80C; name inferred */
         } else if (p->w12A >= c_vls_cycnr_afl_ratio_mv_max)
             fmon_fault_type = 4;
         else if (p == &v_ch_40C6A)
-            FLT_CLR(v_4110C, FLT_030);
+            FLT_CLR(fault_bits_2, FLT_030);
         else
-            FLT_CLR(v_4110C, FLT_040);
+            FLT_CLR(fault_bits_2, FLT_040);
         if (p == &v_ch_40C6A) {
             FLT_REPORT(FLT_030, c_6D322, b_FDB4_14)
             v_4058C = mul_u16_shr8_sat(p->w128, c_vls_max_cycnr >> 1);

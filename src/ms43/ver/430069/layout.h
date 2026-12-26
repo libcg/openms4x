@@ -69,9 +69,9 @@
 #define FMEM_ENV_B_FL        (0x40)
 #define FMEM_ENV_C_FL        (0x64)
 #define FMEM_ENV_D_FL        (0x88)
-#define FMEM_BLOCK           (0x9C)   /* v_4102E block */
-#define FMEM_BLOCK_LEN       (35)   /* bytes of v_4102E stored */
-#define FMEM_BLOCK_CLR       (36)   /* bytes of v_4102E cleared when nothing is kept */
+#define FMEM_BLOCK           (0x9C)   /* fmem_snapshot_lam_1 block */
+#define FMEM_BLOCK_LEN       (35)   /* bytes of fmem_snapshot_lam_1 stored */
+#define FMEM_BLOCK_CLR       (36)   /* bytes of fmem_snapshot_lam_1 cleared when nothing is kept */
 #define FMEM_BLOCK_FAULT     (0xBD)   /* = fmem_env_slot_idx (block byte 33/25): fault of the block, 0xFF = any */
 #define FMEM_FLAGS           (0xBF)   /* bits 4..6 = b_FD46_6 / _8 / _9 */
 #define FMEM_4019A           (0xC0)   /* v_4019A[6] */
@@ -205,7 +205,7 @@
 #define TASKQ_CODE_3E        (0x3E)
 #define TASKQ_CODE_3F        (0x3F)
 #define FMEM_ACTIVE_ID_END   (0x4A)
-#define FMEM_REPLY4_VALUE    (v_401BA)
+#define FMEM_REPLY4_VALUE    (obd_calculated_load)
 #define CH_OFS_B1            (0xB1)
 #define CH_OFS_C4            (0xC4)
 #define CH5D_PAD16_LEN       (0x9F)

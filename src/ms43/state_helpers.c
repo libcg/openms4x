@@ -128,8 +128,8 @@ void cb_clr_fd4a_12(void) /* 430069: 0x4274C */ { b_FD4A_12 = 0; }
 #endif
 #if SW_GEN >= 430055
 void can_clear_steering_angle(void) /* 430069: 0x562D0 */ { ang_pste = 0; }
-void isa_shutdown_enter_state_1(void) /* 430069: 0x31A30 */ { v_401F1 = 1; }
-void isa_shutdown_enter_state_6(void) /* 430069: 0x31C7E */ { v_401F1 = 6; }
+void isa_shutdown_enter_state_1(void) /* 430069: 0x31A30 */ { isa_shutdown_state = 1; }
+void isa_shutdown_enter_state_6(void) /* 430069: 0x31C7E */ { isa_shutdown_state = 6; }
 #endif
 
 /* Twins found through their slot in the seg6.ds task table (the 430037 bytes differ only by the bit layout, so an

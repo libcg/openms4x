@@ -225,7 +225,7 @@ void tabcalc_load_torque_step(void) /* 430069: 0x170A4 */
     temp_sub_wall_puc_up_2 = tab_curve_u16(ip_temp_sub_wall_puc_up_2__maf_k);
     goto L_17378;
 L_172C2:
-    if (!b_FD38_14) goto L_17318;
+    if (!pvs_above_ivvt_full_load_threshold) goto L_17318;
     tab_axis_x_u16(ldpm_n_11, n_engine);
     temp_sub_up_1 = tab_curve_u16(ip_temp_sub_ivvt_fl_up_1__n);
     temp_sub_up_2 = tab_curve_u16(ip_temp_sub_ivvt_fl_up_2__n);
@@ -295,7 +295,7 @@ L_1767C:
     temp_sub_ecf_up_2 = (tab_map_u16(ip_temp_ecf_up_2__ecfpwm_ecf__ma)) - 32768;
     temp_sub_wall_ecf_up_2 = (tab_map_u16(ip_temp_wall_ecf_up_2__ecfpwm_ec)) - 32768;
     tab_axis_x_u16(ldpm_n_17, n_engine);
-    tab_axis_y_u8(ldpm_vs_17, v_4047F);
+    tab_axis_y_u8(ldpm_vs_17, vehicle_speed_u8);
     temp_sub_vs_up_1 = mul_s16_shr8_sat((tab_map_u16(ip_temp_sub_vs_up_1__n__vs)) - 32768, v_400A2 << 1);
     temp_sub_vs_up_2 = mul_s16_shr8_sat((tab_map_u16(ip_temp_sub_vs_up_2__n__vs)) - 32768, v_400A2 << 1);
     temp_sub_wall_vs_up_1 = mul_s16_shr8_sat((tab_map_u16(ip_temp_sub_wall_vs_up_1__n__vs)) - 32768, v_400A6 << 1);
@@ -444,7 +444,7 @@ L_17F34:
     temp_sub_puc_down_2 = scale_u16_knee_0842(temp_sub_puc_up_2, c_fac_temp_sub_puc_down);
     temp_sub_wall_puc_down_1 = scale_u16_knee_0842(temp_sub_wall_puc_up_1, c_fac_temp_sub_wall_puc_down);
     temp_sub_wall_puc_down_2 = scale_u16_knee_0842(temp_sub_wall_puc_up_2, c_fac_temp_sub_wall_puc_down);
-    if (!b_FD38_14) goto L_17FC6;
+    if (!pvs_above_ivvt_full_load_threshold) goto L_17FC6;
     temp_sub_down_1 = scale_u16_knee_0842(temp_sub_up_1, c_fac_temp_sub_ivvt_fl_down_1);
     temp_sub_down_2 = scale_u16_knee_0842(temp_sub_up_2, c_fac_temp_sub_ivvt_fl_down_2);
     temp_wall_down_1 = scale_u16_knee_0842(temp_wall_up_1, c_fac_temp_sub_wall_ivvt_fl_down);

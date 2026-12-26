@@ -169,18 +169,18 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     lv_vls_down_afr_2 = 0;
     lv_vls_down_maf_int_puc = 0;
     lv_vls_down_maf_int = 0;
-    v_40D0F = 0x80;
-    v_40E7D = 0x80;
+    vls_eol_ti_factor_1 = 0x80;
+    vls_eol_ti_factor_2 = 0x80;
     v_403DB = 0;
     maf_int_puc_vls_down = 0;
     maf_int_vls_down = 0;
     maf_int_diag_afl = 0;
     maf_int_diag_afr = 0;
     v40133_mask_clr(2);
-    v_403DA = 0;
+    vls_eol_test_state = 0;
     ds2_act_thr_state = 0;
-    v_40D0F = 0x80;
-    v_40E7D = 0x80;
+    vls_eol_ti_factor_1 = 0x80;
+    vls_eol_ti_factor_2 = 0x80;
     lam_bank_d4c_bit3_init();
     lam_bank_d4c_bit4_init();
     fmem_bank_b_flags_clear();
@@ -302,7 +302,7 @@ void sys_state_crank_entry(void) /* 430069: 0x495DC; name inferred */
 #if SW_GEN >= 430055
 		x_E39E = mul_u16_sat(c_t_max_ecu, 100);
 		if (c_t_mtc_isa_off == 0)
-			v_401F1 = 1;
+			isa_shutdown_state = 1;
 		else
 			x_E434 = c_t_mtc_isa_off;
 #else
@@ -328,7 +328,7 @@ void sys_state_run_step(void) /* 430069: 0x496AC; name inferred */
 #if SW_GEN >= 430055
 	x_E39E = mul_u16_sat(c_t_max_ecu, 100);
 	if (c_t_mtc_isa_off == 0)
-		v_401F1 = 1;
+		isa_shutdown_state = 1;
 	else
 		x_E434 = c_t_mtc_isa_off;
 #else
@@ -431,7 +431,7 @@ void sys_state_start_defaults(void) /* 430069: 0x497D2; name inferred */
 }
 
 
-/* sys_state_afterrun_enter (037 0x4ED24): the fixed steps, x_E39E = mul_u16_sat(c_t_max_ecu, 100), (430069: v_401F1 = 1 when
+/* sys_state_afterrun_enter (037 0x4ED24): the fixed steps, x_E39E = mul_u16_sat(c_t_max_ecu, 100), (430069: isa_shutdown_state = 1 when
    c_t_mtc_isa_off is 0, else x_E434 = c_t_mtc_isa_off), three more steps and warm_reinit, then xb_E2D6, xb_E2F4, v_40852,
    b_FD34_7 and b_FD34_6 cleared; 430069 then reloads the sync state as sys_state_crank_reinit does. */
 void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
@@ -446,7 +446,7 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
 #endif
 #if SW_GEN >= 430055
 	if (c_t_mtc_isa_off == 0)
-		v_401F1 = 1;
+		isa_shutdown_state = 1;
 	else
 		x_E434 = c_t_mtc_isa_off;
 #endif
@@ -476,7 +476,7 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
 /* sys_state_afterrun_exit (037 0x4EDC4): leave the state sys_state_main_relay_on enters: clear x_E39E, v_400FD and bit 3 of v_401AF (flag_afterrun_req,
  * and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0), then x_EFC8, fco, v_4070C; unless bit 0 of ecu_diag_mode_flags,
  * x_E3C4 = c_t_efp_prev, bit 0 of v_401AF likewise, and with b_FDBA_10 fault FLT_074 marked tested and confirmed.
- * 430069 also clears lv_eng_stop, v_401F1 and x_E434 at the end. */
+ * 430069 also clears lv_eng_stop, isa_shutdown_state and x_E434 at the end. */
 extern const uint8 c_t_efp_prev; /* 430069: 0x70C94 */
 extern void fmon_confirm(struct fmon *o, const struct t22w *t);
 void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
@@ -516,7 +516,7 @@ void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
 	hw_cc_ch5_ch7_disable_a();
 #if SW_GEN >= 430055
 	lv_eng_stop = 0;
-	v_401F1 = 0;
+	isa_shutdown_state = 0;
 	x_E434 = 0;
 #endif
 }
@@ -633,7 +633,7 @@ void sys_ee_fault_flags_update(void) /* 430069: 0x582DE; name inferred */
 		fmon_report_ee(0x0380);
 		b_FDBA_10 = fmon_fault_active;
 		if (FMON(FLT_074).st & FMON_ST_TESTED)
-			FLT_CLR(v_410E0, FLT_074);
+			FLT_CLR(fault_bits_1, FLT_074);
 		ds2_i_f8f8_state_step();
 		if (i_F8F8 == 2 || i_F8F8 == 3) {
 			fault_rec_startup_clear();

@@ -19,7 +19,7 @@ extern uint16 i_F9C0;
 extern uint16 * x_E356;
 extern volatile bit b_FDE8_3, b_FDE8_11;
 
-/* ee_read_block: read a block of EEPROM words into i_F9C0 (polled), result 0 busy, 1 done, 2 error, 3 not ready */
+/* ee_read_block: read a block of EEPROM words into ee_record_scratch (polled), result 0 busy, 1 done, 2 error, 3 not ready */
 /* ee_store_all_records (037 0x3F2FE): store every EEPROM record. Mode 4 only reports 1 (never stored, i_FB69 == 0) or 3; the
    other modes store all records and set i_FB69, and the return value is left unset as in stock (the only caller,
    sys_ee_fault_flags_update, passes 6 and ignores it). 037 stores v405a4 in v40f5c's slot and has no v401d8, v404c1 or bfd1c12 store. */
@@ -109,7 +109,7 @@ uint8 ee_read_block(uint16 a, uint16 n, uint8 poll) /* 430069: 0x3D7B0 */
             b_FD44_13 = 1;
             b_FD44_15 = 0;
             b_FD44_14 = 0;
-            x_E356 = &i_F9C0;
+            x_E356 = &ee_record_scratch;
             ee_word_addr = a >> 1;
             x_E35A = add_u16_sat(a >> 1, n >> 1);
             if (poll == 1) {
@@ -198,7 +198,7 @@ uint8 ee_write_block(uint16 a, uint16 n, uint8 poll) /* 430069: 0x3D918 */
         b_FD46_1 = 0;
         b_FD46_2 = 0;
         b_FD46_0 = 0;
-        x_E356 = &i_F9C0;
+        x_E356 = &ee_record_scratch;
         ee_word_addr = a >> 1;
         x_E35A = add_u16_sat(a >> 1, n >> 1);
         ee_cmd_ewen();
@@ -272,7 +272,7 @@ uint8 ee_write_block(uint16 a, uint16 n, uint8 poll) /* 430069: 0x3D918 */
             fmon_report_ee(0x0040);
             b_FDBA_10 = fmon_fault_active;
             if (FMON(FLT_074).st & FMON_ST_TESTED)
-                FLT_CLR(v_410E0, FLT_074);
+                FLT_CLR(fault_bits_1, FLT_074);
         } else {
             x_E39C = 1;
             res = 0;
@@ -286,7 +286,7 @@ uint8 ee_write_block(uint16 a, uint16 n, uint8 poll) /* 430069: 0x3D918 */
             fmon_report_ee(0x0040);
             b_FDBA_10 = fmon_fault_active;
             if (FMON(FLT_074).st & FMON_ST_TESTED)
-                FLT_CLR(v_410E0, FLT_074);
+                FLT_CLR(fault_bits_1, FLT_074);
         }
     } else if (b_FD46_0) {
         res = 1;
@@ -295,7 +295,7 @@ uint8 ee_write_block(uint16 a, uint16 n, uint8 poll) /* 430069: 0x3D918 */
         fmon_report_ee(0x0040);
         b_FDBA_10 = fmon_fault_active;
         if (FMON(FLT_074).st & FMON_ST_TESTED)
-            FLT_CLR(v_410E0, FLT_074);
+            FLT_CLR(fault_bits_1, FLT_074);
     } else
         res = 0;
     return res;
@@ -479,7 +479,7 @@ extern void ee_load_rec_c6ffb2(void), ee_load_fault_store(void), rom_cal_ident_c
 
 /* ee_startup_restore_all (037 0x2F2EE): start-up restore. Loads the EEPROM records (the full set only when b_FD1A_12
    is set), marks a missing 0xA8 ROM tag in sys_ee_fault_flags, latches the coolant ADC and runs the start checks.
-   037 has no n_lim / v_404C1 records or km_ctr_supp_check here, and loads v_405A4 earlier. */
+   037 has no n_lim / tam_latched_ee records or km_ctr_supp_check here, and loads v_405A4 earlier. */
 void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 {
 	ee_load_rec_c6ffb2();

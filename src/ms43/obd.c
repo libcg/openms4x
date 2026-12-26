@@ -37,8 +37,8 @@ extern struct s12b v_411E4[0xA2];
 #if SW_GEN >= 430066
 extern void obd_pid_reply_air_stat(uint8 a);
 #define REPLY12()   obd_pid_reply_air_stat((uint8)sa_pump_relay_cmd)
-#define REPLY4_CUR  v_401BA
-#define REPLY4_REC  v_4104A
+#define REPLY4_CUR  obd_calculated_load
+#define REPLY4_REC  fmem_snapshot_obd_load
 #define PID_LOAD_REPLY(a)  obd_pid_reply_u8(a)
 #else
 #if SW_VARIANT_70
@@ -58,7 +58,7 @@ void f37_14E26(uint16 a);
 #define PID_LOAD_REPLY(a)  f37_14E26(a)
 #endif
 #define REPLY4_CUR  eng_load
-#define REPLY4_REC  ((uint16)v_4104A << 8)
+#define REPLY4_REC  ((uint16)fmem_snapshot_obd_load << 8)
 /* PID_SEC_AIR reply (obd_pid_reply_air_stat) takes no argument in 430037/430056 */
 extern void obd_pid_reply_air_stat(void);
 #define REPLY12()   obd_pid_reply_air_stat()
@@ -330,25 +330,25 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
         } else if (x_E613 == 0) {
             switch (x_E612) {
             case PID_FREEZE_DTC: obd_m02_freeze_dtc(); break;
-            case PID_FUEL_SYS: obd_pid_fuel_sys(v_41036, v_41038, v_4103E, v_41040); break;
+            case PID_FUEL_SYS: obd_pid_fuel_sys(fmem_snapshot_lam_state_1_b1, fmem_snapshot_lam_state_1_b2, fmem_snapshot_lam_state_2_b1, fmem_snapshot_lam_state_2_b2); break;
             case PID_LOAD: PID_LOAD_REPLY(REPLY4_REC); break;
             case PID_COOLANT: obd_pid_reply_temp(ff_tco_raw); break;
-            case PID_STFT_B1: obd_pid_reply_fuel_trim(v_4102E); break;
-            case PID_LTFT_B1: obd_pid_reply_fuel_trim(v_4103A); break;
+            case PID_STFT_B1: obd_pid_reply_fuel_trim(fmem_snapshot_lam_1); break;
+            case PID_LTFT_B1: obd_pid_reply_fuel_trim(fmem_snapshot_ti_ad_fac_1); break;
             case PID_STFT_B2:
-                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(v_41030); else obd_tx_more = OBD_NO_REPLY;
+                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(fmem_snapshot_lam_2); else obd_tx_more = OBD_NO_REPLY;
                 break;
             case PID_LTFT_B2:
-                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(v_4103C); else obd_tx_more = OBD_NO_REPLY;
+                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(fmem_snapshot_ti_ad_fac_2); else obd_tx_more = OBD_NO_REPLY;
                 break;
-            case PID_RPM: obd_pid_reply_rpm(v_41042); break;
-            case PID_SPEED: obd_pid_reply_speed(v_4104B); break;
+            case PID_RPM: obd_pid_reply_rpm(fmem_snapshot_n_engine); break;
+            case PID_SPEED: obd_pid_reply_speed(fmem_snapshot_vs); break;
 #if SW_GEN >= 430066   /* freeze-frame PIDs 0x0E..0x12 are 430069 only */
-            case PID_TIMING_ADV: obd_pid_reply_ign_adv((uint8)~v_41048); break;
+            case PID_TIMING_ADV: obd_pid_reply_ign_adv((uint8)~fmem_snapshot_iga_cyl_1); break;
             case PID_IAT: obd_pid_reply_temp(ff_tia); break;
-            case PID_MAF: obd_pid_reply_maf(v_41044); break;
-            case PID_THROTTLE: obd_pid_reply_tps(v_41046); break;
-            case PID_SEC_AIR: obd_pid_reply_air_stat(v_41049); break;
+            case PID_MAF: obd_pid_reply_maf(fmem_snapshot_maf_flow); break;
+            case PID_THROTTLE: obd_pid_reply_tps(fmem_snapshot_tps_ch1_adc); break;
+            case PID_SEC_AIR: obd_pid_reply_air_stat(fmem_snapshot_sa_pump_relay_cmd); break;
 #endif
             default: obd_tx_more = OBD_NO_REPLY; break;
             }

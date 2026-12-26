@@ -436,7 +436,7 @@ void pvs_diag(void) /* 430069: 0x135EC */
             fmon_report_tstinit(FMON_REC(FLT_105), c_6D994, c_abc_inc_pvs_ratio, c_abc_max_pvs_ratio);
             b_FDBE_9 = fmon_fault_active;
             if (FMON(FLT_105).st & FMON_ST_TESTED)
-                FLT_CLR(v_410E0, FLT_105);
+                FLT_CLR(fault_bits_1, FLT_105);
         } else
             fmon_fault_type = 0;
     } else if (pvs_ch2_adc < c_v_pvs_min_diag_2 && pvs_ch1_adc > c_v_pvs_min_diag_min_1) {
@@ -446,7 +446,7 @@ void pvs_diag(void) /* 430069: 0x135EC */
             fmon_report_tstinit(FMON_REC(FLT_105), c_6D994, c_abc_inc_pvs_ratio, c_abc_max_pvs_ratio);
             b_FDBE_9 = fmon_fault_active;
             if (FMON(FLT_105).st & FMON_ST_TESTED)
-                FLT_CLR(v_410E0, FLT_105);
+                FLT_CLR(fault_bits_1, FLT_105);
         } else
             fmon_fault_type = 0;
     }
@@ -487,7 +487,7 @@ void pedal_etc_predrive_diag(void) /* 430069: 0x49AB0 */
     fmon_report(v_411DA + FLT_064, c_6D08E + FLT_064);
     b_FDBA_0 = fmon_fault_active;
     if (v_411DA[FLT_064].st & FMON_ST_TESTED)
-        FLT_CLR(v_410E0, FLT_064);
+        FLT_CLR(fault_bits_1, FLT_064);
     b_FD18_6 = 0;
     lv_cru_main_swi = 0;
     lv_cru_off_irr = 0;
@@ -547,7 +547,7 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 						fmon_report(FMON_REC(FLT_111), c_6DA18);
 						b_FDBE_15 = fmon_fault_active;
 						if (FMON(FLT_111).st & FMON_ST_TESTED)
-							FLT_CLR(v_410E0, FLT_111);
+							FLT_CLR(fault_bits_1, FLT_111);
 					} else
 						fmon_fault_type = 0;
 				}
@@ -557,7 +557,7 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 					fmon_report(FMON_REC(FLT_112), c_6DA2E);
 					b_FDC0_0 = fmon_fault_active;
 					if (FMON(FLT_112).st & FMON_ST_TESTED)
-						FLT_CLR(v_410E0, FLT_112);
+						FLT_CLR(fault_bits_1, FLT_112);
 				} else
 					fmon_fault_type = 0;
 			}
@@ -568,7 +568,7 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 				fmon_report(FMON_REC(FLT_111), c_6DA18);
 				b_FDBE_15 = fmon_fault_active;
 				if (FMON(FLT_111).st & FMON_ST_TESTED)
-					FLT_CLR(v_410E0, FLT_111);
+					FLT_CLR(fault_bits_1, FLT_111);
 			} else
 				fmon_fault_type = 0;
 		}
@@ -581,7 +581,7 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 					fmon_report(FMON_REC(FLT_113), c_6DA44);
 					b_FDC0_1 = fmon_fault_active;
 					if (FMON(FLT_113).st & FMON_ST_TESTED)
-						FLT_CLR(v_410E0, FLT_113);
+						FLT_CLR(fault_bits_1, FLT_113);
 				} else
 					fmon_fault_type = 0;
 			}
@@ -591,7 +591,7 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 				fmon_report(FMON_REC(FLT_113), c_6DA44);
 				b_FDC0_1 = fmon_fault_active;
 				if (FMON(FLT_113).st & FMON_ST_TESTED)
-					FLT_CLR(v_410E0, FLT_113);
+					FLT_CLR(fault_bits_1, FLT_113);
 			} else
 				fmon_fault_type = 0;
 		}
@@ -669,7 +669,7 @@ uint16 pedal_stuck_limit_diag(uint16 a, uint16 b) /* 430069: 0x12A84; name infer
 					fmon_report(FMON_REC(FLT_118), c_6DAB2);
 					b_FDC0_6 = fmon_fault_active;
 					if (FMON(FLT_118).st & FMON_ST_TESTED)
-						FLT_CLR(v_410E0, FLT_118);
+						FLT_CLR(fault_bits_1, FLT_118);
 				} else
 					fmon_fault_type = 0;
 			}
@@ -690,7 +690,7 @@ uint16 pedal_stuck_limit_diag(uint16 a, uint16 b) /* 430069: 0x12A84; name infer
 			fmon_report(FMON_REC(FLT_118), c_6DAB2);
 			b_FDC0_6 = fmon_fault_active;
 			if (FMON(FLT_118).st & FMON_ST_TESTED)
-				FLT_CLR(v_410E0, FLT_118);
+				FLT_CLR(fault_bits_1, FLT_118);
 		} else
 			fmon_fault_type = 0;
 	}

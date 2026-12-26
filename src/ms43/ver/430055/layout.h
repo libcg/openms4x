@@ -69,9 +69,9 @@
 #define FMEM_ENV_B_FL        (0x3E)
 #define FMEM_ENV_C_FL        (0x62)
 #define FMEM_ENV_D_FL        (0x86)
-#define FMEM_BLOCK           (0x9A)   /* v_4102E block */
-#define FMEM_BLOCK_LEN       (27)   /* bytes of v_4102E stored */
-#define FMEM_BLOCK_CLR       (28)   /* bytes of v_4102E cleared when nothing is kept */
+#define FMEM_BLOCK           (0x9A)   /* fmem_snapshot_lam_1 block */
+#define FMEM_BLOCK_LEN       (27)   /* bytes of fmem_snapshot_lam_1 stored */
+#define FMEM_BLOCK_CLR       (28)   /* bytes of fmem_snapshot_lam_1 cleared when nothing is kept */
 #define FMEM_BLOCK_FAULT     (0xB3)   /* = fmem_env_slot_idx (block byte 33/25): fault of the block, 0xFF = any */
 #define FMEM_FLAGS           (0xB5)   /* bits 4..6 = b_FD46_6 / _8 / _9 */
 #define FMEM_4019A           (0xB6)   /* v_4019A[6] */
