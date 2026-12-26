@@ -206,6 +206,23 @@ def main():
     rc, o, e = run_cli(['--base', pz55, '--donor', p64, '--version', '430055', '-o', os.path.join(tmp, 'x.bin')])
     check('430069 donor refused by the 430055 build', rc == 2)
 
+    # 430070 hook (source-only images + synthetic donor)
+    os.environ['SW_VERSION'] = '430070'
+    rc = B.main(['--version', '430070'])
+    check('build 430070: exit 0', rc == 0, str(rc))
+    zc70 = open(os.path.join(C.ROOT, 'images', 'ms43_430070_zerocal.bin'), 'rb').read()
+    code70 = open(os.path.join(C.ROOT, 'images', 'ms43_430070_code.bin'), 'rb').read()
+    H70 = H.of(430070)
+    check('430070: code sha256 == published source_code', C.sha256(code70) == H70['source_code'])
+    check('430070: zerocal sha256 == published source_zerocal', C.sha256(zc70) == H70['source_zerocal'])
+    check('430070: zero-cal cal region zero', not any(zc70[0x70000:0x7F000]))
+    pz70 = os.path.join(tmp, 'z70.bin'); open(pz70, 'wb').write(zc70)
+    p64_70 = os.path.join(tmp, 'c70.bin'); open(p64_70, 'wb').write(synth_cal(430070))
+    rc, o, e = run_cli(['--base', pz70, '--donor', p64_70, '--version', '430070', '-o', os.path.join(tmp, 'm70.bin'), '--fix-checksums'])
+    check('430070: synthetic 64K donor merges', rc == 0, e)
+    rc, o, e = run_cli(['--base', pz70, '--donor', p64, '--version', '430070', '-o', os.path.join(tmp, 'x.bin')])
+    check('430069 donor refused by the 430070 build', rc == 2)
+
     print('\n%d passed, %d failed' % (R['pass'], R['fail']))
     return 1 if R['fail'] else 0
 

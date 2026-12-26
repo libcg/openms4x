@@ -241,7 +241,7 @@ def detect_base_version(base):
     if len(base) != IMG_SIZE:
         return None
     matches = []
-    for v in (430069, 430066, 430064, 430056, 430055, 430037):
+    for v in (430069, 430066, 430064, 430056, 430055, 430070, 430037):
         try:
             L = load_layout(v)
         except CalError:

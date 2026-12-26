@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ms43_ci_check: ROM-free CI checks for one SW_VERSION (after tools/ms43_ci_stubs.py).
 
-  python3 tools/ms43_ci_check.py [--version 430069|430066|430064|430056|430055|430037]
+  python3 tools/ms43_ci_check.py [--version 430069|430066|430064|430056|430055|430070|430037]
 
 1. Harness: every C function must match its per-function sha256 in link/hashes.json.
    Hand-written asm is stubbed without a ROM, so asm units are only required to assemble.

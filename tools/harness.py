@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 import ccunits, ms43_hashes as H
 
 VER = int(os.environ.get('SW_VERSION', '430069'))
-STOCK_PATHS = {430069: 'roms/MS430069.bin', 430066: 'roms/MS430066.bin', 430064: 'roms/MS430064.bin', 430056: 'roms/MS430056.bin', 430055: 'roms/MS430055.bin', 430037: 'roms/MS430037.bin'}
+STOCK_PATHS = {430069: 'roms/MS430069.bin', 430066: 'roms/MS430066.bin', 430064: 'roms/MS430064.bin', 430056: 'roms/MS430056.bin', 430055: 'roms/MS430055.bin', 430070: 'roms/MS430070.bin', 430037: 'roms/MS430037.bin'}
 
 def stock_path():
     v = os.environ.get('STOCK')

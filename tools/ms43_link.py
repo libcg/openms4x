@@ -39,7 +39,7 @@ if VER == 430069:
     OUT = os.path.join(LINK, 'out')                  # rebuildable binaries
     REPORTS = os.path.join(LINK, 'reports')          # report + coverage maps (build output)
     DATA_REL = os.path.join('src', 'ms43', 'data')           # optional local data sources
-elif VER in (430037, 430055, 430056, 430064, 430066):
+elif VER in (430037, 430055, 430056, 430064, 430066, 430070):
     SNAP = os.path.join(LINK, 'snap%d' % VER)
     OUT = os.path.join(LINK, 'out', str(VER))
     REPORTS = os.path.join(LINK, 'reports', str(VER))
