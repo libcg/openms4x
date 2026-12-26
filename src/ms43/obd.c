@@ -516,7 +516,7 @@ out:
 }
 
 /* ---- OBD-II Mode 01/02/05/06/09 reply builders (moved from functions.c) ---- */
-extern const uint8 c_70B1F;
+extern const uint8 c_conf_eobd; /* 430069: 0x70B1F */
 extern uint8 v_40096, y_4056C, y_4056E;
 extern uint16 v_40508, v_4050A, v_40530, v_40532;
 extern uint16 w_4050C, w_4050E, w_40510, w_40512, w_40514, w_40516, w_40518, w_4051A;
@@ -618,7 +618,7 @@ void obd_pid_o2_sensor(uint16 arg1, uint16 arg2) /* 430069: 0x1514E; name inferr
 
 void obd_m01_pid_supp_21_40(void) /* 430069: 0x151AC; name inferred */
 {
-	if (c_70B1F == 1)
+	if (c_conf_eobd == 1)
 		obd_tx_d0 = 0x80;
 	else
 		obd_tx_d0 = 0;
@@ -808,7 +808,7 @@ void obd_m06_tid01_reply(void) /* 430069: 0x15948; name inferred */
 }
 
 #if SW_GEN < 430066
-extern const uint8 c_70C97;
+extern const uint8 c_vls_down_thd_afl_diag; /* 430069: 0x70C97 */
 #endif
 
 /* Mode 09 (OBD) frame builder: one 4-data-byte frame per call, frame state in v_40096 */
@@ -881,7 +881,7 @@ void obd_m06_tid02_reply(void) /* 430069: 0x159D8; name inferred */
 		break;
 #else
 	case 4:
-		if (w_4052A == c_70C97)
+		if (w_4052A == c_vls_down_thd_afl_diag)
 			obd_tx_d0 = 0;
 		else
 			obd_tx_d0 = 0x80;
@@ -912,7 +912,7 @@ void obd_m06_tid02_reply(void) /* 430069: 0x159D8; name inferred */
 		NEXT();
 		break;
 	case 9:
-		if (w_40552 == c_70C97)
+		if (w_40552 == c_vls_down_thd_afl_diag)
 			obd_tx_d0 = 0;
 		else
 			obd_tx_d0 = 0x80;
@@ -1044,12 +1044,12 @@ void obd_m09_calid_count(void) /* 430069: 0x1613E; name inferred */
 }
 
 /* obd_m06_tid_cat_reply (037 f37_159B0): OBD mode 6 reply, one test per frame (v_40096 = test index 0..3, bank 2 tests only with
-   eol_test_mode == 2): byte A = 0x80 when the limit equals c_7081C, | the test number; then the value and the limit word,
+   eol_test_mode == 2): byte A = 0x80 when the limit equals c_r_ls_min_diag, | the test number; then the value and the limit word,
    high byte first.  Twin: link order between f_159D8 and f_15E2C in both (388 B each), called from obd.c mode 6
    (0x14B62 / 0x14976). */
-extern const uint16 c_7081C;    /* = c_r_ls_min_diag (lambda.c) */
+extern const uint16 c_r_ls_min_diag; /* 430069: 0x7081C */    /* = c_r_ls_min_diag (lambda.c) */
 #define OBD6_TEST(val, lim, k) \
-	{ uint16 l_ = lim, c_ = c_7081C; \
+	{ uint16 l_ = lim, c_ = c_r_ls_min_diag; \
 	if (l_ == c_) \
 		obd_tx_d0 = 0x80; \
 	else \

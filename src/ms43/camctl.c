@@ -38,14 +38,21 @@ struct camctl_cal {
 
 extern uint16 i_FDAE;
 extern uint32 v_u32_40C16;
-extern const uint8 c_70B02, c_70B06, c_70B50, c_70B51, c_70B66, c_70B73, c_70B74, c_70C6E;
+extern const uint8 c_cam_dif_min_dly; /* 430069: 0x70B02 */
+extern const uint8 c_cam_hys_add_ivvt_adh; /* 430069: 0x70B06 */
+extern const uint8 c_fac_cam_dif_ctl_1; /* 430069: 0x70B50 */
+extern const uint8 c_fac_cam_dif_ctl_2; /* 430069: 0x70B51 */
+extern const uint8 c_fac_dly_ivvt_hld; /* 430069: 0x70B66 */
+extern const uint8 c_fac_t_ivvt_adh_1; /* 430069: 0x70B73 */
+extern const uint8 c_fac_t_ivvt_adh_2; /* 430069: 0x70B74 */
+extern const uint8 c_sum_seg_dly_ivvthpwm; /* 430069: 0x70C6E */
 extern uint16 abs_s16_to_u16(sint16 x);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern sint16 mul_s16_shr14_sat(sint16 a, uint16 b);
 extern uint16 f_516E8(uint16 a, uint16 b);
 
-#define CC_AXES     tab_axis_x_u8(TB_f34C8C_1, n_32); tab_axis_y_u8(TB_f34C8C_2, toil)
+#define CC_AXES     tab_axis_x_u8(ldpm_n_32_24, n_32); tab_axis_y_u8(ldpm_toil_2, toil)
 #define CC_HI8(p)   ((uint16)(p)->cam_sp << 8)
 #define CC_OPPOSED(p) (((p)->t_ctl_ivvt_i > 0 && (p)->t_ivvt > 0) || ((p)->t_ctl_ivvt_i < 0 && (p)->t_ivvt < 0))
 #define CC_HOLD     (scratch_bit2 || b_FDAE_6 || (p->t_sum_ivvt < 0 && scratch_bit9) || (p->t_sum_ivvt >= 0 && !scratch_bit9))
@@ -180,10 +187,10 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
             p->dly_ivvt = tab_map_u8(c->t_16);
         else
             p->dly_ivvt = tab_map_u8(c->t_1A);
-        tab_axis_x_u8(TB_f34C8C_3, n_32);
+        tab_axis_x_u8(ldpm_n_32_22, n_32);
         t = tab_curve_u8(c->t_26);
-        tab_axis_x_u8(TB_f34C8C_4, abs_s16_to_u16(p->cam_dif_ctl));
-        tab_axis_y_u8(TB_f34C8C_5, p->dly_ivvt);
+        tab_axis_x_u8(ldpm_cam_dif_ctl_x_1, abs_s16_to_u16(p->cam_dif_ctl));
+        tab_axis_y_u8(ldpm_dly_ivvt_y_1, p->dly_ivvt);
         if (p->cam_dif_ctl < 0) {
             p->t_ctl_ivvt = -(sint16)(((uint16)tab_map_u8(c->t_22) * t) >> 6);
             if (p->t_ctl_ivvt_i < 0)
@@ -200,14 +207,14 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
         if (p->m_40A8D) {
             CC_AXES;
             if (p->cam_dif_ctl > 0) {
-                t = mul_s16_shr8_sat(f_516E8(p->cam_dif_ctl, (uint16)c_70B50 << 8), tab_map_u16(c->t_E) << 2);
+                t = mul_s16_shr8_sat(f_516E8(p->cam_dif_ctl, (uint16)c_fac_cam_dif_ctl_1 << 8), tab_map_u16(c->t_E) << 2);
                 { sint16 m_ = p->t_ctl_ivvt_i, s_ = t;
                 if (s_ > m_) {
                     m_ = t;
                     p->t_ctl_ivvt_i = m_;
                 } }
             } else {
-                t = mul_s16_shr8_sat(f_516E8(p->cam_dif_ctl, (uint16)c_70B51 << 8), tab_map_u16(c->t_12) << 2);
+                t = mul_s16_shr8_sat(f_516E8(p->cam_dif_ctl, (uint16)c_fac_cam_dif_ctl_2 << 8), tab_map_u16(c->t_12) << 2);
                 { sint16 m_ = p->t_ctl_ivvt_i, s_ = t;
                 if (s_ < m_) {
                     m_ = t;
@@ -275,9 +282,9 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
     }
     if ((p->cam_av <= p->m_40964 && scratch_bit9) || (p->cam_av >= p->m_40965 && !scratch_bit9))
         b_FDAE_10 = 1;
-    tab_axis_x_u8(TB_f34C8C_6, n_32);
-    if (b_FDAE_8 || p->m_40A8C >= *c->m_6 || (p->m_40974 <= c_70B06 && b_FDAE_10) ||
-        tab_curve_u8(TB_f34C8C_7) <= toil || tab_curve_u8(TB_f34C8C_8) >= toil) {
+    tab_axis_x_u8(ldpm_n_32_47, n_32);
+    if (b_FDAE_8 || p->m_40A8C >= *c->m_6 || (p->m_40974 <= c_cam_hys_add_ivvt_adh && b_FDAE_10) ||
+        tab_curve_u8(ip_toil_max_ivvt_diag__n) <= toil || tab_curve_u8(ip_toil_min_ivvt_diag__n) >= toil) {
         p->m_40944 = 0;
         p->m_40A8B = p->cam_av;
         p->m_40A8C = 0;
@@ -302,8 +309,8 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
             } else
                 p->m_40A8B = p->cam_av;
         }
-        if (p->m_40944 > (c_70B73 * u) >> 4) {
-            if (!scratch_bit2 && (uint16)(main_loop_tick - p->m_40946) > (uint16)(p->dly_ivvt * c_70B74) >> 4) {
+        if (p->m_40944 > (c_fac_t_ivvt_adh_1 * u) >> 4) {
+            if (!scratch_bit2 && (uint16)(main_loop_tick - p->m_40946) > (uint16)(p->dly_ivvt * c_fac_t_ivvt_adh_2) >> 4) {
                 if (p->t_add_min_adh < *c->m_A) {
                     p->m_40944 = 0;
                     p->m_40A8B = p->cam_av;
@@ -370,8 +377,8 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
                     b_FDAE_14 = 1;
                     p->m_4093C = main_loop_tick;
                 } else if (p->lv_ivvt_state_act == 1) {
-                    if (main_loop_tick - p->m_40928 >= (uint16)(p->dly_ivvt * c_70B66) >> 4) {
-                        p->m_40A77 = c_70C6E;
+                    if (main_loop_tick - p->m_40928 >= (uint16)(p->dly_ivvt * c_fac_dly_ivvt_hld) >> 4) {
+                        p->m_40A77 = c_sum_seg_dly_ivvthpwm;
                         p->m_40928 = p->m_4092C;
                         p->m_4096D = p->cam_av;
                         p->lv_ivvt_state_act = 2;
@@ -397,13 +404,13 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
                     }
                     if (p->vel_drift_ivvthpwm > 0xFF)
                         p->vel_drift_ivvthpwm = 0xFF;
-                    tab_axis_x_u8_idx(TB_f34C8C_9, (uint8)p->vel_drift_ivvthpwm);
-                    t = tab_curve_u8_idx(TB_f34C8C_10);
+                    tab_axis_x_u8_idx(ldp_vel_drift__ivvthpwm_cor_ad, (uint8)p->vel_drift_ivvthpwm);
+                    t = tab_curve_u8_idx(id_ivvthpwm_cor_ad__vel_drift);
                     if (p->cam_av <= p->m_4096D) {
                         p->vel_drift_ivvthpwm = -p->vel_drift_ivvthpwm;
                         t = -(uint8)t;
                     }
-                    tab_axis_x_u8(TB_f34C8C_11, tmag);
+                    tab_axis_x_u8(ldpm_tmag_1, tmag);
                     p->m_40A76 = c->m_C[i_FB6B] = p->m_40A85[i_FB6B] = add_u8_s16_sat(p->m_40A85[i_FB6B], (sint8)t);
                 }
             }
@@ -415,7 +422,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
             if (!scratch_bit2) {
                 if (b_FDAE_6 || b_FDAE_8)
                     scratch_bit5 = 0;
-                else if (scratch_bit5 && (sint16)abs_s16_to_u16((sint16)p->cam_av - p->m_4096E) >= (sint16)c_70B02) {
+                else if (scratch_bit5 && (sint16)abs_s16_to_u16((sint16)p->cam_av - p->m_4096E) >= (sint16)c_cam_dif_min_dly) {
                     scratch_bit5 = 0;
                     p->totz_vanos_gem = (uint16)(main_loop_tick - p->m_40942);
                 }

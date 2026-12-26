@@ -500,8 +500,8 @@ void can_i_f8dc_status_check(void) /* 430069: 0x45C80 */
 /* can_rx_slot1_process: CAN receive of two status messages. Message 1 (can_xef10_slot_read(1) == 1): fault 77 debounce (b_FDBA_13); without
    the fault, b_FD1C_10, v_406F6/v_406F8, the three 6/7-bit fields of x_E1A5/x_E1A8/x_E1A9 into can_rx_fuel_level..v_40104
    (each held for c_70B3B invalid frames, b_FD24_4..6, any of them b_FD24_3), b_FD20_0 and v_406FC; when no frame
-   came, the timeout counter v_4010E (limit c_70B96, error type 8) or the request set-up of x_EF22/x_EF26.
-   Message 2 the same for fault 78 (b_FDBA_14, v_4010F, c_70B97, x_EF32/x_EF36) with the bits of x_E1A3/x_E1A4,
+   came, the timeout counter v_4010E (limit c_icl_2_cycnr_max, error type 8) or the request set-up of x_EF22/x_EF26.
+   Message 2 the same for fault 78 (b_FDBA_14, v_4010F, c_icl_3_cycnr_max, x_EF32/x_EF36) with the bits of x_E1A3/x_E1A4,
    the signed byte x_E1A6 into tam and the temp_mmv_sub_cat map. Then the v_400FD sequence on v_40107. */
 inline bit nzw(uint16 x) { return x != 0; }
 extern void can_rx_slot1_timeout_reset(void);
@@ -520,7 +520,14 @@ extern const uint8 c_6D08E[];
 extern volatile uint16 x_vol_u16_EF22, x_vol_u16_EF26, x_vol_u16_EF32, x_vol_u16_EF36;
 extern uint8 v_4010E, v_4010F, v_40103, v_40104, v_40114, v_40115, v_40116, v_40108;
 extern sint8 tam; /* 430069: 0x40101 */
-extern const uint8 c_70A6C, c_70AB7, c_70A6D, c_70AB8, c_70B3B, c_70B96, c_70B97, c_70D60;
+extern const uint8 c_abc_inc_tout_icl_2; /* 430069: 0x70A6C */
+extern const uint8 c_abc_max_tout_icl_2; /* 430069: 0x70AB7 */
+extern const uint8 c_abc_inc_tout_icl_3; /* 430069: 0x70A6D */
+extern const uint8 c_abc_max_tout_icl_3; /* 430069: 0x70AB8 */
+extern const uint8 c_icl_2_cycnr_max; /* 430069: 0x70B96 */
+extern const uint8 c_icl_3_cycnr_max; /* 430069: 0x70B97 */
+extern const uint8 c_tout_efp_crash; /* 430069: 0x70D60 */
+extern const uint8 c_70B3B;
 extern bit b_FD22_9, b_FD22_10, b_FD24_4, b_FD24_5, b_FD24_6, flag_ac_req, flag_afterrun_req;
 /* Process incoming CAN slot 1 frame and update engine/vehicle RX flags. */
 void can_rx_slot1_process(void) /* 430069: 0x5599C */
@@ -530,7 +537,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
         if (can_xef10_slot_read(1) == 1) {
             v_4010E = 0;
             if (b_FD22_3) {
-                FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_70A6C, c_70AB7, b_FDBA_13)
+                FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_abc_inc_tout_icl_2, c_abc_max_tout_icl_2, b_FDBA_13)
             }
             if (b_FDBA_13)
                 can_rx_slot1_timeout_reset();
@@ -587,9 +594,9 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
         } else if (b_FD22_9 && x_vol_u16_EF22 == 0x60C2) {
             if (b_FD22_3) {
                 v_4010E++;
-                if (v_4010E == c_70B96) {
+                if (v_4010E == c_icl_2_cycnr_max) {
                     fmon_fault_type = 8;
-                    FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_70A6C, c_70AB7, b_FDBA_13)
+                    FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_abc_inc_tout_icl_2, c_abc_max_tout_icl_2, b_FDBA_13)
                     v_4010E = 0;
                     if (b_FDBA_13)
                         can_rx_slot1_timeout_reset();
@@ -606,7 +613,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
         if (can_xef10_slot_read(2) == 2) {
             v_4010F = 0;
             if (b_FD22_3) {
-                FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_70A6D, c_70AB8, b_FDBA_14)
+                FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_abc_inc_tout_icl_3, c_abc_max_tout_icl_3, b_FDBA_14)
             }
             if (b_FDBA_14)
                 ee_ac_load_comp_calc();
@@ -645,14 +652,14 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                 }
                 i_vol_u16_FDAE = x_E1A4;
 #if SW_GEN >= 430055
-                if (c_70B1B == 0) {
+                if (c_conf_cru_main_swi == 0) {
                     if (cfg_can_egs_present) {
                         if (scratch_bit0)
                             goto hot;
                         flag_idle_heat_req = 0;
-                    } else if (tam < c_70E3B)
+                    } else if (tam < c_tam_n_sp_add_heat)
                         flag_idle_heat_req = 1;
-                    else if (add_s8_sat_hi(c_70CD2, c_70E3B) < tam)
+                    else if (add_s8_sat_hi(c_tam_hys, c_tam_n_sp_add_heat) < tam)
                         flag_idle_heat_req = 0;
                     goto ok;
 hot:
@@ -665,9 +672,9 @@ ok:
                         flag_idle_heat_req = 1;
                     else
                         flag_idle_heat_req = 0;
-                } else if (tam < c_70E3B)
+                } else if (tam < c_tam_n_sp_add_heat)
                     flag_idle_heat_req = 1;
-                else if (add_s8_sat_hi(c_70CD2, c_70E3B) < tam)
+                else if (add_s8_sat_hi(c_tam_hys, c_tam_n_sp_add_heat) < tam)
                     flag_idle_heat_req = 0;
 #endif
                 if (scratch_bit2)
@@ -679,7 +686,7 @@ ok:
                     tab_axis_x_u8(ldp_tco__temp_sub_ecf_ini, tco);
                     tab_axis_y_u8(ldp_tam__temp_sub_ecf_ini, (uint8)(tam + 0x80));
                     temp_mmv_sub_cat = tab_map_u8(ip_temp_sub_ecf_ini__tco__tam);
-                    if (sub_u8_sat(tco_start_ee_snap, c_70CEC) <= tco && sub_u8_sat(toil_stop, c_70D54) <= v_40434 &&
+                    if (sub_u8_sat(tco_start_ee_snap, c_tco_hys_cat) <= tco && sub_u8_sat(toil_stop, c_toil_hys_cat) <= v_40434 &&
                         km_ctr_ee_flags > temp_mmv_sub_cat)
                         temp_mmv_sub_cat = km_ctr_ee_flags;
                 }
@@ -688,9 +695,9 @@ ok:
         } else if (b_FD22_10 && x_vol_u16_EF32 == 0xA0C2) {
             if (b_FD22_3) {
                 v_4010F++;
-                if (v_4010F == c_70B97) {
+                if (v_4010F == c_icl_3_cycnr_max) {
                     fmon_fault_type = 8;
-                    FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_70A6D, c_70AB8, b_FDBA_14)
+                    FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_abc_inc_tout_icl_3, c_abc_max_tout_icl_3, b_FDBA_14)
                     v_4010F = 0;
                     if (b_FDBA_14)
                         ee_ac_load_comp_calc();
@@ -706,9 +713,9 @@ ok:
         }
         switch (v_400FD) {
         case 0:
-            if (v_40108 == 0 && v_40107 == 1 && c_70D60 > 0) {
+            if (v_40108 == 0 && v_40107 == 1 && c_tout_efp_crash > 0) {
                 v_400FD = 1;
-                v_4010A = c_70D60 - 1;
+                v_4010A = c_tout_efp_crash - 1;
             }
             break;
         case 1:

@@ -7,21 +7,21 @@
 #include "globals.h"
 
 
-/* Call f_22264 and set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_70D91. */
+/* Call f_22264 and set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_vb_min_sync. */
 void cb_i_fbd5_thresh_check_full(void) /* 430069: 0x49A20 */
 {
     f_22264();
-    if (vb_adc_raw < c_70D91) ecu_diag_mode_flags |= 0x08; else ecu_diag_mode_flags &= (uint8)~0x08;
+    if (vb_adc_raw < c_vb_min_sync) ecu_diag_mode_flags |= 0x08; else ecu_diag_mode_flags &= (uint8)~0x08;
 }
 
-/* Set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_70D91 (entry A). */
+/* Set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_vb_min_sync (entry A). */
 void cb_i_fbd5_thresh_check_a(void) /* 430069: 0x49A40 */
 {
-    if (vb_adc_raw < c_70D91) ecu_diag_mode_flags |= 0x08; else ecu_diag_mode_flags &= (uint8)~0x08;
+    if (vb_adc_raw < c_vb_min_sync) ecu_diag_mode_flags |= 0x08; else ecu_diag_mode_flags &= (uint8)~0x08;
 }
 
-/* Set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_70D91 (entry B). */
+/* Set/clear ecu_diag_mode_flags bit 3 based on vb_adc_raw < c_vb_min_sync (entry B). */
 void cb_i_fbd5_thresh_check_b(void) /* 430069: 0x49A5C */
 {
-    if (vb_adc_raw < c_70D91) ecu_diag_mode_flags |= 0x08; else ecu_diag_mode_flags &= (uint8)~0x08;
+    if (vb_adc_raw < c_vb_min_sync) ecu_diag_mode_flags |= 0x08; else ecu_diag_mode_flags &= (uint8)~0x08;
 }

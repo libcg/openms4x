@@ -268,17 +268,19 @@ void mil_conf_select(void) /* 430069: 0x1DD58; name inferred */
 }
 
 /* lam_bank_d25_bit4_check (037 f37_1E974): hysteresis flag 0x10 in cat_diag_err_1 (copied to cat_diag_err_2) for x_E14B against the band
- * c_70D2D..c_70D2B: cleared inside the band, set outside the band widened by c_70D2A */
-extern const uint8 c_70D2A, c_70D2B, c_70D2D;
+ * c_temp_min_sub_cat..c_temp_max_sub_cat: cleared inside the band, set outside the band widened by c_temp_hys_sub_cat */
+extern const uint8 c_temp_hys_sub_cat; /* 430069: 0x70D2A */
+extern const uint8 c_temp_max_sub_cat; /* 430069: 0x70D2B */
+extern const uint8 c_temp_min_sub_cat; /* 430069: 0x70D2D */
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
 void lam_bank_d25_bit4_check(void) /* 430069: 0x1E15A */
 {
     if (cat_diag_err_1 & 0x10) {
-        if (x_E14B > c_70D2D && x_E14B < c_70D2B) {
+        if (x_E14B > c_temp_min_sub_cat && x_E14B < c_temp_max_sub_cat) {
             cat_diag_err_1 &= 0xEF;
             cat_diag_err_2 &= 0xEF;
         }
-    } else if (sub_u8_sat(c_70D2D, c_70D2A) > x_E14B || f_51174(c_70D2B, c_70D2A) < x_E14B) {
+    } else if (sub_u8_sat(c_temp_min_sub_cat, c_temp_hys_sub_cat) > x_E14B || f_51174(c_temp_max_sub_cat, c_temp_hys_sub_cat) < x_E14B) {
         cat_diag_err_1 |= 0x10;
         cat_diag_err_2 |= 0x10;
     }
@@ -990,35 +992,36 @@ void lam_ch3_diag_state_reset(void) /* 430069: 0x3B38E */
 #endif
 }
 
-/* lam_ch_cal_limit_load (037 f37_3D62E): per channel c, copies the calibration value c_7088A/c_7088C into x_E412/x_E414/x_E428/x_E42A,
+/* lam_ch_cal_limit_load (037 f37_3D62E): per channel c, copies the calibration value c_t_dly_lsh_diag/c_t_dly_lsh_down_diag into x_E412/x_E414/x_E428/x_E42A,
  * or flags it missing (zero) in lam_1_bitword_1/lam_2_bitword_1 (the mirror of lam_ch_e412_clear); any other c clears all four flags */
-extern const uint16 c_7088A, c_7088C;
+extern const uint16 c_t_dly_lsh_diag; /* 430069: 0x7088A */
+extern const uint16 c_t_dly_lsh_down_diag; /* 430069: 0x7088C */
 void lam_ch_cal_limit_load(uint8 c) /* 430069: 0x3B3C6 */
 {
     switch (c) {
     case 0:
-        if (c_7088A == 0)
+        if (c_t_dly_lsh_diag == 0)
             lam_1_bitword_1 |= 0x0200;
         else
-            x_E412 = c_7088A;
+            x_E412 = c_t_dly_lsh_diag;
         return;
     case 1:
-        if (c_7088A == 0)
+        if (c_t_dly_lsh_diag == 0)
             lam_2_bitword_1 |= 0x0200;
         else
-            x_E414 = c_7088A;
+            x_E414 = c_t_dly_lsh_diag;
         return;
     case 2:
-        if (c_7088C == 0)
+        if (c_t_dly_lsh_down_diag == 0)
             lam_1_bitword_1 |= 0x0100;
         else
-            x_E428 = c_7088C;
+            x_E428 = c_t_dly_lsh_down_diag;
         return;
     case 3:
-        if (c_7088C == 0)
+        if (c_t_dly_lsh_down_diag == 0)
             lam_2_bitword_1 |= 0x0100;
         else
-            x_E42A = c_7088C;
+            x_E42A = c_t_dly_lsh_down_diag;
         return;
     default:
         lam_1_bitword_1 &= 0xFDFF;
@@ -1264,15 +1267,16 @@ void adc_stop(void) /* 430069: 0x5E444; name inferred */
 }
 
 /* adc_pec7_scan_init: start-up init run before timer_irq_init: clears the crank/sync state bits and counters, x_E5E8 = 3,
-   x_E5A8 = c_7089A, raises v_40152 to at least c_70A80 / 2 + 1, i_FBE5 = tooth count - 1, the t_tooth_max = 6250 base
-   words as sys_state_start_defaults, b_FD7A_13 = (c_70A3F == 0); then trap 0x60, arms PEC channel 7 (S0RBUF -> x_E5B4, PECC7 =
-   0x0212), the CC24 compare and ASC0 error interrupt when flt_crank_cam_sync or v_411E7 < c_70A84, and starts T0/T5/T6/T7 */
+   x_E5A8 = c_t_dly_syn, raises v_40152 to at least c_abc_max_cam / 2 + 1, i_FBE5 = tooth count - 1, the t_tooth_max = 6250 base
+   words as sys_state_start_defaults, b_FD7A_13 = (c_abc_inc_crk == 0); then trap 0x60, arms PEC channel 7 (S0RBUF -> x_E5B4, PECC7 =
+   0x0212), the CC24 compare and ASC0 error interrupt when flt_crank_cam_sync or v_411E7 < c_abc_max_crk, and starts T0/T5/T6/T7 */
 extern bit b_FD7A_8, b_FD7A_13, b_FD7C_9, b_FD7C_11, b_FD7C_13, b_FD7C_15, b_FD7E_0;
 extern uint8 i_FBE2, i_FBE3, i_FBE4, i_FBE5, i_FBEA, v_411E7;
 extern uint16 x_E5E8, x_E5A8, x_E5B4;
 extern volatile uint16 t_tooth_max; /* 430069: 0xE580 */   /* read by the crank ISR (isr_bank_F7D8) */
-extern const uint16 c_7089A;
-extern const uint8 c_70A3F, c_70A84;
+extern const uint16 c_t_dly_syn; /* 430069: 0x7089A */
+extern const uint8 c_abc_inc_crk; /* 430069: 0x70A3F */
+extern const uint8 c_abc_max_crk; /* 430069: 0x70A84 */
 #if SW_GEN < 430055
 extern const uint8 c37_70A4B;
 #elif SW_GEN < 430056
@@ -1305,9 +1309,9 @@ void adc_pec7_scan_init(void) /* 430069: 0x5E538 */
     i_FBE2 = 0;
     i_FBE3 = 0;
     x_E5E8 = 3;
-    x_E5A8 = c_7089A;
-    if (v_40152 < (c_70A80 >> 1) + 1)
-        v_40152 = (c_70A80 >> 1) + 1;
+    x_E5A8 = c_t_dly_syn;
+    if (v_40152 < (c_abc_max_cam >> 1) + 1)
+        v_40152 = (c_abc_max_cam >> 1) + 1;
 #if SW_GEN >= 430056
     i_FBE5 = crk_vld_teeth - 1;
 #elif SW_GEN >= 430055
@@ -1320,7 +1324,7 @@ void adc_pec7_scan_init(void) /* 430069: 0x5E538 */
     x_u32_E582 = (uint32)20 * 0x186A;
     x_E586 = 0;
     i_FBE4 = 0;
-    if (c_70A3F == 0)
+    if (c_abc_inc_crk == 0)
         b_FD7A_13 = 1;
     else
         b_FD7A_13 = 0;
@@ -1328,7 +1332,7 @@ void adc_pec7_scan_init(void) /* 430069: 0x5E538 */
     SRCP7_FCFC = 0xFE9E;
     DSTP7_FCFE = (uint16)&x_E5B4;
     PECC7_FECE = 0x0212;
-    if (flt_crank_cam_sync || v_411E7 < c_70A84) {
+    if (flt_crank_cam_sync || v_411E7 < c_abc_max_crk) {
         _bfld(CCM3_FF58, CCM_CH3, 0xA000);
         CC24_FE70 = 0x1001;
         _bfld(CCM6_FF26, CCM_CH0, 0x0005);
@@ -2096,10 +2100,10 @@ void hw_ign_dwell_schedule(void) /* 430069: 0x5EED2 */
     b_FD70_11 = 0;
     x_E4AC = 0;
     x_E4AA = 0x1000;
-    x_E4AE = (uint16)CAL_1D195C;
-    x_E4B0 = (uint16)(CAL_1D195C >> 16);
-    x_E4B2 = (uint16)CAL_1D194C;
-    x_E4B4 = (uint16)(CAL_1D194C >> 16);
+    x_E4AE = (uint16)id_fac_ti_rpl__cycnr;
+    x_E4B0 = (uint16)(id_fac_ti_rpl__cycnr >> 16);
+    x_E4B2 = (uint16)id_fac_ti_ris__cycnr;
+    x_E4B4 = (uint16)(id_fac_ti_ris__cycnr >> 16);
     b_FDD4_6 = 1; b_FDD4_0 = 1; b_FD70_12 = 0; b_FD70_13 = 0; i_FB9E[0] = 0; x_E496[0] = 0;
     b_FDD4_7 = 1; b_FDD4_1 = 1; b_FD70_14 = 0; b_FD70_15 = 0; i_FB9E[1] = 0; x_E496[1] = 0;
     b_FDD4_8 = 1; b_FDD4_2 = 1; b_FD72_0 = 0; b_FD72_1 = 0; i_FB9E[2] = 0; x_E496[2] = 0;

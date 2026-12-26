@@ -18,8 +18,14 @@ extern uint16 x_E33E, x_E340, x_E342, x_E344, x_E346;
 extern sint16 x_E33C;
 extern uint8 x_u8_E31C, x_E31D, x_E31F, x_E33B;
 
-extern const uint16 c_7072C, c_70734, c_70736, c_70738, c_70782;
-extern const uint8 c_70B33, c_70BD5, c_70BD6;
+extern const uint16 c_maf_dif_dly_er; /* 430069: 0x7072C */
+extern const uint16 c_maf_iga_hys; /* 430069: 0x70734 */
+extern const uint16 c_maf_iga_pas; /* 430069: 0x70736 */
+extern const uint16 c_maf_inc_hys; /* 430069: 0x70738 */
+extern const uint16 c_map_grd_dly_er; /* 430069: 0x70782 */
+extern const uint8 c_crlc_maf_ivvt; /* 430069: 0x70B33 */
+extern const uint8 c_maf_mmv_dif_crlc; /* 430069: 0x70BD5 */
+extern const uint8 c_maf_mmv_hys; /* 430069: 0x70BD6 */
 
 extern uint16 f_50168(uint32 tab);
 #if SW_GEN >= 430055
@@ -91,12 +97,12 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     else
         b_FD42_10 = 0;
 
-    f_50462(F_1D_002C, n_32);
-    if (CURVE_IDX(F_1F_2B84) < map_grd)
+    f_50462(ldpm_n_32_16, n_32);
+    if (CURVE_IDX(id_map_grd_iga_tra__n) < map_grd)
         b_FD42_8 = 1;
     else
         b_FD42_8 = 0;
-    if (CURVE_IDX(F_1F_2B8C) < map_grd)
+    if (CURVE_IDX(id_map_grd_tra_knk__n) < map_grd)
         b_FD42_9 = 1;
     else
         b_FD42_9 = 0;
@@ -106,29 +112,29 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
 #endif
     {
         if (map_grd < 0) {
-            if (f_50AC8(T_4CD4, map_) > map_grd && ac_load_delay_tmr < c_70782) {
-                ac_load_delay_tmr = c_70782;
+            if (f_50AC8(T_4CD4, map_) > map_grd && ac_load_delay_tmr < c_map_grd_dly_er) {
+                ac_load_delay_tmr = c_map_grd_dly_er;
                 b_FD2A_12 = 1;
             }
         } else if (map_grd > 0) {
-            if (f_50AC8(T_4CDC, map_) < map_grd && ac_load_delay_tmr < c_70782) {
-                ac_load_delay_tmr = c_70782;
+            if (f_50AC8(T_4CDC, map_) < map_grd && ac_load_delay_tmr < c_map_grd_dly_er) {
+                ac_load_delay_tmr = c_map_grd_dly_er;
                 b_FD2A_12 = 1;
             }
         }
     }
 
-    f_50114(F_1D_1250, map_);
-    f_50002(F_1D_06BB, n_32);
+    f_50114(ldpm_map_1, map_);
+    f_50002(ldpm_n_32_10, n_32);
     switch (x_E31D) {
-    case 1: INTERP_MAP(F_MAP1, F_MAP2); break;
-    case 2: INTERP_MAP(F_MAP2, F_MAP3); break;
-    case 3: INTERP_MAP(F_MAP3, F_MAP4); break;
-    case 4: INTERP_MAP(F_MAP4, F_MAP5); break;
-    case 5: INTERP_MAP(F_MAP5, F_MAP6); break;
-    case 6: INTERP_MAP(F_MAP6, F_MAP7); break;
-    case 7: INTERP_MAP(F_MAP7, F_MAP8); break;
-    case 8: maf = f_51900(f_50168(F_MAP8), (uint16)v_40403 << 8);
+    case 1: INTERP_MAP(ip_maf_vo_1__map__n, ip_maf_vo_2__map__n); break;
+    case 2: INTERP_MAP(ip_maf_vo_2__map__n, ip_maf_vo_3__map__n); break;
+    case 3: INTERP_MAP(ip_maf_vo_3__map__n, ip_maf_vo_4__map__n); break;
+    case 4: INTERP_MAP(ip_maf_vo_4__map__n, ip_maf_vo_5__map__n); break;
+    case 5: INTERP_MAP(ip_maf_vo_5__map__n, ip_maf_vo_6__map__n); break;
+    case 6: INTERP_MAP(ip_maf_vo_6__map__n, ip_maf_vo_7__map__n); break;
+    case 7: INTERP_MAP(ip_maf_vo_7__map__n, ip_maf_vo_8__map__n); break;
+    case 8: maf = f_51900(f_50168(ip_maf_vo_8__map__n), (uint16)v_40403 << 8);
     }
 
     x_E340 = f_51380(maf, n_engine, 0x8000) >> 1;
@@ -148,16 +154,16 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     maf_sub_ivvt = (uint8)(f_5114A(maf_sub_diag_ivvt,
         f_516E8(f_51B8E(maf_mes, maf_sub_diag_ivvt), (uint16)f_506D6(T_4CAC, maf_sub_diag >> 8) << 8)) >> 8);
     if (b_FD2C_11)
-        t = c_70B33;
+        t = c_crlc_maf_ivvt;
     else
         t = f_505B2(T_4CB4, n_32, maf_sub_ivvt);
     maf_ivvt = f_511B6(maf_ivvt, (uint16)maf_sub_ivvt << 8, t << 8);
 
     if (!b_FD42_6 && (!b_FD98_2 || !b_FD98_0)) {
         maf_ign = f_511B6(maf_ign, maf_mes, (uint16)f_505B2(T_4C60, n_32, x_E31F) << 8);
-        if (f_51BFE(maf_ign, maf) > c_70734)
+        if (f_51BFE(maf_ign, maf) > c_maf_iga_hys)
             b_FD42_7 = 1;
-        else if (f_51BFE(maf_ign, maf) < c_70736)
+        else if (f_51BFE(maf_ign, maf) < c_maf_iga_pas)
             b_FD42_7 = 0;
         if (b_FD42_7)
             ram_maf_iga = maf_ign;
@@ -174,17 +180,17 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     if (v_40189 == 0)
 #endif
     {
-        if (f_50D96(T_4CA4, x_E33B) < x_E33E && ac_load_delay_tmr < c_7072C) {
-            ac_load_delay_tmr = c_7072C;
+        if (f_50D96(T_4CA4, x_E33B) < x_E33E && ac_load_delay_tmr < c_maf_dif_dly_er) {
+            ac_load_delay_tmr = c_maf_dif_dly_er;
             b_FD2A_12 = 1;
         }
     }
 
-    if (f_51184(x_E342, c_70738) < maf || (i_FD98 & 0x2810)) {
+    if (f_51184(x_E342, c_maf_inc_hys) < maf || (i_FD98 & 0x2810)) {
         load_airmass_filt = maf;
     } else {
-        load_airmass_filt = f_511B6(load_airmass_filt, maf, (uint16)c_70BD5 << 8);
-        t = f_51BFE(maf, c_70BD6);
+        load_airmass_filt = f_511B6(load_airmass_filt, maf, (uint16)c_maf_mmv_dif_crlc << 8);
+        t = f_51BFE(maf, c_maf_mmv_hys);
         if (t > load_airmass_filt)
             load_airmass_filt = t;
     }

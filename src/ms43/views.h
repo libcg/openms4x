@@ -61,4 +61,8 @@
 #define pvs_av_1_vol_u16                         x_vol_u16_E100
 #define pvs_av_2_vol_u16                         x_vol_u16_E102
 #define maf_vol_u16                              x_vol_u16_E33A
+/* Alternate typed views retain their own address symbol. */
+#define c_t_dly_i_max_s32                        c_s32_70EAA
+#define c_t_dly_i_min_s32                        c_s32_70EAE
+#define cal_c_iga_maf_lgrd                       fc_70B9F
 #endif

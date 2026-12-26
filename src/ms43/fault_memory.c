@@ -666,13 +666,18 @@ uint8 fmem_env_slot_find(uint8 n) /* 430069: 0x411CA */
 void fmem_v4041a_clear(void) /* 430069: 0x41E28 */ { v_4041A = 0; v_4041B = 0; }
 
 /* fmem_idle_adapt_diag (037 0x45866): fault FLT_126 plausibility under a long release chain (flag_igk_on, n_425EC(), opst_idle,
- * vs == 0, tco inside the c_tco_ad_min_is..c_tco_ad_max_is window, x_E33B < c_70BCF, cppwm < c_700E0, none of
+ * vs == 0, tco inside the c_tco_ad_min_is..c_tco_ad_max_is window, x_E33B < c_maf_max_is_diag, cppwm < c_cppwm_max_is_diag, none of
  * the inhibit bits, vanos_bank_a_state != 3; 430069 also needs v_401B3 == 0, 430037 the bit b37_FD32_6): v_4041B counts the
- * calls, v_4041A those with n_engine outside n_sp_is -c_70BE6..+c_70BE5; after c_70C65 calls error type 8 when
- * v_4041A exceeds c_70C66, the report into b_FDC0_14, and both counters restart. */
+ * calls, v_4041A those with n_engine outside n_sp_is -c_n_dif_min_diag..+c_n_dif_max_diag; after c_sum_n_dif_max calls error type 8 when
+ * v_4041A exceeds c_sum_n_dif_max_diag, the report into b_FDC0_14, and both counters restart. */
 extern uint8 x_E33B;
-extern const uint8 c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
-extern const uint16 c_700E0;
+extern const uint8 c_maf_max_is_diag; /* 430069: 0x70BCF */
+extern const uint8 c_n_dif_max_diag; /* 430069: 0x70BE5 */
+extern const uint8 c_n_dif_min_diag; /* 430069: 0x70BE6 */
+extern const uint8 c_sum_n_dif_max; /* 430069: 0x70C65 */
+extern const uint8 c_sum_n_dif_max_diag; /* 430069: 0x70C66 */
+extern const uint8 c_6DB62[];
+extern const uint16 c_cppwm_max_is_diag; /* 430069: 0x700E0 */
 sint16 n_425EC(void);
 extern bit b_FDC0_14;
 #if SW_GEN < 430055
@@ -699,14 +704,14 @@ void fmem_idle_adapt_diag(void) /* 430069: 0x41E32 */
 #else
         && b37_FD32_6
 #endif
-        && !lv_ast && vs == 0 && tco > c_tco_ad_min_is && tco < c_tco_ad_max_is && x_E33B < c_70BCF
-        && cppwm < c_700E0 && !flt_tps_plaus && !lv_dyn_lim_2_act && !flt_vanos_any && !flt_cp_valve_stage && !flt_vs_sensor && !flt_cp_purge_flow
+        && !lv_ast && vs == 0 && tco > c_tco_ad_min_is && tco < c_tco_ad_max_is && x_E33B < c_maf_max_is_diag
+        && cppwm < c_cppwm_max_is_diag && !flt_tps_plaus && !lv_dyn_lim_2_act && !flt_vanos_any && !flt_cp_valve_stage && !flt_vs_sensor && !flt_cp_purge_flow
         && vanos_bank_a_state != 3) {
-        if (c_70BE5 + n_sp_is < n_engine || n_sp_is - c_70BE6 > n_engine)
+        if (c_n_dif_max_diag + n_sp_is < n_engine || n_sp_is - c_n_dif_min_diag > n_engine)
             v_4041A++;
         v_4041B++;
-        if (v_4041B > c_70C65) {
-            if (v_4041A > c_70C66)
+        if (v_4041B > c_sum_n_dif_max) {
+            if (v_4041A > c_sum_n_dif_max_diag)
                 fmon_fault_type = 8;
             fmon_report(FMON_REC(FLT_126), c_6DB62);
             b_FDC0_14 = fmon_fault_active;
@@ -869,15 +874,15 @@ void fmem_v40dac_state_clear(void) /* 430069: 0x5AD4E */
     b_FDA8_8 = 0;
 }
 
-extern const uint8 c_70C5C;
+extern const uint8 c_sum_dc_ready; /* 430069: 0x70C5C */
 
-/* fmem_readiness_snapshot_update (037 f37_44C82): snapshot fault-word array v_4110C -> v_41122 once v_40419 >= c_70C5C,
+/* fmem_readiness_snapshot_update (037 f37_44C82): snapshot fault-word array v_4110C -> v_41122 once v_40419 >= c_sum_dc_ready,
    then handle pending diagnostic/readiness requests in can_rx_amt_state (bits 0x20 / 0x40) or reset
    readiness state via n_424EC when b_FDBA_12 (or b_FDBC_1 in 069) is set. */
 void fmem_readiness_snapshot_update(void) /* 430069: 0x4120A */
 {
     uint8 i;
-    if (v_40419 >= c_70C5C) {
+    if (v_40419 >= c_sum_dc_ready) {
         for (i = 0; i < FAULT_WORDS; i++)
             v_41122[i] = v_4110C[i];
     }

@@ -286,7 +286,7 @@
 #define FLAGREC_96EA         (0x967A)
 #define DTAB_4D0C            (0x4D0C)
 #define DTAB_4D18            (0x4D18)
-#define THR_AD_LIMIT         (c_707FA)
+#define THR_AD_LIMIT         (c_pvs_grd_gen)
 #define DTAB_4CF4            (0x4CF4)
 #define DTAB_4D00            (0x4D00)
 #define DTAB_4D34            (0x4CBC)

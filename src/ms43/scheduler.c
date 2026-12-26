@@ -251,15 +251,15 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
 }
 
 /* lam_b0_adapt_sum_update: per bank k, sum_lam_ti_1 / sum_lam_ti_2 = ti_ad_add_mmv_pr + m_40C8A + ti_ad_fac_mmv (offset-0x8000 words, saturated); while tco
-   is below c_70D26, ti_ad_add_mmv_pr and ti_ad_fac_mmv are first scaled by ti_ad_add_fac / ti_ad_fac_fac */
+   is below c_tco_ti_ad_min, ti_ad_add_mmv_pr and ti_ad_fac_mmv are first scaled by ti_ad_add_fac / ti_ad_fac_fac */
 extern uint16 sum_lam_ti_1; /* 430069: 0x40C58 */
 extern uint16 sum_lam_ti_2; /* 430069: 0x40C5A */
 extern sint16 add_s16_sat(uint16 a, uint16 b);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
-/* Update Bank 0 combined lambda adaptation sum sum_lam_ti_1 when coolant temp >= c_70D26. */
+/* Update Bank 0 combined lambda adaptation sum sum_lam_ti_1 when coolant temp >= c_tco_ti_ad_min. */
 void lam_b0_adapt_sum_update(void) /* 430069: 0x5AC74 */
 {
-    if (tco >= c_70D26) {
+    if (tco >= c_tco_ti_ad_min) {
         sum_lam_ti_1 = add_s16_sat(BANK_B(0).ti_ad_add_mmv_pr, add_s16_sat(BANK_B(0).m_40C8A + 0x8000, BANK_B(0).ti_ad_fac_mmv.w + 0x8000)) + 0x8000;
         sum_lam_ti_2 = add_s16_sat(BANK_B(1).ti_ad_add_mmv_pr, add_s16_sat(BANK_B(1).m_40C8A + 0x8000, BANK_B(1).ti_ad_fac_mmv.w + 0x8000)) + 0x8000;
     } else {
@@ -275,9 +275,12 @@ void lam_b0_adapt_sum_update(void) /* 430069: 0x5AC74 */
 void mon_l2_fd08_0_init(void) /* 430069: 0x51CD0 */ { lv_err_conv_mon = 0; abc_conv_mon = 0; b_FDFC_0 = 1; v_40001 = 0xFF; }
 
 /* mon_l2_fd08_0_check: monitor step on the abc_conv_mon/v_40001 pair (complement-checked flag lv_err_conv_mon / b_FDFC_0), the shape of
-   mon_l2_fd08_5_check: x_E010 must be the complement of x_E011; while x_E012 and x_E010 differ by more than c_7130E and either is
-   below c_7130D, count with mon_l2_ctr_inc_check and latch lv_err_conv_mon when it fires; otherwise reset the pair with mon_l2_ctr_dec_check */
-extern const uint8 c_7130E, c_7130D, c_712DD, c_712E7;
+   mon_l2_fd08_5_check: x_E010 must be the complement of x_E011; while x_E012 and x_E010 differ by more than c_v_pvs_2_conv_ratio_hys_mon and either is
+   below c_v_conv_thd_deac_mon, count with mon_l2_ctr_inc_check and latch lv_err_conv_mon when it fires; otherwise reset the pair with mon_l2_ctr_dec_check */
+extern const uint8 c_v_pvs_2_conv_ratio_hys_mon; /* 430069: 0x7130E */
+extern const uint8 c_v_conv_thd_deac_mon; /* 430069: 0x7130D */
+extern const uint8 c_abc_inc_conv_mon; /* 430069: 0x712DD */
+extern const uint8 c_abc_max_conv_mon; /* 430069: 0x712E7 */
 void mon_l2_fd08_0_check(void) /* 430069: 0x51CDE */
 {
     uint8 c;
@@ -291,8 +294,8 @@ void mon_l2_fd08_0_check(void) /* 430069: 0x51CDE */
         mon_l2_fault_latch = 1;
         mon_l2_fault_latch_inv = 0;
     }
-    if (absdiff_s16(x_E012, c) > c_7130E && (x_E012 < c_7130D || c < c_7130D)) {
-        if (mon_l2_ctr_inc_check(&abc_conv_mon, &v_40001, c_712DD, c_712E7)) {
+    if (absdiff_s16(x_E012, c) > c_v_pvs_2_conv_ratio_hys_mon && (x_E012 < c_v_conv_thd_deac_mon || c < c_v_conv_thd_deac_mon)) {
+        if (mon_l2_ctr_inc_check(&abc_conv_mon, &v_40001, c_abc_inc_conv_mon, c_abc_max_conv_mon)) {
             lv_err_conv_mon = 1;
             b_FDFC_0 = 0;
             if (!lv_err_conv_mon) {
@@ -359,10 +362,12 @@ void mon_l2_fd08_123_check(void) /* 430069: 0x51DA6 */
 void mon_l2_fd08_5_init(void) /* 430069: 0x51EA2 */ { lv_err_tqi_n_max_mon = 0; abc_tqi_n_max_mon = 0; b_FDFC_6 = 1; v_40003 = 0xFF; }
 
 /* mon_l2_fd08_5_check: monitor step on the abc_tqi_n_max_mon/v_40003 pair (complement-checked flag lv_err_tqi_n_max_mon / b_FDFC_6), the same shape as
-   cru_mon: while lv_n_lim_etc_mon and mon_l2_rpm_cmp > c_712F4 and i_FDD4 & 0x3F, count with mon_l2_ctr_inc_check and latch lv_err_tqi_n_max_mon when it
+   cru_mon: while lv_n_lim_etc_mon and mon_l2_rpm_cmp > c_n_max_mtc_lih_thd_mon and i_FDD4 & 0x3F, count with mon_l2_ctr_inc_check and latch lv_err_tqi_n_max_mon when it
    fires; otherwise reset the pair with mon_l2_ctr_dec_check */
 extern uint16 i_FDD4;
-extern const uint8 c_712F4, c_712E5, c_712EF;
+extern const uint8 c_n_max_mtc_lih_thd_mon; /* 430069: 0x712F4 */
+extern const uint8 c_abc_inc_tqi_n_max_mon; /* 430069: 0x712E5 */
+extern const uint8 c_abc_max_tqi_n_max_mon; /* 430069: 0x712EF */
 void mon_l2_fd08_5_check(void) /* 430069: 0x51EB0 */
 {
     x_E006 += 5;
@@ -370,8 +375,8 @@ void mon_l2_fd08_5_check(void) /* 430069: 0x51EB0 */
         mon_l2_fault_latch = 1;
         mon_l2_fault_latch_inv = 0;
     }
-    if (lv_n_lim_etc_mon && mon_l2_rpm_cmp > c_712F4 && (i_FDD4 & 0x3F) != 0) {
-        if (mon_l2_ctr_inc_check(&abc_tqi_n_max_mon, &v_40003, c_712E5, c_712EF)) {
+    if (lv_n_lim_etc_mon && mon_l2_rpm_cmp > c_n_max_mtc_lih_thd_mon && (i_FDD4 & 0x3F) != 0) {
+        if (mon_l2_ctr_inc_check(&abc_tqi_n_max_mon, &v_40003, c_abc_inc_tqi_n_max_mon, c_abc_max_tqi_n_max_mon)) {
             lv_err_tqi_n_max_mon = 1;
             b_FDFC_6 = 0;
             if (!lv_err_tqi_n_max_mon) {
@@ -407,7 +412,9 @@ void mon_l2_fd08_6_init(void) /* 430069: 0x51F1A */
 }
 
 extern uint8 n_32_sub_mon; /* 430069: 0x40006 */
-extern const uint8 c_712F2, c_712E1, c_712EB;
+extern const uint8 c_n_32_dif_max_mon; /* 430069: 0x712F2 */
+extern const uint8 c_abc_inc_n_32_mon; /* 430069: 0x712E1 */
+extern const uint8 c_abc_max_n_32_mon; /* 430069: 0x712EB */
 
 /* mon_l2_rpm_plaus_check (037 f37_51EDC): Level-2 engine speed monitor comparing n_32 against
    937500 / x_E59C (saturated to u8 in n_32_sub_mon), debouncing into lv_err_n_32_mon / b_FDFC_7
@@ -431,8 +438,8 @@ void mon_l2_rpm_plaus_check(void) /* 430069: 0x51F4C */
     p = x_E59C;
     if (p < 0xFFFF) {
         n_32_sub_mon = n_l2 = sat_u16_u8(div_u32_u16_sat(937500UL, p));
-        if (absdiff_s16(n_l1, n_l2) > c_712F2) {
-            if (mon_l2_ctr_inc_check(&abc_n_32_mon, &v_40008, c_712E1, c_712EB)) {
+        if (absdiff_s16(n_l1, n_l2) > c_n_32_dif_max_mon) {
+            if (mon_l2_ctr_inc_check(&abc_n_32_mon, &v_40008, c_abc_inc_n_32_mon, c_abc_max_n_32_mon)) {
                 lv_err_n_32_mon = 1;
                 b_FDFC_7 = 0;
                 if (!lv_err_n_32_mon) {
@@ -445,8 +452,8 @@ void mon_l2_rpm_plaus_check(void) /* 430069: 0x51F4C */
         }
     } else {
         n_32_sub_mon = n_l2 = 0;
-        if (n_l1 > (uint16)c_712F2 + 14) {
-            if (mon_l2_ctr_inc_check(&abc_n_32_mon, &v_40008, c_712E1, c_712EB)) {
+        if (n_l1 > (uint16)c_n_32_dif_max_mon + 14) {
+            if (mon_l2_ctr_inc_check(&abc_n_32_mon, &v_40008, c_abc_inc_n_32_mon, c_abc_max_n_32_mon)) {
                 lv_err_n_32_mon = 1;
                 b_FDFC_7 = 0;
                 if (!lv_err_n_32_mon) {
@@ -510,11 +517,14 @@ void mon_l2_tco_mirror_init(void) /* 430069: 0x52284 */
 }
 
 /* mon_l2_tco_plaus_check (037 f37_52246): complement-checked pair tco_mon/v_40011 (value) and t_tco_grd_mon/v_40012 (delay).  Both are
-   checked on entry; with lv_tqi_mon_act_mon the value slews (slew_u16, step c_71304) toward tco, or tco_model_est when that is
-   above c_71305 while tco is below c_71306, once the delay has run down (then reloaded from c_71302); without it
+   checked on entry; with lv_tqi_mon_act_mon the value slews (slew_u16, step c_tco_grd_max_mon) toward tco, or tco_model_est when that is
+   above c_tco_sub_thd_max_mon while tco is below c_tco_thd_min_mon, once the delay has run down (then reloaded from c_t_tco_grd_max_mon); without it
    the value follows tco and the delay is 0.  Both pairs are written back and checked; x_E004 marks entry (+7)
    and exit (doubled). */
-extern const uint8 c_71302, c_71304, c_71305, c_71306;
+extern const uint8 c_t_tco_grd_max_mon; /* 430069: 0x71302 */
+extern const uint8 c_tco_grd_max_mon; /* 430069: 0x71304 */
+extern const uint8 c_tco_sub_thd_max_mon; /* 430069: 0x71305 */
+extern const uint8 c_tco_thd_min_mon; /* 430069: 0x71306 */
 /* Level-2 safety monitor: coolant temperature mirror & plausibility check. */
 void mon_l2_tco_plaus_check(void) /* 430069: 0x522B6 */
 {
@@ -533,11 +543,11 @@ void mon_l2_tco_plaus_check(void) /* 430069: 0x522B6 */
     if (lv_tqi_mon_act_mon) {
         m = tco;
         t = tco_model_est;
-        if (t > c_71305 && m < c_71306)
+        if (t > c_tco_sub_thd_max_mon && m < c_tco_thd_min_mon)
             m = t;
         if (b == 0) {
-            a = slew_u16(m, a, c_71304);
-            b = c_71302;
+            a = slew_u16(m, a, c_tco_grd_max_mon);
+            b = c_t_tco_grd_max_mon;
         } else
             b--;
     } else {
@@ -567,7 +577,8 @@ void mon_l2_fd08_9_init(void) /* 430069: 0x5250A */ { lv_err_tqi_av_mon = 0; abc
    (+13) and exit (>>2) */
 extern uint8 tqi_dif_mon; /* 430069: 0x40015 */
 extern uint8 tqi_dif_max_mon; /* 430069: 0x40016 */
-extern const uint8 c_712E4, c_712EE;
+extern const uint8 c_abc_inc_tqi_av_mon; /* 430069: 0x712E4 */
+extern const uint8 c_abc_max_tqi_av_mon; /* 430069: 0x712EE */
 void mon_l2_fd08_9_check(void) /* 430069: 0x52518 */
 {
     uint8 b, a;
@@ -578,11 +589,11 @@ void mon_l2_fd08_9_check(void) /* 430069: 0x52518 */
     }
     if (lv_tqi_mon_act_mon) {
         tqi_dif_mon = a = sub_u8_sat(tqi_av_mon, v_406AD);
-        tab_axis_x_u8(TB_f52518_1, mon_l2_rpm_cmp);
-        tab_axis_y_u8(TB_f52518_2, v_406AD);
-        tqi_dif_max_mon = b = tab_map_u8(TB_f52518_3);
+        tab_axis_x_u8(ldp_n_32__tqi_dif_max_mon, mon_l2_rpm_cmp);
+        tab_axis_y_u8(ldp_tqi_sp__tqi_dif_max_mon, v_406AD);
+        tqi_dif_max_mon = b = tab_map_u8(ip_tqi_dif_max_mon);
         if (a > b) {
-            if (mon_l2_ctr_inc_check(&abc_tqi_av_mon, &v_40018, c_712E4, c_712EE)) {
+            if (mon_l2_ctr_inc_check(&abc_tqi_av_mon, &v_40018, c_abc_inc_tqi_av_mon, c_abc_max_tqi_av_mon)) {
                 lv_err_tqi_av_mon = 1;
                 b_FDFC_10 = 0;
                 if (!lv_err_tqi_av_mon) {
@@ -881,8 +892,10 @@ extern sint8 tam; /* 430069: 0x40101 */
    hysteresis maps (fac_iga_tra_gear, n_hys_min_puc), the tia-based tco limit (b_FD4A_8), the module calls, the maf_kgh sums
    maf_int_down_puc_post / maf_int_down_puc (limited), the t_puc_int_ect_diag count.  430069 only: fmon_flt012_cycle_diag, fmon_cat_warm_diag and the tail from lam_v401ba_map_update (the
    v_401B3 hold time restarted on an edge of opst_idle or flag_ac_clutch_on or vs dropping to 0). */
-extern const uint8 c_70DE9, c_70D29, c_70C84;
-extern const uint16 c_7084C;
+extern const uint8 c_vs_min_tra_drv; /* 430069: 0x70DE9 */
+extern const uint8 c_tco_vls_down_diag_min; /* 430069: 0x70D29 */
+extern const uint8 c_70C84;
+extern const uint16 c_t_ast_tam_diag_sa; /* 430069: 0x7084C */
 extern uint8 tam_mon_sa; /* 430069: 0x401B1 */
 extern uint8 v_401B2;
 extern void vlim_gear_ratio_calc(void);
@@ -920,12 +933,12 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 	}
 	iga_overrun_and_phase_ctrl();
 	vlim_gear_ratio_calc();
-	if (cfg_trans_auto && vs < c_70DE9)
+	if (cfg_trans_auto && vs < c_vs_min_tra_drv)
 		tab_axis_x_u8(ldpm_gear_1, 0);
 	else
 		tab_axis_x_u8(ldpm_gear_1, gear);
-	tab_axis_y_u8(TB_f58740_1, vs);
-	fac_iga_tra_gear = tab_map_u8(TB_f58740_2);
+	tab_axis_y_u8(ldp_vs__fac_iga_tra_gear, vs);
+	fac_iga_tra_gear = tab_map_u8(ip_fac_iga_tra_gear__gear__vs);
 	tab_axis_x_u8_idx(ldpm_vs_2, vs);
 	tab_axis_y_u8_idx(ldpm_gear_2, gear);
 	if (flag_at_in_gear)
@@ -934,7 +947,7 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 		n_hys_min_puc = tab_map_u8_idx(id_n_hys_min_puc__vs__gear);
 	disa_flap_ctrl_update();
 	opstate_alt_load_corr();
-	if (t_ast > c_7084C) {
+	if (t_ast > c_t_ast_tam_diag_sa) {
 		if (can_rx_slot1_valid || c_conf_cru_main_swi)
 			tam_mon_sa = tia_to_tco_scale(tia);
 		else
@@ -963,7 +976,7 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 		lam_postcat_v403da_fsm();
 	if ((cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) && !b_FD3C_12) {
 		if (ds2_act_etc_state != 1) {
-			if (tco > c_70D29 && b_FD3C_13)
+			if (tco > c_tco_vls_down_diag_min && b_FD3C_13)
 				lam_postcat_active_fsm();
 			else {
 				v40133_mask_clr(1);
@@ -990,12 +1003,12 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 	}
 	if (!opst_puc) {
 		maf_int_down_puc_post = add_u16_sat(maf_int_down_puc_post, maf_kgh >> 2);
-		if (maf_int_down_puc_post > c_70750)
-			maf_int_down_puc_post = c_70750;
+		if (maf_int_down_puc_post > c_maf_int_vls_cat_post_puc)
+			maf_int_down_puc_post = c_maf_int_vls_cat_post_puc;
 	} else {
 		maf_int_down_puc = add_u16_sat(maf_int_down_puc, maf_kgh >> 2);
-		if (maf_int_down_puc > c_70752)
-			maf_int_down_puc = c_70752;
+		if (maf_int_down_puc > c_maf_int_vls_cat_puc)
+			maf_int_down_puc = c_maf_int_vls_cat_puc;
 	}
 	sens_teg_diag_step();
 #if SW_GEN >= 430055
@@ -1065,7 +1078,10 @@ void task_queue_lo_push_2c(void) /* 430069: 0x1FA50; name inferred */
 static inline bit any4(bit a, bit b, bit c, bit d) { return a || b || c || d; }
 extern uint8 rom_ident_fail_flag_get(void);
 
-extern const uint8 c_70C7A, c_70C7B, c_70C7C, c_70C14;
+extern const uint8 c_t_cru_asr_off; /* 430069: 0x70C7A */
+extern const uint8 c_t_cru_esp_brake_off; /* 430069: 0x70C7B */
+extern const uint8 c_t_cru_esp_off; /* 430069: 0x70C7C */
+extern const uint8 c_n_min_knk_ad_at; /* 430069: 0x70C14 */
 extern uint8 v_403A1;
 extern void lam_b0_adapt_sum_update(void), sens_o2_heater_diag(void), lam_bank_d25_bit4_check(void), f_1BD2C(void);
 
@@ -1078,16 +1094,16 @@ void sched_task_flag_debounce(void) /* 430069: 0x1BC50; name inferred */
 			v_400C8++;
 		if (lv_plaus_asr) {
 			if (lv_plaus_esp_ctl) {
-				if (v_400C8 > c_70C7C)
+				if (v_400C8 > c_t_cru_esp_off)
 					lv_cru_off_by_asr_esp_ctl = 1;
 				return;
 			}
-			if (v_400C8 > c_70C7A)
+			if (v_400C8 > c_t_cru_asr_off)
 				lv_cru_off_by_asr_esp_ctl = 1;
 			return;
 		}
 		if (lv_plaus_esp_ctl) {
-			if (v_400C8 > c_70C7B)
+			if (v_400C8 > c_t_cru_esp_brake_off)
 				lv_cru_off_by_asr_esp_ctl = 1;
 			return;
 		}
@@ -1133,7 +1149,7 @@ void task_queue_lo_push_21(void) /* 430069: 0x3179C; name inferred */
 	b_FD36_1 = 1;
 }
 
-extern const uint8 c_70BF6;
+extern const uint8 c_n_max_cyl_lam; /* 430069: 0x70BF6 */
 extern void sfr_cc26_t7_arm(void), sfr_cc26_disable(void), fmon_cam_pulse_count(void);
 
 void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
@@ -1165,7 +1181,7 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
 		task_q_hi_rd = (task_q_hi_rd + 1) & 0x1F;
 	}
 	if (cfg_cat_2bank_4o2 || cfg_cat_2bank_2o2) {
-		if (n_32 < c_70BF6) {
+		if (n_32 < c_n_max_cyl_lam) {
 			task_q_hi_buf[task_q_hi_wr] = 0x10;
 			task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F;
 			if (task_q_hi_wr == task_q_hi_rd) {
@@ -1223,11 +1239,13 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
 	}
 }
 
-/* sched_task_slow_diag: task. Runs fmon_crank_req_latch (430069 only) and sched_init_step_gate, sets b_FD7C_3/b_FD7C_14 above c_70C09; while lv_vs_max_fcut is set and
-   n_32 <= c_70C1C, clears bit 1 of v_401AF (flag_afterrun_req, and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0) and
+/* sched_task_slow_diag: task. Runs fmon_crank_req_latch (430069 only) and sched_init_step_gate, sets b_FD7C_3/b_FD7C_14 above c_n_max_n_isa; while lv_vs_max_fcut is set and
+   n_32 <= c_n_min_vs_max, clears bit 1 of v_401AF (flag_afterrun_req, and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0) and
    resets v_4047D, lv_vs_max_fcut, the low six bits of i_FDAC, x_E422 and b_FDAC_6. Then the b_FD48_0/1 toggle with
    hysteresis 0x8C..0x92 on n_32, the b_FD44_1 path, the cycnr_puc count-down and the cfg_sa_diag_dis calls. */
-extern const uint8 c_70C09, c_70B23, c_70B24;
+extern const uint8 c_n_max_n_isa; /* 430069: 0x70C09 */
+extern const uint8 c_conf_n_hys_puc; /* 430069: 0x70B23 */
+extern const uint8 c_conf_n_hys_puc_dri; /* 430069: 0x70B24 */
 extern bit opst_start, opst_part_load, cfg_sa_diag_dis;
 extern void fmon_crank_req_latch(void), sched_init_step_gate(void), opstate_rpm_window_fsm(void), isa_speed_err_update(void), opstate_ac_load_fsm(void), opstate_mode_update(void),
 	load_model_airmass_calc(void), fuel_wall_film_trans_step(void), flt_env_box_update(uint8 *p), teg_model_update(void), sa_diag_flow_fsm(void);
@@ -1237,12 +1255,12 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 	fmon_crank_req_latch();
 #endif
 	sched_init_step_gate();
-	if (n_32 > c_70C09) {
+	if (n_32 > c_n_max_n_isa) {
 		b_FD7C_3 = 1;
 		b_FD7C_14 = 1;
 	} else
 		b_FD7C_3 = 0;
-	if (lv_vs_max_fcut && n_32 <= c_70C1C) {
+	if (lv_vs_max_fcut && n_32 <= c_n_min_vs_max) {
 		v_401AF &= 0xFD;
 		if (v_401AF == 0) {
 			flag_afterrun_req = 1;
@@ -1282,7 +1300,7 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 	if (!b_FD48_0) {
 		if (b_FD44_1) {
 			opstate_ac_load_fsm();
-			if (n_32 < v_401AA && c_70E2F > eng_rpm_accel && lv_ct)
+			if (n_32 < v_401AA && c_n_grd_min > eng_rpm_accel && lv_ct)
 				b_FD48_2 = 1;
 			else
 				b_FD48_2 = 0;
@@ -1299,12 +1317,12 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 			cycnr_puc--;
 			if (cycnr_puc == 0) {
 				if (flag_at_in_gear) {
-					if (c_70B24 == 0) {
+					if (c_conf_n_hys_puc_dri == 0) {
 						b_FD2C_14 = 1;
 						n_hys_puc = n_hys_min_puc;
 					}
 				} else {
-					if (c_70B23 == 0) {
+					if (c_conf_n_hys_puc == 0) {
 						b_FD2C_14 = 1;
 						n_hys_puc = n_hys_min_puc;
 					}
@@ -1315,12 +1333,12 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 	}
 	if (opst_part_load && !b_FD2C_13) {
 		if (flag_at_in_gear) {
-			if (c_70B24 != 0) {
+			if (c_conf_n_hys_puc_dri != 0) {
 				b_FD2C_14 = 1;
 				n_hys_puc = n_hys_min_puc;
 			}
 		} else {
-			if (c_70B23 != 0) {
+			if (c_conf_n_hys_puc != 0) {
 				b_FD2C_14 = 1;
 				n_hys_puc = n_hys_min_puc;
 			}
@@ -1334,10 +1352,10 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 
 /* sched_task_cyl_diag (037 f37_2FF32): task. Runs the per-cylinder steps fmon_misfire_cyl_diag / fmon_misfire_cyl_check, knk_diag_window_update, eng_rough_run_segment_calc when opst_idle,
    opstate_overrun_fuel_adapt and iga_corr_curve_update (430037: counts cycnr_dly_er down to 0 after fmon_misfire_cyl_check).  430069 only: while lv_supp_st_act (set by
-   km_ctr_supp_check) counts cycnr_supp_st up (sticking at 0xFF); up to c_70B45 it sets b_FD50_12, past it it ends the
+   km_ctr_supp_check) counts cycnr_supp_st up (sticking at 0xFF); up to c_cycnr_supp_st it sets b_FD50_12, past it it ends the
    suppression: clears lv_supp_st_act, fcut_req_mon_l2_a and fcut_all_req_km, rebuilds cyl_fuel_cut_mask and the six fcut_cyl1_active..fcut_cyl6_active bits. */
 #if SW_GEN >= 430055
-extern const uint8 c_70B45;
+extern const uint8 c_cycnr_supp_st; /* 430069: 0x70B45 */
 extern uint8 cycnr_supp_st; /* 430069: 0x4047E */
 #endif
 extern void fmon_misfire_cyl_diag(void), fmon_misfire_cyl_check(void), knk_diag_window_update(void), eng_rough_run_segment_calc(void), opstate_overrun_fuel_adapt(void), iga_corr_curve_update(void);
@@ -1359,7 +1377,7 @@ void sched_task_cyl_diag(void) /* 430069: 0x3F43E; name inferred */
 		cycnr_supp_st++;
 		if (cycnr_supp_st < 1)
 			cycnr_supp_st = 0xFF;
-		if (cycnr_supp_st <= c_70B45) {
+		if (cycnr_supp_st <= c_cycnr_supp_st) {
 			b_FD50_12 = 1;
 			return;
 		}
@@ -1606,7 +1624,7 @@ void sched_task_o2_heater_env(void) /* 430069: 0x58A56; name inferred */
 	sched_knk_axis_idx_update();
 	f_1BD2C();
 	if (vs_filt_u16 >= vs_toil_lim_u16) {
-		if (v_400BC < c_70C91)
+		if (v_400BC < c_t_dly_vs_sp_cru_max)
 			v_400BC++;
 	} else {
 		v_400BC = 0;
@@ -1617,15 +1635,15 @@ void sched_task_o2_heater_env(void) /* 430069: 0x58A56; name inferred */
 	} else {
 		v_401F9 = 0;
 	}
-	if (c_70B1A == 3 || (c_70B1A == 2 && cfg_trans_auto) ||
-	    (c_70B1A == 1 && !cfg_trans_auto))
+	if (c_conf_cha_cdn_bat == 3 || (c_conf_cha_cdn_bat == 2 && cfg_trans_auto) ||
+	    (c_conf_cha_cdn_bat == 1 && !cfg_trans_auto))
 		isa_start_offset_calc();
 }
 
 void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
 {
 	if (cfg_trans_auto) {
-		tab_axis_x_u8_idx(ldpm_n_32_8, c_70C14);
+		tab_axis_x_u8_idx(ldpm_n_32_8, c_n_min_knk_ad_at);
 		v_403A1 = i_FB6B;
 		return;
 	}
@@ -1634,7 +1652,7 @@ void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
 
 
 /* sched_task_supply_mon (037 f37_56BEE): task table slot 13 (fp_6E3BE / fp_6DEFE, after the cp_ctrl_main_step twins).  Supply levels
-   vb_adc_raw / igk_adc_raw (x_E572, x_E570 / 4) against c_70D8B, c_70D8F, c_70D90 (fixed 0x0E / 9 with bit 0 of ecu_diag_mode_flags)
+   vb_adc_raw / igk_adc_raw (x_E572, x_E570 / 4) against c_vb_min_jump, c_vb_min_obd1, c_vb_min_obd2 (fixed 0x0E / 9 with bit 0 of ecu_diag_mode_flags)
    give flag_vb_low_supply/8/9; b_FD78_14 forces them off.  flag_igk_on follows with the enter/leave hooks f_49BEE / pedal_etc_predrive_diag.
    Then the six-state machine ecu_sys_state (case order as the stock table at 0x6E4F2: 5 first); a state that fails goes
    to 5 through the two traps 0x68 / 0x69.  The 430037 twin differs only in bit addresses. */
@@ -1645,7 +1663,7 @@ void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */
 	vb_adc_raw = x_E572 >> 2;
 	igk_adc_raw = x_E570 >> 2;
 	if (!(uint8)(ecu_diag_mode_flags & 1)) {
-		if (vb_adc_raw > c_70D8B || igk_adc_raw > c_70D8B)
+		if (vb_adc_raw > c_vb_min_jump || igk_adc_raw > c_vb_min_jump)
 			flag_vb_low_supply = 1;
 		else
 			flag_vb_low_supply = 0;
@@ -1665,11 +1683,11 @@ void sched_task_supply_mon(void) /* 430069: 0x6184E; name inferred */
 		diag_timers_floor_if_ok();
 	} else {
 		if (!(uint8)(ecu_diag_mode_flags & 1)) {
-			if (vb_adc_raw < c_70D8F || igk_adc_raw < c_70D8F)
+			if (vb_adc_raw < c_vb_min_obd1 || igk_adc_raw < c_vb_min_obd1)
 				b_FD78_8 = 0;
 			else
 				b_FD78_8 = 1;
-			if (vb_adc_raw < c_70D90 || igk_adc_raw < c_70D90)
+			if (vb_adc_raw < c_vb_min_obd2 || igk_adc_raw < c_vb_min_obd2)
 				b_FD78_9 = 0;
 			else
 				b_FD78_9 = 1;

@@ -25,9 +25,22 @@ extern sint16 tps_sp_ctl; /* 430069: 0xE0E0 */
 extern sint32 x_s32_E0D0;
 extern volatile sint32 x_s32_E378;
 
-extern const uint8 c_70BDE, c_70DF0;
-extern const uint16 c_708F0, c_70994, c_70998, c_709A4, c_709A6, c_70A32, c_70E6A;
-extern const sint16 c_7078C, c_70E66, c_70E68, c_70E6C, c_70E6E, c_70E70, c_70E8A;
+extern const uint8 c_mtcpwm_add_fil; /* 430069: 0x70BDE */
+extern const uint8 dummy_b_2; /* 430069: 0x70DF0 */
+extern const uint16 c_t_mtcpwm_close_act_max; /* 430069: 0x708F0 */
+extern const uint16 c_tps_sp_lgrd_stop; /* 430069: 0x70994 */
+extern const uint16 c_tps_sp_lih_dif_hys; /* 430069: 0x70998 */
+extern const uint16 c_tps_sp_stop_hys; /* 430069: 0x709A4 */
+extern const uint16 c_tps_sp_stop_max; /* 430069: 0x709A6 */
+extern const uint16 dummy_w_1; /* 430069: 0x70A32 */
+extern const uint16 c_mtcpwm_hys; /* 430069: 0x70E6A */
+extern const sint16 c_mtcpwm_i_add; /* 430069: 0x7078C */
+extern const sint16 c_mtcpwm_close; /* 430069: 0x70E66 */
+extern const sint16 c_mtcpwm_close_max; /* 430069: 0x70E68 */
+extern const sint16 c_mtcpwm_i_ini; /* 430069: 0x70E6C */
+extern const sint16 c_mtcpwm_i_max_neg; /* 430069: 0x70E6E */
+extern const sint16 c_mtcpwm_i_max_pos; /* 430069: 0x70E70 */
+extern const sint16 c_tps_sp_ctl_max; /* 430069: 0x70E8A */
 
 extern uint16 abs_s16_to_u16(sint16 x);
 extern sint16 f_5111E(sint16 a, sint16 b);
@@ -47,7 +60,7 @@ inline bit throt_inh(void)
 inline bit throt_off(void)
 {
     return (lv_mtc_diag_cur_off = throt_inh()) || lv_tps_ad_cur_off || b_FD7E_10 || b_FD7E_11 || b_FD12_10 ||
-           ((b_FD0E_0 = b_FD2C_7 & !b_FD14_5) & (c_70DF0 != 1) & (ecu_sys_state != 4) & !b_FD8C_13);
+           ((b_FD0E_0 = b_FD2C_7 & !b_FD14_5) & (dummy_b_2 != 1) & (ecu_sys_state != 4) & !b_FD8C_13);
 }
 
 /* thr_pid_pwm_step (430069: 0x1229A, 430037: 0x1210C): throttle PID control and PWM duty/direction update. */
@@ -66,7 +79,7 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
     if (lv_mtc_cur_off) {
         v8 = 0x3FFF;
         tps_dif = v8;
-        tps_sp_ctl = c_709A4;
+        tps_sp_ctl = c_tps_sp_stop_hys;
         tps_dif_grd = v8;
         mtcpwm_p = 0;
         mtcpwm_i = 0;
@@ -91,14 +104,14 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
         if (!b_FD6C_6)
             P6_FFCC_7 = 1;
 
-        if (tps_sp_cmd > c_709A4) {
-            tps_sp_ctl = c_709A4;
+        if (tps_sp_cmd > c_tps_sp_stop_hys) {
+            tps_sp_ctl = c_tps_sp_stop_hys;
             v6 = tps_sp_cmd;
             v6 -= ram_tps_av;
         } else {
-            tps_sp_ctl -= c_70994 >> 1;
-            if (tps_sp_ctl < c_70E8A)
-                tps_sp_ctl = c_70E8A;
+            tps_sp_ctl -= c_tps_sp_lgrd_stop >> 1;
+            if (tps_sp_ctl < c_tps_sp_ctl_max)
+                tps_sp_ctl = c_tps_sp_ctl_max;
             v6 = f_51BAA(tps_sp_ctl, tps_av_ctl);
         }
 
@@ -106,24 +119,24 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
         tps_dif_grd = v8 - tps_dif + 0x3FFF;
         tps_dif = v8;
 
-        tab_axis_x_u16(CAL_1D1358, tps_dif);
-        mtcpwm_p = tab_curve_u16(CAL_1E3544) - 0x8000;
+        tab_axis_x_u16(ldp_tps_dif_mtcpwm_p, tps_dif);
+        mtcpwm_p = tab_curve_u16(ip_mtcpwm_p__tps_dif) - 0x8000;
 
-        if ((uint16)(c_70998 + 0x4000) < tps_sp_lih_dif) {
+        if ((uint16)(c_tps_sp_lih_dif_hys + 0x4000) < tps_sp_lih_dif) {
             if (!lv_tps_sp_pos) {
                 lv_tps_chg_pos = 1;
-                if (c_7078C >= mtcpwm_i)
-                    mtcpwm_i_add = c_7078C;
+                if (c_mtcpwm_i_add >= mtcpwm_i)
+                    mtcpwm_i_add = c_mtcpwm_i_add;
             } else {
                 lv_tps_chg_pos = 0;
                 mtcpwm_i_add = mtcpwm_i;
             }
             lv_tps_sp_pos = 1;
-        } else if ((uint16)(0x4000 - c_70998) > tps_sp_lih_dif) {
+        } else if ((uint16)(0x4000 - c_tps_sp_lih_dif_hys) > tps_sp_lih_dif) {
             if (lv_tps_sp_pos) {
                 lv_tps_chg_pos = 1;
-                if (-c_7078C <= mtcpwm_i)
-                    mtcpwm_i_add = -c_7078C;
+                if (-c_mtcpwm_i_add <= mtcpwm_i)
+                    mtcpwm_i_add = -c_mtcpwm_i_add;
             } else {
                 lv_tps_chg_pos = 0;
                 mtcpwm_i_add = mtcpwm_i;
@@ -134,37 +147,37 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
             mtcpwm_i_add = mtcpwm_i;
         }
 
-        if (tps_sp_cmd > c_709A4 && t_mtcpwm_close_act > 0) {
-            mtcpwm_i = c_70E6C;
+        if (tps_sp_cmd > c_tps_sp_stop_hys && t_mtcpwm_close_act > 0) {
+            mtcpwm_i = c_mtcpwm_i_ini;
             t_mtcpwm_close_act = 0;
             tps_dif_grd = tps_dif;
         } else {
-            tab_axis_x_u16(CAL_1D1334, tps_dif);
-            v7 = tab_curve_u16(CAL_1E3534) - 0x8000;
-            tab_axis_x_u16(CAL_1D1346, tps_av_lih_dif);
-            v7 = f_51716(v7, (uint16)tab_curve_u8(CAL_1D3C6E) << 8);
+            tab_axis_x_u16(ldp_tps_dif_mtcpwm_i, tps_dif);
+            v7 = tab_curve_u16(ip_mtcpwm_i__tps_dif) - 0x8000;
+            tab_axis_x_u16(ldp_tps_av_lih_dif__mtcpwm_i_fac, tps_av_lih_dif);
+            v7 = f_51716(v7, (uint16)tab_curve_u8(ip_mtcpwm_i_fac__tps_av_lih_dif) << 8);
             v7 = f_5111E(mtcpwm_i_add, v7);
-            mtcpwm_i = f_51584(v7, c_70E6E, c_70E70);
+            mtcpwm_i = f_51584(v7, c_mtcpwm_i_max_neg, c_mtcpwm_i_max_pos);
         }
 
-        tab_axis_x_u16(CAL_1D1322, tps_dif_grd);
-        mtcpwm_d = tab_curve_u16(CAL_1E3524) - 0x8000;
+        tab_axis_x_u16(ldp_tps_dif_grd_mtcpwm_d, tps_dif_grd);
+        mtcpwm_d = tab_curve_u16(ip_mtcpwm_d__tps_dif_grd) - 0x8000;
 
         if ((mtcpwm_ctl_s32 = f_510EC(((sint32)mtcpwm_p << 1) << 1, f_510EC((sint32)mtcpwm_i, ((sint32)mtcpwm_d << 1) << 1))) < -131072L)
             mtcpwm_ctl_s32 = -131072L;
         else if (mtcpwm_ctl_s32 > 131071L)
             mtcpwm_ctl_s32 = 131071L;
 
-        tab_axis_x_u16(CAL_1D12EE, tps_sp_lih_dif);
+        tab_axis_x_u16(ldp_tps_sp_lih_dif__mtcpwm_add, tps_sp_lih_dif);
         mtcpwm_add = f_5111E(mtcpwm_add,
-                         f_516E8(f_51BAA(tab_curve_u16(CAL_1E34F4) - 0x8000, mtcpwm_add),
-                                 (uint16)c_70BDE << 8));
+                         f_516E8(f_51BAA(tab_curve_u16(ip_mtcpwm_add__tps_sp_lih_dif) - 0x8000, mtcpwm_add),
+                                 (uint16)c_mtcpwm_add_fil << 8));
 
-        tab_axis_x_u8(CAL_1D0708, vb_adc_raw);
-        v8 = tab_curve_u8(CAL_1D3C76);
+        tab_axis_x_u8(ldp_vb_mtcpwm_vb_fac, vb_adc_raw);
+        v8 = tab_curve_u8(ip_mtcpwm_vb_fac__vb);
 
-        if (tps_sp_cmd <= c_709A6) {
-            if (abs_s16_to_u16(mtcpwm) >= f_51BFE(abs_s16_to_u16(f_518BA(c_70E66, v8 << 8)), c_70E6A)) {
+        if (tps_sp_cmd <= c_tps_sp_stop_max) {
+            if (abs_s16_to_u16(mtcpwm) >= f_51BFE(abs_s16_to_u16(f_518BA(c_mtcpwm_close, v8 << 8)), c_mtcpwm_hys)) {
                 if (t_mtcpwm_close_act != 0xFFFF)
                     t_mtcpwm_close_act++;
             }
@@ -173,8 +186,8 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
             lv_tps_ad_mec_bol = 0;
         }
 
-        if (t_mtcpwm_close_act > c_708F0) {
-            mtcpwm = f_518BA(c_70E66, v8 << 8);
+        if (t_mtcpwm_close_act > c_t_mtcpwm_close_act_max) {
+            mtcpwm = f_518BA(c_mtcpwm_close, v8 << 8);
             lv_mtcpwm_close_act = 1;
         } else {
             x_s32_E378 = f_5164C(f_510EC(mtcpwm_ctl_s32, (sint32)mtcpwm_add), v8) >> 7;
@@ -185,7 +198,7 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
             else
                 mtcpwm = (sint16)x_s32_E378;
 
-            v7 = f_518BA(c_70E68, v8 << 8);
+            v7 = f_518BA(c_mtcpwm_close_max, v8 << 8);
             if (t_mtcpwm_close_act != 0 && f_51B12(mtcpwm) > f_51B12(v7))
                 mtcpwm = v7;
             else
@@ -193,8 +206,8 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
         }
     }
 
-    if (c_70DF0 == 2)
-        mtcpwm = c_70A32;
+    if (dummy_b_2 == 2)
+        mtcpwm = dummy_w_1;
 
     pwm = ((uint32)(uint16)(mtcpwm << 1) * (uint16)0xEA60) >> 16;
     if (e_F034 < s_FE34 && (mtcpwm < 0) != b_FD82_11) {

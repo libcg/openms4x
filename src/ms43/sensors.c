@@ -218,13 +218,17 @@ void sens_period_to_rpm_calc(void) /* 430069: 0x129F6 */
 /* sens_teg_diag_step (037 0x164FC, carved there as d_164FC + f37_1651A): range and step diagnosis of the teg inputs ahead of
    teg_adc_convert.  Twin: the 037 scheduler calls 0x164FC at the spot where 069 0x58960 calls sens_teg_diag_step (the call
    before amb_press_sensor_update / f37_10000), and it sits right after the teg_model_update twin f37_16318 in link order (the survey
-   marker twin=- was wrong).  Per input: raw above c_709D8 -> error type 2, below c_709DA -> type 1 (the 8-bit
-   value in out8 either way); in range the converted value may not step by more than c_70932 per call unless
+   marker twin=- was wrong).  Per input: raw above c_v_cat_diag_max -> error type 2, below c_v_cat_diag_min -> type 1 (the 8-bit
+   value in out8 either way); in range the converted value may not step by more than c_teg_mes_grd_max per call unless
    the step flag is already set.  The input order and the extra fourth input of 430037 are as in teg_adc_convert. */
 extern bit b_FD12_4, b_FD12_5, b_FD12_6, b_FDC2_7, b_FDC2_8, b_FDC2_9;
 extern uint8 v_4009A, v_4009B, v_4009C;
-extern const uint16 c_709D8, c_709DA, c_70932;
-extern const uint8 c_70A64, c_70AAF, c_6DC28[], c_6DC3E[], c_6DC54[];
+extern const uint16 c_v_cat_diag_max; /* 430069: 0x709D8 */
+extern const uint16 c_v_cat_diag_min; /* 430069: 0x709DA */
+extern const uint16 c_teg_mes_grd_max; /* 430069: 0x70932 */
+extern const uint8 c_abc_inc_teg; /* 430069: 0x70A64 */
+extern const uint8 c_abc_max_teg; /* 430069: 0x70AAF */
+extern const uint8 c_6DC28[], c_6DC3E[], c_6DC54[];
 #if SW_GEN < 430055
 extern bit b37_FD12_6;
 extern uint8 v37_4007B;
@@ -233,27 +237,27 @@ extern const uint8 c37_6D816[];
 #endif
 #define TEG_DIAG(raw, in, out8, mes, step) \
     in = ADC_VALUE(raw); \
-    if (in > c_709D8) { \
+    if (in > c_v_cat_diag_max) { \
         fmon_fault_type = 2; \
         out8 = in >> 2; \
-    } else if (in < c_709DA) { \
+    } else if (in < c_v_cat_diag_min) { \
         fmon_fault_type = 1; \
         out8 = in >> 2; \
     } else { \
         x_u16_E378 = mes; \
         tab_axis_x_u16(ldp_v_teg__ip_teg, in); \
         mes = tab_curve_u16(ip_teg__v_teg); \
-        if (!step && absdiff_u16(mes, x_u16_E378) > c_70932) { \
+        if (!step && absdiff_u16(mes, x_u16_E378) > c_teg_mes_grd_max) { \
             mes = x_u16_E378; \
             step = 1; \
         } else \
             step = 0; \
     }
-#define TEG_REPORT(n, def, flag) FLT_REPORT4(n, def, c_70A64, c_70AAF, flag)
+#define TEG_REPORT(n, def, flag) FLT_REPORT4(n, def, c_abc_inc_teg, c_abc_max_teg, flag)
 /* the last input: the same report, spelled with returns as in maf_diag (the clear is placed after the else arm) */
 #define TEG_REPORT_LAST(n, def, flag) \
     if (flag_igk_on) { \
-        fmon_report_tstinit(FMON_REC(n), def, c_70A64, c_70AAF); \
+        fmon_report_tstinit(FMON_REC(n), def, c_abc_inc_teg, c_abc_max_teg); \
         flag = fmon_fault_active; \
         if (!(FMON(n).st & FMON_ST_TESTED)) \
             return; \
@@ -1323,10 +1327,13 @@ void maf_int_dly_puc_max_calc(void) /* 430069: 0x5AECA */
    with b_FD40_5 selecting the bank.  The bank's status words m_40C6E/cat_diag_sf are worked on in the bit RAM
    i_FDAE/i_FDB0 and written back.  b_FDB0_14 (enable) needs none of the blocking bits set; then the state
    m_40D3A steps 0..5 on vls_down against m_40D3B, the counters m_40D3C/m_40D3D count n against t_dly_ad limits,
-   and once either reaches c_70A87 the faults are reported (fmon_fault_type = 1 or 2). */
-extern const uint8 c_70A87, c_70A40, c_70E04;
-extern const uint16 c_7070E;
-extern const sint16 c_70E78, c_70E7A;
+   and once either reaches c_abc_max_dly_ad_diag the faults are reported (fmon_fault_type = 1 or 2). */
+extern const uint8 c_abc_max_dly_ad_diag; /* 430069: 0x70A87 */
+extern const uint8 c_abc_inc_dly_ad_diag; /* 430069: 0x70A40 */
+extern const uint8 c_70E04;
+extern const uint16 c_lam_mv_dif_cp_dly_diag; /* 430069: 0x7070E */
+extern const sint16 c_t_dly_ad_diag_max; /* 430069: 0x70E78 */
+extern const sint16 c_t_dly_ad_diag_min; /* 430069: 0x70E7A */
 #define FDEF_5AF3C(n)   (c_6D08E + 22 * (n))   /* fault n's 22-byte definition in c_6D08E */
 extern uint16 i_FDAE;
 /* Run O2-sensor / heater diagnostic monitor across banks. */
@@ -1349,7 +1356,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
         }
         if (flt_tps_plaus || flt_crank_sensor || flt_crank_cam_sync || flt_tco_plaus || flt_maf_sensor || flt_cp_valve_stage || flt_cp_purge_flow || ds2_session_active
             || flt_sa_valve_stage || flt_sa_flow_diag || flt_knock_cyl1 || flt_knock_cyl2 || flt_knock_cyl3 || flt_knock_cyl4 || flt_knock_cyl5 || flt_knock_cyl6
-            || lam_mv_dif_cp <= c_7070E
+            || lam_mv_dif_cp <= c_lam_mv_dif_cp_dly_diag
 #if SW_GEN >= 430064
             || vb <= c_obd_vb_min
 #endif
@@ -1401,8 +1408,8 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
                     p->m_40D3A = 0;
                 }
             }
-            if (p->m_40D3C >= c_70A87 || p->m_40D3D >= c_70A87) {
-                if (p->m_40D3D >= c_70A87)
+            if (p->m_40D3C >= c_abc_max_dly_ad_diag || p->m_40D3D >= c_abc_max_dly_ad_diag) {
+                if (p->m_40D3D >= c_abc_max_dly_ad_diag)
                     fmon_fault_type = 1;
                 else
                     fmon_fault_type = 2;
@@ -1443,13 +1450,13 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
                         fmon_mark_tested_slot(FLT_044);
                     }
                 }
-                if (p->t_dly_ad > c_70E78) {
-                    p->m_40D3C = f_51174(p->m_40D3C, c_70A40);
+                if (p->t_dly_ad > c_t_dly_ad_diag_max) {
+                    p->m_40D3C = f_51174(p->m_40D3C, c_abc_inc_dly_ad_diag);
                 } else {
                     if (p->m_40D3C > 0)
                         p->m_40D3C--;
-                    if (p->t_dly_ad < c_70E7A)
-                        p->m_40D3D = f_51174(p->m_40D3D, c_70A40);
+                    if (p->t_dly_ad < c_t_dly_ad_diag_min)
+                        p->m_40D3D = f_51174(p->m_40D3D, c_abc_inc_dly_ad_diag);
                     else if (p->m_40D3D > 0)
                         p->m_40D3D--;
                 }
@@ -1668,7 +1675,7 @@ void sens_cyl_byte_copy_dispatch(uint16 *p, uint16 max) /* 430069: 0x5E9C0 */
 
 extern sint8 tam; /* 430069: 0x40101 */
 /* teg_model_factors_calc (037 0x162C6): under the same condition as teg_model_update, the two factors it multiplies: v_40097 from the
-   word curve c_6C2B2 over w_404C8, v_40098 from the byte curve c_6C2BA over c_tam_sub (when can_rx_slot1_valid or c_70B1B is
+   word curve c_6C2B2 over w_404C8, v_40098 from the byte curve c_6C2BA over c_tam_sub (when can_rx_slot1_valid or c_conf_cru_main_swi is
    set) or tam, either one offset by 0x80. */
 extern const uint8 c_6C2B2[], c_6C2BA[];
 extern const sint8 c_tam_sub;
@@ -1679,18 +1686,21 @@ void teg_model_factors_calc(void) /* 430069: 0x16BB8; name inferred */
 {
 	if (sa_diag_b2_active || (sa_diag_b1_active && opst_idle) || sa_diag_state == 1) {
 		v_40097 = tab_dcurve_w_u8(c_6C2B2, w_404C8);
-		v_40098 = tab_dcurve_b_u8(c_6C2BA, can_rx_slot1_valid == 0 && c_70B1B == 0 ? (uint8)(tam + 0x80) : (uint8)(c_tam_sub + 0x80));
+		v_40098 = tab_dcurve_b_u8(c_6C2BA, can_rx_slot1_valid == 0 && c_conf_cru_main_swi == 0 ? (uint8)(tam + 0x80) : (uint8)(c_tam_sub + 0x80));
 	}
 }
 
 /* teg_model_update: while sa_diag_b2_active, or sa_diag_b1_active with opst_idle, or sa_diag_state == 1: teg from the smaller of teg_dew_acc_up_b1/teg_dew_acc_up_b2
-   less 0x0842 (or teg_down_mes_2 when c_70B28 != 1 and b_FDC2_9 is clear; 430037 has a third choice, see below),
-   maf_cyl = maf * n_engine / 0x8000 / 2, saf_mdl_clc from two near curves times v_40097 * v_40098 (plus c_70E76 when
-   sa_diag_state == 1), saf_mdl filtered towards it (c_70B3A for the first c_70108 calls, then c_70B38), and unless
+   less 0x0842 (or teg_down_mes_2 when c_conf_teg != 1 and b_FDC2_9 is clear; 430037 has a third choice, see below),
+   maf_cyl = maf * n_engine / 0x8000 / 2, saf_mdl_clc from two near curves times v_40097 * v_40098 (plus c_saf_mdl_add_eol when
+   sa_diag_state == 1), saf_mdl filtered towards it (c_crlc_saf_st for the first c_ctr_dly_sa_act calls, then c_crlc_saf), and unless
    sa_diag_state == 1 the clamped ratio lamb_ch and fac_sa = 0x3FFF / lamb_ch. Otherwise fac_sa = lamb_ch = 0x7FFF and
    saf_mdl..maf_cyl = 0. */
-extern const uint8 c_70B28, c_70B3A, c_70B38;
-extern const uint16 c_70E76, c_70108;
+extern const uint8 c_conf_teg; /* 430069: 0x70B28 */
+extern const uint8 c_crlc_saf_st; /* 430069: 0x70B3A */
+extern const uint8 c_crlc_saf; /* 430069: 0x70B38 */
+extern const uint16 c_saf_mdl_add_eol; /* 430069: 0x70E76 */
+extern const uint16 c_ctr_dly_sa_act; /* 430069: 0x70108 */
 extern const uint8 c_6C2C2[];
 extern const uint16 c_6C2CA[], c_6C2D2[];
 extern uint16 saf_mdl_clc; /* 430069: 0xE142 */
@@ -1701,7 +1711,7 @@ void teg_model_update(void) /* 430069: 0x16C0A; name inferred */
 {
 	uint16 k, t;
 	if (sa_diag_b2_active || (sa_diag_b1_active && opst_idle) || sa_diag_state == 1) {
-		if (c_70B28 != 1) {
+		if (c_conf_teg != 1) {
 #if SW_GEN < 430055
 			if (b37_FDBA_2) {
 #endif
@@ -1720,16 +1730,16 @@ void teg_model_update(void) /* 430069: 0x16C0A; name inferred */
 		k = tab_curve_near_u16(c_6C2C2, vb);
 		saf_mdl_clc = mulfrac_u16(sub_u16_sat(tab_dcurve_w_u16((uint16)c_6C2CA, maf_cyl), k), (sint16)v_40097 * (sint16)v_40098);
 		if (sa_diag_state == 1)
-			saf_mdl_clc = add_u16_s16_sat(saf_mdl_clc, c_70E76);
-		if (ctr_dly_sa_act < c_70108) {
+			saf_mdl_clc = add_u16_s16_sat(saf_mdl_clc, c_saf_mdl_add_eol);
+		if (ctr_dly_sa_act < c_ctr_dly_sa_act) {
 			ctr_dly_sa_act = ctr_dly_sa_act + 1;
-			saf_mdl = lerp_u16(saf_mdl, saf_mdl_clc, (uint16)c_70B3A << 8);
+			saf_mdl = lerp_u16(saf_mdl, saf_mdl_clc, (uint16)c_crlc_saf_st << 8);
 		} else
-			saf_mdl = lerp_u16(saf_mdl, saf_mdl_clc, (uint16)c_70B38 << 8);
+			saf_mdl = lerp_u16(saf_mdl, saf_mdl_clc, (uint16)c_crlc_saf << 8);
 		if (sa_diag_state != 1) {
 			t = muldiv_u16_sat(maf_cyl, tab_dmap_ww_u16(c_6C2D2, maf_cyl, teg), add_u16_sat(maf_cyl, saf_kgh >> 4));
-			tab_axis_x_u8(TB_f16C0A_1, tco);
-			lamb_ch = clamp_u16(t, tab_curve_u16(TB_f16C0A_3), tab_curve_u16(TB_f16C0A_2));
+			tab_axis_x_u8(ldpm_tco_2, tco);
+			lamb_ch = clamp_u16(t, tab_curve_u16(ip_lamb_ch_min_sa__tco), tab_curve_u16(ip_lamb_ch_max_sa__tco));
 			fac_sa = div_frac_u16_sat(0x3FFF, lamb_ch);
 		}
 	} else {
@@ -1749,7 +1759,7 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
 			return;
 		}
 		if (flag_igk_on) {
-			if (!opst_stop && !opst_start && t_ast >= c_7090C) {
+			if (!opst_stop && !opst_start && t_ast >= c_t_tco_can_ast) {
 				tco_can = tco;
 				return;
 			}
@@ -1770,9 +1780,9 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
    runs for 10 calls: the i_FBD2 level picks 0xAA (high) or 0x55 (low), confirmed when it matches state_lrn_amp_pred for 7
    calls; after 10 calls without that it stops at 0x22 and reports FLT_134 (error type 4). Outside the
    c_v_amp_min_diag..c_v_amp_max_diag window b_FD08_10 is set; otherwise v_404D2 follows amp_ref_calc unless the
-   step exceeds c_700C8. FLT_133 reports the window (error type 1 high, 2 low). amb_press (high word of
+   step exceeds c_amp_hys. FLT_133 reports the window (error type 1 high, 2 low). amb_press (high word of
    vl_404C6) is filtered every 10 calls from the sum vl_404CC of the v_404D4 values (v_404D2 corrected by a
-   near curve over v_4047F), and amb_press_norm is its ratio to c_amp_ref, limited to c_70686..c_70684.
+   near curve over v_4047F), and amb_press_norm is its ratio to c_amp_ref, limited to c_fac_amp_min..c_fac_amp_max.
    No 430037 twin: its only caller, the task at 0x58740, calls it after sens_teg_diag_step; in the 430037 task (0x2DA3C)
    that slot calls f37_10000, which also sits right before amb_press_read in the 430037 link order and does the
    same job, but is other code: no immo_codeword_diag self test (amp_ref_calc and the immo_codeword_diag..v_4001F state are 430069
@@ -1781,8 +1791,13 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
    `state_lrn_amp_pred == K && ++v_4001D >= 7` (as in diag_session_fsm), which keeps rl4/rl5 (KCMPLD) as the stock does. */
 extern uint32 vl_404CC;
 extern uint16 v_404D4, amp_ref_calc(uint16 a);
-extern const uint16 c_709F4, c_70686, c_70684;
-extern const uint8 c_70AF7, c_70A39, c_70A7E, c_6DBFC[], c_6C016[];
+extern const uint16 c_v_var_amp; /* 430069: 0x709F4 */
+extern const uint16 c_fac_amp_min; /* 430069: 0x70686 */
+extern const uint16 c_fac_amp_max; /* 430069: 0x70684 */
+extern const uint8 c_amp_crlc; /* 430069: 0x70AF7 */
+extern const uint8 c_abc_inc_amp; /* 430069: 0x70A39 */
+extern const uint8 c_abc_max_amp; /* 430069: 0x70A7E */
+extern const uint8 c_6DBFC[], c_6C016[];
 extern void fmon_report_tstinit(uint8 *a, const uint8 *b, uint8 c, uint8 d);
 void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 {
@@ -1792,7 +1807,7 @@ void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 	if (immo_codeword_diag == 0x11) {
 		if (v_4001C < 10) {
 			v_4001C++;
-			if ((uint16)i_FBD2 << 2 >= c_709F4) {
+			if ((uint16)i_FBD2 << 2 >= c_v_var_amp) {
 				if (state_lrn_amp_pred == 0xAA && ++v_4001D >= 7)
 					immo_codeword_diag = 0xAA;
 			} else if (state_lrn_amp_pred == 0x55 && ++v_4001D >= 7)
@@ -1808,7 +1823,7 @@ void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 		b_FD08_10 = 1;
 	else {
 		t = amp_ref_calc(amb_press_adc);
-		if (!b_FD08_10 && absdiff_u16(v_404D2, t) > c_700C8)
+		if (!b_FD08_10 && absdiff_u16(v_404D2, t) > c_amp_hys)
 			b_FD08_10 = 1;
 		else {
 			b_FD08_10 = 0;
@@ -1821,7 +1836,7 @@ void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 		else if (amb_press_adc < c_v_amp_min_diag)
 			fmon_fault_type = 2;
 		v_40019 = amb_press_adc >> 2;
-		FLT_REPORT4(FLT_133, c_6DBFC, c_70A39, c_70A7E, lv_err_amp)
+		FLT_REPORT4(FLT_133, c_6DBFC, c_abc_inc_amp, c_abc_max_amp, lv_err_amp)
 	}
 	v_404D4 = add_u16_s16_sat(v_404D2, tab_curve_near_u16(c_6C016, v_4047F) - 0x8000);
 	if (v_4001F) {
@@ -1834,8 +1849,8 @@ void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 			v_404C6 = 0;
 			amb_press_norm = 0x8000;
 		} else {
-			vl_404C6 = lerp_u16_q16(vl_404C6, div_u32_u16_sat(vl_404CC, 10), (uint16)c_70AF7 << 8);
-			amb_press_norm = clamp_u16(muldiv_u16_sat(amb_press, 0x8000, c_amp_ref), c_70686, c_70684);
+			vl_404C6 = lerp_u16_q16(vl_404C6, div_u32_u16_sat(vl_404CC, 10), (uint16)c_amp_crlc << 8);
+			amb_press_norm = clamp_u16(muldiv_u16_sat(amb_press, 0x8000, c_amp_ref), c_fac_amp_min, c_fac_amp_max);
 		}
 		v_404CC = 0;
 		v_404CE = 0;
@@ -1869,7 +1884,7 @@ void f37_10000(void)
 		prev = v_404D2;
 		tab_axis_x_u16(0x001D0B26, amb_press_adc);
 		v_404D2 = tab_curve_u16(0x001E12BC);
-		if (!b_FD08_10 && absdiff_u16(v_404D2, prev) > c_700C8) {
+		if (!b_FD08_10 && absdiff_u16(v_404D2, prev) > c_amp_hys) {
 			v_404D2 = prev;
 			b_FD08_10 = 1;
 		} else {
@@ -1901,28 +1916,30 @@ void f37_10000(void)
 #endif
 
 
-extern const uint8 c_70D6C, c_70D6D, c_70C98;
+extern const uint8 c_v_fuc_h; /* 430069: 0x70D6C */
+extern const uint8 c_v_fuc_l; /* 430069: 0x70D6D */
+extern const uint8 c_t_fuc_diag; /* 430069: 0x70C98 */
 
 
 void adc_oil_or_sw_debounce(void) /* 430069: 0x2443C; name inferred */
 {
 	v_40170 = (uint8)((x_E558 & 0x03FF) >> 2);
-	if (v_40170 > c_70D6C) {
+	if (v_40170 > c_v_fuc_h) {
 		if (!b_FD28_0) {
 			v_4016F = 0;
 		} else {
 			v_4016F++;
-			if (v_4016F > c_70C98) {
+			if (v_4016F > c_t_fuc_diag) {
 				b_FD28_0 = 0;
 				v_4016F = 0;
 			}
 		}
-	} else if (v_40170 < c_70D6D) {
+	} else if (v_40170 < c_v_fuc_l) {
 		if (b_FD28_0) {
 			v_4016F = 0;
 		} else {
 			v_4016F++;
-			if (v_4016F > c_70C98) {
+			if (v_4016F > c_t_fuc_diag) {
 				b_FD28_0 = 1;
 				v_4016F = 0;
 			}

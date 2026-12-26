@@ -54,16 +54,21 @@ extern uint16 x_E10A;
 extern volatile uint16 x_vol_u16_E100, x_vol_u16_E102;
 extern uint8 ctr_pvs_bls_bts_plaus; /* 430069: 0xFB46 */
 extern uint8 i_FB47;
-extern const uint16 c_707FE, c_70812, c_70814, c_709DE;
-extern const uint8 c_70D6F, c_70D72, c_70D73;
+extern const uint16 c_pvs_grd_lih_max; /* 430069: 0x707FE */
+extern const uint16 c_pvs_slop_1; /* 430069: 0x70812 */
+extern const uint16 c_pvs_slop_2; /* 430069: 0x70814 */
+extern const uint16 c_v_pvs_grd_max; /* 430069: 0x709DE */
+extern const uint8 c_v_pvs_hys_fil; /* 430069: 0x70D6F */
+extern const uint8 c_v_pvs_ofs_1; /* 430069: 0x70D72 */
+extern const uint8 c_v_pvs_ofs_2; /* 430069: 0x70D73 */
 extern bit b_FD0E_5, b_FD0E_6;
 extern bit b_FD0E_8, b_FD0E_9, b_FD0E_10, b_FD0E_11;
 extern uint16 pedal_stuck_limit_diag(uint16 a, uint16 b);
 
 #define PVS_LIMP(src) do { \
-    tab_axis_x_u8(CAL_1D0781, n_32); \
-    x_vol_u16_E378 = tab_curve_u16(CAL_1E36BA); \
-    x_vol_u16_E0FE = f_51184(x_vol_u16_E0FE, c_707FE); \
+    tab_axis_x_u8(ldp_n_32__pvs_av_lih_max, n_32); \
+    x_vol_u16_E378 = tab_curve_u16(ip_pvs_av_lih_max__n); \
+    x_vol_u16_E0FE = f_51184(x_vol_u16_E0FE, c_pvs_grd_lih_max); \
     if ((src) < x_vol_u16_E0FE) \
         x_vol_u16_E0FE = (src); \
     if (x_vol_u16_E0FE > x_vol_u16_E378) \
@@ -76,8 +81,8 @@ void pedal_adc_read_and_limp(void) /* 430069: 0x12BC4 */
     pvs_ch1_adc = ADC_VALUE(x_E532);
     pvs_ch2_adc = ADC_VALUE(x_E52A);
 
-    if (f_51BD0(pvs_ch1_adc, v_pvs_fil_1) >= c_70D6F) {
-        if (f_51BD0(pvs_ch1_adc, v_pvs_fil_1) > c_709DE) {
+    if (f_51BD0(pvs_ch1_adc, v_pvs_fil_1) >= c_v_pvs_hys_fil) {
+        if (f_51BD0(pvs_ch1_adc, v_pvs_fil_1) > c_v_pvs_grd_max) {
             if (b_FD0E_5) {
                 b_FD0E_5 = 0;
                 v_pvs_fil_1 = pvs_ch1_adc;
@@ -90,8 +95,8 @@ void pedal_adc_read_and_limp(void) /* 430069: 0x12BC4 */
         }
     }
 
-    if (f_51BD0(pvs_ch2_adc, v_pvs_fil_2) >= c_70D6F) {
-        if (f_51BD0(pvs_ch2_adc, v_pvs_fil_2) > c_709DE) {
+    if (f_51BD0(pvs_ch2_adc, v_pvs_fil_2) >= c_v_pvs_hys_fil) {
+        if (f_51BD0(pvs_ch2_adc, v_pvs_fil_2) > c_v_pvs_grd_max) {
             if (b_FD0E_6) {
                 b_FD0E_6 = 0;
                 v_pvs_fil_2 = pvs_ch2_adc;
@@ -104,8 +109,8 @@ void pedal_adc_read_and_limp(void) /* 430069: 0x12BC4 */
         }
     }
 
-    pvs_av_1_vol_u16 = f_51822(f_51BFE(v_pvs_fil_1, c_70D72), c_70812);
-    pvs_av_2_vol_u16 = f_51822(f_51BFE(v_pvs_fil_2, c_70D73), c_70814);
+    pvs_av_1_vol_u16 = f_51822(f_51BFE(v_pvs_fil_1, c_v_pvs_ofs_1), c_pvs_slop_1);
+    pvs_av_2_vol_u16 = f_51822(f_51BFE(v_pvs_fil_2, c_v_pvs_ofs_2), c_pvs_slop_2);
 
     if (!flag_igk_on) {
         lv_pvs_av_stat = 0;
@@ -240,9 +245,9 @@ void pedal_adc_read_and_limp(void) /* 430069: 0x12BC4 */
 }
 
 /* pedal_supply_plaus_diag (037 0x12FD4): pedal sensor diagnosis.  Every 8th call the two supply inputs x_E54E / x_E550 (FLT_106 /
-   FLT_107, error type 8 when off 0x80 by more than c_70D95); then per pedal input pvs_ch1_adc / pvs_ch2_adc the low range
+   FLT_107, error type 8 when off 0x80 by more than c_vcc_dif_poti); then per pedal input pvs_ch1_adc / pvs_ch2_adc the low range
    (FLT_098 / FLT_099: type 2 below the minimum while b_FD0E_3/4 or the b_FD10_8 conditions hold, type 1 above
-   c_70D70/71 * 4), the 2:1 ratio check against the curve at x_E10C (FLT_105) and the high-range delays
+   c_v_pvs_max_diag_1/71 * 4), the 2:1 ratio check against the curve at x_E10C (FLT_105) and the high-range delays
    v_4008E / v_4008F; finally FLT_100 when both inputs failed.  Twin: in link order between pedal_stuck_limit_diag and pvs_diag in
    both, same size (1162 B) and body; the stock carve had it as d_13162 + a mid-instruction f_1339E (069) and
    d_12FD4 / wt_12FD8 / d_12FDC / f37_13024 (037), re-carved as pedal_supply_plaus_diag / f37_12FD4. */
@@ -251,12 +256,20 @@ extern uint8 v_ref_2; /* 430069: 0x4008B */
 extern uint8 v_4008C, v_4008D, v_40090;
 extern uint16 x_E54E, x_E550, x_E10C;
 extern const uint8 c_6D8FA[], c_6D910[], c_6D926[], c_6D9AA[], c_6D9C0[];
-extern const uint8 c_70D95, c_70A76, c_70AC1, c_70A56, c_70AA1, c_70A57, c_70AA2, c_70D70, c_70D71;
+extern const uint8 c_vcc_dif_poti; /* 430069: 0x70D95 */
+extern const uint8 c_abc_inc_vcc_poti; /* 430069: 0x70A76 */
+extern const uint8 c_abc_max_vcc_poti; /* 430069: 0x70AC1 */
+extern const uint8 c_abc_inc_pvs_sp_1; /* 430069: 0x70A56 */
+extern const uint8 c_abc_max_pvs_sp_1; /* 430069: 0x70AA1 */
+extern const uint8 c_abc_inc_pvs_sp_2; /* 430069: 0x70A57 */
+extern const uint8 c_abc_max_pvs_sp_2; /* 430069: 0x70AA2 */
+extern const uint8 c_v_pvs_max_diag_1; /* 430069: 0x70D70 */
+extern const uint8 c_v_pvs_max_diag_2; /* 430069: 0x70D71 */
 #define PVS_SUPPLY(raw, v, flag, n, def) \
     v = ADC_VALUE(raw) >> 2; \
-    if (flag || absdiff_s16(0x80, v) > c_70D95) \
+    if (flag || absdiff_s16(0x80, v) > c_vcc_dif_poti) \
         fmon_fault_type = 8; \
-    FLT_REPORT4(n, def, c_70A76, c_70AC1, flag)
+    FLT_REPORT4(n, def, c_abc_inc_vcc_poti, c_abc_max_vcc_poti, flag)
 /* Run dual-channel PVS supply and plausibility fault diagnostics. */
 void pedal_supply_plaus_diag(void) /* 430069: 0x13162 */
 {
@@ -278,14 +291,14 @@ void pedal_supply_plaus_diag(void) /* 430069: 0x13162 */
                 fmon_fault_type = 2;
                 lv_pvs_err_pred = 1;
                 b_FD10_9 = 1;
-                FLT_REPORT4(FLT_098, c_6D8FA, c_70A56, c_70AA1, b_FDBE_2)
+                FLT_REPORT4(FLT_098, c_6D8FA, c_abc_inc_pvs_sp_1, c_abc_max_pvs_sp_1, b_FDBE_2)
             }
         } else {
-            if (((uint16)c_70D70 << 2) < pvs_ch1_adc) {
+            if (((uint16)c_v_pvs_max_diag_1 << 2) < pvs_ch1_adc) {
                 fmon_fault_type = 1;
                 lv_pvs_err_pred = 1;
             }
-            FLT_REPORT4(FLT_098, c_6D8FA, c_70A56, c_70AA1, b_FDBE_2)
+            FLT_REPORT4(FLT_098, c_6D8FA, c_abc_inc_pvs_sp_1, c_abc_max_pvs_sp_1, b_FDBE_2)
         }
         if (!FMON(FLT_098).deb)
             b_FD10_9 = 0;
@@ -305,14 +318,14 @@ void pedal_supply_plaus_diag(void) /* 430069: 0x13162 */
                 fmon_fault_type = 2;
                 lv_pvs_err_pred = 1;
                 b_FD10_10 = 1;
-                FLT_REPORT4(FLT_099, c_6D910, c_70A57, c_70AA2, b_FDBE_3)
+                FLT_REPORT4(FLT_099, c_6D910, c_abc_inc_pvs_sp_2, c_abc_max_pvs_sp_2, b_FDBE_3)
             }
         } else {
-            if (((uint16)c_70D71 << 2) < pvs_ch2_adc) {
+            if (((uint16)c_v_pvs_max_diag_2 << 2) < pvs_ch2_adc) {
                 fmon_fault_type = 1;
                 lv_pvs_err_pred = 1;
             }
-            FLT_REPORT4(FLT_099, c_6D910, c_70A57, c_70AA2, b_FDBE_3)
+            FLT_REPORT4(FLT_099, c_6D910, c_abc_inc_pvs_sp_2, c_abc_max_pvs_sp_2, b_FDBE_3)
         }
         if (!FMON(FLT_099).deb)
             b_FD10_10 = 0;
@@ -509,8 +522,11 @@ extern uint16 abs_s16_to_u16(sint16 x);
 static inline bit or3(bit a, bit b, bit c) { return a || b || c; }
 /* thr_pos_plaus_diag: plausibility monitors of faults 111-113 (FLT_111/FLT_112 on |mtcpwm| with counter i_FB40,
    FLT_113 on |tps_sp_cmd - throttle_pos| with counter i_FB41); results copied to lv_mtc_ctl_1_err..8. */
-extern const uint16 c_7078E, c_7097C;
-extern const uint8 c_70CAF, c_70CB0, c_70D8D;
+extern const uint16 c_mtcpwm_pi_max_diag; /* 430069: 0x7078E */
+extern const uint16 c_tps_dif_max_diag; /* 430069: 0x7097C */
+extern const uint8 c_t_mtcpwm_pi_diag; /* 430069: 0x70CAF */
+extern const uint8 c_t_mtcpwm_pi_diag_cur_off; /* 430069: 0x70CB0 */
+extern const uint8 c_vb_min_mtc_ctl_diag; /* 430069: 0x70D8D */
 extern const uint8 c_6DA18[], c_6DA2E[], c_6DA44[];
 extern uint16 mtcpwm; /* 430069: 0xE0C8 */
 extern uint16 x_u16_E156, x_u16_E158;
@@ -519,13 +535,13 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 {
 	uint16 t;
 
-	tab_axis_x_u8(TB_f1201A_1, n_32);
-	t = tab_curve_u16(TB_f1201A_2);
-	if (flag_igk_on && !opst_stop && !opst_start && !lv_mtc_cur_off && !b_FD14_5 && vb > c_70D8D
+	tab_axis_x_u8(ldp_n__tps_max_tps_ratio_diag, n_32);
+	t = tab_curve_u16(ip_tps_max_tps_ratio_diag__n);
+	if (flag_igk_on && !opst_stop && !opst_start && !lv_mtc_cur_off && !b_FD14_5 && vb > c_vb_min_mtc_ctl_diag
 	    && (!lv_tps_ratio_err || (!b_FD16_6 && !b_FD16_7 && t <= tps_av_1_u16 && t <= tps_av_2_u16))) {
-		if (f_51B12(mtcpwm) >= c_7078E) {
-			if (i_FB40 < c_70CB0) {
-				if ((i_FB40 = i_FB40 + 1) >= c_70CAF) {
+		if (f_51B12(mtcpwm) >= c_mtcpwm_pi_max_diag) {
+			if (i_FB40 < c_t_mtcpwm_pi_diag_cur_off) {
+				if ((i_FB40 = i_FB40 + 1) >= c_t_mtcpwm_pi_diag) {
 					fmon_fault_type = 1;
 					if (flag_igk_on) {
 						fmon_report(FMON_REC(FLT_111), c_6DA18);
@@ -556,7 +572,7 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 			} else
 				fmon_fault_type = 0;
 		}
-		if (absdiff_u16(tps_sp_cmd, throttle_pos) > c_7097C) {
+		if (absdiff_u16(tps_sp_cmd, throttle_pos) > c_tps_dif_max_diag) {
 			if (i_FB41 > 0)
 				i_FB41--;
 			else {
@@ -588,19 +604,22 @@ void thr_pos_plaus_diag(void) /* 430069: 0x1201A; name inferred */
 	}
 }
 
-/* thr_safety_fault_diag: fault 108 (definition c_6D9D6), counted by fmon_report_tstinit (c_70A54 / c_70A9D) while reporting is on,
-   vb > c_70D8E and none of lv_n_lim_etc_lih / b_FD7E_10 / b_FD7E_11; b_FD80_8 or an active fault restarts it with error type 1.
+/* thr_safety_fault_diag: fault 108 (definition c_6D9D6), counted by fmon_report_tstinit (c_abc_inc_mtc_dr / c_abc_max_mtc_dr) while reporting is on,
+   vb > c_vb_min_mtc_dr_diag and none of lv_n_lim_etc_lih / b_FD7E_10 / b_FD7E_11; b_FD80_8 or an active fault restarts it with error type 1.
    lv_mtcpwm_diag_cur_off = any of faults 108 / 112 / 113, b_FD0C_5 = fault 108 */
 extern bit b_FD0C_5;
-extern const uint8 c_6D9D6[], c_70D8E, c_70A54, c_70A9D;
+extern const uint8 c_vb_min_mtc_dr_diag; /* 430069: 0x70D8E */
+extern const uint8 c_abc_inc_mtc_dr; /* 430069: 0x70A54 */
+extern const uint8 c_abc_max_mtc_dr; /* 430069: 0x70A9D */
+extern const uint8 c_6D9D6[];
 void thr_safety_fault_diag(void) /* 430069: 0x121FE; name inferred */
 {
-	if (flag_igk_on && vb > c_70D8E && !lv_n_lim_etc_lih && !b_FD7E_10 && !b_FD7E_11) {
+	if (flag_igk_on && vb > c_vb_min_mtc_dr_diag && !lv_n_lim_etc_lih && !b_FD7E_10 && !b_FD7E_11) {
 		if (b_FD80_8 || b_FDBE_12) {
 			b_FD80_8 = 0;
 			fmon_fault_type = 1;
 		}
-		FLT_REPORT4(FLT_108, c_6D9D6, c_70A54, c_70A9D, b_FDBE_12)
+		FLT_REPORT4(FLT_108, c_6D9D6, c_abc_inc_mtc_dr, c_abc_max_mtc_dr, b_FDBE_12)
 	} else
 		b_FD80_8 = 0;
 	lv_mtcpwm_diag_cur_off = or3(b_FDBE_12, b_FDC0_0, b_FDC0_1);
@@ -608,14 +627,21 @@ void thr_safety_fault_diag(void) /* 430069: 0x121FE; name inferred */
 }
 
 /* pedal_stuck_limit_diag: limit b against a with the stage bits lv_pvs_av_stat..11 and counters ctr_pvs_bls_bts_plaus/i_FB47; fault 118. */
-extern const uint16 c_707D4, c_707D6, c_707E4, c_707E8;
-extern const uint8 c_70B3D, c_70B3E, c_70C1F, c_70DED, c_70E05;
+extern const uint16 c_pvs_av_bls_not_plaus; /* 430069: 0x707D4 */
+extern const uint16 c_pvs_av_bls_not_plaus_lgrd; /* 430069: 0x707D6 */
+extern const uint16 c_pvs_av_hys_bls_bts_plaus; /* 430069: 0x707E4 */
+extern const uint16 c_pvs_av_pvs_bls_bts_plaus; /* 430069: 0x707E8 */
+extern const uint8 c_ctr_max_pvs_av_con; /* 430069: 0x70B3D */
+extern const uint8 c_ctr_max_pvs_bls_bts_plaus; /* 430069: 0x70B3E */
+extern const uint8 c_n_pvs_bls_bts_plaus; /* 430069: 0x70C1F */
+extern const uint8 c_vs_pvs_bls_bts_plaus; /* 430069: 0x70DED */
+extern const uint8 lc_pvs_bls_bts_plaus_ena; /* 430069: 0x70E05 */
 extern const uint8 c_6DAB2[];
 extern bit b_FDC0_6;
 uint16 pedal_stuck_limit_diag(uint16 a, uint16 b) /* 430069: 0x12A84; name inferred */
 {
-	if (abs_s16_to_u16(b - x_E10A) <= c_707E4) {
-		if (i_FB47 < c_70B3D)
+	if (abs_s16_to_u16(b - x_E10A) <= c_pvs_av_hys_bls_bts_plaus) {
+		if (i_FB47 < c_ctr_max_pvs_av_con)
 			i_FB47 = i_FB47 + 1;
 		else
 			lv_pvs_av_stat = 1;
@@ -634,10 +660,10 @@ uint16 pedal_stuck_limit_diag(uint16 a, uint16 b) /* 430069: 0x12A84; name infer
 		if (b > 0)
 			b_FD0E_11 = 1;
 	}
-	if (b_FD0E_11 && lv_pvs_av_stat && n_32 > c_70C1F && vs > c_70DED && b > c_707E8 && !flt_brake_sw_plaus && c_70E05 > 0) {
-		if (ctr_pvs_bls_bts_plaus >= c_70B3E) {
+	if (b_FD0E_11 && lv_pvs_av_stat && n_32 > c_n_pvs_bls_bts_plaus && vs > c_vs_pvs_bls_bts_plaus && b > c_pvs_av_pvs_bls_bts_plaus && !flt_brake_sw_plaus && lc_pvs_bls_bts_plaus_ena > 0) {
+		if (ctr_pvs_bls_bts_plaus >= c_ctr_max_pvs_bls_bts_plaus) {
 			lv_pvs_bls_bts_not_plaus = 1;
-			if (c_70E05 > 1) {
+			if (lc_pvs_bls_bts_plaus_ena > 1) {
 				fmon_fault_type = 1;
 				if (flag_igk_on) {
 					fmon_report(FMON_REC(FLT_118), c_6DAB2);
@@ -647,19 +673,19 @@ uint16 pedal_stuck_limit_diag(uint16 a, uint16 b) /* 430069: 0x12A84; name infer
 				} else
 					fmon_fault_type = 0;
 			}
-			b = f_51BFE(a, c_707D6);
-			if (b < c_707D4)
-				b = c_707D4;
+			b = f_51BFE(a, c_pvs_av_bls_not_plaus_lgrd);
+			if (b < c_pvs_av_bls_not_plaus)
+				b = c_pvs_av_bls_not_plaus;
 		} else
 			ctr_pvs_bls_bts_plaus++;
 	} else if (lv_pvs_bls_bts_not_plaus) {
-		a = f_51184(a, c_707D6);
+		a = f_51184(a, c_pvs_av_bls_not_plaus_lgrd);
 		if (a > b) {
 			lv_pvs_bls_bts_not_plaus = 0;
 			ctr_pvs_bls_bts_plaus = 0;
 		} else
 			b = a;
-	} else if (c_70E05 > 1) {
+	} else if (lc_pvs_bls_bts_plaus_ena > 1) {
 		if (flag_igk_on) {
 			fmon_report(FMON_REC(FLT_118), c_6DAB2);
 			b_FDC0_6 = fmon_fault_active;

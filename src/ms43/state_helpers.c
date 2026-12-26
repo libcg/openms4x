@@ -48,8 +48,8 @@ void cb_clr_fd52_12_e3d8(void) /* 430069: 0x5DA38 */ { b_FD52_12 = 0; x_E3D8 = 0
 
 void cb_clr_fd0c_6_fb40(void) /* 430069: 0x1227E */ { lv_mtc_ctl_1_err = 0; i_FB40 = 0; }
 void cb_clr_fd0c_7_fb40(void) /* 430069: 0x12286 */ { lv_mtc_ctl_2_err = 0; i_FB40 = 0; }
-extern const uint8 c_70CCA; /* 430069: 0x70CCA */
-void cb_clr_fd0c_8_load_fb41(void) /* 430069: 0x1228E; 430037: 0x12100 */ { lv_mtc_ctl_3_err = 0; i_FB41 = c_70CCA; }
+extern const uint8 c_t_tps_dif_diag; /* 430069: 0x70CCA */ /* 430069: 0x70CCA */
+void cb_clr_fd0c_8_load_fb41(void) /* 430069: 0x1228E; 430037: 0x12100 */ { lv_mtc_ctl_3_err = 0; i_FB41 = c_t_tps_dif_diag; }
 void obd_m09_cvn_count_reply(void) /* 430069: 0x164B6 */ {
 #if SW_GEN >= 430055
 	obd_tx_d0 = 2;

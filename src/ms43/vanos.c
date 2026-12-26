@@ -304,12 +304,12 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
     ti_add_dly = (uint16)tab_curve_u8(ip_ti_add_dly__vb) << 3;
 #if SW_GEN >= 430055
     if (lv_ign_coil)
-        ram_td = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8_FD32), (sint8)v_400ED << 4);
+        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_pc__vb), (sint8)v_400ED << 4);
     else
-        ram_td = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8), (sint8)v_400ED << 4);
+        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)v_400ED << 4);
     ign_xe4bc_update();
 #else   /* one curve; the td_mpl request (ign_xe4bc_update in 430069) is written inline */
-    ram_td = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8), (sint8)v_400ED << 4);
+    ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)v_400ED << 4);
     E4BC_UPDATE()
 #endif
     if (flag_vb_low_supply)
