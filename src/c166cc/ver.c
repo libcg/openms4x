@@ -283,10 +283,15 @@ void cc_vmap_load(int ver) {
     maps_reset();
     on = 0;
     if (ver == 430069) return;
-    if (ver != 430037)
-        cc_raise("unsupported SW_VERSION %d (expected 430069 or 430037)", ver);
-    load_one("link/v37-addrs.json", 0, 1);
-    load_one("link/v37-derived.json", 1, 0);
+    if (ver == 430037) {
+        load_one("link/v37-addrs.json", 0, 1);
+        load_one("link/v37-derived.json", 1, 0);
+    } else if (ver == 430056) {
+        load_one("link/v56-addrs.json", 0, 1);
+        load_one("link/v56-derived.json", 1, 0);
+    } else {
+        cc_raise("unsupported SW_VERSION %d (expected 430069, 430056 or 430037)", ver);
+    }
     on = 1;
 }
 

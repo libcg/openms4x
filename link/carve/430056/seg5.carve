@@ -1,0 +1,5 @@
+; src/data/430056/seg5.ds -- data / asm sources of the MS430056 code area that are not compiled C (regenerated locally
+; from the user's stock image and the zero-byte layout list in link/carve).  See link/README.md.
+; Every address value is a symbol reference (@sym+k); nothing here pins a location.  `legacy=` is only the naming key of the stock image.
+O fill_53BB4 data fill legacy=0x53BB4
+X 332

@@ -67,7 +67,7 @@ static int native37(const char *name) {
     int i = 0;
     if (!name) return 0;
     while (name[i] && name[i] >= 'a' && name[i] <= 'z') i++;
-    return i > 0 && strncmp(name + i, "37_", 3) == 0;
+    return i > 0 && (strncmp(name + i, "37_", 3) == 0 || strncmp(name + i, "56_", 3) == 0);
 }
 
 void cc_phys_of_name(const char *name, int *phys, int *bit, int *has_bit) {
@@ -129,7 +129,8 @@ void cc_func_load(const char *name, int *off, int *seg, int *off16) {
     if (!name || (name[0] != 'f' && name[0] != 'n'))
         cc_raise("function name must be f_<fileoffset>: %s", name ? name : "");
     p = name + 1;
-    if (strncmp(p, "37_", 3) == 0) { nat = 1; p += 3; }
+    if (strncmp(p, "37_", 3) == 0) { nat = 430037; p += 3; }
+    else if (strncmp(p, "56_", 3) == 0) { nat = 430056; p += 3; }
     else if (*p == '_') p++;
     else cc_raise("function name must be f_<fileoffset>: %s", name);
     n = strlen(p);
@@ -137,8 +138,8 @@ void cc_func_load(const char *name, int *off, int *seg, int *off16) {
         cc_raise("function name must be f_<fileoffset>: %s", name);
     if (!nat) {
         o = cc_vmap_code(o, name);
-    } else if (!cc_vmap_active()) {
-        cc_raise("%s is native to 430037; guard it with #if SW_VERSION == 430037", name);
+    } else if (F.SW_VERSION != nat) {
+        cc_raise("%s is native to %d; guard it with #if SW_VERSION == %d", name, nat, nat);
     }
     *off = o;
     if (o < 0x10000) {
@@ -338,7 +339,7 @@ static void scan_c_text(const char *text, const char *where) {
         size_t wn;
         int cut, bi, bl, init_open = 0;
         while (*q == ' ' || *q == '\t') q++;
-        if (!((strncmp(q, "430069:", 7) == 0 || strncmp(q, "430037:", 7) == 0))) {
+        if (!((strncmp(q, "430069:", 7) == 0 || strncmp(q, "430056:", 7) == 0 || strncmp(q, "430037:", 7) == 0))) {
             p += 2;
             continue;
         }
@@ -459,6 +460,7 @@ static void scan_asm_text(const char *text) {
             while (isalnum((unsigned char)line[i]) || line[i] == '_') i++;
             if (line[i] == ':') {
                 const char *c = strstr(line + i, "430069:");
+                if (!c) c = strstr(line + i, "430056:");
                 if (!c) c = strstr(line + i, "430037:");
                 if (c && c > line && *(c - 1) != 'x') {
                     const char *h = c + 7;

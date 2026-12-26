@@ -656,8 +656,9 @@ void flags_load(void) {
         if (!v) F.SW_VERSION = 430069;
         else if (strcmp(v, "430069") == 0) F.SW_VERSION = 430069;
         else if (strcmp(v, "430037") == 0) F.SW_VERSION = 430037;
+        else if (strcmp(v, "430056") == 0) F.SW_VERSION = 430056;
         else {
-            fprintf(stderr, "c166cc: invalid SW_VERSION=%s (expected 430069 or 430037)\n", v);
+            fprintf(stderr, "c166cc: invalid SW_VERSION=%s (expected 430069, 430056 or 430037)\n", v);
             exit(2);
         }
     }

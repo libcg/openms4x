@@ -1,0 +1,52 @@
+; src/data/430056/seg6.ds -- data / asm sources of the MS430056 code area that are not compiled C (regenerated locally
+; from the user's stock image and the zero-byte layout list in link/carve).  See link/README.md.
+; Every address value is a symbol reference (@sym+k); nothing here pins a location.  `legacy=` is only the naming key of the stock image.
+O fill_64420 data fill legacy=0x64420
+X 31712
+O fill_6E8CA data fill legacy=0x6E8CA
+X 1078
+O fill_6ED4A data fill legacy=0x6ED4A
+X 12
+O fill_6ED62 data fill legacy=0x6ED62
+X 158
+O .trailer data generated legacy=0x6FDAE
+R 4	    .dd 0                      ; code monitor sum: filled at link time (fixup mon_sum)
+O romchk_mon_seed data ident legacy=0x6FDB2
+D .
+W .
+D .
+W .
+O romchk_mon_ranges data generated legacy=0x6FDBE
+P @__mon0_start
+P @__mon0_end
+P @__mon1_start
+P @__mon1_end
+O romchk_cal_ranges data generated legacy=0x6FDCE
+P @lo:__cal+0x123A
+P @lo:__cal+0x128A
+P @lo:__cal+0xE65C
+P @lo:__cal+0xE8DE
+O d_6FDDE data const_u8 legacy=0x6FDDE
+B 2
+O romchk_prog data generated legacy=0x6FDE0
+R 2	    .dw 0                      ; program CRC16: filled at link time (fixup prog_crc)
+W d
+P @__prg0_start
+P @__prg0_end
+P @__prg1_start
+P @__prg1_end
+P @__prg2_start
+P @__prg2_end
+P @__prg3_start
+P @__prg3_end
+P @__prg4_start
+P @__prg4_end
+P @__prg5_start
+P @__prg5_end
+O fill_6FE14 data fill legacy=0x6FE14
+X 108
+O fill_6FEB4 data fill legacy=0x6FEB4
+X 252
+O fill_6FFF4 data fill legacy=0x6FFF4
+X 12
+E
