@@ -1,4 +1,4 @@
-/* faults.h - MS430055 per-version fault-record numbers and counts.  Selected by SW_VERSION through the shared headers in src/ms43/. */
+/* faults.h - MS430055, MS430056, MS430064, and MS430070 fault-record numbers and counts.  Selected by SW_VERSION through the shared headers in src/ms43/. */
 #ifndef VER_430055_FAULTS_H
 #define VER_430055_FAULTS_H
 

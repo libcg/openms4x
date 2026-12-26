@@ -1,4 +1,4 @@
-/* faults.h - MS430069 per-version fault-record numbers and counts.  Selected by SW_VERSION through the shared headers in src/ms43/. */
+/* faults.h - MS430069 and MS430066 fault-record numbers and counts.  Selected by SW_VERSION through the shared headers in src/ms43/. */
 #ifndef VER_430069_FAULTS_H
 #define VER_430069_FAULTS_H
 
@@ -128,7 +128,7 @@
 #define FLT_100            (100)
 #define FLT_062            (62)
 #define FLT_063            (63)
-#define FLT_159            (159)   /* 430069 only */
+#define FLT_159            (159)   /* 430066 and 430069 */
 #define FLT_106            (106)
 #define FLT_107            (107)
 #define FLT_067            (67)
