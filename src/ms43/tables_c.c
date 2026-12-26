@@ -262,7 +262,7 @@ const uint8 tab_6C198[26] = {   /* 430069: 0x6C198 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 const uint8 tab_6C206[12] = {   /* 430069: 0x6C206 */
 	GEN_tab_6C206
 };
@@ -282,7 +282,7 @@ const uint8 tab_6C212[9] = {   /* 430069: 0x6C212 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 const uint8 tab_6C21B[9] = {   /* 430069: 0x6C21B */
 	GEN_tab_6C21B
 };
@@ -365,7 +365,7 @@ const uint8 tab_6C6B2[14] = {   /* 430069: 0x6C6B2 */
 
 /* 0x6C6C0: knk_diag_window_update jump table (12 bytes) */
 
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430066
 const uint8 tab_6C6CC[16] = {   /* 430069: 0x6C6CC */
 	GEN_tab_6C6CC
 };
@@ -562,7 +562,7 @@ const uint8 tab_6D08E[20] = {   /* 430069: 0x6D08E */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 const uint16 tab_6D0A2[65] = {   /* 430069: 0x6D0A2 */
 	GEN_tab_6D0A2
 };
@@ -573,7 +573,7 @@ const uint16 tab_6D0A2[109] = {   /* 430069: 0x6D0A2 */
 #endif
 
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 const struct {
 	tab_fn fn_0;
 	uint8 b_1[18];
@@ -828,7 +828,7 @@ const struct {
 	tab_fn fn_67;
 	uint8 b_68[84];
 	tab_fn fn_69;
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430066
 	uint8 b_70[18];
 	tab_fn fn_73;
 	uint8 b_74[22];
@@ -911,7 +911,7 @@ const struct {
 	{ GEN_tab_6D6F4_b_68 },
 	dmtl_diag_state_clear,
 	{ GEN_tab_6D6F4_b_70 },
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 	thr_flt9936_reload,
 	{ GEN_tab_6D6F4_b_72 },
 #endif
@@ -1093,7 +1093,7 @@ const uint8 tab_6E15E[8] = {   /* 430069: 0x6E15E */
 
 /* 0x6E166: ccp_cmd_dispatch jump table (70 bytes); the table runs on to 0x6E1AC, over carved objects wt_6E18E .. s_6E1A3 */
 
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430066
 const uint32 tab_6E1AC[24] = {   /* 430069: 0x6E1AC */
 	GEN_tab_6E1AC_69
 };
@@ -1275,6 +1275,16 @@ const struct {
 	{ ds2_status_bits_latch, 0x0001, 0x6534, 0x03, 0x03, 0x01, 0x08 },
 	{ ds2_status_bits_latch, 0x0001, 0x653E, 0x04, 0x03, 0x01, 0x08 },
 	{ ds2_status_bits_latch, 0x0001, 0x6548 }
+};
+#elif SW_VERSION >= 430066
+const struct {
+	struct tab_can_svc e0;
+	struct tab_can_svc e1;
+	struct tab_can_svc_tail e2;
+} tab_6E56E = {   /* 430069: 0x6E56E */
+	{ ds2_status_bits_latch, 0x0001, 0x652C, 0x03, 0x03, 0x01, 0x08 },
+	{ ds2_status_bits_latch, 0x0001, 0x6536, 0x04, 0x03, 0x01, 0x08 },
+	{ ds2_status_bits_latch, 0x0001, 0x6540 }
 };
 #elif SW_VERSION >= 430064
 const struct {

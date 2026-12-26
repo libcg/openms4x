@@ -162,12 +162,12 @@ void dmtl_main(void) /* 430069: 0x46F40 */
     if (v_404AC == 0 && v_404AD == 0 && !opst_stop && !opst_start) {
         {
 #endif
-#if SW_VERSION >= 430055 && SW_VERSION < 430069   /* 430056: else clears b_FDCE_4/b_FDCC_4 when opst_stop || opst_start */
+#if SW_VERSION >= 430055 && SW_VERSION < 430066   /* 430056: else clears b_FDCE_4/b_FDCC_4 when opst_stop || opst_start */
     if (v_404AC == 0 && v_404AD == 0) {
         if (!opst_stop && !opst_start) {
             {
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     if (v_404AC == 0 && v_404AD == 0) {
         if (flag_igk_on) {
 #endif
@@ -217,14 +217,14 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             } else
                 b_FD5A_4 = 0;
         }
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         if (!opst_stop && !opst_start) {
 #else
         {
 #endif
             if (dmtl_run_inhibit && vs < c_vs_ftl_diag_max) {
                 if (v_41B42 == 0) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                     if (!b_FD62_7) {
                         v_404BC = can_rx_fuel_level;
                         v_41B36 = v_40702;
@@ -255,7 +255,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             }
             if (b_FD62_7) {
                 v_404B8 = can_rx_fuel_level;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                 s = clamp_s16((sint16)(((sint32)v_40702 - (sint32)v_41B36) * 34 / 512), -128, 127);
 #else   /* 430037/430056: difference of the two scaled values instead of the scaled difference */
                 s = sub_s8_sat(sat_u16_u8(mul_u16_shr9_sat(v_41B32, 0x22)), (uint16)sat_u16_u8(mul_u16_shr9_sat(v_41B36, 0x22)));
@@ -341,7 +341,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
 #if SW_VERSION < 430055
         }
 #endif
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430066
             }
         } else {
             b_FDCE_4 = 0;
@@ -349,7 +349,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                 b_FDCC_4 = 0;
         }
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         } else {
             b_FDCE_4 = 0;
             if (!b_FD90_3)
@@ -696,7 +696,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             if (++v_404AB < 1)
                 v_404AB = 0xFF;
         }
-#if SW_VERSION < 430069
+#if SW_VERSION < 430066
         else
             v_404AB = 0;
 #endif
@@ -1520,7 +1520,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
  * 430069 also clears b_FD68_15. */
 #if SW_VERSION < 430055
 extern uint8 v37_400E1;
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430066
 extern uint8 v56_40102;
 #endif
 /* Zero DMTL leak-diagnostic state counters and buffers. */
@@ -1534,7 +1534,7 @@ void dmtl_diag_state_clear(void) /* 430069: 0x492FC */
     v_404B7 = 0;
 #if SW_VERSION < 430055
     v37_400E1 = 0;
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430066
     v56_40102 = 0;
 #endif
     v_404B8 = 0;

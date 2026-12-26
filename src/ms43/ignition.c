@@ -91,7 +91,7 @@ extern uint8 v_401D5;
 extern bit b_FD38_3;
 extern volatile uint16 v_vol_40926, x_vol_E2B4;
 extern uint8 x_u8_E2B3;
-#if SW_VERSION < 430069
+#if SW_VERSION < 430066
 extern uint8 x_u8_E2AB;
 extern volatile uint8 x_vol_E2AB;  /* 430037: the stored limit byte at 0xE28D */
 #endif
@@ -2023,7 +2023,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                     v_40197++;
                     tab_axis_y_u16_idx(CAL_1D0B40, x_E14A);
                     v_40197 += tab_curve_u8_idx(CAL_1D1CCC);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                     if (v_40197 >= 3)
 #else   /* 430037/430056 limit with a strict compare */
                     if (v_40197 > 3)

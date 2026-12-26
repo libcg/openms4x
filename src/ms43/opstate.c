@@ -557,7 +557,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
 #if SW_VERSION >= 430064
             lam_bank_accum_zero();
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
             tco_st_diag_reset();
             tco_diag_bounds_init_b();
 #endif

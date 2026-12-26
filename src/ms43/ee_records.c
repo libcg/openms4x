@@ -30,7 +30,7 @@ struct init24 { sint16 w00, w02, w04, w06, w08, w0A, w0C, w0E, w10, w12, w14, w1
 
 /* EEPROM record of ee_store_rec_v40766: the word comes first in 430069 and after the three bytes in 430037 */
 struct ee_rec_40766 {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     uint16 w40766;
     uint8 b4015F, b40160, b40154, pad;
 #else
@@ -501,7 +501,7 @@ void ee_init20_init24_zero(void) /* 430069: 0x154BA */
     p->w1A = 0;
     p->w1C = -1;
     p->w1E = -1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     p->w20 = 0;
     p->w24 = -1;
     p->w22 = -1;
@@ -527,7 +527,7 @@ void ee_init20_init24_zero(void) /* 430069: 0x154BA */
     p->w1A = 0;
     p->w1C = -1;
     p->w1E = -1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     p->w20 = 0;
     p->w24 = -1;
     p->w22 = -1;
@@ -643,7 +643,7 @@ void ee_load_rec_v406b2(void) /* 430069: 0x1BDBE */
     uint16 *p;
     p = i_F9C0;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V406B2, 8, 3)) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         if (((uint8 *)p)[4] == 0x40)
             b_FD9C_5 = 1;
         else
@@ -666,7 +666,7 @@ void ee_store_rec_v406b2(void) /* 430069: 0x1BE20 */
 {
     uint16 *p;
     p = i_F9C0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     if (b_FD9C_5)
         ((uint8 *)p)[4] = 0x40;
     else
@@ -1173,7 +1173,7 @@ void ee_load_rec_v40766(void) /* 430069: 0x23E0C */
     uint16 *p;
     p = i_F9C0;
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V40766, 8, 3)) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         v_4015F = ((uint8 *)p)[2];
         v_40160 = ((uint8 *)p)[3];
         v_40154 = ((uint8 *)p)[4];
@@ -1882,7 +1882,7 @@ void ee_store_rec_v40492(void) /* 430069: 0x3F664 */
     ee_write_block(EE_REC_V40492, 4, 1);
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 void ee_load_rec_v404c1(void) /* 430069: 0x3F8E6 */
 {
     uint16 *p;
@@ -1896,7 +1896,7 @@ void ee_load_rec_v404c1(void) /* 430069: 0x3F8E6 */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 void ee_store_rec_v404c1(void) /* 430069: 0x3F94C */
 {
     uint16 *p;

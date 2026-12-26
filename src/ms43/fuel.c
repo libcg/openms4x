@@ -167,7 +167,7 @@ void fuc_v_range_check(void) /* 430069: 0x2449A; name inferred */
 /* far calibration objects read by warmup_enrich (start-up initialisation) */
 void warmup_enrich(void) /* 430069: 0x2A1F2; name inferred */
 {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     b_FD2A_14 = 1;
 #endif
     b_FD2E_2 = 1;
@@ -243,10 +243,12 @@ void warmup_enrich(void) /* 430069: 0x2A1F2; name inferred */
     if (c_conf_cru_main_swi)
         idle_n_sp_heat();
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     tco_ex_plaus_dly();
     fuel_v404c0_latch();
+#if SW_VERSION >= 430069
     tco_model_est = tco;
+#endif
 #endif
 }
 
@@ -374,7 +376,7 @@ uint8 fuel_u8_seq_check(uint8 *p, uint8 n) /* 430069: 0x3DCE4 */
     return r;
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 void fuel_v404c0_latch(void) /* 430069: 0x3F938 */ { v_404C0 = v_40101; }
 #endif
 
@@ -1033,7 +1035,7 @@ void fuel_rom_chk_step(void) /* 430069: 0x5FB80 */
 /* fuel_lam_closed_loop_step (037 f37_4105C): lambda-adaptation state step for the bank block p (called by lam_ctrl_main_step / f37_4049C;
    placed after lam_bank_trim_clamp_step / f37_40F60 in both).  Returns the lam_bank_ctrl_bit14_clr / fuel_lam_ch_ctrl_step result, or 0 while a purge
    phase (b_FD94_3) is being entered.  The two versions differ only in bit and byte-offset positions. */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 #define LA_F021 b_FD3C_4        /* latched with FLT_021 / FLT_023 in lsh_diag (lambda.c) */
 #define LA_F023 b_FD3C_5
 #else

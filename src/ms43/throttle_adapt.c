@@ -229,13 +229,13 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         b_FD16_8 = 0;
 }
 
-#if SW_VERSION >= 430069   /* 430064 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 /* Reload throttle fault records 0x992A and 0x9936 and reset adaptation flags. */
 void thr_flt992a_9936_reload(void) /* 430069: 0x3F6B6 */
 {
-    flagrec_load(0x992A);
+    flagrec_load(FLAGREC_992A);
     b_FDC4_12 = fmon_fault_active;
-    flagrec_load(0x9936);
+    flagrec_load(FLAGREC_9936);
     b_FDC4_13 = fmon_fault_active;
     b_FD6A_6 = 0;
     b_FD6A_10 = 0;
@@ -250,11 +250,11 @@ void thr_flt992a_9936_reload(void) /* 430069: 0x3F6B6 */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 /* thr_flt9936_reload: the second half of thr_flt992a_9936_reload (the FLT 0x9936 record load and the resets) on its own */
 void thr_flt9936_reload(void) /* 430069: 0x3F6EC */
 {
-    flagrec_load(0x9936);
+    flagrec_load(FLAGREC_9936);
     b_FDC4_13 = fmon_fault_active;
     b_FD6A_6 = 0;
     b_FD6A_10 = 0;

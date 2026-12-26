@@ -10,6 +10,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/layout.h"
+#elif SW_VERSION == 430066
+#include "ver/430066/layout.h"
 #elif SW_VERSION == 430064
 #include "ver/430064/layout.h"
 #elif SW_VERSION == 430056
@@ -118,7 +120,7 @@ extern struct bank_a bka_40950[2];
 #define BANK_A(k)           (bka_40950[k])
 
 struct bkb_w0 { uint16 b0:1, b1:1, lo:6, b8:1, b9:1, hi:6; };   /* word 0 of a block-B bank */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 struct bank_b {
     struct bkb_w0 m_40C6A;   /* bit 8 is read on its own */
     uint8 pad0[0x2];

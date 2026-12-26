@@ -111,7 +111,7 @@ void obd_m09_cvn_reply(void) /* 430069: 0x164C4 */
 void cb_clr_fd14_347_fb51(void) /* 430069: 0x19A7A */ { b_FD14_3 = 0; b_FD14_4 = 0; b_FD14_7 = 0; tps_ad_bol_cnt = 0; }
 
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 /* 430069-only: the 430037 layout has no object at these addresses and the
  * compiled bytes occur nowhere in the 037 image, so these routines exist only
  * in the 430069 (Z3 EU4) program. Placed in that build alone. */

@@ -8,6 +8,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/cal.h"
+#elif SW_VERSION == 430066
+#include "ver/430066/cal.h"
 #elif SW_VERSION == 430064
 #include "ver/430064/cal.h"
 #elif SW_VERSION == 430056
@@ -27,14 +29,11 @@
 #define ldp_tia__fac_knks_thd     0x001D0059                     /* map_sched_rr */
 #define ldpm_tco_st_8     0x001D0099                     /* warmup_enrich, ds2_adapt_init_and_reset */
 #define ldp_tco_st     0x001D015C                     /* fsd_stop_max */
-#define ldpm_maf_11         0x001D0833                     /* tco_plaus_diag */
 #define ldpm_tco_st_5      0x001D016A                     /* ch_time_calc */
 #define ldpm_tco_st_2      0x001D0161                     /* ch_time_calc, ch_2_time_calc */
 #define ldpm_vs_2           0x001D00D3                     /* warmup_enrich */
 #define ldpm_temp_mmv_sub_cat_1           0x001D0040                     /* warm_reinit, ecf_afterrun */
 #define ldpm_gear_2          0x001D00D8                     /* warmup_enrich */
-#define TB_f42B2C_1        0x001E0481                     /* tco_plaus_diag */
-#define TB_f42B2C_2        0x001E0487                     /* tco_plaus_diag */
 #define TB_f13876_1            0x001D0123                  /* sa_diag_flow_fsm */
 #define TB_f13876_2            0x001D012C                  /* sa_diag_flow_fsm */
 #endif

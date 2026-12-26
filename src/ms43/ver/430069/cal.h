@@ -977,4 +977,7 @@
 #define CAL_1D0273_OFS                                         (0x0273)
 #define CAL_1E15AC_OFS                                         (0x15AC)
 
+#define ldpm_maf_11                                            (0x001D0833)   /* tco_plaus_diag */
+#define TB_f42B2C_1                                            (0x001E0481)   /* tco_plaus_diag */
+#define TB_f42B2C_2                                            (0x001E0487)   /* tco_plaus_diag */
 #endif

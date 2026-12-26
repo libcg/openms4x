@@ -456,7 +456,7 @@ void ds2_session_mode_reset(void) /* 430069: 0x29022 */
 
 /* warm_reinit: warm-start re-initialisation (flags, adaptation copies, PWM outputs, ignition/diag state) */
 /* far calibration objects read by warm_reinit */
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430066
 extern bit b56_FD1E_4;
 #endif
 void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
@@ -576,10 +576,10 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     else
         BANK_A(1).m_40A79 = BANK_A(1).m_40A81;
     s_FE32 = ((uint32)((uint16)BANK_A(1).m_40A79 << 8) * 0x0753) >> 16;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     _atomic(1);
 #endif
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430066
     _atomic(1);
 #endif
     _bfld(i_FDA4, 0x07, 0x02);
@@ -746,7 +746,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
         b_FD1E_9 = 0;
         wall_temp_avg_update();
         dew_egy_fac_calc();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         fmon_flt012_state_reset();
 #endif
     }
@@ -831,7 +831,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
         }
 #endif
     }
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     if (b_FD2E_2)
         tam_v404c1_latch();
 #endif
@@ -1025,12 +1025,19 @@ void lam_ch_cal_limit_load(uint8 c) /* 430069: 0x3B3C6 */
     }
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430066+ */
 void tam_v404c1_latch(void) /* 430069: 0x3F942 */ { v_404C1 = v_40101; }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
-void fmon_flt012_state_reset(void) /* 430069: 0x3F98E */ { b_FD6A_12 = 0; b_FD6A_13 = 0; v_41B70 = 0; v_41B72 = 0; }
+#if SW_VERSION >= 430066   /* 430066+: no counterpart in 430037/430056 */
+void fmon_flt012_state_reset(void) /* 430069: 0x3F98E */ {
+    b_FD6A_12 = 0;
+#if SW_VERSION >= 430069
+    b_FD6A_13 = 0;
+    v_41B70 = 0;
+    v_41B72 = 0;
+#endif
+}
 #endif
 
 void fmon_flt086_088_clr(void) /* 430069: 0x41C80 */

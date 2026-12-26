@@ -540,7 +540,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                 if (!b_FD1E_8)
                     v_406F8 = v_406F6;
                 b_FD1E_8 = 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                 if (flag_igk_on) {
                     if ((x_E1A5 & 0x7F) != 0x7F) {
                         can_rx_fuel_level = x_E1A5 & 0x7F;
@@ -629,7 +629,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                     flag_idle_heat_req = 0;
 #endif
                 t = (uint8)RX_E1A6;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                 if (t == 0xFF || b_FDC4_13)
 #else
                 if (t == 0xFF)
@@ -751,7 +751,7 @@ void can_rx_slot1_timeout_reset(void) /* 430069: 0x55E74 */
     b_FD1C_10 = 1;
     v_406F6 = 0;
     b_FD1E_8 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     can_rx_fuel_level &= 0x80;
     b_FD24_4 = 1;
     v_40103 = 0;

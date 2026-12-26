@@ -209,12 +209,12 @@ void fmem_heal(void) /* 430069: 0x412AC; name inferred */
             }
         }
     }
-#if SW_VERSION >= 430055 && SW_VERSION < 430069
+#if SW_VERSION >= 430055 && SW_VERSION < 430066
     fmon_obd_cycle_en = 0;
 #else
     b_FD3C_4 = 0;
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     b_FD3C_5 = 0;
     fmon_obd_cycle_en = 0;
 #endif
@@ -228,7 +228,7 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     fmem_bank_b_flags_reload();
     fmem_v4041a_clear();
     fmem_readiness_masks_init();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     flagrec_load(&v_4126A);
     b_FDB2_12 = fmon_fault_active;
 #endif
@@ -256,7 +256,7 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     flagrec_load(&v_41942);
     b_FDC4_14 = fmon_fault_active;
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     flagrec_load(&v_4195A);
     b_FDC6_0 = fmon_fault_active;
     flagrec_load(&v_41966);
@@ -314,7 +314,7 @@ void fmon_mil_status_scan(void) /* 430069: 0x2FDB4 */
     }
     if (flag_igk_on && (b_FD1A_14 || !b_FD1A_15)) {
         if (!opst_stop) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
             b_FD22_1 = 0;
 #endif
             if (b_FD1A_14) {
@@ -336,7 +336,7 @@ void fmon_mil_status_scan(void) /* 430069: 0x2FDB4 */
                     b_FD1C_9 = 0;
             }
         } else
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
             b_FD22_1 = 1;
 #else
             b_FD1C_9 = 1;
@@ -1422,7 +1422,7 @@ void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
     }
 }
 
-#if SW_VERSION >= 430069   /* 430069 only: the task at 0x58740 calls it after fmon_flt012_cycle_diag; its 430037 twin (0x2DA3C) calls neither */
+#if SW_VERSION >= 430066   /* 430069 only: the task at 0x58740 calls it after fmon_flt012_cycle_diag; its 430037 twin (0x2DA3C) calls neither */
 /* fmon_cat_warm_diag: fault 13. Skipped while opst_stop or opst_start. Blocking conditions latch b_FD54_7; once b_FD54_6 (done)
    or b_FD54_7 is set it does nothing more. Inside the window v_40450 in (c_70D1C, c_70D1B) and v_401A4 in
    (c_70D4D, c_70D4C) it tracks the max v_404A0 and min v_404A1 of v_40439. A spread v_4049F of at least c_70CE2
@@ -1463,8 +1463,8 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
 					b_FD54_8 = 1;
 				} else {
 					v_41AF2 = add_u16_sat(v_41AF2, c_706C6);
-					if (tab_dmap_bb_u16(0x61D0, v_40450, v_401A4) <= v_41AF2)
-						v_41AF2 = tab_dmap_bb_u16(0x61D0, v_40450, v_401A4);
+					if (tab_dmap_bb_u16(DTAB_61D0, v_40450, v_401A4) <= v_41AF2)
+						v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, v_40450, v_401A4);
 				}
 				goto run8;
 			clr8:
@@ -1826,9 +1826,11 @@ extern uint16 v55_40C36, v55_40D94;
 #elif SW_VERSION < 430064
 extern bit b56_FD4A_6;
 extern uint16 v56_40C3E, v56_40D9C;
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430066
 extern bit b64_FD4C_2;
 extern uint16 v64_40C4A, v64_40DB6;
+#elif SW_VERSION < 430069
+extern bit b66_FD4C_14;
 #endif
 extern uint16 v_40FE8;
 extern const uint8 c_70BFC, c_70C13, c_70BCE, c_70BD2, c_70C63, c_70C62;
@@ -1843,8 +1845,10 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 		    !b_FD94_7 && ((v55_40C36 | v55_40D94) & 1) == 1 && !b55_FD4A_2 && !b_FDB2_0 &&
 #elif SW_VERSION < 430064
 		    !b_FD94_7 && ((v56_40C3E | v56_40D9C) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430066
 		    !b_FD94_7 && ((v64_40C4A | v64_40DB6) & 1) == 1 && !b64_FD4C_2 && !b_FDB2_0 &&
+#elif SW_VERSION < 430069
+		    !b_FD94_7 && ((v_40C70 | v_40DDE) & 1) == 1 && !b66_FD4C_14 && !b_FDB2_0 &&
 #endif
 		    !flt_tia_plaus && !flt_cp_valve_stage && vanos_bank_a_state != 3 && !flt_crank_cam_sync && !b_FDB2_3 && !flt_vanos_any && !flt_tps_plaus && !flt_cp_purge_flow
 #if SW_VERSION >= 430069
@@ -1878,7 +1882,7 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 	}
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 /* No 037 twin: (1) link order - 037 goes from ee_load/store_rec_v40492 straight to vanos.c ch_timers_reset; the 069
    run fmon_flt157_flag_sync, thr_flt992a_9936_reload, thr_flt9936_reload, fmon_tam_tco_plaus_diag, ee_load_rec_v404c1, fuel_v404c0_latch, tam_v404c1_latch, ee_store_rec_v404c1 has no 037 copy.
    (2) caller - the only call is at 069 0x589C4 (carved task 0x58740, after `calls 0D:9348`); its 037 twin 0x2DA3C

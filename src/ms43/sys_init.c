@@ -33,7 +33,7 @@ extern void f_5E010(void);
 void sys_powerup_state_init(void) /* 430069: 0x30030 */
 {
     can_amt_state_init();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     flt_tco_model_ok = 0;
     b_FD4A_12 = 0;
     v_4043E = c_abc_max_tco;
@@ -200,7 +200,7 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     asr_scc_state_init();
     sys_e044_filter_init();
     sys_x_e424_init();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     f_5E010();
     fmon_flt157_flag_sync();
     tco_diag_bounds_init_a();
@@ -598,7 +598,7 @@ void sys_state_vb_gate_check(void) /* 430069: 0x499D8; name inferred */
 extern uint8 ee_store_critical_recs(uint8 a);
 extern void f_41ABE(void), f_6387A(void), immo_flash_record_program(void), flash_cal_ident_verify_write(void), hw_t4_start_and_maf_read(void);
 extern uint8 ee_store_all_records(uint8 mode);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 extern void fmem_immo_codeword_program(void);
 #endif
 extern uint16 i_F8E8;

@@ -43,7 +43,7 @@ extern void f37_3F984(void);
 #endif
 #endif
 
-#if SW_VERSION < 430069
+#if SW_VERSION < 430066
 /* 430037 bank records (bankrec.h): count, sum and mean; cleared field by field over the four banks */
 #define RST37 \
     v_40F66.n = 0; v_40F7E.n = 0; v_40FA6.n = 0; v_40FBE.n = 0; \

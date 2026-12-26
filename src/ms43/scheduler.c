@@ -983,8 +983,10 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 		vlim_can_speed_latch();
 	if (!opst_stop && (!teg_dew_b2_dry || !teg_dew_b1_dry))
 		sens_load_diff_accum();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 	fmon_flt012_cycle_diag();
+#endif
+#if SW_VERSION >= 430066
 	fmon_cat_warm_diag();
 #endif
 	thr_ecfpwm_ramp_step();
@@ -994,7 +996,7 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 	if (!b_FD48_11 && v_40440 == 1 && opst_puc && x_E360 < 0xFFFF)
 		x_E360++;
 #if SW_VERSION >= 430064   /* 430037 ends here */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 	lam_v401ba_map_update();
 	fmon_tam_tco_plaus_diag();
 #endif
@@ -1007,7 +1009,7 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 	v_401B2 = vs;
 	if (v_401B3)
 		v_401B3--;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 	fmon_flt160_diag();
 	fmon_flt161_diag();
 #endif

@@ -311,4 +311,11 @@
 #define MASK_NOT_0100        (~0x0100)
 
 
+
+/* from fault_monitor.c / sensors.c / throttle_adapt.c (430066+) */
+#define DTAB_61D0            (0x61D0)
+#define FLAGREC_9276         (0x9276)
+#define FLAGREC_992A         (0x992A)
+#define FLAGREC_9936         (0x9936)
+
 #endif

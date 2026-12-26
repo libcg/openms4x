@@ -46,7 +46,7 @@ extern void fmon_report(uint8 *a, const uint8 *b);
 #if SW_VERSION < 430055
 extern const uint16 c37_7078A;   /* upper limit of the mean */
 #define C_LSH_MAX_DIAG c37_7078A
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430066
 extern const uint16 c56_707DA;
 #define C_LSH_MAX_DIAG c56_707DA
 #endif
@@ -202,7 +202,7 @@ void lsh_diag(uint8 k) /* 430069: 0x37B40; name inferred */
                 switch (k) {
                 case 0:
                     b_FD3C_0 = 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                     if (fmon_fault_type)
                         b_FD3C_4 = 1;
                     else
@@ -217,7 +217,7 @@ void lsh_diag(uint8 k) /* 430069: 0x37B40; name inferred */
                     break;
                 case 1:
                     b_FD3C_1 = 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                     if (fmon_fault_type)
                         b_FD3C_5 = 1;
                     else

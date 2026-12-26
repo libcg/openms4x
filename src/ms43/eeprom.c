@@ -85,7 +85,7 @@ uint8 ee_store_all_records(uint8 mode) /* 430069: 0x3D6EC */
 #if SW_VERSION >= 430055
         ee_store_rec_v401d8();
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         ee_store_rec_v404c1();
 #endif
 #if SW_VERSION >= 430055
@@ -528,7 +528,7 @@ void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 		ee_load_sa_diag();
 		ee_load_rec_v40164();
 		ee_load_rec_v40830();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 		ee_load_rec_v404c1();
 #endif
 		fmem_ee_restore();

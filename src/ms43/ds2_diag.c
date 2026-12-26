@@ -1085,7 +1085,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         if (tq_limit_mode == 1) t |= 2;
         if (b_FDCE_13) t |= 4;
         if (dmtl_cp_pwm_cmd > 0) t |= 0x08;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         if (!b_FD8C_10 && (b_FD1C_9 || b_FD22_1) || b_FD8C_10 && b_FD1C_11) t |= 0x10;
 #else
         if (!b_FD8C_10 && b_FD1C_9 || b_FD8C_10 && b_FD1C_11) t |= 0x10;

@@ -89,7 +89,7 @@ void pvs_diag_state_init(void) /* 430069: 0x1371A */
     v_4008F = c_abc_max_pvs_h_r_2;
 }
 
-#if SW_VERSION >= 430069   /* 430069 only: no 430037 code has the '0'..'Z' case bodies */
+#if SW_VERSION >= 430066   /* 430069 only: no 430037 code has the '0'..'Z' case bodies */
 /* base36_to_ascii: base-36 digit n (0..35) as its ASCII character '0'..'9', 'A'..'Z'; out of range gives '0' */
 uint8 base36_to_ascii(uint8 n) /* 430069: 0x16A36 */
 {
@@ -430,13 +430,17 @@ void task_ring_push_2e(void) /* 430069: 0x3EFEC */
     }
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 void fmon_flt157_flag_sync(void) /* 430069: 0x3F6A8 */ { flagrec_load(FMON_REC(FLT_157)); b_FDC4_13 = fmon_fault_active; }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430066+: no counterpart in 430037/430056 */
+#if SW_VERSION >= 430069
 extern const uint8 c_70A5F, c_70AAA, c_70CE1;
 extern const uint16 c_7084A, c_708B0;
+#else
+extern const uint8 c66_70E24, c66_70E25;
+#endif
 
 /* fmon_flt012_cycle_diag: fault FLT_012, once per cycle (b_FD6A_12 latches it; nothing while opst_start or opst_stop).  Without
    b_FD1E_8 and b_FD1E_9, or with b_FD48_4, it is reported at once with error type 4.  Otherwise, with reporting on,
@@ -447,6 +451,7 @@ void fmon_flt012_cycle_diag(void) /* 430069: 0x3F99C */
 {
     if (b_FD6A_12 || opst_start || opst_stop)
         return;
+#if SW_VERSION >= 430069
     if (!b_FD1E_8 || !b_FD1E_9 || b_FD48_4) {
         fmon_fault_type = 4;
         FLT_REPORT4(FLT_012, FDEF_2BE92(FLT_012), c_70A5F, c_70AAA, b_FDB2_12)
@@ -464,6 +469,14 @@ void fmon_flt012_cycle_diag(void) /* 430069: 0x3F99C */
             b_FD6A_12 = 1;
     } else if (x_E29E > c_7084A)
         b_FD6A_12 = 1;
+#else
+    if (!b_FD1E_8 || !b_FD1E_9 || b_FD48_4)
+        fmon_fault_type = 4;
+    else if (b_FD12_3)
+        fmon_fault_type = 8;
+    FLT_REPORT4(FLT_012, FDEF_2BE92(FLT_012), c66_70E24, c66_70E25, b_FDB2_12)
+    b_FD6A_12 = 1;
+#endif
 }
 #endif
 
@@ -542,11 +555,18 @@ void n_425D2(uint8 *p)
     p[5] = 0;
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
-void tco_diag_bounds_init_a(void) /* 430069: 0x426B0 */ { v_4044B = v_4044C = v_401A4; v_40441 = v_40442 = tco; }
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+void tco_diag_bounds_init_a(void) /* 430069: 0x426B0 */ {
+#if SW_VERSION >= 430069
+    v_4044B = v_4044C = v_401A4;
+    v_40441 = v_40442 = tco;
+#else
+    v_40441 = v_40442 = 0x40;
+#endif
+}
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_st_diag_reset(void) /* 430069: 0x426FE */
 {
     v_40446 = v_40447 = tco_st;
@@ -557,7 +577,7 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 /* tco_v40450_diag_reset: tco_st_diag_reset with v_40450 in place of tco_st, and flt_tco_model_ok cleared first */
 void tco_v40450_diag_reset(void) /* 430069: 0x42722 */
 {
@@ -570,8 +590,13 @@ void tco_v40450_diag_reset(void) /* 430069: 0x42722 */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
-void tco_diag_bounds_init_b(void) /* 430069: 0x42750 */ { v_4044C = v_4044B = v_401A4; v_40441 = v_40442 = tco; }
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+void tco_diag_bounds_init_b(void) /* 430069: 0x42750 */ {
+    v_4044C = v_4044B = v_401A4;
+#if SW_VERSION >= 430069
+    v_40441 = v_40442 = tco;
+#endif
+}
 #endif
 
 void fuel_ti_banks_init(void) /* 430069: 0x43FFA */
@@ -982,7 +1007,7 @@ void fmon_flt097_diff_diag(void) /* 430069: 0x243C6 */
         v_4016E = 0;
 }
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 /* fmon_flt160_diag / fmon_flt161_diag: the 430069-only monitors of faults 160 and 161, enabled by c_70B1C == 1 while fault reporting is
    on (flag_igk_on) and opst_stop / opst_start are clear; 161 also needs c_70E02 and b_FD5E_7.  b_FD24_3 / dmtl_fault_latched give
    error type 8; without dmtl_fault_latched, fault 161 is cleared in the second fault-word array first */
@@ -1075,7 +1100,7 @@ void can_rx_amt_state_reset(void) /* 430069: 0x56276 */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only: sched_task_100ms_engine's 430037 twin has no such call */
+#if SW_VERSION >= 430066   /* 430069 only: sched_task_100ms_engine's 430037 twin has no such call */
 /* lam_v401ba_map_update: unless opst_stop, v_401BA = f_51A16 of the two lookups (map c_6C6E4 over v_4007F / x_E31E, curve c_6C6DC
    over v_404C8) */
 extern const uint8 c_6C6E4[], c_6C6DC[];

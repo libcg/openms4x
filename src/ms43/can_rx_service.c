@@ -1095,7 +1095,7 @@ end_msg4:
         x_EFD0 = 0x6595;
         x_EFC6 = 0x88;
         i_FDAE = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         if (!b_FD8C_10)
             scratch_bit1 = or2(b_FD1C_9, b_FD22_1);
         else
@@ -1121,7 +1121,7 @@ end_msg4:
         tab_axis_x_u8(CAL_1D0470, v_40404);
         xl_E378 = tick_delta_u16() * (uint16)div_u32_u16_sat((uint32)tab_curve_u16(CAL_1E22C4) * (uint16)((sint8)(uint8)v_40175 + 0x0400), 0x0400) + v_4070C;
         v_4070A += lsh_diag_res_tmp;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
         v_4070C = x_E378;
         x_EFC8 = v_4070A;
         vl_40700 += lsh_diag_res_tmp;

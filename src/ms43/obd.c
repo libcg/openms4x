@@ -34,7 +34,7 @@ extern struct s12b v_411E4[0xA2];
 
 /* PID_LOAD reply: 430069 passes a pre-scaled byte straight to the store (obd_pid_reply_u8); 430037 passes
  * the full 16-bit load to a scale-and-store entry (f37_14E26) that saturates before storing. */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 extern void obd_pid_reply_air_stat(uint8 a);
 #define REPLY12()   obd_pid_reply_air_stat((uint8)sa_pump_relay_cmd)
 #define REPLY4_CUR  v_401BA
@@ -102,7 +102,7 @@ void f56_14FA4(uint16 a)
         obd_tx_d0 = (uint8)(a / c56_70B65);
     obd_tx_len = 7;
 }
-#elif SW_VERSION < 430069
+#elif SW_VERSION < 430066
 extern const uint8 c64_70B7B;
 /* f64_14FB4 (430064): OBD PID calculated load encoder (saturating a / c64_70B7B). */
 void f64_14FB4(uint16 a)
@@ -160,7 +160,7 @@ void obd_pid_reply_maf(uint16 a) /* 430069: 0x150D8; 430037: 0x14EE0 */
 /* obd_pid_reply_tps: OBD PID throttle position encoder (430069: a >> 2; 430037: scaled via f_51434). */
 void obd_pid_reply_tps(uint16 a) /* 430069: 0x15102; 430037: 0x14F0A */
 {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
     obd_tx_d0 = (uint8)(a >> 2);
 #else
     obd_tx_d0 = f_51434(a, 0xB333);
@@ -181,7 +181,7 @@ void obd_pid_reply_speed(uint8 a) /* 430069: 0x150A4 */
 
 /* PID reply encoders next to obd_pid_reply_u8: each stores one reply data byte (obd_tx_d0) and the reply length (7). */
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 void obd_pid_reply_air_stat(uint8 a) /* 430069: 0x15112; 430037: 0x14F24 */
 {
     if (a != 0)
@@ -191,14 +191,14 @@ void obd_pid_reply_air_stat(uint8 a) /* 430069: 0x15112; 430037: 0x14F24 */
     obd_tx_len = 7;
 }
 #else
-#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#if SW_VERSION >= 430056 && SW_VERSION < 430066
 extern bit b56_FDC8_12;
 #elif SW_VERSION >= 430055 && SW_VERSION < 430056
 extern bit b55_FDC6_12;
 #endif
 void obd_pid_reply_air_stat(void) /* 430069: 0x15112; 430037: 0x14F24 */
 {
-#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#if SW_VERSION >= 430056 && SW_VERSION < 430066
     if (b56_FDC8_12)
 #elif SW_VERSION >= 430055 && SW_VERSION < 430056
     if (b55_FDC6_12)
@@ -329,7 +329,7 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
                 break;
             case PID_RPM: obd_pid_reply_rpm(v_41042); break;
             case PID_SPEED: obd_pid_reply_speed(v_4104B); break;
-#if SW_VERSION >= 430069   /* freeze-frame PIDs 0x0E..0x12 are 430069 only */
+#if SW_VERSION >= 430066   /* freeze-frame PIDs 0x0E..0x12 are 430069 only */
             case PID_TIMING_ADV: obd_pid_reply_ign_adv((uint8)~v_41048); break;
             case PID_IAT: obd_pid_reply_temp(ff_tia); break;
             case PID_MAF: obd_pid_reply_maf(v_41044); break;
@@ -365,7 +365,7 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
             } else {
                 v_40095--;
                 if ((v_40094 == OBD_MODE_DTC && ((uint8)(v_411DA[T].st & FMON_ST_STORED)) && ((uint8)(c_6D08E[T].b1 & FDEF_OBD))) ||
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
                         (v_40094 == OBD_MODE_PENDING && ((((uint8)(v_411DA[T].st & FMON_ST_CYCLES)) && !((uint8)(v_411DA[T].st & FMON_ST_STORED))) || ((uint8)(v_411DA[T].st & FMON_ST_CYCLED))) &&
                          ((uint8)(c_6D08E[T].b1 & 0x6F)))) {
 #else   /* 430037: no b10 bit 4 test, and class bit 0 is not reported */
@@ -453,7 +453,7 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
     case OBD_MODE_VEHINFO:
         switch (x_E612) {
         case INF_SUPPORTED: obd_m09_inf_supp(); break;
-#if SW_VERSION >= 430069   /* routines 1 and 2 are 430069 only */
+#if SW_VERSION >= 430066   /* routines 1 and 2 are 430069 only */
         case INF_VIN_COUNT: obd_m09_vin_count(); break;
         case INF_VIN: obd_mode9_vin_reply(); break;
 #endif
@@ -793,7 +793,7 @@ void obd_m06_tid01_reply(void) /* 430069: 0x15948; name inferred */
 	obd_tx_len = 11;
 }
 
-#if SW_VERSION < 430069
+#if SW_VERSION < 430066
 extern const uint8 c_70C97;
 #endif
 
@@ -829,7 +829,7 @@ void obd_m06_tid02_reply(void) /* 430069: 0x159D8; name inferred */
 		FRAME(4, w_40512, w_4051A);
 		NEXT();
 		break;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 	case 4:
 		FRAME(0x30, w_40528, w_4052C);
 		NEXT();
@@ -1002,7 +1002,7 @@ void obd_m06_tid05_reply(void) /* 430069: 0x15EC0; name inferred */
 void obd_m09_inf_supp(void) /* 430069: 0x1610E; name inferred */
 {
 	obd_tx_d0 = 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430066
 	obd_tx_d1 = 0xFC;
 #else
 	obd_tx_d1 = 0x3C;
@@ -1013,7 +1013,7 @@ void obd_m09_inf_supp(void) /* 430069: 0x1610E; name inferred */
 	obd_tx_len = 11;
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
 /* obd_m09_vin_count: Mode 09 count reply like obd_m09_calid_count, with the value 5 and reply length 7 */
 void obd_m09_vin_count(void) /* 430069: 0x16130; name inferred */
 {
