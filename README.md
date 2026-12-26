@@ -1,7 +1,7 @@
 # openms4x
 
 Matching C decompilation of Siemens MS43 engine-control firmware for the C167CR.
-It supports **MS430069** and **MS430037**; `SW_VERSION` selects the version
+It supports **MS430069**, **MS430056**, and **MS430037**; `SW_VERSION` selects the version
 (default `430069`).
 
 The C sources in `src/ms43/` and `src/ms43/boot/` are written so the included
@@ -20,6 +20,7 @@ program area (`0x10000-0x6FFFF`) are built from source:
 | Version | Functions matching stock |
 |---|---|
 | MS430069 | 1,420 / 1,420 |
+| MS430056 | 1,380 / 1,380 |
 | MS430037 | 1,358 / 1,358 |
 
 Reference hashes are in `link/hashes.json` (hashes only).
@@ -31,10 +32,10 @@ Layout as documented on [ms4x.net](https://www.ms4x.net/index.php?title=Siemens_
 | Range | Part | Sources | Linker script |
 |---|---|---|---|
 | `0x00000-0x0FFFF` | Boot loader and identification | `src/ms43/boot` (+ local `boot/asm/`) | `link/boot.ld` |
-| `0x10000-0x6FFFF` | Program | `src/ms43` (+ local `asm/`) | `link/ms430069.ld`, `link/ms430037.ld` |
+| `0x10000-0x6FFFF` | Program | `src/ms43` (+ local `asm/`) | `link/ms430069.ld`, `link/ms430056.ld`, `link/ms430037.ld` |
 | `0x70000-0x7FFFF` | Calibration | Layout and checksums only (`cal/layout/`) | `tools/ms43cal.py` |
 
-The boot sources build both versions; only three loader routines differ
+The boot sources build all three versions; only three loader routines differ
 (`#if SW_VERSION`). The per-ECU area `0x03C40-0x03FD9` is reserved in
 `link/boot.ld`, is never stored in the repository, and is left erased (`0xFF`)
 by the default build.
@@ -52,6 +53,7 @@ git submodule update --init
 Put your own 512 KB stock dump(s) in the gitignored `roms/` directory:
 
 - `roms/MS430069.bin` for `SW_VERSION=430069` (default)
+- `roms/MS430056.bin` for `SW_VERSION=430056`
 - `roms/MS430037.bin` for `SW_VERSION=430037`
 
 `make extract` runs `tools/ms43_extract_tables.py` and
@@ -72,12 +74,12 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 | `make test` | Calibration tests with synthetic data |
 | `make merge DONOR=file.bin` | Merge a calibration (512 KB or 64 KB dump) into the build |
 | `make carve` | Regenerate local `src/ms43/data/` from `roms/` |
-| `make carve-check` | Check the local `src/ms43/data/` files and link both versions |
+| `make carve-check` | Check the local `src/ms43/data/` files and link all versions |
 | `make clean` | Remove build outputs |
 | `make distclean` | Also remove locally extracted files and `src/ms43/data/` |
 | `make -C src/c166cc check` | Compiler test suite |
 
-Add `SW_VERSION=430037` to build 430037.
+Add `SW_VERSION=430056` or `SW_VERSION=430037` to build 430056 or 430037.
 
 ### Reference SHA-256 hashes
 
@@ -87,6 +89,7 @@ Add `SW_VERSION=430037` to build 430037.
 | Version | Local dump | `source_zerocal` (`make`) | `stock_zerocal` (`make link` with local data) |
 |---|---|---|---|
 | MS430069 | `roms/MS430069.bin` | `a94b9b23e98a5605ac44554e1bd11f3ab33d0222c0b98845598ca64e3b08a53d` | `7eeb206d36af4df3f39e01787996f9bb4bca23dfe2609a693831ab7f475fb495` |
+| MS430056 | `roms/MS430056.bin` | `a12a59556ba3949abebef20f82b14d07d02abdbc93fe82c6ba812c364257e947` | `3da983ae4a61d013fd5be86e2c98bf2af661c8f6a798a2f8e2145cd5b894e486` |
 | MS430037 | `roms/MS430037.bin` | `170a9025f3d5a582e4860dcb926b3740b798d32d163b216b6caaabcc66be456d` | `fc2ad79233819aea99309ec9e6d5d4fac7d9f3bd76ac54e82ff0bfc1ceed7d89` |
 
 ## Not included
@@ -105,7 +108,7 @@ Add `SW_VERSION=430037` to build 430037.
 | `src/ms43/boot/` | Boot sector C sources; `boot/asm/` is extracted locally |
 | `src/ms43/*.c`, `*.h` | Program sources by subsystem, and shared headers |
 | `src/c166cc/` | Matching C166 compiler |
-| `link/` | Linker scripts, extraction manifest (`tables_manifest.json`), hashes, 430037 address maps |
+| `link/` | Linker scripts, extraction manifest (`tables_manifest.json`), hashes, 430056/430037 address maps |
 | `link/asm_carve/` | Structural manifests (addresses, labels, symbolic operands only) for `make extract` |
 | `link/carve/` | Layout lists for `make carve` |
 | `tools/` | Extractors, image builder, linker, calibration merger, verification harness |
@@ -114,7 +117,7 @@ Add `SW_VERSION=430037` to build 430037.
 | `docs/` | [Firmware architecture](docs/architecture.md), [compiler rules](docs/compiler-rules.md) |
 
 Named functions and globals carry their 430069 address in a comment, e.g.
-`void maf_diag(void) /* 430069: 0x3B518 */`. For `SW_VERSION=430037`,
+`void maf_diag(void) /* 430069: 0x3B518 */`. For `SW_VERSION=430056` and `SW_VERSION=430037`,
 `c166cc` maps these addresses using the maps in `link/`.
 
 ## Third-party components

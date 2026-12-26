@@ -29,6 +29,7 @@ APP_OUT = os.path.join(ROOT, 'src', 'ms43', 'asm')
 STOCK_CANDIDATES = {
     '430069': ('roms/MS430069.bin',),
     '430037': ('roms/MS430037.bin',),
+    '430056': ('roms/MS430056.bin',),
 }
 
 HEX = re.compile(r'0x[0-9A-Fa-f]+')
@@ -399,7 +400,7 @@ def extract_app(c166, imgs):
 
 def all_carve_inputs():
     paths = [os.path.abspath(__file__)]
-    for d in ('boot', '430069', '430037'):
+    for d in ('boot', '430069', '430056', '430037'):
         p = os.path.join(CARVE_DIR, d)
         if os.path.isdir(p):
             for f in os.listdir(p):
@@ -430,7 +431,7 @@ def is_up_to_date(req_vers, overrides):
         return False
     deps = all_carve_inputs()
     rom_shas = {}
-    for v in ('430069', '430037'):
+    for v in ('430069', '430056', '430037'):
         p = find_stock(v, overrides.get(v))
         if p:
             deps.append(p)
@@ -472,7 +473,7 @@ def generate(imgs):
     # 2. App assembly (.s)
     os.makedirs(APP_OUT, exist_ok=True)
     all_s_names = set()
-    for v in ('430069', '430037'):
+    for v in ('430069', '430056', '430037'):
         d = os.path.join(CARVE_DIR, v)
         if os.path.isdir(d):
             for f in os.listdir(d):
@@ -482,7 +483,7 @@ def generate(imgs):
     for sname in sorted(all_s_names):
         cv_name = sname.replace('.s', '.carve')
         parts = ['; Auto-generated locally by tools/ms43_extract_asm.py from stock .bin. Do not commit.']
-        for v in ('430069', '430037'):
+        for v in ('430069', '430056', '430037'):
             if v not in imgs:
                 continue
             cv_path = os.path.join(CARVE_DIR, v, cv_name)
@@ -503,20 +504,21 @@ def generate(imgs):
 
 def main():
     ap = argparse.ArgumentParser(description='Extract local MS43 C166 assembly files from stock .bin')
-    ap.add_argument('--version', default='all', choices=['430069', '430037', 'all'])
+    ap.add_argument('--version', default='all', choices=['430069', '430056', '430037', 'all'])
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--extract', action='store_true', help='(maintenance) rebuild link/asm_carve/ from local sources')
     ap.add_argument('--stock-430069', default=None)
+    ap.add_argument('--stock-430056', default=None)
     ap.add_argument('--stock-430037', default=None)
     args = ap.parse_args()
 
-    req_vers = ['430069', '430037'] if (args.version == 'all' or args.extract) else [args.version]
-    overrides = {'430069': args.stock_430069, '430037': args.stock_430037}
+    req_vers = ['430069', '430056', '430037'] if (args.version == 'all' or args.extract) else [args.version]
+    overrides = {'430069': args.stock_430069, '430056': args.stock_430056, '430037': args.stock_430037}
     if not args.extract and not args.force and is_up_to_date(req_vers, overrides):
         return 0
 
     imgs = {}
-    for v in ('430069', '430037'):
+    for v in ('430069', '430056', '430037'):
         p = find_stock(v, overrides[v])
         if p:
             data = open(p, 'rb').read()

@@ -27,5 +27,8 @@ jobs:
       - name: MS430069 C function digests and source-only image hashes
         run: python3 tools/ms43_ci_check.py --version 430069
 
+      - name: MS430056 C function digests and source-only image hashes
+        run: python3 tools/ms43_ci_check.py --version 430056
+
       - name: MS430037 C function digests and source-only image hashes
         run: python3 tools/ms43_ci_check.py --version 430037

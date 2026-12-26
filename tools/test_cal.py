@@ -138,6 +138,23 @@ def main():
     rc, o, e = run_cli(['--base', pz37, '--donor', p64, '--version', '430037', '-o', os.path.join(tmp, 'x.bin')])
     check('430069 donor refused by the 430037 build', rc == 2)
 
+    # 430056 hook (source-only images + synthetic donor)
+    os.environ['SW_VERSION'] = '430056'
+    rc = B.main(['--version', '430056'])
+    check('build 430056: exit 0', rc == 0, str(rc))
+    zc56 = open(os.path.join(C.ROOT, 'images', 'ms43_430056_zerocal.bin'), 'rb').read()
+    code56 = open(os.path.join(C.ROOT, 'images', 'ms43_430056_code.bin'), 'rb').read()
+    H56 = H.of(430056)
+    check('430056: code sha256 == published source_code', C.sha256(code56) == H56['source_code'])
+    check('430056: zerocal sha256 == published source_zerocal', C.sha256(zc56) == H56['source_zerocal'])
+    check('430056: zero-cal cal region zero', not any(zc56[0x70000:0x7F000]))
+    pz56 = os.path.join(tmp, 'z56.bin'); open(pz56, 'wb').write(zc56)
+    p64_56 = os.path.join(tmp, 'c56.bin'); open(p64_56, 'wb').write(synth_cal(430056))
+    rc, o, e = run_cli(['--base', pz56, '--donor', p64_56, '--version', '430056', '-o', os.path.join(tmp, 'm56.bin'), '--fix-checksums'])
+    check('430056: synthetic 64K donor merges', rc == 0, e)
+    rc, o, e = run_cli(['--base', pz56, '--donor', p64, '--version', '430056', '-o', os.path.join(tmp, 'x.bin')])
+    check('430069 donor refused by the 430056 build', rc == 2)
+
     print('\n%d passed, %d failed' % (R['pass'], R['fail']))
     return 1 if R['fail'] else 0
 

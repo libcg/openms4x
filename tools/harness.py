@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 import ccunits, ms43_hashes as H
 
 VER = int(os.environ.get('SW_VERSION', '430069'))
-STOCK_PATHS = {430069: 'roms/MS430069.bin', 430037: 'roms/MS430037.bin'}
+STOCK_PATHS = {430069: 'roms/MS430069.bin', 430056: 'roms/MS430056.bin', 430037: 'roms/MS430037.bin'}
 
 def stock_path():
     v = os.environ.get('STOCK')
@@ -36,7 +36,7 @@ def _resolve_swtabs(units):
     for n, r in brecs.items():
         if getattr(r, 'prog', False):
             a69 = int(n.split('_', 1)[1], 16)
-            r.legacy = a69 if VER == 430069 else LD._v37_data(a69, n, [])
+            r.legacy = a69 if VER == 430069 else LD._v_data(VER, a69, n, [])
     by_fn = {u['name']: u for u in units if u['status'] == 'OK'}
     tab_addr = {}
     jt_cur = None

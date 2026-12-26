@@ -171,17 +171,18 @@ def source_names(cc_bin, src_dir):
     return out
 
 
-_V37_DATA = []
+_VDATA = {}
 
-def _v37_data(a69, name, errors):
-    """430037 stock address of a flash table that 430069 has at a69 (the `data` map of link/v37-addrs.json)."""
+def _v_data(ver, a69, name, errors):
+    """Stock address of a flash table in `ver` that 430069 has at a69 (from link/v<NN>-addrs.json)."""
     import json
-    if not _V37_DATA:
-        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'link', 'v37-addrs.json')) as f:
-            _V37_DATA.append(json.load(f)['data'])
-    v = _V37_DATA[0].get('%X' % (a69 + 0x80000 if 0x50000 <= a69 < 0x80000 else a69))
+    if ver not in _VDATA:
+        fn = 'v%02d-addrs.json' % (ver % 100)
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'link', fn)) as f:
+            _VDATA[ver] = json.load(f)['data']
+    v = _VDATA[ver].get('%X' % (a69 + 0x80000 if 0x50000 <= a69 < 0x80000 else a69))
     if v is None:
-        errors.append('%s: no 430037 counterpart in the data map of link/v37-addrs.json' % name)
+        errors.append('%s: no %d counterpart in the data map of link/v%02d-addrs.json' % (name, ver, ver % 100))
         return None
     v = int(v, 16)
     return v - 0x80000 if v >= 0x80000 else v
@@ -251,7 +252,7 @@ def build(sc, S, recs, names, ver=430069):
     for n, r in recs.items():
         if getattr(r, 'prog', False):
             a69 = int(n.split('_', 1)[1], 16)
-            r.legacy = a69 if ver == 430069 else _v37_data(a69, n, errors)
+            r.legacy = a69 if ver == 430069 else _v_data(ver, a69, n, errors)
             if r.legacy is not None:
                 pc_spans.append((r.legacy, r.legacy + r.size))
     # jump tables placed by `jumptables` lines (compiled switch tables, `.swtab` blocks of hand-written assembly): a local

@@ -23,7 +23,7 @@ Carve list records (one per .ds line, runs compressed with *N):
 """
 import os, re, sys, tempfile, subprocess, difflib
 
-VERS = {'430069': (('roms/MS430069.bin',), ''), '430037': (('roms/MS430037.bin',), '430037/')}
+VERS = {'430069': (('roms/MS430069.bin',), ''), '430037': (('roms/MS430037.bin',), '430037/'), '430056': (('roms/MS430056.bin',), '430056/')}
 SEGS = ['seg%d.ds' % i for i in range(1, 7)]
 SYM_OP = re.compile(r'^(#|\[)?(@[A-Za-z0-9_:.]+([+-](0x[0-9A-Fa-f]+|\d+))?|[Ll]\w*_[0-9A-Fa-f]+([+-](0x[0-9A-Fa-f]+|\d+))?)(\])?$')
 HEX = re.compile(r'0x[0-9A-Fa-f]+')
@@ -269,7 +269,7 @@ def link_tree(root, data):
     os.symlink(data, os.path.join(t, 'src', 'ms43', 'data'))
     os.mkdir(os.path.join(t, 'link'))
     for e in os.listdir(os.path.join(root, 'link')):
-        if e not in ('out', 'reports', 'cache', 'snap', 'snap430037'):
+        if e not in ('out', 'reports', 'cache', 'snap', 'snap430037', 'snap430056'):
             os.symlink(os.path.join(root, 'link', e), os.path.join(t, 'link', e))
     return t
 
