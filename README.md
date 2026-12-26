@@ -39,7 +39,7 @@ Layout as documented on [ms4x.net](https://www.ms4x.net/index.php?title=Siemens_
 | `0x10000-0x6FFFF` | Program | `src/ms43` (+ local `asm/`) | `link/ms430037.ld`, `link/ms430055.ld`, `link/ms430056.ld`, `link/ms430064.ld`, `link/ms430066.ld`, `link/ms430069.ld`, `link/ms430070.ld` |
 | `0x70000-0x7FFFF` | Calibration | Layout and checksums only (`cal/layout/`) | `tools/ms43cal.py` |
 
-The boot sources build all four versions; only three loader routines differ
+The boot sources build all seven versions; only three loader routines differ
 (`#if SW_VERSION`). The per-ECU area `0x03C40-0x03FD9` is reserved in
 `link/boot.ld`, is never stored in the repository, and is left erased (`0xFF`)
 by the default build.

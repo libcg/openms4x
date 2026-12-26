@@ -1,7 +1,7 @@
 """Walk a stock MS43 image and list every function the control-flow walker finds.
 
-The list is the program-area baseline the harness reports against (639 functions /
-127,426 B in 430069, 603 / 120,766 B in 430037): entry points from the vector table
+The list is the program-area baseline the harness reports against (for example 639 functions /
+127,426 B in 430069 and 603 / 120,766 B in 430037): entry points from the vector table
 and from validated far-call targets, walked with calls followed, then each `sub_`
 label walked for its own range. It is derived from the stock image at run time, not
 stored as addresses.

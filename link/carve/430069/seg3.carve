@@ -1,5 +1,5 @@
-; src/data/seg3.ds -- data / asm sources of the MS430069 code area that are not compiled C (generated once by tools/ms43_dataconv.py from the
-; stock MS430069 image; regenerated locally from the user's stock image and the zero-byte layout list in link/carve).  See link/README.md.
+; src/data/seg3.ds -- data / asm sources of the MS430069 code area that are not compiled C (regenerated locally
+; from the user's stock MS430069 image and the zero-byte layout list in link/carve).  See link/README.md.
 ; Every address value is a symbol reference (@sym+k); nothing here pins a location.  `legacy=` is only the naming key of the stock image.
 O f_30000 code asm_carved legacy=0x30000
 I 0=!@f_5437C

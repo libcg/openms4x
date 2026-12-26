@@ -10,7 +10,7 @@ standard library and do not read a stock dump. Run them from the repository root
 |---|---|
 | `make` | Build the images and check their hashes (430069) |
 | `make merge DONOR=dump.bin` | Write `images/ms43_430069_merged.bin` = zero-cal image + calibration of DONOR |
-| `make test` | Run `tools/test_cal.py` (synthetic donors, checksums, refusals, both versions) |
+| `make test` | Run `tools/test_cal.py` (synthetic donors, checksums, refusals, all versions) |
 | `make SW_VERSION=430037 ...` | Same for 430037 |
 
 Add `MERGE_FLAGS=--fix-checksums` to fix donor checksums while merging.

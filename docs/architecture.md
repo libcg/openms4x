@@ -1,7 +1,7 @@
-# Siemens MS43 (MS430069 / MS430037) firmware architecture
+# Siemens MS43 (MS430037, MS430055, MS430056, MS430064, MS430066, MS430069, MS430070) firmware architecture
 
-Overview of the firmware as reconstructed in this repository, for both versions:
-**430069** (default build) and **430037** (`SW_VERSION=430037`). Names are the
+Overview of the firmware as reconstructed in this repository, for all seven versions:
+**430037**, **430055**, **430056**, **430064**, **430066**, **430069** (default build), and **430070**. Names are the
 names used in the sources; 430069 addresses are in parentheses.
 *(inferred)* marks a conclusion that was not read directly from the code.
 
@@ -30,7 +30,7 @@ The flash has three parts ([ms4x.net, Memory Layout](https://www.ms4x.net/index.
 | `0x10000-0x6FFFF` | Program | `src/ms43`, `link/ms43<version>.ld` |
 | `0x70000-0x7FFFF` | Calibration | `cal/layout`, `tools/ms43cal.py` |
 
-The boot sector is the same in both versions except for three loader routines
+The boot sector is the same across the versions except for three loader routines
 (`#if SW_VERSION`). Everything except erased flash and the reserved per-ECU
 area is built from source.
 
