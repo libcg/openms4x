@@ -11,7 +11,7 @@
 #include "fltrep.h"
 
 extern uint8 tia;
-extern sint16 v_40900;
+extern sint16 cha_cdn_bat_grd; /* 430069: 0x40900 */
 
 
 extern uint8 f_4276A(void);
@@ -117,13 +117,13 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
         bat_charge_cond = 0;
         v_4090C = 0;
         v_408FC = 0;
-        v_40900 = 0;
+        cha_cdn_bat_grd = 0;
         v_40908 = 0;
         v_4090A = 0;
         v_40906 = 0;
         v_40904 = 0;
     }
-    v_408F8 = 0x89D0;
+    vb_mmv = 0x89D0;
     pedal_etc_predrive_diag();
 #if SW_VARIANT_70
     f70_1C942();
@@ -132,10 +132,10 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     fmem_readiness_masks_init();
     fmem_snapshot_mask_init();
     fmon_flt086_088_clr();
-    v_403ED = 0xFF;
+    n_max = 0xFF;
     n_max_lim_tmr = 0xFFFF;
-    v_403EA = 0xFF;
-    v_403EE = 0xFF;
+    n_max_av = 0xFF;
+    n_max_max = 0xFF;
     v_403F0 = 0xFF;
     v_403F3 = 1;
     v_403F4 = 1;
@@ -163,19 +163,19 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     v40133_mask_clr(1);
     b_FD3C_13 = 0;
     b_FD3C_12 = 0;
-    b_FD3C_6 = 0;
-    b_FD3C_7 = 0;
-    b_FD3C_8 = 0;
-    b_FD3C_9 = 0;
-    b_FD3C_10 = 0;
-    b_FD3C_11 = 0;
+    lv_vls_down_afl_1 = 0;
+    lv_vls_down_afl_2 = 0;
+    lv_vls_down_afr_1 = 0;
+    lv_vls_down_afr_2 = 0;
+    lv_vls_down_maf_int_puc = 0;
+    lv_vls_down_maf_int = 0;
     v_40D0F = 0x80;
     v_40E7D = 0x80;
     v_403DB = 0;
-    v_40C20 = 0;
-    v_40C22 = 0;
-    v_40C24 = 0;
-    v_40C26 = 0;
+    maf_int_puc_vls_down = 0;
+    maf_int_vls_down = 0;
+    maf_int_diag_afl = 0;
+    maf_int_diag_afr = 0;
     v40133_mask_clr(2);
     v_403DA = 0;
     ds2_act_thr_state = 0;
@@ -277,9 +277,9 @@ void sys_state_afterrun_seed(void) /* 430069: 0x49678; name inferred */
 }
 
 /* sys_state_crank_warmup (037 0x4EC62): clears ecu_diag_mode_flags bit 3, counts v_41FE8, runs the crank diagnosis and warm-up
-   enrichment, then sets the base value x_E580 (430069: map over vb and tco; 430037: c37_7085C) with
-   x_E582 = x_E580 * 20 (32 bits) and x_E586 = x_E580 >> 13. */
-extern uint16 x_E580;
+   enrichment, then sets the base value t_tooth_max (430069: map over vb and tco; 430037: c37_7085C) with
+   x_E582 = t_tooth_max * 20 (32 bits) and x_E586 = t_tooth_max >> 13. */
+extern uint16 t_tooth_max; /* 430069: 0xE580 */
 extern void crk_diag(void), warmup_enrich(void);
 #if SW_GEN < 430055
 extern const uint16 c37_7085C;
@@ -357,21 +357,21 @@ void sys_state_crank_warmup(void) /* 430069: 0x49700; name inferred */
 	warmup_enrich();
 #if SW_GEN >= 430056
 	r = tab_dmap_bb_u16(DTAB_64E6, vb, tco);
-	x_E580 = r;
+	t_tooth_max = r;
 	{
 		uint16 q = r;
 
 		x_u32_E582 = (uint32)q * 20;
 	}
 	x_E586 = r >> 13;
-	b_FD28_2 = 1;
+	lv_ebr_det_act = 1;
 #elif SW_GEN >= 430055
-	x_E580 = c55_708C0;
-	x_u32_E582 = (uint32)x_E580 * 20;
+	t_tooth_max = c55_708C0;
+	x_u32_E582 = (uint32)t_tooth_max * 20;
 	x_E586 = c55_708C0 >> 13;
 #else
-	x_E580 = c37_7085C;
-	x_u32_E582 = (uint32)x_E580 * 20;
+	t_tooth_max = c37_7085C;
+	x_u32_E582 = (uint32)t_tooth_max * 20;
 	x_E586 = c37_7085C >> 13;
 #endif
 }
@@ -387,8 +387,8 @@ void sys_state_hw_reinit(void) /* 430069: 0x49752; name inferred */
 }
 
 /* sys_state_crank_reinit (037 0x4ECBE): sys_state_hw_reinit with the crank diagnosis (f_22264) before the last step. 430069 then, with
- * b_FD28_2 and b_FD7C_7, reloads the sync state: v_40159 = c_70CC2, v_40768 = c_t_es_sync_max, and while
- * v_40159 > 0 the sync-lock tooth count (i_FBE6, ecu_diag_mode_flags bit 6) as in crk_diag; v_40158 counts up and sticks at 0xFF. */
+ * lv_ebr_det_act and b_FD7C_7, reloads the sync state: ctr_t_sync_lock = c_70CC2, ctr_t_es_sync_max = c_t_es_sync_max, and while
+ * ctr_t_sync_lock > 0 the sync-lock tooth count (crk_vld_teeth, ecu_diag_mode_flags bit 6) as in crk_diag; v_40158 counts up and sticks at 0xFF. */
 extern const uint8 c_70CC2;
 void sys_state_crank_reinit(void) /* 430069: 0x49770; name inferred */
 {
@@ -400,11 +400,11 @@ void sys_state_crank_reinit(void) /* 430069: 0x49770; name inferred */
 	f_22264();
 	hw_cc_ch5_ch7_disable_a();
 #if SW_GEN >= 430056
-	if (b_FD28_2 && b_FD7C_7) {
-		v_40159 = c_70CC2;
-		v_40768 = c_t_es_sync_max;
-		if (v_40159 > 0) {
-			i_FBE6 = c_crk_vld_tooth_sync_lock;
+	if (lv_ebr_det_act && b_FD7C_7) {
+		ctr_t_sync_lock = c_70CC2;
+		ctr_t_es_sync_max = c_t_es_sync_max;
+		if (ctr_t_sync_lock > 0) {
+			crk_vld_teeth = c_crk_vld_tooth_sync_lock;
 			ecu_diag_mode_flags |= 0x40;
 		}
 		v_40158++;
@@ -414,8 +414,8 @@ void sys_state_crank_reinit(void) /* 430069: 0x49770; name inferred */
 #endif
 }
 
-/* sys_state_start_defaults (037 0x4ECE0): start values: x_E3C4 = c_708A6, both banks' m_40CD4..m_40CD8 cleared, x_E580 = 6250
-   with x_E582 = 20 * x_E580 (32 bits) and x_E586 = 0 (the same three words sys_state_crank_warmup sets from its map). */
+/* sys_state_start_defaults (037 0x4ECE0): start values: x_E3C4 = c_708A6, both banks' m_40CD4..m_40CD8 cleared, t_tooth_max = 6250
+   with x_E582 = 20 * t_tooth_max (32 bits) and x_E586 = 0 (the same three words sys_state_crank_warmup sets from its map). */
 void sys_state_start_defaults(void) /* 430069: 0x497D2; name inferred */
 {
 	x_E3C4 = c_708A6;
@@ -425,8 +425,8 @@ void sys_state_start_defaults(void) /* 430069: 0x497D2; name inferred */
 	BANK_B(1).m_40CD6 = 0;
 	BANK_B(1).m_40CD8 = 0;
 	BANK_B(1).m_40CD4 = 0;
-	x_E580 = 0x186A;
-	x_u32_E582 = 20 * (uint32)x_E580;
+	t_tooth_max = 0x186A;
+	x_u32_E582 = 20 * (uint32)t_tooth_max;
 	x_E586 = 0;
 }
 
@@ -459,11 +459,11 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
 	b_FD34_7 = 0;
 	b_FD34_6 = 0;
 #if SW_GEN >= 430056
-	if (b_FD28_2 && b_FD7C_7) {
-		v_40159 = c_70CC2;
-		v_40768 = c_t_es_sync_max;
-		if (v_40159 > 0) {
-			i_FBE6 = c_crk_vld_tooth_sync_lock;
+	if (lv_ebr_det_act && b_FD7C_7) {
+		ctr_t_sync_lock = c_70CC2;
+		ctr_t_es_sync_max = c_t_es_sync_max;
+		if (ctr_t_sync_lock > 0) {
+			crk_vld_teeth = c_crk_vld_tooth_sync_lock;
 			ecu_diag_mode_flags |= 0x40;
 		}
 		v_40158++;
@@ -474,9 +474,9 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
 }
 
 /* sys_state_afterrun_exit (037 0x4EDC4): leave the state sys_state_main_relay_on enters: clear x_E39E, v_400FD and bit 3 of v_401AF (flag_afterrun_req,
- * and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0), then x_EFC8, v_4070A, v_4070C; unless bit 0 of ecu_diag_mode_flags,
+ * and flag_afterrun_out unless flag_ds2_relay_ovr, follow its being 0), then x_EFC8, fco, v_4070C; unless bit 0 of ecu_diag_mode_flags,
  * x_E3C4 = c_70C94, bit 0 of v_401AF likewise, and with b_FDBA_10 fault FLT_074 marked tested and confirmed.
- * 430069 also clears b_FD20_1, v_401F1 and x_E434 at the end. */
+ * 430069 also clears lv_eng_stop, v_401F1 and x_E434 at the end. */
 extern const uint8 c_70C94;
 extern void fmon_confirm(struct fmon *o, const struct t22w *t);
 void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
@@ -494,7 +494,7 @@ void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
 			flag_afterrun_out = 0;
 	}
 	x_EFC8 = 0;
-	v_4070A = 0;
+	fco = 0;
 	v_4070C = 0;
 	if (!(uint8)(ecu_diag_mode_flags & 1)) {
 		x_E3C4 = c_70C94;
@@ -515,15 +515,15 @@ void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
 	}
 	hw_cc_ch5_ch7_disable_a();
 #if SW_GEN >= 430055
-	b_FD20_1 = 0;
+	lv_eng_stop = 0;
 	v_401F1 = 0;
 	x_E434 = 0;
 #endif
 }
 
 /* sys_state_afterrun_clear (037 0x4ED5E): x_E3C4 = 0 and bit 0 of v_401AF cleared (flag_afterrun_req, and flag_afterrun_out unless flag_ds2_relay_ovr,
-   follow its being 0), the FLT_074 confirmation while b_FDBA_10, then the base value x_E580 with
-   x_E582 = x_E580 * 20 (32 bits) and x_E586 = x_E580 >> 13: from the vb/tco map when b_FD28_2 (430069 only,
+   follow its being 0), the FLT_074 confirmation while b_FDBA_10, then the base value t_tooth_max with
+   x_E582 = t_tooth_max * 20 (32 bits) and x_E586 = t_tooth_max >> 13: from the vb/tco map when lv_ebr_det_act (430069 only,
    as sys_state_crank_warmup), otherwise the constant c_70914 (430037 c37_7085C). */
 #if SW_GEN >= 430055
 #define C_E580_BASE c_70914
@@ -552,9 +552,9 @@ void sys_state_afterrun_clear(void) /* 430069: 0x498A6; name inferred */
 		fmon_confirm(FMON_REC(FLT_074), c_6D08E + FLT_074);
 	}
 #if SW_GEN >= 430056
-	if (b_FD28_2) {
+	if (lv_ebr_det_act) {
 		r = tab_dmap_bb_u16(DTAB_64E6, vb, tco);
-		x_E580 = r;
+		t_tooth_max = r;
 		{
 			uint16 q = r;
 
@@ -564,8 +564,8 @@ void sys_state_afterrun_clear(void) /* 430069: 0x498A6; name inferred */
 	} else
 #endif
 	{
-		x_E580 = C_E580_BASE;
-		x_u32_E582 = (uint32)x_E580 * 20;
+		t_tooth_max = C_E580_BASE;
+		x_u32_E582 = (uint32)t_tooth_max * 20;
 		x_E586 = C_E580_BASE >> 13;
 	}
 }
@@ -593,7 +593,7 @@ void sys_state_vb_gate_check(void) /* 430069: 0x499D8; name inferred */
 	}
 }
 
-/* sys_ee_fault_flags_update: with b_FD26_2..4 set and b_FD54_9 clear: sys_ee_fault_flags bits 7..9 follow b_FD26_5..7, fault 74 reported
+/* sys_ee_fault_flags_update: with b_FD26_2..4 set and lv_req_pwl_dmtl clear: sys_ee_fault_flags bits 7..9 follow b_FD26_5..7, fault 74 reported
    (fmon_report_ee); in DME states 2 and 3 (i_F8F8) the shutdown: final writes, interrupts on, the FDCA word to
    page 0, then 0x753 T1 ticks and the wait for b_FD78_14 serving the watchdog, then a software reset.
    Otherwise b_FD84_5 is set. x_E39E = 1 at the end. The goto gives stock's layout: the else block sits
@@ -611,7 +611,7 @@ void sys_ee_fault_flags_update(void) /* 430069: 0x582DE; name inferred */
 {
 	uint16 t;
 
-	if (b_FD26_4 && b_FD26_3 && b_FD26_2 && !b_FD54_9) {
+	if (b_FD26_4 && b_FD26_3 && b_FD26_2 && !lv_req_pwl_dmtl) {
 		if (b_FD26_2) {
 			if (!b_FD26_5)
 				sys_ee_fault_flags &= 0xFF7F;
@@ -747,7 +747,7 @@ void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */
 	f_53234();
 	f_5E646();
 #if SW_GEN >= 430056
-	i_FBE6 = c_70B2B;
+	crk_vld_teeth = c_70B2B;
 	v_40156 = c_70C2D;
 	i_FBE0 = c_70C2C;
 #endif

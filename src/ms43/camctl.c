@@ -45,7 +45,7 @@ extern sint16 clamp_s16(sint16 x, sint16 lo, sint16 hi);
 extern sint16 mul_s16_shr14_sat(sint16 a, uint16 b);
 extern uint16 f_516E8(uint16 a, uint16 b);
 
-#define CC_AXES     tab_axis_x_u8(TB_f34C8C_1, v_4007F); tab_axis_y_u8(TB_f34C8C_2, v_4042F)
+#define CC_AXES     tab_axis_x_u8(TB_f34C8C_1, n_32); tab_axis_y_u8(TB_f34C8C_2, toil)
 #define CC_HI8(p)   ((uint16)(p)->m_40970 << 8)
 #define CC_OPPOSED(p) (((p)->m_40962 > 0 && (p)->m_4095E > 0) || ((p)->m_40962 < 0 && (p)->m_4095E < 0))
 #define CC_HOLD     (scratch_bit2 || b_FDAE_6 || (p->m_4095A < 0 && scratch_bit9) || (p->m_4095A >= 0 && !scratch_bit9))
@@ -180,7 +180,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
             p->m_40967 = tab_map_u8(c->t_16);
         else
             p->m_40967 = tab_map_u8(c->t_1A);
-        tab_axis_x_u8(TB_f34C8C_3, v_4007F);
+        tab_axis_x_u8(TB_f34C8C_3, n_32);
         t = tab_curve_u8(c->t_26);
         tab_axis_x_u8(TB_f34C8C_4, abs_s16_to_u16(p->m_40A90));
         tab_axis_y_u8(TB_f34C8C_5, p->m_40967);
@@ -275,9 +275,9 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
     }
     if ((p->m_40972 <= p->m_40964 && scratch_bit9) || (p->m_40972 >= p->m_40965 && !scratch_bit9))
         b_FDAE_10 = 1;
-    tab_axis_x_u8(TB_f34C8C_6, v_4007F);
+    tab_axis_x_u8(TB_f34C8C_6, n_32);
     if (b_FDAE_8 || p->m_40A8C >= *c->m_6 || (p->m_40974 <= c_70B06 && b_FDAE_10) ||
-        tab_curve_u8(TB_f34C8C_7) <= v_4042F || tab_curve_u8(TB_f34C8C_8) >= v_4042F) {
+        tab_curve_u8(TB_f34C8C_7) <= toil || tab_curve_u8(TB_f34C8C_8) >= toil) {
         p->m_40944 = 0;
         p->m_40A8B = p->m_40972;
         p->m_40A8C = 0;
@@ -403,7 +403,7 @@ void camctl_position_ctrl(struct camctl_rec *p, const struct camctl_cal *c, uint
                         p->m_40956 = -p->m_40956;
                         t = -(uint8)t;
                     }
-                    tab_axis_x_u8(TB_f34C8C_11, v_4020E);
+                    tab_axis_x_u8(TB_f34C8C_11, tmag);
                     p->m_40A76 = c->m_C[i_FB6B] = p->m_40A85[i_FB6B] = add_u8_s16_sat(p->m_40A85[i_FB6B], (sint8)t);
                 }
             }

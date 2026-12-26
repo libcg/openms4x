@@ -279,7 +279,7 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     for (j = 0; j < fmem_active_cnt; j++)
         if (*c_6D080[fmem_active_ids[j]].p & 0x8000)
             i |= v_411E4[fmem_active_ids[j]].f;
-    if (!b_FD2A_5 && !(uint8)(4 & i) && !b_FD2A_4) {
+    if (!b_FD2A_5 && !(uint8)(4 & i) && !lv_mis_a_state) {
         v_411C2 = 0;
         v_411C4 = 0;
     }
@@ -289,17 +289,17 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
 extern bit b_FD9E_0, b_FD9E_1;
 
 /* fmon_mil_status_scan (037 f37_2F8F0; task table slot 24, 037 slot 22): over the reported faults fmem_active_ids[0 .. fmem_active_cnt): or together the st bytes of those whose
-   definition word *c_6D080[k].p has bit 15, and note in b_FD9E_1 / b_FD9E_0 whether an active one (fmon_fault_active) has
+   definition word *c_6D080[k].p has bit 15, and note in lv_err_carb / lv_err_diag whether an active one (fmon_fault_active) has
    b_FDA0_4 set or clear.  Then, with fault reporting on and not (b_FD1A_15 without b_FD1A_14): b_FD22_1 = opst_stop;
-   if opst_stop is clear, under b_FD1A_14 b_FD42_11 = b_FD2A_5 | MIL | b_FD2A_4 and b_FD1C_9 toggles on b_FD2A_5, else
-   follows MIL | (can_rx_amt_state & 8) | b_FD2A_4; without b_FD1A_14 b_FD42_11 = 0 and b_FD1C_9 = any active fault | (can_rx_amt_state & 8).
-   With reporting off (or the b_FD1A_15 case) b_FD1C_9 = 0. */
+   if opst_stop is clear, under b_FD1A_14 b_FD42_11 = b_FD2A_5 | MIL | lv_mis_a_state and lv_mil_on toggles on b_FD2A_5, else
+   follows MIL | (can_rx_amt_state & 8) | lv_mis_a_state; without b_FD1A_14 b_FD42_11 = 0 and lv_mil_on = any active fault | (can_rx_amt_state & 8).
+   With reporting off (or the b_FD1A_15 case) lv_mil_on = 0. */
 void fmon_mil_status_scan(void) /* 430069: 0x2FDB4 */
 {
     uint8 i;
     uint8 m;
-    b_FD9E_1 = 0;
-    b_FD9E_0 = 0;
+    lv_err_carb = 0;
+    lv_err_diag = 0;
     m = 0;
     for (i = 0; i < fmem_active_cnt; i++) {
         if (*c_6D080[fmem_active_ids[i]].p & 0x8000)
@@ -307,9 +307,9 @@ void fmon_mil_status_scan(void) /* 430069: 0x2FDB4 */
         i_FDA0 = FMON(fmem_active_ids[i]).flags;
         if (fmon_fault_active) {
             if (!b_FDA0_4)
-                b_FD9E_0 = 1;
+                lv_err_diag = 1;
             else
-                b_FD9E_1 = 1;
+                lv_err_carb = 1;
         }
     }
     if (flag_igk_on && (b_FD1A_14 || !b_FD1A_15)) {
@@ -318,31 +318,31 @@ void fmon_mil_status_scan(void) /* 430069: 0x2FDB4 */
             b_FD22_1 = 0;
 #endif
             if (b_FD1A_14) {
-                if (b_FD2A_5 || (uint8)(FMON_ST_MIL & m) || b_FD2A_4)
+                if (b_FD2A_5 || (uint8)(FMON_ST_MIL & m) || lv_mis_a_state)
                     b_FD42_11 = 1;
                 else
                     b_FD42_11 = 0;
                 if (b_FD2A_5)
-                    b_FD1C_9 ^= 1;
-                else if ((uint8)(FMON_ST_MIL & m) || (uint8)(can_rx_amt_state & 8) || b_FD2A_4)
-                    b_FD1C_9 = 1;
+                    lv_mil_on ^= 1;
+                else if ((uint8)(FMON_ST_MIL & m) || (uint8)(can_rx_amt_state & 8) || lv_mis_a_state)
+                    lv_mil_on = 1;
                 else
-                    b_FD1C_9 = 0;
+                    lv_mil_on = 0;
             } else {
                 b_FD42_11 = 0;
-                if (b_FD9E_1 || b_FD9E_0 || (uint8)(can_rx_amt_state & 8))
-                    b_FD1C_9 = 1;
+                if (lv_err_carb || lv_err_diag || (uint8)(can_rx_amt_state & 8))
+                    lv_mil_on = 1;
                 else
-                    b_FD1C_9 = 0;
+                    lv_mil_on = 0;
             }
         } else
 #if SW_GEN >= 430066
             b_FD22_1 = 1;
 #else
-            b_FD1C_9 = 1;
+            lv_mil_on = 1;
 #endif
     } else
-        b_FD1C_9 = 0;
+        lv_mil_on = 0;
 }
 
 void fmon_list_remove(uint8 *list, uint8 n, uint8 k) /* 430069: 0x2BB68 */
@@ -374,16 +374,16 @@ void fmon_update_active_flags(void) /* 430069: 0x24022; name inferred */
             b_FD26_11 = 1;
         else
             v_4016D++;
-    } else if (!b_FD0C_10 && !b_FD14_15 && !b_FD16_0 && !b_FD16_1 && !b_FD08_2 && !flt_vanos_any && !b_FD26_14 &&
-               !b_FD26_15 && !b_FD0E_2) {
+    } else if (!lv_mtc_diag_cur_off && !lv_n_lim_etc_lih && !lv_n_lim_etc_lih_rev && !lv_mtc_lih_cur_off && !lv_n_lim_req_mon && !flt_vanos_any && !lv_tps_lih_1_act &&
+               !lv_tps_lih_2_act && !lv_pvs_err) {
         b_FD26_11 = 0;
         v_4016D = 0;
     }
 }
 
 /* fmon_output_stage_diag (430069: 0x22842; 430037: 0x22DA8): per-pass fault checks of the bank records and the related
-   counters.  430037 differs in a few tests (no v_401F2 = x_E324 >> 4, no vb_adc_raw > c_70C38 gate, no
-   pad0[3] == 5 test on the bank records, an extra b_FDEA_12 test before v_4015C++), and clears
+   counters.  430037 differs in a few tests (no v_401F2 = maf_kgh >> 4, no vb_adc_raw > c_70C38 gate, no
+   pad0[3] == 5 test on the bank records, an extra b_FDEA_12 test before ctr_learn_sap_ok++), and clears
    b_FDEC_13/b_FDEA_13 before b_FDEC_10 instead of at the end. */
 inline bit nzw(uint16 x) { return x != 0; }   /* as in can.c, dmtl.c */
 /* fault numbers this function uses that faults.h does not name yet (430069, 430037) */
@@ -422,7 +422,9 @@ extern bit b_FDE4_11;
 extern bit b_FDE2_11;
 extern bit b_FDE0_11;
 
-extern uint8 v_4015B, v_4015C, v_40168, v_40169, v_4016A, v_4016B, v_4016C;
+extern uint8 ctr_learn_sap; /* 430069: 0x4015B */
+extern uint8 ctr_learn_sap_ok; /* 430069: 0x4015C */
+extern uint8 v_40168, v_40169, v_4016A, v_4016B, v_4016C;
 extern const uint8 c_70A4F, c_70A97, c_70A4E, c_70A96, c_70A78, c_70AC3, c_70A43, c_70A8A, c_70A45, c_70A8C;
 extern const uint8 c_70A59, c_70AA4, c_70A5C, c_70AA7, c_70A5D, c_70AA8, c_70A42, c_70A89, c_70A41, c_70A88, c_70A77, c_70AC2;
 extern const uint8 c_6D246[], c_6D272[], c_6D29E[], c_6D2CA[], c_6DADE[], c_6DAF4[], c_6D6D4[], c_6D624[];
@@ -472,7 +474,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 		i_FC1B--;
 	if (flag_igk_on) {
 #if SW_GEN >= 430055
-		v_401F2 = x_E324 >> 4;
+		v_401F2 = maf_kgh >> 4;
 #endif
 		if (i_FC0A == 0) {
 			if (b_FDE0_12) {
@@ -548,7 +550,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				MYCHECK(FLT_045, c_6D46C, c_70A3E, c_70A83, flt_cp_valve_stage)
 			} else
 				i_FC0C--;
-			if (v_4007F >= 10 && v_4046A == 0) {
+			if (n_32 >= 10 && v_4046A == 0) {
 				if ((cyl_fuel_cut_mask & 1) == 0) {
 					if (i_FBFE == 0) {
 						TYPE3(3)
@@ -801,7 +803,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				i_FC05 = 2;
 		}
 		if (i_FC14 == 0) {
-			if (b_FDCE_13) {
+			if (lv_vim) {
 				if (b_FDEA_13) {
 					fmon_fault_type = 1;
 					MYCHECK(FLT_120, c_6DADE, c_70A78, c_70AC3, b_FDC0_8)
@@ -829,7 +831,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 			i_FC11--;
 		if (b_FD1C_1) {
 			if (i_FC17 == 0) {
-				if (b_FDCE_6) {
+				if (lv_im_ef) {
 					if (b_FDEA_6) {
 						fmon_fault_type = 1;
 						MYCHECK(FLT_073, c_6D6D4, c_70A45, c_70A8C, b_FDBA_9)
@@ -920,16 +922,16 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 			} else
 				i_FC18--;
 		} else if (b_FD1C_8) {
-			if (v_4015B < 10) {
-				v_4015B++;
+			if (ctr_learn_sap < 10) {
+				ctr_learn_sap++;
 #if SW_GEN >= 430055
 				if (!b_FDEC_12)
 #else
 				if (!b_FDEA_12 && !b_FDEC_12)
 #endif
 				{
-					v_4015C++;
-					if (v_4015C >= 7) {
+					ctr_learn_sap_ok++;
+					if (ctr_learn_sap_ok >= 7) {
 						sa_diag_ee_ready = 1;
 						v_400F5 = 2;
 						b_FD1C_8 = 0;
@@ -957,7 +959,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				i_FC18 = 2;
 		}
 		if (cfg_o2_dn_present) {
-			if (b_FD24_8 || b_FD8C_8) {
+			if (lv_ecf_act || b_FD8C_8) {
 				if (i_FC10 == 0) {
 					if (b_FDEA_7 || b_FDEC_7)
 						fmon_fault_type = 1;
@@ -1059,7 +1061,7 @@ done152: ;
 	v_40167 = 0x13;
 }
 
-/* fmon_brake_sw_plaus_diag: counters v_4015F/v_40160/v_40161 on flag_brake_sw/flag_brake_test_sw (off below igk_adc_raw < c_70D89 or with opst_stop);
+/* fmon_brake_sw_plaus_diag: counters v_4015F/v_40160/t_bts_plaus on flag_brake_sw/flag_brake_test_sw (off below igk_adc_raw < c_70D89 or with opst_stop);
    fault 117 reported with error type 1 or 2 when a counter reaches its limit, and cleared once both have run down. */
 extern sint8 v_s8_40160;
 extern const uint8 c_70D89, c_70A3A, c_70A7F, c_70C74, c_6DA9C[];
@@ -1068,17 +1070,17 @@ extern uint8 add_u8_sat(uint8 a, uint16 b);
 void fmon_brake_sw_plaus_diag(void) /* 430069: 0x23CAC; name inferred */
 {
 	if (igk_adc_raw < c_70D89 || opst_stop) {
-		v_40161 = 0xFF;
+		t_bts_plaus = 0xFF;
 		return;
 	}
 	if (flag_brake_test_sw) {
 		if (flag_brake_sw) {
-			if (v_40161 < 0xFF) {
+			if (t_bts_plaus < 0xFF) {
 				if (v_s8_40160 < 0)
 					v_s8_40160++;
 				else
 					v_40160 = 0;
-				v_40161 = 0xFF;
+				t_bts_plaus = 0xFF;
 			}
 			if (v_4015F != 0)
 				v_4015F--;
@@ -1095,9 +1097,9 @@ void fmon_brake_sw_plaus_diag(void) /* 430069: 0x23CAC; name inferred */
 			}
 		}
 	} else if (flag_brake_sw) {
-		if (v_40161 < 0xFE) {
-			v_40161++;
-			if (v_40161 > c_70C74) {
+		if (t_bts_plaus < 0xFE) {
+			t_bts_plaus++;
+			if (t_bts_plaus > c_70C74) {
 				if (v_s8_40160 >= 0) {
 					v_s8_40160++;
 					if (v_s8_40160 >= c_70E21) {
@@ -1107,11 +1109,11 @@ void fmon_brake_sw_plaus_diag(void) /* 430069: 0x23CAC; name inferred */
 						b_FD26_8 = 1;
 					}
 				}
-				v_40161 = 0xFE;
+				t_bts_plaus = 0xFE;
 			}
 		}
 	} else
-		v_40161 = 0;
+		t_bts_plaus = 0;
 }
 
 /* fmon_crank_cam_sync_diag: the per-pass step after the first (fmon_crank_cam_step): the v_41FEE / v_41FEA / v_41FEC / v_41FF0 / v_41FF2 counters,
@@ -1228,15 +1230,15 @@ void fmon_misfire_cyl_diag(void) /* 430069: 0x2BC4A; name inferred */
 		v_401CB = c_70B3F * 6;
 	else if (v_401CB != 0)
 		v_401CB--;
-	if (v_4007F > c_70BF5) {
+	if (n_32 > c_70BF5) {
 		b_FD32_10 = 1;
-	} else if (b_FD32_10 && v_4007F < c_70BF5) {
+	} else if (b_FD32_10 && n_32 < c_70BF5) {
 		b_FD32_10 = 0;
 		for (i = 1; i < 6; i++)
 			misfire_cyl_metric[i] = f_515C2(mul_u16_q15_sat(x_E2B8[i], misfire_cyl_metric[0]), c_70118, c_70116);
 	}
 	if ((uint16)cyl_idx_cur == 4)
-		v_401CE = tab_dmap_bb_u8((uint16)c_6C7B8, v_4007F, x_E33B);
+		v_401CE = tab_dmap_bb_u8((uint16)c_6C7B8, n_32, x_E33B);
 	i = cyl_idx_cur - 2;
 	if (i > cyl_idx_cur)
 		i += 6;
@@ -1279,11 +1281,11 @@ div:
 	x_E2B8[i] = div_frac_u16_sat(misfire_cyl_metric[i] >> 1, misfire_cyl_metric[0]);
 }
 
-/* fmon_load_cond_fsm_diag: state machine fmon_load_fsm_state over two conditions, A = v_4007F above c_70C0F and B = x_E33B above c_70BD1.
+/* fmon_load_cond_fsm_diag: state machine fmon_load_fsm_state over two conditions, A = n_32 above c_70C0F and B = x_E33B above c_70BD1.
    State 0 (neither) goes to 1 (A), 2 (B) or 3 (both). 1 and 2 go to 3 when the other one comes, and back to 0
-   when theirs goes. In 3 the timer v_4076A runs; when it reaches c_70872 the pass count v_40163 goes up, and the
+   when theirs goes. In 3 the timer ctr_t_diag_cs runs; when it reaches c_70872 the pass count ctr_abc_cs goes up, and the
    machine waits in 4 (timer restarted). At c_70A85 passes it reports fault 146 (error type 1) and latches 7. 3
-   and 4 go to 5 (only B) or 6 (only A); 5 and 6 return to 0 when the remaining condition goes. b_FD28_1 latches
+   and 4 go to 5 (only B) or 6 (only A); 5 and 6 return to 0 when the remaining condition goes. lv_cs_diag latches
    7 at once and reports. */
 extern const uint8 c_6DD1A[], c_70C0F, c_70BD1, c_70A85;
 extern const uint16 c_70872;
@@ -1291,11 +1293,11 @@ void fmon_load_cond_fsm_diag(void) /* 430069: 0x240B6; name inferred */
 {
 	if (fmon_load_fsm_state == 7)
 		return;
-	if (b_FD28_1)
+	if (lv_cs_diag)
 		goto latch;
 	switch (fmon_load_fsm_state) {
 	case 0:
-		if (v_4007F > c_70C0F) {
+		if (n_32 > c_70C0F) {
 			if (x_E33B > c_70BD1)
 				goto to3;
 			fmon_load_fsm_state = 1;
@@ -1306,7 +1308,7 @@ void fmon_load_cond_fsm_diag(void) /* 430069: 0x240B6; name inferred */
 		}
 		break;
 	case 1:
-		if (v_4007F <= c_70C0F)
+		if (n_32 <= c_70C0F)
 			fmon_load_fsm_state = 0;
 		else if (x_E33B > c_70BD1)
 			fmon_load_fsm_state = 3;
@@ -1314,38 +1316,38 @@ void fmon_load_cond_fsm_diag(void) /* 430069: 0x240B6; name inferred */
 	case 2:
 		if (x_E33B <= c_70BD1)
 			fmon_load_fsm_state = 0;
-		else if (v_4007F > c_70C0F)
+		else if (n_32 > c_70C0F)
 			fmon_load_fsm_state = 3;
 		break;
 	case 3:
-		if (v_4007F <= c_70C0F) {
+		if (n_32 <= c_70C0F) {
 			if (x_E33B <= c_70BD1) {
 				fmon_load_fsm_state = 0;
-				v_4076A = 0;
+				ctr_t_diag_cs = 0;
 			} else {
 				fmon_load_fsm_state = 5;
-				v_4076A = 0;
+				ctr_t_diag_cs = 0;
 			}
 		} else if (x_E33B <= c_70BD1) {
 			fmon_load_fsm_state = 6;
-			v_4076A = 0;
+			ctr_t_diag_cs = 0;
 		} else {
-			v_4076A++;
-			if (v_4076A >= c_70872) {
-				v_40163++;
-				if (v_40163 >= c_70A85) {
+			ctr_t_diag_cs++;
+			if (ctr_t_diag_cs >= c_70872) {
+				ctr_abc_cs++;
+				if (ctr_abc_cs >= c_70A85) {
 					fmon_fault_type = 1;
-					FLT_REPORT(FLT_146, c_6DD1A, b_FDC4_2)
+					FLT_REPORT(FLT_146, c_6DD1A, lv_err_cs)
 					fmon_load_fsm_state = 7;
 				} else {
 					fmon_load_fsm_state = 4;
-					v_4076A = 0;
+					ctr_t_diag_cs = 0;
 				}
 			}
 		}
 		break;
 	case 4:
-		if (v_4007F <= c_70C0F) {
+		if (n_32 <= c_70C0F) {
 			if (x_E33B <= c_70BD1)
 				fmon_load_fsm_state = 0;
 			else
@@ -1358,7 +1360,7 @@ void fmon_load_cond_fsm_diag(void) /* 430069: 0x240B6; name inferred */
 			fmon_load_fsm_state = 0;
 		break;
 	case 6:
-		if (v_4007F <= c_70C0F)
+		if (n_32 <= c_70C0F)
 			fmon_load_fsm_state = 0;
 		break;
 	}
@@ -1368,7 +1370,7 @@ to2:
 	return;
 latch:
 	fmon_load_fsm_state = 7;
-	FLT_REPORT(FLT_146, c_6DD1A, b_FDC4_2)
+	FLT_REPORT(FLT_146, c_6DD1A, lv_err_cs)
 	return;
 to3:
 	fmon_load_fsm_state = 3;
@@ -1424,13 +1426,13 @@ void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
 
 #if SW_GEN >= 430066   /* 430069 only: the task at 0x58740 calls it after fmon_flt012_cycle_diag; its 430037 twin (0x2DA3C) calls neither */
 /* fmon_cat_warm_diag: fault 13. Skipped while opst_stop or opst_start. Blocking conditions latch b_FD54_7; once b_FD54_6 (done)
-   or b_FD54_7 is set it does nothing more. Inside the window v_40450 in (c_70D1C, c_70D1B) and v_401A4 in
-   (c_70D4D, c_70D4C) it tracks the max v_404A0 and min v_404A1 of v_40439. A spread v_4049F of at least c_70CE2
+   or b_FD54_7 is set it does nothing more. Inside the window tco_st in (c_70D1C, c_70D1B) and v_401A4 in
+   (c_70D4D, c_70D4C) it tracks the max v_404A0 and min v_404A1 of tco_ex. A spread v_4049F of at least c_70CE2
    ends the test (b_FD54_4, no fault). Otherwise b_FD54_8 follows a delay v_41AF2, and while it is set the
    32-bit count v_41AEE runs down; at 0 fault 13 is reported with error type 8. Outside the window: fault 13 with
-   error type 1 when v_40450 < c_70D1A, v_401A4 < c_70D4D and v_4043A - v_40450 (signed) is above c_70D1D, and
+   error type 1 when tco_st < c_70D1A, v_401A4 < c_70D4D and tco_ex_st - tco_st (signed) is above c_70D1D, and
    b_FD54_5. Either end sets b_FD54_6. */
-extern uint8 v_40439;
+extern uint8 tco_ex; /* 430069: 0x40439 */
 extern const uint8 c_6D1AC[], c_70D1C, c_70D1B, c_70D4D, c_70D4C, c_70CE2, c_70D25, c_70B4C, c_70DEE, c_70D1A, c_70D1D;
 extern const uint16 c_707BE, c_706C6;
 void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
@@ -1445,17 +1447,17 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
 		return;
 	if (b_FD54_7)
 		return;
-	if (v_40450 > c_70D1C && v_40450 < c_70D1B && v_401A4 > c_70D4D && v_401A4 < c_70D4C) {
-		if (v_40439 > v_404A0)
-			v_404A0 = v_40439;
-		else if (v_40439 < v_404A1)
-			v_404A1 = v_40439;
+	if (tco_st > c_70D1C && tco_st < c_70D1B && v_401A4 > c_70D4D && v_401A4 < c_70D4C) {
+		if (tco_ex > v_404A0)
+			v_404A0 = tco_ex;
+		else if (tco_ex < v_404A1)
+			v_404A1 = tco_ex;
 		v_4049F = sub_u8_sat(v_404A0, v_404A1);
 		if (v_4049F >= c_70CE2) {
 			b_FD54_4 = 1;
 		} else {
-			if ((v_40433 > c_70D25 || eng_therm_lim_stage > c_70B4C) && !b_FD54_8) {
-				if (opst_part_load && x_E0E4 > c_707BE && v_4047F >= c_70DEE) {
+			if ((tco > c_70D25 || eng_therm_lim_stage > c_70B4C) && !b_FD54_8) {
+				if (opst_part_load && n_engine > c_707BE && v_4047F >= c_70DEE) {
 					if (v_41AF2 != 0)
 						v_41AF2--;
 					if (v_41AF2 > 0)
@@ -1463,8 +1465,8 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
 					b_FD54_8 = 1;
 				} else {
 					v_41AF2 = add_u16_sat(v_41AF2, c_706C6);
-					if (tab_dmap_bb_u16(DTAB_61D0, v_40450, v_401A4) <= v_41AF2)
-						v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, v_40450, v_401A4);
+					if (tab_dmap_bb_u16(DTAB_61D0, tco_st, v_401A4) <= v_41AF2)
+						v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, tco_st, v_401A4);
 				}
 				goto run8;
 			clr8:
@@ -1483,7 +1485,7 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
 			}
 		}
 	} else {
-		if (v_40450 < c_70D1A && v_401A4 < c_70D4D && (uint8)(sub_s8_sat(v_4043A, v_40450) + 0x80) > c_70D1D)
+		if (tco_st < c_70D1A && v_401A4 < c_70D4D && (uint8)(sub_s8_sat(tco_ex_st, tco_st) + 0x80) > c_70D1D)
 			fmon_fault_type = 1;
 		FLT_REPORT(FLT_013, c_6D1AC, b_FDB2_13)
 		b_FD54_5 = 1;
@@ -1526,7 +1528,7 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 			if ((p->m_40D25 & 0x60) == 0 && (p->m_40C6E & 0x40) != 0 && x_E14B > c_70D2E && FBD5_OK) {
 				scratch_bit0 = 1;
 				if (scratch_bit4) {
-					if (v_40FEC >= c_70750 && v_40FEA >= c_70752 && FBD5_OK) {
+					if (maf_int_down_puc_post >= c_70750 && maf_int_down_puc >= c_70752 && FBD5_OK) {
 						if (sub_u8_sat(p->m_40D27, p->m_40D4F) < c_70DA8)
 							fmon_fault_type = 8;
 						if (!b_FD42_12) {
@@ -1536,7 +1538,7 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 						}
 						scratch_bit4 = 0;
 					}
-				} else if (b_FDAE_3 && v_40FEA >= c_70752 && FBD5_OK &&
+				} else if (b_FDAE_3 && maf_int_down_puc >= c_70752 && FBD5_OK &&
 					   ((!b_FD42_12 && !flt_o2_dn_bank1) || (b_FD42_12 && !flt_o2_dn_bank2))) {
 					if (p->m_40D27 > c_70DA2)
 						fmon_fault_type = 8;
@@ -1550,7 +1552,7 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 				if (!b_FDAE_7) {
 					if (!((b_FD42_12 || flt_o2_dn_bank1 || b_FDC2_1 || b_FDC0_15) &&
 					      (!b_FD42_12 || flt_o2_dn_bank2 || b_FDC2_2 || b_FDC2_0))) {
-						if (opst_puc && !scratch_bit5 && x_E324 > c_70762 && x_E324 < c_7075E &&
+						if (opst_puc && !scratch_bit5 && maf_kgh > c_70762 && maf_kgh < c_7075E &&
 						    p->m_40D4E > c_70DA1 && sub_u8_sat(p->m_40D28, p->m_40D50) <= c_70DB0) {
 							scratch_bit1 = 1;
 							if (p->m_40D28 < mul_u16_shr8(p->m_40D4E, c_70B8E)) {
@@ -1558,8 +1560,8 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 									p->m_40D52++;
 									if (p->m_40D52 < 1)
 										p->m_40D52 = (uint8)ONES_FF1E;
-									if (x_E324 < v_40FEE)
-										v_40FEE = x_E324;
+									if (maf_kgh < v_40FEE)
+										v_40FEE = maf_kgh;
 								} else {
 									p->m_40D4D++;
 									if (p->m_40D4D < 1)
@@ -1619,22 +1621,24 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 }
 
 /* fmon_ign_coil_bank_diag (037 f37_399CA, twin by its caller call_stubs sched_chain_ign_lam_diag, compiled for both; bodies differ only in bit and
-   data addresses): the mean of the six high bytes of x_u16_arr_E2F8 scaled by curve TB_f369DA_1 corrects x_E306
+   data addresses): the mean of the six high bytes of x_u16_arr_E2F8 scaled by curve TB_f369DA_1 corrects nl_fac_mmv
    (add_u16_s16_sat, limited to c_70C2B..c_70C2A in the high byte; 0x8000 while opst_stop/8 or b_FDB8_12/13);
-   v_40C1C from curve TB_f369DA_2 times the high byte (saturating); the mean v_4021F of v_403A2[0..5] drives the
-   hysteresis counters v_403D0 / v_403D1 (b_FD3A_11 low, b_FD3A_12 high), the count x_E314 (knk_ad_ee_loaded) and the
-   fault reports 60 / 61 on bank masks 0x15 / 0x2A of v_403D8. */
+   knk_pwm from curve TB_f369DA_2 times the high byte (saturating); the mean iga_mv_knk of v_403A2[0..5] drives the
+   hysteresis counters v_403D0 / v_403D1 (b_FD3A_11 low, b_FD3A_12 high), the count cycnr_fac_ron_low (knk_ad_ee_loaded) and the
+   fault reports 60 / 61 on bank masks 0x15 / 0x2A of diag_stat_knk. */
 struct f369da_hl { uint8 lo, hi; };
 extern struct f369da_hl x_E2F8_hl[6];   /* 430069: 0xE2F8, x_u16_arr_E2F8 as low/high bytes */
-extern uint8 x_E307, v_403A2[6], v_403D8;
-extern uint16 x_E304, i_FE36;
+extern uint8 diag_stat_knk; /* 430069: 0x403D8 */
+extern uint8 x_E307, v_403A2[6];
+extern uint16 fac_ron_ad; /* 430069: 0xE304 */
+extern uint16 i_FE36;
 extern const uint8 c_70C29, c_70C2A, c_70C2B, c_70BA1, c_70BA0, c_70BA2, c_7011E, c_7011C, c_70C15, c_70A4D, c_70A94;
 extern const uint16 c_7068E, c_70120;
 extern bit b_FDB8_12, b_FDB8_13, b_FD3A_11, b_FD3A_12, b_FD9E_11, b_FD9E_2;
 void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 {
 	uint16 t, s;
-	tab_axis_x_u8(TB_f369DA_0, v_4007F);
+	tab_axis_x_u8(TB_f369DA_0, n_32);
 	if (!opst_stop && !opst_start && !b_FDB8_12 && !b_FDB8_13) {
 		s = 0;
 		for (t = 0; t < 6; t++)
@@ -1643,31 +1647,31 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 		t = (s << 7) / tab_curve_u8(TB_f369DA_1);
 		if (t > 0x00FF)
 			t = 0x00FF;
-		s = x_E306;
+		s = nl_fac_mmv;
 		t = (sint16)((sint16)(0x0080 - t) * c_70C29) >> 3;
-		x_E306 = add_u16_s16_sat(x_E306, t);
+		nl_fac_mmv = add_u16_s16_sat(nl_fac_mmv, t);
 		if (x_E307 > c_70C2A)
-			x_E306 = c_70C2A << 8;
+			nl_fac_mmv = c_70C2A << 8;
 		else if (x_E307 < c_70C2B)
-			x_E306 = c_70C2B << 8;
+			nl_fac_mmv = c_70C2B << 8;
 	} else
-		s = x_E306 = 0x8000;
+		s = nl_fac_mmv = 0x8000;
 	t = (uint16)tab_curve_u8(TB_f369DA_2) * x_E307;
 	if (t >= 0x7FFF) {
-		v_40C1C = 0xFFFF;
-		x_E306 = s;
+		knk_pwm = 0xFFFF;
+		nl_fac_mmv = s;
 	} else
-		v_40C1C = t << 1;
-	i_FE36 = ((uint32)v_40C1C * 0x12C0) >> 16;
+		knk_pwm = t << 1;
+	i_FE36 = ((uint32)knk_pwm * 0x12C0) >> 16;
 	s = 0;
 	for (t = 0; t < 6; t++)
 		s += v_403A2[t];
-	v_4021F = s = (uint16)(uint8)(s / 6);
+	iga_mv_knk = s = (uint16)(uint8)(s / 6);
 	if (s > 0x0080)
 		s = 0x0080;
 	knk_ron_adapt_idx = s;
-	if (b_FD9E_11 && !b_FD3A_13) {
-		if (v_4021F > c_70BA1) {
+	if (knk_ad_ron && !b_FD3A_13) {
+		if (iga_mv_knk > c_70BA1) {
 			v_403D1 = c_7011E;
 			if (!v_403D0) {
 				b_FD3A_11 = 0;
@@ -1677,7 +1681,7 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 				b_FD3A_11 = 0;
 				b_FD3A_12 = 0;
 			}
-		} else if (v_4021F < c_70BA0) {
+		} else if (iga_mv_knk < c_70BA0) {
 			v_403D0 = c_7011C;
 			if (!v_403D1) {
 				b_FD3A_11 = 1;
@@ -1699,22 +1703,22 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 		b_FD3A_11 = 0;
 		b_FD3A_12 = 0;
 	}
-	if (x_E304 > c_7068E && v_4021F < c_70BA2) {
-		x_E314++;
-		if (x_E314 < 1)
-			x_E314 = 0xFFFF;
-		if (x_E314 >= c_70120)
+	if (fac_ron_ad > c_7068E && iga_mv_knk < c_70BA2) {
+		cycnr_fac_ron_low++;
+		if (cycnr_fac_ron_low < 1)
+			cycnr_fac_ron_low = 0xFFFF;
+		if (cycnr_fac_ron_low >= c_70120)
 			knk_ad_ee_loaded = 1;
 	} else
-		x_E314 = 0;
-	if (v_4007F > c_70C15 && b_FD9E_2 && !b_FD7C_1 && !b_FD7C_2) {
-		if ((v_403D8 & 0x15) == 0x15) {
+		cycnr_fac_ron_low = 0;
+	if (n_32 > c_70C15 && lv_knk_act && !b_FD7C_1 && !b_FD7C_2) {
+		if ((diag_stat_knk & 0x15) == 0x15) {
 			fmon_fault_type = 2;
 			FLT_REPORT4(FLT_060, (const uint8 *)(c_6D08E + FLT_060), c_70A4D, c_70A94, b_FDB8_12)
 		} else {
 			FLT_REPORT4(FLT_060, (const uint8 *)(c_6D08E + FLT_060), c_70A4D, c_70A94, b_FDB8_12)
 		}
-		if ((v_403D8 & 0x2A) == 0x2A) {
+		if ((diag_stat_knk & 0x2A) == 0x2A) {
 			fmon_fault_type = 2;
 			FLT_REPORT4(FLT_061, (const uint8 *)(c_6D08E + FLT_061), c_70A4D, c_70A94, b_FDB8_13)
 		} else {
@@ -1724,7 +1728,7 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 }
 
 
-extern sint8 v_40101;
+extern sint8 tam; /* 430069: 0x40101 */
 extern void f_2B954(uint8 *p), vanos_intake_target_step(void), vanos_exhaust_target_step(void);
 extern uint8 f_51A16(uint16 a, uint16 b);
 
@@ -1813,9 +1817,9 @@ void fmon_cam_sensor_step(void) /* 430069: 0x22522; name inferred */
 }
 
 /* fmon_maf_corr_plaus_diag (037 f37_3DFB8): plausibility of the air-mass correction x_E33B, fault FLT_116.  With fault reporting on
-   and the window v_4007F in (c_70C13, c_70BFC), x_E33B in (c_70BD2, c_70BCE) and none of the blocking states, the
-   ratio v_40FE8 = div_frac_u16_sat(x_E33B, x_E334) outside (c_7068A, c_70688) counts in v_4040A; every pass counts
-   in v_40409.  After c_70C63 passes the fault is reported (error type 1 when v_4040A reached c_70C62; in 430037 only
+   and the window n_32 in (c_70C13, c_70BFC), x_E33B in (c_70BD2, c_70BCE) and none of the blocking states, the
+   ratio v_40FE8 = div_frac_u16_sat(x_E33B, maf_sub_diag) outside (c_7068A, c_70688) counts in sum_hfm_diag; every pass counts
+   in sum_hfm.  After c_70C63 passes the fault is reported (error type 1 when sum_hfm_diag reached c_70C62; in 430037 only
    with flt_o2_up_b1_stuck or flt_o2_up_b2_stuck) and both counters restart.  Reporting off clears both counters. */
 #if SW_GEN < 430055
 extern bit b37_FD48_5;
@@ -1841,7 +1845,7 @@ extern const uint16 c_7068A, c_70688;
 void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 {
 	if (flag_igk_on) {
-		if (v_4007F < c_70BFC && v_4007F > c_70C13 && x_E33B < c_70BCE && x_E33B > c_70BD2 &&
+		if (n_32 < c_70BFC && n_32 > c_70C13 && x_E33B < c_70BCE && x_E33B > c_70BD2 &&
 #if SW_GEN < 430055
 		    !b_FD94_7 && ((v37_40BEC | v37_40D4A) & 1) == 1 && !b37_FD48_5 && !b_FDB2_0 &&
 #elif SW_VARIANT_70
@@ -1860,12 +1864,12 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 		    && !flt_maf_sensor && b_FDB6_0 && b_FDB6_10
 #endif
 		    ) {
-			v_40FE8 = div_frac_u16_sat(x_E33B, x_E334);
+			v_40FE8 = div_frac_u16_sat(x_E33B, maf_sub_diag);
 			if (v_40FE8 <= c_7068A || v_40FE8 >= c_70688)
-				v_4040A++;
-			v_40409++;
-			if (v_40409 >= c_70C63) {
-				if (v_4040A >= c_70C62) {
+				sum_hfm_diag++;
+			sum_hfm++;
+			if (sum_hfm >= c_70C63) {
+				if (sum_hfm_diag >= c_70C62) {
 #if SW_GEN < 430069
 					if (flt_o2_up_b1_stuck || flt_o2_up_b2_stuck) {
 #endif
@@ -1877,13 +1881,13 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 				} else {
 					FLT_REPORT(FLT_116, (const uint8 *)(c_6D08E + FLT_116), b_FDC0_4)
 				}
-				v_4040A = 0;
-				v_40409 = 0;
+				sum_hfm_diag = 0;
+				sum_hfm = 0;
 			}
 		}
 	} else {
-		v_4040A = 0;
-		v_40409 = 0;
+		sum_hfm_diag = 0;
+		sum_hfm = 0;
 	}
 }
 
@@ -1895,7 +1899,7 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
    (3) body - absdiff_s16_nosat (0x51BBA) has no byte copy in 037 and its only callers are 0x3F7C2/0x3F7D8 here. */
 /* fmon_tam_tco_plaus_diag: the run step of the thr_flt992a_9936_reload monitor (bits of i_FD6A). Debounces fault 156 (FLT_REPORT4, error type 4
    while can_rx_slot1_valid and not b_FDBA_14); then, while none of b_FD6A_11/10 and opst_stop/8 is set, collects the
-   conditions b_FD6A_9 (v_4043E run out), b_FD6A_10 (any blocking flag), b_FD6A_11 (v_40101/v_404C1 too far from
+   conditions b_FD6A_9 (v_4043E run out), b_FD6A_10 (any blocking flag), b_FD6A_11 (tam/v_404C1 too far from
    v_404C0), b_FD6A_7 (v_404BF passes of a large absdiff_s16), b_FD6A_8 (v_41B6E passes above a speed); with 9, 8
    and 7 all set it reports fault 157 with error type 8. b_FD6A_6 follows b_FDC4_12 | b_FDC4_13. */
 extern void fmon_report_tstinit(uint8 *a, const uint8 *b, uint8 c, uint8 d);
@@ -1928,12 +1932,12 @@ run:
 		if (c_70E03 != 0 || can_rx_slot1_valid || flt_tco_model_ok || b_FDB2_11 || flt_vs_sensor || b_FDC0_9 || b_FDC4_3 || b_FDB2_12 ||
 		    b_FD4A_12 || b_FDB2_13)
 			b_FD6A_10 = 1;
-		v_404BD = absdiff_s16_nosat(v_40101, v_404C0);
+		v_404BD = absdiff_s16_nosat(tam, v_404C0);
 		if (v_404BD > c_70CD0 || (uint8)(absdiff_s16_nosat(v_404C1, v_404C0) > c_70CD1 ? 1 : 0))
 			b_FD6A_11 = 1;
-		if (c_70848 > t_ast && !b_FD6A_7 && v_406FA > c_708B6 && opst_idle && tco > c_70D09 &&
-		    v_40101 > c_70E38 && v_40101 < c_70E34) {
-			v_404BE = absdiff_s16((uint8)(f_51184(tco, tco_raw) >> 1), (uint16)sens_signed_u8_scale_4_3(v_40101));
+		if (c_70848 > t_ast && !b_FD6A_7 && t_es > c_708B6 && opst_idle && tco > c_70D09 &&
+		    tam > c_70E38 && tam < c_70E34) {
+			v_404BE = absdiff_s16((uint8)(f_51184(tco, tco_raw) >> 1), (uint16)sens_signed_u8_scale_4_3(tam));
 			if (v_404BE > c_70CCF) {
 				if (v_404BF < 0xFF)
 					v_404BF++;
@@ -1967,14 +1971,14 @@ void fmon_seed_cnt_414ff(void) /* 430069: 0x34C74; name inferred */ { v_414FF = 
 void fmon_seed_cnt_41523(void) /* 430069: 0x34C80; name inferred */ { v_41523 = c_70A93 >> 1; }
 
 #if SW_GEN >= 430056   /* no 430037 code with the same instruction sequence */
-/* fmon_crank_req_latch: on the b_FD7A_6 request, set b_FD28_3 and b_FD28_4 (and b_FD28_5 when b_FD28_2 is set); the request is always cleared */
+/* fmon_crank_req_latch: on the b_FD7A_6 request, set b_FD28_3 and b_FD28_4 (and b_FD28_5 when lv_ebr_det_act is set); the request is always cleared */
 extern bit b_FD28_4;
 void fmon_crank_req_latch(void) /* 430069: 0x2460E; name inferred */
 {
     if (b_FD7A_6) {
         b_FD28_3 = 1;
         b_FD28_4 = 1;
-        if (b_FD28_2)
+        if (lv_ebr_det_act)
             b_FD28_5 = 1;
     }
     b_FD7A_6 = 0;

@@ -21,7 +21,44 @@
 #define ti_ad_fac_1_u8                           v_u8_40C82   /* ti_ad_fac_1 (ti_ad_fac_1) */
 #define ti_ad_fac_2_u8                           v_u8_40DF0   /* ti_ad_fac_2 (ti_ad_fac_2) */
 #define ti_bank_1_u8                             v_u8_40DAA   /* ti_bank_1 (ti_bank_1) */
-#define ti_lam_1_u8                              v_u8_40C72   /* ti_lam_1 (ti_lam_1) */
-#define ti_lam_2_u8                              v_u8_40DE0   /* ti_lam_2 (ti_lam_2) */
+#define lam_1_u8                              v_u8_40C72   /* lam_1 (lam_1) */
+#define lam_2_u8                              v_u8_40DE0   /* lam_2 (lam_2) */
 #define tps_av_u8                                x_u8_E15E   /* tps_av (tps_av) */
+/* Alternate typed views retain their own address symbol. */
+#define state_engine_2_u16                       i_u16_FD9C
+#define isapwm_ad_mmv_is_s16                     v_s16_40882
+#define isapwm_ad_cor_is_s16                     v_s16_40884
+#define isapwm_is_s16                            v_s16_40888
+#define isapwm_dri_ad_mmv_is_s16                 v_s16_4088C
+#define isapwm_accin_ad_mmv_is_s16               v_s16_40894
+#define isapwm_load_lgrd_s16                     v_s16_408BC
+#define isapwm_load_accin_tra_s16                v_s16_408BE
+#define tqi_min_isa_diag_s16                     v_s16_408C2
+#define tqi_max_isa_diag_s16                     v_s16_408C4
+#define t_dly_ad_1_s16                           v_s16_40CBE
+#define t_dly_ad_mmv_1_s16                       v_s16_40CC0
+#define t_dly_ad_2_s16                           v_s16_40E2C
+#define t_dly_ad_mmv_2_s16                       v_s16_40E2E
+#define iga_aj_cor_s8                            v_s8_400DC
+#define tam_s8                                   v_s8_40101
+#define cam_dif_in_s8                            v_s8_40A91
+#define ti_cyl_lam_1_1_u16                       v_u16_4074E
+#define tqi_sp_mon2_u8                           v_u8_404FE
+#define ctr_cat_eff_diag_1_u8                    v_u8_410DA
+#define iga_add_pste_vol                         v_vol_40849
+#define t_sa_dur_x                               x_41156
+#define mis_det_l                                x_l_E1E0
+#define mtcpwm_ctl_s32                           x_s32_E0D0
+#define state_sa_diag_u16                        x_u16_E110
+#define tps_av_1_u16                             x_u16_E156
+#define tps_av_2_u16                             x_u16_E158
+#define mis_det_u32                              x_u32_E1E0
+#define mis_a_win_n_32_bol_u8                    x_u8_E1E4
+#define mis_b_win_n_32_bol_u8                    x_u8_E1E8
+#define iga_ch_3_u8                              x_u8_E383
+#define iga_ch_ofs_vol                           x_vol_E2A9
+#define iga_ch_3_vol                             x_vol_E383
+#define pvs_av_1_vol_u16                         x_vol_u16_E100
+#define pvs_av_2_vol_u16                         x_vol_u16_E102
+#define maf_vol_u16                              x_vol_u16_E33A
 #endif

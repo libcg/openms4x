@@ -43,7 +43,7 @@ void obd_pid01_monitor_status(void) /* 430069: 0x14C58 */
     for (i = 0; i < OBD_EXTRA_MAX; i++)
         if (v_40502[i] != 0)
             n++;
-    if ((uint8)(m & FMON_ST_MIL) || b_FD2A_5 || b_FD1C_9)
+    if ((uint8)(m & FMON_ST_MIL) || b_FD2A_5 || lv_mil_on)
         obd_tx_d0 = MON_A_MIL | n;
     else
         obd_tx_d0 = n;

@@ -14,7 +14,7 @@ extern const uint8  c_70ACB;   /* 430069: 0x70ACB */
  * x_E3A8 = the n_32 curve and flag_ac_delay_armed marks it done; otherwise ac_delay_curve_armed is cleared */
 void cb_ac_delay_curve_arm(void) /* 430069: 0x1D296 */
 {
-    if (flag_ac_req && b_FD9C_7 && !ds2_session_active
+    if (flag_ac_req && lv_accin && !ds2_session_active
 #if SW_GEN >= 430055
         && !b_FDC0_7
 #endif

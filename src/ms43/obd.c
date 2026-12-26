@@ -286,10 +286,10 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
             tab_axis_x_u16(ldp_v_tco__tco, v_tco);
             obd_pid_reply_temp(tab_curve_u8(ip_tco_raw__v_tco));
             break;
-        case PID_STFT_B1: obd_pid_reply_fuel_trim(ti_lam_1); break;
+        case PID_STFT_B1: obd_pid_reply_fuel_trim(lam_1); break;
         case PID_LTFT_B1: obd_pid_reply_fuel_trim(ti_ad_fac_1); break;
         case PID_STFT_B2:
-            if (eol_test_mode == 2) obd_pid_reply_fuel_trim(ti_lam_2); else obd_tx_more = OBD_NO_REPLY;
+            if (eol_test_mode == 2) obd_pid_reply_fuel_trim(lam_2); else obd_tx_more = OBD_NO_REPLY;
             break;
         case PID_LTFT_B2:
             if (eol_test_mode == 2) obd_pid_reply_fuel_trim(ti_ad_fac_2); else obd_tx_more = OBD_NO_REPLY;
@@ -305,11 +305,11 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
         case PID_THROTTLE: obd_pid_reply_tps(OBD_PID_TPS_VALUE); break;   /* 430037 replies with tps_av */
         case PID_SEC_AIR: REPLY12(); break;
         case PID_O2_PRESENT: obd_pid_reply_o2_present(); break;
-        case PID_O2_B1S1: obd_pid_o2_sensor(BANK_B(0).m_40D16, ti_lam_1); break;
+        case PID_O2_B1S1: obd_pid_o2_sensor(BANK_B(0).m_40D16, lam_1); break;
         case PID_O2_B1S2: obd_pid_o2_sensor(BANK_B(0).m_40D27, O2_NO_TRIM); break;
         case PID_OBD_STANDARD: init_obd_xe605_default(); break;
         case PID_O2_B2S1:
-            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).m_40D16, ti_lam_2); else obd_tx_more = OBD_NO_REPLY;
+            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).m_40D16, lam_2); else obd_tx_more = OBD_NO_REPLY;
             break;
         case PID_O2_B2S2:
             if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).m_40D27, O2_NO_TRIM); else obd_tx_more = OBD_NO_REPLY;
@@ -1198,7 +1198,10 @@ void task_queue_hi_push_iso(void) /* 430069: 0x11864; name inferred */
 extern volatile uint8 i_FBF6;
 extern void asc0_uart_hw_init(void), f_1FA82(void);
 
-extern uint16 v_40DC8, v_40F36, v_40DCA, v_40F38;
+extern uint16 r_ls_up_1; /* 430069: 0x40DC8 */
+extern uint16 r_ls_up_2; /* 430069: 0x40F36 */
+extern uint16 r_ls_down_1; /* 430069: 0x40DCA */
+extern uint16 r_ls_down_2; /* 430069: 0x40F38 */
 
 /* iso9141_state_reset - clear a group of status flags and their scratch counters, then
  * run the two re-initialisation routines. Both programs build from this file;

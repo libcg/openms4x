@@ -48,7 +48,7 @@ void lam_adapt_limits_update(uint16 *p) /* 430069: 0x5CA2E */
     if (!flt_maf_sensor
         && ((lam_bank_sel && !flt_o2_up_b2_stuck && !flt_o2_up_bank2 && !flt_o2_up_b2_diag) || (!lam_bank_sel && !flt_o2_up_b1_stuck && !flt_o2_up_bank1 && !flt_o2_up_b1_diag))
         && !flt_cp_valve_stage && !flt_misfire_cyl1 && !flt_misfire_cyl2 && !flt_misfire_cyl3 && !flt_misfire_cyl4 && !flt_misfire_cyl5 && !flt_misfire_cyl6
-        && !b_FDB6_14 && !b_FDB6_15 && !b_FDB8_0 && !b_FDB8_1 && !b_FDB8_2 && !b_FDB8_3 && !flt_cp_purge_flow && !b_FD2A_4) {
+        && !b_FDB6_14 && !b_FDB6_15 && !b_FDB8_0 && !b_FDB8_1 && !b_FDB8_2 && !b_FDB8_3 && !flt_cp_purge_flow && !lv_mis_a_state) {
         if (b_FDB0_13 && maf_kgh < c_70780 && tco > c_tco_ti_ad_min && tia < c_70D51 && b_FDB0_10 && b_FDB0_11
             && !flt_tps_plaus && !flt_tia_plaus && !flt_crank_cam_sync && !flt_vanos_in_stage && !flt_vanos_ex_stage
             && !flt_tco_plaus && !b_FDC2_15 && !b_FDC2_13 && !flt_sa_valve_stage && !flt_sa_flow_diag && flag_sa_diag_done
@@ -296,8 +296,8 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 					v40133_mask_clr(1);
 					y_40D0F = 0x80;
 					y_40E7D = 0x80;
-					if (!b_FD3C_10) w_40C20 = 0;
-					if (!b_FD3C_11) w_40C22 = 0;
+					if (!lv_vls_down_maf_int_puc) w_40C20 = 0;
+					if (!lv_vls_down_maf_int) w_40C22 = 0;
 					w_40C24 = 0;
 					w_40C26 = 0;
 					y_403DB = 0;

@@ -19,7 +19,7 @@
 #define TB_v_408C6                                             (0x001E3A22)   /* idle_torque_reserve_calc */
 #define AX_v_41008                                             (0x001D0EBA)   /* idle_torque_reserve_calc */
 #define AX_v_40080                                             (0x001D03C5)   /* idle_torque_reserve_calc */
-#define TB_v_401EC                                             (0x001D2AD8)   /* idle_torque_reserve_calc: map over v_41008 x v_40080 */
+#define TB_v_401EC                                             (0x001D2AD8)   /* idle_torque_reserve_calc: map over pvs_cor_rpl x v_40080 */
 #define AX_v_4086E                                             (0x001D0E9A)   /* idle_torque_reserve_calc */
 #define TB_x_E2F6                                              (0x001D2AD4)   /* idle_torque_reserve_calc */
 #define ldpm_n_32_1                                            (0x001D0825)   /* vls_diag */
@@ -281,35 +281,35 @@
 #define id_lam_tco_min__tco_st                                 (0x001D1C98)
 #define id_t_max_ls__tco_st                                    (0x001D1E59)
 #define ldp_f3BD0C                                             (0x001D08D1)   /* opstate_amb_press_corr axis over (amb_press_norm >> 8) */
-#define TB_f3BD0C                                              (0x001F13A4)   /* opstate_amb_press_corr curve read into v_41172 */
+#define TB_f3BD0C                                              (0x001F13A4)   /* opstate_amb_press_corr curve read into ov_ti_amp_cor */
 #define TB_f317D8_1                                            (0x001D0204)   /* isa_adapt_limit_diag axis over v_4086F */
-#define TB_f317D8_2                                            (0x001F28CC)   /* isa_adapt_limit_diag curve, the v_408C2 limit */
-#define TB_f317D8_3                                            (0x001F28C4)   /* isa_adapt_limit_diag curve, the v_408C4 limit */
+#define TB_f317D8_2                                            (0x001F28CC)   /* isa_adapt_limit_diag curve, the tqi_min_isa_diag limit */
+#define TB_f317D8_3                                            (0x001F28C4)   /* isa_adapt_limit_diag curve, the tqi_max_isa_diag limit */
 #define TB_f31C86_1                                            (0x001D05A4)   /* isa_pwm_ctrl_update axis over (eng_rpm_accel + 0x80) */
-#define TB_f31C86_2                                            (0x001D383A)   /* isa_pwm_ctrl_update curve read into v_4088A */
+#define TB_f31C86_2                                            (0x001D383A)   /* isa_pwm_ctrl_update curve read into isapwm_d_is */
 #define TB_f31C86_3                                            (0x001D111E)   /* isa_pwm_ctrl_update axis over isa_rpm_err_corr */
 #define TB_f31C86_4                                            (0x001E260E)   /* isa_pwm_ctrl_update curve added to v_40856 */
 #define TB_f31C86_5                                            (0x001E261E)   /* isa_pwm_ctrl_update curve added to v_40856 */
 #define TB_f31C86_6                                            (0x001D1130)   /* isa_pwm_ctrl_update axis over isa_rpm_err_corr */
-#define TB_f31C86_7                                            (0x001D3844)   /* isa_pwm_ctrl_update curve read into v_40890 */
+#define TB_f31C86_7                                            (0x001D3844)   /* isa_pwm_ctrl_update curve read into isapwm_p_is */
 #define TB_f16C0A_1                                            (0x001D061B)   /* teg_model_update axis over tco */
-#define TB_f16C0A_2                                            (0x001E2A40)   /* teg_model_update curve, the x_E13E upper limit */
-#define TB_f16C0A_3                                            (0x001E2A50)   /* teg_model_update curve, the x_E13E lower limit */
+#define TB_f16C0A_2                                            (0x001E2A40)   /* teg_model_update curve, the lamb_ch upper limit */
+#define TB_f16C0A_3                                            (0x001E2A50)   /* teg_model_update curve, the lamb_ch lower limit */
 #define TB_f1201A_1                                            (0x001D0A80)   /* thr_pos_plaus_diag axis over n_32 */
 #define TB_f1201A_2                                            (0x001F2264)   /* thr_pos_plaus_diag curve, the x_E156/x_E158 limit */
 #define TB_f293DC_1                                            (0x001D01B8)   /* eng_thermal_rpm_limit map axis over n_32 */
-#define TB_f293DC_2                                            (0x001D01C5)   /* eng_thermal_rpm_limit map axis over x_E334 >> 8 */
-#define TB_f293DC_3                                            (0x001D1ED3)   /* eng_thermal_rpm_limit map read into v_40184 (cfg_can_egs_present set) */
-#define TB_f293DC_4                                            (0x001D1E8B)   /* eng_thermal_rpm_limit map read into v_40184 */
+#define TB_f293DC_2                                            (0x001D01C5)   /* eng_thermal_rpm_limit map axis over maf_sub_diag >> 8 */
+#define TB_f293DC_3                                            (0x001D1ED3)   /* eng_thermal_rpm_limit map read into tco_sp (cfg_can_egs_present set) */
+#define TB_f293DC_4                                            (0x001D1E8B)   /* eng_thermal_rpm_limit map read into tco_sp */
 #define TB_f293DC_5                                            (0x001D0047)   /* eng_thermal_rpm_limit map axis over n_32 */
 #define TB_f29A00_1                                            (0x001D1716)   /* eng_rough_run_segment_calc map axis over n_engine */
 #define TB_f29A00_2                                            (0x001D08B0)   /* eng_rough_run_segment_calc map axis over maf_hi8 */
 #define TB_f29A00_3                                            (0x001F1244)   /* eng_rough_run_segment_calc map read into v_40800[cyl_idx_knock] */
-#define TB_f293DC_6                                            (0x001D0050)   /* eng_thermal_rpm_limit map axis over v_40184 */
+#define TB_f293DC_6                                            (0x001D0050)   /* eng_thermal_rpm_limit map axis over tco_sp */
 #define TB_f293DC_7                                            (0x001D18F6)   /* eng_thermal_rpm_limit map read into v_40181 */
 #define TB_f293DC_8                                            (0x001D0306)   /* eng_thermal_rpm_limit axis over (v_40183 + 0x80) */
-#define TB_f293DC_9                                            (0x001D2633)   /* eng_thermal_rpm_limit curve read into v_40182 */
-#define TB_f293DC_10                                           (0x001D262B)   /* eng_thermal_rpm_limit curve added to v_407EE */
+#define TB_f293DC_9                                            (0x001D2633)   /* eng_thermal_rpm_limit curve read into ectpwm_tco_p */
+#define TB_f293DC_10                                           (0x001D262B)   /* eng_thermal_rpm_limit curve added to ectpwm_tco_i */
 #define TB_f52E70_1                                            (0x001F2BC2)   /* mon_l2_fd0a_10_check axis over mon_l2_rpm_cmp */
 #define TB_f52E70_2                                            (0x001F2BCB)   /* mon_l2_fd0a_10_check axis over the limited step */
 #define TB_f52E70_3                                            (0x001F2CB4)   /* mon_l2_fd0a_10_check map */
@@ -325,21 +325,21 @@
 #define TB_f52E70_13                                           (0x001F2BBF)   /* mon_l2_fd0a_10_check axis over the high byte */
 #define TB_f52E70_14                                           (0x001F2CB2)   /* mon_l2_fd0a_10_check curve (subtracted from the high byte) */
 #define TB_f523AE_1                                            (0x001F2BA6)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
-#define TB_f523AE_2                                            (0x001F2BAF)   /* mon_l2_ign_tq_limit axis over v_40059 */
+#define TB_f523AE_2                                            (0x001F2BAF)   /* mon_l2_ign_tq_limit axis over maf_mon */
 #define TB_f523AE_3                                            (0x001F2C72)   /* mon_l2_ign_tq_limit map */
 #define TB_f523AE_4                                            (0x001F2B96)   /* mon_l2_ign_tq_limit axis over the corrected byte */
 #define TB_f523AE_5                                            (0x001F2C60)   /* mon_l2_ign_tq_limit curve */
 #define TB_f523AE_6                                            (0x001F2C3F)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
-#define TB_f523AE_7                                            (0x001F2C50)   /* mon_l2_ign_tq_limit axis over v_40059 */
+#define TB_f523AE_7                                            (0x001F2C50)   /* mon_l2_ign_tq_limit axis over maf_mon */
 #define TB_f523AE_8                                            (0x001F2DCA)   /* mon_l2_ign_tq_limit map, the factor */
 #define TB_f52518_1                                            (0x001F2C35)   /* mon_l2_fd08_9_check axis over mon_l2_rpm_cmp */
 #define TB_f52518_2                                            (0x001F2C3A)   /* mon_l2_fd08_9_check axis over v_406AD */
-#define TB_f52518_3                                            (0x001F2DBA)   /* mon_l2_fd08_9_check map, the threshold v_40016 */
+#define TB_f52518_3                                            (0x001F2DBA)   /* mon_l2_fd08_9_check map, the threshold tqi_dif_max_mon */
 #define TB_f53A3A_1                                            (0x001F2C11)   /* mon_l2_load_limit_step axis over mon_l2_rpm_cmp */
-#define TB_f53A3A_2                                            (0x001F2C1A)   /* mon_l2_load_limit_step axis over the larger of v_4004C / v_4007D */
+#define TB_f53A3A_2                                            (0x001F2C1A)   /* mon_l2_load_limit_step axis over the larger of pvs_cru_mon / pvs_av_mon */
 #define TB_f53A3A_3                                            (0x001F2D7A)   /* mon_l2_load_limit_step first map */
 #define TB_f53A3A_4                                            (0x001F2BED)   /* mon_l2_load_limit_step axis over mon_l2_rpm_cmp */
-#define TB_f53A3A_5                                            (0x001F2BF6)   /* mon_l2_load_limit_step axis over v_4000F */
+#define TB_f53A3A_5                                            (0x001F2BF6)   /* mon_l2_load_limit_step axis over tco_mon */
 #define TB_f53A3A_6                                            (0x001F2D3A)   /* mon_l2_load_limit_step second map */
 #define TB_f5BE52_1                                            (0x001D38F0)   /* f_5BE52 map read (b_FD40_5 set), times c_70BB7 */
 #define TB_f5BE52_2                                            (0x001D38EC)   /* f_5BE52 map read (b_FD40_5 clear), times c_70BB6 */
@@ -349,9 +349,9 @@
 #define TB_f5CA2E_3                                            (0x001D3AF0)   /* lam_adapt_limits_update lower maf_hi8 bound curve */
 #define TB_f5BE52_4                                            (0x001D3978)   /* f_5BE52 map read (b_FDAE_10 clear, b_FDAE_11 set), times c_70BB8 */
 #define TB_f5BFEA_1                                            (0x001D38AC)   /* f_5BFEA map read (b_FD40_5 set), times c_70BB7 */
-#define TB_f5A376_1                                            (0x001D064C)   /* lam_bank_trim_clamp_step axis over v_4007F */
-#define TB_f5A376_2                                            (0x001E2CF8)   /* lam_bank_trim_clamp_step curve: x_E33A at or above it */
-#define TB_f5A376_3                                            (0x001E2CEC)   /* lam_bank_trim_clamp_step curve: x_E33A at or below it */
+#define TB_f5A376_1                                            (0x001D064C)   /* lam_bank_trim_clamp_step axis over n_32 */
+#define TB_f5A376_2                                            (0x001E2CF8)   /* lam_bank_trim_clamp_step curve: maf at or above it */
+#define TB_f5A376_3                                            (0x001E2CEC)   /* lam_bank_trim_clamp_step curve: maf at or below it */
 #define TB_f5BFEA_2                                            (0x001D386C)   /* f_5BFEA map read (b_FD40_5 clear), times c_70BB6 */
 #define TB_f5BFEA_3                                            (0x001D38F4)   /* f_5BFEA map read (b_FDAE_10 set, b_FDAE_11 clear), times c_70BB8 */
 #define TB_f5BFEA_4                                            (0x001D3938)   /* f_5BFEA map read (b_FDAE_10 clear, b_FDAE_11 set), times c_70BB8 */
@@ -361,20 +361,20 @@
 #define TB_f5DA6A_4                                            (0x001D0497)   /* iga_corr_curve_update map axis over maf_hi8 */
 #define TB_f5DA6A_5                                            (0x001D2D3D)   /* iga_corr_curve_update map read (b_FD9C_3 set) */
 #define TB_f5DA6A_6                                            (0x001D2DBD)   /* iga_corr_curve_update map read */
-#define TB_f5DD0E_1                                            (0x001D07C2)   /* iga_overrun_and_phase_ctrl axis over v_40450 */
-#define TB_f5DD0E_2                                            (0x001E3C94)   /* iga_overrun_and_phase_ctrl curve, compared with x_E29E */
-#define TB_f297F6_1                                            (0x001D0799)   /* opstate_fan_or_aux_req axis over v_4007F */
-#define TB_f297F6_2                                            (0x001D3E5C)   /* opstate_fan_or_aux_req curve into v_40185, b_FD9C_0 set, v_401AE 2 */
-#define TB_f297F6_3                                            (0x001E0000)   /* ... v_401AE 3 */
-#define TB_f297F6_4                                            (0x001E0005)   /* ... v_401AE 4 */
-#define TB_f297F6_5                                            (0x001E000A)   /* ... v_401AE 5 and 6 */
-#define TB_f297F6_6                                            (0x001D3E57)   /* ... other v_401AE */
-#define TB_f297F6_7                                            (0x001E0014)   /* opstate_fan_or_aux_req curve into v_40185, b_FD9C_0 clear, v_401AC 2 */
-#define TB_f297F6_8                                            (0x001E0019)   /* ... v_401AC 3 */
-#define TB_f297F6_9                                            (0x001E001E)   /* ... v_401AC 4 */
-#define TB_f297F6_10                                           (0x001E0023)   /* ... v_401AC 5 */
-#define TB_f297F6_11                                           (0x001E000F)   /* ... other v_401AC */
-#define TB_f3A296_1                                            (0x001D00EC)   /* opstate_rpm_window_fsm axis over v_4007F */
+#define TB_f5DD0E_1                                            (0x001D07C2)   /* iga_overrun_and_phase_ctrl axis over tco_st */
+#define TB_f5DD0E_2                                            (0x001E3C94)   /* iga_overrun_and_phase_ctrl curve, compared with t_ast */
+#define TB_f297F6_1                                            (0x001D0799)   /* opstate_fan_or_aux_req axis over n_32 */
+#define TB_f297F6_2                                            (0x001D3E5C)   /* opstate_fan_or_aux_req curve into ov_pvs_min_ef, b_FD9C_0 set, gear_ef 2 */
+#define TB_f297F6_3                                            (0x001E0000)   /* ... gear_ef 3 */
+#define TB_f297F6_4                                            (0x001E0005)   /* ... gear_ef 4 */
+#define TB_f297F6_5                                            (0x001E000A)   /* ... gear_ef 5 and 6 */
+#define TB_f297F6_6                                            (0x001D3E57)   /* ... other gear_ef */
+#define TB_f297F6_7                                            (0x001E0014)   /* opstate_fan_or_aux_req curve into ov_pvs_min_ef, b_FD9C_0 clear, gear 2 */
+#define TB_f297F6_8                                            (0x001E0019)   /* ... gear 3 */
+#define TB_f297F6_9                                            (0x001E001E)   /* ... gear 4 */
+#define TB_f297F6_10                                           (0x001E0023)   /* ... gear 5 */
+#define TB_f297F6_11                                           (0x001E000F)   /* ... other gear */
+#define TB_f3A296_1                                            (0x001D00EC)   /* opstate_rpm_window_fsm axis over n_32 */
 #define TB_f3A296_2                                            (0x001D1D33)   /* opstate_rpm_window_fsm curve into v_403F3 */
 #define TB_f2FED6_1                                            (0x001D0748)   /* disa_flap_ctrl_update axis over tia */
 #define TB_f2FED6_2                                            (0x001E3672)   /* disa_flap_ctrl_update n_engine correction curve (0x400 = none) */
@@ -382,25 +382,25 @@
 #define TB_f2FED6_4                                            (0x001D1D8B)   /* disa_flap_ctrl_update curve compared with x_E34B */
 #define TB_f2FED6_5                                            (0x001D0B9C)   /* disa_flap_ctrl_update y axis over v_411BC */
 #define TB_f2FED6_6                                            (0x001D0BAE)   /* disa_flap_ctrl_update x axis over v_411BA */
-#define TB_f2FED6_7                                            (0x001D1F5D)   /* disa_flap_ctrl_update map: nonzero sets b_FDCE_13 */
-#define TB_f2FED6_8                                            (0x001D1F55)   /* disa_flap_ctrl_update curve: nonzero sets b_FDCE_13 */
-#define TB_f1A8BA_1                                            (0x001D062D)   /* tps_dual_ch_plaus_diag axis over v_4007F */
-#define TB_f1A8BA_2                                            (0x001D1200)   /* tps_dual_ch_plaus_diag axis over x_u16_E156 / x_u16_E158 (times 4) */
+#define TB_f2FED6_7                                            (0x001D1F5D)   /* disa_flap_ctrl_update map: nonzero sets lv_vim */
+#define TB_f2FED6_8                                            (0x001D1F55)   /* disa_flap_ctrl_update curve: nonzero sets lv_vim */
+#define TB_f1A8BA_1                                            (0x001D062D)   /* tps_dual_ch_plaus_diag axis over n_32 */
+#define TB_f1A8BA_2                                            (0x001D1200)   /* tps_dual_ch_plaus_diag axis over tps_av_1_u16 / tps_av_2_u16 (times 4) */
 #define TB_f1A8BA_3                                            (0x001E2AE0)   /* tps_dual_ch_plaus_diag map, the channel airflow model */
 #define TB_f13876_3                                            (0x001D1DDB)   /* sa_diag_flow_fsm */
 #define TB_f13876_4                                            (0x001D1D9B)   /* sa_diag_flow_fsm */
-#define TB_f5CD9E_1                                            (0x001D15A2)   /* f_5CD9E axis over x_E324 */
-#define TB_f5CD9E_2                                            (0x001E3DA6)   /* f_5CD9E curve (b_FD3E_7 / b_FD3E_8) */
-#define TB_f5CD9E_3                                            (0x001E3DB6)   /* f_5CD9E curve (b_FD3E_9, 11 / 12, 10) */
-#define TB_f5CD9E_4                                            (0x001E3D66)   /* f_5CD9E curve (b_FD3E_5 / b_FD3E_6) */
-#define TB_f5CD9E_5                                            (0x001D0E1C)   /* f_5CD9E map axis over x_E0E4 */
+#define TB_f5CD9E_1                                            (0x001D15A2)   /* f_5CD9E axis over maf_kgh */
+#define TB_f5CD9E_2                                            (0x001E3DA6)   /* f_5CD9E curve (lv_cat_afr_puc_1 / lv_cat_afr_puc_2) */
+#define TB_f5CD9E_3                                            (0x001E3DB6)   /* f_5CD9E curve (lv_cat_afr_sap_1, 11 / 12, 10) */
+#define TB_f5CD9E_4                                            (0x001E3D66)   /* f_5CD9E curve (lv_cat_afr_hst_1 / lv_cat_afr_hst_2) */
+#define TB_f5CD9E_5                                            (0x001D0E1C)   /* f_5CD9E map axis over n_engine */
 #define TB_f5CD9E_6                                            (0x001D03B1)   /* f_5CD9E map axis over x_E33B */
 #define TB_f5CD9E_7                                            (0x001E2172)   /* f_5CD9E map read */
 #define TB_f1EC24_1                                            (0x001D0825)   /* lam_cat_osc_ratio_eval axis over n_32 */
 #define TB_f1EC24_2                                            (0x001D163A)   /* lam_cat_osc_ratio_eval axis over maf */
 #define TB_f1EC24_3                                            (0x001E036C)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
 #define TB_f1EC24_4                                            (0x001E03AC)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
-#define TB_f1EEBE_1                                            (0x001D00F8)   /* lam_cat_osc_thresh_calc axis over v_4007F */
+#define TB_f1EEBE_1                                            (0x001D00F8)   /* lam_cat_osc_thresh_calc axis over n_32 */
 #define TB_f1EEBE_2                                            (0x001D00FF)   /* lam_cat_osc_thresh_calc axis over x_E33B */
 #define TB_f1EEBE_3                                            (0x001E1274)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 set */
 #define TB_f1EEBE_4                                            (0x001E12BC)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 clear */
@@ -528,7 +528,7 @@
 
 /* from scheduler.c */
 #define TB_f58740_1                                            (0x001D0380)   /* vs axis (y) of TB_f58740_2 */
-#define TB_f58740_2                                            (0x001D281A)   /* -> v_401CA */
+#define TB_f58740_2                                            (0x001D281A)   /* -> fac_iga_tra_gear */
 
 /* from secondary_air.c */
 #define TB_f3E464_1                                            (0x001D1230UL)
@@ -538,10 +538,10 @@
 
 /* from speed_limits.c */
 #define TB_f58BE2_1                                            (0x001D00DF)   /* axis over gear */
-#define TB_f58BE2_2                                            (0x001D1D28)   /* automatic: curve into v_403ED */
-#define TB_f58BE2_3                                            (0x001D1D37)   /* automatic: curve into v_403EE */
-#define TB_f58BE2_4                                            (0x001D1D43)   /* manual: curve into v_403ED */
-#define TB_f58BE2_5                                            (0x001D1D3D)   /* manual: curve into v_403EE */
+#define TB_f58BE2_2                                            (0x001D1D28)   /* automatic: curve into n_max */
+#define TB_f58BE2_3                                            (0x001D1D37)   /* automatic: curve into n_max_max */
+#define TB_f58BE2_4                                            (0x001D1D43)   /* manual: curve into n_max */
+#define TB_f58BE2_5                                            (0x001D1D3D)   /* manual: curve into n_max_max */
 #define TB_f58BE2_6                                            (0x001D0B2E)   /* axis over v_4082A */
 #define TB_f58BE2_7                                            (0x001D196C)   /* curve: detected gear */
 #define TB_f58BE2_8                                            (0x001E1258)   /* automatic: rpm ceiling curve */
@@ -615,16 +615,16 @@
 #define CAL_1F113C                                             (0x001F113C)
 
 /* from throttle_adapt.c */
-#define TB_f1AF9A_1                                            (0x001D05C1)   /* axis over v_4007F */
-#define TB_f1AF9A_2                                            (0x001D180C)   /* axis over x_E34A */
-#define TB_f1AF9A_3                                            (0x001F24DC)   /* map, added to x_E194 */
-#define TB_f1AF9A_4                                            (0x001D114A)   /* axis over x_E34A */
-#define TB_f1AF9A_5                                            (0x001E262E)   /* map, added to x_E198 */
-#define TB_f1AF9A_6                                            (0x001D0F0C)   /* axis over x_E15E */
+#define TB_f1AF9A_1                                            (0x001D05C1)   /* axis over n_32 */
+#define TB_f1AF9A_2                                            (0x001D180C)   /* axis over pvs */
+#define TB_f1AF9A_3                                            (0x001F24DC)   /* map, added to tps_sp_pvs_add_low_n */
+#define TB_f1AF9A_4                                            (0x001D114A)   /* axis over pvs */
+#define TB_f1AF9A_5                                            (0x001E262E)   /* map, added to isapwm_pvs_add_low_n */
+#define TB_f1AF9A_6                                            (0x001D0F0C)   /* axis over tps_av_prj */
 #define TB_f1AF9A_7                                            (0x001D2C67)   /* curve, the divisor */
 
 /* from vanos.c */
-#define CURVE_E4B8_FD32                                        (0x001F0924)   /* b_FD32_3 set */
+#define CURVE_E4B8_FD32                                        (0x001F0924)   /* lv_ign_coil set */
 #define CURVE_E4B8                                             (0x001F08F4)
 
 /* from vanos_main.c */

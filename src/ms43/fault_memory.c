@@ -122,14 +122,14 @@ void fmem_bank_b_state_clear(void) /* 430069: 0x1E27E */
     BANK_B(0).m_40D86 = 0;
     BANK_B(0).m_40D88 = 0;
     BANK_B(0).m_40D8A = 0;
-    v_40D92 = 0;
-    v_40D94 = 0;
+    vls_cycnr_afr_ratio_mv_1 = 0;
+    vls_cycnr_afl_ratio_mv_1 = 0;
     BANK_B(0).m_40DA2 = 0;
     BANK_B(0).m_40DA4 = 0;
     BANK_B(0).m_40D9E = 0;
     BANK_B(0).m_40DA0 = 0;
     BANK_B(0).m_40CB0 = 0;
-    v_40D60 = 0;
+    cat_diag_1 = 0;
     BANK_B(0).m_40D56 = 0;
     BANK_B(0).m_40D58 = 0;
     BANK_B(0).m_40D5C = 0;
@@ -157,14 +157,14 @@ void fmem_bank_b_state_clear(void) /* 430069: 0x1E27E */
     BANK_B(1).m_40D86 = 0;
     BANK_B(1).m_40D88 = 0;
     BANK_B(1).m_40D8A = 0;
-    v_40F00 = 0;
-    v_40F02 = 0;
+    vls_cycnr_afr_ratio_mv_2 = 0;
+    vls_cycnr_afl_ratio_mv_2 = 0;
     BANK_B(1).m_40DA2 = 0;
     BANK_B(1).m_40DA4 = 0;
     BANK_B(1).m_40D9E = 0;
     BANK_B(1).m_40DA0 = 0;
     BANK_B(1).m_40CB0 = 0;
-    v_40ECE = 0;
+    cat_diag_2 = 0;
     BANK_B(1).m_40D56 = 0;
     BANK_B(1).m_40D58 = 0;
     BANK_B(1).m_40D5C = 0;
@@ -180,10 +180,10 @@ void fmem_bank_b_state_clear(void) /* 430069: 0x1E27E */
     BANK_B(1).m_40D98 = 0;
     BANK_B(1).m_40D9A = 0;
     BANK_B(1).m_40D9C = 0;
-    i_FDA6 = v_4011E;
+    i_FDA6 = state_ldc_lam;
     b_FDA6_0 = 0;
     b_FDA6_1 = 0;
-    v_4011E = (uint8)i_FDA6;
+    state_ldc_lam = (uint8)i_FDA6;
 }
 
 void fmon_reset_all(void) /* 430069: 0x1FE9A; name inferred */
@@ -194,11 +194,11 @@ void fmon_reset_all(void) /* 430069: 0x1FE9A; name inferred */
     b_FD18_6 = 0;
     v_4015F = 0;
     v_40160 = 0;
-    v_40161 = U8_MAX;
+    t_bts_plaus = U8_MAX;
     b_FD26_8 = 0;
     if (b_FDBA_0) {
-        x_E084 = 0;
-        v_408C0 = 0;
+        tqi_ctl_dif = 0;
+        tqi_ctl_dif_mmv = 0;
         b_FD34_11 = 0;
     }
     b_FDAC_10 = 0;
@@ -227,18 +227,18 @@ void fmon_reset_all(void) /* 430069: 0x1FE9A; name inferred */
     dtc_clear_all();
     x_E1E0 = 0;
     x_E1E2 = 0;
-    x_E202 = 0;
-    x_E204 = 0;
-    x_E206 = 0;
-    x_E208 = 0;
-    x_E20A = 0;
-    x_E20C = 0;
-    x_E20E = 0;
-    x_E210 = 0;
-    x_E212 = 0;
-    x_E214 = 0;
-    x_E216 = 0;
-    x_E218 = 0;
+    id_mis_1 = 0;
+    id_mis_5 = 0;
+    id_mis_3 = 0;
+    id_mis_6 = 0;
+    id_mis_2 = 0;
+    id_mis_4 = 0;
+    mis_sum_carb_1 = 0;
+    mis_sum_carb_5 = 0;
+    mis_sum_carb_3 = 0;
+    mis_sum_carb_6 = 0;
+    mis_sum_carb_2 = 0;
+    mis_sum_carb_4 = 0;
     func_mon_run();
     ds2_reply_ack();
 }
@@ -617,8 +617,8 @@ void fmon_capture_env(uint8 n) /* 430069: 0x41010; name inferred */
 #if SW_GEN < 430066   /* 430037 loads the axis first */
         tab_axis_x_u16(ldp_v_tco__tco, v_tco);
 #endif
-        v_4102E = ti_lam_1;
-        v_41030 = ti_lam_2;
+        v_4102E = lam_1;
+        v_41030 = lam_2;
         v_41032 = BANK_B(0).m_40C76;
         v_41034 = BANK_B(1).m_40C76;
         v_41036 = BANK_B(0).m_40C6E;
@@ -668,7 +668,7 @@ void fmem_v4041a_clear(void) /* 430069: 0x41E28 */ { v_4041A = 0; v_4041B = 0; }
 /* fmem_idle_adapt_diag (037 0x45866): fault FLT_126 plausibility under a long release chain (flag_igk_on, n_425EC(), opst_idle,
  * vs == 0, tco inside the c_tco_ad_min_is..c_tco_ad_max_is window, x_E33B < c_70BCF, cppwm < c_700E0, none of
  * the inhibit bits, vanos_bank_a_state != 3; 430069 also needs v_401B3 == 0, 430037 the bit b37_FD32_6): v_4041B counts the
- * calls, v_4041A those with x_E0E4 outside v_40878 -c_70BE6..+c_70BE5; after c_70C65 calls error type 8 when
+ * calls, v_4041A those with n_engine outside n_sp_is -c_70BE6..+c_70BE5; after c_70C65 calls error type 8 when
  * v_4041A exceeds c_70C66, the report into b_FDC0_14, and both counters restart. */
 extern uint8 x_E33B;
 extern const uint8 c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
@@ -699,10 +699,10 @@ void fmem_idle_adapt_diag(void) /* 430069: 0x41E32 */
 #else
         && b37_FD32_6
 #endif
-        && !b_FD9A_3 && vs == 0 && tco > c_tco_ad_min_is && tco < c_tco_ad_max_is && x_E33B < c_70BCF
-        && cppwm < c_700E0 && !flt_tps_plaus && !b_FD26_13 && !flt_vanos_any && !flt_cp_valve_stage && !flt_vs_sensor && !flt_cp_purge_flow
+        && !lv_ast && vs == 0 && tco > c_tco_ad_min_is && tco < c_tco_ad_max_is && x_E33B < c_70BCF
+        && cppwm < c_700E0 && !flt_tps_plaus && !lv_dyn_lim_2_act && !flt_vanos_any && !flt_cp_valve_stage && !flt_vs_sensor && !flt_cp_purge_flow
         && vanos_bank_a_state != 3) {
-        if (c_70BE5 + v_40878 < x_E0E4 || v_40878 - c_70BE6 > x_E0E4)
+        if (c_70BE5 + n_sp_is < n_engine || n_sp_is - c_70BE6 > n_engine)
             v_4041A++;
         v_4041B++;
         if (v_4041B > c_70C65) {
@@ -751,15 +751,15 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
         w = 0xEAAE;
     switch (w) {
     case 0xA5A5:
-        v_4001B = 0x55;
+        state_lrn_amp_pred = 0x55;
         immo_codeword_diag = 0x55;
         break;
     case 0x5A5A:
-        v_4001B = 0xAA;
+        state_lrn_amp_pred = 0xAA;
         immo_codeword_diag = 0xAA;
         break;
     default:
-        v_4001B = 0;
+        state_lrn_amp_pred = 0;
         immo_codeword_diag = 0;
         break;
     }
@@ -771,15 +771,15 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
         w |= fc_03F7F << 8;
         switch (w) {
         case 0xA5A5:
-            v_4001B = 0x55;
+            state_lrn_amp_pred = 0x55;
             immo_codeword_diag = 0x11;
             break;
         case 0x5A5A:
-            v_4001B = 0xAA;
+            state_lrn_amp_pred = 0xAA;
             immo_codeword_diag = 0x11;
             break;
         case 0xEAAE:
-            v_4001B = 0;
+            state_lrn_amp_pred = 0;
             immo_codeword_diag = 0;
             v_4001E = (uint16)(i_FBD2 << 2) >> 2;
             fmon_fault_type = 2;
@@ -792,11 +792,11 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
                 fmon_fault_type = 0;
             break;
         case 0xFFFF:
-            v_4001B = 0x55;
+            state_lrn_amp_pred = 0x55;
             immo_codeword_diag = 0x11;
             break;
         default:
-            v_4001B = 0;
+            state_lrn_amp_pred = 0;
             immo_codeword_diag = 0;
             v_4001E = (uint16)(i_FBD2 << 2) >> 2;
             fmon_fault_type = 1;

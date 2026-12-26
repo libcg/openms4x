@@ -8,7 +8,7 @@
 #include "protos.h"
 #include "globals.h"
 
-void flag_clr_fd0e_12(void) /* 430069: 0x13860 */ { b_FD0E_12 = 0; }
+void flag_clr_fd0e_12(void) /* 430069: 0x13860 */ { lv_err_v_ref_1 = 0; }
 void flag_clr_fd1a_2(void) /* 430069: 0x1D95C */ { b_FD1A_2 = 0; }
 void flag_set_fd96_3(void) /* 430069: 0x1F5DA */ { cp_diag_step_req = 1; }
 void flag_clr_fd26_10(void) /* 430069: 0x240B2 */ { b_FD26_10 = 0; }
@@ -21,7 +21,7 @@ void flag_set_fd4a_14(void) /* 430069: 0x433D4 */ { b_FD4A_14 = 1; }
 void flag_set_fd4a_15(void) /* 430069: 0x43D56 */ { b_FD4A_15 = 1; }
 void flag_set_fd4e_0(void) /* 430069: 0x45C36 */ { b_FD4E_0 = 1; }
 void flag_set_fd3e_15(void) /* 430069: 0x5ADE6 */ { b_FD3E_15 = 1; }
-void flag_clr_fd52_14(void) /* 430069: 0x5D828 */ { b_FD52_14 = 0; }
+void flag_clr_fd52_14(void) /* 430069: 0x5D828 */ { lv_ti_ch = 0; }
 void flag_clr_fd52_10(void) /* 430069: 0x5D976 */ { b_FD52_10 = 0; }
 void flag_set_fd52_11(void) /* 430069: 0x5DA40 */ { b_FD52_11 = 1; }
 

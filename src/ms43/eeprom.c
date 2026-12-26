@@ -479,7 +479,7 @@ extern void ee_load_rec_c6ffb2(void), ee_load_fault_store(void), rom_cal_ident_c
 
 /* ee_startup_restore_all (037 0x2F2EE): start-up restore. Loads the EEPROM records (the full set only when b_FD1A_12
    is set), marks a missing 0xA8 ROM tag in sys_ee_fault_flags, latches the coolant ADC and runs the start checks.
-   037 has no v_40F58 / v_404C1 records or km_ctr_supp_check here, and loads v_405A4 earlier. */
+   037 has no n_lim / v_404C1 records or km_ctr_supp_check here, and loads v_405A4 earlier. */
 void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 {
 	ee_load_rec_c6ffb2();

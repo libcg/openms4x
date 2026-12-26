@@ -10,7 +10,8 @@
 #include "protos.h"
 #include "sess.h"
 
-extern uint16 i_F9C0[4], v_40830;
+extern uint16 fac_gr_mmv_av; /* 430069: 0x40830 */
+extern uint16 i_F9C0[4];
 
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
 

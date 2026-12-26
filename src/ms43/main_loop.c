@@ -22,7 +22,9 @@ extern uint8 c37_70A48;
 /* x_E7DD and x_E378 are shared across task/ISR boundaries, matching stock's fresh reloads */
 extern volatile uint8 x_E7DD;
 extern volatile uint16 x_E378;
-extern uint16 v_40C68, v_40C94, v_40E02, v_411C8;
+extern uint16 cat_diag_sf_1; /* 430069: 0x40C94 */
+extern uint16 cat_diag_sf_2; /* 430069: 0x40E02 */
+extern uint16 v_40C68, v_411C8;
 extern uint16 x_u16_arr_E39A[2], x_E39E[0x13], x_u16_arr_E3C4[0x26], x_u16_arr_E410[0x13];
 extern uint16 x_E5EA, x_E5FE, x_E64E, x_E650, i_FDEE;
 extern sched_fn_t c_6E286[], c_6E28E[], c_6E2DA[], c_6E372[], c_6E3BE[], c_6E4BE[];
@@ -70,7 +72,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                 ENQ_HI(9);
 #if SW_GEN >= 430055
                 if (v_40171 == 0) {
-                    if (x_E7E9 != 4) {
+                    if (err_code_mu_mu != 4) {
                         x_E7DD = vb_adc_raw;
                         x_E7DE = igk_adc_raw;
                     }
@@ -103,7 +105,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     lam_adc_channels_sample();
                     ENQ_MID(10);
                     ENQ_MID(0x1C);
-                    if ((v_40C94 & v_40E02 & 0x0608) != 0x0608 &&
+                    if ((cat_diag_sf_1 & cat_diag_sf_2 & 0x0608) != 0x0608 &&
                         (eol_test_mode == 2 || v_40C68 == EOL_REC_8DD8))
                         ENQ_MID(0x28);
                     ENQ_MID(0x29);
@@ -149,8 +151,8 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                         cal_blk_chk_bank1();
                     else if (b_FD1C_5)
                         can_tx_service_poll();
-                    if (!b_FD2C_7 && !b_FD2C_8 && x_E29E < 0xFFFF)
-                        x_E29E++;
+                    if (!b_FD2C_7 && !b_FD2C_8 && t_ast < 0xFFFF)
+                        t_ast++;
                     ENQ_LO(2);
                     ENQ_LO(6);
                     ENQ_LO(11);
@@ -181,9 +183,9 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     ENQ_LO(7);
                     ENQ_LO(8);
                     x_E378 = x_E5EA;
-                    v_411C6 = (uint16)(x_E378 - v_411C8) >> 2;
+                    vs_mes = (uint16)(x_E378 - v_411C8) >> 2;
                     v_411C8 = x_E378;
-                    if ((v_40C94 & v_40E02 & 0x0200) == 0)
+                    if ((cat_diag_sf_1 & cat_diag_sf_2 & 0x0200) == 0)
                         ENQ_LO(0x27);
                     ENQ_LO(0x1A);
                     ENQ_LO(0x1E);

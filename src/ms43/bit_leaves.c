@@ -9,14 +9,14 @@
 #include "protos.h"
 #include "globals.h"
 
-void cb_clr_fd0e_13(void) /* 430069: 0x13864 */ { b_FD0E_13 = 0; }
-void cb_clr_fd10_8_fd0e_15(void) /* 430069: 0x13868 */ { b_FD10_8 = 0; b_FD0E_15 = 0; }
+void cb_clr_fd0e_13(void) /* 430069: 0x13864 */ { lv_err_v_ref_2 = 0; }
+void cb_clr_fd10_8_fd0e_15(void) /* 430069: 0x13868 */ { b_FD10_8 = 0; lv_pvs_ratio_err = 0; }
 void cb_noop_1386e(void) /* 430069: 0x1386E */ { }
 void cb_noop_13870(void) /* 430069: 0x13870 */ { }
-void cb_clr_fd10_14(void) /* 430069: 0x13872 */ { b_FD10_14 = 0; }
+void cb_clr_fd10_14(void) /* 430069: 0x13872 */ { lv_sa_t_diag_start = 0; }
 
 #if SW_GEN >= 430055
 void cb_clr_fd38_9(void) /* 430069: 0x328BA */ { b_FD38_9 = 0; }
 #endif
 
-void cb_set_v40dd8_b8(void) /* 430069: 0x3AF7E */ { v_40DD8 |= 0x0100; }
+void cb_set_v40dd8_b8(void) /* 430069: 0x3AF7E */ { lam_2_bitword_1 |= 0x0100; }

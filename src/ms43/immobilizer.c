@@ -281,7 +281,7 @@ void immo_state_machine(void) /* 430069: 0x2E418 */
     case 2:
     case 1:
         if (flag_igk_on && opst_stop && (b_FDBC_3 || flt_immo_timeout) &&
-            v_401E3 >= 0x16 && v_401E3 <= 0xDB) {
+            n32_sp_check_mode >= 0x16 && n32_sp_check_mode <= 0xDB) {
             x_E402 = 0;
             immo_cc_rx_disable();
             b_FD34_0 = 0;
@@ -306,7 +306,7 @@ void immo_state_machine(void) /* 430069: 0x2E418 */
         }
         break;
     case 0x5A:
-        if (v_4007F <= v_401E3 + 2 && v_4007F >= v_401E3 - 2) {
+        if (n_32 <= n32_sp_check_mode + 2 && n_32 >= n32_sp_check_mode - 2) {
             b_FD34_8 = 1;
             fcut_req_overrun = 0;
             IMMO_SET_CUTOUT();
@@ -317,7 +317,7 @@ void immo_state_machine(void) /* 430069: 0x2E418 */
         }
         break;
     case 0xA5:
-        if (v_4007F <= v_401E3 + 2 && v_4007F >= v_401E3 - 2) {
+        if (n_32 <= n32_sp_check_mode + 2 && n_32 >= n32_sp_check_mode - 2) {
             b_FD34_8 = 1;
             fcut_cyl1_req = 0;
             fcut_cyl2_req = 0;

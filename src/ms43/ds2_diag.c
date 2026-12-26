@@ -137,11 +137,11 @@ extern const uint8 c_tco_min_n_sp_add_sif;       /* 430069: 0x70D05 */
 extern const uint8 c_write_ad_ena;               /* 430069: 0x70DEF */
 extern const uint8 fc_EFFCC[];
 extern huge_uint8 * i_huge_uint8_ptr_F906;
-extern struct fd9c i_FD9C;
+extern struct fd9c state_engine_2;
 extern uint16 x_u16_arr_E20E[];
 extern uint16 i_u16_FD9C;
-extern uint16 v_40CBE;
-extern uint16 v_40E2C;
+extern uint16 t_dly_ad_1; /* 430069: 0x40CBE */
+extern uint16 t_dly_ad_2; /* 430069: 0x40E2C */
 extern uint32 scratch_u32; /* 430069: 0xE378; name inferred */
 extern uint32 i_F906;
 extern uint8 x_u8_E092, x_u8_E094, x_u8_E0A2, x_u8_E0E4, x_u8_E0FE, x_u8_E110, x_u8_E11A, x_u8_E13A, x_u8_E14C;
@@ -163,7 +163,7 @@ extern uint8 v_u8_40DEA, v_u8_40DF0, v_u8_40F36, v_u8_40F38, v_u8_40F58, v_u8_40
 extern uint8 v_u8_40F60, v_u8_40F62, v_u8_40F64, v_40F66, v_40F7E, v_40FA6, v_40FBE;
 extern uint8 v_u8_410DA, v_u8_411C4, v_411E4[], v_u8_41AF4;
 extern uint8 v_u8_41AF6, v_u8_41AF8, v_u8_41AFA, v_4200B;
-extern volatile uint16 v_40830;
+extern volatile uint16 fac_gr_mmv_av; /* 430069: 0x40830 */
 
 /* Calls through far code pointers kept in flash. */
 extern void (*fc_00234)(void);
@@ -201,10 +201,10 @@ void ds2_bank0_flt028_031_clr(void) /* 430069: 0x1E232 */
 
 void ds2_diag_state_reset(void) /* 430069: 0x1F5B4 */
 {
-    v_40139 = 0;
-    v_4013B = 0;
+    sum_cppwm_diagcps = 0;
+    sum_diag_diagcps = 0;
     v_40744 = 0;
-    i_FD96 &= 0xC440;
+    diag_tev_flags &= 0xC440;
     if (ds2_act_purge_state != 1) {
         b_FD96_7 = 1;
         return;
@@ -356,12 +356,12 @@ void ds2_read_adaptations(void) /* 430069: 0x24D20; name inferred */
         if (flag_igk_on && opst_stop) {
             DS2_REPLY.len = DS2_LEN(87);
             DS2_REPLY.status = DS2_ACK;
-            DS2_REPLY.data[0] = HI_BYTE(v_40882);
-            DS2_REPLY.data[1] = LO_BYTE(v_40882);
-            DS2_REPLY.data[2] = HI_BYTE(v_4088C);
-            DS2_REPLY.data[3] = LO_BYTE(v_4088C);
-            DS2_REPLY.data[4] = HI_BYTE(v_40894);
-            DS2_REPLY.data[5] = LO_BYTE(v_40894);
+            DS2_REPLY.data[0] = HI_BYTE(isapwm_ad_mmv_is);
+            DS2_REPLY.data[1] = LO_BYTE(isapwm_ad_mmv_is);
+            DS2_REPLY.data[2] = HI_BYTE(isapwm_dri_ad_mmv_is);
+            DS2_REPLY.data[3] = LO_BYTE(isapwm_dri_ad_mmv_is);
+            DS2_REPLY.data[4] = HI_BYTE(isapwm_accin_ad_mmv_is);
+            DS2_REPLY.data[5] = LO_BYTE(isapwm_accin_ad_mmv_is);
             DS2_REPLY.data[6] = HI_BYTE(DS2_TI_AD_ADD_1);
             DS2_REPLY.data[7] = LO_BYTE(DS2_TI_AD_ADD_1);
             DS2_REPLY.data[8] = HI_BYTE(DS2_TI_AD_ADD_2);
@@ -370,18 +370,18 @@ void ds2_read_adaptations(void) /* 430069: 0x24D20; name inferred */
             DS2_REPLY.data[11] = LO_BYTE(ti_ad_fac_1);
             DS2_REPLY.data[12] = HI_BYTE(ti_ad_fac_2);
             DS2_REPLY.data[13] = LO_BYTE(ti_ad_fac_2);
-            DS2_REPLY.data[14] = HI_BYTE(v_40CBE);
-            DS2_REPLY.data[15] = LO_BYTE(v_40CBE);
-            DS2_REPLY.data[16] = HI_BYTE(v_40E2C);
-            DS2_REPLY.data[17] = LO_BYTE(v_40E2C);
-            DS2_REPLY.data[18] = HI_BYTE(x_E176);
-            DS2_REPLY.data[19] = LO_BYTE(x_E176);
-            DS2_REPLY.data[20] = HI_BYTE(x_E178);
-            DS2_REPLY.data[21] = LO_BYTE(x_E178);
-            DS2_REPLY.data[22] = HI_BYTE(x_E172);
-            DS2_REPLY.data[23] = LO_BYTE(x_E172);
-            DS2_REPLY.data[24] = HI_BYTE(x_E174);
-            DS2_REPLY.data[25] = LO_BYTE(x_E174);
+            DS2_REPLY.data[14] = HI_BYTE(t_dly_ad_1);
+            DS2_REPLY.data[15] = LO_BYTE(t_dly_ad_1);
+            DS2_REPLY.data[16] = HI_BYTE(t_dly_ad_2);
+            DS2_REPLY.data[17] = LO_BYTE(t_dly_ad_2);
+            DS2_REPLY.data[18] = HI_BYTE(v_tps_ad_bol_1);
+            DS2_REPLY.data[19] = LO_BYTE(v_tps_ad_bol_1);
+            DS2_REPLY.data[20] = HI_BYTE(v_tps_ad_bol_2);
+            DS2_REPLY.data[21] = LO_BYTE(v_tps_ad_bol_2);
+            DS2_REPLY.data[22] = HI_BYTE(v_tps_ad_lih_1);
+            DS2_REPLY.data[23] = LO_BYTE(v_tps_ad_lih_1);
+            DS2_REPLY.data[24] = HI_BYTE(v_tps_ad_lih_2);
+            DS2_REPLY.data[25] = LO_BYTE(v_tps_ad_lih_2);
             DS2_REPLY.data[26] = HI_BYTE(amb_press_norm);
             DS2_REPLY.data[27] = LO_BYTE(amb_press_norm);
             DS2_REPLY.data[28] = x_E2B9;
@@ -396,53 +396,53 @@ void ds2_read_adaptations(void) /* 430069: 0x24D20; name inferred */
             DS2_REPLY.data[37] = x_E2BA;
             DS2_REPLY.data[38] = x_E2BF;
             DS2_REPLY.data[39] = x_E2BE;
-            DS2_REPLY.data[40] = HI_BYTE(x_E236);
-            DS2_REPLY.data[41] = LO_BYTE(x_E236);
-            DS2_REPLY.data[42] = HI_BYTE(x_E23E);
-            DS2_REPLY.data[43] = LO_BYTE(x_E23E);
-            DS2_REPLY.data[44] = HI_BYTE(x_E23A);
-            DS2_REPLY.data[45] = LO_BYTE(x_E23A);
-            DS2_REPLY.data[46] = HI_BYTE(x_E240);
-            DS2_REPLY.data[47] = LO_BYTE(x_E240);
-            DS2_REPLY.data[48] = HI_BYTE(x_E238);
-            DS2_REPLY.data[49] = LO_BYTE(x_E238);
-            DS2_REPLY.data[50] = HI_BYTE(x_E23C);
-            DS2_REPLY.data[51] = LO_BYTE(x_E23C);
+            DS2_REPLY.data[40] = HI_BYTE(seg_ad_1);
+            DS2_REPLY.data[41] = LO_BYTE(seg_ad_1);
+            DS2_REPLY.data[42] = HI_BYTE(seg_ad_2);
+            DS2_REPLY.data[43] = LO_BYTE(seg_ad_2);
+            DS2_REPLY.data[44] = HI_BYTE(seg_ad_3);
+            DS2_REPLY.data[45] = LO_BYTE(seg_ad_3);
+            DS2_REPLY.data[46] = HI_BYTE(seg_ad_4);
+            DS2_REPLY.data[47] = LO_BYTE(seg_ad_4);
+            DS2_REPLY.data[48] = HI_BYTE(seg_ad_5);
+            DS2_REPLY.data[49] = LO_BYTE(seg_ad_5);
+            DS2_REPLY.data[50] = HI_BYTE(seg_ad_6);
+            DS2_REPLY.data[51] = LO_BYTE(seg_ad_6);
             DS2_REPLY.data[52] = v_40C0D;
             DS2_REPLY.data[53] = v_u8_40C0C;
             DS2_REPLY.data[54] = v_40C0B;
             DS2_REPLY.data[55] = v_u8_40C0A;
             DS2_REPLY.data[56] = fac_ron;
             DS2_REPLY.data[57] = fac_ron_ad_u8;
-            DS2_REPLY.data[58] = HI_BYTE(v_4075A);
-            DS2_REPLY.data[59] = LO_BYTE(v_4075A);
-            DS2_REPLY.data[60] = HI_BYTE(v_40762);
-            DS2_REPLY.data[61] = LO_BYTE(v_40762);
-            DS2_REPLY.data[62] = HI_BYTE(v_4075E);
-            DS2_REPLY.data[63] = LO_BYTE(v_4075E);
-            DS2_REPLY.data[64] = HI_BYTE(v_40764);
-            DS2_REPLY.data[65] = LO_BYTE(v_40764);
-            DS2_REPLY.data[66] = HI_BYTE(v_4075C);
-            DS2_REPLY.data[67] = LO_BYTE(v_4075C);
-            DS2_REPLY.data[68] = HI_BYTE(v_40760);
-            DS2_REPLY.data[69] = LO_BYTE(v_40760);
-            DS2_REPLY.data[70] = HI_BYTE(v_40D60);
-            DS2_REPLY.data[71] = LO_BYTE(v_40D60);
-            DS2_REPLY.data[72] = HI_BYTE(v_40ECE);
-            DS2_REPLY.data[73] = LO_BYTE(v_40ECE);
-            DS2_REPLY.data[74] = HI_BYTE(v_40D94);
-            DS2_REPLY.data[75] = LO_BYTE(v_40D94);
-            DS2_REPLY.data[76] = HI_BYTE(v_40F02);
-            DS2_REPLY.data[77] = LO_BYTE(v_40F02);
-            DS2_REPLY.data[78] = HI_BYTE(v_40D92);
-            DS2_REPLY.data[79] = LO_BYTE(v_40D92);
-            DS2_REPLY.data[80] = HI_BYTE(v_40F00);
-            DS2_REPLY.data[81] = LO_BYTE(v_40F00);
-            DS2_REPLY.data[82] = HI_BYTE(v_40CA8);
-            DS2_REPLY.data[83] = LO_BYTE(v_40CA8);
-            DS2_REPLY.data[84] = HI_BYTE(v_40E16);
-            DS2_REPLY.data[85] = LO_BYTE(v_40E16);
-            DS2_REPLY.data[86] = i_FD9C.lo6;
+            DS2_REPLY.data[58] = HI_BYTE(ti_ad_cyl_lam_1_1);
+            DS2_REPLY.data[59] = LO_BYTE(ti_ad_cyl_lam_1_1);
+            DS2_REPLY.data[60] = HI_BYTE(ti_ad_cyl_lam_1_2);
+            DS2_REPLY.data[61] = LO_BYTE(ti_ad_cyl_lam_1_2);
+            DS2_REPLY.data[62] = HI_BYTE(ti_ad_cyl_lam_1_3);
+            DS2_REPLY.data[63] = LO_BYTE(ti_ad_cyl_lam_1_3);
+            DS2_REPLY.data[64] = HI_BYTE(ti_ad_cyl_lam_2_4);
+            DS2_REPLY.data[65] = LO_BYTE(ti_ad_cyl_lam_2_4);
+            DS2_REPLY.data[66] = HI_BYTE(ti_ad_cyl_lam_2_5);
+            DS2_REPLY.data[67] = LO_BYTE(ti_ad_cyl_lam_2_5);
+            DS2_REPLY.data[68] = HI_BYTE(ti_ad_cyl_lam_2_6);
+            DS2_REPLY.data[69] = LO_BYTE(ti_ad_cyl_lam_2_6);
+            DS2_REPLY.data[70] = HI_BYTE(cat_diag_1);
+            DS2_REPLY.data[71] = LO_BYTE(cat_diag_1);
+            DS2_REPLY.data[72] = HI_BYTE(cat_diag_2);
+            DS2_REPLY.data[73] = LO_BYTE(cat_diag_2);
+            DS2_REPLY.data[74] = HI_BYTE(vls_cycnr_afl_ratio_mv_1);
+            DS2_REPLY.data[75] = LO_BYTE(vls_cycnr_afl_ratio_mv_1);
+            DS2_REPLY.data[76] = HI_BYTE(vls_cycnr_afl_ratio_mv_2);
+            DS2_REPLY.data[77] = LO_BYTE(vls_cycnr_afl_ratio_mv_2);
+            DS2_REPLY.data[78] = HI_BYTE(vls_cycnr_afr_ratio_mv_1);
+            DS2_REPLY.data[79] = LO_BYTE(vls_cycnr_afr_ratio_mv_1);
+            DS2_REPLY.data[80] = HI_BYTE(vls_cycnr_afr_ratio_mv_2);
+            DS2_REPLY.data[81] = LO_BYTE(vls_cycnr_afr_ratio_mv_2);
+            DS2_REPLY.data[82] = HI_BYTE(sum_afl_vls_sa_diag_1);
+            DS2_REPLY.data[83] = LO_BYTE(sum_afl_vls_sa_diag_1);
+            DS2_REPLY.data[84] = HI_BYTE(sum_afl_vls_sa_diag_2);
+            DS2_REPLY.data[85] = LO_BYTE(sum_afl_vls_sa_diag_2);
+            DS2_REPLY.data[86] = state_engine_2.lo6;
         } else {
             ds2_reply_rejected();
         }
@@ -558,19 +558,19 @@ void ds2_write_adaptations(void) /* 430069: 0x251D0; name inferred */
         break;
     case 3:
         if (DIAGWR_ALLOWED) {
-            GET_WORD(v_40882, i_u8_arr_F6D1[0], ds2_rx_arg2);
-            GET_WORD(v_4088C, i_F6D3, i_F6D4);
-            GET_WORD(v_40894, i_F6D5, i_F6D6);
+            GET_WORD(isapwm_ad_mmv_is, i_u8_arr_F6D1[0], ds2_rx_arg2);
+            GET_WORD(isapwm_dri_ad_mmv_is, i_F6D3, i_F6D4);
+            GET_WORD(isapwm_accin_ad_mmv_is, i_F6D5, i_F6D6);
             GET_WORD(DS2_TI_AD_ADD_1, i_F6D7, i_F6D8);
             GET_WORD(DS2_TI_AD_ADD_2, i_F6D9, i_F6DA);
             GET_WORD(ti_ad_fac_1, i_F6DB, i_F6DC);
             GET_WORD(ti_ad_fac_2, i_F6DD, i_F6DE);
-            GET_WORD(v_40CBE, i_F6DF, i_F6E0);
-            GET_WORD(v_40E2C, i_F6E1, i_F6E2);
-            GET_WORD(x_E176, i_F6E3, i_F6E4);
-            GET_WORD(x_E178, i_F6E5, i_F6E6);
-            GET_WORD(x_E172, i_F6E7, i_F6E8);
-            GET_WORD(x_E174, i_F6E9, i_F6EA);
+            GET_WORD(t_dly_ad_1, i_F6DF, i_F6E0);
+            GET_WORD(t_dly_ad_2, i_F6E1, i_F6E2);
+            GET_WORD(v_tps_ad_bol_1, i_F6E3, i_F6E4);
+            GET_WORD(v_tps_ad_bol_2, i_F6E5, i_F6E6);
+            GET_WORD(v_tps_ad_lih_1, i_F6E7, i_F6E8);
+            GET_WORD(v_tps_ad_lih_2, i_F6E9, i_F6EA);
             GET_WORD(amb_press_norm, i_F6EB, i_F6EC);
             x_E2B9 = i_F6ED;
             x_E2B8 = i_F6EE;
@@ -584,33 +584,33 @@ void ds2_write_adaptations(void) /* 430069: 0x251D0; name inferred */
             x_E2BA = i_F6F6;
             x_E2BF = i_F6F7;
             x_E2BE = i_F6F8;
-            GET_WORD(x_E236, i_F6F9, i_F6FA);
-            GET_WORD(x_E23E, i_F6FB, i_F6FC);
-            GET_WORD(x_E23A, i_F6FD, i_F6FE);
-            GET_WORD(x_E240, i_F6FF, i_u8_F700);
-            GET_WORD(x_E238, i_F701, i_F702);
-            GET_WORD(x_E23C, i_F703, i_F704);
+            GET_WORD(seg_ad_1, i_F6F9, i_F6FA);
+            GET_WORD(seg_ad_2, i_F6FB, i_F6FC);
+            GET_WORD(seg_ad_3, i_F6FD, i_F6FE);
+            GET_WORD(seg_ad_4, i_F6FF, i_u8_F700);
+            GET_WORD(seg_ad_5, i_F701, i_F702);
+            GET_WORD(seg_ad_6, i_F703, i_F704);
             v_40C0D = i_F705;
             v_u8_40C0C = i_F706;
             v_40C0B = i_F707;
             v_u8_40C0A = i_F708;
             fac_ron = i_F709;
             fac_ron_ad_u8 = i_F70A;
-            GET_WORD(v_4075A, i_F70B, i_F70C);
-            GET_WORD(v_40762, i_F70D, i_F70E);
-            GET_WORD(v_4075E, i_F70F, i_F710);
-            GET_WORD(v_40764, i_F711, i_F712);
-            GET_WORD(v_4075C, i_F713, i_F714);
-            GET_WORD(v_40760, i_F715, i_F716);
-            GET_WORD(v_40D60, i_F717, i_F718);
-            GET_WORD(v_40ECE, i_F719, i_F71A);
-            GET_WORD(v_40D94, i_F71B, i_F71C);
-            GET_WORD(v_40F02, i_F71D, i_F71E);
-            GET_WORD(v_40D92, i_F71F, i_F720);
-            GET_WORD(v_40F00, i_F721, i_F722);
-            GET_WORD(v_40CA8, i_F723, i_F724);
-            GET_WORD(v_40E16, i_F725, i_F726);
-            i_FD9C.lo6 = i_F727;
+            GET_WORD(ti_ad_cyl_lam_1_1, i_F70B, i_F70C);
+            GET_WORD(ti_ad_cyl_lam_1_2, i_F70D, i_F70E);
+            GET_WORD(ti_ad_cyl_lam_1_3, i_F70F, i_F710);
+            GET_WORD(ti_ad_cyl_lam_2_4, i_F711, i_F712);
+            GET_WORD(ti_ad_cyl_lam_2_5, i_F713, i_F714);
+            GET_WORD(ti_ad_cyl_lam_2_6, i_F715, i_F716);
+            GET_WORD(cat_diag_1, i_F717, i_F718);
+            GET_WORD(cat_diag_2, i_F719, i_F71A);
+            GET_WORD(vls_cycnr_afl_ratio_mv_1, i_F71B, i_F71C);
+            GET_WORD(vls_cycnr_afl_ratio_mv_2, i_F71D, i_F71E);
+            GET_WORD(vls_cycnr_afr_ratio_mv_1, i_F71F, i_F720);
+            GET_WORD(vls_cycnr_afr_ratio_mv_2, i_F721, i_F722);
+            GET_WORD(sum_afl_vls_sa_diag_1, i_F723, i_F724);
+            GET_WORD(sum_afl_vls_sa_diag_2, i_F725, i_F726);
+            state_engine_2.lo6 = i_F727;
             ds2_reply_ack();
         } else {
             ds2_reply_rejected();
@@ -691,7 +691,7 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
         fac_ron_ad = 0;
         b_FD3A_13 = 0;
         knk_ad_ee_loaded = 0;
-        x_E314 = 0;
+        cycnr_fac_ron_low = 0;
     }
     if ((ds2_rx_cmd & 8) == 8) {
         tps_ad_bol_req = 1;
@@ -699,9 +699,9 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
     }
     if ((ds2_rx_arg1 & 1) == 1) {
         cfg_trans_auto = 0;
-#if SW_GEN >= 430055   /* cfg_trans_smg: b_FD22_0: 430069 only */
+#if SW_GEN >= 430055   /* cfg_trans_smg: lv_dev_pste: 430069 only */
         cfg_trans_smg = 0;
-        b_FD22_0 = 0;
+        lv_dev_pste = 0;
 #endif
         b_FD9C_1 = 0;
         cfg_can_asc_present = 0;
@@ -712,7 +712,7 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
         b_FD9C_5 = 0;
         v_400BA = 0;
         v_400BB = 0;
-        b_FD18_1 = 0;
+        lv_cru_main_swi = 0;
         v_400B8 = 0;
         cruise_cmd_state = 0;
         b_FD1C_6 = 1;
@@ -720,15 +720,15 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
         v_401D8 = 0;
 #endif
         v_4082E = 0;
-        v_40830 = 0x0100;
-        v_40826 = v_40830;
+        fac_gr_mmv_av = 0x0100;
+        fac_gr = fac_gr_mmv_av;
     }
     if ((ds2_rx_cmd & 2) == 2) {
-        v_40882 = 0;
-        v_4088C = 0;
-        v_40894 = 0;
-        x_E084 = 0;
-        v_408C0 = 0;
+        isapwm_ad_mmv_is = 0;
+        isapwm_dri_ad_mmv_is = 0;
+        isapwm_accin_ad_mmv_is = 0;
+        tqi_ctl_dif = 0;
+        tqi_ctl_dif_mmv = 0;
         b_FD34_11 = 0;
         fmon_report(FMON_REC(FLT_064), c_6D60E);
         b_FDBA_0 = fmon_fault_active;
@@ -740,20 +740,20 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
         ti_ad_fac_1 = 0x8000;
         BANK_B(0).m_40CCE = 0x8000;
         BANK_B(0).m_40CD0 = 0x8000;
-        v_40CBE = 0;
+        t_dly_ad_1 = 0;
         ti_ad_add_2 = 0x8000;
         ti_ad_fac_2 = 0x8000;
         BANK_B(1).m_40CCE = 0x8000;
         BANK_B(1).m_40CD0 = 0x8000;
-        v_40E2C = 0;
-        x_E1D4 = 0;
-        x_E1D6 = 0;
-        v_4075A = 0x8000;
-        v_4075C = 0x8000;
-        v_4075E = 0x8000;
-        v_40760 = 0x8000;
-        v_40762 = 0x8000;
-        v_40764 = 0x8000;
+        t_dly_ad_2 = 0;
+        vls_cyc_ratio_mv_1 = 0;
+        vls_cyc_ratio_mv_2 = 0;
+        ti_ad_cyl_lam_1_1 = 0x8000;
+        ti_ad_cyl_lam_2_5 = 0x8000;
+        ti_ad_cyl_lam_1_3 = 0x8000;
+        ti_ad_cyl_lam_2_6 = 0x8000;
+        ti_ad_cyl_lam_1_2 = 0x8000;
+        ti_ad_cyl_lam_2_4 = 0x8000;
     }
     if ((ds2_rx_arg1 & 4) == 4) {
         if (!opst_stop)
@@ -793,21 +793,21 @@ done4:
         x_E2C3 = 0x80;
     }
     if ((ds2_rx_cmd & 0x80) == 0x80) {
-        x_E1F4 = c_crk_dif_max_er * 24;
-        x_E238 = 0;
-        x_E23A = 0;
-        x_E23C = 0;
-        x_E23E = 0;
-        x_E240 = 0;
-        b_FD2A_6 = 0;
+        thd_er_ad = c_crk_dif_max_er * 24;
+        seg_ad_5 = 0;
+        seg_ad_3 = 0;
+        seg_ad_6 = 0;
+        seg_ad_2 = 0;
+        seg_ad_4 = 0;
+        lv_seg_ad_state = 0;
     }
 }
 
 void ds2_cmd_clear_e092_adapt(void) /* 430069: 0x25B48 */
 {
-    x_E092 = 0;
-    x_E094 = 0;
-    x_E0A2 = 0;
+    t_tqi_lim_max_save = 0;
+    tqi_lim_ctr = 0;
+    tqi_lim_dif_ctl_act_max = 0;
     v_40027 = 0;
     v_40028 = 0;
     v_404E6 = 0;
@@ -818,7 +818,7 @@ void ds2_cmd_clear_e092_adapt(void) /* 430069: 0x25B48 */
     ds2_reply_ack();
 }
 
-void ds2_cmd_clear_v40154_adapt(void) /* 430069: 0x25B76 */ { v_40154 = 0; v_40766 = 0; ds2_reply_ack(); }
+void ds2_cmd_clear_v40154_adapt(void) /* 430069: 0x25B76 */ { ctr_pvs_bls = 0; km_ctr_pvs_bls = 0; ds2_reply_ack(); }
 
 void ds2_cmd_boot_jump_check(void) /* 430069: 0x25B84 */
 {
@@ -831,7 +831,7 @@ void ds2_cmd_boot_jump_check(void) /* 430069: 0x25B84 */
 #if SW_GEN >= 430055   /* no counterpart in 430037 */
 void ds2_cmd_clear_v40f5c_adapt(void) /* 430069: 0x25BA0 */
 {
-    v_40F5C = 0;
+    ctr_n_max_amt_gs = 0;
     v_40F5E = 0;
     v_40F60 = 0;
     v_40F62 = 0;
@@ -1024,13 +1024,13 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[21] = BANK_A(1).m_40972;
         DS2_REPLY.data[22] = igk_adc_raw;
         DS2_REPLY.data[23] = BANK_B(0).m_40C72.b.hi;
-        DS2_REPLY.data[24] = ti_lam_1_u8;
-        DS2_REPLY.data[27] = v_40F6C;
+        DS2_REPLY.data[24] = lam_1_u8;
+        DS2_REPLY.data[27] = lshwpm_up_1;
         DS2_REPLY.data[25] = BANK_B(1).m_40C72.b.hi;
-        DS2_REPLY.data[26] = ti_lam_2_u8;
-        DS2_REPLY.data[28] = v_40F84;
-        DS2_REPLY.data[29] = v_40FAC;
-        DS2_REPLY.data[30] = v_40FC4;
+        DS2_REPLY.data[26] = lam_2_u8;
+        DS2_REPLY.data[28] = lshwpm_up_2;
+        DS2_REPLY.data[29] = lshwpm_down_1;
+        DS2_REPLY.data[30] = lshwpm_down_2;
         DS2_REPLY.data[31] = x_E331;
         DS2_REPLY.data[32] = eng_load_u8;
         DS2_REPLY.data[33] = x_E301;
@@ -1038,7 +1038,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[35] = x_E2FB;
         DS2_REPLY.data[36] = x_u8_E2FA;
         DS2_REPLY.data[37] = ecfpwm_igk_off;
-        if (!b_FDC2_5) {
+        if (!lv_err_amp) {
             DS2_REPLY.data[38] = v_404C9;
             DS2_REPLY.data[39] = amb_press_u8;
         } else {
@@ -1058,13 +1058,13 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         if (flag_brake_test_sw) t |= 4;
         if (flag_brake_sw) t |= 0x08;
         if (flag_clutch_pressed) t |= 0x10;
-        if (b_FD18_1) t |= 0x20;
+        if (lv_cru_main_swi) t |= 0x20;
         if (flag_ac_req) t |= 0x40;
-        if (b_FD9C_7) t |= 0x80;
+        if (lv_accin) t |= 0x80;
         DS2_REPLY.data[0] = t;
         t = 0;
-        if (i_u16_FD9C & 7) t = 1;
-        if (v_40117 != 0xFF) t |= 2;
+        if (state_engine_2_u16 & 7) t = 1;
+        if (tqi_etcu_can != 0xFF) t |= 2;
         if (flag_at_in_gear) t |= 4;
         if (opst_start) t |= 0x08;
         if (opst_overrun) t |= 0x10;
@@ -1076,19 +1076,19 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         if (flag_afterrun_req) t = 1;
         if (b_FDCE_9) t |= 2;
         if (b_FDCE_2) t |= 4;
-        if (b_FD1C_1 && b_FDCE_6) t |= 0x08;
+        if (b_FD1C_1 && lv_im_ef) t |= 0x08;
         if (sa_pump_relay_cmd) t |= 0x40;
         if (sa_valve_cmd) t |= 0x80;
         DS2_REPLY.data[2] = t;
         t = 0;
-        if (!b_FD8C_11 && b_FD1E_3 || b_FD8C_11 && b_FD1E_4) t = 1;
+        if (!b_FD8C_11 && lv_teng_state || b_FD8C_11 && b_FD1E_4) t = 1;
         if (tq_limit_mode == 1) t |= 2;
-        if (b_FDCE_13) t |= 4;
+        if (lv_vim) t |= 4;
         if (dmtl_cp_pwm_cmd > 0) t |= 0x08;
 #if SW_GEN >= 430066
-        if (!b_FD8C_10 && (b_FD1C_9 || b_FD22_1) || b_FD8C_10 && b_FD1C_11) t |= 0x10;
+        if (!b_FD8C_10 && (lv_mil_on || b_FD22_1) || b_FD8C_10 && b_FD1C_11) t |= 0x10;
 #else
-        if (!b_FD8C_10 && b_FD1C_9 || b_FD8C_10 && b_FD1C_11) t |= 0x10;
+        if (!b_FD8C_10 && lv_mil_on || b_FD8C_10 && b_FD1C_11) t |= 0x10;
 #endif
         if (b_FD26_11 || b_FD26_10) t |= 0x20;
         if (dmtl_valve_cmd) t |= 0x40;
@@ -1107,11 +1107,11 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         }
         DS2_REPLY.data[4] = t;
         t = 0;
-        if (v_40F69 >= 5) t = 1;
-        if (v_40F81 >= 5) t |= 2;
-        if (v_40FA9 >= 5) t |= 4;
-        if (v_40FC1 >= 5) t |= 0x08;
-        if (b_FD2A_6) t |= 0x10;
+        if (state_lsh_up_1 >= 5) t = 1;
+        if (state_lsh_up_2 >= 5) t |= 2;
+        if (state_lsh_down_1 >= 5) t |= 4;
+        if (state_lsh_down_2 >= 5) t |= 0x08;
+        if (lv_seg_ad_state) t |= 0x10;
         switch (vanos_bank_a_state) {
         case 0: t |= 0x20; break;
         case 1: t |= 0x40; break;
@@ -1134,13 +1134,13 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[1] = BANK_A(0).m_40970;
         DS2_REPLY.data[2] = v_40C0D;
         DS2_REPLY.data[3] = v_u8_40C0C;
-        DS2_REPLY.data[4] = v_40951;
+        DS2_REPLY.data[4] = cam_ad_in;
         DS2_REPLY.data[5] = BANK_A(0).m_40973;
         DS2_REPLY.data[6] = BANK_A(1).m_40972;
         DS2_REPLY.data[7] = BANK_A(1).m_40970;
         DS2_REPLY.data[8] = v_40C0B;
         DS2_REPLY.data[9] = v_u8_40C0A;
-        DS2_REPLY.data[10] = v_40ABF;
+        DS2_REPLY.data[10] = cam_ad_ex;
         DS2_REPLY.data[11] = BANK_A(1).m_40973;
         break;
     case 0x91:
@@ -1254,7 +1254,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         if (cfg_trans_smg) t |= 4; else if (!cfg_trans_auto) t |= 0x08;
         if (!cfg_trans_smg && !b_FD1E_2) t |= 2;
         if (v_401D8 == 1 || v_401D8 == 2) t |= 0x10;
-        if (b_FD32_3) t |= 0x20;
+        if (lv_ign_coil) t |= 0x20;
 #endif
         DS2_REPLY.data[3] = t;
         break;
@@ -1306,12 +1306,12 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[5] = v_u8_41AF6;
         DS2_REPLY.data[6] = v_41AF9;
         DS2_REPLY.data[7] = v_u8_41AF8;
-        DS2_REPLY.data[8] = v_404A5;
+        DS2_REPLY.data[8] = state_dmtl_eol;
         break;
     case 0x98:
         DS2_REPLY.len = DS2_LEN(3);
         DS2_REPLY.status = DS2_ACK;
-        DS2_REPLY.data[0] = v_40154;
+        DS2_REPLY.data[0] = ctr_pvs_bls;
         DS2_REPLY.data[1] = v_40767;
         DS2_REPLY.data[2] = v_u8_40766;
         break;
@@ -1366,7 +1366,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[1] = v_u8_40F58;
         DS2_REPLY.data[2] = v_40F5B;
         DS2_REPLY.data[3] = v_u8_40F5A;
-        DS2_REPLY.data[4] = v_403F6;
+        DS2_REPLY.data[4] = n_lim_ctr;
         break;
     case 0xA3:
         obd_pid01_monitor_status();
@@ -1529,9 +1529,9 @@ void ds2_write_memory(void) /* 430069: 0x26B64 */
                 break;
             case 0x11:
                 if (opst_stop && i_F6B1 == 2) {
-                    v_40F58 = 0;
-                    v_40F5A = 0;
-                    v_403F6 = 0;
+                    n_lim = 0;
+                    trt_n_lim = 0;
+                    n_lim_ctr = 0;
                     DS2_REPLY.data[0] = 0x11;
                     DS2_REPLY.data[1] = 0;
                     DS2_REPLY.data[2] = 0;
@@ -1562,7 +1562,7 @@ void ds2_write_memory(void) /* 430069: 0x26B64 */
                     if (i_F6D5 == 2 || i_F6D5 == 1) {
                         if (!b_FD34_2) {
                             v_401E2 = i_F6D5;
-                            v_401E3 = i_F6D6;
+                            n32_sp_check_mode = i_F6D6;
                         }
                         DS2_REPLY.data[0] = 0x10;
                         DS2_REPLY.data[1] = 0;
@@ -1795,7 +1795,7 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
                     n = ds2_rx_arg1;
                     if (n == DS2_ARG_ON || n == DS2_ARG_OFF) {
                         ds2_act_dmtl_pump_ovr = 1;
-                        v_41B0C = c_t_ena_dr_dmtl_max;
+                        t_dly_ena_dr_dmtl = c_t_ena_dr_dmtl_max;
                         if (n == DS2_ARG_ON)
                             b_FD28_7 = 1;
                         else
@@ -1817,7 +1817,7 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
                     n = ds2_rx_arg1;
                     if (n == DS2_ARG_ON || n == DS2_ARG_OFF) {
                         ds2_act_dmtl_valve_ovr = 1;
-                        v_41B0C = c_t_ena_dr_dmtl_max;
+                        t_dly_ena_dr_dmtl = c_t_ena_dr_dmtl_max;
                         if (n == DS2_ARG_ON)
                             b_FD28_8 = 1;
                         else
@@ -1897,7 +1897,7 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
                 if (n >= c_acr_diag_set_is_min && n <= c_acr_diag_set_is_max) {
                     b_FD8C_9 = 1;
                     v_408E2 = n << 5;
-                    b_FD1C_13 = 1;
+                    lv_req_shiftlock = 1;
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
             } else
@@ -1956,7 +1956,7 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
                 if (scratch_u32_u16 >= c_acr_diag_mtc_min && scratch_u32_u16 <= c_acr_diag_mtc_max && scratch_u32_u16 <= c_tps_sp_max) {
                     b_FD8C_13 = 1;
                     v_406E2 = scratch_u32_u16;
-                    b_FD1C_13 = 1;
+                    lv_req_shiftlock = 1;
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
             } else
@@ -2202,7 +2202,7 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
                 if (n >= c_acr_diag_isapwm_min && n <= c_acr_diag_isapwm_max) {
                     b_FD90_0 = 1;
                     v_400D6 = n;
-                    b_FD1C_13 = 1;
+                    lv_req_shiftlock = 1;
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
             } else
@@ -2377,14 +2377,14 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
     case 0x88:
         if (b_FD8C_6) {
             b_FD8C_6 = 0;
-            b_FDCC_13 = !nzb((uint8)((uint8)b_FDCE_13 ^ 1));
+            b_FDCC_13 = !nzb((uint8)((uint8)lv_vim ^ 1));
         }
         break;
     case 0x8A:
         if (b_FD1C_1) {
             if (b_FD8C_7) {
                 b_FD8C_7 = 0;
-                b_FDCC_6 = !nzb((uint8)((uint8)b_FDCE_6 ^ 1));
+                b_FDCC_6 = !nzb((uint8)((uint8)lv_im_ef ^ 1));
             }
         } else
             ds2_reply_param_err();
@@ -2393,7 +2393,7 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
         if (b_FD56_1) {
             if (b_FD90_3) {
                 b_FD90_3 = 0;
-                b_FDCC_4 = !nzb((uint8)((uint8)b_FDCE_4 ^ 1));
+                b_FDCC_4 = !nzb((uint8)((uint8)lv_hdmtl_on ^ 1));
             }
         } else
             ds2_reply_param_err();
@@ -2656,24 +2656,24 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
             }
             break;
         case 1:
-            v_u8_410DA = 0;
+            ctr_cat_eff_diag_1_u8 = 0;
             v_410DB = 0;
-            v_410DC = 0;
-            v_410DD = 0;
+            ctr_sa_diag_1 = 0;
+            ctr_sa_diag_2 = 0;
             v_410DE = 0;
-            v_410DF = 0;
+            mis_nr_b = 0;
         case 0:
             DS2_REPLY.len = DS2_REPLY_LEN_51;
             if (DS2_REPLY.len < 0x80) {
                 DS2_REPLY.status = DS2_ACK;
-                DS2_REPLY.data[0] = v_410DC;
-                DS2_REPLY.data[1] = v_410DD;
+                DS2_REPLY.data[0] = ctr_sa_diag_1;
+                DS2_REPLY.data[1] = ctr_sa_diag_2;
                 DS2_REPLY.data[2] = v_410DE;
                 DS2_REPLY.data[3] = 0;
-                DS2_REPLY.data[4] = v_u8_410DA;
+                DS2_REPLY.data[4] = ctr_cat_eff_diag_1_u8;
                 DS2_REPLY.data[5] = v_410DB;
                 DS2_REPLY.data[6] = 0;
-                DS2_REPLY.data[7] = v_410DF;
+                DS2_REPLY.data[7] = mis_nr_b;
                 DS2_REPLY.data[8] = 0;
                 if (b_FD4A_1)
                     DS2_REPLY.data[8] |= 1;
@@ -2714,8 +2714,8 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
                 DS2_REPLY.data[0] = 0;
             else
                 DS2_REPLY.data[0] = 5;
-            DS2_REPLY.data[1] = v_4013B;
-            DS2_REPLY.data[2] = v_40139;
+            DS2_REPLY.data[1] = sum_diag_diagcps;
+            DS2_REPLY.data[2] = sum_cppwm_diagcps;
         }
         DS2_REPLY.status = DS2_ACK;
         DS2_REPLY.len = DS2_LEN(3);
@@ -2736,10 +2736,10 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
                     DS2_REPLY.data[0] = 0;
                 else
                     DS2_REPLY.data[0] = 5;
-                DS2_REPLY.data[1] = x_E114 >> 8;
-                DS2_REPLY.data[2] = x_E114;
-                DS2_REPLY.data[3] = x_E112 >> 8;
-                DS2_REPLY.data[4] = x_E112;
+                DS2_REPLY.data[1] = saf_diag_max >> 8;
+                DS2_REPLY.data[2] = saf_diag_max;
+                DS2_REPLY.data[3] = saf_diag_min >> 8;
+                DS2_REPLY.data[4] = saf_diag_min;
                 DS2_REPLY.data[5] = x_u8_E110;
             }
             DS2_REPLY.status = DS2_ACK;
@@ -2760,12 +2760,12 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
                     DS2_REPLY.data[0] = 0;
                 else
                     DS2_REPLY.data[0] = 5;
-                DS2_REPLY.data[1] = v_40CA8 >> 8;
-                DS2_REPLY.data[2] = v_40CA8;
-                DS2_REPLY.data[3] = v_40E16 >> 8;
-                DS2_REPLY.data[4] = v_40E16;
-                DS2_REPLY.data[5] = i_FDAA >> 8;
-                DS2_REPLY.data[6] = i_FDAA;
+                DS2_REPLY.data[1] = sum_afl_vls_sa_diag_1 >> 8;
+                DS2_REPLY.data[2] = sum_afl_vls_sa_diag_1;
+                DS2_REPLY.data[3] = sum_afl_vls_sa_diag_2 >> 8;
+                DS2_REPLY.data[4] = sum_afl_vls_sa_diag_2;
+                DS2_REPLY.data[5] = sa_flags >> 8;
+                DS2_REPLY.data[6] = sa_flags;
             }
             DS2_REPLY.status = DS2_ACK;
             DS2_REPLY.len = DS2_LEN(7);
@@ -2778,7 +2778,7 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
                 ds2_act_test_active = 0;
                 dmtl_diag_result = 0;
                 DS2_REPLY.data[0] = 6;
-                DS2_REPLY.data[1] = v_404A5;
+                DS2_REPLY.data[1] = state_dmtl_eol;
                 DS2_REPLY.data[2] = v_41B04 >> 8;
                 DS2_REPLY.data[3] = v_41B04;
                 DS2_REPLY.data[4] = v_41B06 >> 8;
@@ -2795,8 +2795,8 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
                 DS2_REPLY.data[3] = dmtl_ref_cur_lim;
                 DS2_REPLY.data[4] = dmtl_cur_baseline >> 8;
                 DS2_REPLY.data[5] = dmtl_cur_baseline;
-                DS2_REPLY.data[6] = v_41AFC >> 8;
-                DS2_REPLY.data[7] = v_41AFC;
+                DS2_REPLY.data[6] = cur_dmtl >> 8;
+                DS2_REPLY.data[7] = cur_dmtl;
             }
             DS2_REPLY.status = DS2_ACK;
             DS2_REPLY.len = DS2_LEN(8);
@@ -2854,14 +2854,14 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
             else
                 DS2_REPLY.data[0] = 5;
             DS2_REPLY.data[1] = ds2_act_thr_state;
-            DS2_REPLY.data[2] = v_403DD;
-            DS2_REPLY.data[3] = v_403DE;
-            DS2_REPLY.data[4] = v_403E1;
-            DS2_REPLY.data[5] = v_403E2;
-            DS2_REPLY.data[6] = v_403DF;
-            DS2_REPLY.data[7] = v_403E0;
-            DS2_REPLY.data[8] = v_403E3;
-            DS2_REPLY.data[9] = v_403E4;
+            DS2_REPLY.data[2] = vls_up_afr_1_eol;
+            DS2_REPLY.data[3] = vls_up_afr_2_eol;
+            DS2_REPLY.data[4] = vls_down_afr_1_eol;
+            DS2_REPLY.data[5] = vls_down_afr_2_eol;
+            DS2_REPLY.data[6] = vls_up_afl_1_eol;
+            DS2_REPLY.data[7] = vls_up_afl_2_eol;
+            DS2_REPLY.data[8] = vls_down_afl_1_eol;
+            DS2_REPLY.data[9] = vls_down_afl_2_eol;
             DS2_REPLY.data[10] = v_40C2A.b.hi;
             DS2_REPLY.data[11] = v_40C2A.b.lo;
             DS2_REPLY.status = DS2_ACK;
@@ -2898,8 +2898,8 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
                 DS2_REPLY.data[0] = 0;
             else
                 DS2_REPLY.data[0] = 5;
-            DS2_REPLY.data[1] = HI_BYTE(v_41AFC);
-            DS2_REPLY.data[2] = LO_BYTE(v_41AFC);
+            DS2_REPLY.data[1] = HI_BYTE(cur_dmtl);
+            DS2_REPLY.data[2] = LO_BYTE(cur_dmtl);
             DS2_REPLY.status = DS2_ACK;
             DS2_REPLY.len = DS2_LEN(3);
         } else
@@ -3162,19 +3162,19 @@ void ds2_cmd_adapt_reset_sel(void) /* 430069: 0x292E4 */
 bit ds2_lam_ch0_ready_check(void) /* 430069: 0x38A9E */
 {
     uint16 ok;
-    if (!(v_40C6A & 0x0200) || flt_o2_heat_up_b1 || v_40F69 < 5)
+    if (!(lam_1_bitword_1 & 0x0200) || flt_o2_heat_up_b1 || state_lsh_up_1 < 5)
         ok = 0;
     else {
         ok = 0xFFFF;
         if (cfg_cat_2bank_2o2 || cfg_cat_2bank_4o2) {
-            if (!(v_40DD8 & 0x0200) || flt_o2_heat_up_b2 || v_40F81 < 5)
+            if (!(lam_2_bitword_1 & 0x0200) || flt_o2_heat_up_b2 || state_lsh_up_2 < 5)
                 ok = 0;
         }
         if (ok != 0 && (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2)) {
-            if (!(v_40C6A & 0x0100) || flt_o2_heat_dn_b1 || v_40FA9 < 5)
+            if (!(lam_1_bitword_1 & 0x0100) || flt_o2_heat_dn_b1 || state_lsh_down_1 < 5)
                 ok = 0;
             else if (cfg_cat_2bank_4o2) {
-                if (!(v_40DD8 & 0x0100) || flt_o2_heat_dn_b2 || v_40FC1 < 5)
+                if (!(lam_2_bitword_1 & 0x0100) || flt_o2_heat_dn_b2 || state_lsh_down_2 < 5)
                     ok = 0;
             }
         }
@@ -3184,8 +3184,8 @@ bit ds2_lam_ch0_ready_check(void) /* 430069: 0x38A9E */
 
 #if SW_GEN < 430055
 /* f37_3F984 (430037 only): plausibility of the converted inputs of teg_adc_convert against the 4x scaled reference
-   v_40101.  Result: b37_FD4A_12 = plausible, b37_FD4A_8 = implausible. */
-extern sint8 v_40101;
+   tam.  Result: b37_FD4A_12 = plausible, b37_FD4A_8 = implausible. */
+extern sint8 tam; /* 430069: 0x40101 */
 extern const uint8 c37_70B93, c37_70BD1, c37_70BD9, c37_70A30;
 #define PLAUS_OK()   (b37_FD4A_12 = 1, b37_FD4A_8 = 0)
 #define PLAUS_BAD()  (b37_FD4A_12 = 0, b37_FD4A_8 = 1)
@@ -3211,9 +3211,9 @@ void f37_3F984(void)
         v37_40426 = 2;
         b37_FD4A_13 = 1;
     }
-    if (v_40101 > 0) {
-        ref = (sint16)v_40101 << 2;
-        if ((sint16)v_40101 < (sint16)c37_70BD1 && tco > c37_70BD9 && NEAR_REF((tco - REF_OFFSET) * 3)) {
+    if (tam > 0) {
+        ref = (sint16)tam << 2;
+        if ((sint16)tam < (sint16)c37_70BD1 && tco > c37_70BD9 && NEAR_REF((tco - REF_OFFSET) * 3)) {
             if (NEAR_REF(v37_40CEA >> CONV_SCALE) && NEAR_REF(v37_40CE8 >> CONV_SCALE)) {
                 if (eol_test_mode == 2) {
                     if (NEAR_REF(v37_40E48 >> CONV_SCALE) && NEAR_REF(v37_40E46 >> CONV_SCALE))
@@ -3265,12 +3265,12 @@ void fmon_mark_tested_slot(uint8 k) /* 430069: 0x423EC */
     }
 }
 
-void ds2_clr_fd66_45_v41b64(void) /* 430069: 0x49482 */ { dmtl_eol_test_req = 0; b_FD66_5 = 0; v_41B64 = 0; }
+void ds2_clr_fd66_45_v41b64(void) /* 430069: 0x49482 */ { dmtl_eol_test_req = 0; lv_dmtl_eol = 0; v_41B64 = 0; }
 
 bit ds2_check_fd2c7_fd6415(void) /* 430069: 0x4948C */
 {
     sint16 t;
-    t = (opst_stop && b_FD64_15 && b_FD54_10) ? -1 : 0;
+    t = (opst_stop && lv_vb_range_dmtl && lv_ena_leak_dmtl) ? -1 : 0;
     return t != 0;
 }
 
@@ -3799,7 +3799,7 @@ void f37_3FA8C(void)
             || x37_E106 != 0 || b37_FD16_7
             || x37_E304 > c37_706DA || x37_E304 < c37_706DC
             || (uint16)(c37_70796 << 4) < x37_E132 || (uint16)(c37_70798 << 4) > x37_E132
-            || v_4007F > c37_70AFA || v_4007F < c37_70AFB) {
+            || n_32 > c37_70AFA || n_32 < c37_70AFB) {
             b37_FD4A_9 = 1;
             b37_FD4A_8 = 1;
             v37_40CEC = 0;
@@ -3869,7 +3869,7 @@ void f37_3FC58(struct s3fc24 *p)
             p->f106++;
         p->f106 = f_511A6(
             f_51838(f_5114A(p->f102, -p->f106), f_51838(v37_410D0, k2)),
-            f_51A04(p->f106, (sint16)v_40101 << 6, k1));
+            f_51A04(p->f106, (sint16)tam << 6, k1));
         if (p->f106 == 0x8000)
             p->f106++;
         x37_E350 = f_5114A(p->f102, -p->f106);
