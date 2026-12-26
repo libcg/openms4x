@@ -56,7 +56,7 @@ def main(argv=None):
             else:
                 ver = 430069
                 if a.base:
-                    for v in (430037, 430055, 430056, 430069):
+                    for v in (430037, 430055, 430056, 430064, 430069):
                         if str(v) in os.path.basename(a.base):
                             ver = v
         elif detected is not None and detected != ver and not a.force:

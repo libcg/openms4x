@@ -1,4 +1,4 @@
-# MS43 matching decompilation (MS430069, MS430056, MS430055, and MS430037).
+# MS43 matching decompilation (MS430069, MS430064, MS430056, MS430055, and MS430037).
 #
 #   make                       extract local stock tables & asm (if needed), compile src/ms43 and write
 #                              images/ms43_<ver>_{code,zerocal}.bin. Verified against link/hashes.json.
@@ -47,7 +47,7 @@ harness: c166cc extract
 clean:
 	$(MAKE) -C src/c166cc clean
 	rm -f images/ms43_*.bin
-	rm -rf link/out link/cache link/snap link/snap430037 link/snap430055 link/snap430056 link/snap*.tmp
+	rm -rf link/out link/cache link/snap link/snap430037 link/snap430055 link/snap430056 link/snap430064 link/snap*.tmp
 
 distclean: clean
 	rm -rf src/ms43/generated src/ms43/asm src/ms43/boot/asm src/ms43/data

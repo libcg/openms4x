@@ -25,6 +25,7 @@ STOCK_CANDIDATES = {
     '430037': ('roms/MS430037.bin',),
     '430056': ('roms/MS430056.bin',),
     '430055': ('roms/MS430055.bin',),
+    '430064': ('roms/MS430064.bin',),
 }
 
 
@@ -122,7 +123,7 @@ def validate_stock(ver, path, data):
 def is_up_to_date(manifest, req_vers, overrides):
     deps = [MANIFEST, os.path.abspath(__file__)]
     rom_shas = {}
-    for v in ('430069', '430056', '430055', '430037'):
+    for v in ('430069', '430064', '430056', '430055', '430037'):
         p = find_stock(v, overrides.get(v))
         if p:
             deps.append(p)
@@ -148,23 +149,24 @@ def is_up_to_date(manifest, req_vers, overrides):
 
 def main():
     ap = argparse.ArgumentParser(description='Extract local MS43 stock data tables into src/ms43/generated/')
-    ap.add_argument('--version', default='all', choices=['430069', '430056', '430055', '430037', 'all'])
+    ap.add_argument('--version', default='all', choices=['430069', '430064', '430056', '430055', '430037', 'all'])
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--stock-430069', default=None)
+    ap.add_argument('--stock-430064', default=None)
     ap.add_argument('--stock-430056', default=None)
     ap.add_argument('--stock-430055', default=None)
     ap.add_argument('--stock-430037', default=None)
     args = ap.parse_args()
 
     manifest = json.load(open(MANIFEST))
-    req_vers = ['430069', '430056', '430055', '430037'] if args.version == 'all' else [args.version]
-    overrides = {'430069': args.stock_430069, '430056': args.stock_430056, '430055': args.stock_430055, '430037': args.stock_430037}
+    req_vers = ['430069', '430064', '430056', '430055', '430037'] if args.version == 'all' else [args.version]
+    overrides = {'430069': args.stock_430069, '430056': args.stock_430056, '430055': args.stock_430055, '430064': args.stock_430064, '430037': args.stock_430037}
 
     if not args.force and is_up_to_date(manifest, req_vers, overrides):
         return 0
 
     imgs = {}
-    for v in ('430069', '430056', '430055', '430037'):
+    for v in ('430069', '430064', '430056', '430055', '430037'):
         p = find_stock(v, overrides[v])
         if p:
             data = open(p, 'rb').read()
@@ -195,7 +197,7 @@ def main():
             lines.append('#define MS43_GEN_HAS_%s 1' % v)
         lines.append('')
         first = True
-        for v in ('430069', '430056', '430055', '430037'):
+        for v in ('430069', '430064', '430056', '430055', '430037'):
             if v not in imgs:
                 continue
             lines.append(('#if' if first else '#elif') + ' SW_VERSION == ' + v)
