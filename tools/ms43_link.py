@@ -18,7 +18,7 @@ Subcommands
 
 Verification is against published hashes, not against a stock image.  The default build does not read roms/ or any
 stock dump.  When src/ms43/data is present the link includes those objects and is checked against stock_zerocal;
-otherwise against source_link and source_link_zerocal (extractors also validate stock ROMs against stock_zerocal).
+otherwise against source_code and source_zerocal (extractors also validate stock ROMs against stock_zerocal).
 
 The sources may change while this runs, so every run first copies src/ms43/ and the assembler into
 link/snap/ and works on the copy.  Compiled results are cached in link/cache, keyed by the copy, the c166cc binary,
@@ -1323,13 +1323,12 @@ def verify(res, outdir=OUT, build_images=True, log=print):
     if len(runs) > 20:
         log('  ... %d more 0xFF runs' % (len(runs) - 20))
     Hdoc = H.of(VER)
-    expect_key = 'stock_link'  # not used; pick source_link vs stock by whether data objects were linked
     has_ds = any(o.kind == 'ds' for o in res['objs'].values())
     if has_ds:
         expected = None
         kind = 'full link (local data present)'
     else:
-        expected = Hdoc.get('source_link')
+        expected = Hdoc.get('source_code')
         kind = 'source-only link'
     zc = zerocal_from_code(img)
     out['zerocal_sha'] = H.sha256(zc)
@@ -1345,19 +1344,19 @@ def verify(res, outdir=OUT, build_images=True, log=print):
         out['ok'] = ok_z
     else:
         exp = expected or ''
-        zexp = Hdoc.get('source_link_zerocal') or ''
+        zexp = Hdoc.get('source_zerocal') or ''
         if not exp:
-            log('ERROR: missing published source_link in link/hashes.json (sha256 %s)' % sha_code)
+            log('ERROR: missing published source_code in link/hashes.json (sha256 %s)' % sha_code)
             ok_c = False
         else:
             ok_c = sha_code == exp
-            log('code sha256 == published source_link: %s' % ('YES' if ok_c else 'NO (expected %s)' % exp))
+            log('code sha256 == published source_code: %s' % ('YES' if ok_c else 'NO (expected %s)' % exp))
         if not zexp:
-            log('ERROR: missing published source_link_zerocal in link/hashes.json (sha256 %s)' % out['zerocal_sha'])
+            log('ERROR: missing published source_zerocal in link/hashes.json (sha256 %s)' % out['zerocal_sha'])
             ok_z = False
         else:
             ok_z = out['zerocal_sha'] == zexp
-            log('zerocal sha256 == published source_link_zerocal: %s' % ('YES' if ok_z else 'NO'))
+            log('zerocal sha256 == published source_zerocal: %s' % ('YES' if ok_z else 'NO'))
         out['ok'] = ok_c and ok_z
         out['zerocal_ok'] = ok_z
     if build_images and out['ok']:

@@ -14,7 +14,7 @@ standard library and do not read a stock dump. Run them from the repository root
 | `make SW_VERSION=430037 ...` | Same for 430037 |
 
 Add `MERGE_FLAGS=--fix-checksums` to fix donor checksums while merging.
-Underlying tools: `tools/ms43_build_images.py`, `tools/ms43_merge_cal.py`
+Underlying tools: `tools/ms43_build.py`, `tools/ms43_merge_cal.py`
 (`--check-only`, `--fix-checksums`, `--copy-tail`, `--force`, `--strict`),
 library `tools/ms43cal.py`.
 
