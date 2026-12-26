@@ -64,7 +64,7 @@ void tps_ad_cond(void) /* 430069: 0x19896; name inferred */
         if (tps_ad_bol_req) {
             fmon_fault_type = 1;
             if (flag_igk_on) {
-                fmon_report(FMON_REC(FLT_114), VSEL(0x5A5A, 0x5632));
+                fmon_report(FMON_REC(FLT_114), DTAB_5A5A);
                 b_FDC0_2 = fmon_fault_active;
                 if (!(FMON(FLT_114).st & FMON_ST_TESTED))
                     goto set7;
@@ -86,13 +86,13 @@ void tps_ad_cond(void) /* 430069: 0x19896; name inferred */
 extern void flagrec_load(uint16 a);   /* result in bit FDA0.6 */
 void tps_flagrec_update(void) /* 430069: 0x1A884; name inferred */
 {
-    flagrec_load(VSEL(0x9696, 0x955C));
+    flagrec_load(FLAGREC_9696);
     b_FDBE_5 = fmon_fault_active;
-    flagrec_load(VSEL(0x96A2, 0x9568));
+    flagrec_load(FLAGREC_96A2);
     b_FDBE_6 = fmon_fault_active;
-    flagrec_load(VSEL(0x96AE, 0x9574));
+    flagrec_load(FLAGREC_96AE);
     b_FDBE_7 = fmon_fault_active;
-    flagrec_load(VSEL(0x96BA, 0x9580));
+    flagrec_load(FLAGREC_96BA);
     b_FDBE_8 = fmon_fault_active;
     thr_fd14_flags_init();
 }
@@ -113,13 +113,6 @@ extern const sint16 c_70E52, c_70E72;
 extern const uint8 c_70DCD;
 extern const sint8 c_70E2E;
 extern bit b_FD16_8, b_FD16_10, b_FD16_11, b_FD16_12;
-#define TB_f1AF9A_1 VSEL(0x001D05C6, 0x001D0565)   /* axis over v_4007F */
-#define TB_f1AF9A_2 VSEL(0x001D1810, 0x001D15C4)   /* axis over x_E34A */
-#define TB_f1AF9A_3 VSEL(0x001F24DC, 0x001F1790)   /* map, added to x_E194 */
-#define TB_f1AF9A_4 VSEL(0x001D114E, 0x001D104A)   /* axis over x_E34A */
-#define TB_f1AF9A_5 VSEL(0x001E263C, 0x001E22E2)   /* map, added to x_E198 */
-#define TB_f1AF9A_6 VSEL(0x001D0F10, 0x001D0E42)   /* axis over x_E15E */
-#define TB_f1AF9A_7 VSEL(0x001D2C6B, 0x001D2B18)   /* curve, the divisor */
 #if SW_VERSION == 430037
 #define F1AF9A_REP 1
 #else
@@ -140,13 +133,13 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
     else
 #endif
     if (flag_clutch_pressed && v_4047F <= c_70DCD && eng_rpm_accel <= c_70E2E && x_E0FE <= c_707E6 && (sint16)idle_rpm_err >= c_70E72 && F1AF9A_REP) {
-        x_E194 = mulfrac_u16(tab_dmap_wb_u16(VSEL(0x4450, 0x42E4), idle_rpm_err + 0x8000, (uint8)(eng_rpm_accel + 0x80)),
-                             tab_dcurve_b_u8(VSEL(0x4448, 0x42DC), v_4042F) << 8);
+        x_E194 = mulfrac_u16(tab_dmap_wb_u16(DTAB_4450, idle_rpm_err + 0x8000, (uint8)(eng_rpm_accel + 0x80)),
+                             tab_dcurve_b_u8(DTAB_4448, v_4042F) << 8);
         x_E192 = x_E194 / c_7086A;
         if (x_E192 == 0)
             x_E192 = 1;
-        x_E198 = mulfrac_u16(tab_dmap_wb_u16(VSEL(0x445C, 0x42F0), idle_rpm_err + 0x8000, (uint8)(eng_rpm_accel + 0x80)),
-                             tab_dcurve_b_u8(VSEL(0x4448, 0x42DC), v_4042F) << 8);
+        x_E198 = mulfrac_u16(tab_dmap_wb_u16(DTAB_445C, idle_rpm_err + 0x8000, (uint8)(eng_rpm_accel + 0x80)),
+                             tab_dcurve_b_u8(DTAB_4448, v_4042F) << 8);
         x_E196 = x_E198 / c_7086A;
         if (x_E196 == 0)
             x_E196 = 1;

@@ -15,6 +15,6 @@ void sa_n_curve(void) /* 430069: 0x3EC4C; name inferred */
     if ((sa_pump_relay_cmd && x_E3AC == 0) || b_FD46_13) {
         b_FD46_13 = 0;
         b_FD46_14 = 0;
-        x_E3AC = tab_curve_near_u16(VSEL(0x4EBA, 0x4B1E), n_32);
+        x_E3AC = tab_curve_near_u16(DTAB_4EBA, n_32);
     }
 }

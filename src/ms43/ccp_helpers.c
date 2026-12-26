@@ -16,13 +16,13 @@ void ccp_odt_init(struct rec16 *p, uint16 count, uint16 idx) /* 430069: 0x46DAC;
 	while (count-- != 0) {
 		p->f1 = (uint8)idx++;
 		p->f0 = ZEROS_FF1C;
-		p->fw[6] = VSEL(0x5E7C, 0x59D0);
-		p->fw[5] = VSEL(0x5E7C, 0x59D0);
-		p->fw[4] = VSEL(0x5E7C, 0x59D0);
-		p->fw[3] = VSEL(0x5E7C, 0x59D0);
-		p->fw[2] = VSEL(0x5E7C, 0x59D0);
-		p->fw[1] = VSEL(0x5E7C, 0x59D0);
-		p->fw[0] = VSEL(0x5E7C, 0x59D0);
+		p->fw[6] = DTAB_5E7C;
+		p->fw[5] = DTAB_5E7C;
+		p->fw[4] = DTAB_5E7C;
+		p->fw[3] = DTAB_5E7C;
+		p->fw[2] = DTAB_5E7C;
+		p->fw[1] = DTAB_5E7C;
+		p->fw[0] = DTAB_5E7C;
 		p++;
 	}
 }
@@ -38,7 +38,7 @@ uint16 ccp_copy_id_segments(uint8 *dst) /* 430069: 0x46DE8; name inferred */
 	const struct cpseg *d;
 	uint16 n, cnt;
 	const uint8 *s;
-	d = (const struct cpseg *)VSEL(0x5E80, 0x59D4);
+	d = (const struct cpseg *)DTAB_5E80;
 	cnt = 0;
 	for (; d->n != 0; d++) {
 		s = d->p;

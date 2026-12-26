@@ -178,7 +178,7 @@ void ee_read_word(void) /* 430069: 0x3D88E; name inferred */
 /* ee_event_3e_enqueue (037 f37_3F4E2): queues event code 0x3E/0x3F in the task_q_lo_buf ring (head task_q_lo_wr, tail task_q_lo_rd, b_FD84_8 = overrun) */
 void ee_event_3e_enqueue(void) /* 430069: 0x3D8E6 */
 {
-    task_q_lo_buf[task_q_lo_wr] = VSEL(0x3E, 0x3F);
+    task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_3E;
     task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
     if (task_q_lo_wr == task_q_lo_rd) {
         b_FD84_8 = 1;
@@ -300,7 +300,7 @@ uint8 ee_write_block(uint16 a, uint16 n, uint8 poll) /* 430069: 0x3D918 */
 /* ee_event_3f_enqueue (037 f37_3F7F6): queues event code 0x3F/0x40 in the task_q_lo_buf ring, as ee_event_3e_enqueue */
 void ee_event_3f_enqueue(void) /* 430069: 0x3DBFA */
 {
-    task_q_lo_buf[task_q_lo_wr] = VSEL(0x3F, 0x40);
+    task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_3F;
     task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
     if (task_q_lo_wr == task_q_lo_rd) {
         b_FD84_8 = 1;
@@ -538,7 +538,7 @@ void ee_startup_restore_all(void) /* 430069: 0x30418; name inferred */
 	fmon_report_ee(0x3F);
 	b_FDBA_10 = fmon_fault_active;
 	if (v_4155C & 0x20)
-		v_410E8 &= VSEL(0xFBFF, 0xFFBF);
+		v_410E8 &= FLT_W410E8_KEEP_MASK;
 	rom_crc_status |= 0x1084;
 	vlim_brake_switch_read();
 	fcut_pattern();

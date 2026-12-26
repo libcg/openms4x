@@ -488,7 +488,7 @@ void can_i_f8dc_status_check(void) /* 430069: 0x45C80 */
         ccp_err_code = 0x20;
         v_41B90 = 0;
         ccp_tx_payload_b1 = v_41B92 = v_41B93 = v_41B94 = v_41B95 = 0x55;
-        task_q_hi_buf[task_q_hi_wr] = VSEL(0x39, 0x3A);
+        task_q_hi_buf[task_q_hi_wr] = TASKQ_CODE_39;
         task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F;
         if (task_q_hi_wr == task_q_hi_rd) {
             flag_task_q_hi_ovf = 1;

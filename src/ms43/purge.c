@@ -34,8 +34,8 @@
         cp_lam_adapt_err = OFS16_ZERO; \
     }
 
-struct ctx { uint8 pad0[8]; uint16 w08; uint8 pad1[0x20 - 0x0A]; uint16 w20; uint8 pad2[VSEL(0xB3, 0xAE) - 0x22]; uint8 bB3;
-             uint8 pad3[VSEL(0xC5, 0xBF) - VSEL(0xB4, 0xAF)]; uint8 bC5; uint8 bC6; };
+struct ctx { uint8 pad0[8]; uint16 w08; uint8 pad1[0x20 - 0x0A]; uint16 w20; uint8 pad2[LA_B3 - 0x22]; uint8 bB3;
+             uint8 pad3[LA_C5b - CH_OFS_B4]; uint8 bC5; uint8 bC6; };
 
 struct ax { uint16 w0; uint16 w2; uint16 w4; uint16 w6; uint16 w8; };
 
@@ -88,11 +88,11 @@ void cppwm_calc(void) /* 430069: 0x20070; name inferred */
     v_4012A = 0;
     fac_ramp_cp = 0x10;
     if (c_lam_ctl_conf == 0)
-        v_u16_4071A = VSEL(0x8C6A, 0x8BE6);
+        v_u16_4071A = EOL_REC_8C6A;
     else if (cfg_cat_2bank_2o2 || cfg_cat_2bank_4o2)
-        v_u16_4071A = VSEL(0x8DD8, 0x8D44);
+        v_u16_4071A = EOL_REC_8DD8;
     else
-        v_u16_4071A = VSEL(0x8C6A, 0x8BE6);
+        v_u16_4071A = EOL_REC_8C6A;
     dmtl_lam_diff_snapshot();
     v_40131 = 0xFF;
     b_FD92_1 = 0;
@@ -138,9 +138,9 @@ void cp_ctrl_main_step(void) /* 430069: 0x201AC, 430037: 0x201AC */
         b_FD94_15 = 0;
         v_4071E = cps_flow_map_lookup();
         if (flag_eol_mode_active)
-            v_40738 = tab_map_u16(VSEL(0x001E169CUL, 0x001E13D6UL));
+            v_40738 = tab_map_u16(CAL_1E169C);
         else
-            v_40738 = tab_map_u16(VSEL(0x001E178CUL, 0x001E14C6UL));
+            v_40738 = tab_map_u16(CAL_1E178C);
         v_40724 = util_maf_corr_div_map(v_4071E);
 
         if (!b_FD94_7 || cp_tmr_nz(v_40132)) {

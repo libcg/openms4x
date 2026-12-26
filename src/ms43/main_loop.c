@@ -43,7 +43,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
         if (b_FD84_9) {
             b_FD84_9 = 0;
             b_FD78_5 = 1;
-            ENQ_HI(VSEL(0x33, 0x34));
+            ENQ_HI(TASKQ_CODE_33);
             if (b_FD34_9) {
                 if (b_FD34_0)
                     f_2DD6C();
@@ -87,10 +87,10 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                 ENQ_MID(0x26);
                 ENQ_HI(0x25);
 #endif
-                ENQ_HI(VSEL(0x35, 0x36));
-                ENQ_MID(VSEL(0x32, 0x33));
-                ENQ_HI(VSEL(0x34, 0x35));
-                ENQ_MID(VSEL(0x2D, 0x2E));
+                ENQ_HI(TASKQ_CODE_35);
+                ENQ_MID(TASKQ_CODE_32);
+                ENQ_HI(TASKQ_CODE_34);
+                ENQ_MID(TASKQ_CODE_2D);
                 if (b_FD34_9) {
                     if (b_FD6E_1)
                         cal_blk_chk_bank0();
@@ -98,13 +98,13 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                         can_ch6_pend_set();
                     ENQ_MID(5);
                     ENQ_HI(0x19);
-                    ENQ_MID(VSEL(0x36, 0x37));
+                    ENQ_MID(TASKQ_CODE_36);
                     f_31558();
                     lam_adc_channels_sample();
                     ENQ_MID(10);
                     ENQ_MID(0x1C);
                     if ((v_40C94 & v_40E02 & 0x0608) != 0x0608 &&
-                        (eol_test_mode == 2 || v_40C68 == VSEL(0x8DD8, 0x8D44)))
+                        (eol_test_mode == 2 || v_40C68 == EOL_REC_8DD8))
                         ENQ_MID(0x28);
                     ENQ_MID(0x29);
                     task_ring_push_2e();
@@ -119,14 +119,14 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     ENQ_MID(0x1B);
                     f_2D63C();
                     if (!b_FD96_10 && (main_loop_tick & 1) == 1)
-                        ENQ_LO(VSEL(0x30, 0x31));
+                        ENQ_LO(TASKQ_CODE_30);
                     if (b_FD80_12) {
                         b_FD80_12 = 0;
                         x_E3BA = x_E5FE;
                     }
                 }
                 if (!b_FD6E_1 && b_FD1C_5)
-                    ENQ_HI(VSEL(0x37, 0x38));
+                    ENQ_HI(TASKQ_CODE_37);
                 for (i = 0; i < 0x13; i++) {
                     n = x_E39E[i];
                     if (n != 0) {
@@ -162,7 +162,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
 #endif
                     f_2EAD8();
                 }
-                for (i = 0; i < VSEL(0x26, 0x25); i++) {
+                for (i = 0; i < MAIN_LOOP_COUNT_26; i++) {
                     n = x_u16_arr_E3C4[i];
                     if (n != 0) {
                         if (--n == 0) {
@@ -188,7 +188,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     ENQ_LO(0x1A);
                     ENQ_LO(0x1E);
                 }
-                for (i = 0; i < VSEL(0x13, 0x12); i++) {
+                for (i = 0; i < MAIN_LOOP_COUNT_13; i++) {
                     n = x_u16_arr_E410[i];
                     if (n != 0) {
                         if (--n == 0) {

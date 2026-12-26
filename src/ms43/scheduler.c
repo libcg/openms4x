@@ -126,7 +126,7 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
         n_min_puc = tab_curve_u8(ip_n_min_puc__tco);
         iga_tco_is = tab_curve_u8(ip_iga_tco_is__tco);
         n_min_accin_puc = tab_curve_u8(ip_n_min_accin_puc__tco);
-        v_40892 = tab_curve_near_u16(VSEL(0x4EDA, 0x4B36), tco);
+        v_40892 = tab_curve_near_u16(DTAB_4EDA, tco);
         tco_diag_select();
         break;
     case 3:
@@ -704,7 +704,7 @@ extern bit b_FDDC_8, b_FDDC_9, b_FDDC_10, b_FDDC_11, b_FDDC_12, b_FDDC_14, b_FDD
     x_E7DB = (uint8)~(uint8)i_FDAE; \
     i_FDAE = 0; \
     scratch_bit0 = b_FD08_9; \
-    scratch_bit1 = VSEL(b_FD0A_6, 0); \
+    scratch_bit1 = SCHED_MON_BIT_FD0A_6; \
     scratch_bit2 = 0; \
     b_FDAE_3 = 0; \
     scratch_bit4 = b_FD0C_9; \
@@ -885,9 +885,6 @@ extern void sens_teg_diag_step(void);
 extern void fmon_flt012_cycle_diag(void);
 extern uint8 tab_dcurve_b_u8_idx(uint16 t, uint16 x);
 extern bit b_FD2E_10, b_FD2E_9;
-#define TB_f58740_1   VSEL(0x001D0385, 0x001D034B)   /* vs axis (y) of TB_f58740_2 */
-#define TB_f58740_2   VSEL(0x001D281E, 0x001D26CB)   /* -> v_401CA */
-#define TB_f58740_3   VSEL(0x46D4, 0x4544)           /* tco limit over tia + 0x80 */
 void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 {
 	if (flag_igk_on && x_E2A4 < 0xFFFF) {
@@ -1014,7 +1011,7 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 /* task_queue_hi_push_2b (037 0x1FC86): queues event code 0x2B/0x2C in the task_q_hi_buf ring (head task_q_hi_wr, tail task_q_hi_rd, flag_task_q_hi_ovf = overrun), as can.c */
 void task_queue_hi_push_2b(void) /* 430069: 0x1FA1E; name inferred */
 {
-    task_q_hi_buf[task_q_hi_wr] = VSEL(0x2B, 0x2C);
+    task_q_hi_buf[task_q_hi_wr] = TASKQ_CODE_2B;
     task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F;
     if (task_q_hi_wr == task_q_hi_rd) {
         flag_task_q_hi_ovf = 1;
@@ -1025,7 +1022,7 @@ void task_queue_hi_push_2b(void) /* 430069: 0x1FA1E; name inferred */
 /* task_queue_lo_push_2c (037 0x1FCB8): queues event code 0x2C/0x2D in the task_q_lo_buf ring (head task_q_lo_wr, tail task_q_lo_rd, b_FD84_8 = overrun), as ee_event_3e_enqueue */
 void task_queue_lo_push_2c(void) /* 430069: 0x1FA50; name inferred */
 {
-    task_q_lo_buf[task_q_lo_wr] = VSEL(0x2C, 0x2D);
+    task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_2C;
     task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
     if (task_q_lo_wr == task_q_lo_rd) {
         b_FD84_8 = 1;
@@ -1071,7 +1068,7 @@ void sched_task_flag_debounce(void) /* 430069: 0x1BC50; name inferred */
 void task_queue_lo_push_2f(void) /* 430069: 0x1F076; name inferred */
 {
 	x_E404 = 2;
-	task_q_lo_buf[task_q_lo_wr] = VSEL(0x2F, 0x30);
+	task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_2F;
 	task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
 	if (task_q_lo_wr == task_q_lo_rd) {
 		b_FD84_8 = 1;
@@ -1169,7 +1166,7 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
 	if (cam_pulse_diag_cnt == 1 || cam_pulse_diag_cnt == 4) {
 		if (cam_pulse_diag_cnt == 1)
 			vanos_cam_ctrl_en = 1;
-		task_q_hi_buf[task_q_hi_wr] = VSEL(0x2A, 0x2B);
+		task_q_hi_buf[task_q_hi_wr] = TASKQ_CODE_2A;
 		task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F;
 		if (task_q_hi_wr == task_q_hi_rd) {
 			flag_task_q_hi_ovf = 1;
@@ -1185,7 +1182,7 @@ void task_queue_hi_push_sync(void) /* 430069: 0x3F044; name inferred */
 		}
 	} else if (b_FD1C_5) {
 		fv_41CE8 = cyl_idx_cur;
-		task_q_hi_buf[task_q_hi_wr] = VSEL(0x3A, 0x3B);
+		task_q_hi_buf[task_q_hi_wr] = TASKQ_CODE_3A;
 		task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F;
 		if (task_q_hi_wr == task_q_hi_rd) {
 			flag_task_q_hi_ovf = 1;
@@ -1352,7 +1349,7 @@ void task_queue_push_can_evt(void) /* 430069: 0x46BEC; name inferred */
 {
 	if (b_FD6E_8) {
 		b_FD6E_8 = 0;
-		task_q_lo_buf[task_q_lo_wr] = VSEL(0x38, 0x39);
+		task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_38;
 		task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
 		if (task_q_lo_wr == task_q_lo_rd) {
 			b_FD84_8 = 1;
@@ -1361,7 +1358,7 @@ void task_queue_push_can_evt(void) /* 430069: 0x46BEC; name inferred */
 	}
 	if (b_FD6E_9) {
 		b_FD6E_9 = 0;
-		task_q_hi_buf[task_q_hi_wr] = VSEL(0x3D, 0x3E);
+		task_q_hi_buf[task_q_hi_wr] = TASKQ_CODE_3D;
 		task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F;
 		if (task_q_hi_wr == task_q_hi_rd) {
 			flag_task_q_hi_ovf = 1;

@@ -258,7 +258,7 @@ void fmon_report_ee(uint16 m) /* 430069: 0x2B584; name inferred */
         }
     } else {
         if (!fmon_entry_latch) {
-            fmem_active_ids[fmem_active_cnt] = VSEL(0x4A, 0x46);
+            fmem_active_ids[fmem_active_cnt] = FMEM_ACTIVE_ID_END;
             fmem_stored_ids[fmem_stored_cnt] = fmem_active_ids[fmem_active_cnt];
             fmem_active_cnt++;
             fmem_stored_cnt++;
@@ -634,7 +634,7 @@ void fmon_capture_env(uint8 n) /* 430069: 0x41010; name inferred */
         v_41048 = iga_cyl_1;
         v_41049 = (uint8)sa_pump_relay_cmd;
 #endif
-        v_4104A = VSEL(v_401BA, HI_BYTE(eng_load));   /* reply 4 value; 430037 keeps the high byte of eng_load */
+        v_4104A = FMEM_REPLY4_VALUE;   /* reply 4 value; 430037 keeps the high byte of eng_load */
         v_4104B = vs;
 #if SW_VERSION == 430069
         tab_axis_x_u16(ldp_v_tco__tco, v_tco);

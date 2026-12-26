@@ -43,46 +43,8 @@ struct camctl_cal {
 #else
 #define MUL_U16_SAT mul_u16_sat
 #endif
-#define TB_f32C92_AXISIDX   VSEL(0x001D0036, 0x001D0036)
-#define TB_f32C92_CURVEIDX  VSEL(0x001D1E27, 0x001D1D5B)
-#define TB_f32C92_AXVB      VSEL(0x001D03A8, 0x001D036E)
-#define TB_f32C92_FACVB     VSEL(0x001D28D8, 0x001D2785)
-#define TB_f32C92_AXTMAG    VSEL(0x001D0605, 0x001D05A4)
-#define TB_f32C92_AXVB2     VSEL(0x001D060C, 0x001D05AB)
-#define TB_f32C92_HPWM      VSEL(0x001D3858, 0x001D3813)
-#define TB_f32C92_X1        VSEL(0x001D0C32, 0x001D0B64)
-#define TB_f32C92_Y1        VSEL(0x001D0C40, 0x001D0B72)
-#define TB_f32C92_M1A       VSEL(0x001D236C, 0x001D2221)
-#define TB_f32C92_M1B       VSEL(0x001D2184, 0x001D2039)
-#define TB_f32C92_M1C       VSEL(0x001D2278, 0x001D212D)
-#define TB_f32C92_M1D       VSEL(0x001D2090, 0x001D1F45)
-#define TB_f32C92_X2        VSEL(0x001D0C10, 0x001D0B42)
-#define TB_f32C92_C2A       VSEL(0x001D235C, 0x001D2211)
-#define TB_f32C92_C2B       VSEL(0x001D2174, 0x001D2029)
-#define TB_f32C92_C2C       VSEL(0x001D2268, 0x001D211D)
-#define TB_f32C92_C2D       VSEL(0x001D2080, 0x001D1F35)
-#define TB_f32C92_Y2        VSEL(0x001D0C4E, 0x001D0B80)
-#define TB_f32C92_M3A       VSEL(0x001D2390, 0x001D2245)
-#define TB_f32C92_M3B       VSEL(0x001D21A8, 0x001D205D)
-#define TB_f32C92_M3C       VSEL(0x001D229C, 0x001D2151)
-#define TB_f32C92_M3D       VSEL(0x001D20B4, 0x001D1F69)
-#define TB_f32C92_AXN       VSEL(0x001D081F, 0x001D078D)
-#define TB_f32C92_AXL       VSEL(0x001D0823, 0x001D0791)
-#define TB_f32C92_MAP1      VSEL(0x001E0352, 0x001E017D)
-#define TB_f32C92_MAP2      VSEL(0x001E0368, 0x001E0193)
-#define TB_f32C92_MAP3      VSEL(0x001E035F, 0x001E018A)
-#define TB_f32C92_MAP4      VSEL(0x001E0349, 0x001E0174)
 
 /* near calibration tables and fault definitions */
-#define NT_f32C92_DCURVE    VSEL(0x4A0A, 0x47D0)
-#define NT_f32C92_DMAP1     VSEL(0x49CE, 0x4794)
-#define NT_f32C92_DMAP2     VSEL(0x49C2, 0x4788)
-#define FD_f32C92_068       VSEL(0x5666, 0x526A)
-#define FD_f32C92_071       VSEL(0x56A8, 0x52AC)
-#define FD_f32C92_069       VSEL(0x567C, 0x5280)
-#define FD_f32C92_072       VSEL(0x56BE, 0x52C2)
-#define CAL_f32C92_IN       VSEL(0x4A12, 0x47D8)
-#define CAL_f32C92_EX       VSEL(0x4A3C, 0x4802)
 
 extern const uint8 c_6CA66, c_70E2C, c_70B08, c_70B09, c_70B0B, c_70BB0, c_70BB1, c_70BB2, c_70BB3;
 extern const uint8 c_70A38, c_70A7D, c_70AFF, c_70B00, c_70B03, c_70B04, c_70B05, c_70B07, c_70B0C;
@@ -396,8 +358,8 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                 v_40A96.m_40976[i] = v_40ADE;
             } while (i != 0);
             b_FD38_15 = 1;
-            FLT_A(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, VSEL(~0x0010, ~0x0001))
-            FLT_A(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, VSEL(~0x0080, ~0x0008))
+            FLT_A(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, MASK_NOT_0010)
+            FLT_A(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, MASK_NOT_0080)
             v_40964 = c_70B09 - c_70B05;
             v_40965 = c_70B09 - c_70B00 + c_70B05;
             v_40AD2 = c_70B08 - c_70B05;
@@ -413,11 +375,11 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                                 v_40C0C = lerp_u16(v_40C0C, (uint16)v_40973 << 8, (uint16)c_70B37 << 8);
                                 v_40958 = c_70B09 - (uint16)v_40C0D;
                                 if (sub_u8_sat(c_70B09, c_70B07) <= v_40C0D && add_u8_sat(c_70B09, c_70B07) >= v_40C0D) {
-                                    FLT_A4(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, VSEL(~0x0010, ~0x0001))
+                                    FLT_A4(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, MASK_NOT_0010)
                                 } else {
                                     if (abs_s16_to_u16(v_40958) > c_70B95) {
                                         fmon_fault_type = 8;
-                                        FLT_A4(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, VSEL(~0x0010, ~0x0001))
+                                        FLT_A4(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, MASK_NOT_0010)
                                     }
                                     if (v_40973 > c_70B09)
                                         v_40958 = -c_70B07;
@@ -447,11 +409,11 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                                 v_40C0A = lerp_u16(v_40C0A, (uint16)v_40AE1 << 8, (uint16)c_70B37 << 8);
                                 v_40AC6 = c_70B08 - (uint16)v_40C0B;
                                 if (sub_u8_sat(c_70B08, c_70B07) <= v_40C0B && add_u8_sat(c_70B08, c_70B07) >= v_40C0B) {
-                                    FLT_A4(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, VSEL(~0x0080, ~0x0008))
+                                    FLT_A4(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, MASK_NOT_0080)
                                 } else {
                                     if (abs_s16_to_u16(v_40AC6) > c_70B95) {
                                         fmon_fault_type = 8;
-                                        FLT_A4(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, VSEL(~0x0080, ~0x0008))
+                                        FLT_A4(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, MASK_NOT_0080)
                                     }
                                     if (v_40AE1 > c_70B08)
                                         v_40AC6 = -c_70B07;
@@ -747,7 +709,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             v_40C16 = cap_time32_t8(&T8_F052);
             camctl_position_ctrl(&v_40928, (const struct camctl_cal *)CAL_f32C92_IN, &i_FDA2);
             if (b_FDA2_7) {
-                FLT_A(FLT_069, (const uint8 *)FD_f32C92_069, b_FDBA_5, v_41520, VSEL(~0x0020, ~0x0002))
+                FLT_A(FLT_069, (const uint8 *)FD_f32C92_069, b_FDBA_5, v_41520, MASK_NOT_0020)
             }
             if (b_FD82_4) {
                 b_FDA4_6 = 1;
@@ -757,7 +719,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             v_40C16 = cap_time32_t8(&T8_F052);
             camctl_position_ctrl(&v_40A96, (const struct camctl_cal *)CAL_f32C92_EX, &i_FDA4);
             if (b_FDA4_7) {
-                FLT_A(FLT_072, (const uint8 *)FD_f32C92_072, b_FDBA_8, v_41544, VSEL(~0x0100, ~0x0010))
+                FLT_A(FLT_072, (const uint8 *)FD_f32C92_072, b_FDBA_8, v_41544, MASK_NOT_0100)
             }
             if (v_4021B >= 2) {
                 v_40C06 = v_40972 - v_40214;
@@ -809,7 +771,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                             v_414FF = c_70A93 >> 1;
                         } else if (v_414FF == 0) {
                             fmon_fault_type = 8;
-                            FLT_A(FLT_069, (const uint8 *)FD_f32C92_069, b_FDBA_5, v_41520, VSEL(~0x0020, ~0x0002))
+                            FLT_A(FLT_069, (const uint8 *)FD_f32C92_069, b_FDBA_5, v_41520, MASK_NOT_0020)
                         }
                     } else {
                         b_FD38_13 = 1;
@@ -883,7 +845,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                             v_41523 = c_70A93 >> 1;
                         } else if (v_41523 == 0) {
                             fmon_fault_type = 8;
-                            FLT_A(FLT_072, (const uint8 *)FD_f32C92_072, b_FDBA_8, v_41544, VSEL(~0x0100, ~0x0010))
+                            FLT_A(FLT_072, (const uint8 *)FD_f32C92_072, b_FDBA_8, v_41544, MASK_NOT_0100)
                         }
                     } else {
                         b_FD38_12 = 1;

@@ -33,8 +33,6 @@ void lam_clamp(uint16 *p) /* 430069: 0x5D086; name inferred */
    lam_lch_avg_check and lam_lch_delta_check whenever the byte at C5 changes).  If a blocking condition holds, it recentres the block like
    lam_clamp.  Otherwise, once the byte has moved far enough from its last value, it runs either the factor
    adaptation (ti_ad_fac_update) or the additive one (ti_ad_add_step) and limits the four lambda words by the result. */
-#define LA_B2   VSEL(0xB2, 0xAD)
-#define LA_C5   VSEL(0xC5, 0xBF)
 extern const uint16 c_70780, c_707C2;
 extern const uint8 c_70D51, c_70BBD, c_70BBC, c_70BD8, c_70BD7, c_70D33, c_70D34, c_70D35;
 extern uint8 tia;
@@ -126,8 +124,6 @@ extern void lsh_pwm_duty_store(uint8 *p), lsh_pwm_slot_start(uint8 *p);
 #else
 #define V69_3B45C(x) (x)
 #endif
-#define ldp_751F6 VSEL(0x001D11F6, 0x001D10BE)
-#define ip_759C6 VSEL(0x001D39C6, 0x001D393B)
 void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 {
 	uint8 mask, step, last;

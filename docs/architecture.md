@@ -321,7 +321,7 @@ The EWS exchange protocol is not decoded.
 - Header at `0x73FE0`: CRC16, range count, ranges. Version ident at `0x70008` and `0x70042`.
 - 287 far table descriptors (`src/ms43/calobj.h`) and about 550 scalars use the
   MS4x calibration names; 284 descriptor addresses map between the versions
-  (`VSEL(v69, v37)`).
+  (defined per version in `src/ms43/ver/<SW_VERSION>/cal.h`).
 - `make` builds the code region and a zero-cal image; `make merge DONOR=...`
   adds a calibration ([cal/README.md](../cal/README.md)).
 

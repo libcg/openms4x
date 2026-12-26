@@ -34,26 +34,6 @@ extern uint8 tab_dcurve_b_u8(uint16 t, uint8 x);
 extern uint8 tab_dcurve_w_u8_idx(uint16 t, uint16 x);
 extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
 
-#define T_4122 VSEL(0x4122, 0x410A)
-#define T_412E VSEL(0x412E, 0x4116)
-#define T_401E VSEL(0x401E, 0x4006)
-#define T_4032 VSEL(0x4032, 0x401A)
-#define T_403E VSEL(0x403E, 0x4026)
-#define T_4052 VSEL(0x4052, 0x403A)
-#define T_4066 VSEL(0x4066, 0x404E)
-#define T_4136 VSEL(0x4136, 0x4122)
-#define T_4076 VSEL(0x4076, 0x405E)
-#define T_406E VSEL(0x406E, 0x4056)
-#define T_413E VSEL(0x413E, 0x412A)
-#define T_407E VSEL(0x407E, 0x4066)
-#define T_4086 VSEL(0x4086, 0x406E)
-#define T_408E VSEL(0x408E, 0x4076)
-#define T_4146 VSEL(0x4146, 0x4132)
-#define T_4096 VSEL(0x4096, 0x407E)
-#define T_414E VSEL(0x414E, 0x4086)
-#define T_409E VSEL(0x409E, 0x408A)
-#define T_40AA VSEL(0x40AA, 0x4092)
-#define T_402A VSEL(0x402A, 0x4012)
 
 /* 430037 counterparts whose 069 names map elsewhere in link/v37-addrs.json (c_709B0 -> 708E9) */
 #if SW_VERSION == 430037
@@ -152,13 +132,13 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
     if (x_E06A > c_709B0) x_E06A = c_709B0;
     x_E068 = mul_u16_shr13_sat(x_E06A, x_E05A);
     if (x_E068 > c_709B0) x_E068 = c_709B0;
-    tab_axis_x_u16(VSEL(0x001D0FDE, 0x001D0EE8), x_E0E4);
-    tab_axis_y_u16(VSEL(0x001D1000, 0x001D0F0A), x_E32C);
-    v_40022 = tab_map_u8(VSEL(0x001D30A5, 0x001D30A8));
+    tab_axis_x_u16(CAL_1D0FDE, x_E0E4);
+    tab_axis_y_u16(CAL_1D1000, x_E32C);
+    v_40022 = tab_map_u8(CAL_1D30A5);
     if (b_FD38_15) {
-        v_40025 = lerp_u8_q5(tab_map_u8(VSEL(0x001D2FE5, 0x001D2FE8)), v_40022, v_s8_4020B);
+        v_40025 = lerp_u8_q5(tab_map_u8(CAL_1D2FE5), v_40022, v_s8_4020B);
     } else {
-        v_40025 = tab_map_u8(VSEL(0x001D2FE5, 0x001D2FE8));
+        v_40025 = tab_map_u8(CAL_1D2FE5);
     }
     x_E02A = tab_curve_near_u16(T_402A, sub_u8_sat(v_40025, v_401C1));
 
@@ -271,20 +251,20 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
 
     w8 = muldiv_u16_sat(v_406AA, tab_curve_near_u16(T_403E, div_frac_u8_sat(sub_u16_sat((uint16)tab_dmap_bw_u8(T_4032, v_4007F, v_406A6) + x_E2F6, 0x0100), x_E2F6)), x_E0E4);
     if (!flt_tps_ch1_latch || !flt_tps_ch2_latch) {
-        tab_axis_x_u8(VSEL(0x001D0632, 0x001D05C8), v_4007F);
-        tab_axis_y_u16(VSEL(0x001D1204, 0x001D10CC), x_E15E);
-        w9 = tab_map_u16(VSEL(0x001E2AEE, 0x001E2774));
+        tab_axis_x_u8(TB_f1A8BA_1, v_4007F);
+        tab_axis_y_u16(TB_f1A8BA_2, x_E15E);
+        w9 = tab_map_u16(TB_f1A8BA_3);
     } else {
         w9 = (uint16)tab_dcurve_b_u8(T_4052, v_4007F) << 8;
-        tab_axis_x_u8(VSEL(0x001D0632, 0x001D05C8), v_4007F);
+        tab_axis_x_u8(TB_f1A8BA_1, v_4007F);
     }
     if (!flag_igk_on || opst_stop || opst_start) {
         x_E336 = 0;
     } else {
         x_E336 = add_u16_sat(w9, w8);
     }
-    tab_axis_y_u8(VSEL(0x001D0AD7, 0x001D0A04), (mul_u16_shr13_sat(x_E336, x_E05A) >> 8));
-    x_E06C = tab_map_u16(VSEL(0x001F2844, 0x001F1AF8));
+    tab_axis_y_u8(CAL_1D0AD7, (mul_u16_shr13_sat(x_E336, x_E05A) >> 8));
+    x_E06C = tab_map_u16(CAL_1F2844);
 
     if (b_FD16_9) {
         if (tq_limit_mode == 3) w9 = tab_dcurve_w_u8(T_4066, x_E15E);
@@ -305,17 +285,17 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
 
     w8 = muldiv_u16_sat(v_406AA, tab_curve_near_u16(T_403E, div_frac_u8_sat(sub_u16_sat((uint16)tab_dmap_bw_u8(T_4032, v_4007F, v_406A8) + x_E2F6, 0x0100), x_E2F6)), x_E0E4);
     if (!flt_tps_ch1_latch || !flt_tps_ch2_latch) {
-        tab_axis_x_u8(VSEL(0x001D0632, 0x001D05C8), v_4007F);
-        tab_axis_y_u16(VSEL(0x001D1204, 0x001D10CC), v_406A4);
-        w9 = tab_map_u16(VSEL(0x001E2AEE, 0x001E2774));
+        tab_axis_x_u8(TB_f1A8BA_1, v_4007F);
+        tab_axis_y_u16(TB_f1A8BA_2, v_406A4);
+        w9 = tab_map_u16(TB_f1A8BA_3);
     } else {
         w9 = (uint16)tab_dcurve_b_u8(T_4052, v_4007F) << 8;
-        tab_axis_x_u8(VSEL(0x001D0632, 0x001D05C8), v_4007F);
+        tab_axis_x_u8(TB_f1A8BA_1, v_4007F);
     }
-    tab_axis_y_u8(VSEL(0x001D0AD7, 0x001D0A04), (mul_u16_shr13_sat(add_u16_sat(w9, w8), x_E05A) >> 8));
-    x_E03E = tab_map_u16(VSEL(0x001F2844, 0x001F1AF8));
-    tab_axis_y_u8(VSEL(0x001D0AD7, 0x001D0A04), x_E33B);
-    x_E03C = tab_map_u16(VSEL(0x001F2844, 0x001F1AF8));
+    tab_axis_y_u8(CAL_1D0AD7, (mul_u16_shr13_sat(add_u16_sat(w9, w8), x_E05A) >> 8));
+    x_E03E = tab_map_u16(CAL_1F2844);
+    tab_axis_y_u8(CAL_1D0AD7, x_E33B);
+    x_E03C = tab_map_u16(CAL_1F2844);
     x_E076 = div_u32_u16_sat((uint32)x_E03C << 6, mulfrac_u16(amb_press_norm, v_4042E));
 
     x_E050 = div_frac_u16_sat(x_E03E, x_E03A << 6);

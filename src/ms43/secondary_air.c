@@ -775,10 +775,6 @@ extern struct bank_b *x_E35C;
 extern uint8 tab_dcurve_b_u8(const uint8 *tab, uint16 x);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
 
-#define TB_f3E464_1 VSEL(0x001D1234UL, 0x001D10FCUL)
-#define TB_f3E464_2 VSEL(0x001D3CA1UL, 0x001D3AC6UL)
-#define TB_f3E464_3 VSEL(0x001E2D2EUL, 0x001E29B4UL)
-#define TB_f3E464_4 VSEL(0x001D3A94UL, 0x001D3A09UL)
 
 /* Secondary-air O2-sensor response diagnostic monitor. */
 void sa_o2_response_diag(void) /* 430069: 0x3E464 */

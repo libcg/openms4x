@@ -306,6 +306,9 @@ def get_asm_units(ver):
         for h in glob.glob(os.path.join(ROOT, 'src', 'ms43', '*.h')):
             os.symlink(h, os.path.join(tmp, os.path.basename(h)))
         os.symlink(os.path.join(ROOT, 'src', 'ms43', 'generated'), os.path.join(tmp, 'generated'))
+        ver_dir = os.path.join(ROOT, 'src', 'ms43', 'ver')   # per-version headers included as ver/<SW_VERSION>/*.h
+        if os.path.isdir(ver_dir):
+            os.symlink(os.path.abspath(ver_dir), os.path.join(tmp, 'ver'))
         os.symlink(APP_OUT, os.path.join(tmp, 'asm'))
         env = dict(os.environ, SW_VERSION=str(ver))
         p = subprocess.run(

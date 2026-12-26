@@ -8,11 +8,18 @@
 #ifndef BANKST_H
 #define BANKST_H
 
+#if SW_VERSION == 430069
+#include "ver/430069/layout.h"
+#elif SW_VERSION == 430037
+#include "ver/430037/layout.h"
+#else
+#error "Unsupported SW_VERSION"
+#endif
+
 /* union w16b (a word whose bytes are also read on their own) is in ms43.h */
 union w32w { uint32 l; sint32 s; struct { uint16 lo, hi; } w; };
 
 #define BANK_A_STRIDE       0x16E                /* block A, both versions */
-#define BANK_B_STRIDE       VSEL(0x16E, 0x15E)   /* block B */
 
 #if SW_VERSION == 430037
 struct bank_a {

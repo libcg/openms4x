@@ -49,46 +49,46 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
     auto uint8 tmr;
 
     f_50462(0x001D0000UL, x_E00D);
-    v_40064 = f_5042E(VSEL(0x001D1D5BUL, 0x001D1C8FUL));
-    v_40065 = f_5042E(VSEL(0x001D1D65UL, 0x001D1C99UL));
-    v_40066 = f_5042E(VSEL(0x001D1CD2UL, 0x001D1C06UL));
-    v_40067 = f_5042E(VSEL(0x001D1F45UL, 0x001D1E6FUL));
+    v_40064 = f_5042E(CAL_1D1D5B);
+    v_40065 = f_5042E(CAL_1D1D65);
+    v_40066 = f_5042E(CAL_1D1CD2);
+    v_40067 = f_5042E(CAL_1D1F45);
 #if SW_VERSION != 430037
     v_40068 = f_5042E(0x001D1F3BUL);
 #endif
-    v_404FF = f_5042E(VSEL(0x001D1F4FUL, 0x001D1E79UL));
+    v_404FF = f_5042E(CAL_1D1F4F);
     v_u8_404FE = 0;
-    v_40069 = f_5042E(VSEL(0x001D1E75UL, 0x001D1DA9UL));
-    v_4006A = f_5042E(VSEL(0x001D1E85UL, 0x001D1DB9UL));
-    v_4006B = f_5042E(VSEL(0x001D1CC2UL, 0x001D1BF6UL));
-    v_4006C = f_5042E(VSEL(0x001D1984UL, 0x001D1738UL));
-    v_4006D = f_5042E(VSEL(0x001D197AUL, 0x001D172EUL));
-    v_404FC = f_50454(VSEL(0x001E1392UL, 0x001E118CUL));
-    v_4006E = f_5042E(VSEL(0x001D18BEUL, 0x001D1672UL));
-    v_4006F = f_5042E(VSEL(0x001D18C8UL, 0x001D167CUL));
-    i_FD8A = f_50454(VSEL(0x001E134EUL, 0x001E1148UL));
-    i_FD86 = f_50454(VSEL(0x001E1326UL, 0x001E1120UL));
-    i_FD88 = f_50454(VSEL(0x001E133AUL, 0x001E1134UL));
+    v_40069 = f_5042E(CAL_1D1E75);
+    v_4006A = f_5042E(CAL_1D1E85);
+    v_4006B = f_5042E(CAL_1D1CC2);
+    v_4006C = f_5042E(CAL_1D1984);
+    v_4006D = f_5042E(CAL_1D197A);
+    v_404FC = f_50454(CAL_1E1392);
+    v_4006E = f_5042E(CAL_1D18BE);
+    v_4006F = f_5042E(CAL_1D18C8);
+    i_FD8A = f_50454(CAL_1E134E);
+    i_FD86 = f_50454(CAL_1E1326);
+    i_FD88 = f_50454(CAL_1E133A);
 
     ramp = v_404FE;
     tmr = v_40069;
 
     if (b_FD86_0) {
         if (v_40065 > v_40064) {
-            f_50060(VSEL(0x001F2C23UL, 0x001F1ED7UL), v_40066);
-            f_50002(VSEL(0x001F2C2CUL, 0x001F1EE0UL), v_40065);
-            a = f_5029A(VSEL(0x001E10A1UL, 0x001E0E30UL));
+            f_50060(CAL_1F2C23, v_40066);
+            f_50002(CAL_1F2C2C, v_40065);
+            a = f_5029A(CAL_1E10A1);
             v_40070 = v_40065;
         } else {
-            f_50060(VSEL(0x001F2C23UL, 0x001F1ED7UL), v_40066);
-            f_50002(VSEL(0x001F2C2CUL, 0x001F1EE0UL), v_40064);
-            a = f_5029A(VSEL(0x001E10A1UL, 0x001E0E30UL));
+            f_50060(CAL_1F2C23, v_40066);
+            f_50002(CAL_1F2C2C, v_40064);
+            a = f_5029A(CAL_1E10A1);
             v_40070 = v_40064;
         }
 
-        f_50060(VSEL(0x001F2BFFUL, 0x001F1EB3UL), v_40066);
-        f_50002(VSEL(0x001F2C08UL, 0x001F1EBCUL), v_4006A);
-        a = f_51174(a, f_5029A(VSEL(0x001E1061UL, 0x001E0DF0UL)));
+        f_50060(CAL_1F2BFF, v_40066);
+        f_50002(CAL_1F2C08, v_4006A);
+        a = f_51174(a, f_5029A(CAL_1E1061));
 
         if (a > f_51174(v_40067, c_70D69))
             ;
@@ -119,9 +119,9 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
 
     cnt = v_404FC;
     if (b_FD86_0) {
-        f_50060(VSEL(0x001D0521UL, 0x001D04DDUL), v_40066);
-        f_50002(VSEL(0x001D052AUL, 0x001D04E6UL), v_4006B);
-        b = f_5115E(f_5029A(VSEL(0x001D3195UL, 0x001D3198UL)), (sint8)(v_4006D - 0x80));
+        f_50060(CAL_1D0521, v_40066);
+        f_50002(CAL_1D052A, v_4006B);
+        b = f_5115E(f_5029A(CAL_1D3195), (sint8)(v_4006D - 0x80));
 
         v_40077 = (uint8)(avg = ~((uint16)(v_4006C + v_4006C + v_4006C + v_4006C + v_4006C + v_4006C) / 6));
         v_40078 = b;
@@ -131,8 +131,8 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
             b -= (uint8)avg;
         v_40075 = b;
 
-        f_50060(VSEL(0x001D0314UL, 0x001D02DAUL), b);
-        b = f_50262(VSEL(0x001D263FUL, 0x001D24ECUL));
+        f_50060(CAL_1D0314, b);
+        b = f_50262(CAL_1D263F);
         v_40076 = b;
 
         if (cnt == 0 || !b_FD86_13) {
@@ -144,18 +144,18 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
         if (cnt != 0 && !b_FD86_14 && !b_FD86_15)
             cnt--;
 
-        f_50060(VSEL(0x001D0AE9UL, 0x001D0A16UL), v_40066);
-        f_50002(VSEL(0x001D0AFAUL, 0x001D0A27UL), v_4006B);
-        b = f_51A16(b, f_5029A(VSEL(0x001E1121UL, 0x001E0EA4UL)));
+        f_50060(CAL_1D0AE9, v_40066);
+        f_50002(CAL_1D0AFA, v_4006B);
+        b = f_51A16(b, f_5029A(CAL_1E1121));
         v_40072 = b;
         v_404FC = cnt;
     }
 
     if (b_FD86_0) {
         v_40073 = dif = f_51BC4(v_40072, v_404FF);
-        f_50060(VSEL(0x001D0ACDUL, 0x001D09FAUL), v_40066);
-        f_50002(VSEL(0x001D0AD2UL, 0x001D09FFUL), v_404FF);
-        v_40074 = lim = f_5029A(VSEL(0x001E10E1UL, 0x001E0E70UL));
+        f_50060(CAL_1D0ACD, v_40066);
+        f_50002(CAL_1D0AD2, v_404FF);
+        v_40074 = lim = f_5029A(CAL_1E10E1);
         if (dif > lim) {
             if (f_11F94(&v_4006E, 0, c_70A74, c_70ABF))
                 b_FD88_14 = 1;

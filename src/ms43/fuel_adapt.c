@@ -21,7 +21,7 @@ extern /* fuel_adapt_ratio_scale scales p[10] by div_frac_u16_sat, keeping the s
 #define NEG_LIM 0xB000      /* -ABS_LIM as uint16 */
 uint16 fuel_adapt_ratio_scale(uint16 *p);
 
-struct ch5a { uint16 w[0x0C]; uint16 w18; uint16 pad1a[VSEL(0x26, 0x24)]; uint16 w66; uint16 pad68[VSEL(0x32, 0x31)]; uint16 wCC; };
+struct ch5a { uint16 w[0x0C]; uint16 w18; uint16 pad1a[CH5A_PAD1A_LEN]; uint16 w66; uint16 pad68[CH59_PAD66_LEN]; uint16 wCC; };
 
 extern const uint16 c_crlc_sum_ti_ad_fac; /* 430069: 0x70102 */
 extern const uint16 c_ti_ad_fac_mmv_dif; /* 430069: 0x70956 */
@@ -79,12 +79,12 @@ uint16 fuel_adapt_ratio_scale(uint16 *p) /* 430069: 0x5AC1A */
     v = p[10];
     if (v != 0) {
         if (v <= ABS_LIM) {
-            v = div_frac_u16_sat(v, p[VSEL(0x9E, 0x9B)]);
+            v = div_frac_u16_sat(v, p[FUEL_AD_DIV_IDX]);
             if (v > ABS_LIM)
                 v = ABS_LIM;
         } else {
             v = -v;
-            v = div_frac_u16_sat(v, p[VSEL(0x9E, 0x9B)]);
+            v = div_frac_u16_sat(v, p[FUEL_AD_DIV_IDX]);
             if (v <= ABS_LIM)
                 v = -v;
             else

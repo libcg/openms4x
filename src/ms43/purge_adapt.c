@@ -9,7 +9,7 @@
 #include "globals.h"
 #include "protos.h"
 
-struct ctx { uint8 pad0[0x20]; uint16 w20; uint8 pad1[VSEL(0xB3, 0xAE) - 0x22]; uint8 bB3; uint8 pad2[VSEL(0xC5, 0xBF) - VSEL(0xB4, 0xAF)]; uint8 bC5; };
+struct ctx { uint8 pad0[0x20]; uint16 w20; uint8 pad1[LA_B3 - 0x22]; uint8 bB3; uint8 pad2[LA_C5b - CH_OFS_B4]; uint8 bC5; };
 
 extern const sint16 c_lam_dif_hys_cp;        /* 430069: 0x706F2 */
 extern const uint16 c_cppwm_max_cor_max;     /* 430069: 0x700DE */

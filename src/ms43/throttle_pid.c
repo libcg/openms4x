@@ -96,8 +96,8 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
         x_E0CC = v8 - x_E0CA + 0x3FFF;
         x_E0CA = v8;
 
-        tab_axis_x_u16(VSEL(0x001D1358UL, 0x001D11B0UL), x_E0CA);
-        x_E0C4 = tab_curve_u16(VSEL(0x001E3544UL, 0x001E3078UL)) - 0x8000;
+        tab_axis_x_u16(CAL_1D1358, x_E0CA);
+        x_E0C4 = tab_curve_u16(CAL_1E3544) - 0x8000;
 
         if ((uint16)(c_70998 + 0x4000) < x_E0DC) {
             if (!b_FD0C_14) {
@@ -129,29 +129,29 @@ void thr_pid_pwm_step(void) /* 430069: 0x1229A */
             x_E0DE = 0;
             x_E0CC = x_E0CA;
         } else {
-            tab_axis_x_u16(VSEL(0x001D1334UL, 0x001D118CUL), x_E0CA);
-            v7 = tab_curve_u16(VSEL(0x001E3534UL, 0x001E3068UL)) - 0x8000;
-            tab_axis_x_u16(VSEL(0x001D1346UL, 0x001D119EUL), x_E0DA);
-            v7 = f_51716(v7, (uint16)tab_curve_u8(VSEL(0x001D3C6EUL, 0x001D3A93UL)) << 8);
+            tab_axis_x_u16(CAL_1D1334, x_E0CA);
+            v7 = tab_curve_u16(CAL_1E3534) - 0x8000;
+            tab_axis_x_u16(CAL_1D1346, x_E0DA);
+            v7 = f_51716(v7, (uint16)tab_curve_u8(CAL_1D3C6E) << 8);
             v7 = f_5111E(x_E0D6, v7);
             x_E0C6 = f_51584(v7, c_70E6E, c_70E70);
         }
 
-        tab_axis_x_u16(VSEL(0x001D1322UL, 0x001D117AUL), x_E0CC);
-        x_E0CE = tab_curve_u16(VSEL(0x001E3524UL, 0x001E3058UL)) - 0x8000;
+        tab_axis_x_u16(CAL_1D1322, x_E0CC);
+        x_E0CE = tab_curve_u16(CAL_1E3524) - 0x8000;
 
         if ((x_s32_E0D0 = f_510EC(((sint32)x_E0C4 << 1) << 1, f_510EC((sint32)x_E0C6, ((sint32)x_E0CE << 1) << 1))) < -131072L)
             x_s32_E0D0 = -131072L;
         else if (x_s32_E0D0 > 131071L)
             x_s32_E0D0 = 131071L;
 
-        tab_axis_x_u16(VSEL(0x001D12EEUL, 0x001D1146UL), x_E0DC);
+        tab_axis_x_u16(CAL_1D12EE, x_E0DC);
         x_E0D4 = f_5111E(x_E0D4,
-                         f_516E8(f_51BAA(tab_curve_u16(VSEL(0x001E34F4UL, 0x001E3028UL)) - 0x8000, x_E0D4),
+                         f_516E8(f_51BAA(tab_curve_u16(CAL_1E34F4) - 0x8000, x_E0D4),
                                  (uint16)c_70BDE << 8));
 
-        tab_axis_x_u8(VSEL(0x001D0708UL, 0x001D0678UL), vb_adc_raw);
-        v8 = tab_curve_u8(VSEL(0x001D3C76UL, 0x001D3A9BUL));
+        tab_axis_x_u8(CAL_1D0708, vb_adc_raw);
+        v8 = tab_curve_u8(CAL_1D3C76);
 
         if (tps_sp_cmd <= c_709A6) {
             if (abs_s16_to_u16(x_E0C8) >= f_51BFE(abs_s16_to_u16(f_518BA(c_70E66, v8 << 8)), c_70E6A)) {

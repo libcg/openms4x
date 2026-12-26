@@ -381,23 +381,6 @@ void fmon_update_active_flags(void) /* 430069: 0x24022; name inferred */
    b_FDEC_13/b_FDEA_13 before b_FDEC_10 instead of at the end. */
 inline bit nzw(uint16 x) { return x != 0; }   /* as in can.c, dmtl.c */
 /* fault numbers this function uses that faults.h does not name yet (430069, 430037) */
-#define FLT_020     VSEL(20, 16)
-#define FLT_022     VSEL(22, 18)
-#define FLT_024     VSEL(24, 20)
-#define FLT_026     VSEL(26, 22)
-#define FLT_045     VSEL(45, 41)
-#define FLT_046     VSEL(46, 42)
-#define FLT_047     VSEL(47, 43)
-#define FLT_048     VSEL(48, 44)
-#define FLT_049     VSEL(49, 45)
-#define FLT_050     VSEL(50, 46)
-#define FLT_051     VSEL(51, 47)
-#define FLT_065     VSEL(65, 61)
-#define FLT_066     VSEL(66, 62)
-#define FLT_073     VSEL(73, 69)
-#define FLT_119     VSEL(119, 113)
-#define FLT_120     VSEL(120, 114)
-#define FLT_121     VSEL(121, 115)
 extern bit b_FDEC_0;
 extern bit b_FDEA_0;
 extern bit b_FDEC_2;
@@ -1395,7 +1378,7 @@ extern const uint8 c_70A5E, c_70AA9;
         fmon_report_ee(m); \
         b_FDBA_10 = fmon_fault_active; \
         if (v_4155C & 0x20) \
-            v_410E8 &= VSEL(0xFBFF, 0xFFBF); \
+            v_410E8 &= FLT_W410E8_KEEP_MASK; \
     }
 void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
 {
@@ -1575,8 +1558,8 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 									p->m_40D4D++;
 									if (p->m_40D4D < 1)
 										p->m_40D4D = (uint8)ONES_FF1E;
-									tab_axis_x_u16(VSEL(0x001D189A, 0x001D164E), v_40FEE);
-									p->m_40D54 = f_51184(p->m_40D54, div_frac_u16_sat(p->m_40D52 >> 1, tab_curve_u8(VSEL(0x001E1161, 0x001E0EE4))) >> 8);
+									tab_axis_x_u16(CAL_1D189A, v_40FEE);
+									p->m_40D54 = f_51184(p->m_40D54, div_frac_u16_sat(p->m_40D52 >> 1, tab_curve_u8(CAL_1E1161)) >> 8);
 									p->m_40D51 = p->m_40D54 / p->m_40D4D;
 									if (p->m_40D4D > c_70C71) {
 										if (!b_FD42_12) {
@@ -1642,11 +1625,6 @@ extern uint16 x_E304, i_FE36;
 extern const uint8 c_70C29, c_70C2A, c_70C2B, c_70BA1, c_70BA0, c_70BA2, c_7011E, c_7011C, c_70C15, c_70A4D, c_70A94;
 extern const uint16 c_7068E, c_70120;
 extern bit b_FDB8_12, b_FDB8_13, b_FD3A_11, b_FD3A_12, b_FD9E_11, b_FD9E_2;
-#define FLT_060     VSEL(60, 56)
-#define FLT_061     VSEL(61, 57)
-#define TB_f369DA_0   VSEL(0x001D0477, 0x001D0438)   /* n_32 axis */
-#define TB_f369DA_1   VSEL(0x001D3CBB, 0x001D3AE0)
-#define TB_f369DA_2   VSEL(0x001D2CA5, 0x001D2B52)
 void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 {
 	uint16 t, s;

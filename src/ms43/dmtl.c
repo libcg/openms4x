@@ -14,17 +14,11 @@
 inline bit nzw(uint16 x) { return x != 0; }
 
 /* near-page lambda lookup tables (DPP1 page, relocated in 430037) */
-#define LAM_TAB_61E4 VSEL(0x61E4, 0x5D24)
 
-#define LAM_TAB_61EC VSEL(0x61EC, 0x5D2C)
 
-#define LAM_TAB_61F4 VSEL(0x61F4, 0x5D34)
 
-#define LAM_TAB_61FC VSEL(0x61FC, 0x5D3C)
 
-#define LAM_TAB_6208 VSEL(0x6208, 0x5D48)
 
-#define LAM_TAB_6210 VSEL(0x6210, 0x5D50)
 
 extern const sint16 c_thd_cur_dmtl_dif_fuc;          /* 430069: 0x70E80 */
 extern const sint16 c_thd_cur_dmtl_dif_refu;         /* 430069: 0x70E82 */
@@ -511,7 +505,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             b_FD66_0 = 1;
         } else
             b_FD66_0 = 0;
-        b_FD64_3 = !dmtl_afterrun_req && b_FD56_15 && !VSEL(b_FD6A_2, b37_FD62_14);
+        b_FD64_3 = !dmtl_afterrun_req && b_FD56_15 && !DMTL_LEAK_DONE;
         if (b_FD66_0 || b_FD64_3) {
             if (!b_FD56_12) {
                 if (++v_41AF6 < 1)
@@ -767,7 +761,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
 #endif
             if (b_FD5A_10 && (v_404B3 > c_sum_cnl_rough_leak_mes_fuc_max || v_404B4 > c_sum_rep_rough_leak_mes_fuc_max))
                 b_FD68_14 = 0;
-            else if (VSEL(b_FD6A_0, b_FD60_14))
+            else if (DMTL_PUMP_ON)
                 b_FD68_14 = 1;
         }
 #if SW_VERSION == 430037
@@ -1187,7 +1181,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                     dmtl_ref_cur_lim = add_u16_sat(dmtl_pump_cur_adc, c_cur_dmtl_ref_ofs);
                     dmtl_cur_baseline = sub_u16_sat(dmtl_ref_cur_lim, dmtl_cur_delta);
                     v_41B30 = add_u16_sat(dmtl_cur_baseline, mulfrac_u16(tab_dcurve_w_u16(LAM_TAB_6208, dmtl_cur_delta), dmtl_cur_delta));
-                    v_41B6A = sub_u16_sat(VSEL(dmtl_ref_cur_lim, dmtl_pump_cur_adc), mulfrac_u16(dmtl_cur_delta, tab_dcurve_w_u16(LAM_TAB_6210, dmtl_cur_delta)));
+                    v_41B6A = sub_u16_sat(DMTL_CUR_LIM, mulfrac_u16(dmtl_cur_delta, tab_dcurve_w_u16(LAM_TAB_6210, dmtl_cur_delta)));
                     if (++v_41B3A > c_t_ref_leak_mes_rep_max) {
                         v_4055E = c_cur_dmtl_ref_leak_max;
                         v_4055C = dmtl_pump_cur_adc;

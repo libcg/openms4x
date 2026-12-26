@@ -105,14 +105,14 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     if (c_70B1A == 3 || (c_70B1A == 2 && cfg_trans_auto) ||
         (c_70B1A == 1 && !cfg_trans_auto)) {
         f_32A94();
-        f_50060(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-        v_40908 = f_5022A(VSEL(0x001E1546, 0x001E1290));
-        f_50060(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-        v_4090A = f_5022A(VSEL(0x001E1EF8, 0x001E1BEA));
-        f_50060(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-        v_40906 = f_5022A(VSEL(0x001E1F5C, 0x001E1C4E));
-        f_50060(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-        v_40904 = f_5022A(VSEL(0x001E3614, 0x001E30C8));
+        f_50060(CAL_1D01FB, bat_charge_cond);
+        v_40908 = f_5022A(CAL_1E1546);
+        f_50060(CAL_1D01FB, bat_charge_cond);
+        v_4090A = f_5022A(CAL_1E1EF8);
+        f_50060(CAL_1D01FB, bat_charge_cond);
+        v_40906 = f_5022A(CAL_1E1F5C);
+        f_50060(CAL_1D01FB, bat_charge_cond);
+        v_40904 = f_5022A(CAL_1E3614);
     } else {
         bat_charge_cond = 0;
         v_4090C = 0;

@@ -781,7 +781,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     b_FDCE_6 = 0;
     if (!b_FD8C_7)
         b_FDCC_6 = 0;
-    VSEL(fcut_req_misfire_cat, fcut_req_ign_coil) &= 0xC0;
+    FCUT_REQ_MISFIRE_CAT &= 0xC0;
 #if SW_VERSION == 430037   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else
@@ -2075,10 +2075,10 @@ void hw_ign_dwell_schedule(void) /* 430069: 0x5EED2 */
     b_FD70_11 = 0;
     x_E4AC = 0;
     x_E4AA = 0x1000;
-    x_E4AE = (uint16)VSEL(0x001D195CUL, 0x001D1710UL);
-    x_E4B0 = (uint16)(VSEL(0x001D195CUL, 0x001D1710UL) >> 16);
-    x_E4B2 = (uint16)VSEL(0x001D194CUL, 0x001D1700UL);
-    x_E4B4 = (uint16)(VSEL(0x001D194CUL, 0x001D1700UL) >> 16);
+    x_E4AE = (uint16)CAL_1D195C;
+    x_E4B0 = (uint16)(CAL_1D195C >> 16);
+    x_E4B2 = (uint16)CAL_1D194C;
+    x_E4B4 = (uint16)(CAL_1D194C >> 16);
     b_FDD4_6 = 1; b_FDD4_0 = 1; b_FD70_12 = 0; b_FD70_13 = 0; i_FB9E[0] = 0; x_E496[0] = 0;
     b_FDD4_7 = 1; b_FDD4_1 = 1; b_FD70_14 = 0; b_FD70_15 = 0; i_FB9E[1] = 0; x_E496[1] = 0;
     b_FDD4_8 = 1; b_FDD4_2 = 1; b_FD72_0 = 0; b_FD72_1 = 0; i_FB9E[2] = 0; x_E496[2] = 0;

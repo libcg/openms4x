@@ -40,9 +40,7 @@ extern const uint8 t_iga_as_5;         /* 430069: 0x7009A */
 extern const uint8 t_n_perc_ecf_as;    /* 430069: 0x700A2 */
 
 /* The byte group and the word group of the channel record start earlier in 430037 */
-#define CH_BYTES_OFS  VSEL(0xB7, 0xB2)
 
-#define CH_WORDS_OFS  VSEL(0x128, 0x122)
 
 struct ch {
     uint8 pad0[0x2C];
@@ -71,7 +69,7 @@ struct ch {
 struct ch5 {
     uint8 pad0[0x26];
     uint16 a, b;
-    uint8 pad1[VSEL(0xAD, 0xA8) - 0x2A];
+    uint8 pad1[VANOS_PAD_AD - 0x2A];
     uint8 ra, rb;
 };
 
@@ -100,12 +98,6 @@ extern uint8 sub_u8_sat(uint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
 
 /* far calibration objects of ivvt_pwm_vb_cor (axis set by tab_axis_x_u8/tab_axis_y_u8, value read by tab_curve_u16/tab_curve_u8/tab_map_u8) */
-#if SW_VERSION == 430037
-#define CURVE_E4B8       0x001E3CBE
-#else
-#define CURVE_E4B8_FD32  0x001F0924                     /* b_FD32_3 set */
-#define CURVE_E4B8       0x001F08F4
-#endif
 
 /* Initialize VANOS post-start timers v_400EF/v_400F0 and compute x_E470. */
 void vanos_ti_as_timer_init(void) /* 430069: 0x1DC06 */
@@ -144,7 +136,7 @@ void vanos_vls_diag_dispatch(void) /* 430069: 0x1E7CC */
 {
     if (b_FDB0_2) {
         vls_diag(((uint8 *)v_40C68)[CH_BYTES_OFS - 1]);
-        vls_diag(((uint8 *)v_40C68)[VSEL(0xA8, 0xA4)]);
+        vls_diag(((uint8 *)v_40C68)[VANOS_VLS_IDX_A8]);
     } else {
         v_40C68->bB7 = 0;
         v_40C68->w2C = v_40C68->w2E = 0;

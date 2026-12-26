@@ -5,6 +5,14 @@
 #ifndef ADREC_H
 #define ADREC_H
 
+#if SW_VERSION == 430069
+#include "ver/430069/layout.h"
+#elif SW_VERSION == 430037
+#include "ver/430037/layout.h"
+#else
+#error "Unsupported SW_VERSION"
+#endif
+
 struct adapt_rec {
     uint16 w41B32;              /* stored as v_40702 - v_41B34 */
     uint16 w41B5E;
@@ -26,8 +34,5 @@ struct adapt_rec {
     uint16 chk;                 /* crc16_far over the bytes before it */
 };
 
-#define ADREC_CHK_LEN   VSEL(0x002C, 0x002E)    /* bytes covered by chk = offset of chk */
-#define ADREC_LEN       VSEL(0x002E, 0x0030)    /* bytes written to EEPROM */
-#define ADREC_EE_ADDR   VSEL(0x0382, 0x035C)    /* EEPROM address of the record */
 
 #endif

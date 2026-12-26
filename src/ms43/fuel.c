@@ -43,9 +43,9 @@ struct ch5a {
     uint16 wC;
     uint16 wE, w10, w12, w14;
     uint16 w16;
-    uint8 pad18[VSEL(0xB1, 0xAC) - 0x18];
+    uint8 pad18[CH_OFS_B1 - 0x18];
     uint8 bB1;
-    uint8 pad[VSEL(0xC4, 0xBE) - VSEL(0xB2, 0xAD)];
+    uint8 pad[CH_OFS_C4 - LA_B2];
     uint8 bC4;
     uint8 bC5;
     uint8 pad2[0xCE - 0xC6];
@@ -53,9 +53,9 @@ struct ch5a {
 };
 
 struct ch5d { uint16 w0; uint16 w2; uint16 w4; uint16 w6; uint16 w8; uint16 wA; uint16 wC; uint16 wE; uint16 w10;
-              uint16 w12; uint16 w14; uint8 pad16[VSEL(0x9F, 0x9A)]; uint8 bB5; };
+              uint16 w12; uint16 w14; uint8 pad16[CH5D_PAD16_LEN]; uint8 bB5; };
 
-struct ch59 { uint16 w[9]; uint16 w12; uint16 pad14[VSEL(0x28, 0x26)]; uint16 w64; uint16 pad66[VSEL(0x32, 0x31)]; uint16 wCA;
+struct ch59 { uint16 w[9]; uint16 w12; uint16 pad14[CH59_PAD14_LEN]; uint16 w64; uint16 pad66[CH59_PAD66_LEN]; uint16 wCA;
               uint16 padCC[0x38]; uint16 w13C; };
 
 extern const far_uint16 id_pat_fcut__nr_pat[]; /* 430069: 0x7930A */
@@ -423,29 +423,6 @@ extern const uint8 c_6CFA4[], c_6D044[], c_6D05C[], c_6D050[], c_6CFB0[], c_6CF5
 extern const uint16 c_6CF70[];
 extern bit b_FD4E_10, b_FD70_7;
 extern uint16 mul_u16_shr14_sat(sint16 a, uint16 b), lerp_u16_q5(uint16 a, uint16 b, sint16 f), abs_s16_to_u16(sint16 x);
-#define TB_f441EC_0   VSEL(0x001D106E, 0x001D0F78)
-#define TB_f441EC_1   VSEL(0x001D17B8, 0x001D156C)
-#define TB_f441EC_2   VSEL(0x001F199C, 0x001F0E30)
-#define TB_f441EC_3   VSEL(0x001F1654, 0x001F0AE8)
-#define TB_f441EC_4   VSEL(0x001D0B6C, 0x001D0AC8)
-#define TB_f441EC_5   VSEL(0x001D17C6, 0x001D157A)
-#define TB_f441EC_6   VSEL(0x001F19E4, 0x001F0E78)
-#define TB_f441EC_7   VSEL(0x001F169C, 0x001F0B30)
-#define TB_f441EC_8   VSEL(0x001F1B64, 0x001F0FF8)
-#define TB_f441EC_9   VSEL(0x001F181C, 0x001F0CB0)
-#define TB_f441EC_10  VSEL(0x001D1570, 0x001D1332)
-#define TB_f441EC_11  VSEL(0x001E00C9, 0x001D3D22)
-#define TB_f441EC_12  VSEL(0x001E0055, 0x001D3CAE)
-#define TB_f441EC_13  VSEL(0x001D157E, 0x001D1340)
-#define TB_f441EC_14  VSEL(0x001D1590, 0x001D1352)
-#define TB_f441EC_15  VSEL(0x001E00ED, 0x001D3D46)
-#define TB_f441EC_16  VSEL(0x001E0079, 0x001D3CD2)
-#define TB_f441EC_17  VSEL(0x001D01DF, 0x001D01CC)
-#define TB_f441EC_18  VSEL(0x001D1F1F, 0x001D1E53)
-#define TB_f441EC_19  VSEL(0x001D1F27, 0x001D1E5B)
-#define TB_f441EC_20  VSEL(0x001D01D6, 0x001D01C3)
-#define TB_f441EC_21  VSEL(0x001E1506, 0x001E1250)
-#define TB_f441EC_22  VSEL(0x001E14F6, 0x001E1240)
 #define B441_BBX(tb)  tab_dmap_bb_u8((uint16)(tb), n_32, maf_hi8)
 #define B441_STEP(lim, other) \
 	if (lim) { v_40472 = 0; tipr_ti_filt = t2; } \
@@ -1054,10 +1031,6 @@ void fuel_rom_chk_step(void) /* 430069: 0x5FB80 */
 /* fuel_lam_closed_loop_step (037 f37_4105C): lambda-adaptation state step for the bank block p (called by lam_ctrl_main_step / f37_4049C;
    placed after lam_bank_trim_clamp_step / f37_40F60 in both).  Returns the lam_bank_ctrl_bit14_clr / fuel_lam_ch_ctrl_step result, or 0 while a purge
    phase (b_FD94_3) is being entered.  The two versions differ only in bit and byte-offset positions. */
-#define LA_A5   VSEL(0xA5, 0xA1)
-#define LA_B3   VSEL(0xB3, 0xAE)
-#define LA_C5b  VSEL(0xC5, 0xBF)
-#define LA_C6   VSEL(0xC6, 0xC0)
 #if SW_VERSION == 430069
 #define LA_F021 b_FD3C_4        /* latched with FLT_021 / FLT_023 in lsh_diag (lambda.c) */
 #define LA_F023 b_FD3C_5
@@ -1210,18 +1183,6 @@ uint16 fuel_lam_closed_loop_step(uint16 *p) /* 430069: 0x5A486 */
 /* fuel_ecf_pwm_temp_step (037 f37_1F8DE): catalyst-heater PWM duty (ecfpwm_igk_off) from tco_raw, temp_mmv_sub_cat, vs and vb,
    applied through pwm_set_period_duty.  Task-table entry (fp table in seg6 between sa_o2_response_diag and cp_diag_pwm_dispatch, the same
    slot as f37_46708 / f37_1F8DE / f37_215C4 in 430037), placed after functions.c task_queue_lo_push_2f / f37_1F8A6 in both. */
-#define TB_f1F0AE_1  VSEL(0x001D0711, 0x001D0681)
-#define TB_f1F0AE_2  VSEL(0x001D3C7E, 0x001D3AA3)
-#define TB_f1F0AE_3  VSEL(0x001D00C2, 0x001D00C2)
-#define TB_f1F0AE_4  VSEL(0x001D1CDC, 0x001D1C10)
-#define TB_f1F0AE_5  VSEL(0x001D0040, 0x001D0040)
-#define TB_f1F0AE_6  VSEL(0x001D3C84, 0x001D3AA9)
-#define TB_f1F0AE_7  VSEL(0x001D0718, 0x001D0688)
-#define TB_f1F0AE_8  VSEL(0x001D3C8A, 0x001D3AAF)
-#define TB_f1F0AE_9  VSEL(0x001D0738, 0x001D0696)
-#define TB_f1F0AE_10 VSEL(0x001D3CAD, 0x001D3AD2)
-#define TB_f1F0AE_11 VSEL(0x001D05AE, 0x001D0552)
-#define TB_f1F0AE_12 VSEL(0x001E25D8, 0x001E2286)
 extern const uint8 c_70CE5, c_70CE6, c_70BE7, c_70C1D, c_70CB4, c_70C1E, c_70D94, c_70D85, c_70B49, c_70B4A, c_70B4B;
 extern uint8 v_40124, v_40125, v_40126, v_40127, v_40128, v_40129;
 extern uint16 v_4085C;
@@ -1376,19 +1337,19 @@ void fuel_wall_film_trans_step(void) /* 430069: 0x45474 */
     x_E362 = a;
 
     if (b_FD4E_0) {
-        tab_axis_x_u8(VSEL(0x001D0900UL, 0x001D0867UL), n_32);
+        tab_axis_x_u8(CAL_1D0900, n_32);
         tab_axis_y_u8(ldpm_tco_10, tco);
         if ((sint16)v_41174 >= 0)
-            a = tab_map_u8(VSEL(0x001E0E5EUL, 0x001E0C16UL));
+            a = tab_map_u8(CAL_1E0E5E);
         else
-            a = tab_map_u8(VSEL(0x001E0DDEUL, 0x001E0B96UL));
+            a = tab_map_u8(CAL_1E0DDE);
         d = mul_s16_u16_s32((sint16)v_41186, a);
         v_41190 = sat_s32_s16(d >> 8);
 
         if ((sint16)v_41186 < 0)
-            a = tab_map_u8(VSEL(0x001E0D9EUL, 0x001E0B56UL));
+            a = tab_map_u8(CAL_1E0D9E);
         else
-            a = tab_map_u8(VSEL(0x001E0E1EUL, 0x001E0BD6UL));
+            a = tab_map_u8(CAL_1E0E1E);
         x_s32_E378 = mul_s16_u16_s32((sint16)v_41186, a) >> 1;
 
         if (abs_s32(d) <= abs_s32(x_s32_E378)) {
@@ -1448,17 +1409,17 @@ void fuel_wall_film_trans_step(void) /* 430069: 0x45474 */
         x_s32_E36C = lerp_s16_q16(x_s32_E36C, (sint16)v_41188, x_E372);
 #endif
 
-        tab_axis_x_u8(VSEL(0x001D0919UL, 0x001D0880UL), maf_hi8);
-        tab_axis_y_u8(VSEL(0x001D0900UL, 0x001D0867UL), n_32);
+        tab_axis_x_u8(CAL_1D0919, maf_hi8);
+        tab_axis_y_u8(CAL_1D0900, n_32);
         if (x_s32_E364 >= 0)
-            x_s32_E378 = mul_s32_u16_sat(x_s32_E364, (uint16)((uint16)tab_map_u8(VSEL(0x001E0B39UL, 0x001E0958UL)) * (uint16)ti_vo_fast_wf) >> 6);
+            x_s32_E378 = mul_s32_u16_sat(x_s32_E364, (uint16)((uint16)tab_map_u8(CAL_1E0B39) * (uint16)ti_vo_fast_wf) >> 6);
         else
-            x_s32_E378 = mul_s32_u16_sat(x_s32_E364, (uint16)((uint16)tab_map_u8(VSEL(0x001E0BB9UL, 0x001E0998UL)) * (uint16)ti_vo_fast_wf) >> 6);
+            x_s32_E378 = mul_s32_u16_sat(x_s32_E364, (uint16)((uint16)tab_map_u8(CAL_1E0BB9) * (uint16)ti_vo_fast_wf) >> 6);
 
         if (x_s32_E368 >= 0)
-            x_s32_E37C = mul_s32_u16_sat(x_s32_E368, (uint16)((uint16)tab_map_u8(VSEL(0x001E0C39UL, 0x001E0A18UL)) * (uint16)ti_vo_slow_wf) >> 6);
+            x_s32_E37C = mul_s32_u16_sat(x_s32_E368, (uint16)((uint16)tab_map_u8(CAL_1E0C39) * (uint16)ti_vo_slow_wf) >> 6);
         else
-            x_s32_E37C = mul_s32_u16_sat(x_s32_E368, (uint16)((uint16)tab_map_u8(VSEL(0x001E0BF9UL, 0x001E09D8UL)) * (uint16)ti_vo_slow_wf) >> 6);
+            x_s32_E37C = mul_s32_u16_sat(x_s32_E368, (uint16)((uint16)tab_map_u8(CAL_1E0BF9) * (uint16)ti_vo_slow_wf) >> 6);
 
         v_4118A = mul_s16_q15_sat((sint16)x_E36E, (uint16)ti_pvs_vo_fac << 8);
 
@@ -1600,13 +1561,13 @@ void fuel_cat_heat_enrich_step(void) /* 430069: 0x45108 */
     if (!b_FD9A_9 && v_4046C < 0xFF)
         v_4046C++;
     if (!opst_puc && !opst_stop && !opst_start) {
-        tab_axis_x_u8(VSEL(0x001D067F, 0x001D0615), v_4007F);
+        tab_axis_x_u8(CAL_1D067F, v_4007F);
         if (knk_ad_ee_loaded) {
-            tab_axis_y_u8(VSEL(0x001D0691, 0x001D0627), v_4021D);
-            th1 = tab_map_u8(VSEL(0x001D3A4C, 0x001D39C1));
+            tab_axis_y_u8(CAL_1D0691, v_4021D);
+            th1 = tab_map_u8(CAL_1D3A4C);
         } else {
-            tab_axis_y_u8(VSEL(0x001D068A, 0x001D0620), v_4021D);
-            th1 = tab_map_u8(VSEL(0x001D3A10, 0x001D3985));
+            tab_axis_y_u8(CAL_1D068A, v_4021D);
+            th1 = tab_map_u8(CAL_1D3A10);
         }
         if (b_FD9A_6) {
             if (!b_FD4E_6 && sub_u8_sat(th1, c_70BC7) > x_E33B) {
@@ -1633,9 +1594,9 @@ void fuel_cat_heat_enrich_step(void) /* 430069: 0x45108 */
             }
         } else {
             if (!knk_ad_ee_loaded)
-                lim = tab_dcurve_b_u8(VSEL(0x5000, 0x4C5C), v_4021D);
+                lim = tab_dcurve_b_u8(DTAB_5000, v_4021D);
             else
-                lim = tab_dcurve_b_u8(VSEL(0x5024, 0x4C80), v_4021D);
+                lim = tab_dcurve_b_u8(DTAB_5024, v_4021D);
             if (th1 <= x_E33B && (uint8)(teg_dew_energy_b1 >> 8) > lim) {
                 b_FD4E_6 = 0;
                 b_FD4E_8 = 1;
@@ -1646,11 +1607,11 @@ void fuel_cat_heat_enrich_step(void) /* 430069: 0x45108 */
             }
         }
         if (knk_ad_ee_loaded) {
-            tab_axis_y_u8(VSEL(0x001D0691, 0x001D0627), v_4021E);
-            th2 = tab_map_u8(VSEL(0x001D3A4C, 0x001D39C1));
+            tab_axis_y_u8(CAL_1D0691, v_4021E);
+            th2 = tab_map_u8(CAL_1D3A4C);
         } else {
-            tab_axis_y_u8(VSEL(0x001D068A, 0x001D0620), v_4021E);
-            th2 = tab_map_u8(VSEL(0x001D3A10, 0x001D3985));
+            tab_axis_y_u8(CAL_1D068A, v_4021E);
+            th2 = tab_map_u8(CAL_1D3A10);
         }
         if (b_FD9A_9) {
             if (!b_FD4E_7 && sub_u8_sat(th2, c_70BC7) > x_E33B) {
@@ -1677,9 +1638,9 @@ void fuel_cat_heat_enrich_step(void) /* 430069: 0x45108 */
             }
         } else {
             if (!knk_ad_ee_loaded)
-                lim = tab_dcurve_b_u8(VSEL(0x5000, 0x4C5C), v_4021E);
+                lim = tab_dcurve_b_u8(DTAB_5000, v_4021E);
             else
-                lim = tab_dcurve_b_u8(VSEL(0x5024, 0x4C80), v_4021E);
+                lim = tab_dcurve_b_u8(DTAB_5024, v_4021E);
             if (th2 <= x_E33B && (uint8)(teg_dew_energy_b2 >> 8) > lim) {
                 b_FD4E_7 = 0;
                 b_FD4E_9 = 1;

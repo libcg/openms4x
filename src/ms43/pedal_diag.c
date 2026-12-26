@@ -58,8 +58,8 @@ extern bit b_FD0E_8, b_FD0E_9, b_FD0E_10, b_FD0E_11;
 extern uint16 pedal_stuck_limit_diag(uint16 a, uint16 b);
 
 #define PVS_LIMP(src) do { \
-    tab_axis_x_u8(VSEL(0x001D0781UL, 0x001D06DAUL), v_4007F); \
-    x_vol_u16_E378 = tab_curve_u16(VSEL(0x001E36BAUL, 0x001E3132UL)); \
+    tab_axis_x_u8(CAL_1D0781, v_4007F); \
+    x_vol_u16_E378 = tab_curve_u16(CAL_1E36BA); \
     x_vol_u16_E0FE = f_51184(x_vol_u16_E0FE, c_707FE); \
     if ((src) < x_vol_u16_E0FE) \
         x_vol_u16_E0FE = (src); \
@@ -247,7 +247,6 @@ extern uint8 v_4008A, v_4008B, v_4008C, v_4008D, v_40090;
 extern uint16 x_E54E, x_E550, x_E10C;
 extern const uint8 c_6D8FA[], c_6D910[], c_6D926[], c_6D9AA[], c_6D9C0[];
 extern const uint8 c_70D95, c_70A76, c_70AC1, c_70A56, c_70AA1, c_70A57, c_70AA2, c_70D70, c_70D71;
-#define PVS_TAB_RATIO   VSEL(0x416A, 0x412E)    /* curve of the allowed 1:2 difference over x_E10C */
 #define PVS_SUPPLY(raw, v, flag, n, def) \
     v = ADC_VALUE(raw) >> 2; \
     if (flag || absdiff_s16(0x80, v) > c_70D95) \
@@ -467,7 +466,7 @@ void pedal_etc_predrive_diag(void) /* 430069: 0x49AB0 */
     x_E084 = 0;
     v_408C0 = 0;
     b_FD34_11 = 0;
-    fmon_report(v_411DA + VSEL(64, 60), c_6D08E + VSEL(64, 60));
+    fmon_report(v_411DA + FLT_064, c_6D08E + FLT_064);
     b_FDBA_0 = fmon_fault_active;
     if (v_411DA[FLT_064].st & FMON_ST_TESTED)
         FLT_CLR(v_410E0, FLT_064);

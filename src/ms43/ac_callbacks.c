@@ -19,8 +19,8 @@ void cb_ac_delay_curve_arm(void) /* 430069: 0x1D296 */
         && !b_FDC0_7
 #endif
         && x_E3CA == 0) {
-        tab_axis_x_u8(VSEL(0x001D01F7, 0x001D01E4), n_32);
-        x_E3A8 = tab_curve_u16(VSEL(0x001E153A, 0x001E1284));
+        tab_axis_x_u8(CAL_1D01F7, n_32);
+        x_E3A8 = tab_curve_u16(CAL_1E153A);
         flag_ac_delay_armed = 1;
     } else {
         ac_delay_curve_armed = 0;  /* cleared twice in both images */

@@ -195,9 +195,9 @@ void filter_first_order(void) /* 430069: 0x1E1B8 */
 /* Purge-system (CPS) flow 2D map lookup over engine speed n_32 and load maf_hi8. */
 uint16 cps_flow_map_lookup(void) /* 430069: 0x20944 */
 {
-    tab_axis_x_u8(VSEL(0x0268, 0x0245), 0x001D, n_32);
-    tab_axis_y_u8(VSEL(0x0273, 0x0250), 0x001D, maf_hi8);
-    return tab_map_u16(VSEL(0x15AC, 0x12E6), 0x001E);
+    tab_axis_x_u8(CAL_1D0268_OFS, 0x001D, n_32);
+    tab_axis_y_u8(CAL_1D0273_OFS, 0x001D, maf_hi8);
+    return tab_map_u16(CAL_1E15AC_OFS, 0x001E);
 }
 
 /* Enforce a minimum floor of 2 on the 23 diagnostic byte timers i_FBFE..i_FC18. */
@@ -294,7 +294,7 @@ void fmon_misfire_cyl_check(void) /* 430069: 0x2BE92 */
                     v_401DD |= 1 << i;
                 }
 #if SW_VERSION == 430037   /* one threshold map (near 0x459C); 430069 picks one of two by b_FD32_3 */
-                else if (x_E4C0[i] < tab_dmap_bb_u16_idx(VSEL(0x4738, 0x459C), n_32, maf_hi8)) {
+                else if (x_E4C0[i] < tab_dmap_bb_u16_idx(DTAB_4738, n_32, maf_hi8)) {
                     fmon_fault_type = 2;
                     v_401DD |= 1 << i;
                 }
@@ -413,13 +413,13 @@ void lam_bank_d52_reset(void) /* 430069: 0x3C538 */
 
 void flash_tab_noop_hook(void) /* 430069: 0x3D6B0 */ { }
 
-/* Push event code VSEL(0x2E, 0x2F) onto the 32-entry task_q_med_buf task ring buffer when enabled. */
+/* Push event code TASKQ_CODE_2E onto the 32-entry task_q_med_buf task ring buffer when enabled. */
 void task_ring_push_2e(void) /* 430069: 0x3EFEC */
 {
     if (sa_diag_ee_ready && !cfg_sa_diag_dis && !(sa_diag_active && flag_sa_diag_done) && !opst_stop &&
         (eol_test_mode == 2 || x_E35C == &v_40DD8))
     {
-        task_q_med_buf[task_q_med_wr] = VSEL(0x2E, 0x2F);
+        task_q_med_buf[task_q_med_wr] = TASKQ_CODE_2E;
         task_q_med_wr = (task_q_med_wr + 1) & 0x1F;
         if (task_q_med_wr == task_q_med_rd) {
             flag_task_q_med_ovf = 1;
@@ -504,7 +504,7 @@ void n_424EC(void)
     uint8 *p;
     uint8 i;
     p = v_u8_arr_4102E;
-    for (i = 0; i < VSEL(36, 28); i++) {
+    for (i = 0; i < FMEM_BLOCK_CLR; i++) {
         *p = 0;
         p++;
     }
@@ -593,9 +593,9 @@ void fuel_wallfilm_start_init(void) /* 430069: 0x45434 */
 {
     v_4047A = tco;
     v_4119E = 0;
-    v_4046E = tab_dmap_bb_u8(VSEL(0x4F2C, 0x4B88), tia, tco);
+    v_4046E = tab_dmap_bb_u8(DTAB_4F2C, tia, tco);
     if (b_FD4E_5)
-        v_40470 = tab_dcurve_b_u8(VSEL(0x4F24, 0x4B80), tco);
+        v_40470 = tab_dcurve_b_u8(DTAB_4F24, tco);
     b_FD4E_1 = 1;
     b_FD4E_2 = 1;
     b_FD4E_3 = 1;
@@ -796,9 +796,9 @@ struct lch {
     union w16b w1E, w20;
     uint16 w22;
     union w16b w24;
-    uint8 pad26[VSEL(0xB3, 0xAE) - 0x26];
+    uint8 pad26[LA_B3 - 0x26];
     uint8 bB3;
-    uint8 padB4[VSEL(0xC5, 0xBF) - VSEL(0xB4, 0xAF)];
+    uint8 padB4[LA_C5b - CH_OFS_B4];
     uint8 bC5;
 };
 extern struct lch *v_4071A;

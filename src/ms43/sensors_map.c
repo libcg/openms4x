@@ -12,8 +12,8 @@ extern uint16 tab_curve_u16(uint16 t, uint16 n);
 
 void map_calc_tco(void) /* 430069: 0x3BD70; name inferred */
 {
-    tab_axis_x_u8(VSEL(0x06C8, 0x065E), 0x001D, tco);
-    map_calc = v_40FDC = v_40FDE = v_40FE0 = v_40FE2 = mul_u16_q15_sat(tab_curve_u16(VSEL(0x338E, 0x3014), 0x001E), amb_press_norm);
+    tab_axis_x_u8(CAL_1D06C8_OFS, 0x001D, tco);
+    map_calc = v_40FDC = v_40FDE = v_40FE0 = v_40FE2 = mul_u16_q15_sat(tab_curve_u16(CAL_1E338E_OFS, 0x001E), amb_press_norm);
     b_FD42_10 = 0;
     b_FD42_8 = 0;
     b_FD42_9 = 0;

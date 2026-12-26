@@ -46,7 +46,6 @@
     }
 
 /* The fourth analogue channel is enabled by cfg_o2_dn_present in 430069 and by b_FD1C_4 in 430037 */
-#define ADC4_CHANNEL_ON  VSEL(cfg_o2_dn_present, b_FD1C_4)
 
 /* no control request is running: the request-active bit words FD8C..FD90 are all clear */
 #define NO_CTL_ACTIVE   (i_FD8C == 0 && i_FD8E == 0 && i_FD90 == 0)
@@ -363,10 +362,10 @@ void ds2_read_adaptations(void) /* 430069: 0x24D20; name inferred */
             DS2_REPLY.data[3] = LO_BYTE(v_4088C);
             DS2_REPLY.data[4] = HI_BYTE(v_40894);
             DS2_REPLY.data[5] = LO_BYTE(v_40894);
-            DS2_REPLY.data[6] = HI_BYTE(VSEL(ti_ad_add_1, v_40C7E));
-            DS2_REPLY.data[7] = LO_BYTE(VSEL(ti_ad_add_1, v_40C7E));
-            DS2_REPLY.data[8] = HI_BYTE(VSEL(ti_ad_add_2, v_40DEC));
-            DS2_REPLY.data[9] = LO_BYTE(VSEL(ti_ad_add_2, v_40DEC));
+            DS2_REPLY.data[6] = HI_BYTE(DS2_TI_AD_ADD_1);
+            DS2_REPLY.data[7] = LO_BYTE(DS2_TI_AD_ADD_1);
+            DS2_REPLY.data[8] = HI_BYTE(DS2_TI_AD_ADD_2);
+            DS2_REPLY.data[9] = LO_BYTE(DS2_TI_AD_ADD_2);
             DS2_REPLY.data[10] = HI_BYTE(ti_ad_fac_1);
             DS2_REPLY.data[11] = LO_BYTE(ti_ad_fac_1);
             DS2_REPLY.data[12] = HI_BYTE(ti_ad_fac_2);
@@ -562,8 +561,8 @@ void ds2_write_adaptations(void) /* 430069: 0x251D0; name inferred */
             GET_WORD(v_40882, i_u8_arr_F6D1[0], ds2_rx_arg2);
             GET_WORD(v_4088C, i_F6D3, i_F6D4);
             GET_WORD(v_40894, i_F6D5, i_F6D6);
-            GET_WORD(VSEL(ti_ad_add_1, v_40C7E), i_F6D7, i_F6D8);
-            GET_WORD(VSEL(ti_ad_add_2, v_40DEC), i_F6D9, i_F6DA);
+            GET_WORD(DS2_TI_AD_ADD_1, i_F6D7, i_F6D8);
+            GET_WORD(DS2_TI_AD_ADD_2, i_F6D9, i_F6DA);
             GET_WORD(ti_ad_fac_1, i_F6DB, i_F6DC);
             GET_WORD(ti_ad_fac_2, i_F6DD, i_F6DE);
             GET_WORD(v_40CBE, i_F6DF, i_F6E0);
@@ -2664,7 +2663,7 @@ void ds2_read_fault_status(void) /* 430069: 0x28618; name inferred */
             v_410DE = 0;
             v_410DF = 0;
         case 0:
-            DS2_REPLY.len = VSEL(0x51, 0x4B);
+            DS2_REPLY.len = DS2_REPLY_LEN_51;
             if (DS2_REPLY.len < 0x80) {
                 DS2_REPLY.status = DS2_ACK;
                 DS2_REPLY.data[0] = v_410DC;
@@ -3338,7 +3337,7 @@ void can_xef00_tx_init(void) /* 430069: 0x543CC */
     v_40708 = 0x0032;
     d = x_EF10;
     s = c_6C494;
-    n = VSEL(0x0038, 0x0028);
+    n = DS2_BLOCK_LEN_38;
     do {
         *d = *s;
         d += 1;

@@ -107,6 +107,9 @@ def prog_cdata(snap):
         gen_dir = os.path.join(snap, PROG_C_REL, 'generated')
         if os.path.isdir(gen_dir):
             os.symlink(os.path.abspath(gen_dir), os.path.join(tmp, 'generated'))
+        ver_dir = os.path.join(snap, PROG_C_REL, 'ver')   # per-version headers included as ver/<SW_VERSION>/*.h
+        if os.path.isdir(ver_dir):
+            os.symlink(os.path.abspath(ver_dir), os.path.join(tmp, 'ver'))
         p = subprocess.run([CC_BIN, '--cdata', tmp], capture_output=True, text=True, env=env)
     if p.returncode:
         raise L.LinkError('c166cc --cdata failed: %s' % (p.stderr.strip() or p.stdout.strip()))

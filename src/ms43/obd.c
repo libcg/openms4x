@@ -233,7 +233,7 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
             obd_pid_reply_temp(tab_curve_u8(ip_tia__v_tia));
             break;
         case PID_MAF: obd_pid_reply_maf(maf_flow); break;
-        case PID_THROTTLE: obd_pid_reply_tps(VSEL(tps_ch1_adc, tps_av)); break;   /* 430037 replies with tps_av */
+        case PID_THROTTLE: obd_pid_reply_tps(OBD_PID_TPS_VALUE); break;   /* 430037 replies with tps_av */
         case PID_SEC_AIR: REPLY12(); break;
         case PID_O2_PRESENT: obd_pid_reply_o2_present(); break;
         case PID_O2_B1S1: obd_pid_o2_sensor(BANK_B(0).m_40D16, ti_lam_1); break;
@@ -573,13 +573,13 @@ void obd_m02_pid_supp_01_20(void) /* 430069: 0x151F0; name inferred */
 	if (x_E613 == 0) {
 		if (eol_test_mode == 2) {
 			obd_tx_d0 = 0x7F;
-			obd_tx_d1 = VSEL(0x9F, 0x98);
-			obd_tx_d2 = VSEL(0xC0, 0x00);
+			obd_tx_d1 = OBD_TX_D1_9F;
+			obd_tx_d2 = OBD_TX_D2_C0;
 			obd_tx_d3 = 0;
 		} else {
 			obd_tx_d0 = 0x7E;
-			obd_tx_d1 = VSEL(0x1F, 0x18);
-			obd_tx_d2 = VSEL(0xC0, 0x00);
+			obd_tx_d1 = OBD_TX_D1_1F;
+			obd_tx_d2 = OBD_TX_D2_C0;
 			obd_tx_d3 = 0;
 		}
 	} else {
@@ -1117,7 +1117,7 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
 
 void task_queue_hi_push_iso(void) /* 430069: 0x11864; name inferred */
 {
-    task_q_hi_buf[task_q_hi_wr] = VSEL(0x31, 0x32);
+    task_q_hi_buf[task_q_hi_wr] = TASKQ_CODE_31;
     task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F;
     if (task_q_hi_wr == task_q_hi_rd) {
         flag_task_q_hi_ovf = 1;

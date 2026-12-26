@@ -21,14 +21,22 @@ typedef unsigned int huge_uint16;
 struct fd9c { uint16 lo6 : 6; uint16 : 10; };
 /* One tree, two programs.  The build passes -DSW_VERSION=430069 (default) or 430037 (the 430037 reference image).
    Real differences are guarded with #if SW_VERSION == ...; a literal that differs between the programs (EEPROM
-   address, calibration far pointer, flag mask, ...) is written VSEL(<430069 value>, <430037 value>). */
+   address, calibration far pointer, flag mask, ...) is a named macro defined per version in src/ms43/ver/<SW_VERSION>/:
+   cal.h (calibration far addresses), faults.h (fault-record numbers), layout.h (EEPROM/record layout, near tables,
+   other constants).  The headers below include the set of the version being built. */
 #ifndef SW_VERSION
 #define SW_VERSION 430069
 #endif
-#if SW_VERSION == 430037
-#define VSEL(v69, v37) (v37)
+#if SW_VERSION == 430069
+#include "ver/430069/cal.h"
+#include "ver/430069/faults.h"
+#include "ver/430069/layout.h"
+#elif SW_VERSION == 430037
+#include "ver/430037/cal.h"
+#include "ver/430037/faults.h"
+#include "ver/430037/layout.h"
 #else
-#define VSEL(v69, v37) (v69)
+#error "Unsupported SW_VERSION"
 #endif
 /* byte halves of a word variable (little-endian: byte 1 is the high byte) */
 #define LO_BYTE(w)  (((uint8 *)&(w))[0])

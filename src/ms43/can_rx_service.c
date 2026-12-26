@@ -67,13 +67,6 @@ extern bit b_FD1E_15, b_FD20_3, b_FD20_5, cfg_trans_smg, b_FD20_13, b_FD20_14, b
 
 
 /* fault numbers of this function: 430037 numbers are 4 lower (fltrep.h records, faults.h neighbours) */
-#define FLT_075     VSEL(75, 71)
-#define FLT_076     VSEL(76, 72)
-#define FLT_079     VSEL(79, 75)
-#define FLT_080     VSEL(80, 76)
-#define FLT_081     VSEL(81, 77)
-#define FLT_082     VSEL(82, 78)
-#define FLT_158     VSEL(158, 152)
 #define FLT_NMASK(n) ((uint16)~(1u << ((n) & 0x0F)))
 #define FLT_RPT4X(n, k1, k2, b, fw, mask) \
     if (flag_igk_on) { \
@@ -128,14 +121,14 @@ void can_rx_service_poll(void) /* 430069: 0x543F4 */
                     bat_charge_cond = c_70B10;
                     v_4090C = (uint16)bat_charge_cond << 8;
                     v_408FC = (uint32)bat_charge_cond * 0x0708;
-                    tab_axis_x_u8(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-                    v_40908 = tab_curve_u16(VSEL(0x001E1546, 0x001E1290));
-                    tab_axis_x_u8(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-                    v_4090A = tab_curve_u16(VSEL(0x001E1EF8, 0x001E1BEA));
-                    tab_axis_x_u8(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-                    v_40906 = tab_curve_u16(VSEL(0x001E1F5C, 0x001E1C4E));
-                    tab_axis_x_u8(VSEL(0x001D01FB, 0x001D01E8), bat_charge_cond);
-                    v_40904 = tab_curve_u16(VSEL(0x001E3614, 0x001E30C8));
+                    tab_axis_x_u8(CAL_1D01FB, bat_charge_cond);
+                    v_40908 = tab_curve_u16(CAL_1E1546);
+                    tab_axis_x_u8(CAL_1D01FB, bat_charge_cond);
+                    v_4090A = tab_curve_u16(CAL_1E1EF8);
+                    tab_axis_x_u8(CAL_1D01FB, bat_charge_cond);
+                    v_40906 = tab_curve_u16(CAL_1E1F5C);
+                    tab_axis_x_u8(CAL_1D01FB, bat_charge_cond);
+                    v_40904 = tab_curve_u16(CAL_1E3614);
                 }
             }
 #if SW_VERSION == 430069
@@ -1017,7 +1010,7 @@ end_msg4:
             x_EFD9 = 0xFF;
         i_FDAE = 0;
         scratch_bit0 = flag_clutch_pressed;
-        if (tab_dcurve_w_u16(VSEL(0x448C, 0x4310), v_406FE) < x_E29E || v_40433 > c_70D22) {
+        if (tab_dcurve_w_u16(DTAB_448C, v_406FE) < x_E29E || v_40433 > c_70D22) {
             b_FDAE_3 = 1;
             b_FD1E_15 = 1;
         } else {
@@ -1114,8 +1107,8 @@ end_msg4:
         scratch_bit4 = or2(b_FD26_11, b_FD26_10);
         b_FDAE_6 = or2(b_FD28_0, b_FD54_14);
         x_EFC7 = i_FDAE;
-        tab_axis_x_u8(VSEL(0x001D0470, 0x001D0431), v_40404);
-        xl_E378 = tick_delta_u16() * (uint16)div_u32_u16_sat((uint32)tab_curve_u16(VSEL(0x001E22C4, 0x001E1FAE)) * (uint16)((sint8)(uint8)v_40175 + 0x0400), 0x0400) + v_4070C;
+        tab_axis_x_u8(CAL_1D0470, v_40404);
+        xl_E378 = tick_delta_u16() * (uint16)div_u32_u16_sat((uint32)tab_curve_u16(CAL_1E22C4) * (uint16)((sint8)(uint8)v_40175 + 0x0400), 0x0400) + v_4070C;
         v_4070A += lsh_diag_res_tmp;
 #if SW_VERSION == 430069
         v_4070C = x_E378;
