@@ -322,26 +322,26 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
         tab_axis_x_u8(ldpm_tmag_1, tmag);
         tab_axis_y_u8(ldp_vb__ivvthpwm, vb);
         if ((b_FD38_13 || b_FDA2_2 || b_FD82_3) && !b_FD8E_8) {
-            BANK_A(0).m_40A79 = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(0).m_40A82), (sint8)(v_40A85[i_FB6B] - 0x80));
-            s_FE30 = TO_FE3X(BANK_A(0).m_40A79);
+            BANK_A(0).ivvtpwm = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(0).m_40A82), (sint8)(v_40A85[i_FB6B] - 0x80));
+            s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm);
         }
         if ((b_FD38_12 || b_FDA4_2 || b_FD82_4) && !b_FD8E_9) {
-            BANK_A(1).m_40A79 = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(1).m_40A82), (sint8)(v_40BF3[i_FB6B] - 0x80));
-            s_FE32 = TO_FE3X(BANK_A(1).m_40A79);
+            BANK_A(1).ivvtpwm = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(1).m_40A82), (sint8)(v_40BF3[i_FB6B] - 0x80));
+            s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm);
         }
     } else {
         BANK_A(0).m_40A78 = c_ivvtpwm_rtd_in;
         if (!b_FD8E_8)
-            BANK_A(0).m_40A79 = mul_hi_shr7_u8(BANK_A(0).m_40A78, fac_ivvtpwm_vb);
+            BANK_A(0).ivvtpwm = mul_hi_shr7_u8(BANK_A(0).m_40A78, fac_ivvtpwm_vb);
         else
-            BANK_A(0).m_40A79 = BANK_A(0).m_40A81;
-        s_FE30 = TO_FE3X(BANK_A(0).m_40A79);
+            BANK_A(0).ivvtpwm = BANK_A(0).m_40A81;
+        s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm);
         BANK_A(1).m_40A78 = c_ivvtpwm_adc_ex;
         if (!b_FD8E_9)
-            BANK_A(1).m_40A79 = mul_hi_shr7_u8(BANK_A(1).m_40A78, fac_ivvtpwm_vb);
+            BANK_A(1).ivvtpwm = mul_hi_shr7_u8(BANK_A(1).m_40A78, fac_ivvtpwm_vb);
         else
-            BANK_A(1).m_40A79 = BANK_A(1).m_40A81;
-        s_FE32 = TO_FE3X(BANK_A(1).m_40A79);
+            BANK_A(1).ivvtpwm = BANK_A(1).m_40A81;
+        s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm);
     }
     vs_filter();
     pvs_bls_plaus();

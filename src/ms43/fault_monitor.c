@@ -1496,7 +1496,7 @@ void fmon_cat_warm_diag(void) /* 430069: 0x5E060; name inferred */
 #endif
 
 /* fmon_o2_heater_diag: per-bank monitor (the bank alternates each call through b_FD42_12; p is that bank's record).
- * Status bits live in i_vol_u16_FDAE (saved in m_40D4C); faults FLT_127..FLT_132. */
+ * Status bits live in i_vol_u16_FDAE (saved in state_down_diag); faults FLT_127..FLT_132. */
 extern bit b_FD42_12;
 extern const uint8 c_70D2E, c_70DA8, c_70A7A, c_70AC5, c_70DA2, c_70A7B, c_70AC6, c_70DA1, c_70DB0;
 extern const uint8 c_70B8E, c_70B8F, c_70C71, c_70DA0;
@@ -1519,17 +1519,17 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 			p = bkb_40C6A + 1;
 		else
 			p = bkb_40C6A;
-		i_vol_u16_FDAE = p->m_40D4C;
+		i_vol_u16_FDAE = p->state_down_diag;
 		if (!flt_crank_sensor && !flt_crank_cam_sync && !b_FDB2_3 && !flt_tco_plaus && !flt_maf_sensor && !flag_vs_valid && vanos_bank_a_state != 3 && !flt_tps_plaus &&
 		    !flt_knock_cyl1 && !flt_knock_cyl2 && !flt_knock_cyl3 && !flt_knock_cyl4 && !flt_knock_cyl5 && !flt_knock_cyl6 && !flt_sa_valve_stage && !b_FDC2_13 &&
 		    !b_FDC2_15 && !sa_pump_relay_cmd && !flt_sa_flow_diag &&
 		    !((b_FD42_12 || b_FDBC_14 || b_FDB4_9 || flt_o2_heat_dn_b1 || b_FDB6_0 || flt_o2_up_b1_stuck || flt_o2_dn_bank1) &&
 		      (!b_FD42_12 || b_FDBC_15 || b_FDB4_11 || flt_o2_heat_dn_b2 || b_FDB6_10 || flt_o2_up_b2_stuck || flt_o2_dn_bank2))) {
-			if ((p->m_40D25 & 0x60) == 0 && (p->m_40C6E & 0x40) != 0 && x_E14B > c_70D2E && FBD5_OK) {
+			if ((p->cat_diag_err & 0x60) == 0 && (p->m_40C6E & 0x40) != 0 && x_E14B > c_70D2E && FBD5_OK) {
 				scratch_bit0 = 1;
 				if (scratch_bit4) {
 					if (maf_int_down_puc_post >= c_70750 && maf_int_down_puc >= c_70752 && FBD5_OK) {
-						if (sub_u8_sat(p->m_40D27, p->m_40D4F) < c_70DA8)
+						if (sub_u8_sat(p->vls_down_prev_diag, p->vls_cat_end_puc) < c_70DA8)
 							fmon_fault_type = 8;
 						if (!b_FD42_12) {
 							FLT_REPORT4(FLT_129, c_6DBA4, c_70A7A, c_70AC5, b_FDC2_1)
@@ -1540,7 +1540,7 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 					}
 				} else if (b_FDAE_3 && maf_int_down_puc >= c_70752 && FBD5_OK &&
 					   ((!b_FD42_12 && !flt_o2_dn_bank1) || (b_FD42_12 && !flt_o2_dn_bank2))) {
-					if (p->m_40D27 > c_70DA2)
+					if (p->vls_down_prev_diag > c_70DA2)
 						fmon_fault_type = 8;
 					if (!b_FD42_12) {
 						FLT_REPORT4(FLT_127, c_6DB78, c_70A7B, c_70AC6, b_FDC0_15)
@@ -1553,31 +1553,31 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 					if (!((b_FD42_12 || flt_o2_dn_bank1 || b_FDC2_1 || b_FDC0_15) &&
 					      (!b_FD42_12 || flt_o2_dn_bank2 || b_FDC2_2 || b_FDC2_0))) {
 						if (opst_puc && !scratch_bit5 && maf_kgh > c_70762 && maf_kgh < c_7075E &&
-						    p->m_40D4E > c_70DA1 && sub_u8_sat(p->m_40D28, p->m_40D50) <= c_70DB0) {
+						    p->vls_cat_tran_puc > c_70DA1 && sub_u8_sat(p->vls_down, p->m_40D50) <= c_70DB0) {
 							scratch_bit1 = 1;
-							if (p->m_40D28 < mul_u16_shr8(p->m_40D4E, c_70B8E)) {
-								if (p->m_40D28 >= mul_u16_shr8(p->m_40D4E, c_70B8F)) {
-									p->m_40D52++;
-									if (p->m_40D52 < 1)
-										p->m_40D52 = (uint8)ONES_FF1E;
+							if (p->vls_down < mul_u16_shr8(p->vls_cat_tran_puc, c_70B8E)) {
+								if (p->vls_down >= mul_u16_shr8(p->vls_cat_tran_puc, c_70B8F)) {
+									p->vls_cat_cycnr_av++;
+									if (p->vls_cat_cycnr_av < 1)
+										p->vls_cat_cycnr_av = (uint8)ONES_FF1E;
 									if (maf_kgh < v_40FEE)
 										v_40FEE = maf_kgh;
 								} else {
-									p->m_40D4D++;
-									if (p->m_40D4D < 1)
-										p->m_40D4D = (uint8)ONES_FF1E;
+									p->ctr_vls_cat_diag++;
+									if (p->ctr_vls_cat_diag < 1)
+										p->ctr_vls_cat_diag = (uint8)ONES_FF1E;
 									tab_axis_x_u16(CAL_1D189A, v_40FEE);
-									p->m_40D54 = f_51184(p->m_40D54, div_frac_u16_sat(p->m_40D52 >> 1, tab_curve_u8(CAL_1E1161)) >> 8);
-									p->m_40D51 = p->m_40D54 / p->m_40D4D;
-									if (p->m_40D4D > c_70C71) {
+									p->vls_cat_cycnr_quo_sum = f_51184(p->vls_cat_cycnr_quo_sum, div_frac_u16_sat(p->vls_cat_cycnr_av >> 1, tab_curve_u8(CAL_1E1161)) >> 8);
+									p->vls_cat_cycnr = p->vls_cat_cycnr_quo_sum / p->ctr_vls_cat_diag;
+									if (p->ctr_vls_cat_diag > c_70C71) {
 										if (!b_FD42_12) {
-											if (p->m_40D51 < c_70DA0)
+											if (p->vls_cat_cycnr < c_70DA0)
 												FLT_CLR(v_4110C, FLT_131);
 											else
 												fmon_fault_type = 8;
 											FLT_REPORT(FLT_131, c_6DBD0, b_FDC2_3)
 										} else {
-											if (p->m_40D51 < c_70DA0)
+											if (p->vls_cat_cycnr < c_70DA0)
 												FLT_CLR(v_4110C, FLT_132);
 											else
 												fmon_fault_type = 8;
@@ -1615,8 +1615,8 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
 			scratch_bit1 = 0;
 			b_FDAE_7 = 1;
 		}
-		p->m_40D50 = p->m_40D28;
-		p->m_40D4C = (uint8)i_vol_u16_FDAE;
+		p->m_40D50 = p->vls_down;
+		p->state_down_diag = (uint8)i_vol_u16_FDAE;
 	}
 }
 

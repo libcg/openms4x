@@ -415,7 +415,7 @@ void tipr_calc(void) /* 430069: 0x4403C; name inferred */
     i_FB98 = clamp_u16(add_u8_s16_sat(tab_dmap_ww_u8(c_6CFD4, n_engine, tipr_cst), (sint8)v_s8_400EC), 1, 0x72);
 }
 
-/* fuel_bank_adapt_step (037 f37_4893A): per-call injection base: bank factors m_40DA6 / m_40DAA, the
+/* fuel_bank_adapt_step (037 f37_4893A): per-call injection base: bank factors tib / ti_bank, the
    correction chain v_411B0 / tipr_ti_filt with its ramp state v_40472, the per-bank loop, the
    start values soi / i_FB97 / i_FB98 and the per-cylinder result v_411A4. */
 extern uint8 ov_ti_tco_ch; /* 430069: 0x40464 */
@@ -477,26 +477,26 @@ void fuel_bank_adapt_step(void) /* 430069: 0x441EC */
 			t = mul_u16_q15_sat(mul_u16_shr8_sat_b(mulfrac_u16(tab_dmap_wb_u16((uint16)c_6CF64, n_engine, tco),
 					ov_ti_cr_cst * ti_fac_rest), tab_dcurve_b_u8(c_6CFE0, (uint8)(amb_press_norm >> 8)) << 1), ov_ti_amp_cor);
 			t = t > c_7096E ? t : c_7096E;
-			BANK_B(0).m_40DAA = t;
-			BANK_B(1).m_40DAA = t;
+			BANK_B(0).ti_bank = t;
+			BANK_B(1).ti_bank = t;
 			goto tail;
 		}
 		ti_fac_temp_tot = mulfrac_u16(tab_dmap_bb_u8((uint16)c_6D050, tia, toil) << 8,
 				B441_BBX(c_6D044) * tab_dcurve_b_u8(c_6D05C, tco));
 		if (!lv_ivvt_act)
-			BANK_B(0).m_40DA6 = BANK_B(1).m_40DA6 = mul_u16_q15_sat(tab_dmap_ww_u16(c_6CF70, n_engine, maf),
+			BANK_B(0).tib = BANK_B(1).tib = mul_u16_q15_sat(tab_dmap_ww_u16(c_6CF70, n_engine, maf),
 					add_u16_sat(0x8000, ti_fac_temp_tot));
 		else if (opst_idle) {
 			tab_axis_x_u16(TB_f441EC_0, n_engine);
 			tab_axis_y_u16(TB_f441EC_1, maf);
-			BANK_B(0).m_40DA6 = BANK_B(1).m_40DA6 = mul_u16_q15_sat(lerp_u16_q5(tab_map_u16(TB_f441EC_3),
+			BANK_B(0).tib = BANK_B(1).tib = mul_u16_q15_sat(lerp_u16_q5(tab_map_u16(TB_f441EC_3),
 					tab_map_u16(TB_f441EC_2), v_s8_4020A), add_u16_sat(0x8000, ti_fac_temp_tot));
 		} else {
 			tab_axis_x_u16(TB_f441EC_4, n_engine);
 			tab_axis_y_u16(TB_f441EC_5, maf);
-			BANK_B(0).m_40DA6 = mul_u16_q15_sat(lerp_u16_q5(tab_map_u16(TB_f441EC_7),
+			BANK_B(0).tib = mul_u16_q15_sat(lerp_u16_q5(tab_map_u16(TB_f441EC_7),
 					tab_map_u16(TB_f441EC_6), v_s8_4020B), add_u16_sat(0x8000, ti_fac_temp_tot));
-			BANK_B(1).m_40DA6 = mul_u16_q15_sat(lerp_u16_q5(tab_map_u16(TB_f441EC_9),
+			BANK_B(1).tib = mul_u16_q15_sat(lerp_u16_q5(tab_map_u16(TB_f441EC_9),
 					tab_map_u16(TB_f441EC_8), v_s8_4020B), add_u16_sat(0x8000, ti_fac_temp_tot));
 		}
 		b_FD4E_10 = 0;
@@ -582,14 +582,14 @@ void fuel_bank_adapt_step(void) /* 430069: 0x441EC */
 		}
 		q = p = bkb_40C6A;
 		for (k = 0; k < 2; k++) {
-			t = mul_u16_shr12_sat(p->m_40DA6, sub_u16_sat(q->m_40C84, t2));
-			t = add_u16_s16_sat(t, q->m_40C7E);
+			t = mul_u16_shr12_sat(p->tib, sub_u16_sat(q->ti_lam, t2));
+			t = add_u16_s16_sat(t, q->ti_ad_add_mmv_es);
 			if (isa_pwm_ctrl_active || b_FD4E_10)
 				w = v_411B0;
-			else if (abs_s16_to_u16(ti_fl) > p->m_40DA8)
+			else if (abs_s16_to_u16(ti_fl) > p->ti_cop_cbk)
 				w = add_u16_s16_sat(v_411B0, ti_fl);
 			else
-				w = p->m_40DA8 + v_411B0;
+				w = p->ti_cop_cbk + v_411B0;
 			t = mul_u16_shr12_sat(t, w);
 			if (b_FD4E_0)
 				t = add_u16_s16_sat(t, ti_add_wf);
@@ -600,24 +600,24 @@ void fuel_bank_adapt_step(void) /* 430069: 0x441EC */
 				t = mul_u16_q15_sat(t, fac_sa);
 			t = t > c_7096E ? t : c_7096E;
 			if ((k == 0 && b_FD4E_2) || (k == 1 && b_FD4E_3)) {
-				p->m_40DAA = sub_u16_sat(p->m_40DAA, v_41194);
-				if (t >= p->m_40DAA) {
+				p->ti_bank = sub_u16_sat(p->ti_bank, v_41194);
+				if (t >= p->ti_bank) {
 					if (k == 0)
 						b_FD4E_2 = 0;
 					else
 						b_FD4E_3 = 0;
-					p->m_40DAA = t;
+					p->ti_bank = t;
 				}
 			} else
-				p->m_40DAA = t;
+				p->ti_bank = t;
 			if (cfg_cat_2bank_2o2 || cfg_cat_2bank_4o2)
 				q = p = bkb_40C6A + 1;
 			else
 				p = bkb_40C6A + 1;
 		}
 tail:
-		x_E46A = BANK_B(0).m_40DAA;
-		x_E46C = BANK_B(1).m_40DAA;
+		x_E46A = BANK_B(0).ti_bank;
+		x_E46C = BANK_B(1).ti_bank;
 		t = x_E46A;
 		t >>= 1;
 		t += x_E46C >> 1;
@@ -648,7 +648,7 @@ tail:
 		soi = clamp_u16(add_u8_s16_sat(t2, (sint8)v_s8_400EC), 0, 0x72);
 		if (x_E7E8)
 			i_FB98 = clamp_u16(add_u8_s16_sat(tab_dmap_ww_u8(c_6CFD4, n_engine, tipr_cst), (sint8)v_s8_400EC), 1, 0x72);
-		avg = (BANK_B(0).m_40DA6 >> 1) + (BANK_B(1).m_40DA6 >> 1);
+		avg = (BANK_B(0).tib >> 1) + (BANK_B(1).tib >> 1);
 		tab_axis_x_u8_idx(TB_f441EC_17, tco);
 		x_E480 = mul_u16_shr8_sat_b(avg, tab_curve_u8_idx(TB_f441EC_18) << 2);
 		x_E482 = mulfrac_u16(tab_dcurve_w_u8(c_6CFF8, map_), mul_u16_shr8_sat_b(avg, tab_curve_u8_idx(TB_f441EC_19) << 2) << 8);
@@ -664,9 +664,9 @@ tail:
 	}
 	_trap(0x67);
 	if (!c_6D064[cyl_idx_cur])
-		v_411A4[cyl_idx_cur] = ti_1_6 = mul_u16_shr12_sat(BANK_B(0).m_40DAA, x_u16_E470[cyl_idx_cur]);
+		v_411A4[cyl_idx_cur] = ti_1_6 = mul_u16_shr12_sat(BANK_B(0).ti_bank, x_u16_E470[cyl_idx_cur]);
 	else
-		v_411A4[cyl_idx_cur] = ti_1_6 = mul_u16_shr12_sat(BANK_B(1).m_40DAA, x_u16_E470[cyl_idx_cur]);
+		v_411A4[cyl_idx_cur] = ti_1_6 = mul_u16_shr12_sat(BANK_B(1).ti_bank, x_u16_E470[cyl_idx_cur]);
 }
 
 /* Clear transient fuel-enrichment state variables x_E364..x_E36A. */
@@ -926,9 +926,9 @@ void fuel_lam_trim_ramp_neutral(uint16 *p, uint16 k) /* 430069: 0x5C448 */
             *p = 0x8000;
             scratch_bit4 = 0;
             if (lam_bank_sel) {
-                BANK_B(1).m_40C74 = BANK_B(1).m_40C8A = BANK_B(1).m_40C88 = 0x8000;
+                BANK_B(1).lam_old = BANK_B(1).m_40C8A = BANK_B(1).m_40C88 = 0x8000;
             } else {
-                BANK_B(0).m_40C74 = BANK_B(0).m_40C8A = BANK_B(0).m_40C88 = 0x8000;
+                BANK_B(0).lam_old = BANK_B(0).m_40C8A = BANK_B(0).m_40C88 = 0x8000;
             }
         }
     } else if (*p < 0x8000) {
@@ -937,9 +937,9 @@ void fuel_lam_trim_ramp_neutral(uint16 *p, uint16 k) /* 430069: 0x5C448 */
             *p = 0x8000;
             scratch_bit4 = 0;
             if (lam_bank_sel) {
-                BANK_B(1).m_40C74 = BANK_B(1).m_40C8A = BANK_B(1).m_40C88 = 0x8000;
+                BANK_B(1).lam_old = BANK_B(1).m_40C8A = BANK_B(1).m_40C88 = 0x8000;
             } else {
-                BANK_B(0).m_40C74 = BANK_B(0).m_40C8A = BANK_B(0).m_40C88 = 0x8000;
+                BANK_B(0).lam_old = BANK_B(0).m_40C8A = BANK_B(0).m_40C88 = 0x8000;
             }
         }
     } else
@@ -1140,8 +1140,8 @@ uint16 fuel_lam_closed_loop_step(uint16 *p) /* 430069: 0x5A486 */
                 r = lam_bank_ctrl_bit14_clr();
                 if (opst_puc) {
                     cp_lam_adapt_err = 0x8000;
-                    BANK_B(0).m_40C72.w = BANK_B(0).m_40C74 = BANK_B(0).m_40C8A = BANK_B(0).m_40C88 = 0x8000;
-                    BANK_B(1).m_40C72.w = BANK_B(1).m_40C74 = BANK_B(1).m_40C8A = BANK_B(1).m_40C88 = 0x8000;
+                    BANK_B(0).lam.w = BANK_B(0).lam_old = BANK_B(0).m_40C8A = BANK_B(0).m_40C88 = 0x8000;
+                    BANK_B(1).lam.w = BANK_B(1).lam_old = BANK_B(1).m_40C8A = BANK_B(1).m_40C88 = 0x8000;
                     scratch_bit4 = 0;
                 } else {
                     fuel_lam_trim_ramp_neutral(p + 4, p[6]);

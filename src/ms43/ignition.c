@@ -390,8 +390,8 @@ corr_done:
                     }
                 }
                 if (n_32 <= c_70C03 && tco >= c_70D00) {
-                    acc += CTR(tab_dcurve_b_u8((uint16)c_6C7A8, (uint8)(BANK_A(0).m_40A91 + 0x80)));
-                    acc += CTR(tab_dcurve_b_u8((uint16)c_6C7B0, (uint8)(BANK_A(1).m_40A91 + 0x80)));
+                    acc += CTR(tab_dcurve_b_u8((uint16)c_6C7A8, (uint8)(BANK_A(0).cam_dif + 0x80)));
+                    acc += CTR(tab_dcurve_b_u8((uint16)c_6C7B0, (uint8)(BANK_A(1).cam_dif + 0x80)));
                 }
                 acc += CTR(scale_centered_u8(tab_dmap_ww_u8(c_6C818, n_engine, maf), (uint16)tab_dmap_wb_u8(c_6C824, idle_tq_reserve, pq_turb_sys)));
             }

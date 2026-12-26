@@ -78,15 +78,15 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
 #if SW_VARIANT_70
         if (tco > c_tco_min_cat)
             goto cat_clr;
-        BANK_B(0).m_40D25 |= 0x40;
-        BANK_B(1).m_40D25 |= 0x40;
+        BANK_B(0).cat_diag_err |= 0x40;
+        BANK_B(1).cat_diag_err |= 0x40;
 #else
         if (tco > c_tco_min_cat) {
-            BANK_B(0).m_40D25 &= 0xBF;
-            BANK_B(1).m_40D25 &= ~0x40;
+            BANK_B(0).cat_diag_err &= 0xBF;
+            BANK_B(1).cat_diag_err &= ~0x40;
         } else {
-            BANK_B(0).m_40D25 |= 0x40;
-            BANK_B(1).m_40D25 |= 0x40;
+            BANK_B(0).cat_diag_err |= 0x40;
+            BANK_B(1).cat_diag_err |= 0x40;
         }
 #endif
         break;
@@ -233,8 +233,8 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
         break;
 #if SW_VARIANT_70
     cat_clr:
-        BANK_B(0).m_40D25 &= 0xBF;
-        BANK_B(1).m_40D25 &= 0xBF;
+        BANK_B(0).cat_diag_err &= 0xBF;
+        BANK_B(1).cat_diag_err &= 0xBF;
         break;
 #endif
     }
@@ -250,8 +250,8 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
         v_4042D = 0;
 }
 
-/* lam_b0_adapt_sum_update: per bank k, sum_lam_ti_1 / sum_lam_ti_2 = m_40C80 + m_40C8A + m_40C82 (offset-0x8000 words, saturated); while tco
-   is below c_70D26, m_40C80 and m_40C82 are first scaled by ti_ad_add_fac / ti_ad_fac_fac */
+/* lam_b0_adapt_sum_update: per bank k, sum_lam_ti_1 / sum_lam_ti_2 = ti_ad_add_mmv_pr + m_40C8A + ti_ad_fac_mmv (offset-0x8000 words, saturated); while tco
+   is below c_70D26, ti_ad_add_mmv_pr and ti_ad_fac_mmv are first scaled by ti_ad_add_fac / ti_ad_fac_fac */
 extern uint16 sum_lam_ti_1; /* 430069: 0x40C58 */
 extern uint16 sum_lam_ti_2; /* 430069: 0x40C5A */
 extern sint16 add_s16_sat(uint16 a, uint16 b);
@@ -260,15 +260,15 @@ extern sint16 mulfrac_s16(uint16 a, uint16 b);
 void lam_b0_adapt_sum_update(void) /* 430069: 0x5AC74 */
 {
     if (tco >= c_70D26) {
-        sum_lam_ti_1 = add_s16_sat(BANK_B(0).m_40C80, add_s16_sat(BANK_B(0).m_40C8A + 0x8000, BANK_B(0).m_40C82.w + 0x8000)) + 0x8000;
-        sum_lam_ti_2 = add_s16_sat(BANK_B(1).m_40C80, add_s16_sat(BANK_B(1).m_40C8A + 0x8000, BANK_B(1).m_40C82.w + 0x8000)) + 0x8000;
+        sum_lam_ti_1 = add_s16_sat(BANK_B(0).ti_ad_add_mmv_pr, add_s16_sat(BANK_B(0).m_40C8A + 0x8000, BANK_B(0).ti_ad_fac_mmv.w + 0x8000)) + 0x8000;
+        sum_lam_ti_2 = add_s16_sat(BANK_B(1).ti_ad_add_mmv_pr, add_s16_sat(BANK_B(1).m_40C8A + 0x8000, BANK_B(1).ti_ad_fac_mmv.w + 0x8000)) + 0x8000;
     } else {
-        sum_lam_ti_1 = add_s16_sat(mulfrac_s16(BANK_B(0).m_40C80, BANK_B(0).ti_ad_add_fac << 8),
+        sum_lam_ti_1 = add_s16_sat(mulfrac_s16(BANK_B(0).ti_ad_add_mmv_pr, BANK_B(0).ti_ad_add_fac << 8),
                               add_s16_sat(BANK_B(0).m_40C8A + 0x8000,
-                                          mulfrac_s16(BANK_B(0).m_40C82.w + 0x8000, BANK_B(0).ti_ad_fac_fac << 8))) + 0x8000;
-        sum_lam_ti_2 = add_s16_sat(mulfrac_s16(BANK_B(1).m_40C80, BANK_B(1).ti_ad_add_fac << 8),
+                                          mulfrac_s16(BANK_B(0).ti_ad_fac_mmv.w + 0x8000, BANK_B(0).ti_ad_fac_fac << 8))) + 0x8000;
+        sum_lam_ti_2 = add_s16_sat(mulfrac_s16(BANK_B(1).ti_ad_add_mmv_pr, BANK_B(1).ti_ad_add_fac << 8),
                               add_s16_sat(BANK_B(1).m_40C8A + 0x8000,
-                                          mulfrac_s16(BANK_B(1).m_40C82.w + 0x8000, BANK_B(1).ti_ad_fac_fac << 8))) + 0x8000;
+                                          mulfrac_s16(BANK_B(1).ti_ad_fac_mmv.w + 0x8000, BANK_B(1).ti_ad_fac_fac << 8))) + 0x8000;
     }
 }
 

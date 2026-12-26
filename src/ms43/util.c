@@ -189,10 +189,10 @@ void cal_blk_chk_next_slot(void) /* 430069: 0x1DD26 */
 /* first-order filters: y += (x - y) * k / 256 */
 void filter_first_order(void) /* 430069: 0x1E1B8 */
 {
-    BANK_B(0).m_40D23 = (uint8)(((uint16)(uint8)(BANK_B(0).m_40C90.b.hi - BANK_B(0).m_40C92.b.hi) * 230) >> 8) + BANK_B(0).m_40C92.b.hi;
-    BANK_B(1).m_40D23 = (uint8)(((uint16)(uint8)(BANK_B(1).m_40C90.b.hi - BANK_B(1).m_40C92.b.hi) * 230) >> 8) + BANK_B(1).m_40C92.b.hi;
-    BANK_B(0).m_40D24 = (uint8)(((uint16)(uint8)(BANK_B(0).m_40C90.b.hi - BANK_B(0).m_40C92.b.hi) * 25) >> 8) + BANK_B(0).m_40C92.b.hi;
-    BANK_B(1).m_40D24 = (uint8)(((uint16)(uint8)(BANK_B(1).m_40C90.b.hi - BANK_B(1).m_40C92.b.hi) * 25) >> 8) + BANK_B(1).m_40C92.b.hi;
+    BANK_B(0).vls_cycnr_max = (uint8)(((uint16)(uint8)(BANK_B(0).m_40C90.b.hi - BANK_B(0).m_40C92.b.hi) * 230) >> 8) + BANK_B(0).m_40C92.b.hi;
+    BANK_B(1).vls_cycnr_max = (uint8)(((uint16)(uint8)(BANK_B(1).m_40C90.b.hi - BANK_B(1).m_40C92.b.hi) * 230) >> 8) + BANK_B(1).m_40C92.b.hi;
+    BANK_B(0).vls_cycnr_min = (uint8)(((uint16)(uint8)(BANK_B(0).m_40C90.b.hi - BANK_B(0).m_40C92.b.hi) * 25) >> 8) + BANK_B(0).m_40C92.b.hi;
+    BANK_B(1).vls_cycnr_min = (uint8)(((uint16)(uint8)(BANK_B(1).m_40C90.b.hi - BANK_B(1).m_40C92.b.hi) * 25) >> 8) + BANK_B(1).m_40C92.b.hi;
 }
 
 /* Purge-system (CPS) flow 2D map lookup over engine speed n_32 and load maf_hi8. */
@@ -403,16 +403,16 @@ void fmon_noop_cb_3c45c(void) /* 430069: 0x3C45C */ { }
 void fmon_noop_cb_3c45e(void) /* 430069: 0x3C45E */ { }
 void fmon_reset_cb_a(void) /* 430069: 0x3C460 */ { fmem_bank_b_flags_reload(); }
 void fmon_reset_cb_b(void) /* 430069: 0x3C466 */ { fmem_bank_b_flags_reload(); }
-void lam_bank_d4c_bit3_init(void) /* 430069: 0x3C46C */ { BANK_B(0).m_40D4C &= 0xF7; BANK_B(1).m_40D4C &= 0xF7; maf_int_down_puc = 0; }
+void lam_bank_d4c_bit3_init(void) /* 430069: 0x3C46C */ { BANK_B(0).state_down_diag &= 0xF7; BANK_B(1).state_down_diag &= 0xF7; maf_int_down_puc = 0; }
 
-void lam_bank_d4c_bit4_init(void) /* 430069: 0x3C47E */ { BANK_B(0).m_40D4C &= 0xEF; BANK_B(1).m_40D4C &= 0xEF; maf_int_down_puc_post = 0; }
+void lam_bank_d4c_bit4_init(void) /* 430069: 0x3C47E */ { BANK_B(0).state_down_diag &= 0xEF; BANK_B(1).state_down_diag &= 0xEF; maf_int_down_puc_post = 0; }
 
 void lam_bank_d52_reset(void) /* 430069: 0x3C538 */
 {
-    BANK_B(0).m_40D52 = 0;
-    BANK_B(0).m_40D4C &= 0xDF;
-    BANK_B(1).m_40D52 = 0;
-    BANK_B(1).m_40D4C &= 0xDF;
+    BANK_B(0).vls_cat_cycnr_av = 0;
+    BANK_B(0).state_down_diag &= 0xDF;
+    BANK_B(1).vls_cat_cycnr_av = 0;
+    BANK_B(1).state_down_diag &= 0xDF;
     v_40FEE = 0xFFFF;
 }
 
@@ -605,9 +605,9 @@ void tco_diag_bounds_init_b(void) /* 430069: 0x42750 */ {
 void fuel_ti_banks_init(void) /* 430069: 0x43FFA */
 {
     ov_ti_fac_ch = 0x0800;
-    BANK_B(0).m_40DA8 = 0;
+    BANK_B(0).ti_cop_cbk = 0;
     ti_bank_1 = 0;
-    BANK_B(1).m_40DA8 = 0;
+    BANK_B(1).ti_cop_cbk = 0;
     ti_bank_2 = 0;
     ti_ast = 0;
     tipr_ti_filt = 0x1000;
@@ -743,34 +743,34 @@ void lam_adc_channels_sample(void) /* 430069: 0x5937A */
 {
     uint16 t;
     if (flag_eol_mode_active) {
-        t = BANK_B(0).m_40D16;
+        t = BANK_B(0).vls_raw;
         if (!b_FD78_0)
             t = ADC_VALUE(x_E522);
         if (t > U8_MAX)
-            BANK_B(0).m_40D16 = 0xFF;
+            BANK_B(0).vls_raw = 0xFF;
         else
-            BANK_B(0).m_40D16 = t;
-        t = BANK_B(0).m_40D27;
+            BANK_B(0).vls_raw = t;
+        t = BANK_B(0).vls_down_prev_diag;
         if (!b_FD78_1)
             t = ADC_VALUE(x_E52E);
         if (t > U8_MAX)
-            BANK_B(0).m_40D27 = 0xFF;
+            BANK_B(0).vls_down_prev_diag = 0xFF;
         else
-            BANK_B(0).m_40D27 = t;
-        t = BANK_B(1).m_40D16;
+            BANK_B(0).vls_down_prev_diag = t;
+        t = BANK_B(1).vls_raw;
         if (!b_FD78_2)
             t = ADC_VALUE(x_E524);
         if (t > U8_MAX)
-            BANK_B(1).m_40D16 = 0xFF;
+            BANK_B(1).vls_raw = 0xFF;
         else
-            BANK_B(1).m_40D16 = t;
-        t = BANK_B(1).m_40D27;
+            BANK_B(1).vls_raw = t;
+        t = BANK_B(1).vls_down_prev_diag;
         if (!b_FD78_3)
             t = ADC_VALUE(x_E52C);
         if (t > U8_MAX)
-            BANK_B(1).m_40D27 = 0xFF;
+            BANK_B(1).vls_down_prev_diag = 0xFF;
         else
-            BANK_B(1).m_40D27 = t;
+            BANK_B(1).vls_down_prev_diag = t;
     }
 }
 

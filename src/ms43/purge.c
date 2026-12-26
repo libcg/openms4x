@@ -164,8 +164,8 @@ void cp_ctrl_main_step(void) /* 430069: 0x201AC, 430037: 0x201AC */
             b_FD94_13 = 1;
             cp_ramp_map();
         } else {
-            if (BANK_B(0).m_40C82.w < c_70950 && BANK_B(1).m_40C82.w < c_70950 &&
-                (BANK_B(0).m_40DAE > c_70906 || BANK_B(1).m_40DAE > c_70906)) {
+            if (BANK_B(0).ti_ad_fac_mmv.w < c_70950 && BANK_B(1).ti_ad_fac_mmv.w < c_70950 &&
+                (BANK_B(0).t_sum_min_fsd > c_70906 || BANK_B(1).t_sum_min_fsd > c_70906)) {
                 lv_ld_fsd = 1;
                 if (!lv_ld)
                     b_FD24_15 = 0;

@@ -305,14 +305,14 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
         case PID_THROTTLE: obd_pid_reply_tps(OBD_PID_TPS_VALUE); break;   /* 430037 replies with tps_av */
         case PID_SEC_AIR: REPLY12(); break;
         case PID_O2_PRESENT: obd_pid_reply_o2_present(); break;
-        case PID_O2_B1S1: obd_pid_o2_sensor(BANK_B(0).m_40D16, lam_1); break;
-        case PID_O2_B1S2: obd_pid_o2_sensor(BANK_B(0).m_40D27, O2_NO_TRIM); break;
+        case PID_O2_B1S1: obd_pid_o2_sensor(BANK_B(0).vls_raw, lam_1); break;
+        case PID_O2_B1S2: obd_pid_o2_sensor(BANK_B(0).vls_down_prev_diag, O2_NO_TRIM); break;
         case PID_OBD_STANDARD: init_obd_xe605_default(); break;
         case PID_O2_B2S1:
-            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).m_40D16, lam_2); else obd_tx_more = OBD_NO_REPLY;
+            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).vls_raw, lam_2); else obd_tx_more = OBD_NO_REPLY;
             break;
         case PID_O2_B2S2:
-            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).m_40D27, O2_NO_TRIM); else obd_tx_more = OBD_NO_REPLY;
+            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).vls_down_prev_diag, O2_NO_TRIM); else obd_tx_more = OBD_NO_REPLY;
             break;
         case PID_SUPPORTED_21_40: obd_m01_pid_supp_21_40(); break;
         case PID_DIST_MIL:

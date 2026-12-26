@@ -404,8 +404,8 @@
 #define TB_f1EEBE_2                                            (0x001D00FF)   /* lam_cat_osc_thresh_calc axis over x_E33B */
 #define TB_f1EEBE_3                                            (0x001E0F5C)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 set */
 #define TB_f1EEBE_4                                            (0x001E0FA4)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 clear */
-#define TB_f1EEBE_5                                            (0x001D126E)   /* lam_cat_osc_thresh_calc axis over high word of m_40D68 */
-#define TB_f1EEBE_6                                            (0x001D39A9)   /* lam_cat_osc_thresh_calc curve, divisor for m_40D64 */
+#define TB_f1EEBE_5                                            (0x001D126E)   /* lam_cat_osc_thresh_calc axis over high word of vls_cat_o2_sum_long */
+#define TB_f1EEBE_6                                            (0x001D39A9)   /* lam_cat_osc_thresh_calc curve, divisor for o2_cat_quo */
 
 /* from camctl.c */
 #define TB_f34C8C_1                                            (0x001D02BA)

@@ -772,23 +772,23 @@ void lam_postcat_v403da_fsm(void) /* 430069: 0x38BA6 */
 
 void lam_bank_d4c_bit3_latch(void) /* 430069: 0x3C552 */
 {
-    BANK_B(0).m_40D4C &= 0xEF;
-    BANK_B(0).m_40D4C |= 0x08;
-    BANK_B(0).m_40D4E = BANK_B(0).m_40D27;
-    BANK_B(1).m_40D4C &= 0xEF;
-    BANK_B(1).m_40D4C |= 0x08;
-    BANK_B(1).m_40D4E = BANK_B(1).m_40D27;
+    BANK_B(0).state_down_diag &= 0xEF;
+    BANK_B(0).state_down_diag |= 0x08;
+    BANK_B(0).vls_cat_tran_puc = BANK_B(0).vls_down_prev_diag;
+    BANK_B(1).state_down_diag &= 0xEF;
+    BANK_B(1).state_down_diag |= 0x08;
+    BANK_B(1).vls_cat_tran_puc = BANK_B(1).vls_down_prev_diag;
     maf_int_down_puc = 0;
 }
 
 void lam_bank_d4c_bit4_latch(void) /* 430069: 0x3C584 */
 {
-    BANK_B(0).m_40D4C &= 0xF7;
-    BANK_B(0).m_40D4C |= 0x10;
-    BANK_B(0).m_40D4F = BANK_B(0).m_40D27;
-    BANK_B(1).m_40D4C &= 0xF7;
-    BANK_B(1).m_40D4C |= 0x10;
-    BANK_B(1).m_40D4F = BANK_B(1).m_40D27;
+    BANK_B(0).state_down_diag &= 0xF7;
+    BANK_B(0).state_down_diag |= 0x10;
+    BANK_B(0).vls_cat_end_puc = BANK_B(0).vls_down_prev_diag;
+    BANK_B(1).state_down_diag &= 0xF7;
+    BANK_B(1).state_down_diag |= 0x10;
+    BANK_B(1).vls_cat_end_puc = BANK_B(1).vls_down_prev_diag;
     maf_int_down_puc_post = 0;
 }
 

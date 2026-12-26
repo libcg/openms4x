@@ -508,29 +508,29 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     b_FD3A_2 = 0;
     x_E3FC = 0;
     b_FD3A_2 = 0;
-    BANK_A(0).m_4095A = 0;
-    BANK_A(0).m_4095C = 0;
-    BANK_A(0).m_4095E = 0;
-    BANK_A(0).m_40970 = c_cam_ini_in;
+    BANK_A(0).t_sum_ivvt = 0;
+    BANK_A(0).t_ctl_ivvt = 0;
+    BANK_A(0).t_ivvt = 0;
+    BANK_A(0).cam_sp = c_cam_ini_in;
     BANK_A(0).m_4096F = c_cam_ini_in;
-    BANK_A(0).m_40A91 = 0;
+    BANK_A(0).cam_dif = 0;
     BANK_A(0).m_40974 = 0;
-    BANK_A(0).m_40972 = c_cam_ini_in;
-    BANK_A(0).m_40A92 = 0;
-    BANK_A(0).m_40956 = 0;
+    BANK_A(0).cam_av = c_cam_ini_in;
+    BANK_A(0).cam_sp_dif = 0;
+    BANK_A(0).vel_drift_ivvthpwm = 0;
     ivvt_in_flags = 0;
     v_4094A = c_cor_cam_in_ref + 0x0200;
     cam_grd_in = 0;
-    BANK_A(1).m_4095A = 0;
-    BANK_A(1).m_4095C = 0;
-    BANK_A(1).m_4095E = 0;
+    BANK_A(1).t_sum_ivvt = 0;
+    BANK_A(1).t_ctl_ivvt = 0;
+    BANK_A(1).t_ivvt = 0;
     BANK_A(1).m_4096F = c_cam_ini_ex;
-    BANK_A(1).m_40A91 = 0;
+    BANK_A(1).cam_dif = 0;
     BANK_A(1).m_40974 = 0;
-    BANK_A(1).m_40A92 = 0;
-    BANK_A(1).m_40956 = 0;
-    BANK_A(1).m_40970 = c_cam_ini_ex;
-    BANK_A(1).m_40972 = c_cam_ini_ex;
+    BANK_A(1).cam_sp_dif = 0;
+    BANK_A(1).vel_drift_ivvthpwm = 0;
+    BANK_A(1).cam_sp = c_cam_ini_ex;
+    BANK_A(1).cam_av = c_cam_ini_ex;
     ivvt_ex_flags = 0;
     BANK_A(0).m_40AB8 = c_cor_cam_ex_ref + 0x0558;
     cam_grd_ex = 0;
@@ -557,10 +557,10 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     }
     BANK_A(0).m_40A78 = c_ivvtpwm_rtd_in;
     if (!b_FD8E_8)
-        BANK_A(0).m_40A79 = mul_hi_shr7_u8(BANK_A(0).m_40A78, fac_ivvtpwm_vb);
+        BANK_A(0).ivvtpwm = mul_hi_shr7_u8(BANK_A(0).m_40A78, fac_ivvtpwm_vb);
     else
-        BANK_A(0).m_40A79 = BANK_A(0).m_40A81;
-    s_FE30 = ((uint32)((uint16)BANK_A(0).m_40A79 << 8) * 0x0753) >> 16;
+        BANK_A(0).ivvtpwm = BANK_A(0).m_40A81;
+    s_FE30 = ((uint32)((uint16)BANK_A(0).ivvtpwm << 8) * 0x0753) >> 16;
 #if SW_GEN >= 430055   /* 430037: no CPU.21 bypass */
     _atomic(1);
 #endif
@@ -575,10 +575,10 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     }
     BANK_A(1).m_40A78 = c_ivvtpwm_adc_ex;
     if (!b_FD8E_9)
-        BANK_A(1).m_40A79 = mul_hi_shr7_u8(BANK_A(1).m_40A78, fac_ivvtpwm_vb);
+        BANK_A(1).ivvtpwm = mul_hi_shr7_u8(BANK_A(1).m_40A78, fac_ivvtpwm_vb);
     else
-        BANK_A(1).m_40A79 = BANK_A(1).m_40A81;
-    s_FE32 = ((uint32)((uint16)BANK_A(1).m_40A79 << 8) * 0x0753) >> 16;
+        BANK_A(1).ivvtpwm = BANK_A(1).m_40A81;
+    s_FE32 = ((uint32)((uint16)BANK_A(1).ivvtpwm << 8) * 0x0753) >> 16;
 #if SW_GEN >= 430066
     _atomic(1);
 #endif
@@ -685,7 +685,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     ov_ti_cop_1 = 0;
     ti_cop_step_2_add_1 = 0;
     ctr_t_cop_step_2_1 = 0;
-    BANK_B(0).m_40DA8 = 0;
+    BANK_B(0).ti_cop_cbk = 0;
     lv_t_cop_step2_1 = 0;
     lv_ci_cop_step2_1 = 0;
     lv_cop_cdn_beg_1 = 0;
@@ -698,7 +698,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     ov_ti_cop_2 = 0;
     ti_cop_step_2_add_2 = 0;
     ctr_t_cop_step_2_2 = 0;
-    BANK_B(1).m_40DA8 = 0;
+    BANK_B(1).ti_cop_cbk = 0;
     lv_t_cop_step2_2 = 0;
     lv_ci_cop_step2_2 = 0;
     lv_cop_cdn_beg_2 = 0;
@@ -1230,12 +1230,12 @@ void lam_bank_accum_init(void) /* 430069: 0x5BA3A */
 {
     BANK_B(0).m_40CDA = 0;
     BANK_B(0).m_40CDC = 0;
-    BANK_B(0).m_40CEE = 0;
-    BANK_B(0).m_40CF0 = 0;
+    BANK_B(0).drv1_vls_up_mmv = 0;
+    BANK_B(0).drv1_vls_up_abs_max = 0;
     BANK_B(0).m_40CF2 = 0;
     BANK_B(0).m_40CF4 = 0;
-    BANK_B(0).m_40D06 = 0;
-    BANK_B(0).m_40D08 = 0;
+    BANK_B(0).drv1_vls_down_mmv = 0;
+    BANK_B(0).drv1_vls_down_abs_max = 0;
     BANK_B(0).m_40D0A = 0;
     BANK_B(0).m_40D0B = 0;
     BANK_B(0).m_40D0C = 0;
@@ -1243,12 +1243,12 @@ void lam_bank_accum_init(void) /* 430069: 0x5BA3A */
     lam_1_bitword_1 &= 0xFFFC;
     BANK_B(1).m_40CDA = 0;
     BANK_B(1).m_40CDC = 0;
-    BANK_B(1).m_40CEE = 0;
-    BANK_B(1).m_40CF0 = 0;
+    BANK_B(1).drv1_vls_up_mmv = 0;
+    BANK_B(1).drv1_vls_up_abs_max = 0;
     BANK_B(1).m_40CF2 = 0;
     BANK_B(1).m_40CF4 = 0;
-    BANK_B(1).m_40D06 = 0;
-    BANK_B(1).m_40D08 = 0;
+    BANK_B(1).drv1_vls_down_mmv = 0;
+    BANK_B(1).drv1_vls_down_abs_max = 0;
     BANK_B(1).m_40D0A = 0;
     BANK_B(1).m_40D0B = 0;
     BANK_B(1).m_40D0C = 0;

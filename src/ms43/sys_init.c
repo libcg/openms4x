@@ -414,17 +414,17 @@ void sys_state_crank_reinit(void) /* 430069: 0x49770; name inferred */
 #endif
 }
 
-/* sys_state_start_defaults (037 0x4ECE0): start values: x_E3C4 = c_708A6, both banks' m_40CD4..m_40CD8 cleared, t_tooth_max = 6250
+/* sys_state_start_defaults (037 0x4ECE0): start values: x_E3C4 = c_708A6, both banks' vls_down_scg_diag_cnt..vls_up_scg_diag_cnt cleared, t_tooth_max = 6250
    with x_E582 = 20 * t_tooth_max (32 bits) and x_E586 = 0 (the same three words sys_state_crank_warmup sets from its map). */
 void sys_state_start_defaults(void) /* 430069: 0x497D2; name inferred */
 {
 	x_E3C4 = c_708A6;
-	BANK_B(0).m_40CD6 = 0;
-	BANK_B(0).m_40CD8 = 0;
-	BANK_B(0).m_40CD4 = 0;
-	BANK_B(1).m_40CD6 = 0;
-	BANK_B(1).m_40CD8 = 0;
-	BANK_B(1).m_40CD4 = 0;
+	BANK_B(0).vls_up_ol_diag_cnt = 0;
+	BANK_B(0).vls_up_scg_diag_cnt = 0;
+	BANK_B(0).vls_down_scg_diag_cnt = 0;
+	BANK_B(1).vls_up_ol_diag_cnt = 0;
+	BANK_B(1).vls_up_scg_diag_cnt = 0;
+	BANK_B(1).vls_down_scg_diag_cnt = 0;
 	t_tooth_max = 0x186A;
 	x_u32_E582 = 20 * (uint32)t_tooth_max;
 	x_E586 = 0;
