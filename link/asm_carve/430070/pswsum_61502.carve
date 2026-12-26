@@ -1,0 +1,84 @@
+; Structural layout for src/ms43/asm/pswsum_61502.s (SW_VERSION 430070; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x597AA f_61502:    ; 430069: 0x61502
+I
+I 1=![ZEROS]*2
+I*2
+I 1=![PSW]
+I*3
+I 1=![MDH]
+I 1=![MDL]
+I 1=![ZEROS]
+I*3
+I 1=![PSW]
+I*7
+I 0=![MDL]
+I
+I 1=![PSW]
+I*3
+I 1=!pswsum_61560
+I 1=![MDH]
+I 1=![MDL]
+L pswsum_61560
+I
+I 1=![PSW]
+I*5
+I 1=![PSW]
+I*7
+I 1=![PSW]
+I*6
+I 0=![x_E690]
+I
+I 1=![x_E690]
+I 1=![PSW]
+I*7
+I 1=![PSW]
+I*4
+I 1=![ZEROS]
+I
+I 1=!pswsum_615DC
+I
+I 0=!pswsum_615DE
+L pswsum_615DC
+I
+L pswsum_615DE
+I
+I 1=!pswsum_61640
+I*3
+I 1=![PSW]
+I*4
+I 1=![ZEROS]
+I*3
+I 1=![PSW]
+I*5
+I 1=![ZEROS]
+I*3
+I 1=![PSW]
+I*7
+I 1=![PSW]
+I*4
+I 1=!pswsum_616B0
+L pswsum_61640
+I*2
+I 0=![x_E690]
+I 1=![x_E690]
+I 1=![PSW]
+I*4
+I 1=![ZEROS]
+I*2
+I 0=![v_41CE4]
+I 1=![v_41CE5]
+I 1=![PSW]
+I*5
+I 1=![ZEROS]
+I*2
+I 0=![x_E690]
+I 1=![x_E691]
+I 1=![PSW]
+I*5
+I 0=![v_41CE4]
+I 1=![v_41CE5]
+I 1=![PSW]
+I*4
+L pswsum_616B0
+I*3

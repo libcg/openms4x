@@ -1,0 +1,6 @@
+; src/data/430070/seg4.ds -- data / asm sources of the MS430070 code area that are not compiled C (regenerated locally
+; from the user's stock image and the zero-byte layout list in link/carve).  See link/README.md.
+; Every address value is a symbol reference (@sym+k); nothing here pins a location.  `legacy=` is only the naming key of the stock image.
+O ident_4FFE6 data ident legacy=0x4FFE6
+A 26
+E

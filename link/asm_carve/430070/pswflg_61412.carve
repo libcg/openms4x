@@ -1,0 +1,75 @@
+; Structural layout for src/ms43/asm/pswflg_61412.s (SW_VERSION 430070; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x596BA f_61412:    ; 430069: 0x61412
+I
+I 1=![ZEROS]
+I 1=!pswflg_614FE
+I 1=!pswflg_61420
+I 1=!pswflg_614FE
+L pswflg_61420
+I 1=![ONES]
+I 1=!pswflg_614FE
+I 1=!pswflg_6142C
+I 1=!pswflg_614FE
+L pswflg_6142C
+I*2
+I 1=![PSW]
+I*3
+I 1=![PSW]
+I*4
+I 1=!pswflg_614FE*3
+I 1=!pswflg_6145C
+I 1=!pswflg_614FE
+I 1=!pswflg_61462
+I 1=!pswflg_614FE
+L pswflg_6145C
+I 1=!pswflg_614FE
+I 1=!pswflg_61462
+I 1=!pswflg_614FE
+L pswflg_61462
+I
+I 1=!pswflg_614FE*2
+I*4
+I 1=!pswflg_61478
+I
+I 1=!pswflg_614FE
+I 1=!pswflg_6147C
+L pswflg_61478
+I
+I 1=!pswflg_614FE
+L pswflg_6147C
+I*2
+I 1=!pswflg_61486
+I 1=!pswflg_614FE
+L pswflg_61486
+I 1=!pswflg_614FE*2
+I*3
+I 1=![ONES]
+I
+I 1=![ZEROS]
+I*3
+I 1=!pswflg_614FE
+I*4
+I 0=![MDL]
+I
+I 1=!pswflg_614CE
+I 1=![PSW]
+I*2
+I 1=![ZEROS]
+I 1=!pswflg_614FE
+I
+I 1=!pswflg_614E6
+L pswflg_614CE
+I 1=![PSW]
+I*2
+I 1=![ZEROS]
+I 1=!pswflg_614FE
+I 1=![MDL]
+I 1=![MDH]
+L pswflg_614E6
+I*9
+I 1=!pswflg_61500
+L pswflg_614FE
+I
+L pswflg_61500
+I

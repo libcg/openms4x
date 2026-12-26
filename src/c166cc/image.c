@@ -629,6 +629,7 @@ static void compile_asm_in(const char *dir, const char *sub, int ver, int option
     int n = 0, i;
     char **paths;
     sym_load_dir(dir);
+    cc_vmap_boot_source(strstr(sub, "boot/asm") != NULL);
     cc_vmap_load(ver);
     paths = dir_files_opt(sub, ".s", &n, optional);
     for (i = 0; i < n; i++) {

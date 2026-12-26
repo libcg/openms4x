@@ -279,10 +279,16 @@ static void load_one(const char *rel, int fix, int required) {
     free(text);
 }
 
+/* 430070 pairs the 430037 boot sector with the 430056-era program: boot sources use the 430037 maps. */
+static int boot_src;
+
+void cc_vmap_boot_source(int is_boot) { boot_src = is_boot; }
+
 void cc_vmap_load(int ver) {
     maps_reset();
     on = 0;
     if (ver == 430069) return;
+    if (ver == 430070 && boot_src) ver = 430037;
     if (ver == 430037) {
         load_one("link/v37-addrs.json", 0, 1);
         load_one("link/v37-derived.json", 1, 0);
@@ -298,8 +304,11 @@ void cc_vmap_load(int ver) {
     } else if (ver == 430055) {
         load_one("link/v55-addrs.json", 0, 1);
         load_one("link/v55-derived.json", 1, 0);
+    } else if (ver == 430070) {
+        load_one("link/v70-addrs.json", 0, 1);
+        load_one("link/v70-derived.json", 1, 0);
     } else {
-        cc_raise("unsupported SW_VERSION %d (expected 430069, 430066, 430064, 430056, 430055 or 430037)", ver);
+        cc_raise("unsupported SW_VERSION %d (expected 430069, 430066, 430064, 430056, 430055, 430070 or 430037)", ver);
     }
     on = 1;
 }

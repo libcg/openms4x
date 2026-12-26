@@ -544,6 +544,7 @@ void cc_opt_load_file_flags(const char *path);
 void cc_func_target(const char *name, int *off, int *seg, int *off16);
 char *cc_helper_calls(int seg, int off16);
 void cc_vmap_load(int ver);
+void cc_vmap_boot_source(int is_boot);
 int cc_vmap_active(void);
 int cc_vmap_code(int off, const char *name);
 void cc_vmap_data(int ph, int bit, int has_bit, const char *name, int *oph, int *obit);

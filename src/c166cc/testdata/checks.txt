@@ -409,6 +409,6 @@ diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.expected	bar,drop,
 diff	testdata/wload67_prag	testdata/wload67_prag/wload67_prag.off.expected	bar,drop,env=C166CC_WLOAD67=0,flags=--units --dpp 0=0 --dpp 2=2
 # Safety regression tests (long pragma, octal literal, SW_VERSION/switch validation)
 diff	testdata/safety	testdata/safety/safety.expected	err,merge
-diag	testdata/safety	invalid SW_VERSION	err,merge,sw=430070
+diag	testdata/safety	invalid SW_VERSION	err,merge,sw=430099
 diag	testdata/safety	invalid SW_VERSION	err,merge,sw=
 diag	testdata/safety	invalid boolean switch	err,merge,env=C166CC_UCLIM2=yes
