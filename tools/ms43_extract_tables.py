@@ -17,18 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import ms43_hashes as H
+import ms43_stock as S
 MANIFEST = os.path.join(ROOT, 'link', 'tables_manifest.json')
 OUT_DIR = os.path.join(ROOT, 'src', 'ms43', 'generated')
-
-STOCK_CANDIDATES = {
-    '430069': ('roms/MS430069.bin',),
-    '430037': ('roms/MS430037.bin',),
-    '430066': ('roms/MS430066.bin',),
-    '430056': ('roms/MS430056.bin',),
-    '430055': ('roms/MS430055.bin',),
-    '430064': ('roms/MS430064.bin',),
-    '430070': ('roms/MS430070.bin',),
-}
 
 
 def find_stock(ver, override=None):
@@ -37,7 +28,7 @@ def find_stock(ver, override=None):
     env = os.environ.get('STOCK_' + ver)
     if env and os.path.isfile(env):
         return env
-    for rel in STOCK_CANDIDATES[ver]:
+    for rel in S.stock_candidates(ver):
         p = os.path.join(ROOT, rel)
         if os.path.isfile(p):
             return p

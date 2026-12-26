@@ -10,16 +10,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import ccunits, ms43_hashes as H
+import ms43_stock as S
 
 VER = int(os.environ.get('SW_VERSION', '430069'))
-STOCK_PATHS = {430069: 'roms/MS430069.bin', 430066: 'roms/MS430066.bin', 430064: 'roms/MS430064.bin', 430056: 'roms/MS430056.bin', 430055: 'roms/MS430055.bin', 430070: 'roms/MS430070.bin', 430037: 'roms/MS430037.bin'}
 
 def stock_path():
     v = os.environ.get('STOCK')
     if not v or v in ('0', 'off', 'no', 'false'):
         return None
     if v in ('1', 'on', 'yes', 'true'):
-        return os.path.join(ROOT, STOCK_PATHS[VER])
+        return os.path.join(ROOT, S.stock_rel(VER))
     return v if os.path.isabs(v) else os.path.join(ROOT, v)
 
 def _resolve_swtabs(units):

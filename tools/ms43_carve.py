@@ -23,7 +23,11 @@ Carve list records (one per .ds line, runs compressed with *N):
 """
 import os, re, sys, tempfile, subprocess, difflib
 
-VERS = {'430069': (('roms/MS430069.bin',), ''), '430037': (('roms/MS430037.bin',), '430037/'), '430056': (('roms/MS430056.bin',), '430056/'), '430055': (('roms/MS430055.bin',), '430055/'), '430064': (('roms/MS430064.bin',), '430064/'), '430066': (('roms/MS430066.bin',), '430066/'), '430070': (('roms/MS430070.bin',), '430070/')}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ms43_stock as S
+
+# version -> subdirectory of src/ms43/data (430069 is the root)
+DATA_SUB = {v: ('' if v == '430069' else v + '/') for v in S.VERSIONS}
 SEGS = ['seg%d.ds' % i for i in range(1, 7)]
 SYM_OP = re.compile(r'^(#|\[)?(@[A-Za-z0-9_:.]+([+-](0x[0-9A-Fa-f]+|\d+))?|[Ll]\w*_[0-9A-Fa-f]+([+-](0x[0-9A-Fa-f]+|\d+))?)(\])?$')
 HEX = re.compile(r'0x[0-9A-Fa-f]+')
@@ -231,8 +235,8 @@ def resolve_img(root, cands):
 
 
 def files(root):
-    for v, (cands, sub) in VERS.items():
-        img = resolve_img(root, cands)
+    for v, sub in DATA_SUB.items():
+        img = resolve_img(root, S.stock_candidates(v))
         for s in SEGS:
             yield v, img, os.path.join(root, 'src', 'ms43', 'data', sub, s), \
                 os.path.join(root, 'link', 'carve', v, s.replace('.ds', '.carve')), sub + s
@@ -277,7 +281,7 @@ def link_tree(root, data):
 def link_check(root, data):
     t = link_tree(root, data)
     ok = True
-    for v in VERS:
+    for v in DATA_SUB:
         r = subprocess.run([sys.executable, os.path.join(t, 'tools', 'ms43_link.py'), 'all'], cwd=t,
                            env=dict(os.environ, SW_VERSION=v), capture_output=True, text=True)
         z = [l for l in r.stdout.split('\n') if 'stock_zerocal' in l]

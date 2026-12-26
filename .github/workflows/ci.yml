@@ -24,23 +24,10 @@ jobs:
       - name: ROM-free stubs (no stock bytes)
         run: python3 tools/ms43_ci_stubs.py
 
-      - name: MS430037 C function digests and source-only image hashes
-        run: python3 tools/ms43_ci_check.py --version 430037
-
-      - name: MS430055 C function digests and source-only image hashes
-        run: python3 tools/ms43_ci_check.py --version 430055
-
-      - name: MS430056 C function digests and source-only image hashes
-        run: python3 tools/ms43_ci_check.py --version 430056
-
-      - name: MS430064 C function digests and source-only image hashes
-        run: python3 tools/ms43_ci_check.py --version 430064
-
-      - name: MS430066 C function digests and source-only image hashes
-        run: python3 tools/ms43_ci_check.py --version 430066
-
-      - name: MS430069 C function digests and source-only image hashes
-        run: python3 tools/ms43_ci_check.py --version 430069
-
-      - name: MS430070 C function digests and source-only image hashes
-        run: python3 tools/ms43_ci_check.py --version 430070
+      - name: C function digests and source-only image hashes (all versions)
+        run: |
+          for v in 430037 430055 430056 430064 430066 430069 430070; do
+            echo "::group::MS$v"
+            python3 tools/ms43_ci_check.py --version "$v"
+            echo "::endgroup::"
+          done

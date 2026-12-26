@@ -22,19 +22,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import ms43_hashes as H
+import ms43_stock as S
 CARVE_DIR = os.path.join(ROOT, 'link', 'asm_carve')
 BOOT_OUT = os.path.join(ROOT, 'src', 'ms43', 'boot', 'asm')
 APP_OUT = os.path.join(ROOT, 'src', 'ms43', 'asm')
-
-STOCK_CANDIDATES = {
-    '430069': ('roms/MS430069.bin',),
-    '430037': ('roms/MS430037.bin',),
-    '430066': ('roms/MS430066.bin',),
-    '430056': ('roms/MS430056.bin',),
-    '430055': ('roms/MS430055.bin',),
-    '430064': ('roms/MS430064.bin',),
-    '430070': ('roms/MS430070.bin',),
-}
 
 HEX = re.compile(r'0x[0-9A-Fa-f]+')
 
@@ -53,7 +44,7 @@ def find_stock(ver, override=None):
     env = os.environ.get('STOCK_' + ver)
     if env and os.path.isfile(env):
         return env
-    for rel in STOCK_CANDIDATES[ver]:
+    for rel in S.stock_candidates(ver):
         p = os.path.join(ROOT, rel)
         if os.path.isfile(p):
             return p
