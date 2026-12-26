@@ -155,6 +155,23 @@ def main():
     rc, o, e = run_cli(['--base', pz56, '--donor', p64, '--version', '430056', '-o', os.path.join(tmp, 'x.bin')])
     check('430069 donor refused by the 430056 build', rc == 2)
 
+    # 430055 hook (source-only images + synthetic donor)
+    os.environ['SW_VERSION'] = '430055'
+    rc = B.main(['--version', '430055'])
+    check('build 430055: exit 0', rc == 0, str(rc))
+    zc55 = open(os.path.join(C.ROOT, 'images', 'ms43_430055_zerocal.bin'), 'rb').read()
+    code55 = open(os.path.join(C.ROOT, 'images', 'ms43_430055_code.bin'), 'rb').read()
+    H55 = H.of(430055)
+    check('430055: code sha256 == published source_code', C.sha256(code55) == H55['source_code'])
+    check('430055: zerocal sha256 == published source_zerocal', C.sha256(zc55) == H55['source_zerocal'])
+    check('430055: zero-cal cal region zero', not any(zc55[0x70000:0x7F000]))
+    pz55 = os.path.join(tmp, 'z55.bin'); open(pz55, 'wb').write(zc55)
+    p64_55 = os.path.join(tmp, 'c55.bin'); open(p64_55, 'wb').write(synth_cal(430055))
+    rc, o, e = run_cli(['--base', pz55, '--donor', p64_55, '--version', '430055', '-o', os.path.join(tmp, 'm55.bin'), '--fix-checksums'])
+    check('430055: synthetic 64K donor merges', rc == 0, e)
+    rc, o, e = run_cli(['--base', pz55, '--donor', p64, '--version', '430055', '-o', os.path.join(tmp, 'x.bin')])
+    check('430069 donor refused by the 430055 build', rc == 2)
+
     print('\n%d passed, %d failed' % (R['pass'], R['fail']))
     return 1 if R['fail'] else 0
 
