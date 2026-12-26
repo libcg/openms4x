@@ -38,7 +38,7 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
     uint16 avg;
     uint8 lim;
     uint8 dif;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     auto uint8 a;
     auto uint8 b;
 #else
@@ -53,7 +53,7 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
     v_40065 = f_5042E(CAL_1D1D65);
     v_40066 = f_5042E(CAL_1D1CD2);
     v_40067 = f_5042E(CAL_1D1F45);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     v_40068 = f_5042E(CAL_1D1F3B);
 #endif
     v_404FF = f_5042E(CAL_1D1F4F);
@@ -95,7 +95,7 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
         else
             a = f_51174(v_40067, c_70D69);
         v_40071 = a;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (a > f_51174(v_40068, c_70D69))
             ;
         else
@@ -194,14 +194,14 @@ void mon_l2_torque_check(void) /* 430069: 0x11A1A */
 
     if (c_70BDD) {
         x_E68A = (v_404FE - v_40072 + v_40070 + v_40065 + v_40067
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                   + v_40068
 #endif
                   + v_4006E + ((uint16)v_4006F << 8)) ^ i_FD88;
     } else {
         x_E68A = x_E00D;
         x_E0C2 = (v_404FE - v_40072 + v_40070 + v_40065 + v_40067
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                   + v_40068
 #endif
                   + v_4006E + ((uint16)v_4006F << 8)) ^ i_FD88;
@@ -275,7 +275,7 @@ extern const uint8 c_7130A, c_71303, c_7130B;
 void mon_l2_load_limit_step(void) /* 430069: 0x53A3A; name inferred */
 {
 	uint16 lim;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 	uint8 w;
 #endif
 	uint8 cnt, v;
@@ -297,7 +297,7 @@ void mon_l2_load_limit_step(void) /* 430069: 0x53A3A; name inferred */
 		v = tab_map_u8(TB_f53A3A_3);
 		tab_axis_x_u8(TB_f53A3A_4, mon_l2_rpm_cmp);
 		tab_axis_y_u8(TB_f53A3A_5, v_4000F);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 		v_400AE = w = tab_map_u8(TB_f53A3A_6);
 		v = f_51174(v, w);
 		(void)v_400B3;
@@ -362,7 +362,7 @@ void mon_l2_fault_env_check(void) /* 430069: 0x535D8; name inferred */
 {
 	uint8 v;
 
-#if SW_VERSION >= 430055   /* 430037 has no environment block 8 */
+#if SW_GEN >= 430055   /* 430037 has no environment block 8 */
 	if (b_FD0A_6) {
 		fmon_fault_type = 8;
 		v_40079 = 8;
@@ -499,7 +499,7 @@ void mon_l2_fault_env_check(void) /* 430069: 0x535D8; name inferred */
 	if (b_FD0C_1 ^ !b_FDFE_5)
 		COPY_CHECK_FAIL();
 	CHK(b_FD0C_1, b_FDFE_5)
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 	if (b_FD08_3)
 		fcut_req_mon_l2_b = 0x3F;
 	else

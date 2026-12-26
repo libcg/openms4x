@@ -128,7 +128,11 @@ void rom_crc_check(void) /* 430069: 0x63354 */
                 i_F63C = c_6ED5A[0] + (c_6ED5A[1] << 8);
                 rom_crc_status |= CRC_CAL_RUN;
             } else
+#if SW_VARIANT_70
+                rom_crc_status |= CRC_CAL_DONE | CRC_CAL_OK;
+#else
                 rom_crc_status |= CRC_CAL_DONE;
+#endif
         } else
             rom_crc_status |= CRC_CAL_NONE | CRC_CAL_DONE;
         i_F697 = 0;

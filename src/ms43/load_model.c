@@ -16,7 +16,7 @@ extern const uint16 c_7072C, c_70734, c_70736, c_70738, c_70782;
 extern const uint8 c_70B33, c_70BD5, c_70BD6;
 
 extern uint16 f_50168(uint32 tab);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 #define CURVE_IDX f_50454
 #else
 extern sint16 f37_504D6(uint32 tab);
@@ -95,7 +95,7 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     else
         b_FD42_9 = 0;
 
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (v_40189 == 0)
 #endif
     {
@@ -164,7 +164,7 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     }
 
     x_E33E = f_51BD0(x_E33A, prev_load);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (v_40189 == 0)
 #endif
     {

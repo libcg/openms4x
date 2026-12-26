@@ -22,7 +22,7 @@ void tps_ad_cond(void) /* 430069: 0x19896; name inferred */
                       tco >= c_tco_min_tps_ad && tco <= c_tco_max_tps_ad && tia >= c_tia_min_tps_ad && !flt_tps_plaus &&
                       !b_FD16_0 && !b_FD08_2 && !b_FD7E_13 && (tps_ad_bol_req || !b_FD14_13))) {
         fcut_req_tps_adapt = 0x3F;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock | 0x3F;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock | 0x3F;
@@ -113,7 +113,7 @@ extern const sint16 c_70E52, c_70E72;
 extern const uint8 c_70DCD;
 extern const sint8 c_70E2E;
 extern bit b_FD16_8, b_FD16_10, b_FD16_11, b_FD16_12;
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064 || SW_VARIANT_70
 #define F1AF9A_REP flag_igk_on
 #else
 #define F1AF9A_REP 1
@@ -123,7 +123,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
 {
     uint16 t;
 
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (x_E19A >= 1)
         x_E19A = x_E19A - 1;
     else
@@ -143,7 +143,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         x_E196 = x_E198 / c_7086A;
         if (x_E196 == 0)
             x_E196 = 1;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         b_FD16_13 = 0;
 #else
         b_FD16_13 = 1;
@@ -154,7 +154,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
             x_E194 = sub_u16_sat(x_E194, x_E192);
         if (x_E198)
             x_E198 = sub_u16_sat(x_E198, x_E196);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (x_E19A <= 0) {
             if (!b_FD16_13 && opst_idle) {
                 if (v_4047F >= c_70DCB)
@@ -211,7 +211,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
     } else
         b_FD16_11 = 0;
     x_E19E = x_E042;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (b_FD20_6) {
         if (sub_u16_sat(x_E14C, v_406A4) >= c_70980 || x_E0BC + c_709C0 <= x_E1A0)
             b_FD16_12 = 1;
@@ -229,7 +229,7 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         b_FD16_8 = 0;
 }
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* Reload throttle fault records 0x992A and 0x9936 and reset adaptation flags. */
 void thr_flt992a_9936_reload(void) /* 430069: 0x3F6B6 */
 {
@@ -250,7 +250,7 @@ void thr_flt992a_9936_reload(void) /* 430069: 0x3F6B6 */
 }
 #endif
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* thr_flt9936_reload: the second half of thr_flt992a_9936_reload (the FLT 0x9936 record load and the resets) on its own */
 void thr_flt9936_reload(void) /* 430069: 0x3F6EC */
 {

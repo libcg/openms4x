@@ -57,7 +57,7 @@ extern sint16 add_s16_sat(sint16 a, sint16 b);
 void igc_cur_fac_calc(void) /* 430069: 0x2BBB4; name inferred */
 {
     register uint16 i;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (b_FD32_3)
         x_E4B8 = tab_curve_near_u16(TAB_E4B8_FD32, vb);
     else
@@ -91,14 +91,14 @@ extern uint8 v_401D5;
 extern bit b_FD38_3;
 extern volatile uint16 v_vol_40926, x_vol_E2B4;
 extern uint8 x_u8_E2B3;
-#if SW_VERSION < 430066
+#if SW_GEN < 430066
 extern uint8 x_u8_E2AB;
 extern volatile uint8 x_vol_E2AB;  /* 430037: the stored limit byte at 0xE28D */
 #endif
 extern volatile uint8 x_vol_E2A9;
 extern uint8 x_u8_E2A9;
 extern volatile uint8 x_vol_E383, v_vol_40849, v_vol_4083F;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 extern uint16 tab_curve_near_u16(const uint8 *t, uint16 x);
 #endif
 extern const uint8 c_6C700[];
@@ -227,7 +227,7 @@ void ign_angle_ramp_limit(void) /* 430069: 0x2C2E0; 430037: f37_307DC */
                 rate = v_4119C;
             acc = CTR(tab_dcurve_b_u8((uint16)c_6C714, (uint8)(amb_press_norm >> 8)))
                 + (v_401D3 + CTR(scale_centered_u8(v_401D6, tab_dmap_bb_u8((uint16)c_6C700, v_40433, (uint8)rate))));
-#if SW_VERSION >= 430055   /* 430037: no c_70BA3 correction here */
+#if SW_GEN >= 430055   /* 430037: no c_70BA3 correction here */
             if (b_FD50_12)
                 acc += CTR(LO_BYTE(c_70BA3));
 #endif
@@ -243,12 +243,12 @@ void ign_angle_ramp_limit(void) /* 430069: 0x2C2E0; 430037: f37_307DC */
                 v_401D3 = lerp_u8_q5(tab_map_u8(CAL_1D3470), tab_map_u8(CAL_1D35D4), v_s8_4020A);
             }
             acc = v_401D3 + CTR(v_40437) + CTR(v_401D1) + CTR(v_401D2);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             if (isa_pwm_ctrl_active || !b_FD16_13) {
 #else
             if (isa_pwm_ctrl_active || b_FD16_13) {
 #endif
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
                 if (cfg_trans_smg)
                     goto alt_corr;
                 if (cfg_trans_auto)
@@ -302,7 +302,7 @@ corr_done:
         break;
         default:
         if ((opst_part_load || ign_ramp_init_flag || (b_FD2C_4 && !b_FD30_3))) {
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             if (!b_FD2C_4 || opst_puc) {
 #else
             if (!b_FD2C_4) {
@@ -410,7 +410,7 @@ corr_done:
         }
         /* common corrections */
         if (b_FD38_3 && !vanos_ex_timer_done) {
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
             b_FD32_15 = 1;
 #endif
             v_40840 = sub_u16_sat(v_40840, c_706B2 << v_40425);
@@ -418,11 +418,11 @@ corr_done:
                 HI_BYTE(v_40840) = v_401D5;
                 LO_BYTE(v_40840) = 0;
             }
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
             v_4084A = c_708C0;
 #endif
             v_4083E = mul_s16_shr8_sat(v_40840 + 0x8000, tab_dcurve_w_u8(c_6C70C, idle_rpm_err + 0x8000) << 1) + 0x8000;
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
         } else if (v_4084A == 0) {
             b_FD32_15 = 0;
 #else
@@ -438,7 +438,7 @@ corr_done:
                 v_4083E = v_40840 = 0x8000;
             }
         }
-#if SW_VERSION >= 430064   /* 430037: no v_4084A / x_E2C6 / v_40848 block */
+#if SW_GEN >= 430064   /* 430037: no v_4084A / x_E2C6 / v_40848 block */
         v_4084A = sub_u16_sat(v_4084A, TICK5);
         v_401DA = tab_dmap_bw_u8(c_6C89C, v_4040D, x_E0E4);
         if (v_401DA > HI_BYTE(x_E2C6))
@@ -448,7 +448,7 @@ corr_done:
         x_E2C6 = slew_u16((uint16)v_401DA << 8, x_E2C6, rate);
         acc += CTR(HI_BYTE(x_E2C6));
 #endif
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (b_FD22_0) {
             if (opst_idle)
                 rate = tab_dmap_wb_u8(c_6C890, x_E1AC + 0x8000, v_4042F) << 8;
@@ -465,11 +465,11 @@ corr_done:
                 v_401C6 = x_vol_E383;
             if (v_vol_40849 < v_401C6)
                 v_401C6 = v_vol_40849;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
             else if (v_401C6 < 0x80)
                 b_FD54_2 = 1;
 #endif
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             if (v_vol_4083F < v_401C6)
                 v_401C6 = v_vol_4083F;
             else if (v_401C6 < 0x80)
@@ -544,7 +544,7 @@ corr_done:
             } else {
                 if ((iga_ramp_filt = sub_u16_sat(iga_ramp_filt, x_E2AE << v_40425)) <= x_E2B0) {
                     iga_ramp_filt = x_E2B0;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
                     if (!b_FD2E_13)
 #endif
                     b_FD30_3 = 1;
@@ -580,7 +580,7 @@ corr_done:
             }
         }
 
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (!opst_idle) {
             if (b_FD2E_12) {
                 rate = HI_BYTE(iga_trim_blend) + CTR(v_4083F) + CTR(v_40849);
@@ -697,7 +697,7 @@ corr_done:
 
     if (opst_start || b_FD2C_4 || b_FD30_2 || b_FD30_6 || b_FD36_8
         || (isa_pwm_ctrl_active && !ign_ramp_hold_flag)
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         || !b_FD16_13
 #else
         || b_FD16_13
@@ -776,7 +776,7 @@ corr_done:
             lim = add_u16_sat(iga_ramp_lim, v_40842);
         }
         if (lim > acc || (isa_pwm_ctrl_active && (v_4047F == 0 || flag_clutch_pressed || (cfg_trans_auto && !flag_at_in_gear)))
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             || !b_FD42_15
 #endif
             ) {
@@ -915,7 +915,7 @@ void iga_puc_deacc(void);
 /* Dispatch decel/PUC ignition intervention when b_FD2A_15 and ign_ramp_init_flag hold. */
 void ign_deacc_puc_dispatch(void) /* 430069: 0x2D7A8 */
 {
-#if SW_VERSION >= 430055   /* 430037: no b_FD2A_15 request here */
+#if SW_GEN >= 430055   /* 430037: no b_FD2A_15 request here */
     if (b_FD2A_15 && ign_ramp_init_flag) {
         b_FD2A_15 = 0;
         iga_puc_deacc();
@@ -966,12 +966,16 @@ void iga_puc_deacc(void) /* 430069: 0x2D7BA; name inferred */
 }
 
 /* ign_coil_v_check: immobilizer: start-up timeout, set the release bits and collect the fault bytes */
-#if SW_VERSION >= 430055   /* no counterpart in 430037 */
+#if SW_GEN >= 430055   /* no counterpart in 430037 */
 void ign_coil_v_check(void) /* 430069: 0x2DB9E; name inferred */
 {
     if (v_401DB < 10) {
         v_401DB++;
+#if SW_VARIANT_70
+        if ((uint16)0 >= c_v_var_ign_coil_pc) {
+#else
         if ((ADC_VALUE(x_E54A)) >= c_v_var_ign_coil_pc) {
+#endif
             v_401DC++;
             if (v_401DC >= 7) {
                 b_FD32_3 = 1;
@@ -984,7 +988,7 @@ void ign_coil_v_check(void) /* 430069: 0x2DB9E; name inferred */
                 fcut_cyl5_active = or3(fcut_cyl5_ign_req, fcut_cyl5_req, fcut_all_req_km);
                 fcut_cyl6_active = or3(fcut_cyl6_ign_req, fcut_cyl6_req, fcut_all_req_km);
                 fcut_req_ign_coil = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                 cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
                 cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -1003,7 +1007,7 @@ void ign_coil_v_check(void) /* 430069: 0x2DB9E; name inferred */
         fcut_cyl5_active = or3(fcut_cyl5_ign_req, fcut_cyl5_req, fcut_all_req_km);
         fcut_cyl6_active = or3(fcut_cyl6_ign_req, fcut_cyl6_req, fcut_all_req_km);
         fcut_req_ign_coil = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -1065,7 +1069,7 @@ extern bit b_FD7C_2, b_FD9E_13, b_FD44_10;
 extern bit b_FD9E_8, b_FD3A_15;
 extern bit b_FD9E_10, b_FD9E_11;
 extern bit b_FD16_8, b_FD3A_11, b_FD3A_12;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 extern uint8 tab_curve_u8_idx_v37(uint32 p);
 #endif
 extern uint16 mul_u16_shr10_sat(uint16 a, uint16 b);
@@ -1192,7 +1196,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
         v_403D2 = c_70B9C;
     if (b_FD9E_2) {
         if (!b_FD9E_13) {
-            #if SW_VERSION >= 430055
+            #if SW_GEN >= 430055
             d = add_u16_s16_sat(d, (sint16)(sint8)tab_curve_u8_idx(CAL_1E11E9) << 8);
 #else
             d = add_u16_s16_sat(d, (sint16)(sint8)tab_curve_u8_idx_v37(0x001E0FE3) << 8);
@@ -1378,7 +1382,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
             }
         }
     }
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if ((b_FD14_15 || b_FDC0_0 || b_FDC0_1) && (opst_idle || opst_overrun || opst_puc)) {
         d = (uint8)~c_70BA5;
         i_FBAB = d;
@@ -1400,7 +1404,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
     else
         v_4021E = sub_u8_sat(v_40022, v_403D4);
     v_401C0 = ((uint16)v_403D3 + v_403D4) >> 1;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (flt_crank_sensor) {
         v = v_4021D + ((uint16)tab_dcurve_b_u8((uint16)c_6CAFC, v_4007F) - 0x80);
         if (v >= 0x8000)
@@ -1419,7 +1423,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
     }
 #endif
     if (
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         v_40189 == 0 &&
 #endif
         sub_u8_sat(i_u8_arr_FBAB[cyl_idx_cur], v_403B5) > c_70B9A && v_40187 < c_70B99)
@@ -1664,7 +1668,7 @@ extern uint8 v_4018B, v_u8_arr_4018C[], v_4007F, x_u8_E383;
 extern sint16 mul_s16_shr8_sat(sint16 a, uint16 b);
 extern bit b_FD2A_7, b_FD2A_10;
 extern uint16 mulfrac_s16(uint16 a, uint16 b);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 #define KNK_WIN() (x_E0E4 > x_E29C && x_E0E4 < c_707AA)
 #define KNK_FLAGS i_FC1C
 #else
@@ -1747,7 +1751,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
 {
     sint16 a;
     uint16 b, d, w;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (!opst_stop) {
         if (!opst_start) {
             if (v_40189 > 0)
@@ -1926,7 +1930,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
             w = a / 6;
             for (b = 1; b < 6; b++) {
                 KNK_DEV(a, b, w)
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                 a = lerp_s16(x_arr_E242[b], a, c_70902);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
                 a = lerp_u16(x_arr_E242[b] + OFS16_ZERO, a + OFS16_ZERO, c_70902) + OFS16_ZERO;
@@ -1943,7 +1947,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                 b_FD2A_11 = 0;
                 for (b = 1; b < 6; b++) {
                     KNK_DEV(a, b, w)
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                     a = lerp_s16(x_arr_E236[b], a, c_70900);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
                     a = lerp_u16(x_arr_E236[b] + OFS16_ZERO, a + OFS16_ZERO, c_70900) + OFS16_ZERO;
@@ -2023,7 +2027,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                     v_40197++;
                     tab_axis_y_u16_idx(CAL_1D0B40, x_E14A);
                     v_40197 += tab_curve_u8_idx(CAL_1D1CCC);
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
                     if (v_40197 >= 3)
 #else   /* 430037/430056 limit with a strict compare */
                     if (v_40197 > 3)
@@ -2049,7 +2053,7 @@ void knk_diag_window_update(void) /* 430069: 0x5640E; name inferred */
                     if (!(fcut_req_knock & (uint8)c_6C6A8[b])) {
                         if (v_40199 < c_70BDA) {
                             fcut_req_knock |= c_6C6A8[b];
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                             cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun |
                                      fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */

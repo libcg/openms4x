@@ -62,7 +62,7 @@ void vs_max_limit(void) /* 430069: 0x1BCA8; name inferred */
     b_FD18_12 = 0;
     vs_max_lim_u16 = ((cfg_trans_auto ? (sint16)c_vs_max_at_1 : (sint16)c_vs_max_mt_1) < (sint16)vs_lim_kph ?
                (cfg_trans_auto ? (sint16)c_vs_max_at_1 : (sint16)c_vs_max_mt_1) : (sint16)vs_lim_kph) << 7;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (b_FD20_12 && ((uint16)c_vs_max_amt << 7) < vs_max_lim_u16)
         vs_max_lim_u16 = (uint16)c_vs_max_amt << 7;
 #endif
@@ -93,7 +93,7 @@ void vs_max_toil_limit(void) /* 430069: 0x1BD2C; name inferred */
                 x = vs_lim_kph;
             x <<= 7;
         }
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (b_FD20_12) {
             if (x < (uint16)c_vs_max_amt << 7)
                 ;
@@ -119,7 +119,7 @@ void vlim_brake_switch_read(void) /* 430069: 0x3051E */
     flag_brake_sw = b_FDD6_1;
     flag_brake_test_sw = b_FD2E_5;
     flag_clutch_pressed = !cfg_trans_auto & b_FD70_6;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     v_401B5 = (uint8)flag_clutch_pressed;
 #endif
     fmon_load_fsm_state = 0;
@@ -154,7 +154,7 @@ void n_max_limit(void) /* 430069: 0x39F78; name inferred */
         if (t < eng_n_max_lim)
             eng_n_max_lim = t;
     }
-#if SW_VERSION >= 430055   /* no cfg_trans_smg record in 430037 */
+#if SW_GEN >= 430055   /* no cfg_trans_smg record in 430037 */
     if (cfg_trans_smg && i_FB60 < eng_n_max_lim) {
         eng_n_max_lim = i_FB60;
         if (v_403FC == 0) {
@@ -257,7 +257,7 @@ void amt_ctr_mon(void) /* 430069: 0x525BE; name inferred */
     CLR_INV(v_4002A, v_4003C);
     CLR_INV(v_40037, v_4003D);
     if (v_40037 != 0) COPY_CHECK_FAIL();
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     CHK(b_FD0A_6, b_FDFC_12)
     CHK(b_FD0A_7, b_FDFC_13)
     CLR_INV(v_40040, v_40042);
@@ -288,7 +288,7 @@ void amt_ctr_mon(void) /* 430069: 0x525BE; name inferred */
    (+7) and exit (doubled). */
 extern bit b_FD0A_8;
 extern const uint8 c_7130C, c_71301, c_712F0, c_712E0, c_712EA;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 extern const uint16 c_712DA;
 extern const uint8 c_712FB, c_71307, c_71308, c_712FC, c_71309, c_71300, c_712FD, c_712FF, c_712FE, c_712F9, c_712DC,
     c_712E6;
@@ -299,12 +299,12 @@ extern const uint8 c_712FB, c_71307, c_71308, c_712FC, c_71309, c_71300, c_712FD
 /* Level-2 safety monitor for vehicle speed and inverted mirror checks. */
 void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
 {
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     uint8 d, c; /* the part 2 debounce counters (430069 only) */
 #endif
     uint8 b, a;
     x_E006 += 7;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (x_u8_EF01 & 0x80)
         b_FD0A_8 = 1;
     else
@@ -315,7 +315,7 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
     CHECK_INV(v_4002A, v_4003C)
     if (b_FD0A_5 ^ !b_FDFC_11)
         COPY_CHECK_FAIL();
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
     if (x_u8_EF01 & 0x80)
         b_FD0A_8 = 1;
     else
@@ -344,7 +344,7 @@ void vlim_l2_speed_monitor(void) /* 430069: 0x52684 */
     }
     STORE_INV(v_40036, v_4003B, a)
     STORE_INV(v_4002A, v_4003C, b)
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (b_FD0A_7 ^ !b_FDFC_13)
         COPY_CHECK_FAIL();
     STORE_INV(v_4002C, v_40041, f_518F6(c_7130C, i_FB5B))
@@ -580,7 +580,7 @@ void vlim_can_speed_latch(void) /* 430069: 0x560A0 */
 {
     v_40704 = v_406F6;
     v_406FA = v_40704 - v_40706;
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430069
     if (!opst_stop && !opst_start)
 #else
     if (!opst_stop)
@@ -601,7 +601,7 @@ void km_ctr_update(void) /* 430069: 0x560BC; name inferred */
 
 void vs_filter(void) /* 430069: 0x59192; name inferred */
 {
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
     register uint16 r;   /* unused; keeps r9 saved as in 430037 */
 #endif
     b_FD2E_5 = b_FDD6_5 ^ b_FD1A_13;
@@ -621,7 +621,7 @@ void vs_filter(void) /* 430069: 0x59192; name inferred */
             v_401B7++;
     } else
         v_401B7 = 0;
-#if SW_VERSION >= 430055   /* no cfg_trans_smg branch in 430037 */
+#if SW_GEN >= 430055   /* no cfg_trans_smg branch in 430037 */
     if (cfg_trans_smg) {
         if (i_FB57 == 3)
             flag_clutch_pressed = 0;
@@ -631,7 +631,7 @@ void vs_filter(void) /* 430069: 0x59192; name inferred */
     } else
 #endif
     {
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (((!cfg_trans_auto & b_FD70_6) && v_401B5 == 0) || (!(!cfg_trans_auto & b_FD70_6) && v_401B5 != 0))
 #else   /* 430037 compares the bit itself, no v_401B5 copy */
         if ((!cfg_trans_auto & b_FD70_6) != flag_clutch_pressed)
@@ -639,7 +639,7 @@ void vs_filter(void) /* 430069: 0x59192; name inferred */
         {
             if (v_401B8 >= 4) {
                 flag_clutch_pressed = !cfg_trans_auto & b_FD70_6;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                 v_401B5 = (uint8)flag_clutch_pressed;
 #endif
                 b_FD28_1 = 1;
@@ -700,7 +700,7 @@ uint8 cru_main_switch(void) /* 430069: 0x5D106; name inferred */
     return c_tam_sub;
 }
 
-#if SW_VERSION >= 430055   /* no counterpart in 430037 */
+#if SW_GEN >= 430055   /* no counterpart in 430037 */
 void km_ctr_supp_check(void) /* 430069: 0x5D66C; name inferred */
 {
     v_411CA = v_411D0;
@@ -709,7 +709,7 @@ void km_ctr_supp_check(void) /* 430069: 0x5D66C; name inferred */
     if (v_411CA < c_km_ctr_supp_st) {
         b_FD50_11 = 1;
         fcut_req_mon_l2_a = 0x3F;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -731,7 +731,7 @@ void km_ctr_supp_check(void) /* 430069: 0x5D66C; name inferred */
    detected gear (gear, v_401AE) and the rpm-based ceiling vs_lim_kph; then the limits vs_max_lim_u16 / v_406B8
    (vs_max_toil_limit in between).  430069 only: the b_FD20_12 clamp to c_vs_max_amt, the cfg_trans_smg gear map
    from can_rx_gear_sel (jump table 6C6F0) and the i_FB67 / i_FB68 gear report. */
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 #define VS_MAX_GEAR(g)                                                         \
     {                                                                          \
         if (cfg_trans_auto)                                                          \
@@ -845,7 +845,7 @@ void vlim_gear_ratio_calc(void) /* 430069: 0x58BE2 */
         v_406B8 = add_u16_sat(v_406B8, (uint16)c_vs_max_add << 4);
     }
     if (!b_FD1A_3) {
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (!cfg_trans_smg)
             v_401AD = gear;
         else {
@@ -880,7 +880,7 @@ void vlim_gear_ratio_calc(void) /* 430069: 0x58BE2 */
         v_401AD = gear;
 #endif
     }
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (cfg_trans_auto) {
         i_FB67 = gear;
         i_FB68 = 2;
@@ -934,6 +934,47 @@ extern bit b_FDC0_10, b_FDC0_11;
 
 extern void fmon_report(struct fmon *rec, const uint16 *def);
 
+
+#if SW_VARIANT_70
+void f70_1C942(void)
+{
+    b70_FD1A_3 = 1;
+}
+
+void f70_1C946(void)
+{
+    if (flag_igk_on) {
+        if (b70_FD2E_9) {
+            b70_FD1A_3 = 1;
+            x70_E1B2 = 0;
+            return;
+        }
+        if (i_FBD5 > c70_70D12)
+            b70_FD1A_4 = 1;
+        if (b70_FD1A_4) {
+            if (i_FBD5 < c70_70D11) {
+                if (x70_E1B2 < 0xFFFF)
+                    x70_E1B2++;
+            } else
+                x70_E1B2 = 0;
+            if (x70_E1B2 > c70_708CE)
+                b70_FD1A_3 = 1;
+            else
+                b70_FD1A_3 = 0;
+        } else {
+            b70_FD1A_3 = 1;
+            x70_E1B2 = 0;
+        }
+    } else {
+        if (!b70_FD2E_9 && i_FBD5 > c70_70D12)
+            b70_FD1A_4 = 1;
+        else
+            b70_FD1A_4 = 0;
+        b70_FD1A_3 = 0;
+        x70_E1B2 = 0;
+    }
+}
+#endif
 
 extern void vlim_cruise_pid_step(void);
 
@@ -1118,7 +1159,7 @@ void vlim_cruise_ctrl_fsm(void) /* 430069: 0x1B3FC, 430037: 0x1A9C8 */
     scratch_bit2 = b_FDC4_2;
     scratch_bit0 = b_FD26_12;
     scratch_bit1 = b_FD26_13;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     b_FDAE_6 = b_FDC4_14 || b_FDBC_1;
 #endif
     if (b_FD16_14)
@@ -1133,7 +1174,7 @@ void vlim_cruise_ctrl_fsm(void) /* 430069: 0x1B3FC, 430037: 0x1A9C8 */
     if (cruise_active_latch || v_400B9 == 1) {
         lam_diag_step_rdy = !b_FD18_7 && abs_s16_to_u16(v_406BA) > c_700AC;
         b_FDB0_10 = !cfg_trans_auto
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             && !cfg_trans_smg
 #endif
             && div_frac_u8_sat(absdiff_u16(v_406B0, v_406D4), v_406D4) > c_70C27;
@@ -1162,7 +1203,7 @@ void vlim_cruise_ctrl_fsm(void) /* 430069: 0x1B3FC, 430037: 0x1A9C8 */
     if ((i_FDB0 & 0xFF00) != 0
         || (flag_brake_sw | flag_brake_test_sw)
         || (flag_clutch_pressed
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             && !cfg_trans_smg
 #endif
         )
@@ -1170,7 +1211,7 @@ void vlim_cruise_ctrl_fsm(void) /* 430069: 0x1B3FC, 430037: 0x1A9C8 */
         || !b_FD18_1
         || opst_stop
         || ((cfg_trans_auto
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             || cfg_trans_smg
 #endif
         ) && (can_rx_gear_sel == 0 || can_rx_gear_sel >= 6))) {
@@ -1224,7 +1265,7 @@ void vlim_cruise_ctrl_fsm(void) /* 430069: 0x1B3FC, 430037: 0x1A9C8 */
             vmax = (c_70DD2 < vs_lim_kph) ? c_70DD2 : vs_lim_kph;
         else
             vmax = (c_70DDC < vs_lim_kph) ? c_70DDC : vs_lim_kph;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (b_FD20_12 && vmax > c_70DD1)
             vmax = c_70DD1;
 #endif
@@ -1671,7 +1712,7 @@ extern bit b_FDAC_2, b_FDAC_3, b_FDAC_4;
 /* Compute filtered vehicle speed and odometer distance from wheel pulses. */
 void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
 {
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     uint16 km;
 #endif
     uint8 lim;
@@ -1681,7 +1722,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
         x_u32_E378 = divmod_u32_u16((uint32)v_411C6 * 1000UL + v_411BE, c_70A1A);
         v_411C0 = add_u16_sat(v_411C0, lsh_diag_res_tmp);
         v_411BE = x_E378;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (opst_stop) {
             v_411CE = add_u16_sat(v_411CE, lsh_diag_res_tmp);
             if (v_411CE >= 1000) {
@@ -1770,7 +1811,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
     } else {
         lim = (c_vs_max_mt_1 < vs_lim_kph) ? c_vs_max_mt_1 : vs_lim_kph;
     }
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (b_FD20_12) {
         if (lim < c_vs_max_amt)
             ;
@@ -1790,7 +1831,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
                 lim = (c_vs_max_at_1 < vs_lim_kph) ? c_vs_max_at_1 : vs_lim_kph;
             else
                 lim = (c_vs_max_mt_1 < vs_lim_kph) ? c_vs_max_mt_1 : vs_lim_kph;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
             if (b_FD20_12) {
                 if (lim < c_vs_max_amt)
                     ;
@@ -1860,7 +1901,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
             case 2:
             case 3:
                 b_FD9A_14 = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                 _atomic(1);
 #endif
                 _bfld(i_FDAC, 0x003F, 0);
@@ -1905,7 +1946,7 @@ void vlim_wheel_speed_calc(void) /* 430069: 0x5D12C */
         v_40E93 |= 0x20;
     }
 
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (b_FD20_0 && v_406FC != 0xFFFF)
         km = v_406FC;
     else

@@ -224,7 +224,7 @@ extern bit b_FD12_4, b_FD12_5, b_FD12_6, b_FDC2_7, b_FDC2_8, b_FDC2_9;
 extern uint8 v_4009A, v_4009B, v_4009C;
 extern const uint16 c_709D8, c_709DA, c_70932;
 extern const uint8 c_70A64, c_70AAF, c_6DC28[], c_6DC3E[], c_6DC54[];
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 extern bit b37_FD12_6;
 extern uint8 v37_4007B;
 extern const uint8 c37_6D816[];
@@ -267,7 +267,7 @@ void sens_teg_diag_step(void) /* 430069: 0x16DC2 */
     if (flag_eol_mode_active) {
         TEG_DIAG(adc_v_teg_up_1, v_teg_up_mes_1, v_4009B, teg_up_mes_1, b_FD12_4)
         TEG_REPORT(FLT_135, c_6DC28, b_FDC2_7)
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
         TEG_DIAG(x37_E51A, v37_40560, v37_4007B, v37_40538, b37_FD12_6)
         TEG_REPORT(FLT37_130, c37_6D816, b37_FDBA_2)
 #endif
@@ -285,7 +285,7 @@ void teg_adc_convert(void) /* 430069: 0x17012; name inferred */
 {
     if (flag_eol_mode_active) {
         TEG_CONVERT(adc_v_teg_up_1, v_teg_up_mes_1, teg_up_mes_1);
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
         TEG_CONVERT(x37_E51A, v37_40560, v37_40538);
 #endif
         if (eol_test_mode == 2) {
@@ -323,12 +323,12 @@ void teg_dew_model(void) /* 430069: 0x189F4; name inferred */
     if (b_FD1E_8 && !b_FD48_4) {
         if (sub_u8_sat(tco_start_ee_snap, tco_st) >= c_tco_es_dew && v_406FA <= c_t_es_dif_dew) {
             t_es_dew = c_t_es_dew_max;
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
             b_FD12_3 = 1;
 #endif
         } else {
             t_es_dew = v_406FA;
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
             b_FD12_3 = 0;
 #endif
         }
@@ -539,7 +539,7 @@ void spi_diag(void) /* 430069: 0x24396; name inferred */
         v_40481 = c_abc_max_spi;
 }
 
-#if SW_VERSION >= 430056   /* no counterpart in 430037 */
+#if SW_GEN >= 430056   /* no counterpart in 430037 */
 void crk_sync_check(void) /* 430069: 0x24620; name inferred */
 {
     if (b_FD28_2) {
@@ -709,6 +709,9 @@ void rough_road_detect(void) /* 430069: 0x3DD88; name inferred */
 
 uint8 tia_tco_bol_check(void) /* 430069: 0x4276A; name inferred */
 {
+#if SW_VARIANT_70
+    b70_FD4C_0 = 1;
+#endif
     if (flt_tia_plaus)
         return c_tco_sub_bol_2;
     if (tia < c_tia_diag)
@@ -716,13 +719,13 @@ uint8 tia_tco_bol_check(void) /* 430069: 0x4276A; name inferred */
     return c_tco_sub_bol_2;
 }
 
-#if SW_VERSION >= 430066 && SW_VERSION < 430069
+#if SW_GEN >= 430066 && SW_GEN < 430069
 extern const uint16 c66_708CA;
 #endif
 /* tia_plaus_diag: monitor of tia (range / jump plausibility, min/max window, error debounce) */
 void tia_plaus_diag(void) /* 430069: 0x4278A */
 {
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430069
     uint8 t;
 #endif
     uint8 d;
@@ -748,19 +751,19 @@ void tia_plaus_diag(void) /* 430069: 0x4278A */
             b_FD4A_3 = 0;
     }
     FLT_REPORT4(FLT_010, c_6D16A, c_abc_inc_tia, c_abc_max_tia, b_FDB2_10)
-#if SW_VERSION >= 430066
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430066
+#if SW_GEN >= 430069
     if (!flag_igk_on || flt_vs_sensor || flt_tco_model_ok || b_FDB2_10 || b_FD6A_6 || b_FDBA_14)
 #else
     if (!flag_igk_on || flt_tco_model_ok || b_FDB2_10 || b_FD6A_6 || b_FDBA_14)
 #endif
         b_FD4C_5 = 1;
     if (!b_FD4C_1 && !b_FD4C_5 && !opst_stop && !opst_start && v_s8_404C0 > c_tam_min_tia_plaus_diag
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430069
             && v_s8_404C0 < c_tam_max_tia_plaus_diag
 #endif
             ) {
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430069
         t = (sens_signed_u8_scale_4_3(v_s8_40101) > tco) ? sens_signed_u8_scale_4_3(v_s8_40101) : tco;
         if (t > v_40441)
             v_40441 = t;
@@ -771,7 +774,7 @@ void tia_plaus_diag(void) /* 430069: 0x4278A */
         v_40441 = (sens_signed_u8_scale_4_3(v_s8_40101) > tco) ? sens_signed_u8_scale_4_3(v_s8_40101) : tco;
         v_40442 = (sens_signed_u8_scale_4_3(v_s8_40101) < tco) ? sens_signed_u8_scale_4_3(v_s8_40101) : tco;
 #endif
-#if SW_VERSION >= 430066 && SW_VERSION < 430069
+#if SW_GEN >= 430066 && SW_GEN < 430069
         if (tia <= v_4044C)
             d = d;
         else
@@ -792,7 +795,7 @@ void tia_plaus_diag(void) /* 430069: 0x4278A */
                 b_FD4C_3 = 1;
         } else
             v_41164 = 0;
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430069
         if (maf > c_maf_min_int_cdn_tia_plaus) {
             if (v_41168 < U16_MAX)
                 v_41168++;
@@ -899,7 +902,7 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
             FLT_CLR(v_410E0, FLT_008);
     } else
         fmon_fault_type = 0;
-#if SW_VERSION >= 430066   /* 430037 has no b_FD4A_10 range check */
+#if SW_GEN >= 430066   /* 430037 has no b_FD4A_10 range check */
     if (fmon_obd_cycle_en && !b_FD4A_10 && !b_FDB2_8 && b_FD1C_4) {
         if (tco_raw_mon < v_40446)
             v_40446 = tco_raw_mon;
@@ -1014,14 +1017,14 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
                     } else
                         b_FD48_14 = 1;
                 }
-#if SW_VERSION < 430069   /* in 430037..430066 the test below runs whatever flag_eol_mode_active is */
+#if SW_GEN < 430069   /* in 430037..430066 the test below runs whatever flag_eol_mode_active is */
             }
             {
 #endif
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430069
                 if (b_FD1C_4 && !b_FD48_11 && !flt_tco_model_ok && !b_FD4A_12 && !b_FDB6_1 && b_FD48_8 && v_40427 == 0 &&
                         !b_FD6A_6 && tco_st < c_tco_st_ect_plaus_diag)
-#elif SW_VERSION >= 430066
+#elif SW_GEN >= 430066
                 if (b_FD1C_4 && b_FD48_8 && !b_FD48_11 && v_40427 == 0 && !flt_tco_model_ok && !b_FD4A_12 && !b_FDB6_1 &&
                         !b_FD6A_6 && tco_st < c_tco_st_ect_plaus_diag)
 #else   /* 430037 tests the underlying fault bits, in another order */
@@ -1042,9 +1045,20 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
                         } else {
                             v_4043D = sub_u8_sat(v_4043D, 1);
                             if (v_4043D == 0) {
+#if SW_VARIANT_70
+                                if (b_FD78_6) {
+                                    fmon_report(FMON_REC(FLT_147), c_6DD30);
+                                    b_FDC4_3 = b_FDA0_6;
+                                    if (FMON(FLT_147).st & FMON_ST_TESTED)
+                                        FLT_CLR(v_410E0, FLT_147);
+                                    goto tco_c0_done;
+                                }
+                                goto tco_c0_else;
+#else
                                 FLT_REPORT(FLT_147, c_6DD30, b_FDC4_3)
                                 v_4043D = c_abc_max_ect_mec >> 1;
                                 v_40440 = 1;
+#endif
                             }
                         }
                         break;
@@ -1053,7 +1067,7 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
                             b_FD48_11 = 1;
                             x_E360 = 0;
                         } else if (tco_raw > v_4043A && (sint16)(tco_raw - v_4043A) > (sint16)c_tco_ex_tco_ex_plaus_diag && v_s8_40101 > c_tam_min_tco_ex_plaus_diag &&
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                                    n_32 > c_n_min_ect_plaus_diag &&
 #endif
                                    !flag_idle_heat_req) {
@@ -1074,6 +1088,15 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
                                 }
                             }
                         }
+                        break;
+#if SW_VARIANT_70
+                    tco_c0_else:
+                        fmon_fault_type = 0;
+                    tco_c0_done:
+                        v_4043D = c_abc_max_ect_mec >> 1;
+                        v_40440 = 1;
+                        break;
+#endif
                     }
                 }
             }
@@ -1169,7 +1192,7 @@ void tco_raw_diag(void) /* 430069: 0x432DA */
             FLT_CLR(v_410E0, FLT_006);
     } else
         fmon_fault_type = 0;
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
     if (b_FDB2_6 || b_FDB2_13)
         b_FD4A_12 = 1;
     else
@@ -1182,7 +1205,7 @@ void tco_raw_diag(void) /* 430069: 0x432DA */
 #endif
 }
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* Scale biased uint8 input a by 4/3 with saturation (430069 only). */
 uint8 sens_signed_u8_scale_4_3(uint8 a) /* 430069: 0x43FC8 */
 {
@@ -1208,7 +1231,7 @@ void amb_press_read(void) /* 430069: 0x53F14; name inferred */
         v_404C6 = 0x8000;
         amb_press_norm = muldiv_u16_sat(amb_press, v_404C6, c_amp_ref);
     }
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     v_4001F = 10;
     v_404CC = 0;
     v_404CE = 0;
@@ -1217,7 +1240,7 @@ void amb_press_read(void) /* 430069: 0x53F14; name inferred */
 #endif
 }
 
-#if SW_VERSION >= 430055   /* no counterpart in 430037 */
+#if SW_GEN >= 430055   /* no counterpart in 430037 */
 uint16 amp_ref_calc(uint16 a) /* 430069: 0x54240; name inferred */
 {
     switch (immo_codeword_diag) {
@@ -1237,7 +1260,7 @@ void er_calc(void) /* 430069: 0x562D6; name inferred */
     if (x_E25A == 0)
         x_E25A = 1;
     v_40187 = 7;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     v_40189 = 0xFF;
     b_FD2A_13 = 1;
     v_40188 = 0xFF;
@@ -1326,7 +1349,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
         if (flt_tps_plaus || flt_crank_sensor || flt_crank_cam_sync || flt_tco_plaus || flt_maf_sensor || flt_cp_valve_stage || flt_cp_purge_flow || ds2_session_active
             || flt_sa_valve_stage || flt_sa_flow_diag || flt_knock_cyl1 || flt_knock_cyl2 || flt_knock_cyl3 || flt_knock_cyl4 || flt_knock_cyl5 || flt_knock_cyl6
             || lam_mv_dif_cp <= c_7070E
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
             || vb <= c_obd_vb_min
 #endif
             ) {
@@ -1386,7 +1409,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
                 p->m_40D90 = (uint8)(p->m_40D8E >> 4);
                 if (p == bkb_40C6A) {
                     if (p->m_40D3A != 5) {
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
                         if (c_70E04) {
                             FLT_REPORT(FLT_035, FDEF_5AF3C(FLT_035), b_FDB6_3)
                         }
@@ -1398,7 +1421,7 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
                     }
                 } else {
                     if (p->m_40D3A != 5) {
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
                         if (c_70E04) {
                             FLT_REPORT(FLT_044, FDEF_5AF3C(FLT_044), b_FDB6_12)
                         }
@@ -1466,7 +1489,7 @@ void t_dly_tco_calc(void) /* 430069: 0x5B858; name inferred */
     v_40C3E = add_u16_s16_sat(0x8000, add_s16_sat(mul_ss16_shr5_sat(sub_s16_sat(t_dly_tco_1_2 - 0x3FFF, t_dly_tco_2_2 - 0x3FFF), k), t_dly_tco_2_2 - 0x3FFF));
 }
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* sens_tco_ex_plaus_reset: fault-record handler (code 0x120D): restart the tco_ex plausibility check, as tco_ex_plaus_dly does,
    clearing b_FD4A_12 instead of b_FD54_6 */
 void sens_tco_ex_plaus_reset(void) /* 430069: 0x5DF7C */
@@ -1484,7 +1507,7 @@ void sens_tco_ex_plaus_reset(void) /* 430069: 0x5DF7C */
 }
 #endif
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_ex_plaus_dly(void) /* 430069: 0x5DFC0; name inferred */
 {
     b_FD54_7 = 0;
@@ -1502,7 +1525,7 @@ void tco_ex_plaus_dly(void) /* 430069: 0x5DFC0; name inferred */
 }
 #endif
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_ex_plaus_dly_b(void) /* 430069: 0x5E010; name inferred */
 {
     b_FD54_7 = 0;
@@ -1675,13 +1698,13 @@ void teg_model_update(void) /* 430069: 0x16C0A; name inferred */
 	uint16 k, t;
 	if (sa_diag_b2_active || (sa_diag_b1_active && opst_idle) || sa_diag_state == 1) {
 		if (c_70B28 != 1) {
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 			if (b37_FDBA_2) {
 #endif
 			if (b_FDC2_9)
 				x_E148 = sub_u16_sat(teg_dew_acc_up_b1 < teg_dew_acc_up_b2 ? teg_dew_acc_up_b1 : teg_dew_acc_up_b2, 0x0842); else
 				x_E148 = teg_down_mes_2;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 			} else if (b_FDC2_9)
 				x_E148 = v37_40538;
 			else
@@ -1738,7 +1761,7 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
 	v_400FF = v_400D7;
 }
 
-#if SW_VERSION >= 430055   /* 430069 and 430056, see below */
+#if SW_GEN >= 430055   /* 430069 and 430056, see below */
 /* amb_press_sensor_update: ambient pressure. amb_press_adc is the A/D value of x_E554. While immo_codeword_diag is 0x11 the reference self test
    runs for 10 calls: the i_FBD2 level picks 0xAA (high) or 0x55 (low), confirmed when it matches v_4001B for 7
    calls; after 10 calls without that it stops at 0x22 and reports FLT_134 (error type 4). Outside the

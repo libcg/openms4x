@@ -453,7 +453,7 @@ struct ldr_reg_bank {                   /* a register bank R0-R15, copied as byt
 };
 extern struct ldr_reg_bank ldr_bank_test;   /* 430069: 0xFA00; register bank while the RAM under the boot bank is tested (name inferred) */
 extern struct ldr_reg_bank ldr_bank_boot;   /* 430069: 0xFC00; register bank of the boot code (name inferred) */
-#if SW_VERSION >= 430056
+#if SW_BOOT_GEN >= 430056
 #define LDR_BANK_BOOT   ldr_bank_boot
 #else
 /* 430037 moves the program's byte at this address; the boot code's register bank stays */
@@ -904,7 +904,7 @@ extern volatile bit CC13IC_FF92_6;
 
 /* ---- routine 77: SSC output toggle with 3-pin framing driven by CC13 (T1) */
 extern volatile bit T0IC_FF9C_7;
-#if SW_VERSION >= 430056
+#if SW_BOOT_GEN >= 430056
 extern struct ldr_pin_stub ldr_77_pins[3]; /* 430069: 0xE268; LOADER_RAM after routine 77 (name inferred) */
 #else
 /* 430037 moves the program's variable at 0xE268; LOADER_RAM after routine 77 stays */
@@ -1333,7 +1333,7 @@ extern volatile bit ADCON_FFA0_8;
 #define ADC_CHANNELS    16
 #define LDR_ROUTINE     ldr_rx[2]       /* the routine number the request names */
 
-#if SW_VERSION >= 430069
+#if SW_BOOT_GEN >= 430069
 /* ---- routine 60 (430069 only): receive a pulse-coded word on P7.4, timed by capture CC28 against T7 */
 #define LDR_STATUS_NOSIGNAL 0xFC        /* no edge within the time limit (name inferred) */
 extern volatile uint16 CC28_FE78, CCM7_FF28;
@@ -1821,12 +1821,12 @@ sint16 ldr_ssc_write(const uint16 *buf, uint16 a, sint16 n);
 void ldr_ssc_full_mem_test(void) /* 430069: 0x0A4CC; name inferred */
 {
     uint16 v;
-#if SW_VERSION < 430069
+#if SW_BOOT_GEN < 430069
     uint16 m;
     sint16 ok;
     uint16 k;
 #endif
-#if SW_VERSION >= 430069
+#if SW_BOOT_GEN >= 430069
     if (LDR_RX_LEN != 3) {
 #else
     if (LDR_RX_LEN != 4) {
@@ -1834,11 +1834,11 @@ void ldr_ssc_full_mem_test(void) /* 430069: 0x0A4CC; name inferred */
         ldr_status = LDR_STATUS_LENGTH;
         return;
     }
-#if SW_VERSION < 430069
+#if SW_BOOT_GEN < 430069
     m = ldr_rx[3];
 #endif
     LDR_TX_LEN = 4;
-#if SW_VERSION >= 430069
+#if SW_BOOT_GEN >= 430069
     DPP0_FE00 = 0x00C0;
     if (ldr_ssc_read((uint16 *)0, 0, SSC_DEV_WORDS) == 0) {
 #else
@@ -1864,7 +1864,7 @@ void ldr_ssc_full_mem_test(void) /* 430069: 0x0A4CC; name inferred */
                     break;
                 v += 0x5555;
             } while (v != 0x5554);
-#if SW_VERSION < 430069
+#if SW_BOOT_GEN < 430069
             if (m != k)
 #endif
             ldr_ssc_write((uint16 *)0, 0, SSC_DEV_WORDS);
@@ -2248,7 +2248,7 @@ void ldr_flash_sector_erase(void) /* 430069: 0x0AA94; name inferred */
         kind = *(huge_uint16 *)0x80000L;
         ldr_115_unlock(0xF0);
         IEN = 1;
-#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#if SW_BOOT_GEN >= 430056 && SW_BOOT_GEN < 430069
         if (kind != 1 && kind != 0x20) {
 #else
         if (kind != 1) {
@@ -2940,7 +2940,7 @@ void ldr_flash_program(void) /* 430069: 0x0B586 */
         kind = *(huge_uint16 *)0x80000L;
         ldr_122_unlock(0xF0);
         IEN = 1;
-#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#if SW_BOOT_GEN >= 430056 && SW_BOOT_GEN < 430069
         if (kind != 1 && kind != 0x20) {
 #else
         if (kind != 1) {

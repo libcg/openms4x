@@ -18,6 +18,8 @@
 #include "ver/430056/layout.h"
 #elif SW_VERSION == 430055
 #include "ver/430055/layout.h"
+#elif SW_VERSION == 430070
+#include "ver/430070/layout.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/layout.h"
 #else
@@ -29,7 +31,7 @@ union w32w { uint32 l; sint32 s; struct { uint16 lo, hi; } w; };
 
 #define BANK_A_STRIDE       0x16E                /* block A, both versions */
 
-#if SW_VERSION >= 430056
+#if SW_GEN >= 430056
 struct bank_a {
     uint16  m_40950;
     uint8 pad0[0x4];
@@ -120,7 +122,7 @@ extern struct bank_a bka_40950[2];
 #define BANK_A(k)           (bka_40950[k])
 
 struct bkb_w0 { uint16 b0:1, b1:1, lo:6, b8:1, b9:1, hi:6; };   /* word 0 of a block-B bank */
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
 struct bank_b {
     struct bkb_w0 m_40C6A;   /* bit 8 is read on its own */
     uint8 pad0[0x2];
@@ -306,7 +308,7 @@ struct bank_b {
     uint16  m_40DCE;
     uint8 pad38[0x8];
 };
-#elif SW_VERSION >= 430064
+#elif SW_GEN >= 430064
 struct bank_b {
     struct bkb_w0 m_40C6A;   /* bit 8 is read on its own */
     uint8 pad0[0x2];

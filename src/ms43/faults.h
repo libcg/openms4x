@@ -18,6 +18,8 @@
 #include "ver/430056/faults.h"
 #elif SW_VERSION == 430055
 #include "ver/430055/faults.h"
+#elif SW_VERSION == 430070
+#include "ver/430070/faults.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/faults.h"
 #else
@@ -59,7 +61,7 @@ extern uint16 v_410E0[FAULT_WORDS], v_410F6[FAULT_WORDS], v_4110C[FAULT_WORDS], 
 #define FLT_005     5                
 
 /* faults 94..96: one word in 430037, split over two words in 430069 */
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
 #define FLT_CLR_094_096(a)  (FLT_CLR2(a, FLT_094, FLT_095), FLT_CLR(a, FLT_096))
 #else
 #define FLT_CLR_094_096(a)  FLT_CLR3(a, FLT_094, FLT_095, FLT_096)

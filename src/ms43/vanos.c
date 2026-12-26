@@ -302,7 +302,7 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
 {
     tab_axis_x_u8(ldpm_vb_1, vb);
     x_E47C = (uint16)tab_curve_u8(ip_ti_add_dly__vb) << 3;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     if (b_FD32_3)
         x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8_FD32), (sint8)v_400ED << 4);
     else
@@ -358,8 +358,11 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
     if (c_conf_dmtl == 1)
         dmtl_main();
     vanos_xe470_scale_calc();
-#if SW_VERSION >= 430056
+#if SW_GEN >= 430056
     crk_sync_check();
+#endif
+#if SW_VARIANT_70
+    f70_1C946();
 #endif
 }
 

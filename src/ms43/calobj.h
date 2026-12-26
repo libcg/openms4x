@@ -16,6 +16,8 @@
 #include "ver/430056/cal.h"
 #elif SW_VERSION == 430055
 #include "ver/430055/cal.h"
+#elif SW_VERSION == 430070
+#include "ver/430070/cal.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/cal.h"
 #else

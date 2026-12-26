@@ -105,27 +105,35 @@ extern uint16 tab_curve_near_u16(uint16 t, uint8 x);
 
 /* calibration objects for the cppwm / vb correction (cal-area axis/curve descriptors) */
 /* hold timer: a word counter in 430069, a byte counter with its own reload constants in 430037 */
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 #define LAM_HOLD     v37_4045B
 #define LAM_HOLD_OFF c37_70D00
 #define LAM_HOLD_ON  c37_70D01
 extern const uint8 c37_70D00, c37_70D01;
 #endif
-#if SW_VERSION >= 430055 && SW_VERSION < 430056
+#if SW_GEN >= 430055 && SW_GEN < 430056
 #define LAM_HOLD     v55_40491
 #define LAM_HOLD_OFF c55_70C22
 #define LAM_HOLD_ON  c55_70C21
 extern uint8 v55_40491;
 extern const uint8 c55_70C22, c55_70C21;
 #endif
-#if SW_VERSION >= 430056 && SW_VERSION < 430064
+#if SW_GEN >= 430056 && SW_GEN < 430064
+#if SW_VARIANT_70
+#define LAM_HOLD     v70_40497
+#define LAM_HOLD_OFF c70_70C2B
+#define LAM_HOLD_ON  c70_70C2A
+extern uint8 v70_40497;
+extern const uint8 c70_70C2B, c70_70C2A;
+#else
 #define LAM_HOLD     v56_40496
 #define LAM_HOLD_OFF c56_70C24
 #define LAM_HOLD_ON  c56_70C23
 extern uint8 v56_40496;
 extern const uint8 c56_70C24, c56_70C23;
 #endif
-#if SW_VERSION >= 430064
+#endif
+#if SW_GEN >= 430064
 #define LAM_HOLD     v_41B6C
 #define LAM_HOLD_OFF c_t_dly_fuc_can_on
 #define LAM_HOLD_ON  c_t_dly_fuc_can_off
@@ -141,7 +149,7 @@ void dmtl_lam_diff_snapshot(void) /* 430069: 0x2005C */
 void dmtl_main(void) /* 430069: 0x46F40 */
 {
     sint8 s;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     uint16 t;
 #endif
 
@@ -158,16 +166,16 @@ void dmtl_main(void) /* 430069: 0x46F40 */
     }
     if (c_cod_dmtl == 0 && !ds2_act_dmtl_pump_ovr && !ds2_act_dmtl_valve_ovr)
         v_41B0C = c_t_ena_dr_dmtl_max;
-#if SW_VERSION < 430055   /* 430037: the whole check only runs with opst_stop and opst_start clear */
+#if SW_GEN < 430055   /* 430037: the whole check only runs with opst_stop and opst_start clear */
     if (v_404AC == 0 && v_404AD == 0 && !opst_stop && !opst_start) {
         {
 #endif
-#if SW_VERSION >= 430055 && SW_VERSION < 430066   /* 430056: else clears b_FDCE_4/b_FDCC_4 when opst_stop || opst_start */
+#if SW_GEN >= 430055 && SW_GEN < 430066   /* 430056: else clears b_FDCE_4/b_FDCC_4 when opst_stop || opst_start */
     if (v_404AC == 0 && v_404AD == 0) {
         if (!opst_stop && !opst_start) {
             {
 #endif
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
     if (v_404AC == 0 && v_404AD == 0) {
         if (flag_igk_on) {
 #endif
@@ -217,14 +225,14 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             } else
                 b_FD5A_4 = 0;
         }
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
         if (!opst_stop && !opst_start) {
 #else
         {
 #endif
             if (dmtl_run_inhibit && vs < c_vs_ftl_diag_max) {
                 if (v_41B42 == 0) {
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
                     if (!b_FD62_7) {
                         v_404BC = can_rx_fuel_level;
                         v_41B36 = v_40702;
@@ -255,7 +263,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             }
             if (b_FD62_7) {
                 v_404B8 = can_rx_fuel_level;
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
                 s = clamp_s16((sint16)(((sint32)v_40702 - (sint32)v_41B36) * 34 / 512), -128, 127);
 #else   /* 430037/430056: difference of the two scaled values instead of the scaled difference */
                 s = sub_s8_sat(sat_u16_u8(mul_u16_shr9_sat(v_41B32, 0x22)), (uint16)sat_u16_u8(mul_u16_shr9_sat(v_41B36, 0x22)));
@@ -338,10 +346,10 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                 if (!b_FD90_3)
                     b_FDCC_4 = 0;
             }
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
         }
 #endif
-#if SW_VERSION >= 430055 && SW_VERSION < 430066
+#if SW_GEN >= 430055 && SW_GEN < 430066
             }
         } else {
             b_FDCE_4 = 0;
@@ -349,7 +357,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                 b_FDCC_4 = 0;
         }
 #endif
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
         } else {
             b_FDCE_4 = 0;
             if (!b_FD90_3)
@@ -503,7 +511,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
         } else
             b_FD66_6 = 0;
         b_FD62_4 &= !b_FD64_1;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if ((b_FD62_4 |= b_FD62_2 & b_FD66_1) || (!(!b_FD6A_2 && dmtl_afterrun_req && b_FD56_15) && b_FD64_2))
             b_FD64_6 = 0;
         if (!b_FD6A_2 && dmtl_afterrun_req && b_FD56_15 && !dmtl_eol_test_req)
@@ -696,7 +704,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             if (++v_404AB < 1)
                 v_404AB = 0xFF;
         }
-#if SW_VERSION < 430066
+#if SW_GEN < 430066
         else
             v_404AB = 0;
 #endif
@@ -765,7 +773,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             b_FD5A_6 = 1;
         if ((b_FD5A_8 && (v_404A8 >= c_sum_ena_rough_leak_max || b_FD5A_6)) || b_FD5A_9) {
             b_FD68_13 = 1;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
             b_FD68_14 = 0;
 #endif
             v_404B3 = 0;
@@ -773,7 +781,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
         } else
             b_FD68_13 = 0;
         if ((c_cod_2_dmtl & 0x40) == 0x40) {
-#if SW_VERSION >= 430055   /* 430037: re-armed by b_FD60_14, no b_FD6A_0/1 edge */
+#if SW_GEN >= 430055   /* 430037: re-armed by b_FD60_14, no b_FD6A_0/1 edge */
             b_FD6A_0 = 0;
             if ((b_FD62_2 && b_FD62_8) || (b_FD5C_11 && b_FD56_12)) {
                 if (!b_FD6A_1)
@@ -787,7 +795,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             else if (DMTL_PUMP_ON)
                 b_FD68_14 = 1;
         }
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         b_FD6A_2 = b_FD68_14 && b_FD68_12 && !b_FD68_15;
 #else
         b_FD6A_2 = b_FD68_14 && b_FD68_12;
@@ -813,7 +821,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             if (!b_FD5A_14) {
                 if (++v_404A9 < 1)
                     v_404A9 = 0xFF;
-#if SW_VERSION >= 430055   /* 430037 has no b_FD68_15 latch: counts unconditionally */
+#if SW_GEN >= 430055   /* 430037 has no b_FD68_15 latch: counts unconditionally */
                 if (!b_FD68_13)
 #endif
                 {
@@ -901,7 +909,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             b_FD5C_2 = 1;
         } else
             b_FD5C_2 = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         if (b_FD68_13 || b_FD5C_2)
             b_FD68_15 = 1;
 #endif
@@ -1051,7 +1059,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                             break;
                         }
                     }
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                     if (dmtl_ref_phase_en || dmtl_fault_latched)
                         t = c_t_dmtl_rough_leak_test;
                     else if (b_FD56_1)
@@ -1299,7 +1307,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
                     v_404A2 = dmtl_pump_cur_adc >> 8;
                     dmtl_afterrun_req = 1;
                     b_FD56_13 = 1;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
                     if (!b_FD68_15)
 #endif
                     {
@@ -1518,10 +1526,14 @@ void dmtl_main(void) /* 430069: 0x46F40 */
 /* dmtl_diag_state_clear (037 0x4E890): DMTL reset: counters v_404A8..v_404BC cleared, v_41B42 = c_t_dly_stop_refu, a fixed
  * set of DMTL flag bits cleared and five set, then b_FD5C_1 set unless dmtl_eol_test_req. 430037 also clears v37_400E1;
  * 430069 also clears b_FD68_15. */
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 extern uint8 v37_400E1;
-#elif SW_VERSION < 430066
+#elif SW_GEN < 430066
+#if SW_VARIANT_70
+extern uint8 v70_4010F;
+#else
 extern uint8 v56_40102;
+#endif
 #endif
 /* Zero DMTL leak-diagnostic state counters and buffers. */
 void dmtl_diag_state_clear(void) /* 430069: 0x492FC */
@@ -1532,10 +1544,14 @@ void dmtl_diag_state_clear(void) /* 430069: 0x492FC */
     v_404B5 = 0;
     v_404B6 = 0;
     v_404B7 = 0;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
     v37_400E1 = 0;
-#elif SW_VERSION < 430066
+#elif SW_GEN < 430066
+#if SW_VARIANT_70
+    v70_4010F = 0;
+#else
     v56_40102 = 0;
+#endif
 #endif
     v_404B8 = 0;
     v_404B9 = 0;
@@ -1595,7 +1611,7 @@ void dmtl_diag_state_clear(void) /* 430069: 0x492FC */
     b_FD58_12 = 1;
     b_FD56_0 = 0;
     b_FD54_15 = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     b_FD68_15 = 0;
 #endif
     if (!dmtl_eol_test_req)

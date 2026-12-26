@@ -13,7 +13,7 @@ extern const uint8 c_n_max_ign_mpl;      /* 430069: 0x70C05 */
 
 #define E4BC_FULL        0xFF
 
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 /* 430069: one of two tables over vb, chosen by b_FD32_3 */
 extern const uint8 c_bd_ign_mpl_pc;  /* 430069: 0x70AFC */
 extern const uint8 c_bd_ign_mpl_300; /* 430069: 0x70AFB */

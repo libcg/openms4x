@@ -40,7 +40,7 @@ extern const uint8 c_t_etc_predrive;    /* 430069: 0x70C96 */
 extern void flagrec_load(uint8 *o);
 extern void fmon_report(struct fmon *o, const struct t22f *t);
 
-#if SW_VERSION >= 430055   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
+#if SW_GEN >= 430055   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
 #define ANY_REQ(a, b)   any4(a, b, fcut_all_req_ign, fcut_all_req_km)
 #else
 inline bit any2(bit a, bit b) { return a || b; }
@@ -436,7 +436,7 @@ void pvs_diag(void) /* 430069: 0x135EC */
     v_4008F = c_abc_max_pvs_h_r_2;
 }
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* Load FLT_007 monitor status into b_FDB2_7 and latch tco_st into v_40446/7. */
 void pedal_flt007_tco_latch(void) /* 430069: 0x426CE */
 {
@@ -478,7 +478,7 @@ void pedal_etc_predrive_diag(void) /* 430069: 0x49AB0 */
     v_400B8 = 0;
     func_mon_run();
     thr_x_e06e_vars_init();
-#if SW_VERSION >= 430066   /* 430037: no pedal_flt007_tco_latch / fmon_v41246_flag_sync / thr_flt992a_9936_reload / thr_clr_fd5e11_v404ab calls */
+#if SW_GEN >= 430066   /* 430037: no pedal_flt007_tco_latch / fmon_v41246_flag_sync / thr_flt992a_9936_reload / thr_clr_fd5e11_v404ab calls */
     pedal_flt007_tco_latch();
     fmon_v41246_flag_sync();
     thr_flt992a_9936_reload();
@@ -491,10 +491,10 @@ void pedal_etc_predrive_diag(void) /* 430069: 0x49AB0 */
     fcut_cyl5_ign_req = 0;
     fcut_cyl6_ign_req = 0;
     UPDATE_ANY_REQ();
-#if SW_VERSION >= 430056
+#if SW_GEN >= 430056
     i_FBE6 = c_crk_vld_tooth;
 #endif
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
     thr_clr_fd5e11_v404ab();
 #endif
 }

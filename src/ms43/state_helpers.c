@@ -45,7 +45,7 @@ void cb_clr_fd0c_7_fb40(void) /* 430069: 0x12286 */ { b_FD0C_7 = 0; i_FB40 = 0; 
 extern const uint8 c_70CCA; /* 430069: 0x70CCA */
 void cb_clr_fd0c_8_load_fb41(void) /* 430069: 0x1228E; 430037: 0x12100 */ { b_FD0C_8 = 0; i_FB41 = c_70CCA; }
 void obd_m09_cvn_count_reply(void) /* 430069: 0x164B6 */ {
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 	obd_tx_d0 = 2;
 #else
 	obd_tx_d0 = 1;	/* 430037 writes 1 here, 430069 writes 2 */
@@ -56,7 +56,7 @@ void obd_m09_cvn_count_reply(void) /* 430069: 0x164B6 */ {
 /* obd_m09_cvn_reply (037 f37_161BE): OBD mode 9 CVN reply (INF_CVN). 430069 sends the two stored CVN words v_405A4/v_405A6
  * one per call (message counter v_40096, obd_tx_more = more to come); 430037 sends one CVN from calibration,
  * c37_70AD7.. when the b_FD26_x conditions hold, else c37_70ADB.. */
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 void obd_m09_cvn_reply(void) /* 430069: 0x164C4 */
 {
     if (obd_tx_more == 0)
@@ -111,7 +111,7 @@ void obd_m09_cvn_reply(void) /* 430069: 0x164C4 */
 void cb_clr_fd14_347_fb51(void) /* 430069: 0x19A7A */ { b_FD14_3 = 0; b_FD14_4 = 0; b_FD14_7 = 0; tps_ad_bol_cnt = 0; }
 
 
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
 /* 430069-only: the 430037 layout has no object at these addresses and the
  * compiled bytes occur nowhere in the 037 image, so these routines exist only
  * in the 430069 (Z3 EU4) program. Placed in that build alone. */
@@ -120,7 +120,7 @@ void cb_clr_fd4a_9(void) /* 430069: 0x426CA */ { flt_tia_plaus = 0; }
 void cb_clr_fd4a_11(void) /* 430069: 0x42748 */ { flt_tco_model_ok = 0; }
 void cb_clr_fd4a_12(void) /* 430069: 0x4274C */ { b_FD4A_12 = 0; }
 #endif
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 void can_amt_clr_x_e1ac(void) /* 430069: 0x562D0 */ { x_E1AC = 0; }
 void idle_set_v401f1_1(void) /* 430069: 0x31A30 */ { v_401F1 = 1; }
 void idle_set_v401f1_6(void) /* 430069: 0x31C7E */ { v_401F1 = 6; }
@@ -139,7 +139,7 @@ void fmon_flt116_reset_hook(void) /* 430069: 0x3BED4, 430037: 0x3E0FA */ { v_404
 void cb_clr_fd2a12_fd4612(void) /* 430069: 0x57EB2, 430037: 0x2BAB0 */
 {
     b_FD2A_12 = 0;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
     b37_FD28_9 = 0;
 #endif
     b_FD46_12 = 0;
@@ -154,7 +154,7 @@ void cb_req_flags_delay_collect(void) /* 430069: 0x57E78 */
 {
     if (v_401A0 == 0) {
         fcut_req_knock = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun;
 #else
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun;

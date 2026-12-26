@@ -209,12 +209,12 @@ void fmem_heal(void) /* 430069: 0x412AC; name inferred */
             }
         }
     }
-#if SW_VERSION >= 430055 && SW_VERSION < 430066
+#if SW_GEN >= 430055 && SW_GEN < 430066
     fmon_obd_cycle_en = 0;
 #else
     b_FD3C_4 = 0;
 #endif
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
     b_FD3C_5 = 0;
     fmon_obd_cycle_en = 0;
 #endif
@@ -228,7 +228,7 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     fmem_bank_b_flags_reload();
     fmem_v4041a_clear();
     fmem_readiness_masks_init();
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
     flagrec_load(&v_4126A);
     b_FDB2_12 = fmon_fault_active;
 #endif
@@ -252,11 +252,11 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     b_FDB6_12 = fmon_fault_active;
     BANK_B(1).m_40D3C = 0;
     BANK_B(1).m_40D3D = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
     flagrec_load(&v_41942);
     b_FDC4_14 = fmon_fault_active;
 #endif
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
     flagrec_load(&v_4195A);
     b_FDC6_0 = fmon_fault_active;
     flagrec_load(&v_41966);
@@ -314,7 +314,7 @@ void fmon_mil_status_scan(void) /* 430069: 0x2FDB4 */
     }
     if (flag_igk_on && (b_FD1A_14 || !b_FD1A_15)) {
         if (!opst_stop) {
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
             b_FD22_1 = 0;
 #endif
             if (b_FD1A_14) {
@@ -336,7 +336,7 @@ void fmon_mil_status_scan(void) /* 430069: 0x2FDB4 */
                     b_FD1C_9 = 0;
             }
         } else
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
             b_FD22_1 = 1;
 #else
             b_FD1C_9 = 1;
@@ -471,7 +471,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 	} else
 		i_FC1B--;
 	if (flag_igk_on) {
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 		v_401F2 = x_E324 >> 4;
 #endif
 		if (i_FC0A == 0) {
@@ -662,12 +662,12 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 
 	if (flag_igk_on) {
 		if (flag_eol_mode_active) {
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
 			if (vb_adc_raw > c_70C38)
 #endif
 			{
 				if (v_40F66.v6 != 0
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
     && v_40F66.st3 == 5
 #endif
     ) {
@@ -679,7 +679,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				}
 				if (cfg_cat_2bank_2o2 || cfg_cat_2bank_4o2) {
 					if (v_40F7E.v6 != 0
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
     && v_40F7E.st3 == 5
 #endif
     ) {
@@ -693,7 +693,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 				if (b_FD40_13) {
 					if (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) {
 						if (v_40FA6.v6 != 0
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
     && v_40FA6.st3 == 5
 #endif
     ) {
@@ -705,7 +705,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 						}
 					if (cfg_cat_2bank_4o2) {
 						if (v_40FBE.v6 != 0
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
     && v_40FBE.st3 == 5
 #endif
     ) {
@@ -922,7 +922,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 		} else if (b_FD1C_8) {
 			if (v_4015B < 10) {
 				v_4015B++;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 				if (!b_FDEC_12)
 #else
 				if (!b_FDEA_12 && !b_FDEC_12)
@@ -1034,7 +1034,7 @@ done152: ;
 	b_FDE4_10 = 0;
 	b_FDE2_10 = 0;
 	b_FDE0_10 = 0;
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 	b_FDEC_13 = 0;
 	b_FDEA_13 = 0;
 #endif
@@ -1052,7 +1052,7 @@ done152: ;
 	b_FDEA_1 = 0;
 	b_FDEC_7 = 0;
 	b_FDEA_7 = 0;
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 	b_FDEC_13 = 0;
 	b_FDEA_13 = 0;
 #endif
@@ -1422,7 +1422,7 @@ void fmon_ee_fault_debounce(void) /* 430069: 0x2428C; name inferred */
     }
 }
 
-#if SW_VERSION >= 430066   /* 430069 only: the task at 0x58740 calls it after fmon_flt012_cycle_diag; its 430037 twin (0x2DA3C) calls neither */
+#if SW_GEN >= 430066   /* 430069 only: the task at 0x58740 calls it after fmon_flt012_cycle_diag; its 430037 twin (0x2DA3C) calls neither */
 /* fmon_cat_warm_diag: fault 13. Skipped while opst_stop or opst_start. Blocking conditions latch b_FD54_7; once b_FD54_6 (done)
    or b_FD54_7 is set it does nothing more. Inside the window v_40450 in (c_70D1C, c_70D1B) and v_401A4 in
    (c_70D4D, c_70D4C) it tracks the max v_404A0 and min v_404A1 of v_40439. A spread v_4049F of at least c_70CE2
@@ -1502,7 +1502,7 @@ extern const uint16 c_70762, c_7075E;
 extern const uint8 c_6DBA4[], c_6DBBA[], c_6DB78[], c_6DB8E[], c_6DBD0[], c_6DBE6[];
 extern void fmon_report(uint8 *a, const uint8 *b);
 /* 430037/430056 have no vb_adc_raw > c_70C38 test */
-#if SW_VERSION >= 430064
+#if SW_GEN >= 430064
 #define FBD5_OK (vb_adc_raw > c_70C38)
 #else
 #define FBD5_OK 1
@@ -1817,19 +1817,22 @@ void fmon_cam_sensor_step(void) /* 430069: 0x22522; name inferred */
    ratio v_40FE8 = div_frac_u16_sat(x_E33B, x_E334) outside (c_7068A, c_70688) counts in v_4040A; every pass counts
    in v_40409.  After c_70C63 passes the fault is reported (error type 1 when v_4040A reached c_70C62; in 430037 only
    with flt_o2_up_b1_stuck or flt_o2_up_b2_stuck) and both counters restart.  Reporting off clears both counters. */
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 extern bit b37_FD48_5;
 extern uint16 v37_40BEC, v37_40D4A;
-#elif SW_VERSION < 430056
+#elif SW_VARIANT_70
+extern bit b70_FD4C_12;
+extern uint16 v70_40C74, v70_40DD2;
+#elif SW_GEN < 430056
 extern bit b55_FD4A_2;
 extern uint16 v55_40C36, v55_40D94;
-#elif SW_VERSION < 430064
+#elif SW_GEN < 430064
 extern bit b56_FD4A_6;
 extern uint16 v56_40C3E, v56_40D9C;
-#elif SW_VERSION < 430066
+#elif SW_GEN < 430066
 extern bit b64_FD4C_2;
 extern uint16 v64_40C4A, v64_40DB6;
-#elif SW_VERSION < 430069
+#elif SW_GEN < 430069
 extern bit b66_FD4C_14;
 #endif
 extern uint16 v_40FE8;
@@ -1839,19 +1842,21 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 {
 	if (flag_igk_on) {
 		if (v_4007F < c_70BFC && v_4007F > c_70C13 && x_E33B < c_70BCE && x_E33B > c_70BD2 &&
-#if SW_VERSION < 430055
+#if SW_GEN < 430055
 		    !b_FD94_7 && ((v37_40BEC | v37_40D4A) & 1) == 1 && !b37_FD48_5 && !b_FDB2_0 &&
-#elif SW_VERSION < 430056
+#elif SW_VARIANT_70
+		    !b_FD94_7 && ((v70_40C74 | v70_40DD2) & 1) == 1 && !b70_FD4C_12 && !b_FDB2_0 &&
+#elif SW_GEN < 430056
 		    !b_FD94_7 && ((v55_40C36 | v55_40D94) & 1) == 1 && !b55_FD4A_2 && !b_FDB2_0 &&
-#elif SW_VERSION < 430064
+#elif SW_GEN < 430064
 		    !b_FD94_7 && ((v56_40C3E | v56_40D9C) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
-#elif SW_VERSION < 430066
+#elif SW_GEN < 430066
 		    !b_FD94_7 && ((v64_40C4A | v64_40DB6) & 1) == 1 && !b64_FD4C_2 && !b_FDB2_0 &&
-#elif SW_VERSION < 430069
+#elif SW_GEN < 430069
 		    !b_FD94_7 && ((v_40C70 | v_40DDE) & 1) == 1 && !b66_FD4C_14 && !b_FDB2_0 &&
 #endif
 		    !flt_tia_plaus && !flt_cp_valve_stage && vanos_bank_a_state != 3 && !flt_crank_cam_sync && !b_FDB2_3 && !flt_vanos_any && !flt_tps_plaus && !flt_cp_purge_flow
-#if SW_VERSION >= 430069
+#if SW_GEN >= 430069
 		    && !flt_maf_sensor && b_FDB6_0 && b_FDB6_10
 #endif
 		    ) {
@@ -1861,12 +1866,12 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 			v_40409++;
 			if (v_40409 >= c_70C63) {
 				if (v_4040A >= c_70C62) {
-#if SW_VERSION < 430069
+#if SW_GEN < 430069
 					if (flt_o2_up_b1_stuck || flt_o2_up_b2_stuck) {
 #endif
 					fmon_fault_type = 1;
 					FLT_REPORT(FLT_116, (const uint8 *)(c_6D08E + FLT_116), b_FDC0_4)
-#if SW_VERSION < 430069
+#if SW_GEN < 430069
 					}
 #endif
 				} else {
@@ -1882,7 +1887,7 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 	}
 }
 
-#if SW_VERSION >= 430066   /* 430069 only, no counterpart in 430037 */
+#if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* No 037 twin: (1) link order - 037 goes from ee_load/store_rec_v40492 straight to vanos.c ch_timers_reset; the 069
    run fmon_flt157_flag_sync, thr_flt992a_9936_reload, thr_flt9936_reload, fmon_tam_tco_plaus_diag, ee_load_rec_v404c1, fuel_v404c0_latch, tam_v404c1_latch, ee_store_rec_v404c1 has no 037 copy.
    (2) caller - the only call is at 069 0x589C4 (carved task 0x58740, after `calls 0D:9348`); its 037 twin 0x2DA3C
@@ -1961,7 +1966,7 @@ run:
 void fmon_seed_cnt_414ff(void) /* 430069: 0x34C74; name inferred */ { v_414FF = c_70A93 >> 1; }
 void fmon_seed_cnt_41523(void) /* 430069: 0x34C80; name inferred */ { v_41523 = c_70A93 >> 1; }
 
-#if SW_VERSION >= 430056   /* no 430037 code with the same instruction sequence */
+#if SW_GEN >= 430056   /* no 430037 code with the same instruction sequence */
 /* fmon_crank_req_latch: on the b_FD7A_6 request, set b_FD28_3 and b_FD28_4 (and b_FD28_5 when b_FD28_2 is set); the request is always cleared */
 extern bit b_FD28_4;
 void fmon_crank_req_latch(void) /* 430069: 0x2460E; name inferred */

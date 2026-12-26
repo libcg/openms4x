@@ -5,7 +5,7 @@
 #define LOOKUP404D0_H
 #include "calapi.h"
 extern uint16 tab_curve_u16(uint32 p);
-#if SW_VERSION >= 430055
+#if SW_GEN >= 430055
 extern uint16 amp_ref_calc(uint16 a);
 #define LOOKUP_404D0(dst, x)  ((dst) = amp_ref_calc(x))
 #else

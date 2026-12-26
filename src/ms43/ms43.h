@@ -19,35 +19,62 @@ typedef unsigned char huge_uint8;
 typedef unsigned int huge_uint16;
 /* i_FD9C bits 0-5 as a 6-bit field */
 struct fd9c { uint16 lo6 : 6; uint16 : 10; };
-/* One tree, several programs.  The build passes -DSW_VERSION=430069 (default), 430066, 430064, 430056, 430055 or 430037.
-   Real differences are guarded with #if SW_VERSION >= ... (version order 430037 < 430055 < 430056 < 430064 < 430066 < 430069); a literal that differs between the programs (EEPROM
-   address, calibration far pointer, flag mask, ...) is a named macro defined per version in src/ms43/ver/<SW_VERSION>/:
-   cal.h (calibration far addresses), faults.h (fault-record numbers), layout.h (EEPROM/record layout, near tables,
-   other constants).  The headers below include the set of the version being built. */
+/* One tree, several programs.  The build passes -DSW_VERSION=430069 (default), 430066, 430064, 430056, 430055, 430070 or 430037.
+   Codebase lineage is expressed via SW_GEN (version order 430037 < 430055 < 430056 < 430064 < 430066 < 430069; 430070 is a special 43261N10 variant built on the
+   430056 program codebase with the 430037 boot sector, so SW_GEN == 430056 and SW_BOOT_GEN == 430037).  Real differences
+   are guarded with #if SW_GEN >= ... (or #if SW_BOOT_GEN >= ... in src/ms43/boot/, or #if SW_VARIANT_70 for
+   430070-specific changes); a literal that differs between the programs (EEPROM address, calibration far pointer, flag
+   mask, ...) is a named macro defined per version in src/ms43/ver/<SW_VERSION>/: cal.h (calibration far addresses),
+   faults.h (fault-record numbers), layout.h (EEPROM/record layout, near tables, other constants). */
 #ifndef SW_VERSION
 #define SW_VERSION 430069
 #endif
 #if SW_VERSION == 430069
+#define SW_GEN        430069
+#define SW_BOOT_GEN   430069
+#define SW_VARIANT_70 0
 #include "ver/430069/cal.h"
 #include "ver/430069/faults.h"
 #include "ver/430069/layout.h"
 #elif SW_VERSION == 430066
+#define SW_GEN        430066
+#define SW_BOOT_GEN   430066
+#define SW_VARIANT_70 0
 #include "ver/430066/cal.h"
 #include "ver/430066/faults.h"
 #include "ver/430066/layout.h"
 #elif SW_VERSION == 430064
+#define SW_GEN        430064
+#define SW_BOOT_GEN   430064
+#define SW_VARIANT_70 0
 #include "ver/430064/cal.h"
 #include "ver/430064/faults.h"
 #include "ver/430064/layout.h"
 #elif SW_VERSION == 430056
+#define SW_GEN        430056
+#define SW_BOOT_GEN   430056
+#define SW_VARIANT_70 0
 #include "ver/430056/cal.h"
 #include "ver/430056/faults.h"
 #include "ver/430056/layout.h"
 #elif SW_VERSION == 430055
+#define SW_GEN        430055
+#define SW_BOOT_GEN   430055
+#define SW_VARIANT_70 0
 #include "ver/430055/cal.h"
 #include "ver/430055/faults.h"
 #include "ver/430055/layout.h"
+#elif SW_VERSION == 430070
+#define SW_GEN        430056
+#define SW_BOOT_GEN   430037
+#define SW_VARIANT_70 1
+#include "ver/430070/cal.h"
+#include "ver/430070/faults.h"
+#include "ver/430070/layout.h"
 #elif SW_VERSION == 430037
+#define SW_GEN        430037
+#define SW_BOOT_GEN   430037
+#define SW_VARIANT_70 0
 #include "ver/430037/cal.h"
 #include "ver/430037/faults.h"
 #include "ver/430037/layout.h"

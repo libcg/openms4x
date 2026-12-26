@@ -49,7 +49,7 @@ void obd_pid01_monitor_status(void) /* 430069: 0x14C58 */
         obd_tx_d0 = n;
     obd_tx_d1 = MON_B_CONTINUOUS;
     obd_tx_d2 = MON_C_ALL;
-#if SW_VERSION >= 430066
+#if SW_GEN >= 430066
     if (c_conf_dmtl == 0)
         obd_tx_d2 &= ~MON_C_EVAP;
     if (!sa_diag_ee_ready && !b_FD1C_8)
