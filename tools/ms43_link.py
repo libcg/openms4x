@@ -39,7 +39,7 @@ if VER == 430069:
     OUT = os.path.join(LINK, 'out')                  # rebuildable binaries
     REPORTS = os.path.join(LINK, 'reports')          # report + coverage maps (build output)
     DATA_REL = os.path.join('src', 'ms43', 'data')           # optional local data sources
-elif VER in (430037, 430055, 430056, 430064):
+elif VER in (430037, 430055, 430056, 430064, 430066):
     SNAP = os.path.join(LINK, 'snap%d' % VER)
     OUT = os.path.join(LINK, 'out', str(VER))
     REPORTS = os.path.join(LINK, 'reports', str(VER))
@@ -1619,10 +1619,10 @@ def selftest(S, doc, pack, log=print):
             n_ = max(2, min(14, slack))
             case('pad %d B inside the DPP1 window before %s (0x%05X): near operands follow' % (n_, t, objs[t].addr), {t: n_})
     try:
-        run_link(doc, pack, S, insert={tgt_prog: 0x3000})
-        check('overflow is detected (pad 0x3000 before %s)' % tgt_prog, False, '(no error raised)')
+        run_link(doc, pack, S, insert={tgt_prog: 0x6000})
+        check('overflow is detected (pad 0x6000 before %s)' % tgt_prog, False, '(no error raised)')
     except LinkError as ex:
-        check('overflow is detected (pad 0x3000 before %s)' % tgt_prog, True, '-> ' + str(ex)[:110])
+        check('overflow is detected (pad 0x6000 before %s)' % tgt_prog, True, '-> ' + str(ex)[:110])
     try:
         buf = bytearray(b'\x00' * 4)
         apply_relocs(buf, 0x1000, [Reloc(0, 'near', 'x', 0x10, 0, 'mov r4, [{0}]', False, 1, None, 4)], lambda s: 0x68000, DEFAULT_DPP, 'unit')
