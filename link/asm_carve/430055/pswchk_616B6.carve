@@ -1,0 +1,101 @@
+; Structural layout for src/ms43/asm/pswchk_616B6.s (SW_VERSION 430055; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x59904 f_616B6:    ; 430069: 0x616B6
+I*4
+I 1=![PSW]
+I*3
+I 1=![PSW]
+I*5
+I 1=![PSW]
+I 1=![MDL]
+I 1=![MDH]
+I*3
+I 1=![MDL]
+I
+I 1=![PSW]
+I*3
+I 1=![PSW]
+I*5
+I 1=![PSW]
+I*3
+I 1=![MDL]
+I 0=![x_E690]
+I
+L pswchk_61728
+I 1=![PSW]
+I*2
+I 1=![x_E690]
+I 1=!pswchk_61728
+I 1=![PSW]
+I*3
+I 1=![MDL]
+I
+I 1=![x_E690]
+I 1=!pswchk_6184A
+I
+I 1=!pswchk_61776
+I
+I 1=![PSW]
+I
+I 1=!pswchk_6184A
+I
+I 1=!pswchk_6184A
+I 1=!pswchk_6178C
+L pswchk_61776
+I
+I 1=![PSW]
+I
+I 1=!pswchk_6184A
+I
+I 1=!pswchk_6184A
+L pswchk_6178C
+I 0=![i_FDDE]
+I
+I 0=!i_FDDE
+I 1=![PSW]
+I*3
+I 1=![MDL]
+I*3
+I 1=![i_FDDE]
+I 1=!pswchk_6184A
+I
+I 1=!pswchk_617E6
+I 1=!pswchk_6184A
+I 1=!pswchk_617D0
+I
+I 1=!pswchk_6184A
+I 1=!pswchk_617D6
+L pswchk_617D0
+I
+I 1=!pswchk_6184A
+L pswchk_617D6
+I
+I 1=!pswchk_6184A
+I
+I 1=!pswchk_6184A
+I 1=!pswchk_617FC
+L pswchk_617E6
+I 1=!pswchk_6184A*2
+I
+I 1=!pswchk_6184A
+I
+I 1=!pswchk_6184A
+L pswchk_617FC
+I
+I 1=![PSW]
+I*4
+I 1=![PSW]
+I*3
+I 1=![MDL]
+I*2
+I 1=!pswchk_6183A
+I 1=!pswchk_6184A*3
+I 1=!pswchk_6184C
+I 1=!pswchk_6184A
+L pswchk_6183A
+I 1=!pswchk_6184A*3
+I 1=!pswchk_6184C
+L pswchk_6184A
+I
+L pswchk_6184C
+I

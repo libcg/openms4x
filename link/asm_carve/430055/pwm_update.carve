@@ -1,0 +1,4 @@
+; Structural layout for src/ms43/asm/pwm_update.s (SW_VERSION 430055; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x587A0 pwm_set_period_duty:    ; 430069: 0x5F928
+I*5

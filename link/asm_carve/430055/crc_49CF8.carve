@@ -1,0 +1,14 @@
+; Structural layout for src/ms43/asm/crc_49CF8.s (SW_VERSION 430055; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make extract
+F 0x4EE50 crc16_far:    ; 430069: 0x49CF8
+I*2
+I 1=!L49D14
+L L49CFE
+I*5
+I 0=!#crc16_a001_tab
+I 1=![r5+#crc16_a001_tab]
+I*2
+L L49D14
+I
+I 1=!L49CFE
+I

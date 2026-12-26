@@ -289,8 +289,11 @@ void cc_vmap_load(int ver) {
     } else if (ver == 430056) {
         load_one("link/v56-addrs.json", 0, 1);
         load_one("link/v56-derived.json", 1, 0);
+    } else if (ver == 430055) {
+        load_one("link/v55-addrs.json", 0, 1);
+        load_one("link/v55-derived.json", 1, 0);
     } else {
-        cc_raise("unsupported SW_VERSION %d (expected 430069, 430056 or 430037)", ver);
+        cc_raise("unsupported SW_VERSION %d (expected 430069, 430056, 430055 or 430037)", ver);
     }
     on = 1;
 }
