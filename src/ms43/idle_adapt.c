@@ -22,7 +22,7 @@ extern sint16 isa_tco_cor(uint16 a, uint16 b, uint16 c, uint16 d);
 void isa_ad_update(void) /* 430069: 0x31A38; name inferred */
 {
     if (b_FD38_0) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         v_4088E = lerp_s16(v_4088E, v_40888, (uint16)c_isapwm_crlc_is << 8);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
         v_4088E = lerp_u16(v_4088E + OFS16_ZERO, v_40888 + OFS16_ZERO, (uint16)c_isapwm_crlc_is << 8) + OFS16_ZERO;

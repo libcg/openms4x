@@ -224,7 +224,7 @@ extern bit b_FD12_4, b_FD12_5, b_FD12_6, b_FDC2_7, b_FDC2_8, b_FDC2_9;
 extern uint8 v_4009A, v_4009B, v_4009C;
 extern const uint16 c_709D8, c_709DA, c_70932;
 extern const uint8 c_70A64, c_70AAF, c_6DC28[], c_6DC3E[], c_6DC54[];
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern bit b37_FD12_6;
 extern uint8 v37_4007B;
 extern const uint8 c37_6D816[];
@@ -267,7 +267,7 @@ void sens_teg_diag_step(void) /* 430069: 0x16DC2 */
     if (flag_eol_mode_active) {
         TEG_DIAG(adc_v_teg_up_1, v_teg_up_mes_1, v_4009B, teg_up_mes_1, b_FD12_4)
         TEG_REPORT(FLT_135, c_6DC28, b_FDC2_7)
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
         TEG_DIAG(x37_E51A, v37_40560, v37_4007B, v37_40538, b37_FD12_6)
         TEG_REPORT(FLT37_130, c37_6D816, b37_FDBA_2)
 #endif
@@ -285,7 +285,7 @@ void teg_adc_convert(void) /* 430069: 0x17012; name inferred */
 {
     if (flag_eol_mode_active) {
         TEG_CONVERT(adc_v_teg_up_1, v_teg_up_mes_1, teg_up_mes_1);
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
         TEG_CONVERT(x37_E51A, v37_40560, v37_40538);
 #endif
         if (eol_test_mode == 2) {
@@ -539,7 +539,7 @@ void spi_diag(void) /* 430069: 0x24396; name inferred */
         v_40481 = c_abc_max_spi;
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 void crk_sync_check(void) /* 430069: 0x24620; name inferred */
 {
     if (b_FD28_2) {
@@ -1015,7 +1015,7 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
                             b_FD48_11 = 1;
                             x_E360 = 0;
                         } else if (tco_raw > v_4043A && (sint16)(tco_raw - v_4043A) > (sint16)c_tco_ex_tco_ex_plaus_diag && v_s8_40101 > c_tam_min_tco_ex_plaus_diag &&
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
                                    n_32 > c_n_min_ect_plaus_diag &&
 #endif
                                    !flag_idle_heat_req) {
@@ -1170,7 +1170,7 @@ void amb_press_read(void) /* 430069: 0x53F14; name inferred */
         v_404C6 = 0x8000;
         amb_press_norm = muldiv_u16_sat(amb_press, v_404C6, c_amp_ref);
     }
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     v_4001F = 10;
     v_404CC = 0;
     v_404CE = 0;
@@ -1179,7 +1179,7 @@ void amb_press_read(void) /* 430069: 0x53F14; name inferred */
 #endif
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 uint16 amp_ref_calc(uint16 a) /* 430069: 0x54240; name inferred */
 {
     switch (immo_codeword_diag) {
@@ -1199,7 +1199,7 @@ void er_calc(void) /* 430069: 0x562D6; name inferred */
     if (x_E25A == 0)
         x_E25A = 1;
     v_40187 = 7;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     v_40189 = 0xFF;
     b_FD2A_13 = 1;
     v_40188 = 0xFF;
@@ -1637,13 +1637,13 @@ void teg_model_update(void) /* 430069: 0x16C0A; name inferred */
 	uint16 k, t;
 	if (sa_diag_b2_active || (sa_diag_b1_active && opst_idle) || sa_diag_state == 1) {
 		if (c_70B28 != 1) {
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 			if (b37_FDBA_2) {
 #endif
 			if (b_FDC2_9)
 				x_E148 = sub_u16_sat(teg_dew_acc_up_b1 < teg_dew_acc_up_b2 ? teg_dew_acc_up_b1 : teg_dew_acc_up_b2, 0x0842); else
 				x_E148 = teg_down_mes_2;
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 			} else if (b_FDC2_9)
 				x_E148 = v37_40538;
 			else
@@ -1700,7 +1700,7 @@ void tco_diag_select(void) /* 430069: 0x4327A; name inferred */
 	v_400FF = v_400D7;
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, see below */
+#if SW_VERSION >= 430056   /* 430069 and 430056, see below */
 /* amb_press_sensor_update: ambient pressure. amb_press_adc is the A/D value of x_E554. While immo_codeword_diag is 0x11 the reference self test
    runs for 10 calls: the i_FBD2 level picks 0xAA (high) or 0x55 (low), confirmed when it matches v_4001B for 7
    calls; after 10 calls without that it stops at 0x22 and reports FLT_134 (error type 4). Outside the
@@ -1776,7 +1776,7 @@ void amb_press_sensor_update(void) /* 430069: 0x53D00; name inferred */
 		v_404CE = 0;
 	}
 }
-#elif SW_VERSION < 430069
+#else
 /* f37_10000 (430037 only): ambient-pressure diagnostic and filtering task (430037 counterpart of amb_press_sensor_update). */
 extern uint32 vl37_4046E;
 extern uint16 v37_4046E, v37_40470, v37_40476;

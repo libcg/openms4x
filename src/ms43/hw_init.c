@@ -283,11 +283,11 @@ void lam_bank_d25_bit4_check(void) /* 430069: 0x1E15A */
 
 void asc0_rx_reset(void) /* 430069: 0x1FA82; name inferred */
 {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     _atomic(1);
 #endif
     _bfld(S0CON_FFB0, 0x0700, 0x0000);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     _atomic(1);
 #endif
     _bfld(S0CON_FFB0, 0x0018, 0x0010);
@@ -355,11 +355,11 @@ void asc0_rx_restart(void) /* 430069: 0x1FB3E; name inferred */
 {
     x_E42C = 0;
     b_FD00_4 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     _atomic(1);
 #endif
     _bfld(S0CON_FFB0, 0x0700, 0x0000);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     _atomic(1);
 #endif
     _bfld(S0CON_FFB0, 0x0018, 0x0010);
@@ -456,6 +456,9 @@ void ds2_session_mode_reset(void) /* 430069: 0x29022 */
 
 /* warm_reinit: warm-start re-initialisation (flags, adaptation copies, PWM outputs, ignition/diag state) */
 /* far calibration objects read by warm_reinit */
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+extern bit b56_FD1E_4;
+#endif
 void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
 {
     uint16 i;
@@ -555,7 +558,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     else
         BANK_A(0).m_40A79 = BANK_A(0).m_40A81;
     s_FE30 = ((uint32)((uint16)BANK_A(0).m_40A79 << 8) * 0x0753) >> 16;
-#if SW_VERSION >= 430069   /* 430037: no CPU.21 bypass */
+#if SW_VERSION >= 430056   /* 430037: no CPU.21 bypass */
     _atomic(1);
 #endif
     _bfld(i_FDA2, 0x07, 0x02);
@@ -574,6 +577,9 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
         BANK_A(1).m_40A79 = BANK_A(1).m_40A81;
     s_FE32 = ((uint32)((uint16)BANK_A(1).m_40A79 << 8) * 0x0753) >> 16;
 #if SW_VERSION >= 430069
+    _atomic(1);
+#endif
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
     _atomic(1);
 #endif
     _bfld(i_FDA4, 0x07, 0x02);
@@ -782,7 +788,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     if (!b_FD8C_7)
         b_FDCC_6 = 0;
     FCUT_REQ_MISFIRE_CAT &= 0xC0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -814,7 +820,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
             flagrec_load(FMON_REC(FLT_153));
             flt_dmtl_valve_stage = fmon_fault_active;
         }
-#if SW_VERSION >= 430069   /* two more records and tam_v404c1_latch in 430069 only */
+#if SW_VERSION >= 430056   /* two more records in 430056/430069; tam_v404c1_latch in 430069 only */
         if (flt_sa_valve_stage && nzw(FMON(FLT_092).flags & 1)) {
             flagrec_load(FMON_REC(FLT_092));
             flt_sa_valve_stage = fmon_fault_active;
@@ -1094,7 +1100,7 @@ void hw_cam_vanos_vars_init(void) /* 430069: 0x5631C */
     b_FD2A_3 = 0;
     b_FD2A_4 = 0;
     fcut_req_knock = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun;
@@ -1257,7 +1263,7 @@ extern uint16 x_E5E8, x_E5A8, x_E5B4;
 extern volatile uint16 x_E580;   /* read by the crank ISR (isr_bank_F7D8) */
 extern const uint16 c_7089A;
 extern const uint8 c_70A3F, c_70A84;
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern const uint8 c37_70A4B;
 #endif
 extern volatile uint16 SRCP7_FCFC, DSTP7_FCFE;   /* PEC channel 7 pointers, read by the PEC hardware */
@@ -1281,7 +1287,7 @@ void adc_pec7_scan_init(void) /* 430069: 0x5E538 */
     b_FD7C_14 = 1;
     b_FD7A_15 = 0;
     b_FD7C_2 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     b_FD7C_7 = 0;
 #endif
     i_FBE2 = 0;
@@ -1290,7 +1296,7 @@ void adc_pec7_scan_init(void) /* 430069: 0x5E538 */
     x_E5A8 = c_7089A;
     if (v_40152 < (c_70A80 >> 1) + 1)
         v_40152 = (c_70A80 >> 1) + 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     i_FBE5 = i_FBE6 - 1;
 #else
     i_FBE5 = c37_70A4B - 1;

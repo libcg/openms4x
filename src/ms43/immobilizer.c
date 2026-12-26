@@ -31,7 +31,7 @@ extern volatile uint16 xw_E2E8, xw_E2EC, xw_vol_u16_E378, e_vol_u16_F184, CC29_F
 
 extern uint8 ee_read_block(uint16 a, uint16 n, uint8 poll);
 
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 inline bit any2(bit a, bit b) { return a || b; }
 #endif
 
@@ -252,7 +252,7 @@ void immo_exchange_start(void) /* 430069: 0x2E358 */
 }
 
 /* immo_state_machine (037 32306): immobilizer override / test-mode state machine (v_401E2: 1/2 -> 0x5A/0xA5) */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 #define IMMO_SET_CUTOUT() \
     (cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_knock | fcut_req_overrun)
 #define IMMO_SET_IGN_CUT() \
@@ -659,7 +659,7 @@ void immo_cutout_flags_update(void) /* 430069: 0x2FCE4 */
 {
     b_FD34_3 = 0;
     fcut_req_overrun = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -670,7 +670,7 @@ void immo_cutout_flags_update(void) /* 430069: 0x2FCE4 */
     fcut_cyl4_req = 0;
     fcut_cyl5_req = 0;
     fcut_cyl6_req = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     fcut_cyl1_active = any4(fcut_cyl1_ign_req, fcut_cyl1_req, fcut_all_req_ign, fcut_all_req_km);
     fcut_cyl2_active = any4(fcut_cyl2_ign_req, fcut_cyl2_req, fcut_all_req_ign, fcut_all_req_km);
     fcut_cyl3_active = any4(fcut_cyl3_ign_req, fcut_cyl3_req, fcut_all_req_ign, fcut_all_req_km);

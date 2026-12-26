@@ -43,8 +43,12 @@ extern sint16 add_s16_sat(sint16 a, sint16 b);
 extern uint16 limit_s16_signed(sint16 a, uint16 b);
 extern void fmon_report(uint8 *a, const uint8 *b);
 
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern const uint16 c37_7078A;   /* upper limit of the mean */
+#define C_LSH_MAX_DIAG c37_7078A
+#elif SW_VERSION < 430069
+extern const uint16 c56_707DA;
+#define C_LSH_MAX_DIAG c56_707DA
 #endif
 
 void lam_mv_dif_cp_calc(sint16 d) /* 430069: 0x20AEE; name inferred */
@@ -269,11 +273,11 @@ out:
             if (p->w0E < c_r_ls_min_diag) {
                 fmon_fault_type = 8;
                 v_40C28 = c_r_ls_min_diag;
-            } else if (p->w0E > c37_7078A) {
+            } else if (p->w0E > C_LSH_MAX_DIAG) {
                 fmon_fault_type = 8;
-                v_40C28 = c37_7078A;
+                v_40C28 = C_LSH_MAX_DIAG;
             } else
-                v_40C28 = c37_7078A;
+                v_40C28 = C_LSH_MAX_DIAG;
             switch (k) {
             case 0:
                 b_FD3C_0 = 1;
@@ -370,7 +374,7 @@ void lam_ctl_init(void) /* 430069: 0x59422; name inferred */
     BANK_B(0).m_40CC2 = 0;
     BANK_B(0).m_40CB4 = 0;
     BANK_B(0).m_40CB6 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     v_40F54 = c_t_dly_reac_fsd_maf;
     v_40F56 = c_t_maf_min_fsd;
     b_FD40_3 = 0;
@@ -716,7 +720,7 @@ void lam_ctrl_main_step(void) /* 430069: 0x59842 */
             b_FD40_1 = 0;
         }
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         if (x_E33A < c_70778) {
             if (v_40F56 > 0) {
                 v_40F56--;
@@ -969,7 +973,7 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
 
 
 /* lam_cat_monitor_fsm (037 f37_1EBCA): rear O2 / catalyst monitor state machine on current bank (v_40C68). */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 #define F1E3B0_ADD_U32_SAT add_u32_sat
 #define F1E3B0_MUL_U16_SAT mul_u16_sat
 #else
@@ -1761,17 +1765,24 @@ extern const uint8 c_6D3E8[], c_6D30C[];
 #else
 /* 430037: no supply-voltage gate, no b_FD3E_0/1 state, and a shorter reset of the bank records.
    v37_* and c37_* names take native 430037 addresses without v37-addrs.json remapping. */
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+extern uint8 v56_40F60, v56_40F50;
+extern uint16 v56_40F5C, v56_40F5E, v56_40F62, v56_40F4C, v56_40F4E, v56_40F52;
+extern const uint8 c56_70D42;
+#define B395_HI         c56_70D42
+#else
 extern uint8 v37_40F00, v37_40EF0;
 extern uint16 v37_40EFC, v37_40EFE, v37_40F02, v37_40EEC, v37_40EEE, v37_40EF2;
 extern const uint8 c37_70CAB;
 #define B395_HI         c37_70CAB
+#endif
 #define B395_FBD5
 #define B395_ST5A       (B395_0 ? (v_40FA9 == 5 ? 1 : 0) : (v_40FC1 == 5 ? 1 : 0))
 #define B395_CLR
 #define B395_RESET1 \
-	{ v37_40F00 = 0; v37_40EFC = 0; v37_40EFE = 0; v37_40F02 = 0; BANK_B(1).m_40DB3 = c_70C32; }
+	{ LAM_B1_RESET_A = 0; LAM_B1_RESET_B = 0; LAM_B1_RESET_C = 0; LAM_B1_RESET_D = 0; BANK_B(1).m_40DB3 = c_70C32; }
 #define B395_RESET0 \
-	{ v37_40EF0 = 0; v37_40EEC = 0; v37_40EEE = 0; v37_40EF2 = 0; BANK_B(0).m_40DB3 = c_70C32; }
+	{ LAM_B0_RESET_A = 0; LAM_B0_RESET_B = 0; LAM_B0_RESET_C = 0; LAM_B0_RESET_D = 0; BANK_B(0).m_40DB3 = c_70C32; }
 #endif
 /* lam_up_o2_diag_bank: per-bank upstream O2 check over a block-B bank (p = &BANK_B(0) or &BANK_B(1)), called from f_59830.
    Bank 1 reports FLT_018, bank 0 FLT_014; x_E316 collects a per-bank step code (bank 1 in bits 4..7, bank 0 in 0..3). */
@@ -1788,12 +1799,22 @@ extern const uint8 c_6D1C2[], c_6D21A[];
 #define B37F_RESET1 	if (!b_FD3C_1) { 		v_40F85 = 0; v_40F8C = 0; v_40F8E = 0; v_40F90 = 0; v_40F92 = 0; v_40F86 = 0; v_40F94 = 0; 		BANK_B(1).m_40DB2 = c_70C33; BANK_B(1).m_40DC0 = BANK_B(1).m_40DC8.w; BANK_B(1).m_40DB0 = 0; 	}
 #define B37F_RESET0 	if (!b_FD3C_0) { 		v_40F6D = 0; v_40F74 = 0; v_40F76 = 0; v_40F78 = 0; v_40F7A = 0; v_40F6E = 0; v_40F7C = 0; 		BANK_B(0).m_40DB2 = c_70C33; BANK_B(0).m_40DC0 = BANK_B(0).m_40DC8.w; BANK_B(0).m_40DB0 = 0; 	}
 #else
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+extern uint8 v56_40F30, v56_40F20;
+extern uint16 v56_40F2C, v56_40F2E, v56_40F32, v56_40F1C, v56_40F1E, v56_40F22;
+#else
 extern uint8 v37_40ED0, v37_40EC0;
 extern uint16 v37_40ECC, v37_40ECE, v37_40ED2, v37_40EBC, v37_40EBE, v37_40EC2;
+#endif
 #define B37F_ST5A       (B395_0 ? (v_40F69 == 5 ? 1 : 0) : (v_40F81 == 5 ? 1 : 0))
 #define B37F_CLR
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+#define B37F_RESET1 	{ v56_40F30 = 0; v56_40F2C = 0; v56_40F2E = 0; v56_40F32 = 0; BANK_B(1).m_40DB2 = c_70C33; }
+#define B37F_RESET0 	{ v56_40F20 = 0; v56_40F1C = 0; v56_40F1E = 0; v56_40F22 = 0; BANK_B(0).m_40DB2 = c_70C33; }
+#else
 #define B37F_RESET1 	{ v37_40ED0 = 0; v37_40ECC = 0; v37_40ECE = 0; v37_40ED2 = 0; BANK_B(1).m_40DB2 = c_70C33; }
 #define B37F_RESET0 	{ v37_40EC0 = 0; v37_40EBC = 0; v37_40EBE = 0; v37_40EC2 = 0; BANK_B(0).m_40DB2 = c_70C33; }
+#endif
 #endif
 void lam_up_o2_diag_bank(struct bank_b *p) /* 430069: 0x37FD8, 430037: 0x3ADCE; name inferred */
 {
@@ -2258,7 +2279,7 @@ void lam_adapt_limit_diag(uint16 *p) /* 430069: 0x5C7A4; name inferred */
 		}
 	}
 	if (
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	    !b_FD40_3 &&
 #endif
 	    (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) && !b_FD94_6 && !b_FD94_3 && !b_FD94_5 && !b_FD94_1 && !b_FD94_4

@@ -550,7 +550,7 @@ void sa_diag(void) /* 430069: 0x3DEB6 */
             }
         }
     } else {
-#if SW_VERSION < 430069   /* 430037: plausibility also run when b_FD1C_8 alone */
+#if SW_VERSION < 430056   /* 430037: plausibility also run when b_FD1C_8 alone */
         if (b_FD1C_8) {
             sa_valve_cmd = 0;
             if (!ds2_act_sa_valve_ovr)

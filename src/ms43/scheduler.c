@@ -288,7 +288,7 @@ void mon_l2_fd08_123_init(void) /* 430069: 0x51D68 */
     b_FD08_1 = 0;
     b_FD08_2 = 0;
     b_FD08_3 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* no fcut_req_misfire_cat / fcut_req_mon_l2_b in 430037 */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -863,7 +863,9 @@ extern const uint16 c_7084C;
 extern uint8 v_401B1, v_401B2;
 extern void vlim_gear_ratio_calc(void);
 extern uint8 tia_to_tco_scale(uint8 x);
+#if SW_VERSION < 430056
 extern void f37_10000(void);
+#endif
 extern void disa_flap_ctrl_update(void);
 extern void opstate_alt_load_corr(void);
 extern void teg_model_factors_calc(void);
@@ -972,7 +974,7 @@ void sched_task_100ms_engine(void) /* 430069: 0x58740; name inferred */
 			v_40FEA = c_70752;
 	}
 	sens_teg_diag_step();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	amb_press_sensor_update();
 #else
 	f37_10000();   /* the 430037 ambient pressure task, other code (see amb_press_sensor_update) */
@@ -1201,7 +1203,7 @@ extern void fmon_crank_req_latch(void), sched_init_step_gate(void), opstate_rpm_
 	load_model_airmass_calc(void), fuel_wall_film_trans_step(void), flt_env_box_update(uint8 *p), teg_model_update(void), sa_diag_flow_fsm(void);
 void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 {
-#if SW_VERSION >= 430069   /* 430037 has no fmon_crank_req_latch (see the FD72_10 bits-map note) */
+#if SW_VERSION >= 430056   /* 430037 has no fmon_crank_req_latch (see the FD72_10 bits-map note) */
 	fmon_crank_req_latch();
 #endif
 	sched_init_step_gate();
@@ -1223,7 +1225,7 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 		}
 		v_4047D = 0;
 		b_FD9A_14 = 0;
-#if SW_VERSION >= 430069   /* 430037: the field clear is not atomic */
+#if SW_VERSION >= 430056   /* 430037: the field clear is not atomic */
 		_atomic(1);
 #endif
 		_bfld(i_FDAC, 0x003F, 0x0000);
@@ -1304,7 +1306,7 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
    opstate_overrun_fuel_adapt and iga_corr_curve_update (430037: counts v_40187 down to 0 after fmon_misfire_cyl_check).  430069 only: while b_FD50_11 (set by
    km_ctr_supp_check) counts v_4047E up (sticking at 0xFF); up to c_70B45 it sets b_FD50_12, past it it ends the
    suppression: clears b_FD50_11, fcut_req_mon_l2_a and fcut_all_req_km, rebuilds cyl_fuel_cut_mask and the six fcut_cyl1_active..fcut_cyl6_active bits. */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 extern const uint8 c_70B45;
 extern uint8 v_4047E;
 #endif
@@ -1313,7 +1315,7 @@ void sched_task_cyl_diag(void) /* 430069: 0x3F43E; name inferred */
 {
 	fmon_misfire_cyl_diag();
 	fmon_misfire_cyl_check();
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 	if (v_40187 > 0)
 		v_40187 = v_40187 - 1;
 #endif
@@ -1322,7 +1324,7 @@ void sched_task_cyl_diag(void) /* 430069: 0x3F43E; name inferred */
 		eng_rough_run_segment_calc();
 	opstate_overrun_fuel_adapt();
 	iga_corr_curve_update();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	if (b_FD50_11) {
 		v_4047E++;
 		if (v_4047E < 1)
@@ -1815,7 +1817,7 @@ void sched_task_air_load(void) /* 430069: 0x58A18; name inferred */
     fmem_readiness_snapshot_update();
     vanos_ti_as_timer_init();
     ee_load_tco_term_calc();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     if (b_FD26_4)
         v_405A4 = i_F638;
     if (b_FD26_3)

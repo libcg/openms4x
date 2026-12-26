@@ -10,6 +10,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/faults.h"
+#elif SW_VERSION == 430056
+#include "ver/430056/faults.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/faults.h"
 #else

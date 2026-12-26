@@ -41,11 +41,16 @@ extern void obd_pid_reply_air_stat(uint8 a);
 #define REPLY4_REC  v_4104A
 #define PID_LOAD_REPLY(a)  obd_pid_reply_u8(a)
 #else
+#if SW_VERSION >= 430056
+void f56_14FA4(uint16 a);
+#define PID_LOAD_REPLY(a)  f56_14FA4(a)
+#else
 void f37_14E26(uint16 a);
+#define PID_LOAD_REPLY(a)  f37_14E26(a)
+#endif
 #define REPLY4_CUR  eng_load
 #define REPLY4_REC  ((uint16)v_4104A << 8)
-#define PID_LOAD_REPLY(a)  f37_14E26(a)
-/* PID_SEC_AIR reply (obd_pid_reply_air_stat) takes no argument in 430037 */
+/* PID_SEC_AIR reply (obd_pid_reply_air_stat) takes no argument in 430037/430056 */
 extern void obd_pid_reply_air_stat(void);
 #define REPLY12()   obd_pid_reply_air_stat()
 #endif
@@ -58,15 +63,26 @@ void obd_pid_reply_u8(uint8 a) /* 430069: 0x1503C; 430037: 0x14EAC */
     obd_tx_len = 7;
 }
 
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern const uint8 c37_70AE5;
-/* f37_14E26 (430037 only): OBD PID calculated load encoder (saturating a / c37_70AE5). */
+/* f37_14E26 (430037): OBD PID calculated load encoder (saturating a / c37_70AE5). */
 void f37_14E26(uint16 a)
 {
     if ((uint8)(a >> 8) >= c37_70AE5)
         obd_tx_d0 = 0xFF;
     else
         obd_tx_d0 = (uint8)(a / c37_70AE5);
+    obd_tx_len = 7;
+}
+#elif SW_VERSION < 430069
+extern const uint8 c56_70B65;
+/* f56_14FA4 (430056): OBD PID calculated load encoder (saturating a / c56_70B65). */
+void f56_14FA4(uint16 a)
+{
+    if ((uint8)(a >> 8) >= c56_70B65)
+        obd_tx_d0 = 0xFF;
+    else
+        obd_tx_d0 = (uint8)(a / c56_70B65);
     obd_tx_len = 7;
 }
 #endif
@@ -147,9 +163,16 @@ void obd_pid_reply_air_stat(uint8 a) /* 430069: 0x15112; 430037: 0x14F24 */
     obd_tx_len = 7;
 }
 #else
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+extern bit b56_FDC8_12;
+#endif
 void obd_pid_reply_air_stat(void) /* 430069: 0x15112; 430037: 0x14F24 */
 {
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+    if (b56_FDC8_12)
+#else
     if (b_FDC4_12)
+#endif
         obd_tx_d0 = 1;
     else
         obd_tx_d0 = 4;

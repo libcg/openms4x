@@ -209,7 +209,11 @@ void fmem_heal(void) /* 430069: 0x412AC; name inferred */
             }
         }
     }
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+    fmon_obd_cycle_en = 0;
+#else
     b_FD3C_4 = 0;
+#endif
 #if SW_VERSION >= 430069
     b_FD3C_5 = 0;
     fmon_obd_cycle_en = 0;
@@ -248,9 +252,11 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
     b_FDB6_12 = fmon_fault_active;
     BANK_B(1).m_40D3C = 0;
     BANK_B(1).m_40D3D = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     flagrec_load(&v_41942);
     b_FDC4_14 = fmon_fault_active;
+#endif
+#if SW_VERSION >= 430069
     flagrec_load(&v_4195A);
     b_FDC6_0 = fmon_fault_active;
     flagrec_load(&v_41966);
@@ -465,7 +471,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 	} else
 		i_FC1B--;
 	if (flag_igk_on) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 		v_401F2 = x_E324 >> 4;
 #endif
 		if (i_FC0A == 0) {
@@ -916,7 +922,7 @@ void fmon_output_stage_diag(void) /* 430069: 0x22842; name inferred */
 		} else if (b_FD1C_8) {
 			if (v_4015B < 10) {
 				v_4015B++;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 				if (!b_FDEC_12)
 #else
 				if (!b_FDEA_12 && !b_FDEC_12)
@@ -1028,7 +1034,7 @@ done152: ;
 	b_FDE4_10 = 0;
 	b_FDE2_10 = 0;
 	b_FDE0_10 = 0;
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 	b_FDEC_13 = 0;
 	b_FDEA_13 = 0;
 #endif
@@ -1046,7 +1052,7 @@ done152: ;
 	b_FDEA_1 = 0;
 	b_FDEC_7 = 0;
 	b_FDEA_7 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	b_FDEC_13 = 0;
 	b_FDEA_13 = 0;
 #endif
@@ -1495,7 +1501,7 @@ extern const uint8 c_70B8E, c_70B8F, c_70C71, c_70DA0;
 extern const uint16 c_70762, c_7075E;
 extern const uint8 c_6DBA4[], c_6DBBA[], c_6DB78[], c_6DB8E[], c_6DBD0[], c_6DBE6[];
 extern void fmon_report(uint8 *a, const uint8 *b);
-/* 430037 has no vb_adc_raw > c_70C38 test */
+/* 430037/430056 have no vb_adc_raw > c_70C38 test */
 #if SW_VERSION >= 430069
 #define FBD5_OK (vb_adc_raw > c_70C38)
 #else
@@ -1811,9 +1817,12 @@ void fmon_cam_sensor_step(void) /* 430069: 0x22522; name inferred */
    ratio v_40FE8 = div_frac_u16_sat(x_E33B, x_E334) outside (c_7068A, c_70688) counts in v_4040A; every pass counts
    in v_40409.  After c_70C63 passes the fault is reported (error type 1 when v_4040A reached c_70C62; in 430037 only
    with flt_o2_up_b1_stuck or flt_o2_up_b2_stuck) and both counters restart.  Reporting off clears both counters. */
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern bit b37_FD48_5;
 extern uint16 v37_40BEC, v37_40D4A;
+#elif SW_VERSION < 430069
+extern bit b56_FD4A_6;
+extern uint16 v56_40C3E, v56_40D9C;
 #endif
 extern uint16 v_40FE8;
 extern const uint8 c_70BFC, c_70C13, c_70BCE, c_70BD2, c_70C63, c_70C62;
@@ -1822,8 +1831,10 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 {
 	if (flag_igk_on) {
 		if (v_4007F < c_70BFC && v_4007F > c_70C13 && x_E33B < c_70BCE && x_E33B > c_70BD2 &&
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 		    !b_FD94_7 && ((v37_40BEC | v37_40D4A) & 1) == 1 && !b37_FD48_5 && !b_FDB2_0 &&
+#elif SW_VERSION < 430069
+		    !b_FD94_7 && ((v56_40C3E | v56_40D9C) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
 #endif
 		    !flt_tia_plaus && !flt_cp_valve_stage && vanos_bank_a_state != 3 && !flt_crank_cam_sync && !b_FDB2_3 && !flt_vanos_any && !flt_tps_plaus && !flt_cp_purge_flow
 #if SW_VERSION >= 430069
@@ -1936,7 +1947,7 @@ run:
 void fmon_seed_cnt_414ff(void) /* 430069: 0x34C74; name inferred */ { v_414FF = c_70A93 >> 1; }
 void fmon_seed_cnt_41523(void) /* 430069: 0x34C80; name inferred */ { v_41523 = c_70A93 >> 1; }
 
-#if SW_VERSION >= 430069   /* 430069 only, no 430037 code with the same instruction sequence */
+#if SW_VERSION >= 430056   /* no 430037 code with the same instruction sequence */
 /* fmon_crank_req_latch: on the b_FD7A_6 request, set b_FD28_3 and b_FD28_4 (and b_FD28_5 when b_FD28_2 is set); the request is always cleared */
 extern bit b_FD28_4;
 void fmon_crank_req_latch(void) /* 430069: 0x2460E; name inferred */

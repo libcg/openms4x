@@ -160,7 +160,7 @@ extern const uint8 c_6C2EE[];
 extern const uint8 c_6C2F6[];
 extern const uint8 c_6C2FE[];
 extern const uint8 c_6C306[];
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 /* f37_168C0..f37_168C6: four empty far-table callbacks preceding tabcalc_load_torque_step (430037 only). */
 void f37_168C0(void) { }
 void f37_168C2(void) { }

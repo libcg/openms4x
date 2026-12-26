@@ -1,6 +1,6 @@
 /* fmemrec.h - EEPROM record of the fault memory (written by fmem_ee_save, read back by fmem_ee_restore).
  * The record is built in the EEPROM buffer i_F9C0 (adrec.h style: byte offsets per version, because
- * 430037 has one fault word less and a shorter freeze block).
+ * 430056 and 430037 have one fault word less and a shorter freeze block than 430069).
  *
  * Environment frames: faults whose definition has FDEF_ENV6 keep three 6-byte frames, one in each of the
  * tables v_41052 / v_41076 / v_4109A (6 slots); faults with FDEF_ENV4 keep one in v_410BE (4 slots).
@@ -10,6 +10,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/layout.h"
+#elif SW_VERSION == 430056
+#include "ver/430056/layout.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/layout.h"
 #else
@@ -29,9 +31,9 @@
 #define FMEM_FRAME_USED     0x40    /* frame holds data (restored from EEPROM only when set, zeroed when clear) */
 
 /* byte offsets in the record (i_F9C0) */
-#define FMEM_WORDS          0                       /* v_4110C[FAULT_WORDS] */
-#define FMEM_W411C4         (2 * FAULT_WORDS)       /* v_411C4 */
+#define FMEM_WORDS          0                               /* v_4110C[FAULT_WORDS] */
+#define FMEM_W411C4         (2 * FAULT_WORDS)               /* v_411C4 */
 /* the flag byte of frame 0 of each table (= table offset + FMEM_FRAME_FL; written out, the sum does not fold) */
-#define FMEM_NOFAULT        0xFF                    /* FMEM_BLOCK_FAULT: the block belongs to no single fault */
+#define FMEM_NOFAULT        0xFF                            /* FMEM_BLOCK_FAULT: the block belongs to no single fault */
 
 #endif

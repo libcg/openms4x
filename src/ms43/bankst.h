@@ -10,6 +10,8 @@
 
 #if SW_VERSION == 430069
 #include "ver/430069/layout.h"
+#elif SW_VERSION == 430056
+#include "ver/430056/layout.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/layout.h"
 #else
@@ -21,7 +23,7 @@ union w32w { uint32 l; sint32 s; struct { uint16 lo, hi; } w; };
 
 #define BANK_A_STRIDE       0x16E                /* block A, both versions */
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 struct bank_a {
     uint16  m_40950;
     uint8 pad0[0x4];

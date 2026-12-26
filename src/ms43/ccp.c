@@ -547,7 +547,7 @@ void ccp_cmd_dispatch(void) /* 430069: 0x45D28 */
     v_41B8E = 0xFF;
     v_41B90 = v_41B85;
     if (ccp_can_tx_state) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         task_q_lo_buf[task_q_lo_wr] = 0x39;
 #else
         task_q_lo_buf[task_q_lo_wr] = 0x3A;   /* 430037 f37_4A9EA 0x4B8A2 */

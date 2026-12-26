@@ -96,14 +96,14 @@ extern void tab_axis_x_u8_idx(uint16 t, uint16 n, uint16 x);
 extern uint8 tab_curve_u8_idx(uint16 t, uint16 n);
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
 
-#if SW_VERSION >= 430069   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
+#if SW_VERSION >= 430056   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
 #define ANY_REQ(a, b)   any4(a, b, fcut_all_req_ign, fcut_all_req_km)
 #else
 inline bit any2(bit a, bit b) { return a || b; }
 #define ANY_REQ(a, b)   any2(a, b)
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 struct cal43 { uint16 w0; uint16 w2; uint16 w4; uint16 w6; uint16 w8; uint16 w10; uint16 w12; uint16 w14;
                uint8 b16; uint8 b17; uint8 b18; uint8 b19; uint16 w20; uint16 w22; uint16 chk; };
 #else   /* 430037 record: bytes before w14, no w20/w22 */
@@ -166,7 +166,7 @@ void ee_load_limit_calc(void) /* 430069: 0x10F24 */
         x_E08A = a;
     else
         x_E08A = b;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     if (add_u16_sat(x_E0BA, c_709D0) < x_E08A) {
     } else
         x_E08A = add_u16_sat(x_E0BA, c_709D0);
@@ -265,7 +265,7 @@ void ee_load_limit_calc(void) /* 430069: 0x10F24 */
         } else
             x_E0AA = 0;
     }
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     a = add_u16_sat(x_E0B0, add_u16_sat(x_E0A6, add_u16_sat(x_E0AE, add_u16_sat(x_E0A4, x_E0AA))));
     if (b_FD20_4)
         a = add_u16_sat(a, c_709AA << 5);
@@ -567,7 +567,7 @@ void ee_load_rec_v405a4(void) /* 430069: 0x156BC */
 {
     uint16 *p;
     p = i_F9C0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     if (!ee_load_inhibit && EE_LOAD(EE_REC_V405A4, 6, 2)) {
         v_405A4 = *p;
         v_405A6 = p[1];
@@ -594,7 +594,7 @@ void ee_store_rec_v405a4(void) /* 430069: 0x15714 */
     p = i_F9C0;
     p[0] = v_405A4;
     p[1] = v_405A6;
-#if SW_VERSION < 430069   /* 430037 adds v_403F6 and a zero pad byte to the record */
+#if SW_VERSION < 430056   /* 430037 adds v_403F6 and a zero pad byte to the record */
     ((uint8 *)p)[4] = v_403F6;
     ((uint8 *)p)[5] = 0;
 #endif
@@ -1107,7 +1107,7 @@ void ee_v41fe2_buf_clear(void) /* 430069: 0x2253C */
     v_41FF6 = 0;
     v_41FFA = 0;
     v_41FFC = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     v_40155 = 0;
     v_40157 = 0;
     v_40158 = 0;
@@ -1132,7 +1132,7 @@ void ee_load_rec_v41fe2(void) /* 430069: 0x2257E */
         v_41FF6 = p[10];
         v_41FFA = p[11];
         v_41FFC = p[12];
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         v_40155 = ((uint8 *)p)[26];
         v_40157 = ((uint8 *)p)[27];
         v_40158 = ((uint8 *)p)[28];
@@ -1158,7 +1158,7 @@ void ee_store_rec_v41fe2(void) /* 430069: 0x22646 */
     p[10] = v_41FF6;
     p[11] = v_41FFA;
     p[12] = v_41FFC;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     ((uint8 *)p)[26] = v_40155;
     ((uint8 *)p)[27] = v_40157;
     ((uint8 *)p)[28] = v_40158;
@@ -1212,7 +1212,7 @@ void ee_store_rec_v40766(void) /* 430069: 0x23EAC */
 /* ee_reset_cause_report (037 f37_249FA): EEPROM job error state. A nonzero x_E7E9 / x_E00E is kept in v_40164 / v_40165 with
    sys_ee_fault_flags bit 12 set (cleared when both are 0); the EEPROM fault 0x1000 is reported (fmon_report_ee) into
    b_FDBA_10, its v_410E8 bit cleared once tested. 430069 also reports fault 159 (error type 1) while x_E7E9 == 4. */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 extern bit b_FDC4_15;
 extern const uint8 c_6DE38[];
 #endif
@@ -1229,7 +1229,7 @@ void ee_reset_cause_report(void) /* 430069: 0x244C8 */
     b_FDBA_10 = fmon_fault_active;
     if (v_4155C & 0x20)
         v_410E8 &= FLT_W410E8_KEEP_MASK;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     if (x_E7E9 == 4) {
         fmon_fault_type = 1;
         FLT_REPORT(FLT_159, c_6DE38, b_FDC4_15)
@@ -1260,7 +1260,7 @@ void ee_store_rec_v40164(void) /* 430069: 0x245A8 */
     ee_write_block(EE_REC_V40164, 4, 1);
 }
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 /* ee_cal_cb5_latch (430069 only): copy calibration byte c_70CB5 to v_40171 and latch vb_adc_raw/igk_adc_raw unless x_E7E9 == 4 */
 extern const uint8 c_70CB5;
 extern uint8 x_E7DD;
@@ -1410,7 +1410,7 @@ void ee_store_rec_xe2bb(void) /* 430069: 0x2D5D6 */
     EE_STORE(EE_REC_XE2BB, 8, 3);
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 void ee_load_rec_v401d8(void) /* 430069: 0x2DA30 */
 {
     struct cal2d *p;
@@ -1433,14 +1433,14 @@ void ee_load_rec_v401d8(void) /* 430069: 0x2DA30 */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 void ee_store_rec_v401d8(void) /* 430069: 0x2DB62 */
 {
     uint16 *p;
     p = i_F9C0;
     *(uint8 *)p = v_401D8;
     p[1] = crc16_far((const far_uint8 *)i_F9C0, 2);
-    ee_write_block(0x03E2, 4, 1);
+    ee_write_block(EE_REC_V401D8, 4, 1);
 }
 #endif
 
@@ -1546,7 +1546,7 @@ void ee_store_rec_v401f3(void) /* 430069: 0x32B08 */
     ee_write_block(EE_REC_V401F3, 4, 1);
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 void ee_load_rec_bfd1c12(void) /* 430069: 0x32B98 */
 {
     uint16 *p;
@@ -1561,7 +1561,7 @@ void ee_load_rec_bfd1c12(void) /* 430069: 0x32B98 */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 void ee_store_rec_bfd1c12(void) /* 430069: 0x32BE8 */
 {
     uint16 *p;
@@ -1709,7 +1709,7 @@ void ee_store_knk_ad(void) /* 430069: 0x36DCC */
     EE_STORE(EE_REC_XE304, 70, 34);
 }
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 void ee_load_rec_v40f58(void) /* 430069: 0x3A4C0 */
 {
     uint16 *p;
@@ -1738,7 +1738,7 @@ void ee_load_rec_v40f58(void) /* 430069: 0x3A4C0 */
 }
 #endif
 
-#if SW_VERSION >= 430069   /* 430069 only, no counterpart in 430037 */
+#if SW_VERSION >= 430056   /* no counterpart in 430037 */
 void ee_store_rec_v40f5c(void) /* 430069: 0x3A57C */
 {
     uint16 *p;
@@ -1757,7 +1757,7 @@ void ee_store_rec_v40f5c(void) /* 430069: 0x3A57C */
     ((uint8 *)p)[18] = v_403F6;
     ((uint8 *)p)[19] = 0;
     p[10] = crc16_far((const far_uint8 *)i_F9C0, 0x0014);
-    ee_write_block(0x0304, 0x0016, 1);
+    ee_write_block(EE_REC_V40F58, 0x0016, 1);
 }
 #endif
 
@@ -1987,7 +1987,7 @@ void ee_load_km_ctr(void) /* 430069: 0x43DF6; name inferred */
         km_ctr_ee_flags = p->b18;
         v_4043F = p->b19;
         km_ctr = v_41162 = p->w14;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         v_411D0 = p->w20;
         v_411D2 = p->w22;
 #endif
@@ -2008,7 +2008,7 @@ void ee_load_km_ctr(void) /* 430069: 0x43DF6; name inferred */
         km_ctr = c_km_ctr_sub;
         v_41162 = 0xFFFF;
         b_FD4A_5 = 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         v_411D0 = 0;
         v_411D2 = 0;
 #endif
@@ -2030,12 +2030,12 @@ void ee_store_rec_v40706(void) /* 430069: 0x43EF8 */
     ((uint8 *)p)[EE_V40706_OFS_17] = v_4043C;
     ((uint8 *)p)[EE_V40706_OFS_18] = km_ctr_ee_flags;
     ((uint8 *)p)[EE_V40706_OFS_19] = v_4043F;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     p[7] = v_41162;
     p[10] = v_411D0;
     p[11] = v_411D2;
     p[12] = crc16_far((const far_uint8 *)i_F9C0, 0x0018);
-    ee_write_block(0x032E, 0x001A, 1);
+    ee_write_block(EE_REC_V40706, 0x001A, 1);
 #else   /* 430037: shorter record, no v_411D0/v_411D2 */
     p[9] = v_41162;
     p[10] = crc16_far((const far_uint8 *)i_F9C0, 0x0014);
@@ -2074,7 +2074,7 @@ void ee_store_rec_adapt(void) /* 430069: 0x48CEA; name inferred */
     SETB(w2, b_FD6A_3, 0x0040);
     SETB(w2, b_FD56_0, 0x0080);
     SETB(w2, b_FD54_15, 0x0100);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     SETB(w2, dmtl_leak_chk_done, 0x0200);
     SETB(w2, dmtl_ref_chk_done, 0x0400);
     SETB(w2, dmtl_pump_chk_done, 0x0800);
@@ -2222,7 +2222,7 @@ void ee_load_coding_block(void) /* 430069: 0x48F84; name inferred */
                 b_FD54_15 = 1;
             else
                 b_FD54_15 = 0;
-#if SW_VERSION >= 430069   /* dmtl_leak_chk_done..10 are not in the 430037 record */
+#if SW_VERSION >= 430056   /* dmtl_leak_chk_done..10 are not in the 430037 record */
             if ((0x0200 & b) == 0x0200)
                 dmtl_leak_chk_done = 1;
             else
@@ -2300,7 +2300,7 @@ void ee_ac_load_comp_calc(void) /* 430069: 0x55E96 */
     else
         b_FD1C_14 = 0;
     can_rx_slot1_valid = 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     if (!c_conf_cru_main_swi) {
         if (!cfg_can_egs_present) {
             if (v_40101 < c_70E3B)
@@ -2342,7 +2342,7 @@ void ee_load_rec_bfd9c(void) /* 430069: 0x55F58 */
         if (((uint8 *)p)[2] == 0x40)
             cfg_can_asc_present = 1;
         cfg_can_egs_present = ((uint8 *)p)[3] == 0x10;
-#if SW_VERSION >= 430069   /* cfg_trans_smg: b_FD22_0: 430069 only */
+#if SW_VERSION >= 430056   /* cfg_trans_smg: b_FD22_0: 430069 only */
         cfg_trans_smg = ((uint8 *)p)[4] == 0x40;
         b_FD22_0 = ((uint8 *)p)[5] == 0x55;
 #endif
@@ -2358,7 +2358,7 @@ void ee_store_rec_bfd9c(void) /* 430069: 0x55FF0 */
     if (b_FD9C_1) ((uint8 *)p)[1] = 0x20; else ((uint8 *)p)[1] = 4;
     if (cfg_can_asc_present) ((uint8 *)p)[2] = 0x40; else ((uint8 *)p)[2] = 2;
     if (cfg_can_egs_present) ((uint8 *)p)[3] = 0x10; else ((uint8 *)p)[3] = 2;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     if (cfg_trans_smg) ((uint8 *)p)[4] = 0x40; else ((uint8 *)p)[4] = 2;
     if (b_FD22_0) ((uint8 *)p)[5] = 0x55; else ((uint8 *)p)[5] = 0xAA;
 #endif

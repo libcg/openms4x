@@ -100,7 +100,7 @@ extern void lam_ctl_limit(struct ch5a *p);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
 extern sint16 clamp_s16(uint16 a, uint16 b, uint16 c);
 
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 inline bit any2(bit a, bit b) { return a || b; }
 #endif
 
@@ -239,9 +239,11 @@ void warmup_enrich(void) /* 430069: 0x2A1F2; name inferred */
     if (tco_st < c_tco_st_min_ron)
         knk_ad_ee_loaded = 0;
     x_E314 = 0;
-#if SW_VERSION >= 430069   /* 430037 ends here */
+#if SW_VERSION >= 430056   /* 430037 ends here */
     if (c_conf_cru_main_swi)
         idle_n_sp_heat();
+#endif
+#if SW_VERSION >= 430069
     tco_ex_plaus_dly();
     fuel_v404c0_latch();
     tco_model_est = tco;
@@ -265,7 +267,7 @@ void tipr_syn_ee_check(void) /* 430069: 0x2F9F8; name inferred */
         (tipr_syn_ee_code ^ 0x04) == x_E7E2 && (tipr_syn_ee_code ^ 0x08) == x_E7E3 && (tipr_syn_ee_code ^ 0x10) == x_E7E4 &&
         (tipr_syn_ee_code ^ 0x20) == x_E7E5 && (tipr_syn_ee_code ^ 0x40) == x_E7E6 && (tipr_syn_ee_code ^ 0x80) == x_E7E7) {
         if (tco >= c_tco_tipr_syn
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
             && !b_FD50_11
 #endif
             )
@@ -274,7 +276,7 @@ void tipr_syn_ee_check(void) /* 430069: 0x2F9F8; name inferred */
             b_FD70_8 = 1;
     } else {
         tipr_syn_calc();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         x_E7D8 = 0;
         x_E7DB = 0xFF;
         x_E7D9 = 0;
@@ -287,14 +289,14 @@ void tipr_syn_ee_check(void) /* 430069: 0x2F9F8; name inferred */
 void tipr_syn_calc(void) /* 430069: 0x2FB22; name inferred */
 {
     if (tco >= c_tco_tipr_syn
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         && !b_FD50_11
 #endif
         ) {
         b_FD70_8 = 0;
         b_FD34_3 = 0;
         fcut_req_overrun = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -305,7 +307,7 @@ void tipr_syn_calc(void) /* 430069: 0x2FB22; name inferred */
         fcut_cyl4_req = 0;
         fcut_cyl5_req = 0;
         fcut_cyl6_req = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         fcut_cyl1_active = any4(fcut_cyl1_ign_req, fcut_cyl1_req, fcut_all_req_ign, fcut_all_req_km);
         fcut_cyl2_active = any4(fcut_cyl2_ign_req, fcut_cyl2_req, fcut_all_req_ign, fcut_all_req_km);
         fcut_cyl3_active = any4(fcut_cyl3_ign_req, fcut_cyl3_req, fcut_all_req_ign, fcut_all_req_km);
@@ -325,7 +327,7 @@ void tipr_syn_calc(void) /* 430069: 0x2FB22; name inferred */
         b_FD70_8 = 1;
         b_FD34_3 = 1;
         fcut_req_overrun = 0x3F;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_misfire_cat | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_b | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #else   /* fcut_req_misfire_cat: fcut_req_mon_l2_b: 430069 only */
         cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
@@ -336,7 +338,7 @@ void tipr_syn_calc(void) /* 430069: 0x2FB22; name inferred */
         fcut_cyl4_req = 1;
         fcut_cyl5_req = 1;
         fcut_cyl6_req = 1;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         fcut_cyl1_active = any4(fcut_cyl1_ign_req, fcut_cyl1_req, fcut_all_req_ign, fcut_all_req_km);
         fcut_cyl2_active = any4(fcut_cyl2_ign_req, fcut_cyl2_req, fcut_all_req_ign, fcut_all_req_km);
         fcut_cyl3_active = any4(fcut_cyl3_ign_req, fcut_cyl3_req, fcut_all_req_ign, fcut_all_req_km);
@@ -395,7 +397,7 @@ void tipr_calc(void) /* 430069: 0x4403C; name inferred */
             v_4046F = U8_MAX;
     }
     if (b_FD4C_14 && (tco >= c_tco_tipr_syn || v_4119C >= c_cycnr_st_tipr_fac_st_es) 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 && !b_FD50_11
 #endif
 )
@@ -445,7 +447,7 @@ void fuel_bank_adapt_step(void) /* 430069: 0x441EC */
 		if (opst_start) {
 			x_E374 = 0;
 			v_40471 = tab_dmap_wb_u8(c_6CFA4, v_4119C, tco);
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 			if (!b_FD50_11)
 #endif
 			{
@@ -741,7 +743,7 @@ void tqi_mon(void) /* 430069: 0x539F0; name inferred */
         mon_l2_fault_latch_inv = 0;
     }
     v_400B3 = 0;
-#if SW_VERSION >= 430069   /* 430037 clears one byte here (0x40091); which of v_400AF / v_400B0 it is cannot be told from the bytes; v_400B0 is assumed */
+#if SW_VERSION >= 430056   /* 430037 clears one byte here (0x40091); which of v_400AF / v_400B0 it is cannot be told from the bytes; v_400B0 is assumed */
     v_400B4 = 0xFF;
     if (v_400B3 != 0) {
         mon_l2_fault_latch = 1;
@@ -1403,7 +1405,7 @@ void fuel_wall_film_trans_step(void) /* 430069: 0x45474 */
             x_E372 = (uint16)tab_dcurve_b_u8((uint16)c_6CEEC, n_32) << 8;
         }
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
         x_s32_E36C = lerp_s16_q16(x_s32_E36C, (sint16)v_41188, x_E372);
 #else
         x_s32_E36C = (sint32)(f_51250((uint32)x_s32_E36C + 0x80000000UL, (uint16)(v_41188 + 0x8000), x_E372) + 0x80000000UL);

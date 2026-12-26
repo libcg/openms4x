@@ -40,7 +40,7 @@ extern const uint8 c_t_etc_predrive;    /* 430069: 0x70C96 */
 extern void flagrec_load(uint8 *o);
 extern void fmon_report(struct fmon *o, const struct t22f *t);
 
-#if SW_VERSION >= 430069   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
+#if SW_VERSION >= 430056   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
 #define ANY_REQ(a, b)   any4(a, b, fcut_all_req_ign, fcut_all_req_km)
 #else
 inline bit any2(bit a, bit b) { return a || b; }
@@ -491,8 +491,10 @@ void pedal_etc_predrive_diag(void) /* 430069: 0x49AB0 */
     fcut_cyl5_ign_req = 0;
     fcut_cyl6_ign_req = 0;
     UPDATE_ANY_REQ();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     i_FBE6 = c_crk_vld_tooth;
+#endif
+#if SW_VERSION >= 430069
     thr_clr_fd5e11_v404ab();
 #endif
 }

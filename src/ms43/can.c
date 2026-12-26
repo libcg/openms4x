@@ -512,7 +512,7 @@ extern const uint8 c_6D08E[];
 #define FDEF_5599C(n)   (c_6D08E + 22 * (n))
 /* message 1 word / message 2 signed byte: 430069 0xE1A6 is also the boot loader's ldr_crc_tab (RAM reused after
    start-up), which stays at 0xE1A6 in 430037, so no address map: 430037 names its own address */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 #define RX_E1A6 x_E1A6
 #else
 #define RX_E1A6 x37_E19C
@@ -622,7 +622,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                 if (!cfg_can_egs_present && flag_ac_req)
                     cfg_can_egs_present = 1;
                 i_vol_u16_FDAE = x_E1A4;
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
                 if (scratch_bit0)
                     flag_idle_heat_req = 1;
                 else
@@ -644,7 +644,7 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                         v_40101 = t;
                 }
                 i_vol_u16_FDAE = x_E1A4;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
                 if (c_70B1B == 0) {
                     if (cfg_can_egs_present) {
                         if (scratch_bit0)

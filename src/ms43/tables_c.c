@@ -18,7 +18,7 @@ const uint16 mon0_end_zero[1] = {   /* 430069: 0x53BF8 */
 typedef void (*tab_fn)(void);
 extern _far void ds2_msg_service_poll(void); /* 430069: 0x62BCE */
 extern _far void ds2_status_bits_latch(void); /* 430069: 0x62C36 */
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern _far void f37_57FD2(void);
 extern _far void f37_5803A(void);
 #endif
@@ -218,12 +218,12 @@ extern _far void sched_task_supply_mon(void); /* 430069: 0x6184E */
 extern _far void can_service_e436_step(void); /* 430069: 0x61B7C */
 extern _far void can_startup_timer_1f(void); /* 430069: 0x62AD6 */
 extern _far void can_send_msg_30(void); /* 430069: 0x62C42 */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 extern _far void f_2DB9E(void);
 extern _far void idle_set_v401f1_1(void); /* 430069: 0x31A30 */
 extern _far void cb_clr_fd38_9(void); /* 430069: 0x328BA */
 #endif
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern _far void f37_35A7A(void);
 extern _far void f37_3FA8C(void);
 #endif
@@ -232,7 +232,7 @@ extern _far void f37_3FA8C(void);
    carved data it replaces (link/ms43<version>.ld, `tables_c.c .. pc_<HEX>`). */
 
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C000[346] = {   /* 430069: 0x6C000 */
 	GEN_tab_6C000
 };
@@ -242,7 +242,7 @@ const uint8 tab_6C000[286] = {   /* 430069: 0x6C000 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C16A[36] = {   /* 430069: 0x6C16A */
 	GEN_tab_6C16A
 };
@@ -252,7 +252,7 @@ const uint8 tab_6C16A[36] = {   /* 430069: 0x6C16A */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C198[26] = {   /* 430069: 0x6C198 */
 	GEN_tab_6C198
 };
@@ -272,7 +272,7 @@ const uint8 tab_6C206[10] = {   /* 430069: 0x6C206 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C212[9] = {   /* 430069: 0x6C212 */
 	GEN_tab_6C212
 };
@@ -292,7 +292,7 @@ const uint8 tab_6C21B[7] = {   /* 430069: 0x6C21B */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C2B2[364] = {   /* 430069: 0x6C2B2 */
 	GEN_tab_6C2B2
 };
@@ -302,7 +302,7 @@ const uint8 tab_6C2B2[184] = {   /* 430069: 0x6C2B2 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C448[32] = {   /* 430069: 0x6C448 */
 	GEN_tab_6C448
 };
@@ -312,7 +312,7 @@ const uint8 tab_6C448[32] = {   /* 430069: 0x6C448 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C48C[248] = {   /* 430069: 0x6C48C */
 	GEN_tab_6C48C
 };
@@ -324,7 +324,7 @@ const uint8 tab_6C48C[248] = {   /* 430069: 0x6C48C */
 
 /* 0x6C598: three words (0x0200, 0x0800, 0x2000), then 18 far pointers into the calibration area; the switch table
    of fmon_load_cond_fsm_diag follows. */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C598[78] = {   /* 430069: 0x6C598 */
 	GEN_tab_6C598
 };
@@ -358,13 +358,22 @@ const uint16 tab_6C6A8[5] = {   /* 430069: 0x6C6A8 */
 	GEN_tab_6C6A8
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C6B2[14] = {   /* 430069: 0x6C6B2 */
 	GEN_tab_6C6B2
 };
 
 /* 0x6C6C0: knk_diag_window_update jump table (12 bytes) */
 
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+const uint8 tab_6C6CC[16] = {   /* 430069: 0x6C6CC */
+	GEN_tab_6C6CC
+};
+
+const uint8 tab_6C700[412] = {   /* 430069: 0x6C700 */
+	GEN_tab_6C700
+};
+#else
 const uint8 tab_6C6CC[36] = {   /* 430069: 0x6C6CC */
 	GEN_tab_6C6CC
 };
@@ -374,6 +383,7 @@ const uint8 tab_6C6CC[36] = {   /* 430069: 0x6C6CC */
 const uint8 tab_6C700[432] = {   /* 430069: 0x6C700 */
 	GEN_tab_6C700
 };
+#endif
 
 /* 0x6C8B0: fmon_misfire_cyl_check jump table (12 bytes) */
 
@@ -402,7 +412,7 @@ const uint8 tab_6C8BC[360] = {   /* 430069: 0x6C8BC */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6C96A[252] = {   /* 430069: 0x6C96A */
 	GEN_tab_6C96A
 };
@@ -428,7 +438,7 @@ const uint16 tab_6CAA8[6] = {   /* 430069: 0x6CAA8 */
 	GEN_tab_6CAA8
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6CAB4[1] = {   /* 430069: 0x6CAB4 */
 	GEN_tab_6CAB4
 };
@@ -438,7 +448,7 @@ const uint16 tab_6CAB4[1] = {   /* 430069: 0x6CAB4 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6CAB6[11] = {   /* 430069: 0x6CAB6 */
 	GEN_tab_6CAB6
 };
@@ -448,7 +458,7 @@ const uint16 tab_6CAB6[11] = {   /* 430069: 0x6CAB6 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6CACC[1] = {   /* 430069: 0x6CACC */
 	GEN_tab_6CACC
 };
@@ -458,7 +468,7 @@ const uint16 tab_6CACC[1] = {   /* 430069: 0x6CACC */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6CACE[11] = {   /* 430069: 0x6CACE */
 	GEN_tab_6CACE
 };
@@ -472,13 +482,17 @@ const uint16 tab_6CACE[11] = {   /* 430069: 0x6CACE */
 const uint16 tab_6CAE4[136] = {   /* 430069: 0x6CAE4 */
 	GEN_tab_6CAE4
 };
+#elif SW_VERSION >= 430056
+const uint16 tab_6CAE4[124] = {   /* 430069: 0x6CAE4 */
+	GEN_tab_6CAE4
+};
 #else
 const uint16 tab_6CAE4[120] = {   /* 430069: 0x6CAE4 */
 	GEN_tab_6CAE4
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6CC14[24] = {   /* 430069: 0x6CC14 */
 	GEN_tab_6CC14
 };
@@ -488,7 +502,7 @@ const uint16 tab_6CC14[24] = {   /* 430069: 0x6CC14 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6CC60[66] = {   /* 430069: 0x6CC60 */
 	GEN_tab_6CC60
 };
@@ -500,6 +514,10 @@ const uint16 tab_6CC60[66] = {   /* 430069: 0x6CC60 */
 
 #if SW_VERSION >= 430069
 const uint16 tab_6CCF4[198] = {   /* 430069: 0x6CCF4 */
+	GEN_tab_6CCF4
+};
+#elif SW_VERSION >= 430056
+const uint16 tab_6CCF4[162] = {   /* 430069: 0x6CCF4 */
 	GEN_tab_6CCF4
 };
 #else
@@ -518,7 +536,7 @@ const uint8 tab_6CEB0[42] = {   /* 430069: 0x6CEB0 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6CEEC[376] = {   /* 430069: 0x6CEEC */
 	GEN_tab_6CEEC
 };
@@ -532,7 +550,7 @@ const uint8 tab_6D064[6] = {   /* 430069: 0x6D064 */
 	GEN_tab_6D064
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6D08E[20] = {   /* 430069: 0x6D08E */
 	GEN_tab_6D08E
 };
@@ -619,6 +637,48 @@ const struct {
 	{ GEN_tab_6D124_b_29 },
 	cb_lam_b1_clr_40e42,
 };
+#elif SW_VERSION >= 430056
+const struct {
+	tab_fn fn_0;
+	uint8 b_1[84];
+	tab_fn fn_2;
+	uint8 b_3[62];
+	tab_fn fn_4;
+	uint8 b_5[40];
+	tab_fn fn_6;
+	uint8 b_7[40];
+	tab_fn fn_8;
+	uint8 b_9[40];
+	tab_fn fn_10;
+	uint8 b_11[40];
+	tab_fn fn_12;
+	uint8 b_13[150];
+	tab_fn fn_14;
+	uint8 b_15[18];
+	tab_fn fn_16;
+	uint8 b_17[40];
+	tab_fn fn_18;
+} tab_6D124 = {   /* 430069: 0x6D124 */
+	cb_lam_b0_clr_40cd6_8,
+	{ GEN_tab_6D124_b_1 },
+	cb_lam_b1_clr_40e44_6,
+	{ GEN_tab_6D124_b_3 },
+	cb_lam_noop_37fce,
+	{ GEN_tab_6D124_b_5 },
+	cb_lam_noop_37fd0,
+	{ GEN_tab_6D124_b_7 },
+	cb_lam_noop_37fd2,
+	{ GEN_tab_6D124_b_9 },
+	cb_lam_noop_37fd4,
+	{ GEN_tab_6D124_b_11 },
+	cb_lam_b0_clr_40cd4,
+	{ GEN_tab_6D124_b_13 },
+	cb_lam_noop_37fd6,
+	{ GEN_tab_6D124_b_15 },
+	cb_lam_noop_37fcc,
+	{ GEN_tab_6D124_b_17 },
+	cb_lam_b1_clr_40e42,
+};
 #else
 const struct {
 	tab_fn fn_0;
@@ -663,7 +723,7 @@ const struct {
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6D3FE[749] = {   /* 430069: 0x6D3FE */
 	GEN_tab_6D3FE
 };
@@ -678,7 +738,7 @@ const uint8 tab_6D6EB[9] = {   /* 430069: 0x6D6EB */
 };
 
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const struct {
 	uint8 b_0[8];
 	tab_fn fn_1;
@@ -750,11 +810,17 @@ const struct {
 	tab_fn fn_67;
 	uint8 b_68[84];
 	tab_fn fn_69;
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+	uint8 b_70[18];
+	tab_fn fn_73;
+	uint8 b_74[22];
+#else
 	uint8 b_70[40];
 	tab_fn fn_71;
 	uint8 b_72[18];
 	tab_fn fn_73;
 	uint8 b_74[66];
+#endif
 } tab_6D6F4 = {   /* 430069: 0x6D6F4 */
 	{ GEN_tab_6D6F4_b_0 },
 	cb_clear_v40480_pair,
@@ -827,8 +893,10 @@ const struct {
 	{ GEN_tab_6D6F4_b_68 },
 	dmtl_diag_state_clear,
 	{ GEN_tab_6D6F4_b_70 },
+#if SW_VERSION >= 430069
 	thr_flt9936_reload,
 	{ GEN_tab_6D6F4_b_72 },
+#endif
 	init_xe1ae_can_defaults,
 	{ GEN_tab_6D6F4_b_74 },
 };
@@ -970,7 +1038,7 @@ const struct {
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const struct {
 	uint8 b_0[26];
 	uint32 u_1;
@@ -1000,16 +1068,22 @@ const uint16 tab_6E128[27] = {   /* 430069: 0x6E128 */
 	GEN_tab_6E128
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6E15E[8] = {   /* 430069: 0x6E15E */
 	GEN_tab_6E15E
 };
 
 /* 0x6E166: ccp_cmd_dispatch jump table (70 bytes); the table runs on to 0x6E1AC, over carved objects wt_6E18E .. s_6E1A3 */
 
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+const uint32 tab_6E1AC[24] = {   /* 430069: 0x6E1AC */
+	GEN_tab_6E1AC_69
+};
+#else
 const uint32 tab_6E1AC[27] = {   /* 430069: 0x6E1AC */
 	GEN_tab_6E1AC_69
 };
+#endif
 #else
 const uint8 tab_6E15E[8] = {   /* 430069: 0x6E15E */
 	GEN_tab_6E15E
@@ -1038,7 +1112,7 @@ const tab_fn tab_6E28E[19] = {   /* 430069: 0x6E28E */
 	flag_clr_fd32_14, cb_noop_13870, flag_set_fd4e_0
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const tab_fn tab_6E2DA[38] = {   /* 430069: 0x6E2DA */
 	sched_set_relay_hold_bit, flag_clr_fd52_14, cp_lam_diff_latch, cb_ac_noop_1d2d6,
 	cb_ac_event_16_enqueue, cb_clr_fd52_13_14_e3c6, flag_set_fd4a_15, task_ring_push_17,
@@ -1066,7 +1140,7 @@ const tab_fn tab_6E2DA[37] = {   /* 430069: 0x6E2DA */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const tab_fn tab_6E372[19] = {   /* 430069: 0x6E372 */
 	sched_task_watchdog_tick, cb_lam_b0_set_40c6a_b9, cb_lam_b1_set_40dd8_b9, cb_v4046d_ff_clr_fd4e4,
 	cp_diag_flags_clear, cb_clr_fd9e_14, cb_clr_fd3e_9_12, immo_exchange_start,
@@ -1084,7 +1158,7 @@ const tab_fn tab_6E372[18] = {   /* 430069: 0x6E372 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const tab_fn tab_6E3BE[64] = {   /* 430069: 0x6E3BE */
 	sys_startup_module_init, sys_powerup_state_init, f_433D8, idle_rpm_setpoint_calc,
 	sched_chain_isa_pwm_ctrl, f_58504, sched_task_100ms_engine, sched_task_air_load,
@@ -1130,7 +1204,7 @@ const tab_fn tab_6E4BE[5] = {   /* 430069: 0x6E4BE */
 	task_queue_push_can_evt
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6E4D2[16] = {   /* 430069: 0x6E4D2 */
 	GEN_tab_6E4D2
 };
@@ -1144,7 +1218,7 @@ const uint16 tab_6E4FE[1] = {   /* 430069: 0x6E4FE */
 	GEN_tab_6E4FE
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6E500[43] = {   /* 430069: 0x6E500 */
 	GEN_tab_6E500
 };
@@ -1154,7 +1228,7 @@ const uint16 tab_6E500[43] = {   /* 430069: 0x6E500 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const struct tab_fn_u16 tab_6E556 = {   /* 430069: 0x6E556 */
 	ds2_msg_service_poll, 0x0001
 };
@@ -1164,7 +1238,7 @@ const struct tab_fn_u16 tab_6E556 = {   /* 430069: 0x6E556 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6E55C[9] = {   /* 430069: 0x6E55C */
 	GEN_tab_6E55C
 };
@@ -1184,6 +1258,16 @@ const struct {
 	{ ds2_status_bits_latch, 0x0001, 0x653E, 0x04, 0x03, 0x01, 0x08 },
 	{ ds2_status_bits_latch, 0x0001, 0x6548 }
 };
+#elif SW_VERSION >= 430056
+const struct {
+	struct tab_can_svc e0;
+	struct tab_can_svc e1;
+	struct tab_can_svc_tail e2;
+} tab_6E56E = {   /* 430069: 0x6E56E */
+	{ ds2_status_bits_latch, 0x0001, 0x6384, 0x03, 0x03, 0x01, 0x08 },
+	{ ds2_status_bits_latch, 0x0001, 0x638E, 0x04, 0x03, 0x01, 0x08 },
+	{ ds2_status_bits_latch, 0x0001, 0x6398 }
+};
 #else
 const struct {
 	struct tab_can_svc e0;
@@ -1200,7 +1284,7 @@ const uint16 tab_6E58E[4] = {   /* 430069: 0x6E58E */
 	GEN_tab_6E58E
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6E596[10] = {   /* 430069: 0x6E596 */
 	GEN_tab_6E596
 };
@@ -1210,7 +1294,7 @@ const uint8 tab_6E596[10] = {   /* 430069: 0x6E596 */
 };
 #endif
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint8 tab_6E5A0[48] = {   /* 430069: 0x6E5A0 */
 	GEN_tab_6E5A0
 };
@@ -1224,7 +1308,7 @@ const uint8 tab_6E5D0[12] = {   /* 430069: 0x6E5D0 */
 	GEN_tab_6E5D0
 };
 
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 const uint16 tab_6E5DC[68] = {   /* 430069: 0x6E5DC */
 	GEN_tab_6E5DC
 };
@@ -1270,7 +1354,7 @@ const uint16 crc16_a001_tab[256] = {   /* 430069: 0x6E87A */
 /* Boot-to-program hook and ident interface table (0x6ED00..0x6ED49, 74 B) */
 extern _far void sys_prog_startup_main(void); /* 430069: 0x6366A */
 extern _far void cb_acr_state_reset(void); /* 430069: 0x3FB40 */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 extern _far void cb_noop_3fb3c(void); /* 430069: 0x3FB3C */
 extern _far void cb_noop_3fb3e(void); /* 430069: 0x3FB3E */
 #else
@@ -1309,7 +1393,7 @@ const struct boot_prog_iface boot_prog_iface = {   /* 430069: 0x6ED00 */
 	0xFDFE, 0xE7D6, 0x9FFE,
 	sys_prog_startup_main,
 	cb_acr_state_reset,
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	cb_noop_3fb3c,
 	cb_noop_3fb3e,
 #else

@@ -1,12 +1,14 @@
 /* adrec.h - EEPROM record of the adaptation values (written by ee_store_rec_adapt, read back by ee_load_coding_block).
- * The record is built in the EEPROM buffer i_F9C0.  430037 keeps the four words w41B0E..w41B14
- * after the byte block instead of before it, so the byte offsets differ between versions.
+ * The record is built in the EEPROM buffer i_F9C0.  430056 and 430037 keep the four words w41B0E..w41B14
+ * after the byte block instead of before it, so the byte offsets differ from 430069.
  */
 #ifndef ADREC_H
 #define ADREC_H
 
 #if SW_VERSION == 430069
 #include "ver/430069/layout.h"
+#elif SW_VERSION == 430056
+#include "ver/430056/layout.h"
 #elif SW_VERSION == 430037
 #include "ver/430037/layout.h"
 #else

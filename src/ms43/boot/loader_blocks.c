@@ -453,7 +453,7 @@ struct ldr_reg_bank {                   /* a register bank R0-R15, copied as byt
 };
 extern struct ldr_reg_bank ldr_bank_test;   /* 430069: 0xFA00; register bank while the RAM under the boot bank is tested (name inferred) */
 extern struct ldr_reg_bank ldr_bank_boot;   /* 430069: 0xFC00; register bank of the boot code (name inferred) */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 #define LDR_BANK_BOOT   ldr_bank_boot
 #else
 /* 430037 moves the program's byte at this address; the boot code's register bank stays */
@@ -904,7 +904,7 @@ extern volatile bit CC13IC_FF92_6;
 
 /* ---- routine 77: SSC output toggle with 3-pin framing driven by CC13 (T1) */
 extern volatile bit T0IC_FF9C_7;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 extern struct ldr_pin_stub ldr_77_pins[3]; /* 430069: 0xE268; LOADER_RAM after routine 77 (name inferred) */
 #else
 /* 430037 moves the program's variable at 0xE268; LOADER_RAM after routine 77 stays */
@@ -2248,7 +2248,11 @@ void ldr_flash_sector_erase(void) /* 430069: 0x0AA94; name inferred */
         kind = *(huge_uint16 *)0x80000L;
         ldr_115_unlock(0xF0);
         IEN = 1;
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+        if (kind != 1 && kind != 0x20) {
+#else
         if (kind != 1) {
+#endif
             ldr_status = 0xD0;
             return;
         }
@@ -2936,7 +2940,11 @@ void ldr_flash_program(void) /* 430069: 0x0B586 */
         kind = *(huge_uint16 *)0x80000L;
         ldr_122_unlock(0xF0);
         IEN = 1;
+#if SW_VERSION >= 430056 && SW_VERSION < 430069
+        if (kind != 1 && kind != 0x20) {
+#else
         if (kind != 1) {
+#endif
             ldr_status = 0xD0;
             return;
         }

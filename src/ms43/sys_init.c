@@ -81,7 +81,7 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     }
     f_2449A();
     gear = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     fmem_immo_codeword_diag();
 #endif
     f_53F14();
@@ -89,7 +89,7 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
     f_3D328();
     pvs_diag_state_init();
     f_17012();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
     f_2DA30();
     if (c_70B1B != 0)
         f_32B98();
@@ -278,7 +278,7 @@ void sys_state_afterrun_seed(void) /* 430069: 0x49678; name inferred */
    x_E582 = x_E580 * 20 (32 bits) and x_E586 = x_E580 >> 13. */
 extern uint16 x_E580;
 extern void crk_diag(void), warmup_enrich(void);
-#if SW_VERSION < 430069
+#if SW_VERSION < 430056
 extern const uint16 c37_7085C;
 #endif
 /* sys_state_run_step (037 f37_4EC24, called from the init sequence 069 0x61A20 / 037 0x56DC0; carved as l_496AC): start-up
@@ -294,7 +294,7 @@ void sys_state_crank_entry(void) /* 430069: 0x495DC; name inferred */
 	hw_cc_ch5_ch7_disable_b();
 	hw_relay_pin_clear();
 	if ((uint8)(ecu_diag_mode_flags & 1) == 0) {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 		x_E39E = mul_u16_sat(c_708D2, 100);
 		if (c_70CAE == 0)
 			v_401F1 = 1;
@@ -320,7 +320,7 @@ void sys_state_run_step(void) /* 430069: 0x496AC; name inferred */
 {
 	hw_cc_ch5_ch7_disable_b();
 	hw_relay_pin_clear();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	x_E39E = mul_u16_sat(c_708D2, 100);
 	if (c_70CAE == 0)
 		v_401F1 = 1;
@@ -342,7 +342,7 @@ void sys_state_run_step(void) /* 430069: 0x496AC; name inferred */
 
 void sys_state_crank_warmup(void) /* 430069: 0x49700; name inferred */
 {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	uint16 r;
 #endif
 
@@ -350,8 +350,8 @@ void sys_state_crank_warmup(void) /* 430069: 0x49700; name inferred */
 	v_41FE8++;
 	crk_diag();
 	warmup_enrich();
-#if SW_VERSION >= 430069
-	r = tab_dmap_bb_u16(0x64E6, vb, tco);
+#if SW_VERSION >= 430056
+	r = tab_dmap_bb_u16(DTAB_64E6, vb, tco);
 	x_E580 = r;
 	{
 		uint16 q = r;
@@ -390,7 +390,7 @@ void sys_state_crank_reinit(void) /* 430069: 0x49770; name inferred */
 	x_E3C4 = c_708A6;
 	f_22264();
 	hw_cc_ch5_ch7_disable_a();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	if (b_FD28_2 && b_FD7C_7) {
 		v_40159 = c_70CC2;
 		v_40768 = c_t_es_sync_max;
@@ -430,12 +430,12 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
 	hw_cc_ch5_ch7_disable_b();
 	hw_relay_pin_clear();
 	task_ring_push_17();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	x_E39E = mul_u16_sat(c_708D2, 100);
 #else
 	x_E39E = f37_2DDA0(c_708D2, 100);
 #endif
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	if (c_70CAE == 0)
 		v_401F1 = 1;
 	else
@@ -449,7 +449,7 @@ void sys_state_afterrun_enter(void) /* 430069: 0x49816; name inferred */
 	v_40852 = 0;
 	b_FD34_7 = 0;
 	b_FD34_6 = 0;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	if (b_FD28_2 && b_FD7C_7) {
 		v_40159 = c_70CC2;
 		v_40768 = c_t_es_sync_max;
@@ -505,7 +505,7 @@ void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
 		}
 	}
 	hw_cc_ch5_ch7_disable_a();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	b_FD20_1 = 0;
 	v_401F1 = 0;
 	x_E434 = 0;
@@ -516,14 +516,14 @@ void sys_state_afterrun_exit(void) /* 430069: 0x4994C; name inferred */
    follow its being 0), the FLT_074 confirmation while b_FDBA_10, then the base value x_E580 with
    x_E582 = x_E580 * 20 (32 bits) and x_E586 = x_E580 >> 13: from the vb/tco map when b_FD28_2 (430069 only,
    as sys_state_crank_warmup), otherwise the constant c_70914 (430037 c37_7085C). */
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 #define C_E580_BASE c_70914
 #else
 #define C_E580_BASE c37_7085C
 #endif
 void sys_state_afterrun_clear(void) /* 430069: 0x498A6; name inferred */
 {
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	uint16 r;
 #endif
 
@@ -542,9 +542,9 @@ void sys_state_afterrun_clear(void) /* 430069: 0x498A6; name inferred */
 		FMON(FLT_074).st |= FMON_ST_TESTED;
 		fmon_confirm(FMON_REC(FLT_074), c_6D08E + FLT_074);
 	}
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	if (b_FD28_2) {
-		r = tab_dmap_bb_u16(0x64E6, vb, tco);
+		r = tab_dmap_bb_u16(DTAB_64E6, vb, tco);
 		x_E580 = r;
 		{
 			uint16 q = r;
@@ -644,7 +644,7 @@ void sys_ee_fault_flags_update(void) /* 430069: 0x582DE; name inferred */
 			i_F8E8 = T1_FE52 - 0x0753;
 			if (b_FD1A_12)
 				immo_flash_record_program();
-#if SW_VERSION >= 430069   /* 430037: no fmem_immo_codeword_program call */
+#if SW_VERSION >= 430056   /* 430037: no fmem_immo_codeword_program call */
 			fmem_immo_codeword_program();
 #endif
 			flash_cal_ident_verify_write();
@@ -737,7 +737,7 @@ void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */
 		hw_ram_mirror_zero_all();
 	f_53234();
 	f_5E646();
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	i_FBE6 = c_70B2B;
 	v_40156 = c_70C2D;
 	i_FBE0 = c_70C2C;
@@ -796,7 +796,7 @@ void sys_prog_startup_main(void) /* 430069: 0x6366A; name inferred */
 	b_FD84_9 = 0;
 	while (!b_FD84_9)
 		;
-#if SW_VERSION >= 430069
+#if SW_VERSION >= 430056
 	fmon_crank_flag_sync();
 	ee_cal_cb5_latch();
 #endif
