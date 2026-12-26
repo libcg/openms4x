@@ -1,5 +1,5 @@
 {
-  "note": "Code addresses in 430056 for 430069 identities (initial boot sector map; will be regenerated from link layouts).",
+  "note": "Code addresses in 430056, 430064, and 430066 for 430069 identities (shared boot sector map; will be regenerated from link layouts).",
   "code": {
     "0": "0",
     "200": "200",

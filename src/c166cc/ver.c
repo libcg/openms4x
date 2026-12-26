@@ -297,10 +297,10 @@ void cc_vmap_load(int ver) {
         load_one("link/v56-derived.json", 1, 0);
     } else if (ver == 430066) {
         load_one("link/v66-addrs.json", 0, 1);
-        load_one("link/v66-derived.json", 1, 0);
+        load_one("link/v56-derived.json", 1, 0);
     } else if (ver == 430064) {
         load_one("link/v64-addrs.json", 0, 1);
-        load_one("link/v64-derived.json", 1, 0);
+        load_one("link/v56-derived.json", 1, 0);
     } else if (ver == 430055) {
         load_one("link/v55-addrs.json", 0, 1);
         load_one("link/v55-derived.json", 1, 0);
