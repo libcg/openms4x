@@ -46,3 +46,27 @@ is called `flt_vanos_any` in the source and maps to `LV_ISA_LIH_ACT`.
 The DMTL macros `LAM_HOLD_OFF` and `LAM_HOLD_ON` select the opposite
 `c_t_dly_fuc_can_on` and `c_t_dly_fuc_can_off` suffixes. These may name
 different sides of a transition. The choices and behavior are preserved.
+
+## Interpreting the sampled values
+
+* The lambda sampler masks each ADC result to ten bits before updating
+  the corresponding sample. An inhibit bit holds the previous sample.
+  The upstream inputs for banks 1 and 2 are at `0xE522` and `0xE524`.
+  The downstream order reverses, with bank 1 at `0xE52E` and bank 2 at
+  `0xE52C`.
+* `fac_ron_inc_req` and `fac_ron_dec_req` describe the direction of
+  change in `fac_ron_ad`. The ignition calculation adds the increment
+  from `ip_fac_ron_inc__n` or subtracts the decrement from
+  `ip_fac_ron_dec__n`. It averages all twelve entries in
+  `iga_history_12` before complementing the result for `iga_mv_12`.
+* The pressure gradient uses either `map_prev_2` or `map_prev_4`.
+  `map_grd_decreasing` compares consecutive gradients, so it can be set
+  while pressure is still rising. The sign of `map_grd` selects the
+  manifold volume map family. The two `_neg` maps apply below zero.
+  Each `desc_ip_vol_im` name identifies a near descriptor containing
+  the far table address followed by its speed and air mass axis addresses.
+* `sched_idle_count` counts foreground iterations with all three task
+  queues empty. Every 100 ms the scheduler scales and negates the count
+  into `sched_idle_scaled_neg`, then clears the counter. A low-priority
+  enqueue that catches up to the read index sets `flag_task_q_lo_ovf`
+  and advances the read index, dropping the oldest task.
