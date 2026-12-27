@@ -71,14 +71,14 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
 
     if (b_FD2C_9 || b_FD2C_11) {
         if (map_grd >= 0)
-            t = tab_dmap_bb_u16(T_4C90, n_32, maf_mes_hi);
+            t = tab_dmap_bb_u16(desc_ip_vol_im_is__n__maf_mes, n_32, maf_mes_hi);
         else
-            t = tab_dmap_bb_u16(T_4C78, n_32, maf_mes_hi);
+            t = tab_dmap_bb_u16(desc_ip_vol_im_neg_is__n__maf_mes, n_32, maf_mes_hi);
     } else {
         if (map_grd >= 0)
-            t = tab_dmap_bb_u16(T_4C84, n_32, maf_mes_hi);
+            t = tab_dmap_bb_u16(desc_ip_vol_im__n__maf_mes, n_32, maf_mes_hi);
         else
-            t = tab_dmap_bb_u16(T_4C6C, n_32, maf_mes_hi);
+            t = tab_dmap_bb_u16(desc_ip_vol_im_neg__n__maf_mes, n_32, maf_mes_hi);
     }
 
     map_delta = f_516E8(f_51516(((uint16)tia + 0x012C) << 6, maf_kgh_delta, t),

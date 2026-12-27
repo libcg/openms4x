@@ -103,10 +103,10 @@
 
 /* from load_model.c */
 #define T_4C60               (0x4F10)
-#define T_4C6C               (0x4F1C)
-#define T_4C78               (0x4F28)
-#define T_4C84               (0x4F34)
-#define T_4C90               (0x4F40)
+#define desc_ip_vol_im_neg__n__maf_mes       (0x4F1C)
+#define desc_ip_vol_im_neg_is__n__maf_mes    (0x4F28)
+#define desc_ip_vol_im__n__maf_mes           (0x4F34)
+#define desc_ip_vol_im_is__n__maf_mes        (0x4F40)
 #define T_4C9C               (0x4F4C)
 #define T_4CA4               (0x4F54)
 #define T_4CAC               (0x4F5C)
