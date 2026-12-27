@@ -539,6 +539,13 @@ extern uint32 ccp_mta_addr;                  /* 430069: 0x41AB8; CCP Memory Tran
 #define flag_igk_on              b_FD78_6    /* ignition key KL15 / ECU supply active */
 #define flag_task_q_hi_ovf       b_FD84_6    /* high-priority task ring overflow */
 #define flag_task_q_med_ovf      b_FD84_7    /* medium-priority task ring overflow */
+#define flag_task_q_lo_ovf       b_FD84_8    /* low-priority task ring overflow */
+
+/* Manifold pressure gradient tests and MAF accumulator selection. */
+#define map_grd_above_iga_tra            b_FD42_8
+#define map_grd_above_tra_knk            b_FD42_9
+#define map_grd_decreasing               b_FD42_10
+#define maf_read_buffer_a                b_FD78_11
 
 /* Knock adaptation requests and lambda sampling inhibits. */
 #define fac_ron_inc_req                  b_FD3A_11
@@ -1064,14 +1071,15 @@ extern uint16 r_mv_ls_diag_down_2; /* 430069: 0x40FD0 */
 extern uint16 v_40FD2;
 extern uint16 r_mv_ls_diag_down_1; /* 430069: 0x40FD4 */
 extern uint16 map_calc; /* 430069: 0x40FD6 */
-extern uint16 v_40FDC;
-extern uint16 v_40FDE;
-extern uint16 v_40FE0;
+extern uint16 map_prev_1; /* 430069: 0x40FDC */
+extern uint16 map_prev_2; /* 430069: 0x40FDE */
+extern uint16 map_prev_3; /* 430069: 0x40FE0 */
+extern uint16 map_prev_4; /* 430069: 0x40FE2 */
 extern uint16 maf_int_down_puc; /* 430069: 0x40FEA */
 extern uint16 maf_int_down_puc_post; /* 430069: 0x40FEC */
 extern uint16 pvs_isa; /* 430069: 0x40FF8 */
 extern uint16 pvs_cor_rpl; /* 430069: 0x41008 */
-extern uint16 v_40FE2, v_40FEE, v_40FFC, v_4100A, v_4100C;
+extern uint16 v_40FEE, v_40FFC, v_4100A, v_4100C;
 extern uint16 v_4100E, v_41010, v_41012, v_41014, v_41016, v_41030, v_41032, v_41034, v_41036, v_41038;
 extern uint16 v_4103A, v_4103C, v_4103E, v_41040, v_41042, v_41044, v_41046, v_410E2, v_410E4, v_410E8;
 extern uint16 v_410EA, v_410EC, v_410EE, v_410F0, v_410F2, v_41100, v_41102, v_41104, v_41106, v_41108;
@@ -1346,14 +1354,16 @@ extern uint16 x_E554;
 extern uint16 x_E558, x_E528;
 extern uint16 adc_v_dtml; /* 430069: 0xE556 */
 extern uint16 adc_v_fuc;  /* 430069: 0xE558 */
-extern uint16 x_E56A;
-extern uint16 x_E56C;
+extern uint16 maf_count_a; /* 430069: 0xE56A */
+extern uint16 maf_count_b; /* 430069: 0xE56C */
 extern uint16 x_E574, x_E576, x_E578, x_E59C, x_E5AE, x_E5E6, x_E5EC[], x_E628, x_E62A, x_E62C;
 extern uint16 x_E62E, x_E630, x_E632, x_E638, x_E63A, x_E63C, x_E63E, x_E644, x_E646, x_E648;
 extern uint16 x_E654[15], x_E67A, x_E688, x_E7FC, x_E7FE, x_EF10[56];
 extern uint32 i_F63E, i_F642, i_F646, v_4084E, v_408FC, v_40DAC, v_40F1A, v_41AEE;
 extern uint32 x_E2DC, x_E2E0, x_E2EC, x_E42E, x_E44E, x_E452, x_E456, x_E512;
-extern uint32 x_E562, x_E566, x_E672, x_E676, x_E680, x_E684;
+extern uint32 x_E672, x_E676, x_E680, x_E684;
+extern uint32 maf_sum_a; /* 430069: 0xE562 */
+extern uint32 maf_sum_b; /* 430069: 0xE566 */
 extern uint8 i_F600[], i_F602, i_F693, i_F696, i_F697, i_F6B0, i_F6B1, i_F6CD[];
 extern uint8 i_F6D3, i_F6D4, i_F6D5, i_F6D6, i_F6D7, i_F6D8, i_F6D9, i_F6DA, i_F6DB, i_F6DC;
 extern uint8 i_F6DD, i_F6DE, i_F6DF, i_F6E0, i_F6E1, i_F6E2, i_F6E3, i_F6E4, i_F6E5, i_F6E6;
@@ -2108,10 +2118,12 @@ extern uint16 ram_maf_iga; /* 430069: 0xE32C */
 extern uint16 maf_sub_diag; /* 430069: 0xE334 */
 extern uint16 maf_sub_diag_ref; /* 430069: 0xE336 */
 extern uint16 ans_mon2; /* 430069: 0xE68A */
-extern uint16 x_E652;
+extern uint16 sched_div_1s; /* 430069: 0xE652 */
 extern uint32 vl_404C6;
 extern uint8 fv_41CEA, i_F752, i_F753, i_F754, i_F78C, i_F78D, i_F78E, i_F907;
-extern uint8 i_F908, i_F909, i_FCB5, i_FCB6, v_40019, v_40096, v_4016E;
+extern uint8 i_F908, i_F909, v_40019, v_40096, v_4016E;
+extern uint8 sched_div_10ms; /* 430069: 0xFCB5 */
+extern uint8 sched_div_100ms; /* 430069: 0xFCB6 */
 extern uint8 pq_main_col; /* 430069: 0x40404 */
 extern uint8 pq_turb_sys; /* 430069: 0x40405 */
 extern uint8 sum_hfm; /* 430069: 0x40409 */

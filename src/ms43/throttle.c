@@ -2071,7 +2071,7 @@ void tps_dual_ch_plaus_diag(void) /* 430069: 0x1A8BA; name inferred */
 	if (b_FDBE_5 && b_FDBE_6) {
 		goto status;	/* both channels failed: nothing to compare */
 	} else if (b_FDBE_5 || lv_tps_maf_err_1) {
-		if (x_E31F <= c_maf_mes_max_stat) {
+		if (maf_mes_hi <= c_maf_mes_max_stat) {
 			tps_maf_dif_mmv_2 = lerp_u16(tps_maf_dif_mmv_2, tps_maf_dif_2, c_tps_maf_crlc_dif);
 		}
 		if (tps_maf_dif_mmv_2 > c_tps_maf_dif_mmv_thd || flt_maf_sensor) {
@@ -2084,7 +2084,7 @@ void tps_dual_ch_plaus_diag(void) /* 430069: 0x1A8BA; name inferred */
 		}
 		tps_maf_dif_mmv_1 = tps_maf_dif_1;
 	} else if (b_FDBE_6 || lv_tps_maf_err_2) {
-		if (x_E31F <= c_maf_mes_max_stat) {
+		if (maf_mes_hi <= c_maf_mes_max_stat) {
 			tps_maf_dif_mmv_1 = lerp_u16(tps_maf_dif_mmv_1, tps_maf_dif_1, c_tps_maf_crlc_dif);
 		}
 		if (tps_maf_dif_mmv_1 > c_tps_maf_dif_mmv_thd || flt_maf_sensor) {
@@ -2116,7 +2116,7 @@ void tps_dual_ch_plaus_diag(void) /* 430069: 0x1A8BA; name inferred */
 			} else {
 				tab_axis_x_u8(ldp_n__tps_max_tps_ratio_diag, n_32);
 				t = tab_curve_u16(ip_tps_max_tps_ratio_diag__n);
-				if (x_E31F <= c_maf_mes_max_stat && (t >= tps_av_1_u16 || t >= tps_av_2_u16)) {
+				if (maf_mes_hi <= c_maf_mes_max_stat && (t >= tps_av_1_u16 || t >= tps_av_2_u16)) {
 				if (v_400AD < c_t_tps_dif_int) {
 					v_400AD++;
 					tps_maf_dif_int_1 = add_u16_sat(tps_maf_dif_int_1, tps_maf_dif_1);

@@ -554,7 +554,7 @@ void ccp_cmd_dispatch(void) /* 430069: 0x45D28 */
 #endif
         task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
         if (task_q_lo_wr == task_q_lo_rd) {
-            b_FD84_8 = 1;
+            flag_task_q_lo_ovf = 1;
             task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
         }
     }

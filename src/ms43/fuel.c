@@ -121,7 +121,7 @@ void crlc_saf_calc(void) /* 430069: 0x16B3A; name inferred */
 
 /* fuel_rpm_accum_event_push (430069: 0x1887A; 430037: 0x1809E): adds the engine speed >> 4 (saturated) to maf_int_temp_down, then, unless
    opst_start, stores 0x23 in the task_q_lo_buf ring at task_q_lo_wr, advances task_q_lo_wr (mod 32) and, when it catches task_q_lo_rd,
-   sets b_FD84_8 and advances task_q_lo_rd.  Always ends with x_E3FE = 5. */
+   sets flag_task_q_lo_ovf and advances task_q_lo_rd.  Always ends with x_E3FE = 5. */
 void fuel_rpm_accum_event_push(void) /* 430069: 0x1887A */
 {
 	if (!opst_stop) {
@@ -130,7 +130,7 @@ void fuel_rpm_accum_event_push(void) /* 430069: 0x1887A */
 			task_q_lo_buf[task_q_lo_wr] = 0x23;
 			task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
 			if (task_q_lo_wr == task_q_lo_rd) {
-				b_FD84_8 = 1;
+				flag_task_q_lo_ovf = 1;
 				task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
 			}
 		}

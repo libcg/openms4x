@@ -296,4 +296,9 @@
 #define vls_down_sample_1                          w_40DD6
 #define vls_up_sample_2                            w_40F42
 #define vls_down_sample_2                          w_40F44
+
+/* Low and high bytes of the MAF interpolation position and measured load. */
+#define nr_ip_maf_fraction                         x_u8_E31C
+#define nr_ip_maf_index                            x_E31D
+#define maf_mes_hi                                 x_E31F
 #endif

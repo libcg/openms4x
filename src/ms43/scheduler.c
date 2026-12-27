@@ -873,7 +873,7 @@ void task_queue_lo_push(uint8 task_id) /* 430069: 0x60060; name inferred */
     task_q_lo_buf[task_q_lo_wr] = task_id;
     task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
     if (task_q_lo_wr == task_q_lo_rd) {
-        b_FD84_8 = 1;
+        flag_task_q_lo_ovf = 1;
         task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
     }
 }
@@ -881,9 +881,9 @@ void task_queue_lo_push(uint8 task_id) /* 430069: 0x60060; name inferred */
 /* Initialize foreground scheduler tick dividers once fault reporting is enabled (flag_igk_on) */
 void sched_timers_init(void) /* 430069: 0x609BE; name inferred */
 {
-    i_FCB5 = 1;
-    i_FCB6 = 2;
-    x_E652 = 1;
+    sched_div_10ms = 1;
+    sched_div_100ms = 2;
+    sched_div_1s = 1;
 }
 
 extern sint8 tam; /* 430069: 0x40101 */
@@ -1064,13 +1064,13 @@ void task_queue_hi_push_2b(void) /* 430069: 0x1FA1E; name inferred */
     }
 }
 
-/* task_queue_lo_push_2c (037 0x1FCB8): queues event code 0x2C/0x2D in the task_q_lo_buf ring (head task_q_lo_wr, tail task_q_lo_rd, b_FD84_8 = overrun), as ee_event_3e_enqueue */
+/* task_queue_lo_push_2c (037 0x1FCB8): queues event code 0x2C/0x2D in the task_q_lo_buf ring (head task_q_lo_wr, tail task_q_lo_rd, flag_task_q_lo_ovf = overrun), as ee_event_3e_enqueue */
 void task_queue_lo_push_2c(void) /* 430069: 0x1FA50; name inferred */
 {
     task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_2C;
     task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
     if (task_q_lo_wr == task_q_lo_rd) {
-        b_FD84_8 = 1;
+        flag_task_q_lo_ovf = 1;
         task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
     }
 }
@@ -1119,7 +1119,7 @@ void task_queue_lo_push_2f(void) /* 430069: 0x1F076; name inferred */
 	task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_2F;
 	task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
 	if (task_q_lo_wr == task_q_lo_rd) {
-		b_FD84_8 = 1;
+		flag_task_q_lo_ovf = 1;
 		task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
 	}
 }
@@ -1129,7 +1129,7 @@ void task_queue_lo_push_18(void) /* 430069: 0x2FE9E; name inferred */
 	task_q_lo_buf[task_q_lo_wr] = 0x18;
 	task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
 	if (task_q_lo_wr == task_q_lo_rd) {
-		b_FD84_8 = 1;
+		flag_task_q_lo_ovf = 1;
 		task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
 	}
 	x_E3D4 = 5;
@@ -1141,7 +1141,7 @@ void task_queue_lo_push_21(void) /* 430069: 0x3179C; name inferred */
 	task_q_lo_buf[task_q_lo_wr] = 0x21;
 	task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
 	if (task_q_lo_wr == task_q_lo_rd) {
-		b_FD84_8 = 1;
+		flag_task_q_lo_ovf = 1;
 		task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
 	}
 	x_E3F6 = 1;
@@ -1402,7 +1402,7 @@ void task_queue_push_can_evt(void) /* 430069: 0x46BEC; name inferred */
 		task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_38;
 		task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
 		if (task_q_lo_wr == task_q_lo_rd) {
-			b_FD84_8 = 1;
+			flag_task_q_lo_ovf = 1;
 			task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
 		}
 	}

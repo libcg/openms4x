@@ -7,7 +7,8 @@
 extern uint8 maf_sub_ivvt; /* 430069: 0x40406 */
 extern uint8 v_40403;
 extern sint16 map_grd; /* 430069: 0x40FD8 */
-extern sint16 v_40FDA, v_40FE4;
+extern sint16 map_delta; /* 430069: 0x40FDA */
+extern sint16 map_grd_prev; /* 430069: 0x40FE4 */
 extern volatile uint16 maf_mes; /* 430069: 0xE31E */
 extern volatile uint16 x_E330;
 extern uint16 maf_mmv_dif; /* 430069: 0xE322 */
@@ -15,7 +16,7 @@ extern uint16 x_E31A, x_E32E;
 extern uint16 maf_add_isa_sub_diag; /* 430069: 0xE332 */
 extern uint16 maf_sub_diag_ivvt; /* 430069: 0xE338 */
 extern uint16 x_E33E, x_E340, x_E342, x_E344, x_E346;
-extern sint16 x_E33C;
+extern sint16 maf_kgh_delta; /* 430069: 0xE33C */
 extern uint8 x_u8_E31C, x_E31D, x_E31F, x_E33B;
 
 extern const uint16 c_maf_dif_dly_er; /* 430069: 0x7072C */
@@ -50,8 +51,8 @@ extern uint16 mul_u16_shr13_sat(uint16 a, uint16 b);
 
 #define INTERP_MAP(m_lo, m_hi) \
     (maf = add_u16_sat( \
-        mul_u16_q15_sat(tab_map_u16(m_hi), x_u8_E31C * v_40403), \
-        mul_u16_q15_sat(tab_map_u16(m_lo), (0xFF - x_u8_E31C) * v_40403)))
+        mul_u16_q15_sat(tab_map_u16(m_hi), nr_ip_maf_fraction * v_40403), \
+        mul_u16_q15_sat(tab_map_u16(m_lo), (0xFF - nr_ip_maf_fraction) * v_40403)))
 
 /* Main engine load and cylinder air-mass model calculation. */
 void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
@@ -66,46 +67,46 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
         maf_mes = x_E330;
         maf_kgh = x_E32E;
     }
-    x_E33C = sub_u16_s16_sat(maf_kgh, muldiv_u16_sat(maf, n_engine, 0x8000) >> 1);
+    maf_kgh_delta = sub_u16_s16_sat(maf_kgh, muldiv_u16_sat(maf, n_engine, 0x8000) >> 1);
 
     if (b_FD2C_9 || b_FD2C_11) {
         if (map_grd >= 0)
-            t = tab_dmap_bb_u16(T_4C90, n_32, x_E31F);
+            t = tab_dmap_bb_u16(T_4C90, n_32, maf_mes_hi);
         else
-            t = tab_dmap_bb_u16(T_4C78, n_32, x_E31F);
+            t = tab_dmap_bb_u16(T_4C78, n_32, maf_mes_hi);
     } else {
         if (map_grd >= 0)
-            t = tab_dmap_bb_u16(T_4C84, n_32, x_E31F);
+            t = tab_dmap_bb_u16(T_4C84, n_32, maf_mes_hi);
         else
-            t = tab_dmap_bb_u16(T_4C6C, n_32, x_E31F);
+            t = tab_dmap_bb_u16(T_4C6C, n_32, maf_mes_hi);
     }
 
-    v_40FDA = f_516E8(f_51516(((uint16)tia + 0x012C) << 6, x_E33C, t),
+    map_delta = f_516E8(f_51516(((uint16)tia + 0x012C) << 6, maf_kgh_delta, t),
                       cyl_period_ticks[cyl_idx_cur] << v_40425);
-    v_40FE2 = v_40FE0;
-    v_40FE0 = v_40FDE;
-    v_40FDE = v_40FDC;
-    v_40FDC = map_;
-    map_ = f_5114A(map_, v_40FDA);
-    v_40FE4 = map_grd;
+    map_prev_4 = map_prev_3;
+    map_prev_3 = map_prev_2;
+    map_prev_2 = map_prev_1;
+    map_prev_1 = map_;
+    map_ = f_5114A(map_, map_delta);
+    map_grd_prev = map_grd;
     if (!b_FD48_0)
-        map_grd = sub_u16_s16_sat(map_ >> 1, v_40FE2 >> 1);
+        map_grd = sub_u16_s16_sat(map_ >> 1, map_prev_4 >> 1);
     else
-        map_grd = sub_u16_s16_sat(map_ >> 1, v_40FDE >> 1);
-    if (map_grd < v_40FE4)
-        b_FD42_10 = 1;
+        map_grd = sub_u16_s16_sat(map_ >> 1, map_prev_2 >> 1);
+    if (map_grd < map_grd_prev)
+        map_grd_decreasing = 1;
     else
-        b_FD42_10 = 0;
+        map_grd_decreasing = 0;
 
     tab_axis_x_u8_idx(ldpm_n_32_16, n_32);
     if (CURVE_IDX(id_map_grd_iga_tra__n) < map_grd)
-        b_FD42_8 = 1;
+        map_grd_above_iga_tra = 1;
     else
-        b_FD42_8 = 0;
+        map_grd_above_iga_tra = 0;
     if (CURVE_IDX(id_map_grd_tra_knk__n) < map_grd)
-        b_FD42_9 = 1;
+        map_grd_above_tra_knk = 1;
     else
-        b_FD42_9 = 0;
+        map_grd_above_tra_knk = 0;
 
 #if SW_GEN >= 430055
     if (v_40189 == 0)
@@ -126,7 +127,7 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
 
     tab_axis_x_u16(ldpm_map_1, map_);
     tab_axis_y_u8(ldpm_n_32_10, n_32);
-    switch (x_E31D) {
+    switch (nr_ip_maf_index) {
     case 1: INTERP_MAP(ip_maf_vo_1__map__n, ip_maf_vo_2__map__n); break;
     case 2: INTERP_MAP(ip_maf_vo_2__map__n, ip_maf_vo_3__map__n); break;
     case 3: INTERP_MAP(ip_maf_vo_3__map__n, ip_maf_vo_4__map__n); break;
@@ -160,7 +161,7 @@ void load_model_airmass_calc(void) /* 430069: 0x3B5DA */
     maf_ivvt = lerp_u16(maf_ivvt, (uint16)maf_sub_ivvt << 8, t << 8);
 
     if (!b_FD42_6 && (!b_FD98_2 || !b_FD98_0)) {
-        maf_ign = lerp_u16(maf_ign, maf_mes, (uint16)tab_dmap_bb_u8(T_4C60, n_32, x_E31F) << 8);
+        maf_ign = lerp_u16(maf_ign, maf_mes, (uint16)tab_dmap_bb_u8(T_4C60, n_32, maf_mes_hi) << 8);
         if (sub_u16_sat(maf_ign, maf) > c_maf_iga_hys)
             b_FD42_7 = 1;
         else if (sub_u16_sat(maf_ign, maf) < c_maf_iga_pas)

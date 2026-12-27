@@ -11,9 +11,9 @@
 
 typedef void (*sched_fn_t)(void);
 
-#define ENQ_HI(code) { task_q_hi_buf[task_q_hi_wr] = (code); task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F; if (task_q_hi_wr == task_q_hi_rd) { b_FD84_6 = 1; task_q_hi_rd = (task_q_hi_rd + 1) & 0x1F; } }
-#define ENQ_MID(code) { task_q_med_buf[task_q_med_wr] = (code); task_q_med_wr = (task_q_med_wr + 1) & 0x1F; if (task_q_med_wr == task_q_med_rd) { b_FD84_7 = 1; task_q_med_rd = (task_q_med_rd + 1) & 0x1F; } }
-#define ENQ_LO(code) { task_q_lo_buf[task_q_lo_wr] = (code); task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F; if (task_q_lo_wr == task_q_lo_rd) { b_FD84_8 = 1; task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F; } }
+#define ENQ_HI(code) { task_q_hi_buf[task_q_hi_wr] = (code); task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F; if (task_q_hi_wr == task_q_hi_rd) { flag_task_q_hi_ovf = 1; task_q_hi_rd = (task_q_hi_rd + 1) & 0x1F; } }
+#define ENQ_MID(code) { task_q_med_buf[task_q_med_wr] = (code); task_q_med_wr = (task_q_med_wr + 1) & 0x1F; if (task_q_med_wr == task_q_med_rd) { flag_task_q_med_ovf = 1; task_q_med_rd = (task_q_med_rd + 1) & 0x1F; } }
+#define ENQ_LO(code) { task_q_lo_buf[task_q_lo_wr] = (code); task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F; if (task_q_lo_wr == task_q_lo_rd) { flag_task_q_lo_ovf = 1; task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F; } }
 
 #if SW_GEN < 430055
 extern uint8 c37_70A48;
@@ -26,7 +26,9 @@ extern uint16 cat_diag_sf_1; /* 430069: 0x40C94 */
 extern uint16 cat_diag_sf_2; /* 430069: 0x40E02 */
 extern uint16 v_40C68, v_411C8;
 extern uint16 x_u16_arr_E39A[2], x_E39E[0x13], x_u16_arr_E3C4[0x26], x_u16_arr_E410[0x13];
-extern uint16 x_E5EA, x_E5FE, x_E64E, x_E650, i_FDEE;
+extern uint16 x_E5EA, x_E5FE, i_FDEE;
+extern uint16 sched_idle_count; /* 430069: 0xE64E */
+extern uint16 sched_idle_scaled_neg; /* 430069: 0xE650 */
 extern sched_fn_t c_6E286[], c_6E28E[], c_6E2DA[], c_6E372[], c_6E3BE[], c_6E4BE[];
 
 extern void cal_blk_chk_bank0(void), cal_blk_chk_bank1(void), cal_blk_chk_next_slot(void), rom_crc_report(void);
@@ -62,9 +64,9 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     }
                 }
             }
-            i_FCB5--;
-            if (i_FCB5 == 0) {
-                i_FCB5 = 2;
+            sched_div_10ms--;
+            if (sched_div_10ms == 0) {
+                sched_div_10ms = 2;
                 main_loop_tick++;
                 WDTCON_FFAE = 0xEA01;
                 _srvwdt();
@@ -141,11 +143,11 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     }
                 }
             }
-            i_FCB6--;
-            if (i_FCB6 == 0) {
-                i_FCB6 = 0x14;
-                x_E650 = -f_5135C(x_E64E, 0x4D32);
-                x_E64E = 0;
+            sched_div_100ms--;
+            if (sched_div_100ms == 0) {
+                sched_div_100ms = 0x14;
+                sched_idle_scaled_neg = -f_5135C(sched_idle_count, 0x4D32);
+                sched_idle_count = 0;
                 if (b_FD34_9) {
                     if (b_FD6E_1)
                         cal_blk_chk_bank1();
@@ -176,9 +178,9 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
                     }
                 }
             }
-            x_E652--;
-            if (x_E652 == 0) {
-                x_E652 = 0x00C8;
+            sched_div_1s--;
+            if (sched_div_1s == 0) {
+                sched_div_1s = 0x00C8;
                 if (b_FD34_9) {
                     ENQ_LO(7);
                     ENQ_LO(8);
@@ -219,7 +221,7 @@ void task_dispatcher_loop(void) /* 430069: 0x60090; name inferred */
             task_q_lo_rd = (1 + i) & 0x1F;
             c_6E3BE[task_q_lo_buf[i]]();
         } else {
-            x_E64E++;
+            sched_idle_count++;
             rom_crc_report();
         }
     }

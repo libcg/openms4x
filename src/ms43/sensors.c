@@ -628,14 +628,14 @@ void dist_min_calc(void) /* 430069: 0x2976C; name inferred */
 
 void eng_load_calc(void) /* 430069: 0x3B4B2; name inferred */
 {
-    if (b_FD78_11) {
-        maf_flow = div_u32_u16_sat(x_E562, x_E56A << 4);
-        x_E562 = 0;
-        x_E56A = 0;
+    if (maf_read_buffer_a) {
+        maf_flow = div_u32_u16_sat(maf_sum_a, maf_count_a << 4);
+        maf_sum_a = 0;
+        maf_count_a = 0;
     } else {
-        maf_flow = div_u32_u16_sat(x_E566, x_E56C << 4);
-        x_E566 = 0;
-        x_E56C = 0;
+        maf_flow = div_u32_u16_sat(maf_sum_b, maf_count_b << 4);
+        maf_sum_b = 0;
+        maf_count_b = 0;
     }
     eng_load = mul_u16_q15_sat(div_frac_u16_sat(maf_flow, n_engine), 0x8000);
 }
