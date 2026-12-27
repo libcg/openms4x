@@ -145,7 +145,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             cps_flags = 0;
             i_FD92 = 0;
             lam_mv_dif_cp = 0x8000;
-            v_4012C = 0;
+            sum_ld = 0;
             v_4012D = 0;
             ov_fac_ramp_cp = 0x10;
             b_FD24_13 = 0;
@@ -177,7 +177,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                         tab_axis_x_u8_idx(tbl_ldp_n_32__deacc_n, n_32);
                         b_FD2E_13 = nzw(tab_curve_u8_idx(id_deacc_n__n));
                         tab_axis_x_u16(ldpm_n_10, n_engine);
-                        iga_max_puc_target = v_401C0 + (tab_curve_u8(ip_iga_max_puc__n) - 0x80);
+                        iga_max_puc_target = iga_mv_both_banks + (tab_curve_u8(ip_iga_max_puc__n) - 0x80);
                         if (iga_max_puc_target >= 0x8000)
                             iga_max_puc_target = 0;
                         else
@@ -407,7 +407,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             cps_flags = 0;
             i_FD92 = 0;
             lam_mv_dif_cp = 0x8000;
-            v_4012C = 0;
+            sum_ld = 0;
             v_4012D = 0;
             ov_fac_ramp_cp = 0x10;
             b_FD24_13 = 0;
@@ -522,7 +522,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             cppwm = 0;
             cp_purge_fac = 0;
             cp_lam_adapt_err = 0x8000;
-            v_4012C = 0;
+            sum_ld = 0;
             v_4012D = 0;
             sum_p_ramp_intr_1 = sum_p_jump_1;
             sum_p_ramp_intr_2 = sum_p_jump_2;
@@ -1092,7 +1092,7 @@ void anti_jerk_ignition_step(void) /* 430069: 0x1D342; name inferred */
 		if (tq_limit_mode != 0) {
 			aj_intervention_timer = 0;
 			iga_ramp_lim_active = 0;
-			b_FD1A_3 = 0;
+			aj_gear_hold = 0;
 			lv_aj_act = 0;
 			iga_aj_cor = 0;
 		} else if (!lv_aj_act) {
@@ -1147,7 +1147,7 @@ void anti_jerk_ignition_step(void) /* 430069: 0x1D342; name inferred */
 								}
 							}
 #endif
-							b_FD1A_3 = 1;
+							aj_gear_hold = 1;
 							tab_axis_x_u8_idx(cal_ldpm_gear_1, gear_aj);
 							if (cfg_trans_auto) {
 								t_dly_iga_aj = tab_curve_u8_idx(id_t_dly_iga_aj_at__gear);
@@ -1217,7 +1217,7 @@ void anti_jerk_ignition_step(void) /* 430069: 0x1D342; name inferred */
 			aj_pedal_window_timer = 0;
 			aj_trig = 0;
 			iga_ramp_lim_active = 0;
-			b_FD1A_3 = 0;
+			aj_gear_hold = 0;
 			lv_aj_act = 0;
 			iga_aj_cor = 0;
 			aj_pedal_window_active = 0;
@@ -1239,7 +1239,7 @@ void anti_jerk_end_sequence(void) /* 430069: 0x1D872; name inferred */
 	iga_ramp_lim_active = 1;
 	lv_aj_act = 0;
 	iga_aj_cor = 0;
-	b_FD1A_3 = 0;
+	aj_gear_hold = 0;
 }
 
 void anti_jerk_end_intervention(void) /* 430069: 0x1D8BE; name inferred */

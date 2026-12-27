@@ -611,11 +611,11 @@ void cp_diag(void) /* 430069: 0x20F1C; name inferred */
                 fmon_fault_type = 0;
             upd:
                 FLT_CLR(fault_bits_2, FLT_125);
-                v_40574 = lam_mv_dif_cp_abs;
+                diagcps_saved_lam_diff = lam_mv_dif_cp_abs;
                 diagcps_saved_lam_limit = c_lam_mv_dif_cp_diagcps;
-                v_40578 = 0xFFFF;
+                diagcps_saved_sum = 0xFFFF;
                 diagcps_saved_sum_limit = 0;
-                v_4057C = 0;
+                diagcps_saved_maf = 0;
                 diagcps_saved_maf_limit = 0xFFFF;
             }
         done:
@@ -630,7 +630,7 @@ void cp_diag(void) /* 430069: 0x20F1C; name inferred */
             lammw_te_vers = v_4071A->w20;
             lam_mv_dif_cp_cor = 0x8000;
             lam_mv_mmv_dif = 0x8000;
-            v_4012C = c_sum_max_ld;
+            sum_ld = c_sum_max_ld;
             v_4012D = 0;
             b_FD94_11 = 0;
             lv_ld = 0;
@@ -697,8 +697,8 @@ void cp_diag_flags_clear(void) /* 430069: 0x20718 */
         v_4012D = 0;
         v_4071A->bC6 = v_4071A->bC5;
         b_FD94_13 = 1;
-        if (v_4012C < c_sum_max_ld)
-            v_4012C++;
+        if (sum_ld < c_sum_max_ld)
+            sum_ld++;
     }
 }
 
@@ -738,7 +738,7 @@ void cp_switch_purge_phase(void) /* 430069: 0x20756 */
     }
     cp_phase_active = 1;
     b_FD94_13 = 1;
-    v_4012C = 0;
+    sum_ld = 0;
 }
 
 extern void cps_diag_stuck_check(void), cps_diag_flow_check(void);
@@ -851,11 +851,11 @@ void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 					} else
 						fmon_fault_type = 0;
 					FLT_CLR(fault_bits_2, FLT_125);
-					v_40574 = lam_mv_dif_cp_abs;
+					diagcps_saved_lam_diff = lam_mv_dif_cp_abs;
 					diagcps_saved_lam_limit = c_lam_mv_dif_cp_diagcps;
-					v_40578 = sum_diag_diagcps;
+					diagcps_saved_sum = sum_diag_diagcps;
 					diagcps_saved_sum_limit = c_sum_diagcps_max;
-					v_4057C = maf_diagcps_sample;
+					diagcps_saved_maf = maf_diagcps_sample;
 					diagcps_saved_maf_limit = sub_u16_sat(maf_diagcps, c_maf_diagcps);
 				}
 			} else {
@@ -869,11 +869,11 @@ void cps_diag_flow_check(void) /* 430069: 0x1F864; name inferred */
 						FLT_CLR(fault_bits_1, FLT_125);
 				} else
 					fmon_fault_type = 0;
-				v_40574 = lam_mv_dif_cp_abs;
+				diagcps_saved_lam_diff = lam_mv_dif_cp_abs;
 				diagcps_saved_lam_limit = c_lam_mv_dif_cp_diagcps;
-				v_40578 = sum_diag_diagcps;
+				diagcps_saved_sum = sum_diag_diagcps;
 				diagcps_saved_sum_limit = c_sum_diagcps_max;
-				v_4057C = maf_diagcps_sample;
+				diagcps_saved_maf = maf_diagcps_sample;
 				diagcps_saved_maf_limit = sub_u16_sat(maf_diagcps, c_maf_diagcps);
 			}
 		}
@@ -912,11 +912,11 @@ extern const uint8 c_t_diagcps_n_2; /* 430069: 0x70C86 */
 extern const uint8 c_t_diagcps_n_3; /* 430069: 0x70C87 */
 extern bit b_FD96_12;
 #define F1F656_FRAME() \
-	v_40574 = lam_mv_dif_cp_abs; \
+	diagcps_saved_lam_diff = lam_mv_dif_cp_abs; \
 	diagcps_saved_lam_limit = c_lam_mv_dif_cp_diagcps; \
-	v_40578 = sum_diag_diagcps; \
+	diagcps_saved_sum = sum_diag_diagcps; \
 	diagcps_saved_sum_limit = c_sum_diagcps_max; \
-	v_4057C = 0; \
+	diagcps_saved_maf = 0; \
 	diagcps_saved_maf_limit = 0xFFFF
 void cps_diag_stuck_check(void) /* 430069: 0x1F656; name inferred */
 {

@@ -570,6 +570,7 @@ extern uint32 ccp_mta_addr;                  /* 430069: 0x41AB8; CCP Memory Tran
 #define pvs_grd_pu_reached                       b_FD44_0
 #define aj_ignition_delay_active                 b_FD1A_1
 #define aj_pedal_window_active                   b_FD1A_2
+#define aj_gear_hold                             b_FD1A_3
 #define aj_trigger_delay_active                  b_FD1A_4
 
 /* Idle controller timing, transition history and load compensation. */
@@ -918,9 +919,12 @@ extern uint16 v37_40CEA, v37_40E46, v37_40E48, v_404C4, v_404C6, v_404CC, v_404C
 extern uint16 v_404F0, v_404F2, v_40500, v_40510, v_40512, v_40518, v_4051A, v_40520, v_40522, v_40524;
 extern uint16 v_40526, v_40538, v_4053A, v_40540, v_40542, v_40548, v_4054A, v_4054C, v_4054E, v_4055A;
 extern uint16 v_4055C, v_4055E, v_40560, v_40562, v_40564, v_40566, v_40568, v_4056A, v_4056C, v_4056E;
-extern uint16 v_40570, v_40572, v_40574, v_40578, v_4057C, v_4058C, v_4058E;
+extern uint16 v_40570, v_40572, v_4058C, v_4058E;
+extern uint16 diagcps_saved_lam_diff; /* 430069: 0x40574 */
 extern uint16 diagcps_saved_lam_limit; /* 430069: 0x40576 */
+extern uint16 diagcps_saved_sum; /* 430069: 0x40578 */
 extern uint16 diagcps_saved_sum_limit; /* 430069: 0x4057A */
+extern uint16 diagcps_saved_maf; /* 430069: 0x4057C */
 extern uint16 diagcps_saved_maf_limit; /* 430069: 0x4057E */
 extern uint16 v_40590;
 extern uint16 v_40592;
@@ -1552,7 +1556,7 @@ extern uint8 ecfpwm_igk_off; /* 430069: 0x40121 */
 extern uint8 v_40123;
 extern uint8 sum_t_cp_2; /* 430069: 0x4012A */
 extern uint8 fac_ramp_cp; /* 430069: 0x4012B */
-extern uint8 v_4012C;
+extern uint8 sum_ld; /* 430069: 0x4012C */
 extern uint8 v_4012D;
 extern uint8 state_t_sdl_cp; /* 430069: 0x40136 */
 extern uint8 v_40130, v_40132, v_40133, v_40134, v_40135;
@@ -1594,7 +1598,7 @@ extern uint8 v_401B9;
 extern uint8 v_401BA;
 extern uint8 v_401BE;
 extern uint8 fac_iga_tra; /* 430069: 0x401BF */
-extern uint8 v_401C0;
+extern uint8 iga_mv_both_banks; /* 430069: 0x401C0 */
 extern uint8 fac_tia_tco; /* 430069: 0x401C2 */
 extern uint8 igab_adc;    /* 430069: 0x401C3 */
 extern uint8 v_401C4;

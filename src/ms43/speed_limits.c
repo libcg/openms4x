@@ -869,7 +869,7 @@ void vlim_gear_ratio_calc(void) /* 430069: 0x58BE2 */
         }
         v_406B8 = add_u16_sat(v_406B8, (uint16)c_vs_max_add << 4);
     }
-    if (!b_FD1A_3) {
+    if (!aj_gear_hold) {
 #if SW_GEN >= 430055
         if (!cfg_trans_smg)
             gear_aj = gear;

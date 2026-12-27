@@ -872,7 +872,7 @@ void iga_puc_limit(void) /* 430069: 0x2D63C; name inferred */
                 tab_axis_x_u8_idx(ldp_n_32__deacc_n, n_32);
                 b_FD2E_13 = nzb(tab_curve_u8_idx(id_deacc_n__n));
                 tab_axis_x_u16(ldpm_n_10, n_engine);
-                iga_max_puc_target = v_401C0 + (tab_curve_u8(ip_iga_max_puc__n) - OFS8_ZERO);
+                iga_max_puc_target = iga_mv_both_banks + (tab_curve_u8(ip_iga_max_puc__n) - OFS8_ZERO);
                 NEG0_SHL8(iga_max_puc_target);
                 if (flag_ac_clutch_on)
                     iga_lgrd_max_puc = tab_curve_u8(ip_iga_lgrd_max_puc_accin__n) << 8;
@@ -958,9 +958,9 @@ void iga_puc_deacc(void) /* 430069: 0x2D7BA; name inferred */
         iga_ramp_decay_tmr = c_t_iga_lgrd_puc_msr;
     if (b_FD2C_1 && !b_FD2E_13) {
         tab_axis_x_u16(ldpm_n_10, n_engine);
-        iga_ramp_filt = v_401C0 + (tab_curve_u8(ip_iga_min_puc__n) - OFS8_ZERO);
+        iga_ramp_filt = iga_mv_both_banks + (tab_curve_u8(ip_iga_min_puc__n) - OFS8_ZERO);
     } else
-        iga_ramp_filt = v_401C0;
+        iga_ramp_filt = iga_mv_both_banks;
     NEG0_SHL8(iga_ramp_filt);
     b_FD30_6 = 1;
 }
@@ -1452,7 +1452,7 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
         iga_dif_2 = sub_u8_sat(iga_optm_tco_2, v_40021);
     else
         iga_dif_2 = sub_u8_sat(iga_optm_tco_2, iga_mv_2);
-    v_401C0 = ((uint16)iga_mv_1 + iga_mv_2) >> 1;
+    iga_mv_both_banks = ((uint16)iga_mv_1 + iga_mv_2) >> 1;
 #if SW_GEN >= 430055
     if (flt_crank_sensor) {
         v = iga_dif_1 + ((uint16)tab_dcurve_b_u8((uint16)c_6CAFC, n_32) - 0x80);

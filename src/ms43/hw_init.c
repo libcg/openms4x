@@ -630,7 +630,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     aj_pedal_window_timer = 0;
     aj_trig = 0;
     iga_ramp_lim_active = 0;
-    b_FD1A_3 = 0;
+    aj_gear_hold = 0;
     lv_aj_act = 0;
     iga_aj_cor = 0;
     aj_pedal_window_active = 0;
@@ -676,7 +676,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     cps_flags = 0;
     i_FD92 = 0;
     lam_mv_dif_cp = OFS16_ZERO;
-    v_4012C = 0;
+    sum_ld = 0;
     v_4012D = 0;
     fac_ramp_cp = 0x10;
     b_FD24_13 = 0;
