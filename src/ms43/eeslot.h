@@ -1,4 +1,4 @@
-/* EEPROM slots of the small checksummed records built in the scratch buffer i_F9C0 (crc16_far = checksum of the
+/* EEPROM slots of the small checksummed records built in the scratch buffer ee_record_scratch (crc16_far = checksum of the
    payload, ee_write_block(slot, record length, 1) = queue the EEPROM write).  The slot layout differs between the
    programs, so every slot is defined per version in ver/<SW_VERSION>/layout.h.  Each slot is named after the variable its record holds. */
 #ifndef EESLOT_H
@@ -7,10 +7,10 @@
 /* records read back with EE_LOAD (ee_records.c); slots that are the same in both programs are plain literals */
 #define EE_REC_C6FFB2   0x0032                 /* ee_load_rec_c6ffb2: 8 bytes compared with c_6FFB2; a mismatch sets b_FD46_5 */
 #define EE_REC_XE2DC    0x0026                 /* ee_load_rec_xe2dc: x_E2DC, x_E2E0, x_E2E4 */
-#define EE_REC_V40172   0x003C                 /* ee_load_rec_v40172: v_40172..v_40175 */
-#define EE_REC_V404C1   0x03EA                 /* ee_load_rec_v404c1: v_404C1 (430069 only) */
+#define EE_REC_V40172   0x003C                 /* ee_load_ds2_command_triplet: ds2_saved_cmd..v_40175 */
+#define EE_REC_V404C1   0x03EA                 /* ee_load_rec_v404c1: tam_latched_ee (430069 only) */
 
-#define EE_REC_V40824   0                      /* ee_store_rec0_v40824 / ee_load_rec0_v40824: eng_run_time_ee (checked by ee_u16_seq_check) */
+#define EE_REC_V40824   0                      /* ee_store_engine_run_time / ee_load_engine_run_time: eng_run_time_ee (checked by ee_u16_seq_check) */
 #define EE_REC_V401DF   6                      /* ee_store_rec_v401df / tipr_syn_ee_check: tipr_syn_ee_code (checked by fuel_u8_seq_check) */
 #define EE_REC_V401E8   0x0018                 /* immo_ee_write_a / immo_ee_read: v_401E8 and scratch_u32 */
 #define EE_REC_V401E8_2 10                     /* immo_ee_write_a / immo_ee_read: second copy of EE_REC_V401E8 */
@@ -20,20 +20,20 @@
 #define EE_FLAG_OFF     0x5555                 /* ee_store_tps_ad_bol: tps_ad_bol_req clear (~EE_FLAG_ON) */
 #define EE_NO_VALUE     0xFFFF                 /* a record word still all ones: never written, the loader falls back to its default */
 
-/* EE_LOAD(slot, len, ck): read a len-byte record into i_F9C0 (ee_read_block) and accept it when its last word p[ck]
+/* EE_LOAD(slot, len, ck): read a len-byte record into ee_record_scratch (ee_read_block) and accept it when its last word p[ck]
    equals the checksum crc16_far of the len - 2 payload bytes.  EE_STORE(slot, len, ck): put the checksum in p[ck]
    and queue the write (ee_write_block).  ck is passed separately because c166cc does not fold a constant expression
-   inside an index.  Both expect uint16 *p = i_F9C0 in the caller. */
+   inside an index.  Both expect uint16 *p = ee_record_scratch in the caller. */
 #define EE_LOAD(slot, len, ck) \
-    (ee_read_block(slot, len, 1) == 1 && p[ck] == crc16_far((const far_uint8 *)i_F9C0, (len) - 2))
+    (ee_read_block(slot, len, 1) == 1 && p[ck] == crc16_far((const far_uint8 *)ee_record_scratch, (len) - 2))
 #define EE_STORE(slot, len, ck) \
-    p[ck] = crc16_far((const far_uint8 *)i_F9C0, (len) - 2); \
+    p[ck] = crc16_far((const far_uint8 *)ee_record_scratch, (len) - 2); \
     ee_write_block(slot, len, 1)
 /* the same for records read through a struct pointer r whose last word is r->chk */
 #define EE_LOAD_CHK(slot, len, r) \
-    (ee_read_block(slot, len, 1) == 1 && (r)->chk == crc16_far((const far_uint8 *)i_F9C0, (len) - 2))
+    (ee_read_block(slot, len, 1) == 1 && (r)->chk == crc16_far((const far_uint8 *)ee_record_scratch, (len) - 2))
 #define EE_STORE_CHK(slot, len, r) \
-    (r)->chk = crc16_far((const far_uint8 *)i_F9C0, (len) - 2); \
+    (r)->chk = crc16_far((const far_uint8 *)ee_record_scratch, (len) - 2); \
     ee_write_block(slot, len, 1)
 
 /* EE_REC_V40D60 (14 bytes): written by ee_store_dly_ad, read back by ee_load_dly_ad */

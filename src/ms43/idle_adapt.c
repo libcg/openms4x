@@ -23,36 +23,36 @@ void isa_ad_update(void) /* 430069: 0x31A38; name inferred */
 {
     if (b_FD38_0) {
 #if SW_GEN >= 430055
-        v_4088E = lerp_s16(v_4088E, v_40888, (uint16)c_isapwm_crlc_is << 8);
+        isapwm_mmv_is = lerp_s16(isapwm_mmv_is, isapwm_is, (uint16)c_isapwm_crlc_is << 8);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
-        v_4088E = lerp_u16(v_4088E + OFS16_ZERO, v_40888 + OFS16_ZERO, (uint16)c_isapwm_crlc_is << 8) + OFS16_ZERO;
+        isapwm_mmv_is = lerp_u16(isapwm_mmv_is + OFS16_ZERO, isapwm_is + OFS16_ZERO, (uint16)c_isapwm_crlc_is << 8) + OFS16_ZERO;
 #endif
-        if (abs_s16_to_u16(sub_s16_sat(v_40888, v_4088E)) < c_isapwm_dyw_is)
-            b_FD36_3 = 1;
+        if (abs_s16_to_u16(sub_s16_sat(isapwm_is, isapwm_mmv_is)) < c_isapwm_dyw_is)
+            lv_isapwm_dyw = 1;
         else
-            b_FD36_3 = 0;
+            lv_isapwm_dyw = 0;
         if (abs_s16_to_u16(idle_rpm_err) < c_n_ad_dyw_is)
-            b_FD36_2 = 1;
+            lv_n_dyw = 1;
         else
-            b_FD36_2 = 0;
-        if (b_FD36_3 && b_FD36_2) {
+            lv_n_dyw = 0;
+        if (lv_isapwm_dyw && lv_n_dyw) {
             v_40854--;
             if (v_40854 == 0) {
-                v_40886 = v_4088E;
+                isapwm_ad_is = isapwm_mmv_is;
                 v_40854 = c_dyw_cycnr_is;
             }
         } else
             v_40854 = c_dyw_cycnr_is;
     }
-    if (b_FD36_0 && v_41008 < c_thr_is) {
+    if (lv_cycnr_is && pvs_cor_rpl < c_thr_is) {
         if (!((flag_at_in_gear && !b_FD9C_9 && !flag_ac_delay_armed && !b_FD9C_11) ||
               (flag_ac_delay_armed && !b_FD9C_11 && !flag_at_in_gear && !b_FD9C_9))) {
             if (!flag_ac_delay_armed && b_FD9C_11)
-                v_40894 = isa_tco_cor(v_40894, c_isapwm_accin_min_ad_is, c_isapwm_accin_max_ad_is, c_tco_accin_ad_min_is);
+                isapwm_accin_ad_mmv_is = isa_tco_cor(isapwm_accin_ad_mmv_is, c_isapwm_accin_min_ad_is, c_isapwm_accin_max_ad_is, c_tco_accin_ad_min_is);
             else if ((flag_ac_delay_armed && !b_FD9C_11 && flag_at_in_gear && b_FD9C_9) ||
                      (!flag_at_in_gear && b_FD9C_9 && !flag_ac_delay_armed && !b_FD9C_11))
-                v_4088C = isa_tco_cor(v_4088C, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
+                isapwm_dri_ad_mmv_is = isa_tco_cor(isapwm_dri_ad_mmv_is, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
         } else
-            v_40882 = isa_tco_cor(v_40882, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
+            isapwm_ad_mmv_is = isa_tco_cor(isapwm_ad_mmv_is, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
     }
 }

@@ -68,7 +68,7 @@ void fmon_report_tstinit(struct fmon *o, const struct t22 *t, uint8 c, uint8 d) 
                 o->env3 = *t->p16;
                 i_FDA0 = fmon_fault_type | (t->b1 & FDEF_OBD);
                 o->flags = (uint8)i_FDA0;
-                o->b9 = v_u8_40824;
+                o->b9 = trt_lo_u8;
                 o->b8 = v_40825;
             }
             n += c;
@@ -143,7 +143,7 @@ void fmon_report_notype(struct fmon *o, const struct t22 *t, uint8 c, uint8 d) /
                 o->env3 = *t->p16;
                 i_FDA0 = fmon_fault_type | (t->b1 & FDEF_OBD);
                 o->flags = (uint8)i_FDA0;
-                o->b9 = v_u8_40824;
+                o->b9 = trt_lo_u8;
                 o->b8 = v_40825;
             }
             n += c;

@@ -1,5 +1,5 @@
 /* immobilizer_ee.c - EWS immobilizer: code exchange, stored-code check and EEPROM copy (continued).
-   Its own translation unit because it declares i_F9C0 with a different type than immobilizer.c; the compiler binds one declaration
+   Its own translation unit because it declares ee_record_scratch with a different type than immobilizer.c; the compiler binds one declaration
    per file and the other form gives different code (docs/compiler-rules.md, "Translation-unit boundaries"). */
 #include "ms43.h"
 #include "globals.h"
@@ -29,7 +29,7 @@ void immo_ee_write_a(void) /* 430069: 0x2F628; name inferred */
         immo_ee_read();
         scratch_u32 = immo_isn_inv;
     }
-    p = i_F9C0;
+    p = ee_record_scratch;
     *(uint32 *)p = scratch_u32;
     BYTE(scratch_u32, 2) = ~BYTE(scratch_u32, 2);
     BYTE(scratch_u32, 1) = ~BYTE(scratch_u32, 1);
@@ -65,7 +65,7 @@ uint8 immo_ee_write_b(uint8 a) /* 430069: 0x2F77E; name inferred */
             immo_ee_read();
             scratch_u32 = immo_isn_inv;
         }
-        p = i_F9C0;
+        p = ee_record_scratch;
         *(uint32 *)p = scratch_u32;
         BYTE(scratch_u32, 2) = ~BYTE(scratch_u32, 2);
         BYTE(scratch_u32, 1) = ~BYTE(scratch_u32, 1);

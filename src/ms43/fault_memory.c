@@ -24,7 +24,7 @@ struct dtc_def {
 
 /* 40C1A */
 /* clear one fault in both fault-word arrays */
-#define CLR_BOTH(n) { FLT_CLR(v_410E0, n); FLT_CLR(v_410F6, n); }
+#define CLR_BOTH(n) { FLT_CLR(fault_bits_1, n); FLT_CLR(v_410F6, n); }
 
 struct t22f { uint8 pad[18]; void (*fn)(void); };
 
@@ -110,80 +110,80 @@ void fmem_v40588_buf_clear(void) /* 430069: 0x1535A */
 void fmem_bank_b_state_clear(void) /* 430069: 0x1E27E */
 {
     x_E1BE = 0;
-    BANK_B(0).m_40D21 = 0;
-    BANK_B(0).m_40D25 = 0;
-    BANK_B(0).m_40D26 = 0;
-    BANK_B(0).m_40C94 = 0;
-    BANK_B(0).m_40C96 = 0;
-    BANK_B(0).m_40C98 = 0;
-    BANK_B(0).m_40C9E = 0;
-    BANK_B(0).m_40CA0 = 0;
-    BANK_B(0).m_40D84 = 0;
-    BANK_B(0).m_40D86 = 0;
-    BANK_B(0).m_40D88 = 0;
-    BANK_B(0).m_40D8A = 0;
-    v_40D92 = 0;
-    v_40D94 = 0;
-    BANK_B(0).m_40DA2 = 0;
-    BANK_B(0).m_40DA4 = 0;
-    BANK_B(0).m_40D9E = 0;
-    BANK_B(0).m_40DA0 = 0;
-    BANK_B(0).m_40CB0 = 0;
-    v_40D60 = 0;
-    BANK_B(0).m_40D56 = 0;
-    BANK_B(0).m_40D58 = 0;
-    BANK_B(0).m_40D5C = 0;
-    BANK_B(0).m_40D5E = 0;
-    BANK_B(0).m_40D6C = 0;
-    BANK_B(0).m_40D6E = 0;
-    BANK_B(0).m_40D64 = 0;
-    BANK_B(0).m_40D5A = 0;
-    BANK_B(0).m_40D66 = 0;
-    BANK_B(0).m_40D8C = 0;
-    BANK_B(0).m_40D8E = 0;
-    BANK_B(0).m_40D96 = 0;
-    BANK_B(0).m_40D98 = 0;
-    BANK_B(0).m_40D9A = 0;
-    BANK_B(0).m_40D9C = 0;
-    BANK_B(1).m_40D21 = 0;
-    BANK_B(1).m_40D25 = 0;
-    BANK_B(1).m_40D26 = 0;
-    BANK_B(1).m_40C94 = 0;
-    BANK_B(1).m_40C96 = 0;
-    BANK_B(1).m_40C98 = 0;
-    BANK_B(1).m_40C9E = 0;
-    BANK_B(1).m_40CA0 = 0;
-    BANK_B(1).m_40D84 = 0;
-    BANK_B(1).m_40D86 = 0;
-    BANK_B(1).m_40D88 = 0;
-    BANK_B(1).m_40D8A = 0;
-    v_40F00 = 0;
-    v_40F02 = 0;
-    BANK_B(1).m_40DA2 = 0;
-    BANK_B(1).m_40DA4 = 0;
-    BANK_B(1).m_40D9E = 0;
-    BANK_B(1).m_40DA0 = 0;
-    BANK_B(1).m_40CB0 = 0;
-    v_40ECE = 0;
-    BANK_B(1).m_40D56 = 0;
-    BANK_B(1).m_40D58 = 0;
-    BANK_B(1).m_40D5C = 0;
-    BANK_B(1).m_40D5E = 0;
-    BANK_B(1).m_40D6C = 0;
-    BANK_B(1).m_40D6E = 0;
-    BANK_B(1).m_40D64 = 0;
-    BANK_B(1).m_40D5A = 0;
-    BANK_B(1).m_40D66 = 0;
-    BANK_B(1).m_40D8C = 0;
-    BANK_B(1).m_40D8E = 0;
-    BANK_B(1).m_40D96 = 0;
-    BANK_B(1).m_40D98 = 0;
-    BANK_B(1).m_40D9A = 0;
-    BANK_B(1).m_40D9C = 0;
-    i_FDA6 = v_4011E;
+    BANK_B(0).vls_diag_state = 0;
+    BANK_B(0).cat_diag_err = 0;
+    BANK_B(0).cycnr_cat_diag = 0;
+    BANK_B(0).cat_diag_sf = 0;
+    BANK_B(0).t_vls_cycnr_afr = 0;
+    BANK_B(0).t_vls_cycnr_afl = 0;
+    BANK_B(0).t_vls_cyc_afr = 0;
+    BANK_B(0).t_vls_cyc_afl = 0;
+    BANK_B(0).t_vls_cyc_afl_sum = 0;
+    BANK_B(0).t_vls_cyc_afr_sum = 0;
+    BANK_B(0).t_vls_cyc_afl_max_sum = 0;
+    BANK_B(0).t_vls_cyc_afr_max_sum = 0;
+    vls_cycnr_afr_ratio_mv_1 = 0;
+    vls_cycnr_afl_ratio_mv_1 = 0;
+    BANK_B(0).vls_max_cycnr_afl = 0;
+    BANK_B(0).vls_max_cycnr_afr = 0;
+    BANK_B(0).sum_cycnr_afr = 0;
+    BANK_B(0).sum_cycnr_afl = 0;
+    BANK_B(0).pvs_grd_sum = 0;
+    cat_diag_1 = 0;
+    BANK_B(0).o2_cat_dif_sum = 0;
+    BANK_B(0).o2_cat_sum = 0;
+    BANK_B(0).sum_cat_diag = 0;
+    BANK_B(0).sum_cyc = 0;
+    BANK_B(0).o2_cat_mv = 0;
+    BANK_B(0).o2_cat_mv_old = 0;
+    BANK_B(0).o2_cat_quo = 0;
+    BANK_B(0).o2_cat_quo_sum = 0;
+    BANK_B(0).maf_int_cat = 0;
+    BANK_B(0).vls_cyc_afr_ratio_mv = 0;
+    BANK_B(0).vls_cyc_afl_ratio_mv = 0;
+    BANK_B(0).vls_cycnr_afr_ratio = 0;
+    BANK_B(0).vls_cycnr_afl_ratio = 0;
+    BANK_B(0).vls_cycnr_afr_ratio_sum = 0;
+    BANK_B(0).vls_cycnr_afl_ratio_sum = 0;
+    BANK_B(1).vls_diag_state = 0;
+    BANK_B(1).cat_diag_err = 0;
+    BANK_B(1).cycnr_cat_diag = 0;
+    BANK_B(1).cat_diag_sf = 0;
+    BANK_B(1).t_vls_cycnr_afr = 0;
+    BANK_B(1).t_vls_cycnr_afl = 0;
+    BANK_B(1).t_vls_cyc_afr = 0;
+    BANK_B(1).t_vls_cyc_afl = 0;
+    BANK_B(1).t_vls_cyc_afl_sum = 0;
+    BANK_B(1).t_vls_cyc_afr_sum = 0;
+    BANK_B(1).t_vls_cyc_afl_max_sum = 0;
+    BANK_B(1).t_vls_cyc_afr_max_sum = 0;
+    vls_cycnr_afr_ratio_mv_2 = 0;
+    vls_cycnr_afl_ratio_mv_2 = 0;
+    BANK_B(1).vls_max_cycnr_afl = 0;
+    BANK_B(1).vls_max_cycnr_afr = 0;
+    BANK_B(1).sum_cycnr_afr = 0;
+    BANK_B(1).sum_cycnr_afl = 0;
+    BANK_B(1).pvs_grd_sum = 0;
+    cat_diag_2 = 0;
+    BANK_B(1).o2_cat_dif_sum = 0;
+    BANK_B(1).o2_cat_sum = 0;
+    BANK_B(1).sum_cat_diag = 0;
+    BANK_B(1).sum_cyc = 0;
+    BANK_B(1).o2_cat_mv = 0;
+    BANK_B(1).o2_cat_mv_old = 0;
+    BANK_B(1).o2_cat_quo = 0;
+    BANK_B(1).o2_cat_quo_sum = 0;
+    BANK_B(1).maf_int_cat = 0;
+    BANK_B(1).vls_cyc_afr_ratio_mv = 0;
+    BANK_B(1).vls_cyc_afl_ratio_mv = 0;
+    BANK_B(1).vls_cycnr_afr_ratio = 0;
+    BANK_B(1).vls_cycnr_afl_ratio = 0;
+    BANK_B(1).vls_cycnr_afr_ratio_sum = 0;
+    BANK_B(1).vls_cycnr_afl_ratio_sum = 0;
+    i_FDA6 = state_ldc_lam;
     b_FDA6_0 = 0;
     b_FDA6_1 = 0;
-    v_4011E = (uint8)i_FDA6;
+    state_ldc_lam = (uint8)i_FDA6;
 }
 
 void fmon_reset_all(void) /* 430069: 0x1FE9A; name inferred */
@@ -194,15 +194,15 @@ void fmon_reset_all(void) /* 430069: 0x1FE9A; name inferred */
     b_FD18_6 = 0;
     v_4015F = 0;
     v_40160 = 0;
-    v_40161 = U8_MAX;
+    t_bts_plaus = U8_MAX;
     b_FD26_8 = 0;
     if (b_FDBA_0) {
-        x_E084 = 0;
-        v_408C0 = 0;
+        tqi_ctl_dif = 0;
+        tqi_ctl_dif_mmv = 0;
         b_FD34_11 = 0;
     }
     b_FDAC_10 = 0;
-    thr_fd14_flags_init();
+    tps_diag_flags_init();
     tps_dif_diag_reset();
     fmem_active_cnt = 0;
     fmem_stored_cnt = 0;
@@ -227,18 +227,18 @@ void fmon_reset_all(void) /* 430069: 0x1FE9A; name inferred */
     dtc_clear_all();
     x_E1E0 = 0;
     x_E1E2 = 0;
-    x_E202 = 0;
-    x_E204 = 0;
-    x_E206 = 0;
-    x_E208 = 0;
-    x_E20A = 0;
-    x_E20C = 0;
-    x_E20E = 0;
-    x_E210 = 0;
-    x_E212 = 0;
-    x_E214 = 0;
-    x_E216 = 0;
-    x_E218 = 0;
+    id_mis_1 = 0;
+    id_mis_5 = 0;
+    id_mis_3 = 0;
+    id_mis_6 = 0;
+    id_mis_2 = 0;
+    id_mis_4 = 0;
+    mis_sum_carb_1 = 0;
+    mis_sum_carb_5 = 0;
+    mis_sum_carb_3 = 0;
+    mis_sum_carb_6 = 0;
+    mis_sum_carb_2 = 0;
+    mis_sum_carb_4 = 0;
     func_mon_run();
     ds2_reply_ack();
 }
@@ -264,7 +264,7 @@ void fmon_report_ee(uint16 m) /* 430069: 0x2B584; name inferred */
             fmem_stored_cnt++;
             v_41552.env0 = *c_6D6EA.p10;
             v_41552.env1 = *c_6D6EA.p12;
-            v_41552.b9 = v_u8_40824;
+            v_41552.b9 = trt_lo_u8;
             v_41552.b8 = v_40825;
             i_u16_FDA0 = (c_6D6EA.b1 & FDEF_OBD) | 0x28;
         }
@@ -285,16 +285,16 @@ void fmon_report_ee(uint16 m) /* 430069: 0x2B584; name inferred */
 /* Clear bank-B diagnostic status bits and counters on both banks. */
 void fmem_bank_b_flags_clear(void) /* 430069: 0x3C490 */
 {
-    BANK_B(0).m_40D4C &= 0x5F;
-    BANK_B(0).m_40D52 = 0;
-    BANK_B(0).m_40D51 = 0;
-    BANK_B(0).m_40D4D = 0;
-    BANK_B(0).m_40D54 = 0;
-    BANK_B(1).m_40D4C &= 0x5F;
-    BANK_B(1).m_40D52 = 0;
-    BANK_B(1).m_40D51 = 0;
-    BANK_B(1).m_40D4D = 0;
-    BANK_B(1).m_40D54 = 0;
+    BANK_B(0).state_down_diag &= 0x5F;
+    BANK_B(0).vls_cat_cycnr_av = 0;
+    BANK_B(0).vls_cat_cycnr = 0;
+    BANK_B(0).ctr_vls_cat_diag = 0;
+    BANK_B(0).vls_cat_cycnr_quo_sum = 0;
+    BANK_B(1).state_down_diag &= 0x5F;
+    BANK_B(1).vls_cat_cycnr_av = 0;
+    BANK_B(1).vls_cat_cycnr = 0;
+    BANK_B(1).ctr_vls_cat_diag = 0;
+    BANK_B(1).vls_cat_cycnr_quo_sum = 0;
     v_40FEE = 0xFFFF;
 }
 
@@ -302,7 +302,7 @@ void fmem_bank_b_flags_clear(void) /* 430069: 0x3C490 */
 void fmem_bank_b_flags_reload(void) /* 430069: 0x3C4C2 */
 {
     fmem_bank_b_flags_clear();
-    BANK_B(0).m_40D4C &= 0xE7;
+    BANK_B(0).state_down_diag &= 0xE7;
     flagrec_load(FMON_REC(FLT_029));
     flt_o2_dn_bank1 = fmon_fault_active;
     flagrec_load(FMON_REC(FLT_129));
@@ -311,7 +311,7 @@ void fmem_bank_b_flags_reload(void) /* 430069: 0x3C4C2 */
     b_FDC0_15 = fmon_fault_active;
     flagrec_load(FMON_REC(FLT_131));
     b_FDC2_3 = fmon_fault_active;
-    BANK_B(1).m_40D4C &= 0xE7;
+    BANK_B(1).state_down_diag &= 0xE7;
     flagrec_load(FMON_REC(FLT_039));
     flt_o2_dn_bank2 = fmon_fault_active;
     flagrec_load(FMON_REC(FLT_130));
@@ -328,14 +328,14 @@ void fmem_ee_restore(void) /* 430069: 0x400D0 */
 {
     auto uint8 *dst;
     auto uint8 *src;
-    register uint16 *p = i_F9C0;
+    register uint16 *p = ee_record_scratch;
     register uint16 i;
     register uint8 k;
     register uint8 j;
 
-    if (!ee_load_inhibit && ee_read_block(FMEM_EE_ADDR, FMEM_LEN, 1) == 1 && p[FMEM_CHK_W] == crc16_far((const far_uint8 *)i_F9C0, FMEM_CHK)) {
+    if (!ee_load_inhibit && ee_read_block(FMEM_EE_ADDR, FMEM_LEN, 1) == 1 && p[FMEM_CHK_W] == crc16_far((const far_uint8 *)ee_record_scratch, FMEM_CHK)) {
         for (i = 0; i < FAULT_WORDS; i++)
-            v_4110C[i] = p[i];
+            fault_bits_2[i] = p[i];
         v_411C4 = p[FAULT_WORDS];
         for (i = 0; i < fmem_active_cnt; i++) {
             k = fmem_env_slot_find(fmem_active_ids[i]);
@@ -392,9 +392,9 @@ void fmem_ee_save(void) /* 430069: 0x40412; name inferred */
     register uint8 k;
     register uint8 i;
 
-    p = i_F9C0;
+    p = ee_record_scratch;
     for (i = 0; i < FAULT_WORDS; i++)
-        p[i] = v_4110C[i];
+        p[i] = fault_bits_2[i];
     p[FAULT_WORDS] = v_411C4;
     for (i = 0; i < v_401BE; i++) {
         k = fmem_env_slot_find(fmem_active_ids[i]);
@@ -449,18 +449,18 @@ void fmem_ee_save(void) /* 430069: 0x40412; name inferred */
         ((uint8 *)p + FMEM_4019A)[i] = v_4019A[i];
     ((uint8 *)p)[FMEM_40419] = v_40419;
     ((uint8 *)p)[FMEM_PAD] = 0;
-    p[FMEM_CHK_W] = crc16_far((const far_uint8 *)i_F9C0, FMEM_CHK);
+    p[FMEM_CHK_W] = crc16_far((const far_uint8 *)ee_record_scratch, FMEM_CHK);
     ee_write_block(FMEM_EE_ADDR, FMEM_LEN, 1);
 }
 
-/* Initialize active fault readiness masks v_410E0 and v_410F6. */
+/* Initialize active fault readiness masks fault_bits_1 and v_410F6. */
 void fmem_readiness_masks_init(void) /* 430069: 0x40C1A */
 {
     uint8 i;
     if (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) {
         for (i = 0; i < FAULT_RECORDS; i++) {
             if (c_6D080[i].flags & FAULT_REC_ACTIVE) {
-                FLT_SETI(v_410E0, i);
+                FLT_SETI(fault_bits_1, i);
                 FLT_SETI(v_410F6, i);
             }
         }
@@ -491,28 +491,28 @@ void fmem_clear(void) /* 430069: 0x40DAC; name inferred */
     if (cfg_cat_1bank_2o2 || cfg_cat_2bank_4o2) {
         for (i = 0; i < FAULT_RECORDS; i++) {
             if (c_6D080[i].flags & FAULT_REC_ACTIVE)
-                FLT_SETI(v_4110C, i);
+                FLT_SETI(fault_bits_2, i);
         }
         if (cfg_sa_diag_dis)
-            FLT_CLR_094_096(v_4110C);
+            FLT_CLR_094_096(fault_bits_2);
         else {
-            FLT_CLR_138_143(v_4110C);
+            FLT_CLR_138_143(fault_bits_2);
             if (!sa_diag_ee_ready && !b_FD1C_8)
-                FLT_CLR_094_096(v_4110C);
+                FLT_CLR_094_096(fault_bits_2);
             else if (c_conf_sav_diag == 0)
-                FLT_CLR(v_4110C, FLT_096);
+                FLT_CLR(fault_bits_2, FLT_096);
         }
         if (c_conf_dmtl == 0) {
-            FLT_CLR(v_4110C, FLT_155);
+            FLT_CLR(fault_bits_2, FLT_155);
 #if SW_GEN >= 430066
-            FLT_CLR(v_4110C, FLT_161);
-            FLT_CLR(v_4110C, FLT_125);
+            FLT_CLR(fault_bits_2, FLT_161);
+            FLT_CLR(fault_bits_2, FLT_125);
 #endif
         }
         if (cfg_cat_1bank_2o2) {
-            FLT_CLR(v_4110C, FLT_095);
-            FLT_CLR3(v_4110C, FLT_038, FLT_040, FLT_041);
-            FLT_CLR2(v_4110C, FLT_023, FLT_027);
+            FLT_CLR(fault_bits_2, FLT_095);
+            FLT_CLR3(fault_bits_2, FLT_038, FLT_040, FLT_041);
+            FLT_CLR2(fault_bits_2, FLT_023, FLT_027);
         }
         v_40419 = 0;
     }
@@ -617,25 +617,25 @@ void fmon_capture_env(uint8 n) /* 430069: 0x41010; name inferred */
 #if SW_GEN < 430066   /* 430037 loads the axis first */
         tab_axis_x_u16(ldp_v_tco__tco, v_tco);
 #endif
-        v_4102E = ti_lam_1;
-        v_41030 = ti_lam_2;
-        v_41032 = BANK_B(0).m_40C76;
-        v_41034 = BANK_B(1).m_40C76;
-        v_41036 = BANK_B(0).m_40C6E;
-        v_41038 = BANK_B(1).m_40C6E;
-        v_4103A = ti_ad_fac_1;
-        v_4103C = ti_ad_fac_2;
-        v_4103E = BANK_B(0).m_40C70;
-        v_41040 = BANK_B(1).m_40C70;
-        v_41042 = n_engine;
+        fmem_snapshot_lam_1 = lam_1;
+        fmem_snapshot_lam_2 = lam_2;
+        fmem_snapshot_lam_i_b1 = BANK_B(0).lam_i;
+        fmem_snapshot_lam_i_b2 = BANK_B(1).lam_i;
+        fmem_snapshot_lam_state_1_b1 = BANK_B(0).lam_state_1;
+        fmem_snapshot_lam_state_1_b2 = BANK_B(1).lam_state_1;
+        fmem_snapshot_ti_ad_fac_1 = ti_ad_fac_1;
+        fmem_snapshot_ti_ad_fac_2 = ti_ad_fac_2;
+        fmem_snapshot_lam_state_2_b1 = BANK_B(0).lam_state_2;
+        fmem_snapshot_lam_state_2_b2 = BANK_B(1).lam_state_2;
+        fmem_snapshot_n_engine = n_engine;
 #if SW_GEN >= 430066   /* fields for replies 0x0E..0x12: 430069 only */
-        v_41044 = maf_flow;
-        v_41046 = tps_ch1_adc;
-        v_41048 = iga_cyl_1;
-        v_41049 = (uint8)sa_pump_relay_cmd;
+        fmem_snapshot_maf_flow = maf_flow;
+        fmem_snapshot_tps_ch1_adc = tps_ch1_adc;
+        fmem_snapshot_iga_cyl_1 = iga_cyl_1;
+        fmem_snapshot_sa_pump_relay_cmd = (uint8)sa_pump_relay_cmd;
 #endif
-        v_4104A = FMEM_REPLY4_VALUE;   /* reply 4 value; 430037 keeps the high byte of eng_load */
-        v_4104B = vs;
+        fmem_snapshot_obd_load = FMEM_REPLY4_VALUE;   /* reply 4 value; 430037 keeps the high byte of eng_load */
+        fmem_snapshot_vs = vs;
 #if SW_GEN >= 430066
         tab_axis_x_u16(ldp_v_tco__tco, v_tco);
 #endif
@@ -666,13 +666,18 @@ uint8 fmem_env_slot_find(uint8 n) /* 430069: 0x411CA */
 void fmem_v4041a_clear(void) /* 430069: 0x41E28 */ { v_4041A = 0; v_4041B = 0; }
 
 /* fmem_idle_adapt_diag (037 0x45866): fault FLT_126 plausibility under a long release chain (flag_igk_on, n_425EC(), opst_idle,
- * vs == 0, tco inside the c_tco_ad_min_is..c_tco_ad_max_is window, x_E33B < c_70BCF, cppwm < c_700E0, none of
+ * vs == 0, tco inside the c_tco_ad_min_is..c_tco_ad_max_is window, maf_high_byte < c_maf_max_is_diag, cppwm < c_cppwm_max_is_diag, none of
  * the inhibit bits, vanos_bank_a_state != 3; 430069 also needs v_401B3 == 0, 430037 the bit b37_FD32_6): v_4041B counts the
- * calls, v_4041A those with x_E0E4 outside v_40878 -c_70BE6..+c_70BE5; after c_70C65 calls error type 8 when
- * v_4041A exceeds c_70C66, the report into b_FDC0_14, and both counters restart. */
+ * calls, v_4041A those with n_engine outside n_sp_is -c_n_dif_min_diag..+c_n_dif_max_diag; after c_sum_n_dif_max calls error type 8 when
+ * v_4041A exceeds c_sum_n_dif_max_diag, the report into b_FDC0_14, and both counters restart. */
 extern uint8 x_E33B;
-extern const uint8 c_70BCF, c_70BE5, c_70BE6, c_70C65, c_70C66, c_6DB62[];
-extern const uint16 c_700E0;
+extern const uint8 c_maf_max_is_diag; /* 430069: 0x70BCF */
+extern const uint8 c_n_dif_max_diag; /* 430069: 0x70BE5 */
+extern const uint8 c_n_dif_min_diag; /* 430069: 0x70BE6 */
+extern const uint8 c_sum_n_dif_max; /* 430069: 0x70C65 */
+extern const uint8 c_sum_n_dif_max_diag; /* 430069: 0x70C66 */
+extern const uint8 c_6DB62[];
+extern const uint16 c_cppwm_max_is_diag; /* 430069: 0x700E0 */
 sint16 n_425EC(void);
 extern bit b_FDC0_14;
 #if SW_GEN < 430055
@@ -693,25 +698,25 @@ void fmem_idle_adapt_diag(void) /* 430069: 0x41E32 */
 #elif SW_VARIANT_70
         && b70_FD36_14
 #elif SW_GEN >= 430056
-        && b56_FD34_9
+        && lv_cycnr_is_v56
 #elif SW_GEN >= 430055
         && b55_FD34_5
 #else
         && b37_FD32_6
 #endif
-        && !b_FD9A_3 && vs == 0 && tco > c_tco_ad_min_is && tco < c_tco_ad_max_is && x_E33B < c_70BCF
-        && cppwm < c_700E0 && !flt_tps_plaus && !b_FD26_13 && !flt_vanos_any && !flt_cp_valve_stage && !flt_vs_sensor && !flt_cp_purge_flow
+        && !lv_ast && vs == 0 && tco > c_tco_ad_min_is && tco < c_tco_ad_max_is && maf_high_byte < c_maf_max_is_diag
+        && cppwm < c_cppwm_max_is_diag && !flt_tps_plaus && !lv_dyn_lim_2_act && !flt_vanos_any && !flt_cp_valve_stage && !flt_vs_sensor && !flt_cp_purge_flow
         && vanos_bank_a_state != 3) {
-        if (c_70BE5 + v_40878 < x_E0E4 || v_40878 - c_70BE6 > x_E0E4)
+        if (c_n_dif_max_diag + n_sp_is < n_engine || n_sp_is - c_n_dif_min_diag > n_engine)
             v_4041A++;
         v_4041B++;
-        if (v_4041B > c_70C65) {
-            if (v_4041A > c_70C66)
+        if (v_4041B > c_sum_n_dif_max) {
+            if (v_4041A > c_sum_n_dif_max_diag)
                 fmon_fault_type = 8;
             fmon_report(FMON_REC(FLT_126), c_6DB62);
             b_FDC0_14 = fmon_fault_active;
             if (FMON(FLT_126).st & FMON_ST_TESTED)
-                FLT_CLR(v_410E0, FLT_126);
+                FLT_CLR(fault_bits_1, FLT_126);
             v_4041A = 0;
             v_4041B = 0;
         }
@@ -751,15 +756,15 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
         w = 0xEAAE;
     switch (w) {
     case 0xA5A5:
-        v_4001B = 0x55;
+        state_lrn_amp_pred = 0x55;
         immo_codeword_diag = 0x55;
         break;
     case 0x5A5A:
-        v_4001B = 0xAA;
+        state_lrn_amp_pred = 0xAA;
         immo_codeword_diag = 0xAA;
         break;
     default:
-        v_4001B = 0;
+        state_lrn_amp_pred = 0;
         immo_codeword_diag = 0;
         break;
     }
@@ -771,15 +776,15 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
         w |= fc_03F7F << 8;
         switch (w) {
         case 0xA5A5:
-            v_4001B = 0x55;
+            state_lrn_amp_pred = 0x55;
             immo_codeword_diag = 0x11;
             break;
         case 0x5A5A:
-            v_4001B = 0xAA;
+            state_lrn_amp_pred = 0xAA;
             immo_codeword_diag = 0x11;
             break;
         case 0xEAAE:
-            v_4001B = 0;
+            state_lrn_amp_pred = 0;
             immo_codeword_diag = 0;
             v_4001E = (uint16)(i_FBD2 << 2) >> 2;
             fmon_fault_type = 2;
@@ -787,16 +792,16 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
                 fmon_report(FMON_REC(FLT_134), c_6DC12);
                 b_FDC2_6 = fmon_fault_active;
                 if (FMON(FLT_134).st & FMON_ST_TESTED)
-                    FLT_CLR(v_410E0, FLT_134);
+                    FLT_CLR(fault_bits_1, FLT_134);
             } else
                 fmon_fault_type = 0;
             break;
         case 0xFFFF:
-            v_4001B = 0x55;
+            state_lrn_amp_pred = 0x55;
             immo_codeword_diag = 0x11;
             break;
         default:
-            v_4001B = 0;
+            state_lrn_amp_pred = 0;
             immo_codeword_diag = 0;
             v_4001E = (uint16)(i_FBD2 << 2) >> 2;
             fmon_fault_type = 1;
@@ -804,7 +809,7 @@ void fmem_immo_codeword_diag(void) /* 430069: 0x53F84 */
                 fmon_report(FMON_REC(FLT_134), c_6DC12);
                 b_FDC2_6 = fmon_fault_active;
                 if (FMON(FLT_134).st & FMON_ST_TESTED)
-                    FLT_CLR(v_410E0, FLT_134);
+                    FLT_CLR(fault_bits_1, FLT_134);
             } else
                 fmon_fault_type = 0;
             break;
@@ -869,17 +874,17 @@ void fmem_v40dac_state_clear(void) /* 430069: 0x5AD4E */
     b_FDA8_8 = 0;
 }
 
-extern const uint8 c_70C5C;
+extern const uint8 c_sum_dc_ready; /* 430069: 0x70C5C */
 
-/* fmem_readiness_snapshot_update (037 f37_44C82): snapshot fault-word array v_4110C -> v_41122 once v_40419 >= c_70C5C,
+/* fmem_readiness_snapshot_update (037 f37_44C82): snapshot fault-word array fault_bits_2 -> v_41122 once v_40419 >= c_sum_dc_ready,
    then handle pending diagnostic/readiness requests in can_rx_amt_state (bits 0x20 / 0x40) or reset
    readiness state via n_424EC when b_FDBA_12 (or b_FDBC_1 in 069) is set. */
 void fmem_readiness_snapshot_update(void) /* 430069: 0x4120A */
 {
     uint8 i;
-    if (v_40419 >= c_70C5C) {
+    if (v_40419 >= c_sum_dc_ready) {
         for (i = 0; i < FAULT_WORDS; i++)
-            v_41122[i] = v_4110C[i];
+            v_41122[i] = fault_bits_2[i];
     }
 #if SW_GEN >= 430055
     if (!b_FDBA_12 && !b_FDBC_1) {

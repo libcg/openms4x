@@ -13,21 +13,21 @@ struct camctl_rec {
     uint32 m_40928, m_4092C, m_40930, m_40934, m_40938;
     uint16 m_4093C, m_4093E, m_40940, m_40942, m_40944, m_40946, m_40948, m_4094A, m_4094C, m_4094E;
     uint8 m_40950;
-    sint8 m_40951;
+    sint8 cam_ad;
     union w16b m_40952, m_40954;
-    sint16 m_40956;
+    sint16 vel_drift_ivvthpwm;
     uint16 m_40958;
-    sint16 m_4095A, m_4095C, m_4095E, m_40960, m_40962;
-    uint8 m_40964, m_40965, m_40966, m_40967, m_40968, m_40969, m_4096A, m_4096B, m_4096C, m_4096D, m_4096E,
-        m_4096F, m_40970, m_40971, m_40972, m_40973, m_40974, m_40975;
+    sint16 t_sum_ivvt, t_ctl_ivvt, t_ivvt, ivvt_dly_valve, t_ctl_ivvt_i;
+    uint8 m_40964, m_40965, lv_ivvt_state_act, dly_ivvt, totz_vanos_gem, m_40969, m_4096A, m_4096B, m_4096C, m_4096D, m_4096E,
+        m_4096F, cam_sp, m_40971, cam_av, cam_av_raw, m_40974, m_40975;
     uint8 m_40976[256];
-    uint8 m_40A76, m_40A77, m_40A78, m_40A79, m_40A7A, m_40A7B, m_40A7C, m_40A7D, m_40A7E, m_40A7F, m_40A80,
+    uint8 m_40A76, m_40A77, m_40A78, ivvtpwm, m_40A7A, m_40A7B, m_40A7C, m_40A7D, m_40A7E, t_cam_late_early, t_cam_early_late,
         m_40A81, m_40A82, m_40A83, m_40A84;
     uint8 m_40A85[6];
-    uint8 m_40A8B, m_40A8C, m_40A8D, m_40A8E, m_40A8F;
-    sint8 m_40A90, m_40A91, m_40A92;
-    uint8 m_40A93, m_40A94;
-    sint8 m_40A95;
+    uint8 m_40A8B, m_40A8C, m_40A8D, m_40A8E, t_add_min_adh;
+    sint8 cam_dif_ctl, cam_dif, cam_sp_dif;
+    uint8 cam_sp_add_ch_2_is, m_40A94;
+    sint8 cam_dif_thick;
 };
 struct camctl_cal {
     uint16 m_0, m_2, m_4;
@@ -46,37 +46,102 @@ struct camctl_cal {
 
 /* near calibration tables and fault definitions */
 
-extern const uint8 c_6CA66, c_70E2C, c_70B08, c_70B09, c_70B0B, c_70BB0, c_70BB1, c_70BB2, c_70BB3;
-extern const uint8 c_70A38, c_70A7D, c_70AFF, c_70B00, c_70B03, c_70B04, c_70B05, c_70B07, c_70B0C;
-extern const uint8 c_70B2E, c_70B2F, c_70B37, c_70B53, c_70B6F, c_70B95, c_70BE2, c_70C75, c_70C76, c_70C77, c_70C9A;
-extern const uint8 c_70D55, c_70D87, c_70D8A;
+extern const uint8 c_ivvthpwm_ad_ofs_ex; /* 430069: 0x70E2C */
+extern const uint8 c_cam_ini_ex; /* 430069: 0x70B08 */
+extern const uint8 c_cam_ini_in; /* 430069: 0x70B09 */
+extern const uint8 c_cam_op_in; /* 430069: 0x70B0B */
+extern const uint8 c_ivvtpwm_adc_ex; /* 430069: 0x70BB0 */
+extern const uint8 c_ivvtpwm_adc_in; /* 430069: 0x70BB1 */
+extern const uint8 c_ivvtpwm_rtd_ex; /* 430069: 0x70BB2 */
+extern const uint8 c_ivvtpwm_rtd_in; /* 430069: 0x70BB3 */
+extern const uint8 c_6CA66;
+extern const uint8 c_abc_inc_ad_mec_ref_ivvt; /* 430069: 0x70A38 */
+extern const uint8 c_abc_max_ad_mec_ref_ivvt; /* 430069: 0x70A7D */
+extern const uint8 c_cam_adj_rng_max_ex; /* 430069: 0x70AFF */
+extern const uint8 c_cam_adj_rng_max_in; /* 430069: 0x70B00 */
+extern const uint8 c_cam_grd_ad_max; /* 430069: 0x70B03 */
+extern const uint8 c_cam_grd_max_st; /* 430069: 0x70B04 */
+extern const uint8 c_cam_hys_ad_ivvt; /* 430069: 0x70B05 */
+extern const uint8 c_cam_hys_ref; /* 430069: 0x70B07 */
+extern const uint8 c_cam_sp_dif_max; /* 430069: 0x70B0C */
+extern const uint8 c_crlc_cam_ad_ivvt; /* 430069: 0x70B2E */
+extern const uint8 c_crlc_cam_ad_st_ivvt; /* 430069: 0x70B2F */
+extern const uint8 c_crlc_ref_ivvt; /* 430069: 0x70B37 */
+extern const uint8 c_fac_cam_sp_pl_cat_var; /* 430069: 0x70B53 */
+extern const uint8 c_fac_ivvt_ch_2_red; /* 430069: 0x70B6F */
+extern const uint8 c_hys_ini_ivvt; /* 430069: 0x70B95 */
+extern const uint8 c_n_cam_ad_max; /* 430069: 0x70BE2 */
+extern const uint8 c_t_cam_sp_lgrd; /* 430069: 0x70C75 */
+extern const uint8 c_t_cam_sp_lgrd_cat; /* 430069: 0x70C76 */
+extern const uint8 c_t_cam_sp_lgrd_ch_2; /* 430069: 0x70C77 */
+extern const uint8 c_t_is_ivvt_ch_2_red; /* 430069: 0x70C9A */
+extern const uint8 c_toil_hys_ivvt; /* 430069: 0x70D55 */
+extern const uint8 c_vb_max_ivvt; /* 430069: 0x70D87 */
+extern const uint8 c_vb_min_ivvt; /* 430069: 0x70D8A */
 #if SW_GEN < 430055
-extern const uint8 c_70C47;
+extern const uint8 c_pvs_grd_min_dri_aj; /* 430069: 0x70C47 */
 #endif
-extern const sint8 c_70E24, c_70E25;
-extern const uint16 c_700BC, c_700BE, c_700CE;
+extern const sint8 c_cor_cam_ex_ref; /* 430069: 0x70E24 */
+extern const sint8 c_cor_cam_in_ref; /* 430069: 0x70E25 */
+extern const uint16 c_acr_diag_ivvt_t_ex_hld_pos; /* 430069: 0x700BC */
+extern const uint16 c_acr_diag_ivvt_t_in_hld_pos; /* 430069: 0x700BE */
+extern const uint16 c_cam_sp_in_isapwm_min_lgrd; /* 430069: 0x700CE */
 #if SW_GEN >= 430055
-extern const uint8 c_70D5B, c_70D5C;
+extern const uint8 c_toil_min_ivvt_at; /* 430069: 0x70D5B */
+extern const uint8 c_toil_min_ivvt_mt; /* 430069: 0x70D5C */
 #endif
 
 extern uint8 v_40A8D, v_40BFB, v_4020F, i_FB70, i_FB71;
-extern sint8 v_40216, v_40A93, v_40C01;
-extern uint8 v_40210, v_40211, v_40212, v_40213, v_40214, v_40215, v_40217, v_40218, v_40219, v_4021A, v_4021B;
-extern uint16 v_40ACA, v_40ACC, v_40AC4, v_4095C, v_4095E, v_40956;
-extern uint16 v_40AB8, v_40C08, v_40C0E, v_40C10, v_40C12, v_40C14;
+extern sint8 cam_sp_add_in_ch_2_is; /* 430069: 0x40A93 */
+extern sint8 cam_sp_add_ex_ch_2_is; /* 430069: 0x40C01 */
+extern sint8 v_40216;
+extern uint8 sum_cam_ad_ex; /* 430069: 0x40219 */
+extern uint8 sum_cam_ad_in; /* 430069: 0x4021A */
+extern uint8 v_40210, v_40211, v_40212, v_40213, v_40214, v_40215, v_40217, v_40218, v_4021B;
+extern uint16 t_ctl_ivvt_ex; /* 430069: 0x40ACA */
+extern uint16 t_ivvt_ex; /* 430069: 0x40ACC */
+extern uint16 vel_drift_ivvthpwm_ex; /* 430069: 0x40AC4 */
+extern uint16 t_ctl_ivvt_in; /* 430069: 0x4095C */
+extern uint16 t_ivvt_in; /* 430069: 0x4095E */
+extern uint16 vel_drift_ivvthpwm_in; /* 430069: 0x40956 */
+extern uint16 vo; /* 430069: 0x40C08 */
+extern uint16 vo_sp; /* 430069: 0x40C0E */
+extern uint16 v_40AB8, v_40C10, v_40C12, v_40C14;
 extern uint16 v_4093C, v_4093E, v_40944, v_4094C, v_4094E, v_40950, v_40AAA, v_40AAC, v_40ABA, v_40ABC, v_40ABE;
-extern uint16 v_40952, v_40954, v_40960, v_40AC0, v_40AC2, v_40ACE, v_40AB2;
+extern uint16 ivvt_dly_valve_in; /* 430069: 0x40960 */
+extern uint16 ivvt_dly_valve_ex; /* 430069: 0x40ACE */
+extern uint16 v_40952, v_40954, v_40AC0, v_40AC2, v_40AB2;
 extern uint8 v_41514, v_41538, v_41520, v_41544;
-extern sint16 v_4095A, v_40AC8;
+extern sint16 t_sum_ivvt_in; /* 430069: 0x4095A */
+extern sint16 t_sum_ivvt_ex; /* 430069: 0x40AC8 */
 
-extern uint8 v_40ADD, v_40BFF, v_40AE2, v_40C00, v_40ADE, v_40970, v_4096F, v_40A91, v_40974, v_40A92;
-extern uint8 v_40A78, v_40A79, v_40A81, v_40BE6, v_40BE7, v_40BEF, v_40A82;
-extern uint8 v_40964, v_40965, v_40966, v_40967, v_40969, v_4096A, v_40971, v_40973, v_40975, v_40A8B, v_40A8C, v_40A8F;
+extern uint8 cam_dif_ex; /* 430069: 0x40BFF */
+extern uint8 cam_sp_dif_ex; /* 430069: 0x40C00 */
+extern uint8 cam_sp_ex; /* 430069: 0x40ADE */
+extern uint8 cam_sp_in; /* 430069: 0x40970 */
+extern uint8 cam_dif_in; /* 430069: 0x40A91 */
+extern uint8 cam_sp_dif_in; /* 430069: 0x40A92 */
+extern uint8 v_40ADD, v_40AE2, v_4096F, v_40974;
+extern uint8 ivvtpwm_in; /* 430069: 0x40A79 */
+extern uint8 ivvtpwm_ex; /* 430069: 0x40BE7 */
+extern uint8 v_40A78, v_40A81, v_40BE6, v_40BEF, v_40A82;
+extern uint8 lv_ivvt_state_act_in; /* 430069: 0x40966 */
+extern uint8 dly_ivvt_in; /* 430069: 0x40967 */
+extern uint8 cam_av_in_raw; /* 430069: 0x40973 */
+extern uint8 t_add_min_adh_in; /* 430069: 0x40A8F */
+extern uint8 v_40964, v_40965, v_40969, v_4096A, v_40971, v_40975, v_40A8B, v_40A8C;
 extern sint8 v_40A94;
-extern uint8 v_40AD2, v_40AD3, v_40AD4, v_40AD5, v_40AD7, v_40AD8, v_40ADF, v_40AE1, v_40AE3, v_40BF9, v_40BFA, v_40BFD;
+extern uint8 lv_ivvt_state_act_ex; /* 430069: 0x40AD4 */
+extern uint8 dly_ivvt_ex; /* 430069: 0x40AD5 */
+extern uint8 cam_av_ex_raw; /* 430069: 0x40AE1 */
+extern uint8 t_add_min_adh_ex; /* 430069: 0x40BFD */
+extern uint8 v_40AD2, v_40AD3, v_40AD7, v_40AD8, v_40ADF, v_40AE3, v_40BF9, v_40BFA;
 extern sint8 v_40C02;
 extern uint8 v_40A7B, v_40A7C, v_40A7D, v_40A7E, v_40BE9, v_40BEA, v_40BEB, v_40BEC;
-extern uint8 v_40953, v_40955, v_40AC1, v_40AC3;
+extern uint8 cam_clc_wout_dly_in; /* 430069: 0x40953 */
+extern uint8 cam_clc_in; /* 430069: 0x40955 */
+extern uint8 cam_clc_wout_dly_ex; /* 430069: 0x40AC1 */
+extern uint8 cam_clc_ex; /* 430069: 0x40AC3 */
 extern uint32 v_4092C, v_40930, v_40A9A, v_40A9E, v_40938, v_40AA6, v_40C16;
 extern uint32 x_E61E, x_E622;
 extern uint8 x_E329, x_E33B;
@@ -125,23 +190,23 @@ extern struct camctl_rec v_40928, v_40A96;
         b_FD82_4 = 1; \
     }
 #define DUTY_IN \
-    BANK_A(0).m_40A78 = c_70BB3; \
+    BANK_A(0).m_40A78 = c_ivvtpwm_rtd_in; \
     if (!b_FD8E_8) \
-        BANK_A(0).m_40A79 = mul_hi_shr7_u8(BANK_A(0).m_40A78, v_4020F); \
+        BANK_A(0).ivvtpwm = mul_hi_shr7_u8(BANK_A(0).m_40A78, v_4020F); \
     else \
-        BANK_A(0).m_40A79 = BANK_A(0).m_40A81; \
-    s_FE30 = TO_FE3X(BANK_A(0).m_40A79); \
+        BANK_A(0).ivvtpwm = BANK_A(0).m_40A81; \
+    s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm); \
     ATOM1 \
-    _bfld(i_FDA2, 0x07, 0x02);
+    _bfld(ivvt_in_flags, 0x07, 0x02);
 #define DUTY_EX \
-    BANK_A(1).m_40A78 = c_70BB0; \
+    BANK_A(1).m_40A78 = c_ivvtpwm_adc_ex; \
     if (!b_FD8E_9) \
-        BANK_A(1).m_40A79 = mul_hi_shr7_u8(BANK_A(1).m_40A78, v_4020F); \
+        BANK_A(1).ivvtpwm = mul_hi_shr7_u8(BANK_A(1).m_40A78, v_4020F); \
     else \
-        BANK_A(1).m_40A79 = BANK_A(1).m_40A81; \
-    s_FE32 = TO_FE3X(BANK_A(1).m_40A79); \
+        BANK_A(1).ivvtpwm = BANK_A(1).m_40A81; \
+    s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm); \
     ATOM1 \
-    _bfld(i_FDA4, 0x07, 0x02);
+    _bfld(ivvt_ex_flags, 0x07, 0x02);
 
 
 #define RESET_BANKS \
@@ -149,33 +214,33 @@ extern struct camctl_rec v_40928, v_40A96;
     DUTY_IN \
     PWM_STOP_EX \
     DUTY_EX \
-    BANK_A(0).m_4095A = 0; \
-    BANK_A(0).m_4095C = 0; \
-    BANK_A(0).m_4095E = 0; \
-    BANK_A(0).m_40970 = c_70B09; \
-    BANK_A(0).m_4096F = c_70B09; \
-    BANK_A(0).m_40A91 = 0; \
+    BANK_A(0).t_sum_ivvt = 0; \
+    BANK_A(0).t_ctl_ivvt = 0; \
+    BANK_A(0).t_ivvt = 0; \
+    BANK_A(0).cam_sp = c_cam_ini_in; \
+    BANK_A(0).m_4096F = c_cam_ini_in; \
+    BANK_A(0).cam_dif = 0; \
     BANK_A(0).m_40974 = 0; \
-    BANK_A(0).m_40972 = c_70B09; \
-    BANK_A(0).m_40A92 = 0; \
-    BANK_A(0).m_40956 = 0; \
-    i_FDA2 = 0; \
-    v_4094A = c_70E25 + 0x0200; \
-    v_40C06 = 0; \
-    v_40AC8 = 0; \
-    v_40ACA = 0; \
-    v_40ACC = 0; \
-    v_40ADD = c_70B08; \
-    v_40BFF = 0; \
+    BANK_A(0).cam_av = c_cam_ini_in; \
+    BANK_A(0).cam_sp_dif = 0; \
+    BANK_A(0).vel_drift_ivvthpwm = 0; \
+    ivvt_in_flags = 0; \
+    v_4094A = c_cor_cam_in_ref + 0x0200; \
+    cam_grd_in = 0; \
+    t_sum_ivvt_ex = 0; \
+    t_ctl_ivvt_ex = 0; \
+    t_ivvt_ex = 0; \
+    v_40ADD = c_cam_ini_ex; \
+    cam_dif_ex = 0; \
     v_40AE2 = 0; \
-    v_40C00 = 0; \
-    v_40AC4 = 0; \
-    v_40ADE = c_70B08; \
-    v_40AE0 = c_70B08; \
-    i_FDA4 = 0; \
-    BANK_A(0).m_40AB8 = c_70E24 + 0x0558; \
-    v_40C04 = 0; \
-    b_FD38_15 = 0;
+    cam_sp_dif_ex = 0; \
+    vel_drift_ivvthpwm_ex = 0; \
+    cam_sp_ex = c_cam_ini_ex; \
+    cam_av_ex = c_cam_ini_ex; \
+    ivvt_ex_flags = 0; \
+    BANK_A(0).m_40AB8 = c_cor_cam_ex_ref + 0x0558; \
+    cam_grd_ex = 0; \
+    lv_ivvt_act = 0;
 
 #define FLT_A(n, def, flag, st, mask) \
     if (flag_igk_on) { \
@@ -188,7 +253,7 @@ extern struct camctl_rec v_40928, v_40A96;
 
 #define FLT_A4(n, def, flag, st, mask) \
     if (flag_igk_on) { \
-        fmon_report_tstinit(FMON_REC(n), def, c_70A38, c_70A7D); \
+        fmon_report_tstinit(FMON_REC(n), def, c_abc_inc_ad_mec_ref_ivvt, c_abc_max_ad_mec_ref_ivvt); \
         flag = fmon_fault_active; \
         if (st & FMON_ST_TESTED) \
             v_410E8 &= mask; \
@@ -207,20 +272,20 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
 #endif
 
     BANK_A(0).m_40A82 = c_6CA66;
-    _bfld(i_FDA2, 0x0C00, 0);
+    _bfld(ivvt_in_flags, 0x0C00, 0);
     ATOM1
-    _bfld(i_FDA2, 0x0090, 0);
+    _bfld(ivvt_in_flags, 0x0090, 0);
     v_40A8D = 0;
-    BANK_A(1).m_40A82 = c_70E2C;
-    _bfld(i_FDA4, 0x0C00, 0);
+    BANK_A(1).m_40A82 = c_ivvthpwm_ad_ofs_ex;
+    _bfld(ivvt_ex_flags, 0x0C00, 0);
     ATOM1
-    _bfld(i_FDA4, 0x0090, 0);
+    _bfld(ivvt_ex_flags, 0x0090, 0);
     v_40BFB = 0;
 
     if (flt_tps_plaus || flt_crank_cam_sync || b_FDBA_3 || b_FDBA_5 || b_FDBA_4 || b_FDB2_3 || b_FDBA_6 || b_FDBA_8 || b_FDBA_7
         || flt_crank_sensor || b_FDBA_0 || b_FDAC_10) {
         if (vanos_bank_a_state != 3) {
-            i = sub_s8_sat(BANK_A(0).m_40970, c_70B09);
+            i = sub_s8_sat(BANK_A(0).cam_sp, c_cam_ini_in);
             if ((sint8)i < 0)
                 v_40926 = (uint16)((sint8)i + 0x80) << 8;
             else
@@ -232,38 +297,38 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             b_FD38_12 = 0;
             if (i_FB71 <= 2)
                 i_FB71 = 2;
-            v_40AC8 = 0;
-            v_40ACA = 0;
-            v_40ACC = 0;
-            v_40ADD = c_70B08;
-            v_40BFF = 0;
+            t_sum_ivvt_ex = 0;
+            t_ctl_ivvt_ex = 0;
+            t_ivvt_ex = 0;
+            v_40ADD = c_cam_ini_ex;
+            cam_dif_ex = 0;
             v_40AE2 = 0;
-            v_40C00 = 0;
-            v_40AC4 = 0;
-            v_40ADE = c_70B08;
-            v_40AE0 = c_70B08;
-            i_FDA4 = 0;
-            BANK_A(0).m_40AB8 = c_70E24 + 0x0558;
-            v_40C04 = 0;
-            BANK_A(0).m_4095A = 0;
-            BANK_A(0).m_4095C = 0;
-            BANK_A(0).m_4095E = 0;
-            BANK_A(0).m_40970 = c_70B09;
-            BANK_A(0).m_4096F = c_70B09;
-            BANK_A(0).m_40A91 = 0;
+            cam_sp_dif_ex = 0;
+            vel_drift_ivvthpwm_ex = 0;
+            cam_sp_ex = c_cam_ini_ex;
+            cam_av_ex = c_cam_ini_ex;
+            ivvt_ex_flags = 0;
+            BANK_A(0).m_40AB8 = c_cor_cam_ex_ref + 0x0558;
+            cam_grd_ex = 0;
+            BANK_A(0).t_sum_ivvt = 0;
+            BANK_A(0).t_ctl_ivvt = 0;
+            BANK_A(0).t_ivvt = 0;
+            BANK_A(0).cam_sp = c_cam_ini_in;
+            BANK_A(0).m_4096F = c_cam_ini_in;
+            BANK_A(0).cam_dif = 0;
             BANK_A(0).m_40974 = 0;
-            BANK_A(0).m_40972 = c_70B09;
-            BANK_A(0).m_40A92 = 0;
-            BANK_A(0).m_40956 = 0;
-            i_FDA2 = 0;
-            v_4094A = c_70E25 + 0x0200;
-            v_40C06 = 0;
+            BANK_A(0).cam_av = c_cam_ini_in;
+            BANK_A(0).cam_sp_dif = 0;
+            BANK_A(0).vel_drift_ivvthpwm = 0;
+            ivvt_in_flags = 0;
+            v_4094A = c_cor_cam_in_ref + 0x0200;
+            cam_grd_in = 0;
             vanos_cam_ctrl_en = 0;
             PWM_STOP_IN
             DUTY_IN
             PWM_STOP_EX
             DUTY_EX
-            v_40C08 = sub_u16_sat(sub_u16_sat(add_u16_sat(add_u16_sat(c_70B0B, c_70B0A) >> 1, 0x93), c_70B09), c_70B08);
+            vo = sub_u16_sat(sub_u16_sat(add_u16_sat(add_u16_sat(c_cam_op_in, c_cam_op_ex) >> 1, 0x93), c_cam_ini_in), c_cam_ini_ex);
             vo_cor_calc();
         }
         goto end;
@@ -271,43 +336,43 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
 
 #if SW_GEN >= 430055
     if (cfg_trans_auto)
-        lim = c_70D5B;
+        lim = c_toil_min_ivvt_at;
     else
-        lim = c_70D5C;
+        lim = c_toil_min_ivvt_mt;
 #endif
     switch (vanos_bank_a_state) {
     case 0:
 #if SW_GEN >= 430055
-        if (!opst_start && b_FD3A_1 && v_40153 == 0 && lim <= v_4042F && vb_adc_raw >= c_70D8A && vb_adc_raw <= c_70D87) {
+        if (!opst_start && b_FD3A_1 && v_40153 == 0 && lim <= toil && vb_adc_raw >= c_vb_min_ivvt && vb_adc_raw <= c_vb_max_ivvt) {
 #else
-        if (!opst_start && b_FD3A_1 && v_40153 == 0 && v_4042F >= c_70C47 && vb_adc_raw >= c_70D8A && vb_adc_raw <= c_70D87) {
+        if (!opst_start && b_FD3A_1 && v_40153 == 0 && toil >= c_pvs_grd_min_dri_aj && vb_adc_raw >= c_vb_min_ivvt && vb_adc_raw <= c_vb_max_ivvt) {
 #endif
             vanos_bank_a_state = 1;
-            tab_axis_x_u8_idx(TB_f32C92_AXISIDX, v_4042F);
-            v_4021A = tab_curve_u8_idx(TB_f32C92_CURVEIDX);
-            v_40219 = v_4021A;
+            tab_axis_x_u8_idx(ldpm_toil_3, toil);
+            sum_cam_ad_in = tab_curve_u8_idx(id_sum_cam_ad__toil);
+            sum_cam_ad_ex = sum_cam_ad_in;
             v_4021B = 0;
-        } else if (vanos_cam_ctrl_en & b_FD38_15) {
-            v_40972 = clamp_s16(v_40973 + v_40958, 0, 0xFF);
-            v_40974 = abs_s16_to_u16((sint8)(v_40A91 = sub_s8_sat(v_40970, v_40972)));
-            v_40AE0 = clamp_s16(v_40AE1 + v_40AC6, 0, 0xFF);
-            v_40AE2 = abs_s16_to_u16((sint8)(v_40BFF = sub_s8_sat(v_40ADE, v_40AE0)));
+        } else if (vanos_cam_ctrl_en & lv_ivvt_act) {
+            cam_av_in = clamp_s16(cam_av_in_raw + v_40958, 0, 0xFF);
+            v_40974 = abs_s16_to_u16((sint8)(cam_dif_in = sub_s8_sat(cam_sp_in, cam_av_in)));
+            cam_av_ex = clamp_s16(cam_av_ex_raw + v_40AC6, 0, 0xFF);
+            v_40AE2 = abs_s16_to_u16((sint8)(cam_dif_ex = sub_s8_sat(cam_sp_ex, cam_av_ex)));
         }
         break;
     case 1:
 #if SW_GEN >= 430055
-        if (sub_u8_sat(lim, c_70D55) > v_4042F || vb_adc_raw < c_70D8A || vb_adc_raw > c_70D87) {
+        if (sub_u8_sat(lim, c_toil_hys_ivvt) > toil || vb_adc_raw < c_vb_min_ivvt || vb_adc_raw > c_vb_max_ivvt) {
 #else
-        if (sub_u8_sat(c_70C47, c_70D55) > v_4042F || vb_adc_raw < c_70D8A || vb_adc_raw > c_70D87) {
+        if (sub_u8_sat(c_pvs_grd_min_dri_aj, c_toil_hys_ivvt) > toil || vb_adc_raw < c_vb_min_ivvt || vb_adc_raw > c_vb_max_ivvt) {
 #endif
             vanos_bank_a_state = 0;
             vanos_cam_ctrl_en = 0;
             RESET_BANKS
-        } else if ((((v_4007F > c_70BE2) && b_FD3A_4 && b_FD3A_5) || (v_4021A == 0 && v_40219 == 0))
-                   && sub_u8_sat(tab_dcurve_b_u8(NT_f32C92_DCURVE, v_4007F), c_70D55) > v_4042F) {
+        } else if ((((n_32 > c_n_cam_ad_max) && b_FD3A_4 && b_FD3A_5) || (sum_cam_ad_in == 0 && sum_cam_ad_ex == 0))
+                   && sub_u8_sat(tab_dcurve_b_u8(NT_f32C92_DCURVE, n_32), c_toil_hys_ivvt) > toil) {
             vanos_bank_a_state = 2;
-            v_40A8F = 0;
-            v_40BFD = 0;
+            t_add_min_adh_in = 0;
+            t_add_min_adh_ex = 0;
             b_FD3A_7 = 0;
             b_FD3A_8 = 0;
             b_FD3A_10 = 0;
@@ -316,35 +381,35 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             v_40A94 = 0;
             v_40C14 = main_loop_tick;
             b_FD3A_9 = 0;
-            tab_axis_x_u8(TB_f32C92_AXVB, vb_adc_raw);
-            v_4020F = tab_curve_u8(TB_f32C92_FACVB);
-            tab_axis_x_u8(TB_f32C92_AXTMAG, v_4020E);
-            tab_axis_y_u8(TB_f32C92_AXVB2, vb_adc_raw);
-            BANK_A(0).m_40A79 = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(TB_f32C92_HPWM), (sint8)BANK_A(0).m_40A82), (sint8)(v_40A85[i_FB6B] - 0x80));
-            s_FE30 = TO_FE3X(BANK_A(0).m_40A79);
-            BANK_A(1).m_40A79 = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(TB_f32C92_HPWM), (sint8)BANK_A(1).m_40A82), (sint8)(v_40BF3[i_FB6B] - 0x80));
-            s_FE32 = TO_FE3X(BANK_A(1).m_40A79);
+            tab_axis_x_u8(ldp_vb__fac_ivvtpwm_vb, vb_adc_raw);
+            v_4020F = tab_curve_u8(ip_fac_ivvtpwm_vb__vb);
+            tab_axis_x_u8(ldpm_tmag_1, tmag);
+            tab_axis_y_u8(ldp_vb__ivvthpwm, vb_adc_raw);
+            BANK_A(0).ivvtpwm = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(0).m_40A82), (sint8)(v_40A85[i_FB6B] - 0x80));
+            s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm);
+            BANK_A(1).ivvtpwm = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(1).m_40A82), (sint8)(v_40BF3[i_FB6B] - 0x80));
+            s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm);
             v_4021B = 0;
-            v_40966 = 0;
-            v_40AD4 = 0;
+            lv_ivvt_state_act_in = 0;
+            lv_ivvt_state_act_ex = 0;
             v_4093E = main_loop_tick;
             v_40AAC = main_loop_tick;
-            v_40A8B = v_40972;
+            v_40A8B = cam_av_in;
             v_40A8C = 0;
             v_40944 = 0;
-            v_40952 = (uint16)v_40970 << 8;
-            v_40971 = v_40970;
-            v_40954 = (uint16)v_40970 << 8;
-            v_40967 = 0xFF;
-            v_40960 = 0x8001;
-            v_40BF9 = v_40AE0;
+            v_40952 = (uint16)cam_sp_in << 8;
+            v_40971 = cam_sp_in;
+            v_40954 = (uint16)cam_sp_in << 8;
+            dly_ivvt_in = 0xFF;
+            ivvt_dly_valve_in = 0x8001;
+            v_40BF9 = cam_av_ex;
             v_40BFA = 0;
             v_40AB2 = 0;
-            v_40AC0 = (uint16)v_40ADE << 8;
-            v_40ADF = v_40ADE;
-            v_40AC2 = (uint16)v_40ADE << 8;
-            v_40AD5 = 0xFF;
-            v_40ACE = 0x8001;
+            v_40AC0 = (uint16)cam_sp_ex << 8;
+            v_40ADF = cam_sp_ex;
+            v_40AC2 = (uint16)cam_sp_ex << 8;
+            dly_ivvt_ex = 0xFF;
+            ivvt_dly_valve_ex = 0x8001;
             b_FDA2_12 = 1;
             b_FDA4_12 = 1;
             b_FD38_13 = 1;
@@ -354,84 +419,84 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             i = 0x100;
             do {
                 --i;
-                v_40928.m_40976[i] = v_40970;
-                v_40A96.m_40976[i] = v_40ADE;
+                v_40928.m_40976[i] = cam_sp_in;
+                v_40A96.m_40976[i] = cam_sp_ex;
             } while (i != 0);
-            b_FD38_15 = 1;
+            lv_ivvt_act = 1;
             FLT_A(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, MASK_NOT_0010)
             FLT_A(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, MASK_NOT_0080)
-            v_40964 = c_70B09 - c_70B05;
-            v_40965 = c_70B09 - c_70B00 + c_70B05;
-            v_40AD2 = c_70B08 - c_70B05;
-            v_40AD3 = c_70B08 - c_70AFF + c_70B05;
+            v_40964 = c_cam_ini_in - c_cam_hys_ad_ivvt;
+            v_40965 = c_cam_ini_in - c_cam_adj_rng_max_in + c_cam_hys_ad_ivvt;
+            v_40AD2 = c_cam_ini_ex - c_cam_hys_ad_ivvt;
+            v_40AD3 = c_cam_ini_ex - c_cam_adj_rng_max_ex + c_cam_hys_ad_ivvt;
         } else {
             if (v_4021B >= 2) {
-                if (v_4007F <= c_70BE2) {
-                    v_40C06 = v_40973 - v_40214;
-                    if ((uint8)abs_s16_to_u16(v_40C06) < c_70B04) {
-                        b_FDA2_4 = 1;
+                if (n_32 <= c_n_cam_ad_max) {
+                    cam_grd_in = cam_av_in_raw - v_40214;
+                    if ((uint8)abs_s16_to_u16(cam_grd_in) < c_cam_grd_max_st) {
+                        lv_cam_grd_in = 1;
                         if (vanos_cam_ctrl_en) {
-                            if (v_4021A > 0) {
-                                v_40C0C = lerp_u16(v_40C0C, (uint16)v_40973 << 8, (uint16)c_70B37 << 8);
-                                v_40958 = c_70B09 - (uint16)v_40C0D;
-                                if (sub_u8_sat(c_70B09, c_70B07) <= v_40C0D && add_u8_sat(c_70B09, c_70B07) >= v_40C0D) {
+                            if (sum_cam_ad_in > 0) {
+                                v_40C0C = lerp_u16(v_40C0C, (uint16)cam_av_in_raw << 8, (uint16)c_crlc_ref_ivvt << 8);
+                                v_40958 = c_cam_ini_in - (uint16)v_40C0D;
+                                if (sub_u8_sat(c_cam_ini_in, c_cam_hys_ref) <= v_40C0D && add_u8_sat(c_cam_ini_in, c_cam_hys_ref) >= v_40C0D) {
                                     FLT_A4(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, MASK_NOT_0010)
                                 } else {
-                                    if (abs_s16_to_u16(v_40958) > c_70B95) {
+                                    if (abs_s16_to_u16(v_40958) > c_hys_ini_ivvt) {
                                         fmon_fault_type = 8;
                                         FLT_A4(FLT_068, (const uint8 *)FD_f32C92_068, b_FDBA_4, v_41514, MASK_NOT_0010)
                                     }
-                                    if (v_40973 > c_70B09)
-                                        v_40958 = -c_70B07;
+                                    if (cam_av_in_raw > c_cam_ini_in)
+                                        v_40958 = -c_cam_hys_ref;
                                     else
-                                        v_40958 = c_70B07;
+                                        v_40958 = c_cam_hys_ref;
                                 }
                                 if (!b_FDBA_4) {
                                     if ((sint16)v_40950 < -0x7F00)
                                         v_40950 = 0x8100;
-                                    v_40950 = add_s16_sat(v_40950, (sint16)((sint16)add_s8_sat(sub_s8_sat(v_40973, v_40212), (sint8)-v_40951) * (sint16)c_70B2F));
-                                    v_4021A--;
-                                    if (v_4021A == 0)
+                                    v_40950 = add_s16_sat(v_40950, (sint16)((sint16)add_s8_sat(sub_s8_sat(cam_av_in_raw, v_40212), (sint8)-cam_ad_in) * (sint16)c_crlc_cam_ad_st_ivvt));
+                                    sum_cam_ad_in--;
+                                    if (sum_cam_ad_in == 0)
                                         b_FD3A_4 = 1;
                                 }
                             }
                             if (!b_FDBA_4) {
-                                v_40972 = clamp_s16(v_40973 + v_40958, 0, 0xFF);
-                                v_40974 = abs_s16_to_u16((sint8)(v_40A91 = sub_s8_sat(v_40970, v_40972)));
+                                cam_av_in = clamp_s16(cam_av_in_raw + v_40958, 0, 0xFF);
+                                v_40974 = abs_s16_to_u16((sint8)(cam_dif_in = sub_s8_sat(cam_sp_in, cam_av_in)));
                             }
                         }
                     }
-                    v_40C04 = v_40211 - (uint16)v_40AE1;
-                    if ((uint8)abs_s16_to_u16(v_40C04) < c_70B04) {
-                        b_FDA4_4 = 1;
+                    cam_grd_ex = v_40211 - (uint16)cam_av_ex_raw;
+                    if ((uint8)abs_s16_to_u16(cam_grd_ex) < c_cam_grd_max_st) {
+                        lv_cam_grd_ex = 1;
                         if (vanos_cam_ctrl_en) {
-                            if (v_40219 > 0) {
-                                v_40C0A = lerp_u16(v_40C0A, (uint16)v_40AE1 << 8, (uint16)c_70B37 << 8);
-                                v_40AC6 = c_70B08 - (uint16)v_40C0B;
-                                if (sub_u8_sat(c_70B08, c_70B07) <= v_40C0B && add_u8_sat(c_70B08, c_70B07) >= v_40C0B) {
+                            if (sum_cam_ad_ex > 0) {
+                                v_40C0A = lerp_u16(v_40C0A, (uint16)cam_av_ex_raw << 8, (uint16)c_crlc_ref_ivvt << 8);
+                                v_40AC6 = c_cam_ini_ex - (uint16)v_40C0B;
+                                if (sub_u8_sat(c_cam_ini_ex, c_cam_hys_ref) <= v_40C0B && add_u8_sat(c_cam_ini_ex, c_cam_hys_ref) >= v_40C0B) {
                                     FLT_A4(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, MASK_NOT_0080)
                                 } else {
-                                    if (abs_s16_to_u16(v_40AC6) > c_70B95) {
+                                    if (abs_s16_to_u16(v_40AC6) > c_hys_ini_ivvt) {
                                         fmon_fault_type = 8;
                                         FLT_A4(FLT_071, (const uint8 *)FD_f32C92_071, b_FDBA_7, v_41538, MASK_NOT_0080)
                                     }
-                                    if (v_40AE1 > c_70B08)
-                                        v_40AC6 = -c_70B07;
+                                    if (cam_av_ex_raw > c_cam_ini_ex)
+                                        v_40AC6 = -c_cam_hys_ref;
                                     else
-                                        v_40AC6 = c_70B07;
+                                        v_40AC6 = c_cam_hys_ref;
                                 }
                                 if (!b_FDBA_7) {
                                     if ((sint16)v_40ABE < -0x7F00)
                                         v_40ABE = 0x8100;
-                                    v_40ABE = add_s16_sat(v_40ABE, (sint16)((sint16)add_s8_sat(sub_s8_sat(v_40AE1, v_40210), (sint8)-v_40ABF) * (sint16)c_70B2F));
-                                    v_40219--;
-                                    if (v_40219 == 0)
+                                    v_40ABE = add_s16_sat(v_40ABE, (sint16)((sint16)add_s8_sat(sub_s8_sat(cam_av_ex_raw, v_40210), (sint8)-cam_ad_ex) * (sint16)c_crlc_cam_ad_st_ivvt));
+                                    sum_cam_ad_ex--;
+                                    if (sum_cam_ad_ex == 0)
                                         b_FD3A_5 = 1;
                                 }
                             }
                             if (!b_FDBA_7) {
-                                v_40AE0 = clamp_s16(v_40AE1 + v_40AC6, 0, 0xFF);
-                                v_40AE2 = abs_s16_to_u16((sint8)(v_40BFF = sub_s8_sat(v_40ADE, v_40AE0)));
+                                cam_av_ex = clamp_s16(cam_av_ex_raw + v_40AC6, 0, 0xFF);
+                                v_40AE2 = abs_s16_to_u16((sint8)(cam_dif_ex = sub_s8_sat(cam_sp_ex, cam_av_ex)));
                             }
                         }
                     }
@@ -440,70 +505,70 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                 v_4021B++;
             }
             v_40214 = v_40212;
-            v_40212 = v_40973;
+            v_40212 = cam_av_in_raw;
             v_40211 = v_40210;
-            v_40210 = v_40AE1;
+            v_40210 = cam_av_ex_raw;
         }
         break;
     case 2:
 #if SW_GEN >= 430055
-        if (sub_u8_sat(lim, c_70D55) > v_4042F || vb_adc_raw > c_70D87 || vb_adc_raw < c_70D8A) {
+        if (sub_u8_sat(lim, c_toil_hys_ivvt) > toil || vb_adc_raw > c_vb_max_ivvt || vb_adc_raw < c_vb_min_ivvt) {
 #else
-        if (sub_u8_sat(c_70C47, c_70D55) > v_4042F || vb_adc_raw > c_70D87 || vb_adc_raw < c_70D8A) {
+        if (sub_u8_sat(c_pvs_grd_min_dri_aj, c_toil_hys_ivvt) > toil || vb_adc_raw > c_vb_max_ivvt || vb_adc_raw < c_vb_min_ivvt) {
 #endif
             vanos_bank_a_state = 0;
             vanos_cam_ctrl_en = 0;
             RESET_BANKS
-        } else if (tab_dcurve_b_u8(NT_f32C92_DCURVE, v_4007F) < v_4042F) {
+        } else if (tab_dcurve_b_u8(NT_f32C92_DCURVE, n_32) < toil) {
             vanos_bank_a_state = 1;
-            v_40970 = c_70B09;
-            i_FDA2 = 0;
+            cam_sp_in = c_cam_ini_in;
+            ivvt_in_flags = 0;
             v_40926 = 0x8000;
-            v_40ADE = c_70B08;
-            i_FDA4 = 0;
+            cam_sp_ex = c_cam_ini_ex;
+            ivvt_ex_flags = 0;
             x_E3FA = 0;
             PWM_STOP_IN
             DUTY_IN
             PWM_STOP_EX
             DUTY_EX
             v_4021B = 0;
-            b_FD38_15 = 0;
+            lv_ivvt_act = 0;
         } else {
             if (opst_idle) {
-                tab_axis_x_u16(TB_f32C92_X1, x_E0E4);
-                tab_axis_y_u16(TB_f32C92_Y1, x_E328);
-                v_40215 = lerp_u8_q5(tab_map_u8(TB_f32C92_M1B), tab_map_u8(TB_f32C92_M1A), v_40207);
-                v_40213 = lerp_u8_q5(tab_map_u8(TB_f32C92_M1D), tab_map_u8(TB_f32C92_M1C), v_40206);
+                tab_axis_x_u16(ldpm_n_13, n_engine);
+                tab_axis_y_u16(ldpm_maf_ivvt_1, maf_ivvt);
+                v_40215 = lerp_u8_q5(tab_map_u8(ip_cam_sp_tco_1_in_is__n__maf_iv), tab_map_u8(ip_cam_sp_tco_2_in_is__n__maf_iv), v_40207);
+                v_40213 = lerp_u8_q5(tab_map_u8(ip_cam_sp_tco_1_ex_is__n__maf_iv), tab_map_u8(ip_cam_sp_tco_2_ex_is__n__maf_iv), v_40206);
                 if (b_FD30_5) {
-                    v_40215 = add_u8_s16_sat(v_40215, (sint8)(v_40C1B - 0x80));
+                    v_40215 = add_u8_s16_sat(v_40215, (sint8)(cam_sp_in_lgrd - 0x80));
                     b_FD30_5 = 0;
                 } else {
-                    v_40C10 = (uint16)tab_dmap_bb_u8(NT_f32C92_DMAP1, v_4086F, x_E33B) << 8;
-                    if (absdiff_u16(v_40C10, v_40C1A) < c_700CE)
+                    v_40C10 = (uint16)tab_dmap_bb_u8(NT_f32C92_DMAP1, v_4086F, maf_high_byte) << 8;
+                    if (absdiff_u16(v_40C10, v_40C1A) < c_cam_sp_in_isapwm_min_lgrd)
                         v_40C1A = v_40C10;
                     else if (v_40C10 < v_40C1A)
-                        v_40C1A = sub_u16_sat(v_40C1A, c_700CE);
+                        v_40C1A = sub_u16_sat(v_40C1A, c_cam_sp_in_isapwm_min_lgrd);
                     else
-                        v_40C1A = add_u16_sat(v_40C1A, c_700CE);
-                    v_40215 = add_u8_s16_sat(v_40215, (sint8)(v_40C1B - 0x80));
+                        v_40C1A = add_u16_sat(v_40C1A, c_cam_sp_in_isapwm_min_lgrd);
+                    v_40215 = add_u8_s16_sat(v_40215, (sint8)(cam_sp_in_lgrd - 0x80));
                 }
             } else {
-                tab_axis_x_u16(TB_f32C92_X2, x_E0E4);
-                if (b_FD38_14) {
-                    v_40215 = lerp_u8_q5(tab_curve_u8(TB_f32C92_C2B), tab_curve_u8(TB_f32C92_C2A), v_40209);
-                    v_40213 = lerp_u8_q5(tab_curve_u8(TB_f32C92_C2D), tab_curve_u8(TB_f32C92_C2C), v_40208);
+                tab_axis_x_u16(ldpm_n_5, n_engine);
+                if (pvs_above_ivvt_full_load_threshold) {
+                    v_40215 = lerp_u8_q5(tab_curve_u8(ip_cam_sp_tco_1_in_fl__n), tab_curve_u8(ip_cam_sp_tco_2_in_fl__n), v_40209);
+                    v_40213 = lerp_u8_q5(tab_curve_u8(ip_cam_sp_tco_1_ex_fl__n), tab_curve_u8(ip_cam_sp_tco_2_ex_fl__n), v_40208);
                 } else {
-                    tab_axis_y_u16(TB_f32C92_Y2, x_E328);
+                    tab_axis_y_u16(ldpm_maf_ivvt_2, maf_ivvt);
                     if (flag_eol_mode_active) {
-                        v_40215 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3B), tab_map_u8(TB_f32C92_M3A), v_40209);
-                        v_40213 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3D), tab_map_u8(TB_f32C92_M3C), v_40208);
+                        v_40215 = lerp_u8_q5(tab_map_u8(ip_cam_sp_tco_1_in_pl__n__maf_iv), tab_map_u8(ip_cam_sp_tco_2_in_pl__n__maf_iv), v_40209);
+                        v_40213 = lerp_u8_q5(tab_map_u8(ip_cam_sp_tco_1_ex_pl__n__maf_iv), tab_map_u8(ip_cam_sp_tco_2_ex_pl__n__maf_iv), v_40208);
                     } else {
-                        v_40215 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3B), (uint16)(uint8)(c_70B09 - ((uint16)((c_70B09 - tab_map_u8(TB_f32C92_M3A)) * c_70B53) >> 8)), v_40209);
-                        v_40213 = lerp_u8_q5(tab_map_u8(TB_f32C92_M3D), (uint16)(uint8)(c_70B08 - ((uint16)((c_70B08 - tab_map_u8(TB_f32C92_M3C)) * c_70B53) >> 8)), v_40208);
+                        v_40215 = lerp_u8_q5(tab_map_u8(ip_cam_sp_tco_1_in_pl__n__maf_iv), (uint16)(uint8)(c_cam_ini_in - ((uint16)((c_cam_ini_in - tab_map_u8(ip_cam_sp_tco_2_in_pl__n__maf_iv)) * c_fac_cam_sp_pl_cat_var) >> 8)), v_40209);
+                        v_40213 = lerp_u8_q5(tab_map_u8(ip_cam_sp_tco_1_ex_pl__n__maf_iv), (uint16)(uint8)(c_cam_ini_ex - ((uint16)((c_cam_ini_ex - tab_map_u8(ip_cam_sp_tco_2_ex_pl__n__maf_iv)) * c_fac_cam_sp_pl_cat_var) >> 8)), v_40208);
                     }
                     if (b_FD52_13) {
                         if (flag_at_in_gear) {
-                            v_40216 = mul_s16_shr8_s8(v_4020C, tab_dmap_bb_u8(NT_f32C92_DMAP2, v_4007F, x_E329));
+                            v_40216 = mul_s16_shr8_s8(v_4020C, tab_dmap_bb_u8(NT_f32C92_DMAP2, n_32, x_E329));
                             v_40213 = add_u8_s16_sat(v_40213, v_40216);
                             v_40C12 = main_loop_tick;
                             b_FD3A_10 = 1;
@@ -511,8 +576,8 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                             b_FD3A_10 = 0;
                     } else if (b_FD3A_10) {
                         if (v_40216 != 0) {
-                            while ((uint16)(main_loop_tick - v_40C12) >= c_70C76 && v_40216 != 0) {
-                                v_40C12 += c_70C76;
+                            while ((uint16)(main_loop_tick - v_40C12) >= c_t_cam_sp_lgrd_cat && v_40216 != 0) {
+                                v_40C12 += c_t_cam_sp_lgrd_cat;
                                 if (v_40216 < 0)
                                     v_40216++;
                                 else
@@ -527,22 +592,22 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             if (!b_FD3A_9) {
                 if (!opst_idle)
                     v_40C14 = main_loop_tick;
-                if (v_4047F > c_70DD5 || flag_at_in_gear || (uint16)(main_loop_tick - v_40C14) > (uint16)c_70C9A * 100)
+                if (vehicle_speed_u8 > c_vs_max_ch_2_intr || flag_at_in_gear || (uint16)(main_loop_tick - v_40C14) > (uint16)c_t_is_ivvt_ch_2_red * 100)
                     b_FD3A_9 = 1;
             }
-            if (!b_FD52_7 && b_FD52_10 && b_FD3A_2) {
-                b_FD3A_6 = 1;
+            if (!lv_ch_2_intr && b_FD52_10 && b_FD3A_2) {
+                lv_ch_2_ivvt = 1;
                 if (!b_FD3A_9)
-                    i = v_40A93;
+                    i = cam_sp_add_in_ch_2_is;
                 else
-                    i = mul_s16_shr8_s8(v_40A93, c_70B6F);
+                    i = mul_s16_shr8_s8(cam_sp_add_in_ch_2_is, c_fac_ivvt_ch_2_red);
                 if (!b_FD3A_7) {
                     v_4094E = main_loop_tick;
                     b_FD3A_7 = 1;
                 }
                 if ((sint8)i != v_40A94) {
-                    while ((uint16)(main_loop_tick - v_4094E) >= c_70C77 && (sint8)i != v_40A94) {
-                        v_4094E += c_70C77;
+                    while ((uint16)(main_loop_tick - v_4094E) >= c_t_cam_sp_lgrd_ch_2 && (sint8)i != v_40A94) {
+                        v_4094E += c_t_cam_sp_lgrd_ch_2;
                         if ((sint8)i > (sint8)(sint16)v_40A94)
                             v_40A94++;
                         else
@@ -552,16 +617,16 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     v_4094E = main_loop_tick;
                 v_40215 = add_u8_s16_sat(v_40215, v_40A94);
                 if (!b_FD3A_9)
-                    i = -v_40C01;
+                    i = -cam_sp_add_ex_ch_2_is;
                 else
-                    i = mul_s16_shr8_s8((sint8)-v_40C01, c_70B6F);
+                    i = mul_s16_shr8_s8((sint8)-cam_sp_add_ex_ch_2_is, c_fac_ivvt_ch_2_red);
                 if (!b_FD3A_8) {
                     v_40ABC = main_loop_tick;
                     b_FD3A_8 = 1;
                 }
                 if ((sint8)i != v_40C02) {
-                    while ((uint16)(main_loop_tick - v_40ABC) >= c_70C77 && (sint8)i != v_40C02) {
-                        v_40ABC += c_70C77;
+                    while ((uint16)(main_loop_tick - v_40ABC) >= c_t_cam_sp_lgrd_ch_2 && (sint8)i != v_40C02) {
+                        v_40ABC += c_t_cam_sp_lgrd_ch_2;
                         if ((sint8)i > (sint8)(sint16)v_40C02)
                             v_40C02++;
                         else
@@ -573,8 +638,8 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
             } else {
                 if (b_FD3A_7) {
                     if (v_40A94 != 0) {
-                        while ((uint16)(main_loop_tick - v_4094E) >= c_70C77 && v_40A94 != 0) {
-                            v_4094E += c_70C77;
+                        while ((uint16)(main_loop_tick - v_4094E) >= c_t_cam_sp_lgrd_ch_2 && v_40A94 != 0) {
+                            v_4094E += c_t_cam_sp_lgrd_ch_2;
                             if (v_40A94 < 0)
                                 v_40A94 = v_40A94 + 1;
                             else
@@ -586,8 +651,8 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                 }
                 if (b_FD3A_8) {
                     if (v_40C02 != 0) {
-                        while ((uint16)(main_loop_tick - v_40ABC) >= c_70C77 && v_40C02 != 0) {
-                            v_40ABC += c_70C77;
+                        while ((uint16)(main_loop_tick - v_40ABC) >= c_t_cam_sp_lgrd_ch_2 && v_40C02 != 0) {
+                            v_40ABC += c_t_cam_sp_lgrd_ch_2;
                             if (v_40C02 < 0)
                                 v_40C02 = v_40C02 + 1;
                             else
@@ -597,7 +662,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         b_FD3A_8 = 0;
                     v_40213 = add_u8_s16_sat(v_40213, v_40C02);
                 }
-                b_FD3A_6 = any2(b_FD3A_7, b_FD3A_8);
+                lv_ch_2_ivvt = any2(b_FD3A_7, b_FD3A_8);
             }
             if (b_FD8E_6 || b_FDA2_15 || b_FDA2_13) {
                 if (b_FDA2_13) {
@@ -607,14 +672,14 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         v_40A7B = 1;
                         break;
                     case 2:
-                        if ((uint16)(main_loop_tick - v_4093C) > c_700BE) {
+                        if ((uint16)(main_loop_tick - v_4093C) > c_acr_diag_ivvt_t_in_hld_pos) {
                             v_40A7C = v_40A7E;
                             v_4093C = main_loop_tick;
                             v_40A7B = 3;
                         }
                         break;
                     case 4:
-                        if ((uint16)(main_loop_tick - v_4093C) > c_700BE) {
+                        if ((uint16)(main_loop_tick - v_4093C) > c_acr_diag_ivvt_t_in_hld_pos) {
                             v_40A7C = v_40A7D;
                             v_4093C = main_loop_tick;
                             v_40A7B = 5;
@@ -623,13 +688,13 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     }
                 }
                 v_40971 = v_40A7C;
-                v_40971 = clamp_u16_bounds(v_40971, (uint8)(c_70B09 - c_70B00), c_70B09);
+                v_40971 = clamp_u16_bounds(v_40971, (uint8)(c_cam_ini_in - c_cam_adj_rng_max_in), c_cam_ini_in);
             } else {
-                v_40215 = add_u8_s16_sat(v_40215, v_400DF);
-                v_40215 = clamp_u16_bounds(v_40215, (uint8)(c_70B09 - c_70B00), c_70B09);
+                v_40215 = add_u8_s16_sat(v_40215, cam_sp_as_in);
+                v_40215 = clamp_u16_bounds(v_40215, (uint8)(c_cam_ini_in - c_cam_adj_rng_max_in), c_cam_ini_in);
                 if (b_FDA2_12) {
-                    while ((uint16)(main_loop_tick - v_4093E) >= c_70C75) {
-                        v_4093E += c_70C75;
+                    while ((uint16)(main_loop_tick - v_4093E) >= c_t_cam_sp_lgrd) {
+                        v_4093E += c_t_cam_sp_lgrd;
                         v_4096F--;
                         if (v_4096F <= v_40215) {
                             b_FDA2_12 = 0;
@@ -639,11 +704,11 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     }
                     v_40215 = v_4096F;
                 }
-                if (v_40966 == 3)
+                if (lv_ivvt_state_act_in == 3)
                     v_40971 = v_40215;
-                else if ((uint8)abs_s16_to_u16((sint8)sub_s8_sat(v_40215, v_40971)) > c_70B0C) {
+                else if ((uint8)abs_s16_to_u16((sint8)sub_s8_sat(v_40215, v_40971)) > c_cam_sp_dif_max) {
                     v_40971 = v_40215;
-                    if (v_40953 == v_40955)
+                    if (cam_clc_wout_dly_in == cam_clc_in)
                         v_40A8D |= 1;
                 }
             }
@@ -655,14 +720,14 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         v_40BE9 = 1;
                         break;
                     case 2:
-                        if ((uint16)(main_loop_tick - v_40AAA) > c_700BC) {
+                        if ((uint16)(main_loop_tick - v_40AAA) > c_acr_diag_ivvt_t_ex_hld_pos) {
                             v_40BEA = v_40BEC;
                             v_40AAA = main_loop_tick;
                             v_40BE9 = 3;
                         }
                         break;
                     case 4:
-                        if ((uint16)(main_loop_tick - v_40AAA) > c_700BC) {
+                        if ((uint16)(main_loop_tick - v_40AAA) > c_acr_diag_ivvt_t_ex_hld_pos) {
                             v_40BEA = v_40BEB;
                             v_40AAA = main_loop_tick;
                             v_40BE9 = 5;
@@ -671,13 +736,13 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     }
                 }
                 v_40ADF = v_40BEA;
-                v_40ADF = clamp_u16_bounds(v_40ADF, (uint8)(c_70B08 - c_70AFF), c_70B08);
+                v_40ADF = clamp_u16_bounds(v_40ADF, (uint8)(c_cam_ini_ex - c_cam_adj_rng_max_ex), c_cam_ini_ex);
             } else {
-                v_40213 = add_u8_s16_sat(v_40213, v_400DE);
-                v_40213 = clamp_u16_bounds(v_40213, (uint8)(c_70B08 - c_70AFF), c_70B08);
+                v_40213 = add_u8_s16_sat(v_40213, cam_sp_as_ex);
+                v_40213 = clamp_u16_bounds(v_40213, (uint8)(c_cam_ini_ex - c_cam_adj_rng_max_ex), c_cam_ini_ex);
                 if (b_FDA4_12) {
-                    while ((uint16)(main_loop_tick - v_40AAC) >= c_70C75) {
-                        v_40AAC += c_70C75;
+                    while ((uint16)(main_loop_tick - v_40AAC) >= c_t_cam_sp_lgrd) {
+                        v_40AAC += c_t_cam_sp_lgrd;
                         v_40ADD--;
                         if (v_40ADD <= v_40213) {
                             b_FDA4_12 = 0;
@@ -687,28 +752,28 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     }
                     v_40213 = v_40ADD;
                 }
-                if (v_40AD4 == 3)
+                if (lv_ivvt_state_act_ex == 3)
                     v_40ADF = v_40213;
-                else if ((uint8)abs_s16_to_u16((sint8)sub_s8_sat(v_40213, v_40ADF)) > c_70B0C) {
+                else if ((uint8)abs_s16_to_u16((sint8)sub_s8_sat(v_40213, v_40ADF)) > c_cam_sp_dif_max) {
                     v_40ADF = v_40213;
-                    if (v_40AC1 == v_40AC3)
+                    if (cam_clc_wout_dly_ex == cam_clc_ex)
                         v_40BFB |= 1;
                 }
             }
-            tab_axis_x_u8(TB_f32C92_AXN, v_4007F);
-            tab_axis_y_u8(TB_f32C92_AXL, v_4042F);
-            v_40969 = tab_map_u8(TB_f32C92_MAP1);
-            v_4096A = tab_map_u8(TB_f32C92_MAP2);
-            v_40AD7 = tab_map_u8(TB_f32C92_MAP3);
-            v_40AD8 = tab_map_u8(TB_f32C92_MAP4);
+            tab_axis_x_u8(ldpm_n_32_50, n_32);
+            tab_axis_y_u8(ldpm_toil_4, toil);
+            v_40969 = tab_map_u8(ip_t_sum_min_ivvt_adc_in__n__toi);
+            v_4096A = tab_map_u8(ip_t_sum_min_ivvt_rtd_in__n__toi);
+            v_40AD7 = tab_map_u8(ip_t_sum_min_ivvt_rtd_ex__n__toi);
+            v_40AD8 = tab_map_u8(ip_t_sum_min_ivvt_adc_ex__n__toi);
             if (b_FD82_3) {
                 b_FDA2_6 = 1;
                 b_FD82_3 = 0;
                 v_40938 = x_E61E;
             }
             v_40C16 = cap_time32_t8(&T8_F052);
-            camctl_position_ctrl(&v_40928, (const struct camctl_cal *)CAL_f32C92_IN, &i_FDA2);
-            if (b_FDA2_7) {
+            camctl_position_ctrl(&v_40928, (const struct camctl_cal *)CAL_f32C92_IN, &ivvt_in_flags);
+            if (lv_ivvt_ad_t_in) {
                 FLT_A(FLT_069, (const uint8 *)FD_f32C92_069, b_FDBA_5, v_41520, MASK_NOT_0020)
             }
             if (b_FD82_4) {
@@ -717,23 +782,23 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                 v_40AA6 = x_E622;
             }
             v_40C16 = cap_time32_t8(&T8_F052);
-            camctl_position_ctrl(&v_40A96, (const struct camctl_cal *)CAL_f32C92_EX, &i_FDA4);
-            if (b_FDA4_7) {
+            camctl_position_ctrl(&v_40A96, (const struct camctl_cal *)CAL_f32C92_EX, &ivvt_ex_flags);
+            if (lv_ivvt_ad_t_ex) {
                 FLT_A(FLT_072, (const uint8 *)FD_f32C92_072, b_FDBA_8, v_41544, MASK_NOT_0100)
             }
             if (v_4021B >= 2) {
-                v_40C06 = v_40972 - v_40214;
-                if ((uint8)abs_s16_to_u16(v_40C06) < c_70B03)
-                    b_FDA2_4 = 1;
-                v_40C04 = v_40211 - (uint16)v_40AE0;
-                if ((uint8)abs_s16_to_u16(v_40C04) < c_70B03)
-                    b_FDA4_4 = 1;
+                cam_grd_in = cam_av_in - v_40214;
+                if ((uint8)abs_s16_to_u16(cam_grd_in) < c_cam_grd_ad_max)
+                    lv_cam_grd_in = 1;
+                cam_grd_ex = v_40211 - (uint16)cam_av_ex;
+                if ((uint8)abs_s16_to_u16(cam_grd_ex) < c_cam_grd_ad_max)
+                    lv_cam_grd_ex = 1;
             } else
                 v_4021B++;
             v_40214 = v_40212;
-            v_40212 = v_40972;
+            v_40212 = cam_av_in;
             v_40211 = v_40210;
-            v_40210 = v_40AE0;
+            v_40210 = cam_av_ex;
             if (!b_FD8E_8) {
                 if (b_FDA2_2) {
                     if (e_F162 != 0) {
@@ -741,22 +806,22 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         x_E61E = cap_time32_t8(&T8_F052);
                     }
                 } else {
-                    i = MUL_U16_SAT(sub_u16_sat(abs_s16_to_u16(v_4095A), v_4094C), 0x75);
-                    if (v_40966 == 4) {
+                    i = MUL_U16_SAT(sub_u16_sat(abs_s16_to_u16(t_sum_ivvt_in), v_4094C), 0x75);
+                    if (lv_ivvt_state_act_in == 4) {
                         if (e_F162 != 0) {
                             PWM_STOP_IN
                             x_E61E = cap_time32_t8(&T8_F052);
                         }
                         if (b_FDA2_1) {
-                            BANK_A(0).m_40A78 = c_70BB3;
+                            BANK_A(0).m_40A78 = c_ivvtpwm_rtd_in;
                             if (!b_FD8E_8)
-                                BANK_A(0).m_40A79 = mul_hi_shr7_u8(BANK_A(0).m_40A78, v_4020F);
+                                BANK_A(0).ivvtpwm = mul_hi_shr7_u8(BANK_A(0).m_40A78, v_4020F);
                             else
-                                BANK_A(0).m_40A79 = BANK_A(0).m_40A81;
+                                BANK_A(0).ivvtpwm = BANK_A(0).m_40A81;
                         } else {
-                            BANK_A(0).m_40A79 = BANK_A(0).m_40A78 = c_70BB1;
+                            BANK_A(0).ivvtpwm = BANK_A(0).m_40A78 = c_ivvtpwm_adc_in;
                         }
-                        s_FE30 = TO_FE3X(BANK_A(0).m_40A79);
+                        s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm);
                         _bfld(CCM4_FF22, CCM_CH1, 0);
                         eb_F162 = 0;
                         CC6_FE62 = T8_F052 + i;
@@ -768,7 +833,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                             b_FD38_13 = 0;
                             if (i_FB70 <= 2)
                                 i_FB70 = 2;
-                            v_414FF = c_70A93 >> 1;
+                            v_414FF = c_abc_max_ivvt >> 1;
                         } else if (v_414FF == 0) {
                             fmon_fault_type = 8;
                             FLT_A(FLT_069, (const uint8 *)FD_f32C92_069, b_FDBA_5, v_41520, MASK_NOT_0020)
@@ -805,8 +870,8 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     PWM_STOP_IN
                     x_E61E = cap_time32_t8(&T8_F052);
                 }
-                BANK_A(0).m_40A79 = BANK_A(0).m_40A81;
-                s_FE30 = TO_FE3X(BANK_A(0).m_40A79);
+                BANK_A(0).ivvtpwm = BANK_A(0).m_40A81;
+                s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm);
             }
             if (!b_FD8E_9) {
                 if (b_FDA4_2) {
@@ -815,22 +880,22 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                         x_E622 = cap_time32_t8(&T8_F052);
                     }
                 } else {
-                    i = MUL_U16_SAT(sub_u16_sat(abs_s16_to_u16(v_40AC8), v_40ABA), 0x75);
-                    if (v_40AD4 == 4) {
+                    i = MUL_U16_SAT(sub_u16_sat(abs_s16_to_u16(t_sum_ivvt_ex), v_40ABA), 0x75);
+                    if (lv_ivvt_state_act_ex == 4) {
                         if (e_F168 != 0) {
                             PWM_STOP_EX
                             x_E622 = cap_time32_t8(&T8_F052);
                         }
                         if (b_FDA4_1) {
-                            BANK_A(1).m_40A78 = c_70BB0;
+                            BANK_A(1).m_40A78 = c_ivvtpwm_adc_ex;
                             if (!b_FD8E_9)
-                                BANK_A(1).m_40A79 = mul_hi_shr7_u8(BANK_A(1).m_40A78, v_4020F);
+                                BANK_A(1).ivvtpwm = mul_hi_shr7_u8(BANK_A(1).m_40A78, v_4020F);
                             else
-                                BANK_A(1).m_40A79 = BANK_A(1).m_40A81;
+                                BANK_A(1).ivvtpwm = BANK_A(1).m_40A81;
                         } else {
-                            BANK_A(1).m_40A79 = BANK_A(1).m_40A78 = c_70BB2;
+                            BANK_A(1).ivvtpwm = BANK_A(1).m_40A78 = c_ivvtpwm_rtd_ex;
                         }
-                        s_FE32 = TO_FE3X(BANK_A(1).m_40A79);
+                        s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm);
                         _bfld(CCM5_FF24, CCM_CH0, 0);
                         eb_F168 = 0;
                         CC8_FE68 = T8_F052 + i;
@@ -842,7 +907,7 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                             b_FD38_12 = 0;
                             if (i_FB71 <= 2)
                                 i_FB71 = 2;
-                            v_41523 = c_70A93 >> 1;
+                            v_41523 = c_abc_max_ivvt >> 1;
                         } else if (v_41523 == 0) {
                             fmon_fault_type = 8;
                             FLT_A(FLT_072, (const uint8 *)FD_f32C92_072, b_FDBA_8, v_41544, MASK_NOT_0100)
@@ -879,21 +944,21 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
                     PWM_STOP_EX
                     x_E622 = cap_time32_t8(&T8_F052);
                 }
-                BANK_A(1).m_40A79 = BANK_A(1).m_40A81;
-                s_FE32 = TO_FE3X(BANK_A(1).m_40A79);
+                BANK_A(1).ivvtpwm = BANK_A(1).m_40A81;
+                s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm);
             }
-            if ((v_40966 == 1 || v_40966 == 2) && b_FDA2_4) {
+            if ((lv_ivvt_state_act_in == 1 || lv_ivvt_state_act_in == 2) && lv_cam_grd_in) {
                 if (v_40217 == 0) {
                     if (vanos_cam_ctrl_en)
-                        v_40950 = add_s16_sat(v_40950, (sint16)((sint16)sub_s8_sat(v_40212, v_40214) * (sint16)c_70B2E));
+                        v_40950 = add_s16_sat(v_40950, (sint16)((sint16)sub_s8_sat(v_40212, v_40214) * (sint16)c_crlc_cam_ad_ivvt));
                 } else
                     v_40217--;
             } else
                 v_40217 = 3;
-            if ((v_40AD4 == 1 || v_40AD4 == 2) && b_FDA4_4) {
+            if ((lv_ivvt_state_act_ex == 1 || lv_ivvt_state_act_ex == 2) && lv_cam_grd_ex) {
                 if (v_40218 == 0) {
                     if (vanos_cam_ctrl_en)
-                        v_40ABE = add_s16_sat(v_40ABE, (sint16)((sint16)sub_s8_sat(v_40210, v_40211) * (sint16)c_70B2E));
+                        v_40ABE = add_s16_sat(v_40ABE, (sint16)((sint16)sub_s8_sat(v_40210, v_40211) * (sint16)c_crlc_cam_ad_ivvt));
                 } else
                     v_40218--;
             } else
@@ -902,11 +967,11 @@ void vanos_bank_a_ctrl_init(void) /* 430069: 0x32C92 */
         break;
     }
 end:
-    if (b_FD38_15 || vanos_cam_ctrl_en) {
-        i = add_u16_sat(add_u16_sat(c_70B0B, c_70B0A) >> 1, 0x93);
-        v_40C0E = sub_u16_sat(sub_u16_sat(i, v_40970), v_40ADE);
+    if (lv_ivvt_act || vanos_cam_ctrl_en) {
+        i = add_u16_sat(add_u16_sat(c_cam_op_in, c_cam_op_ex) >> 1, 0x93);
+        vo_sp = sub_u16_sat(sub_u16_sat(i, cam_sp_in), cam_sp_ex);
         if (!b_FD3A_3)
-            v_40C08 = sub_u16_sat(sub_u16_sat(i, v_40972), v_40AE0);
+            vo = sub_u16_sat(sub_u16_sat(i, cam_av_in), cam_av_ex);
         else
             b_FD3A_3 = 0;
         vo_cor_calc();
@@ -919,7 +984,7 @@ end:
 }
 
 extern uint16 f_5135C(uint32 x);
-extern uint16 f_51BFE(uint16 a, uint16 b);
+extern uint16 sub_u16_sat(uint16 a, uint16 b);
 extern uint32 x_E590, x_E594, x_E59E, x_E5A2;
 extern volatile uint8 i_FBDF;
 extern bit b_FD28_4;
@@ -934,16 +999,16 @@ void vanos_intake_target_step(void) /* 430069: 0x34BAA */
             b_FD28_4 = 0;
 #endif
             v_4092C = x_E594;
-            x = f_51BFE(((uint16)i_FBDC << 4) + (f_5135C(x_E590) >> 12), v_4094A);
+            x = sub_u16_sat(((uint16)i_FBDC << 4) + (f_5135C(x_E590) >> 12), v_4094A);
             if (x > 0x03C0)
                 x -= 0x03C0;
             if (x > 0x00FF)
-                v_40973 = 0xFF;
+                cam_av_in_raw = 0xFF;
             else
-                v_40973 = (uint8)x;
+                cam_av_in_raw = (uint8)x;
         }
     } else {
-        v_40973 = c_70B09;
+        cam_av_in_raw = c_cam_ini_in;
     }
 }
 
@@ -954,15 +1019,15 @@ void vanos_exhaust_target_step(void) /* 430069: 0x34C10 */
     if (!b_FDB2_3) {
         if (b_FD7C_5) {
             v_40A9A = x_E5A2;
-            x = f_51BFE(v_40AB8, ((uint16)i_FBDF << 4) + (f_5135C(x_E59E) >> 12));
+            x = sub_u16_sat(v_40AB8, ((uint16)i_FBDF << 4) + (f_5135C(x_E59E) >> 12));
             if (x > 0x03C0)
                 x -= 0x03C0;
             if (x > 0x00FF)
-                v_40AE1 = 0xFF;
+                cam_av_ex_raw = 0xFF;
             else
-                v_40AE1 = (uint8)x;
+                cam_av_ex_raw = (uint8)x;
         }
     } else {
-        v_40AE1 = c_70B08;
+        cam_av_ex_raw = c_cam_ini_ex;
     }
 }

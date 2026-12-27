@@ -17,7 +17,7 @@ typedef unsigned long far_uint32;
 /* target types of _huge pointers: 24-bit linear address, accessed with EXTS */
 typedef unsigned char huge_uint8;
 typedef unsigned int huge_uint16;
-/* i_FD9C bits 0-5 as a 6-bit field */
+/* state_engine_2 bits 0-5 as a 6-bit field */
 struct fd9c { uint16 lo6 : 6; uint16 : 10; };
 /* One tree, several programs.  The build passes -DSW_VERSION=430037, 430055, 430056, 430064, 430066, 430069 (default) or 430070.
    Codebase lineage is expressed via SW_GEN (version order 430037 < 430055 < 430056 < 430064 < 430066 < 430069; 430070 is a special 43261N10 variant built on the
@@ -97,6 +97,6 @@ struct fd9c { uint16 lo6 : 6; uint16 : 10; };
 /* offset-binary encodings: the stored value is the signed value + OFS16_ZERO (OFS8_ZERO for bytes) */
 #define OFS16_ZERO  0x8000
 #define OFS8_ZERO   0x80
-/* a word whose high or low byte is also read on its own (bank records, v_40C2A) */
+/* a word whose high or low byte is also read on its own (bank records, vls_eol_maf_integral) */
 union w16b { uint16 w; struct { uint8 lo, hi; } b; };
 #include "views.h"

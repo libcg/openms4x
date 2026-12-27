@@ -21,13 +21,13 @@ inline bit nzw(uint16 x) { return x != 0; }
     b7 = 0; l0 = 0; l1 = 0; l2 = 0; l3 = 0; w8 = 0; w16 = 0; \
     s = k; ad = a0; cnt = 0;
 
-#define RST0 RST(v_40F6D, v_40F74, v_40F76, v_40F78, v_40F7A, v_40F6E, v_40F7C, v_40DB2, c_nr_r_ls_up_mes, v_40DC0, v_40DC8, v_40DB0)
+#define RST0 RST(v_40F6D, v_40F74, v_40F76, v_40F78, v_40F7A, v_40F6E, v_40F7C, v_40DB2, c_nr_r_ls_up_mes, v_40DC0, r_ls_up_1, v_40DB0)
 
-#define RST1 RST(v_40F85, v_40F8C, v_40F8E, v_40F90, v_40F92, v_40F86, v_40F94, v_40F20, c_nr_r_ls_up_mes, v_40F2E, v_40F36, v_40F1E)
+#define RST1 RST(v_40F85, v_40F8C, v_40F8E, v_40F90, v_40F92, v_40F86, v_40F94, v_40F20, c_nr_r_ls_up_mes, v_40F2E, r_ls_up_2, v_40F1E)
 
-#define RST2 RST(v_40FAD, v_40FB4, v_40FB6, v_40FB8, v_40FBA, v_40FAE, v_40FBC, v_40DB3, c_nr_r_ls_down_mes, v_40DC2, v_40DCA, v_40DB1)
+#define RST2 RST(v_40FAD, v_40FB4, v_40FB6, v_40FB8, v_40FBA, v_40FAE, v_40FBC, v_40DB3, c_nr_r_ls_down_mes, v_40DC2, r_ls_down_1, v_40DB1)
 
-#define RST3 RST(v_40FC5, v_40FCC, v_40FCE, v_40FD0, v_40FD2, v_40FC6, v_40FD4, v_40F21, c_nr_r_ls_down_mes, v_40F30, v_40F38, v_40F1F)
+#define RST3 RST(ctr_cycnr_lsh_diag_down_2, v_40FCC, v_40FCE, r_mv_ls_diag_down_2, v_40FD2, v_40FC6, r_mv_ls_diag_down_1, v_40F21, c_nr_r_ls_down_mes, v_40F30, r_ls_down_2, v_40F1F)
 
 extern const uint8 c_abc_inc_vdmtl; /* 430069: 0x70A77 */
 extern const uint8 c_abc_max_vdmtl;    /* 430069: 0x70AC2 */
@@ -80,18 +80,18 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         v_410D9 = 0;
         x_E1E0 = 0;
         x_E1E2 = 0;
-        x_E202 = 0;
-        x_E204 = 0;
-        x_E206 = 0;
-        x_E208 = 0;
-        x_E20A = 0;
-        x_E20C = 0;
-        x_E20E = 0;
-        x_E210 = 0;
-        x_E212 = 0;
-        x_E214 = 0;
-        x_E216 = 0;
-        x_E218 = 0;
+        id_mis_1 = 0;
+        id_mis_5 = 0;
+        id_mis_3 = 0;
+        id_mis_6 = 0;
+        id_mis_2 = 0;
+        id_mis_4 = 0;
+        mis_sum_carb_1 = 0;
+        mis_sum_carb_5 = 0;
+        mis_sum_carb_3 = 0;
+        mis_sum_carb_6 = 0;
+        mis_sum_carb_2 = 0;
+        mis_sum_carb_4 = 0;
 #if SW_GEN >= 430064
         RST0
         RST1
@@ -115,17 +115,17 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         v40133_mask_clr(1);
         b_FD3C_13 = 0;
         b_FD3C_12 = 0;
-        b_FD3C_6 = 0;
-        b_FD3C_7 = 0;
-        b_FD3C_8 = 0;
-        b_FD3C_9 = 0;
-        b_FD3C_10 = 0;
-        b_FD3C_11 = 0;
+        lv_vls_down_afl_1 = 0;
+        lv_vls_down_afl_2 = 0;
+        lv_vls_down_afr_1 = 0;
+        lv_vls_down_afr_2 = 0;
+        lv_vls_down_maf_int_puc = 0;
+        lv_vls_down_maf_int = 0;
         BANK_B(0).m_40D0F = 0x80;
         BANK_B(1).m_40D0F = 0x80;
         v_403DB = 0;
-        v_40C20 = 0;
-        v_40C22 = 0;
+        maf_int_puc_vls_down = 0;
+        maf_int_vls_down = 0;
         BANK_A(1).m_40AB6 = 0;
         BANK_A(1).m_40AB8 = 0;
 #if SW_GEN < 430055
@@ -154,7 +154,7 @@ void ds2_adapt_init_and_reset(void) /* 430069: 0x407AA */
         }
         if (b_FD56_0) {
             b_FD56_0 = 0;
-            FLT_CHECK(FLT_154, c_6DDCA, 1, 1, b_FDC4_10)
+            FLT_CHECK(FLT_154, c_6DDCA, 1, 1, lv_err_dmtlm)
             if (nzw(FMON(FLT_152).flags & 1)) {
                 FLT_CHECK(FLT_152, c_6DD9E, c_abc_max_dmtl, c_abc_max_dmtl, flt_dmtl_pump_stage)
             }

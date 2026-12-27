@@ -199,6 +199,342 @@ extern uint32 ccp_mta_addr;                  /* 430069: 0x41AB8; CCP Memory Tran
  * resolves each bit address and 430037 remap with zero codegen change.
  * ========================================================================== */
 
+/* Named bit flags. The compiler remaps the 430069 word and bit together. */
+#define lv_err_conv_mon                          b_FD08_0
+#define lv_off_mtc_mon                           b_FD08_1
+#define lv_n_lim_req_mon                         b_FD08_2
+#define lv_off_iv_mon                            b_FD08_3
+#define lv_iv_trans_mon                          b_FD08_4
+#define lv_err_tqi_n_max_mon                     b_FD08_5
+#define lv_err_n_32_mon                          b_FD08_6
+#define lv_err_pvs_mon                           b_FD08_7
+#define lv_err_pvs_ratio_mon                     b_FD08_8
+#define lv_err_tqi_av_mon                        b_FD08_9
+#define lv_tqi_lim                               b_FD08_14
+#define lv_tqr_iga_act                           b_FD0A_1
+#define lv_tqi_lim_act                           b_FD0A_2
+#define lv_msr_inh_mon                           b_FD0A_5
+#define lv_amt_inh_mon                           b_FD0A_6
+#define lv_boff_mon                              b_FD0A_8
+#define lv_cru_inh_mon                           b_FD0A_9
+#define lv_err_maf_mon                           b_FD0A_10
+#define lv_err_tps_mon                           b_FD0A_11
+#define lv_n_lim_etc_mon                         b_FD0A_12
+#define lv_tqi_mon_act_mon                       b_FD0A_13
+#define lv_brake_mon                             b_FD0A_14
+#define lv_err_v_ref_1_mon                       b_FD0A_15
+#define lv_err_v_ref_2_mon                       b_FD0C_0
+#define lv_err_tq_loss_mon                       b_FD0C_1
+#define lv_err_tqi_isc_mon                       b_FD0C_2
+#define lv_igk_mon                               b_FD0C_3
+#define lv_mtcpwm_diag_cur_off                   b_FD0C_4
+#define lv_mtc_ctl_1_err                         b_FD0C_6
+#define lv_mtc_ctl_2_err                         b_FD0C_7
+#define lv_mtc_ctl_3_err                         b_FD0C_8
+#define lv_mtc_cur_off                           b_FD0C_9
+#define lv_mtc_diag_cur_off                      b_FD0C_10
+#define lv_mtcpwm_hys_act                        b_FD0C_11
+#define lv_tps_ad_mec_bol                        b_FD0C_12
+#define lv_mtcpwm_close_act                      b_FD0C_13
+#define lv_tps_sp_pos                            b_FD0C_14
+#define lv_tps_chg_pos                           b_FD0C_15
+#define lv_kd                                    b_FD0E_1
+#define lv_pvs_err                               b_FD0E_2
+#define lv_pvs_av_stat                           b_FD0E_8
+#define lv_pvs_bls_bts_not_plaus                 b_FD0E_9
+#define lv_err_v_ref_1                           b_FD0E_12
+#define lv_err_v_ref_2                           b_FD0E_13
+#define lv_pvs_err_pred                          b_FD0E_14
+#define lv_pvs_ratio_err                         b_FD0E_15
+#define lv_pvs_srcl_1                            b_FD10_0
+#define lv_pvs_srcl_2                            b_FD10_1
+#define lv_pvs_h_r_1                             b_FD10_2
+#define lv_pvs_h_r_2                             b_FD10_3
+#define lv_pvs_err_1                             b_FD10_6
+#define lv_pvs_err_2                             b_FD10_7
+#define lv_diag_safm_intr                        b_FD10_11
+#define lv_diag_safm_intr_cdn                    b_FD10_12
+#define lv_sa_diag_glob_err                      b_FD10_13
+#define lv_sa_t_diag_start                       b_FD10_14
+#define lv_sap_sav_act                           b_FD10_15
+#define lv_teg_up_mes_grd_max_1                  b_FD12_4
+#define lv_teg_up_mes_grd_max_2                  b_FD12_5
+#define lv_teg_down_mes_grd_max_2                b_FD12_6
+#define lv_tps_ad_cur_off                        b_FD14_2
+#define lv_tps_ad_diag_cur_off                   b_FD14_3
+#define lv_n_lim_tps_ad                          b_FD14_4
+#define lv_tps_err                               b_FD14_8
+#define lv_tps_maf_err_1                         b_FD14_11
+#define lv_tps_maf_err_2                         b_FD14_12
+#define lv_tps_ratio_err                         b_FD14_13
+#define lv_tps_diag_cur_off                      b_FD14_14
+#define lv_n_lim_etc_lih                         b_FD14_15
+#define lv_n_lim_etc_lih_rev                     b_FD16_0
+#define lv_mtc_lih_cur_off                       b_FD16_1
+#define lv_iga_cor_asr_act                       b_FD16_8
+#define lv_tps_close_dir                         b_FD16_9
+#define dyn_zw_eingriff                          b_FD16_10
+#define lv_iga_cor_lim_dyn                       b_FD16_11
+#define lv_iscl                                  b_FD16_13
+#define lv_err_wheel                             b_FD16_14
+#define lv_cru_fatal_err                         b_FD16_15
+#define lv_cru_vlimit_act                        b_FD18_0
+#define lv_cru_main_swi                          b_FD18_1
+#define lv_cru_off_by_asr_esp_ctl                b_FD18_5
+#define lv_cru_overt_act                         b_FD18_7
+#define lv_cru_off_irr                           b_FD18_12
+#define lv_aj_act                                b_FD18_15
+#define lv_mil_on                                b_FD1C_9
+#define lv_req_shiftlock                         b_FD1C_13
+#define lv_teng_state                            b_FD1E_3
+#define state_cc_aj                              b_FD1E_7
+#define lv_t_rel_can_rec                         b_FD1E_8
+#define lv_tam_rec                               b_FD1E_10
+#define lv_asr_act                               b_FD1E_11
+#define lv_msr_act                               b_FD1E_12
+#define lv_swi_wup                               b_FD1E_15
+#define lv_eng_stop                              b_FD20_1
+#define lv_city                                  b_FD20_3
+#define lv_hpa                                   b_FD20_4
+#define lv_amt_act                               b_FD20_6
+#define lv_amt_es                                b_FD20_7
+#define lv_gp                                    b_FD20_12
+#define lv_dev_pste                              b_FD22_0
+#define lv_plaus_asr                             b_FD22_12
+#define lv_plaus_msr                             b_FD22_13
+#define lv_plaus_asr_ctl                         b_FD22_14
+#define lv_plaus_esp_ctl                         b_FD22_15
+#define lv_ecf_act                               b_FD24_8
+#define lv_ld_fsd                                b_FD24_14
+#define lv_dyn_lim_1_act                         b_FD26_12
+#define lv_dyn_lim_2_act                         b_FD26_13
+#define lv_tps_lih_1_act                         b_FD26_14
+#define lv_tps_lih_2_act                         b_FD26_15
+#define lv_cs_diag                               b_FD28_1
+#define lv_ebr_det_act                           b_FD28_2
+#define lv_er_carb_b4                            b_FD2A_2
+#define lv_mis_state                             b_FD2A_3
+#define lv_mis_a_state                           b_FD2A_4
+#define lv_seg_ad_state                          b_FD2A_6
+#define lv_er_fade_out                           b_FD2A_7
+#define lv_mis_state_off_iv                      b_FD2A_8
+#define lv_seg_ad_act_state                      b_FD2A_9
+#define lv_t_seg_tooth_err                       b_FD2A_10
+#define lv_t_seg_ad_err                          b_FD2A_11
+#define lv_er_delay_st                           b_FD2A_13
+#define lv_tra_iga                               b_FD30_4
+#define lv_ign_coil                              b_FD32_3
+#define lv_cycnr_is                              b_FD36_0
+#define lv_n_dyw                                 b_FD36_2
+#define lv_isapwm_dyw                            b_FD36_3
+#define lv_ivvt_act                              b_FD38_15
+#define lv_ch_2_ivvt                             b_FD3A_6
+#define lv_tra_knk                               b_FD3A_15
+#define lv_vls_down_afl_1                        b_FD3C_6
+#define lv_vls_down_afl_2                        b_FD3C_7
+#define lv_vls_down_afr_1                        b_FD3C_8
+#define lv_vls_down_afr_2                        b_FD3C_9
+#define lv_vls_down_maf_int_puc                  b_FD3C_10
+#define lv_vls_down_maf_int                      b_FD3C_11
+#define lv_cat_afr_hst_1                         b_FD3E_5
+#define lv_cat_afr_hst_2                         b_FD3E_6
+#define lv_cat_afr_puc_1                         b_FD3E_7
+#define lv_cat_afr_puc_2                         b_FD3E_8
+#define lv_cat_afr_sap_1                         b_FD3E_9
+#define lv_cat_afr_ch_2                          b_FD3E_10
+#define lv_cat_afr_ch_1                          b_FD3E_11
+#define lv_cat_afr_sap_2                         b_FD3E_12
+#define lv_fsd_pu_puc_reac                       b_FD40_1
+#define lv_rly_acc_trig_vl                       b_FD44_2
+#define lv_ct                                    b_FD44_3
+#define lv_state_rr                              b_FD46_12
+#define lv_ci_cop_step2_1                        b_FD4C_7
+#define lv_ci_cop_step2_2                        b_FD4C_8
+#define lv_cop_cdn_beg_1                         b_FD4C_9
+#define lv_cop_cdn_beg_2                         b_FD4C_10
+#define lv_t_cop_step2_1                         b_FD4C_11
+#define lv_t_cop_step2_2                         b_FD4C_12
+#define lv_rest                                  b_FD4E_4
+#define lv_cd_cop_1                              b_FD4E_6
+#define lv_cd_cop_2                              b_FD4E_7
+#define lv_ci_cop_1                              b_FD4E_8
+#define lv_ci_cop_2                              b_FD4E_9
+#define lv_diag_vplaus                           b_FD50_10
+#define lv_supp_st_act                           b_FD50_11
+#define lv_ch_2_red_act                          b_FD52_6
+#define lv_ch_2_intr                             b_FD52_7
+#define lv_ch_2_iga                              b_FD52_8
+#define lv_ti_ch                                 b_FD52_14
+#define lv_ch_act_iga                            b_FD54_2
+#define lv_req_pwl_dmtl                          b_FD54_9
+#define lv_ena_leak_dmtl                         b_FD54_10
+#define lv_fuc_can                               b_FD54_14
+#define lv_clr_fsp_dmtl                          b_FD56_4
+#define lv_clr_ftl                               b_FD56_6
+#define lv_cps_closed                            b_FD56_7
+#define lv_cur_dmtl_cor_fil                      b_FD56_8
+#define lv_cur_dmtl_ref_dif_max                  b_FD56_9
+#define lv_cyc_dmtl                              b_FD56_10
+#define lv_cyc_rough_leak                        b_FD56_11
+#define lv_cyc_rough_leak_mode6                  b_FD56_12
+#define lv_cyc_rough_leak_susp                   b_FD56_13
+#define lv_cyc_small_leak                        b_FD58_0
+#define lv_cyc_small_leak_mode6                  b_FD58_1
+#define lv_det_fuc_open                          b_FD58_3
+#define lv_det_refu                              b_FD58_4
+#define lv_dist_det_rough_leak                   b_FD58_5
+#define lv_dist_dmtl_min                         b_FD58_7
+#define lv_dmtl_act                              b_FD58_8
+#define lv_dmtl_pump_on                          b_FD58_11
+#define lv_dmtl_rst_rough_leak                   b_FD58_12
+#define lv_dmtl_stop                             b_FD58_13
+#define lv_dmtls_on                              b_FD58_14
+#define lv_dr_dmtl                               b_FD58_15
+#define lv_dr_dmtl_pump                          b_FD5A_0
+#define lv_dr_dmtls                              b_FD5A_1
+#define lv_ena_fco_diag                          b_FD5A_2
+#define lv_ena_ftl_diag                          b_FD5A_3
+#define lv_ena_ftl_ini                           b_FD5A_4
+#define lv_ena_main_dmtl                         b_FD5A_5
+#define lv_ena_osc_rough_leak_mes                b_FD5A_6
+#define lv_ena_osc_small_leak_mes                b_FD5A_7
+#define lv_ena_rough_leak_1                      b_FD5A_8
+#define lv_ena_rough_leak_2                      b_FD5A_9
+#define lv_ena_rough_leak_3                      b_FD5A_10
+#define lv_ena_rough_leak_4                      b_FD5A_12
+#define lv_ena_rough_leak_mes                    b_FD5A_13
+#define lv_ena_rough_leak_mes_only               b_FD5A_14
+#define lv_ena_small_leak_1                      b_FD5C_0
+#define lv_ena_small_leak_mes                    b_FD5C_2
+#define lv_ena_small_leak_mes_end                b_FD5C_3
+#define lv_ena_small_leak_refu                   b_FD5C_5
+#define lv_ena_small_leak_refu_1                 b_FD5C_6
+#define lv_ena_small_leak_refu_2                 b_FD5C_7
+#define lv_err_det_dmtl_max                      b_FD5C_9
+#define lv_err_det_dmtl_min                      b_FD5C_10
+#define lv_err_det_rough_leak_min                b_FD5C_11
+#define lv_err_det_small_leak_min                b_FD5C_12
+#define lv_err_dr_dmtl                           b_FD5C_13
+#define lv_err_rough_leak                        b_FD5C_14
+#define lv_err_small_leak                        b_FD5C_15
+#define lv_fco_diag_max                          b_FD5E_0
+#define lv_fco_diag_min                          b_FD5E_1
+#define lv_fco_h_ftl                             b_FD5E_2
+#define lv_ftl_dec                               b_FD5E_5
+#define lv_ftl_dec_igk_on                        b_FD5E_6
+#define lv_ftl_diag                              b_FD5E_7
+#define lv_ftl_dif_ign_off                       b_FD5E_8
+#define lv_ftl_dmtl_max                          b_FD5E_9
+#define lv_ftl_dmtl_min                          b_FD5E_10
+#define lv_ftl_dyn                               b_FD5E_12
+#define lv_ftl_inc                               b_FD5E_13
+#define lv_ftl_inc_igk_on                        b_FD5E_14
+#define lv_rd_ftl                                b_FD60_9
+#define lv_ref_leak_rough_leak_susp              b_FD62_1
+#define lv_refu                                  b_FD62_2
+#define lv_refu_1                                b_FD62_3
+#define lv_refu_dmtl                             b_FD62_4
+#define lv_refu_end                              b_FD62_5
+#define lv_refu_rls_diag                         b_FD62_7
+#define lv_refu_val                              b_FD62_8
+#define lv_refu_val_1                            b_FD62_9
+#define lv_req_cps_close_rough                   b_FD62_11
+#define lv_req_ena_rough_leak                    b_FD62_13
+#define lv_req_pwl_rough_leak                    b_FD62_14
+#define lv_req_pwl_small_leak                    b_FD62_15
+#define lv_rough_leak_susp_1                     b_FD64_1
+#define lv_rough_leak_susp_2                     b_FD64_3
+#define lv_rough_leak_susp_3                     b_FD64_4
+#define lv_rough_leak_susp_4                     b_FD64_5
+#define lv_rough_leak_susp_set                   b_FD64_6
+#define lv_sdr_dmtl                              b_FD64_7
+#define lv_t_dly_dmtl_pwl                        b_FD64_11
+#define lv_thd_cur_dmtl_dif_mes                  b_FD64_12
+#define lv_vb_dif_max                            b_FD64_13
+#define lv_vb_dmtl_fil                           b_FD64_14
+#define lv_vb_range_dmtl                         b_FD64_15
+#define lv_dmtl_eol                              b_FD66_5
+#define lv_err_sig_dmtl                          b_FD66_11
+#define lv_rough_leak_mes_len                    b_FD66_12
+#define lv_small_leak_mes_len                    b_FD66_13
+#define lv_chk_dmtl_vld                          b_FD66_14
+#define lv_ctr_cnl_small_leak_mes                b_FD66_15
+#define lv_ena_main_dmtl_fuc                     b_FD68_12
+#define lv_req_rough_leak                        b_FD68_13
+#define lv_ena_fuc                               b_FD68_14
+#define lv_req_obd_diag                          b_FD68_15
+#define lv_fuc_open                              b_FD6A_3
+#define lv_fuc_int                               b_FD6A_4
+#define lv_knk_1___6                             b_FD6A_14
+#define lv_knk_1                                 b_FD6A_15
+#define lv_knk_5                                 b_FD6C_0
+#define lv_knk_3                                 b_FD6C_1
+#define lv_knk_6                                 b_FD6C_2
+#define lv_knk_2                                 b_FD6C_3
+#define lv_knk_4                                 b_FD6C_4
+#define lv_run_eng                               b_FD7A_3
+#define lv_syn_eng                               b_FD7A_4
+#define lv_cru_new_data                          b_FD7E_4
+#define lv_err_mu                                b_FD7E_13
+#define lv_err_tmp_mu                            b_FD7E_14
+#define lv_off_mtc_iv_mu_mon                     b_FD80_2
+#define lv_tqi_mon_act_mon2                      b_FD86_0
+#define lv_n_lim_etc_mon2                        b_FD86_1
+#define lv_err_conv_mon2                         b_FD86_2
+#define lv_err_n_32_mon2                         b_FD86_3
+#define lv_err_tqi_isc_mon2                      b_FD86_4
+#define lv_err_tq_loss_mon2                      b_FD86_5
+#define lv_err_pvs_mon2                          b_FD86_6
+#define lv_err_tps_mon2                          b_FD86_7
+#define lv_err_maf_mon2                          b_FD86_8
+#define lv_err_tran_ena_mon2                     b_FD86_11
+#define lv_ch_act_iga_mon2                       b_FD86_13
+#define lv_es_mon2                               b_FD86_14
+#define lv_st_mon2                               b_FD86_15
+#define lv_n_lim_req_mon2                        b_FD88_10
+#define lv_off_mtc_iv_mu_mon2                    b_FD88_11
+#define lv_off_iv_mon2                           b_FD88_12
+#define lv_off_mtc_mon2                          b_FD88_13
+#define lv_err_tqi_av_mon2                       b_FD88_14
+#define lv_err_tqi_n_max_mon2                    b_FD88_15
+#define lv_ld                                    b_FD94_3
+#define lv_ast                                   b_FD9A_3
+#define lv_wup                                   b_FD9A_4
+#define lv_cop_1                                 b_FD9A_6
+#define lv_sawup                                 b_FD9A_7
+#define lv_cop_2                                 b_FD9A_9
+#define lv_fl                                    b_FD9A_10
+#define lv_reac                                  b_FD9A_12
+#define lv_vs_max_fcut                           b_FD9A_14
+#define lv_n_max                                 b_FD9A_15
+#define lv_accin                                 b_FD9C_7
+#define lv_err_diag                              b_FD9E_0
+#define lv_err_carb                              b_FD9E_1
+#define lv_knk_act                               b_FD9E_2
+#define lv_n_dyn                                 b_FD9E_8
+#define knk_ad_circuit_1                         b_FD9E_10
+#define knk_ad_ron                               b_FD9E_11
+#define lv_knk_lih                               b_FD9E_13
+#define lv_cam_grd_in                            b_FDA2_4
+#define lv_ivvt_ad_t_in                          b_FDA2_7
+#define lv_cam_grd_ex                            b_FDA4_4
+#define lv_ivvt_ad_t_ex                          b_FDA4_7
+#define lv_lam_slow                              b_FDA8_1
+#define lv_fsd_lock                              b_FDA8_5
+#define lv_sa_diag_cdn                           b_FDAA_9
+#define lv_t_diag_sa                             b_FDAA_10
+#define lv_sav_diag_cnl                          b_FDAA_15
+#define lv_err_vls_down_act_chk_1                b_FDB6_4
+#define lv_err_vls_down_act_chk_2                b_FDB6_5
+#define lv_err_rly_main                          b_FDBE_1
+#define lv_err_tqi_lim                           b_FDC0_3
+#define lv_err_amp                               b_FDC2_5
+#define lv_err_cs                                b_FDC4_2
+#define lv_err_dmtlm                             b_FDC4_10
+#define lv_hdmtl_on                              b_FDCE_4
+#define lv_im_ef                                 b_FDCE_6
+#define lv_vim                                   b_FDCE_13
+
 /* ---- System & Scheduler ---- */
 #define flag_igk_on              b_FD78_6    /* ignition key KL15 / ECU supply active */
 #define flag_task_q_hi_ovf       b_FD84_6    /* high-priority task ring overflow */
@@ -495,12 +831,19 @@ extern bit b_FDFE_9, b_FF10_11, b_FFC8_7, b_FFCA_7, b_FFD0_5, b_FFD4_3, b_FFD6_3
 extern bit b_FDE0_0, b_FDE0_1, b_FDE0_2, b_FDE0_3, b_FDE0_4, b_FDE0_5;
 extern bit b_FDE2_0, b_FDE2_1, b_FDE2_2, b_FDE2_3, b_FDE2_4, b_FDE2_5;
 extern bit b_FDE4_0, b_FDE4_1, b_FDE4_2, b_FDE4_3, b_FDE4_4, b_FDE4_5;
-extern sint16 i_FDAA, v_4072C, v_40AC6, v_41B16, x_E51C;
+extern sint16 sa_flags; /* 430069: 0xFDAA */
+extern sint16 cur_dmtl_cor_fil_refu_hpf; /* 430069: 0x41B16 */
+extern sint16 v_4072C, v_40AC6, x_E51C;
 extern sint32 x_E516;
 extern sint8 v_404B5, v_404B6, v_404B7;
 extern uint16 i_F632, i_F638, i_F63A, i_F63C, i_F802, i_F804, i_F806, i_F808, i_F80A, i_F8E0;
 extern uint16 i_F8E2, i_F8E4, i_F8F8, i_F902, i_F904, i_F910, i_FCA0, i_FCA2, i_FD00, i_FD8C;
-extern uint16 i_FD8E, i_FD90, i_FD92, i_FD96, i_FD9E, i_FDA2, i_FDA4, i_FDA6, i_FDA8;
+extern uint16 diag_tev_flags; /* 430069: 0xFD96 */
+extern uint16 state_engine_4; /* 430069: 0xFD9E */
+extern uint16 ivvt_in_flags; /* 430069: 0xFDA2 */
+extern uint16 ivvt_ex_flags; /* 430069: 0xFDA4 */
+extern uint16 lam_state_3; /* 430069: 0xFDA8 */
+extern uint16 i_FD8E, i_FD90, i_FD92, i_FDA6;
 extern uint16 i_FDAC, i_FDB2[], i_FDD2, i_FDE0, i_FDE2, i_FDE4, i_FDE8, v37_40538, v37_40560, v37_40CE8;
 extern uint16 v37_40CEA, v37_40E46, v37_40E48, v_404C4, v_404C6, v_404CC, v_404CE, v_404D2;
 extern uint16 v_404F0, v_404F2, v_40500, v_40510, v_40512, v_40518, v_4051A, v_40520, v_40522, v_40524;
@@ -518,22 +861,22 @@ extern uint16 v_405A6;
 extern uint16 teg_down_mes_2; /* 430069: 0x405A8 */
 extern uint16 teg_up_mes_1;   /* 430069: 0x405AA */
 extern uint16 teg_up_mes_2;   /* 430069: 0x405AC */
-extern uint16 v_405B2;
-extern uint16 v_405B4;
+extern uint16 temp_mmv_sub_ex_stop_up; /* 430069: 0x405B2 */
+extern uint16 temp_mmv_sub_ex_stop_down; /* 430069: 0x405B4 */
 extern uint16 temp_mmv_sub_wall_down_1; /* 430069: 0x405BA */
 extern uint16 temp_mmv_sub_wall_up_1; /* 430069: 0x405BE */
-extern uint16 v_405C2;
-extern uint16 v_405C4;
+extern uint16 temp_mmv_wall_stop_down; /* 430069: 0x405C2 */
+extern uint16 temp_mmv_wall_stop_up; /* 430069: 0x405C4 */
 extern uint16 v_teg_up_mes_1;   /* 430069: 0x405CA */
 extern uint16 v_teg_up_mes_2;   /* 430069: 0x405CC */
 extern uint16 v_teg_down_mes_2; /* 430069: 0x405CE */
-extern uint16 v_40674;
-extern uint16 v_40676;
+extern uint16 maf_int_puc_temp_sub; /* 430069: 0x40674 */
+extern uint16 maf_int_temp_down; /* 430069: 0x40676 */
 extern uint16 v_40678;
 extern uint16 egy_dew_end_st_down; /* 430069: 0x40684 */
 extern uint16 egy_dew_end_st_up;   /* 430069: 0x40686 */
-extern uint16 v_40688;
-extern uint16 v_4068A;
+extern uint16 egy_dew_stop_down; /* 430069: 0x40688 */
+extern uint16 egy_dew_stop_up; /* 430069: 0x4068A */
 extern uint16 t_es_dew; /* 430069: 0x4068C */
 extern uint16 v_4068E;
 extern uint16 v_40690;
@@ -542,17 +885,18 @@ extern uint16 v_40694;
 extern uint16 v_40696;
 extern uint16 v_40698;
 extern uint16 v_4069A, v_4069C, v_406AA, v_406B8, v_406BC, v_406CC;
-extern sint16 v_406BA;
+extern sint16 ac_cru; /* 430069: 0x406BA */
 extern uint16 v_406D6, v_406D8, v_406DA, v_406DC, v_406DE, v_406E0, v_406E2, v_406E4, v_406E6;
-extern uint16 v_406E8, v_406EA;
-extern uint16 v_406F4;
+extern uint16 t_iga_inc_aj_resi; /* 430069: 0x406EA */
+extern uint16 v_406E8;
+extern uint16 wheel; /* 430069: 0x406F4 */
 extern uint16 v_406F6;
 extern uint16 v_406F8;
-extern uint16 v_406FA;
+extern uint16 t_es; /* 430069: 0x406FA */
 extern uint16 v_406FC;
 extern uint16 km_ctr; /* 430069: 0x406FE */
 extern uint16 v_40702;
-extern uint16 v_40706;
+extern uint16 t_rel_can_es; /* 430069: 0x40706 */
 extern uint16 v_40708;
 extern uint16 v_40712;
 extern uint16 v_40716;
@@ -560,35 +904,45 @@ extern uint16 v_4071C;
 extern uint16 v_4071E;
 extern uint16 cppwm;     /* 430069: 0x40720 */
 extern uint16 cppwm_cps; /* 430069: 0x40722 */
-extern uint16 v_40724;
+extern uint16 cppwm_max_cor; /* 430069: 0x40724 */
 extern uint16 v_40726;
 extern uint16 v_40728;
 extern uint16 v_4072A;
 extern uint16 v_4072E;
-extern uint16 v_40730;
-extern uint16 v_40736;
+extern uint16 lam_mv_dif_cp_cor; /* 430069: 0x40730 */
+extern uint16 lammw_te_vers; /* 430069: 0x40736 */
 extern uint16 v_40738;
 extern uint16 lam_cp; /* 430069: 0x4073A */
 extern uint16 v_4073C;
-extern uint16 v_4073E;
-extern uint16 v_40740;
-extern uint16 v_40742;
+extern uint16 t_cp; /* 430069: 0x4073E */
+extern uint16 cppwm_clc; /* 430069: 0x40740 */
+extern uint16 lam_mv_beg; /* 430069: 0x40742 */
 extern uint16 v_40744;
-extern uint16 v_40750, v_40752, v_40754, v_40756, v_40758, v_4075C, v_4075E, v_40760, v_40762, v_40764;
-extern uint16 v_40768;
-extern uint16 v_4076A;
+extern uint16 ti_cyl_lam_2_5; /* 430069: 0x40750 */
+extern uint16 ti_cyl_lam_1_3; /* 430069: 0x40752 */
+extern uint16 ti_cyl_lam_2_6; /* 430069: 0x40754 */
+extern uint16 ti_cyl_lam_1_2; /* 430069: 0x40756 */
+extern uint16 ti_cyl_lam_2_4; /* 430069: 0x40758 */
+extern uint16 ti_ad_cyl_lam_2_5; /* 430069: 0x4075C */
+extern uint16 ti_ad_cyl_lam_1_3; /* 430069: 0x4075E */
+extern uint16 ti_ad_cyl_lam_2_6; /* 430069: 0x40760 */
+extern uint16 ti_ad_cyl_lam_1_2; /* 430069: 0x40762 */
+extern uint16 ti_ad_cyl_lam_2_4; /* 430069: 0x40764 */
+extern uint16 ctr_t_es_sync_max; /* 430069: 0x40768 */
+extern uint16 ctr_t_diag_cs; /* 430069: 0x4076A */
 extern uint16 v_407E8;
 extern uint16 dist_min; /* 430069: 0x407EC */
-extern uint16 v_407EE;
+extern uint16 ectpwm_tco_i; /* 430069: 0x407EE */
 extern uint16 v_407F0;
 extern uint16 v_407F4[];
-extern uint16 v_40826;
+extern uint16 fac_gr; /* 430069: 0x40826 */
 extern uint16 v_4082E;
 extern uint16 v_40832;
-extern uint16 v_40838, v_4083A;
+extern uint16 t_sum_rst_fsd_1; /* 430069: 0x40838 */
+extern uint16 t_sum_rst_fsd_2; /* 430069: 0x4083A */
 extern uint16 v_40834;
 extern uint16 v_40836;
-extern uint16 v_4083E;
+extern uint16 iga_cs_is; /* 430069: 0x4083E */
 extern uint16 v_40840;
 extern uint16 v_40846;
 extern uint16 v_40848;
@@ -606,47 +960,59 @@ extern uint16 acin_n_sp_is;        /* 430069: 0x40876 */
 extern uint16 isapwm_dri_lgrd_dec; /* 430069: 0x4087A */
 extern uint16 isapwm_dri_lgrd_inc; /* 430069: 0x4087C */
 extern uint16 isapwm_tia_fac;      /* 430069: 0x4087E */
-extern uint16 v_40880;
-extern uint16 v_40886;
-extern sint16 v_4088A;
-extern uint16 v_4088E;
-extern uint16 v_40890;
+extern uint16 isapwm_ad; /* 430069: 0x40880 */
+extern uint16 isapwm_ad_is; /* 430069: 0x40886 */
+extern sint16 isapwm_d_is; /* 430069: 0x4088A */
+extern uint16 isapwm_mmv_is; /* 430069: 0x4088E */
+extern uint16 isapwm_p_is; /* 430069: 0x40890 */
 extern uint16 v_40892;
 extern uint16 v_4089A;
 extern uint16 isapwm_tps; /* 430069: 0x408A0 */
-extern uint16 v_408A2, v_408A4, v_408A6, v_408AC, v_408AE, v_408BA, v_408BC, v_408BE;
-extern uint16 v_408C0, v_408CE, v_408D2, v_408D6, v_408D8, v_408DA;
-extern sint16 v_408C2, v_408C4, v_408DC;
+extern uint16 isapwm_dif; /* 430069: 0x408A2 */
+extern uint16 isapwm_load_1; /* 430069: 0x408A4 */
+extern uint16 isapwm_load_tot; /* 430069: 0x408A6 */
+extern uint16 isapwm_load_accin; /* 430069: 0x408AC */
+extern uint16 isapwm_load_accin_stat; /* 430069: 0x408AE */
+extern uint16 isapwm_load_lgrd; /* 430069: 0x408BC */
+extern uint16 isapwm_load_accin_tra; /* 430069: 0x408BE */
+extern uint16 v_408BA;
+extern uint16 tqi_ctl_dif_mmv; /* 430069: 0x408C0 */
+extern uint16 isapwm_add_pste; /* 430069: 0x408CE */
+extern uint16 isapwm_mmv_diagcps; /* 430069: 0x408D2 */
+extern uint16 v_408D6, v_408D8, v_408DA;
+extern sint16 tqi_min_isa_diag; /* 430069: 0x408C2 */
+extern sint16 tqi_max_isa_diag; /* 430069: 0x408C4 */
+extern sint16 n_dif_mmv; /* 430069: 0x408DC */
 extern uint16 v_408E2;
-extern uint16 v_408E6;
-extern uint16 v_408E8;
+extern uint16 n_sp_add_sif; /* 430069: 0x408E6 */
+extern uint16 ov_isapwm_ini_i_st; /* 430069: 0x408E8 */
 extern uint16 dri_acin_n_sp_is;       /* 430069: 0x408EA */
 extern uint16 dri_n_sp_add_heat;      /* 430069: 0x408EC */
 extern uint16 dri_acin_n_sp_add_heat; /* 430069: 0x408EE */
 extern uint16 dri_n_sp_is;            /* 430069: 0x408F0 */
 extern uint16 n_sp_add_heat;          /* 430069: 0x408F2 */
 extern uint16 acin_n_sp_add_heat;     /* 430069: 0x408F4 */
-extern uint16 n_sp_is;                /* 430069: 0x408F6 */
-extern uint16 v_408F8;
-extern uint16 v_408FA;
+extern uint16 n_sp_is_base;                /* 430069: 0x408F6 */
+extern uint16 vb_mmv; /* 430069: 0x408F8 */
+extern uint16 n_sp_add_bas; /* 430069: 0x408FA */
 extern uint16 v_4090C;
 extern uint16 v_40926;
 extern uint16 v_40948;
 extern uint16 v_4094A;
-extern uint16 v_40C04;
-extern uint16 v_40C06;
+extern uint16 cam_grd_ex; /* 430069: 0x40C04 */
+extern uint16 cam_grd_in; /* 430069: 0x40C06 */
 extern uint16 vo; /* 430069: 0x40C08 */
 extern uint16 v_40C1A;
-extern uint16 v_40C1C;
+extern uint16 knk_pwm; /* 430069: 0x40C1C */
 extern uint16 v_40C1E;
-extern uint16 v_40C20;
-extern uint16 v_40C22;
+extern uint16 maf_int_puc_vls_down; /* 430069: 0x40C20 */
+extern uint16 maf_int_vls_down; /* 430069: 0x40C22 */
 extern uint16 v_40C28;
 extern uint16 maf_int_dly_puc_max; /* 430069: 0x40C2C */
 extern uint16 maf_int_puc;         /* 430069: 0x40C2E */
-extern uint16 v_40C30;
-extern uint16 v_40C32;
-extern uint16 v_40C34;
+extern uint16 maf_int_dly_hst; /* 430069: 0x40C30 */
+extern uint16 maf_int_dly_puc; /* 430069: 0x40C32 */
+extern uint16 maf_int_dly_sap_ch; /* 430069: 0x40C34 */
 extern uint16 v_40C36;
 extern uint16 v_40C38;
 extern uint16 v_40C3A;
@@ -661,47 +1027,60 @@ extern uint16 t_dly_tco_1_2;    /* 430069: 0x40C4A */
 extern uint16 t_dly_tco_2_1;    /* 430069: 0x40C4C */
 extern uint16 t_dly_tco_2_2;    /* 430069: 0x40C4E */
 extern uint16 lam_mv_dif_cp;    /* 430069: 0x40C5E */
-extern uint16 v_40C60;
-extern uint16 v_40C66, v_40C7E;
-extern uint16 v_40CA8, v_40CBA, v_40CBC;
-extern uint16 v_40D60;
-extern uint16 v_40D92, v_40D94;
+extern uint16 lam_mv_dif_cp_ld; /* 430069: 0x40C60 */
+extern uint16 ti_ad_add_mmv_es_1; /* 430069: 0x40C7E */
+extern uint16 v_40C66;
+extern uint16 sum_afl_vls_sa_diag_1; /* 430069: 0x40CA8 */
+extern uint16 v_40CBA, v_40CBC;
+extern uint16 cat_diag_1; /* 430069: 0x40D60 */
+extern uint16 vls_cycnr_afr_ratio_mv_1; /* 430069: 0x40D92 */
+extern uint16 vls_cycnr_afl_ratio_mv_1; /* 430069: 0x40D94 */
 extern uint16 v_40DC0, v_40DC2, v_40DC4, v_40DC6;
-extern uint16 v_40DEC;
-extern uint16 v_40E16, v_40E28, v_40E2A;
-extern uint16 v_40ECE, v_40F00;
-extern uint16 v_40F02;
-extern uint16 v_40F18, v_40F2E, v_40F30, v_40F32, v_40F34;
+extern uint16 ti_ad_add_mmv_es_2; /* 430069: 0x40DEC */
+extern uint16 sum_afl_vls_sa_diag_2; /* 430069: 0x40E16 */
+extern uint16 v_40E28, v_40E2A;
+extern uint16 cat_diag_2; /* 430069: 0x40ECE */
+extern uint16 vls_cycnr_afr_ratio_mv_2; /* 430069: 0x40F00 */
+extern uint16 vls_cycnr_afl_ratio_mv_2; /* 430069: 0x40F02 */
+extern uint16 ti_bank_2; /* 430069: 0x40F18 */
+extern uint16 v_40F2E, v_40F30, v_40F32, v_40F34;
 extern uint16 v_40F4E, v_40F54, v_40F56, v_40F6E, v_40F70, v_40F72, v_40F74, v_40F76, v_40F78;
 extern uint16 v_40F7A, v_40F7C, v_40F86, v_40F88, v_40F8A, v_40F8C, v_40F8E, v_40F90, v_40F92, v_40F94;
 extern uint16 v_40FAE, v_40FB0, v_40FB2, v_40FB4, v_40FB6, v_40FB8, v_40FBA, v_40FBC, v_40FC6, v_40FC8;
 extern uint16 v_40FCA;
 extern uint16 v_40FCC;
 extern uint16 v_40FCE;
-extern uint16 v_40FD0;
+extern uint16 r_mv_ls_diag_down_2; /* 430069: 0x40FD0 */
 extern uint16 v_40FD2;
-extern uint16 v_40FD4;
+extern uint16 r_mv_ls_diag_down_1; /* 430069: 0x40FD4 */
 extern uint16 map_calc; /* 430069: 0x40FD6 */
 extern uint16 v_40FDC;
 extern uint16 v_40FDE;
 extern uint16 v_40FE0;
-extern uint16 v_40FE2, v_40FEA, v_40FEC, v_40FEE, v_40FF8, v_40FFC, v_41008, v_4100A, v_4100C;
+extern uint16 maf_int_down_puc; /* 430069: 0x40FEA */
+extern uint16 maf_int_down_puc_post; /* 430069: 0x40FEC */
+extern uint16 pvs_isa; /* 430069: 0x40FF8 */
+extern uint16 pvs_cor_rpl; /* 430069: 0x41008 */
+extern uint16 v_40FE2, v_40FEE, v_40FFC, v_4100A, v_4100C;
 extern uint16 v_4100E, v_41010, v_41012, v_41014, v_41016, v_41030, v_41032, v_41034, v_41036, v_41038;
 extern uint16 v_4103A, v_4103C, v_4103E, v_41040, v_41042, v_41044, v_41046, v_410E2, v_410E4, v_410E8;
 extern uint16 v_410EA, v_410EC, v_410EE, v_410F0, v_410F2, v_41100, v_41102, v_41104, v_41106, v_41108;
-extern uint16 v_4110E, v_41110, v_41118, v_4111A, v_4111E, v_4112E, v_41138, v_4113A, v_4113C, v_4113E;
-extern uint16 v_41140;
+extern uint16 wheel_grd_mmv; /* 430069: 0x4113A */
+extern uint16 t_seg_mes_0_rr; /* 430069: 0x4113C */
+extern uint16 t_seg_mes_1_rr; /* 430069: 0x4113E */
+extern uint16 v_4110E, v_41110, v_41118, v_4111A, v_4111E, v_4112E, v_41138;
+extern uint16 sum_rr; /* 430069: 0x41140 */
 extern uint16 wheel_grd_mmv_thd_rr; /* 430069: 0x41142 */
 extern uint16 v_41144;
 extern uint16 v_41146;
 extern uint16 v_41148;
 extern uint16 v_4114A;
 extern uint16 v_4114C;
-extern uint16 v_4114E;
-extern uint16 v_41150;
-extern uint16 v_41152;
+extern uint16 lam_diag_sav_max; /* 430069: 0x4114E */
+extern uint16 t_diag_sa; /* 430069: 0x41150 */
+extern uint16 t_dly_sa_diag; /* 430069: 0x41152 */
 extern uint16 t_wait_diag_sa; /* 430069: 0x41154 */
-extern uint16 v_41156;
+extern uint16 t_sa_dur; /* 430069: 0x41156 */
 extern uint16 v_41158;
 extern uint16 v_tco_b; /* 430069: 0x4115C; name inferred */
 extern uint16 v_tco;   /* 430069: 0x4115E */
@@ -711,79 +1090,176 @@ extern uint16 v_41166;
 extern uint16 v_41168;
 extern uint16 ti_slow_wf_thd_min; /* 430069: 0x4116A */
 extern uint16 ti_fast_wf_thd_min; /* 430069: 0x4116C */
-extern uint16 v_4116E;
-extern uint16 v_41170;
-extern uint16 v_41172;
-extern uint16 v_41174;
-extern uint16 v_41176;
-extern uint16 v_41178;
-extern uint16 v_4117A;
-extern uint16 v_4117C;
+extern uint16 ov_ti_cop_1; /* 430069: 0x4116E */
+extern uint16 ov_ti_cop_2; /* 430069: 0x41170 */
+extern uint16 ov_ti_amp_cor; /* 430069: 0x41172 */
+extern uint16 ti_add_wf; /* 430069: 0x41174 */
+extern uint16 ti_cop_step_2_add_1; /* 430069: 0x41176 */
+extern uint16 ti_cop_step_2_add_2; /* 430069: 0x41178 */
+extern uint16 ti_cop_1; /* 430069: 0x4117A */
+extern uint16 ti_cop_2; /* 430069: 0x4117C */
 extern uint16 v_4117E;
-extern uint16 v_41186;
-extern uint16 v_41188;
-extern uint16 v_4118A;
-extern uint16 v_4118C;
-extern uint16 v_4118E;
+extern uint16 ti_dif; /* 430069: 0x41186 */
+extern uint16 ti_dif_pvs_wf; /* 430069: 0x41188 */
+extern uint16 ti_pvs_wf; /* 430069: 0x4118A */
+extern uint16 ti_slow_wf; /* 430069: 0x4118C */
+extern uint16 ti_fast_wf; /* 430069: 0x4118E */
 extern uint16 ti_lgrd_ast; /* 430069: 0x41194 */
-extern uint16 v_41196;
-extern uint16 v_41198;
-extern uint16 v_4119A;
-extern uint16 v_4119C;
-extern uint16 v_4119E, v_411A0, v_411BA, v_411BC, v_411BE, v_411C2, v_411CA, v_411CC;
+extern uint16 ov_ti_fac_ch; /* 430069: 0x41196 */
+extern uint16 ov_ti_fac_sawup; /* 430069: 0x41198 */
+extern uint16 ti_ast; /* 430069: 0x4119A */
+extern uint16 cycnr_st; /* 430069: 0x4119C */
+extern uint16 cycnr_st_ast; /* 430069: 0x4119E */
+extern uint16 ti_fl; /* 430069: 0x411A0 */
+extern uint16 km_ctr_supp_st; /* 430069: 0x411CA */
+extern uint16 v_411BA, v_411BC, v_411BE, v_411C2, v_411CC;
 extern volatile uint16 v_411C0;
 extern uint16 v_411CE, v_411D0, v_411D2, v_4126A, v_41282, v_412B2, v_41372, v_4137E, v_413DE, v_413EA;
-extern uint16 v_41942, v_4195A, v_41966, v_41972, v_41AEC, v_41AF2, v_41AFC;
-extern uint16 v_41B04, v_41B06, v_41B08, v_41B0C, v_41B0E, v_41B10, v_41B12, v_41B14, v_41B18;
-extern uint16 v_41B1A, v_41B1C, v_41B1E, v_41B20, v_41B22, v_41B24, v_41B26, v_41B28, v_41B2A, v_41B2C;
-extern uint16 v_41B2E, v_41B30, v_41B32, v_41B34, v_41B36, v_41B38, v_41B3A, v_41B3C, v_41B3E, v_41B40;
-extern uint16 v_41B42, v_41B44, v_41B46, v_41B48, v_41B4A, v_41B4C, v_41B4E, v_41B56, v_41B5A, v_41B5E;
-extern uint16 v_41B60, v_41B64, v_41B66, v_41B68, v_41B6A, v_41B6C, v_41B6E, v_41B70, v_41B72, v_41B78;
+extern uint16 cur_dmtl; /* 430069: 0x41AFC */
+extern uint16 v_41942, v_4195A, v_41966, v_41972, v_41AEC, v_41AF2;
+extern uint16 t_dly_ena_dr_dmtl; /* 430069: 0x41B0C */
+extern uint16 ctr_t_dmtl; /* 430069: 0x41B18 */
+extern uint16 v_41B04, v_41B06, v_41B08, v_41B0E, v_41B10, v_41B12, v_41B14;
+extern uint16 cur_dmtl_comp_rough_leak; /* 430069: 0x41B1A */
+extern uint16 cur_dmtl_cor; /* 430069: 0x41B1C */
+extern uint16 cur_dmtl_cor_fil_max; /* 430069: 0x41B1E */
+extern uint16 cur_dmtl_cor_fil_mes_max; /* 430069: 0x41B20 */
+extern uint16 cur_dmtl_cor_fil_min; /* 430069: 0x41B22 */
+extern uint16 cur_dmtl_dif; /* 430069: 0x41B24 */
+extern uint16 cur_dmtl_ref_dif_max; /* 430069: 0x41B28 */
+extern uint16 cur_dmtl_rough_leak_end; /* 430069: 0x41B2A */
+extern uint16 cur_dmtl_small_leak_end; /* 430069: 0x41B2C */
+extern uint16 v_41B26;
+extern uint16 cur_dmtl_thd_rough_leak; /* 430069: 0x41B30 */
+extern uint16 fco_av_dmtl; /* 430069: 0x41B32 */
+extern uint16 t_act_cur_dmtl_stat; /* 430069: 0x41B38 */
+extern uint16 t_act_ref_leak_mes; /* 430069: 0x41B3A */
+extern uint16 t_dly_det_refu; /* 430069: 0x41B40 */
+extern uint16 v_41B2E, v_41B34, v_41B36, v_41B3C, v_41B3E;
+extern uint16 t_dly_stop_refu; /* 430069: 0x41B42 */
+extern uint16 t_es_dmtl; /* 430069: 0x41B44 */
+extern uint16 t_vb_dly_dmtl; /* 430069: 0x41B48 */
+extern uint16 v_dmtl; /* 430069: 0x41B4C */
+extern uint16 vb_dmtl_ref; /* 430069: 0x41B4E */
+extern uint16 cur_dmtl_cor_fil_refu; /* 430069: 0x41B56 */
+extern uint16 cur_dmtl_cor_fil_refu_fil; /* 430069: 0x41B5A */
+extern uint16 v_41B46, v_41B4A, v_41B5E;
+extern uint16 cur_dmtl_comp_small_leak_len; /* 430069: 0x41B66 */
+extern uint16 cur_dmtl_rough_leak_len_end; /* 430069: 0x41B68 */
+extern uint16 cur_dmtl_thd_rough_leak_len; /* 430069: 0x41B6A */
+extern uint16 v_41B60, v_41B64, v_41B6C, v_41B6E, v_41B70, v_41B72, v_41B78;
 extern uint16 v_41FE0, v_41FE2, v_41FE4, v_41FE6, v_41FE8, v_41FEA, v_41FEC, v_41FF0, v_41FF2, v_41FF4;
 extern uint16 v_41FF6, v_41FFA, v_41FFC, v_4287A, v_4287C, v_4287E, v_428AC, v_428BC, v_428BE, v_428F0;
-extern uint16 x37_E51A, x_E044, x_E046, x_E06E, x_E070, x_E072, x_E074, x_E082, x_E084, x_E08E;
-extern uint16 x_E090, x_E09A, x_E0A6, x_E0AA, x_E0B4, x_E0B6, x_E0B8, x_E0BA, x_E0E6, x_E0E8;
-extern uint16 x_E0F6, x_E0F8, x_E104, x_E10E, x_E112, x_E114, x_E116;
-extern uint16 x_E118, x_E11C, x_E11E, x_E126, x_E128, x_E12A, x_E12C, x_E12E, x_E134, x_E136;
-extern uint16 x_E138, x_E13C, x_E13E, x_E14A, x_E152, x_E154;
-extern uint16 x_E160, x_E16A, x_E16E, x_E188, x_E18A, x_E18C;
-extern uint16 x_E18E, x_E1AC, x_E1AE, x_E1B0, x_E1B2, x_E1B6, x_E1B8, x_E1BA, x_E1BE, x_E1D6;
+extern uint16 tqi_tps_av_cor; /* 430069: 0xE044 */
+extern uint16 tqi_lim_max; /* 430069: 0xE046 */
+extern uint16 tqi_tps_av_ref; /* 430069: 0xE06E */
+extern uint16 tqi_tps_av_ref_mmv; /* 430069: 0xE070 */
+extern uint16 tqi_tps_av_mmv_cor; /* 430069: 0xE074 */
+extern uint16 tqi_ctl_dif_i; /* 430069: 0xE082 */
+extern uint16 tqi_ctl_dif; /* 430069: 0xE084 */
+extern uint16 x37_E51A, x_E072, x_E08E;
+extern uint16 tqi_lim_dif_i; /* 430069: 0xE09A */
+extern uint16 tqfr_st; /* 430069: 0xE0A6 */
+extern uint16 tq_loss_acc; /* 430069: 0xE0AA */
+extern uint16 fac_tqr_scc_asr; /* 430069: 0xE0B4 */
+extern uint16 fac_tqr_scc_asr_mmv; /* 430069: 0xE0B6 */
+extern uint16 fac_tqr_scc_asr_mmv_tot; /* 430069: 0xE0B8 */
+extern uint16 tqi_amt; /* 430069: 0xE0BA */
+extern uint16 x_E090, x_E0E6, x_E0E8;
+extern uint16 state_sa_diag_err; /* 430069: 0xE10E */
+extern uint16 saf_diag_min; /* 430069: 0xE112 */
+extern uint16 saf_diag_max; /* 430069: 0xE114 */
+extern uint16 x_E0F6, x_E0F8, x_E104, x_E116;
+extern uint16 saf_kgh_diag; /* 430069: 0xE11C */
+extern uint16 ctr_safm_diag; /* 430069: 0xE11E */
+extern uint16 saf_kgh_dif_sav_diag; /* 430069: 0xE126 */
+extern uint16 saf_kgh_max_diag; /* 430069: 0xE128 */
+extern uint16 saf_kgh_min_diag; /* 430069: 0xE12A */
+extern uint16 sum_saf_diag_max; /* 430069: 0xE12C */
+extern uint16 sum_saf_diag_min; /* 430069: 0xE12E */
+extern uint16 x_E118, x_E134, x_E136;
+extern uint16 saf_mes; /* 430069: 0xE138 */
+extern uint16 fac_sa; /* 430069: 0xE13C */
+extern uint16 lamb_ch; /* 430069: 0xE13E */
+extern uint16 ram_temp_mmv_sub_cat; /* 430069: 0xE14A */
+extern uint16 tps_lih_1; /* 430069: 0xE152 */
+extern uint16 tps_lih_2; /* 430069: 0xE154 */
+extern uint16 tps_av_ctl; /* 430069: 0xE160 */
+extern uint16 tps_maf_dif_int_1; /* 430069: 0xE188 */
+extern uint16 tps_maf_dif_int_2; /* 430069: 0xE18A */
+extern uint16 tps_maf_dif_mmv_1; /* 430069: 0xE18C */
+extern uint16 x_E16A, x_E16E;
+extern uint16 tps_maf_dif_mmv_2; /* 430069: 0xE18E */
+extern uint16 ang_pste; /* 430069: 0xE1AC */
+extern uint16 t_state_amt_1_diag; /* 430069: 0xE1AE */
+extern uint16 t_state_amt_2_diag; /* 430069: 0xE1B0 */
+extern uint16 t_state_amt_3_diag; /* 430069: 0xE1B2 */
+extern uint16 t_tqi_amt_diag; /* 430069: 0xE1B6 */
+extern uint16 vls_cyc_ratio_mv_2; /* 430069: 0xE1D6 */
+extern uint16 x_E1B8, x_E1BA, x_E1BE;
 extern uint16 x_E1D8[2];
 extern uint16 x_E1DC[2];
 extern uint16 x_E1E2;
 extern uint16 fac_thd_er; /* 430069: 0xE1EE */
 extern uint16 x_E1F2;
-extern uint16 x_E1F4;
+extern uint16 thd_er_ad; /* 430069: 0xE1F4 */
 extern uint16 x_E1F6;
 extern uint16 x_E1F8;
 extern uint16 x_E1FA;
 extern uint16 x_E1FC;
-extern uint16 x_E1FE, x_E200, x_E202, x_E204, x_E206, x_E208, x_E20A, x_E20C, x_E210, x_E212;
-extern uint16 x_E214, x_E216, x_E218, x_E21A[], x_E236, x_E238, x_E23A, x_E23C, x_E23E, x_E240;
-extern uint16 x_E25A, x_E26A, x_E26C, x_E26E, x_E284, x_E286, x_E288, x_E28A, x_E28C, x_E28E;
-extern uint16 x_E290;
-extern uint16 x_E292;
-extern uint16 x_E294;
-extern uint16 x_E296;
-extern uint16 x_E298;
-extern uint16 x_E29A;
-extern uint16 x_E29C;
+extern uint16 id_mis_1; /* 430069: 0xE202 */
+extern uint16 id_mis_5; /* 430069: 0xE204 */
+extern uint16 id_mis_3; /* 430069: 0xE206 */
+extern uint16 id_mis_6; /* 430069: 0xE208 */
+extern uint16 id_mis_2; /* 430069: 0xE20A */
+extern uint16 id_mis_4; /* 430069: 0xE20C */
+extern uint16 mis_sum_carb_5; /* 430069: 0xE210 */
+extern uint16 mis_sum_carb_3; /* 430069: 0xE212 */
+extern uint16 x_E1FE, x_E200;
+extern uint16 mis_sum_carb_6; /* 430069: 0xE214 */
+extern uint16 mis_sum_carb_2; /* 430069: 0xE216 */
+extern uint16 mis_sum_carb_4; /* 430069: 0xE218 */
+extern uint16 seg_ad_1; /* 430069: 0xE236 */
+extern uint16 seg_ad_5; /* 430069: 0xE238 */
+extern uint16 seg_ad_3; /* 430069: 0xE23A */
+extern uint16 seg_ad_6; /* 430069: 0xE23C */
+extern uint16 seg_ad_2; /* 430069: 0xE23E */
+extern uint16 seg_ad_4; /* 430069: 0xE240 */
+extern uint16 x_E21A[];
+extern uint16 mis_nr_tdc_a; /* 430069: 0xE26A */
+extern uint16 mis_nr_tdc_b; /* 430069: 0xE26C */
+extern uint16 mis_sum_b; /* 430069: 0xE26E */
+extern uint16 mis_a_1; /* 430069: 0xE284 */
+extern uint16 mis_a_5; /* 430069: 0xE286 */
+extern uint16 mis_a_3; /* 430069: 0xE288 */
+extern uint16 mis_a_6; /* 430069: 0xE28A */
+extern uint16 mis_a_2; /* 430069: 0xE28C */
+extern uint16 mis_a_4; /* 430069: 0xE28E */
+extern uint16 x_E25A;
+extern uint16 mis_b_1; /* 430069: 0xE290 */
+extern uint16 mis_b_5; /* 430069: 0xE292 */
+extern uint16 mis_b_3; /* 430069: 0xE294 */
+extern uint16 mis_b_6; /* 430069: 0xE296 */
+extern uint16 mis_b_2; /* 430069: 0xE298 */
+extern uint16 mis_b_4; /* 430069: 0xE29A */
+extern uint16 n_min_er; /* 430069: 0xE29C */
 extern uint16 t_ast; /* 430069: 0xE29E */
-extern uint16 x_E2A0;
-extern uint16 x_E2A2;
+extern uint16 t_ast_rest; /* 430069: 0xE2A0 */
+extern uint16 cycnr_puc; /* 430069: 0xE2A2 */
 extern uint16 x_E2A4, x_E2AC, x_E2AE, x_E2B0, x_E2B4;
-extern uint16 x_E2C6, x_E2CE, x_E2E4, x_E2E6, x_E2E8, x_E2EA, x_E2FC;
-extern uint16 x_E2FE;
-extern uint16 x_E302;
-extern uint16 x_E306;
-extern uint16 x_E314;
+extern uint16 nl_3; /* 430069: 0xE2FC */
+extern uint16 x_E2C6, x_E2CE, x_E2E4, x_E2E6, x_E2E8, x_E2EA;
+extern uint16 nl_6; /* 430069: 0xE2FE */
+extern uint16 nl_4; /* 430069: 0xE302 */
+extern uint16 nl_fac_mmv; /* 430069: 0xE306 */
+extern uint16 cycnr_fac_ron_low; /* 430069: 0xE314 */
 extern uint16 nr_ip_maf; /* 430069: 0xE31C */
-extern uint16 x_E31E;
+extern uint16 maf_mes; /* 430069: 0xE31E */
 extern uint16 maf_kgh; /* 430069: 0xE324 */
-extern uint16 x_E326;
+extern uint16 maf_kgh_diag; /* 430069: 0xE326 */
 extern uint16 maf; /* 430069: 0xE33A */
 extern uint16 x_E35A;
-extern uint16 x_E360;
+extern uint16 t_puc_int_ect_diag; /* 430069: 0xE360 */
 extern uint16 x_E364;
 extern uint16 x_E366;
 extern uint16 x_E368;
@@ -791,13 +1267,15 @@ extern uint16 x_E36A;
 extern uint16 x_E36C;
 extern uint16 x_E36E;
 extern uint16 x_E370, x_E372, x_E380, x_E382, x_E38A, x_E38E, x_E394;
-extern uint16 x_E396, x_E398, x_E39A, x_E39C, x_E3A0, x_E3A6, x_E3A8, x_E3AA, x_E3AC, x_E3AE, x_E3D4;
+extern uint16 t_seg_cor_1_6; /* 430069: 0xE396 */
+extern uint16 nl_1___6; /* 430069: 0xE398 */
+extern uint16 x_E39A, x_E39C, x_E3A0, x_E3A6, x_E3A8, x_E3AA, x_E3AC, x_E3AE, x_E3D4;
 extern uint16 x_E3B2;
 extern uint16 x_E3B4;
 extern uint16 x_E3B8;
 extern uint16 x_E3BA;
 extern uint16 x_E3BE;
-extern uint16 x_E3C0;
+extern uint16 ctr_dly_safm_diag_intr; /* 430069: 0xE3C0 */
 extern uint16 x_E3C4;
 extern uint16 t_ch_ti; /* 430069: 0xE3C6; name inferred */
 extern uint16 x_E3C8;
@@ -823,9 +1301,20 @@ extern uint16 x_E3FC;
 extern uint16 x_E3FE;
 extern uint16 x_E400, x_E402, x_E408, x_E40A, x_E40E, x_E410, x_E412, x_E414, x_E416, x_E418, x_E404;
 extern uint16 x_E41A, x_E41C, x_E41E, x_E420, x_E422, x_E424, x_E428, x_E42A, x_E42C, x_E432;
-extern uint16 x_E434, x_E46E, x_E470, x_E472, x_E474, x_E476, x_E478, x_E47A, x_E47C, x_E47E;
-extern uint16 x_E48A, x_E48C, x_E48E, x_E490, x_E492, x_E494, x_E4A2, x_E4A4, x_E4A6, x_E4A8;
-extern uint16 x_E4B6, x_E4B8, x_E4BA, x_E4BC, x_E51A, x_E520, x_E522, x_E524, x_E526;
+extern uint16 tipr_cst; /* 430069: 0xE46E */
+extern uint16 ti_add_dly; /* 430069: 0xE47C */
+extern uint16 inh_swi_iv; /* 430069: 0xE47E */
+extern uint16 x_E434, x_E470, x_E472, x_E474, x_E476, x_E478, x_E47A;
+extern uint16 ti_add_reac_scc_1; /* 430069: 0xE48A */
+extern uint16 ti_add_reac_scc_5; /* 430069: 0xE48C */
+extern uint16 ti_add_reac_scc_3; /* 430069: 0xE48E */
+extern uint16 ti_add_reac_scc_6; /* 430069: 0xE490 */
+extern uint16 ti_add_reac_scc_2; /* 430069: 0xE492 */
+extern uint16 ti_add_reac_scc_4; /* 430069: 0xE494 */
+extern uint16 x_E4A2, x_E4A4, x_E4A6, x_E4A8;
+extern uint16 ram_td; /* 430069: 0xE4B8 */
+extern uint16 td_mpl; /* 430069: 0xE4BC */
+extern uint16 x_E4B6, x_E4BA, x_E51A, x_E520, x_E522, x_E524, x_E526;
 extern uint16 x_E52A;
 extern uint16 x_E52C;
 extern uint16 x_E52E;
@@ -864,17 +1353,22 @@ extern uint8 i_F710, i_F711, i_F712, i_F713, i_F714, i_F715, i_F716, i_F717, i_F
 extern uint8 i_F71A, i_F71B, i_F71C, i_F71D, i_F71E, i_F71F, i_F720, i_F721, i_F722, i_F723;
 extern uint8 i_F724, i_F725, i_F726, i_F727, i_F74E;
 extern uint8 i_FB40, i_FB41;
-extern uint8 i_FB43, i_FB44, i_FB45, i_FB4E, i_FB4F, i_FB50;
-extern uint8 i_FB56, i_FB57, i_FB58, i_FB5B, i_FB5F, i_FB60, i_FB63, i_FB64, i_FB65;
+extern uint8 tps_ad_step; /* 430069: 0xFB50 */
+extern uint8 i_FB43, i_FB44, i_FB45, i_FB4E, i_FB4F;
+extern uint8 state_clu_amt; /* 430069: 0xFB57 */
+extern uint8 state_amt; /* 430069: 0xFB58 */
+extern uint8 n_max_amt; /* 430069: 0xFB60 */
+extern uint8 state_amt_old; /* 430069: 0xFB63 */
+extern uint8 i_FB56, i_FB5B, i_FB5F, i_FB64, i_FB65;
 extern uint8 i_FB66;
 extern uint8 i_FB69;
 extern uint8 i_FB6B;
 extern uint8 knk_ret; /* 430069: 0xFB6E */
-extern uint8 i_FB6F;
+extern uint8 knks_1_6; /* 430069: 0xFB6F */
 extern uint8 i_FB72[8];
 extern uint8 i_FB7A[8];
 extern uint8 i_FB9B, i_FB9C, i_FB9D, i_FC1C;
-extern uint8 i_FB96;
+extern uint8 soi; /* 430069: 0xFB96 */
 extern uint8 i_FB97;
 extern uint8 i_FB98;
 extern uint8 eoi_tipr; /* 430069: 0xFB99 */
@@ -893,17 +1387,33 @@ extern uint8 i_FBD7;
 extern uint8 i_FBD8;
 extern uint8 i_FBD9;
 extern uint8 i_FBDA;
-extern uint8 i_FBDB, i_FBDD, i_FBDE, i_FBE1, i_FBE6, i_FBEF, i_FBF0, i_FBF7, i_FBF8, i_FBF9;
+extern uint8 crk_vld_teeth; /* 430069: 0xFBE6 */
+extern uint8 i_FBDB, i_FBDD, i_FBDE, i_FBE1, i_FBEF, i_FBF0, i_FBF7, i_FBF8, i_FBF9;
 extern uint8 i_FBFA, i_FBFB, i_FBFC, i_FBFD, i_FBFE, i_FBFF, i_FC00, i_FC01, i_FC02, i_FC03;
 extern uint8 i_FC04, i_FC05, i_FC06, i_FC07, i_FC08, i_FC09, i_FC0A, i_FC0B, i_FC0C, i_FC10;
 extern uint8 i_FC11, i_FC13, i_FC14, i_FC15, i_FC16, i_FC17, i_FC18, i_FC1D, i_FC1E, i_FC1F;
-extern uint8 i_FC22, i_FC23, i_FC24, i_FC25, i_FC26, i_FC39, i_FC3A, i_FC3B, i_FC3C, i_FC3D;
-extern uint8 i_FC3E, i_FC3F[6], i_FC45[6], i_FC4C, i_FCA4[], i_FCB4;
-extern uint8 i_FCC4, i_FCC5, i_FCC6, v37_40425, v37_40426, v37_4045B, v_40000, v_40001, v_40002, v_40003;
-extern uint8 v_4000D, v_4000E, v_40017, v_40018, v_4001B, v_4001C, v_4001D, v_4001E, v_4001F;
-extern uint8 v_40024, v_40027, v_40028, v_40029, v_4002A, v_4002C, v_4002D, v_4002E, v_4002F;
-extern uint8 v_40030, v_40031, v_40032, v_40033, v_40034, v_40035, v_4003C, v_4003D, v_4003E;
-extern uint8 v_4003F, v_40040, v_40041, v_40042, v_40043, v_40044, v_40045, v_40046, v_40047, v_40048;
+extern uint8 knks_1; /* 430069: 0xFC39 */
+extern uint8 knks_5; /* 430069: 0xFC3A */
+extern uint8 knks_3; /* 430069: 0xFC3B */
+extern uint8 knks_6; /* 430069: 0xFC3C */
+extern uint8 knks_2; /* 430069: 0xFC3D */
+extern uint8 i_FC22, i_FC23, i_FC24, i_FC25, i_FC26;
+extern uint8 knks_4; /* 430069: 0xFC3E */
+extern uint8 i_FC3F[6], i_FC45[6], i_FC4C, i_FCA4[], i_FCB4;
+extern uint8 abc_conv_mon; /* 430069: 0x40000 */
+extern uint8 abc_tqi_n_max_mon; /* 430069: 0x40002 */
+extern uint8 i_FCC4, i_FCC5, i_FCC6, v37_40425, v37_40426, v37_4045B, v_40001, v_40003;
+extern uint8 abc_tqi_av_mon; /* 430069: 0x40017 */
+extern uint8 state_lrn_amp_pred; /* 430069: 0x4001B */
+extern uint8 v_4000D, v_4000E, v_40018, v_4001C, v_4001D, v_4001E, v_4001F;
+extern uint8 tqi_msr_mon; /* 430069: 0x4002A */
+extern uint8 tqi_amt_mon; /* 430069: 0x4002C */
+extern uint8 v_40024, v_40027, v_40028, v_40029, v_4002D, v_4002E, v_4002F;
+extern uint8 state_err_amt_mon; /* 430069: 0x40030 */
+extern uint8 abc_amt_mon; /* 430069: 0x4003E */
+extern uint8 v_40031, v_40032, v_40033, v_40034, v_40035, v_4003C, v_4003D;
+extern uint8 t_amt_inh_mon; /* 430069: 0x40040 */
+extern uint8 v_4003F, v_40041, v_40042, v_40043, v_40044, v_40045, v_40046, v_40047, v_40048;
 extern uint8 v_40049;
 extern uint8 v_4004A;
 extern uint8 v_4004B;
@@ -918,7 +1428,7 @@ extern sint8 v_40083;
 extern uint8 v_40081, v_40085, v_40086, v_4008E;
 extern uint8 v_4008F;
 extern uint8 v_40091;
-extern uint8 v_40092;
+extern uint8 ctr_sav_thd; /* 430069: 0x40092 */
 extern uint8 v_40093;
 extern uint8 v_40094;
 extern uint8 v_40095;
@@ -928,12 +1438,17 @@ extern uint8 temp_fac_ex_down;   /* 430069: 0x400AB */
 extern uint8 temp_fac_ex_up;     /* 430069: 0x400AC */
 extern uint8 v_400AD, v_400B5, v_400B8, v_400B9, v_400BA, v_400BB, v_400BC, v_400BD, v_400C1;
 extern uint8 v_400C5, v_400C8, v_400CA, v_400CB, v_400CC, v_400CD, v_400CE, v_400CF, v_400D0, v_400D1, v_400D2;
-extern uint8 v_400D3, v_400D4, v_400D5, v_400D6, v_400D7, v_400D8, v_400DD, v_400E1;
-extern sint8 v_400DC;
+extern uint8 aj_trig; /* 430069: 0x400DD */
+extern uint8 v_400D3, v_400D4, v_400D5, v_400D6, v_400D7, v_400D8, v_400E1;
+extern sint8 iga_aj_cor; /* 430069: 0x400DC */
 extern sint8 v_400DE, v_400DF;   /* cam setpoint offsets, used signed */
 extern uint8 v_400E2, v_400E3, v_400E4, v_400E5, v_400E6, v_400E7, v_400E8, v_400E9, v_400EA, v_400EB;
 extern uint8 v_400ED, v_400EE, v_400EF, v_400F0, v_400F1, v_400F2, v_400F3, v_400F4, v_400F5;
-extern uint8 v_400F9, v_400FD, v_400FF, v_40111, v_40117, v_4011C, v_4011E;
+extern uint8 tco_can; /* 430069: 0x400FF */
+extern uint8 tqi_etcu_can; /* 430069: 0x40117 */
+extern uint8 tq_conv_can; /* 430069: 0x4011C */
+extern uint8 state_ldc_lam; /* 430069: 0x4011E */
+extern uint8 v_400F9, v_400FD, v_40111;
 extern uint8 v_4011F;
 extern uint8 v_40120;
 extern uint8 ecfpwm_igk_off; /* 430069: 0x40121 */
@@ -942,16 +1457,24 @@ extern uint8 v_4012A;
 extern uint8 fac_ramp_cp; /* 430069: 0x4012B */
 extern uint8 v_4012C;
 extern uint8 v_4012D;
-extern uint8 v_40130, v_40131, v_40132, v_40133, v_40134, v_40135, v_40136;
-extern uint8 v_40139, v_4013A, v_4013B, v_4013C, v_40150, v_40151, v_40152, v_40153, v_40154, v_40155;
-extern uint8 v_40156, v_40157, v_40158, v_40159, v_4015F, v_40160, v_40161, v_40163, v_40164;
+extern uint8 state_t_sdl_cp; /* 430069: 0x40136 */
+extern uint8 v_40130, v_40131, v_40132, v_40133, v_40134, v_40135;
+extern uint8 sum_cppwm_diagcps; /* 430069: 0x40139 */
+extern uint8 sum_diag_diagcps; /* 430069: 0x4013B */
+extern uint8 ctr_pvs_bls; /* 430069: 0x40154 */
+extern uint8 v_4013A, v_4013C, v_40150, v_40151, v_40152, v_40153, v_40155;
+extern uint8 ctr_t_sync_lock; /* 430069: 0x40159 */
+extern uint8 t_bts_plaus; /* 430069: 0x40161 */
+extern uint8 ctr_abc_cs; /* 430069: 0x40163 */
+extern uint8 v_40156, v_40157, v_40158, v_4015F, v_40160, v_40164;
 extern uint8 v_40165, v_40170, v_40172, v_40173, v_40174, v_40175, v_40179;
 extern uint8 v_4016F, v_40142, v_40143;
-extern uint8 v_4017A, v_4017F, v_40187, v_40188, v_40189, v_40192;
-extern uint8 v_40193;
-extern uint8 v_40197;
-extern uint8 v_40198;
-extern uint8 v_40199;
+extern uint8 cycnr_dly_er; /* 430069: 0x40187 */
+extern uint8 v_4017A, v_4017F, v_40188, v_40189, v_40192;
+extern uint8 lv_er_n_min_const; /* 430069: 0x40193 */
+extern uint8 mis_a_obd_ctr; /* 430069: 0x40197 */
+extern uint8 mis_b4_obd_ctr; /* 430069: 0x40198 */
+extern uint8 mis_nr_off_iv; /* 430069: 0x40199 */
 extern uint8 v_401A1;
 extern uint8 v_401A2;
 extern uint8 v_401A3;
@@ -959,8 +1482,8 @@ extern uint8 v_401A4;
 extern uint8 n_max_tol_st;    /* 430069: 0x401A5 */
 extern uint8 n_min_accin_puc; /* 430069: 0x401A6 */
 extern uint8 n_min_puc;       /* 430069: 0x401A7 */
-extern uint8 v_401A8;
-extern uint8 v_401A9;
+extern uint8 n_hys_min_puc; /* 430069: 0x401A8 */
+extern uint8 n_hys_puc; /* 430069: 0x401A9 */
 extern uint8 n_max_inf; /* 430069: 0x401AA */
 extern uint8 gear;      /* 430069: 0x401AC */
 extern uint8 v_401AF;
@@ -981,7 +1504,7 @@ extern uint8 v_401C7;
 extern uint8 v_401C9;
 extern uint8 v_401CB;
 extern uint8 v_401CF;
-extern uint8 v_401D1;
+extern uint8 iga_tia_tco_is; /* 430069: 0x401D1 */
 extern uint8 v_401D2;
 extern uint8 iga_tco_st; /* 430069: 0x401D6 */
 extern uint8 v_401D8;
@@ -991,7 +1514,7 @@ extern uint8 iga_fac_is; /* 430069: 0x401DE */
 extern uint8 v_401E0;
 extern uint8 v_401E1;
 extern uint8 v_401E2;
-extern uint8 v_401E3;
+extern uint8 n32_sp_check_mode; /* 430069: 0x401E3 */
 extern uint8 v_401E7;
 extern uint8 v_401E8;
 extern uint8 isapwm_tco_fac_is; /* 430069: 0x401EA */
@@ -1003,39 +1526,51 @@ extern uint8 v_401F7, v_401FA[6], v_40200[6], v_4020A, v_4020B;
 extern sint8 v_40206, v_40207, v_40208, v_40209;   /* cam setpoint factors, stored as value - 0x80 */
 extern uint8 tmag;           /* 430069: 0x4020E */
 extern uint8 fac_ivvtpwm_vb; /* 430069: 0x4020F */
-extern uint8 v_4021F;
-extern uint8 v_40220;
-extern uint8 v_403A3;
-extern uint8 v_403A4;
-extern uint8 v_403A5;
-extern uint8 v_403A6;
-extern uint8 v_403A7;
+extern uint8 iga_mv_knk; /* 430069: 0x4021F */
+extern uint8 iga_tra_knk; /* 430069: 0x40220 */
+extern uint8 iga_knk_5; /* 430069: 0x403A3 */
+extern uint8 iga_knk_3; /* 430069: 0x403A4 */
+extern uint8 iga_knk_6; /* 430069: 0x403A5 */
+extern uint8 iga_knk_2; /* 430069: 0x403A6 */
+extern uint8 iga_knk_4; /* 430069: 0x403A7 */
 extern uint8 v_403A8[12];
-extern uint8 v_403B4, v_403B7, v_403B8, v_403B9[6], v_403C3[6], v_403D0, v_403D1, v_403D3, v_403D4;
-extern uint8 v_403D5, v_403DA, v_403DB, v_403DD, v_403DE, v_403DF, v_403E0, v_403E1, v_403E2;
-extern uint8 v_403E3;
-extern uint8 v_403E4;
+extern uint8 iga_mv_12; /* 430069: 0x403B4 */
+extern uint8 maf_knk; /* 430069: 0x403B7 */
+extern uint8 n_knk; /* 430069: 0x403B8 */
+extern uint8 iga_mv_1; /* 430069: 0x403D3 */
+extern uint8 iga_mv_2; /* 430069: 0x403D4 */
+extern uint8 v_403B9[6], v_403C3[6], v_403D0, v_403D1;
+extern uint8 vls_up_afr_1_eol; /* 430069: 0x403DD */
+extern uint8 vls_up_afr_2_eol; /* 430069: 0x403DE */
+extern uint8 vls_up_afl_1_eol; /* 430069: 0x403DF */
+extern uint8 vls_up_afl_2_eol; /* 430069: 0x403E0 */
+extern uint8 vls_down_afr_1_eol; /* 430069: 0x403E1 */
+extern uint8 vls_down_afr_2_eol; /* 430069: 0x403E2 */
+extern uint8 v_403D5, v_403DA, v_403DB;
+extern uint8 vls_down_afl_1_eol; /* 430069: 0x403E3 */
+extern uint8 vls_down_afl_2_eol; /* 430069: 0x403E4 */
 extern uint8 fac_lam_pu;  /* 430069: 0x403E5 */
 extern uint8 lam_tco_min; /* 430069: 0x403E6 */
 extern uint8 t_max_ls;    /* 430069: 0x403E7 */
 extern uint8 v_403E9;
-extern uint8 v_403ED;
-extern uint8 v_403EE;
+extern uint8 n_max; /* 430069: 0x403ED */
+extern uint8 n_max_max; /* 430069: 0x403EE */
 extern uint8 v_403EF;
-extern uint8 v_403F0, v_403F1, v_403F5, v_403F6, v_403F8, v_403F9, v_403FA, v_403FB, v_403FC;
-extern uint8 v_403FD;
+extern uint8 n_lim_ctr; /* 430069: 0x403F6 */
+extern uint8 v_403F0, v_403F1, v_403F5, v_403F8, v_403F9, v_403FA, v_403FB, v_403FC;
+extern uint8 t_lsh_dew; /* 430069: 0x403FD */
 extern uint8 maf_tco_cor; /* 430069: 0x40403 */
 extern uint8 maf_add_cor; /* 430069: 0x40407 */
 extern uint8 v_40408;
-extern uint8 v_4040B;
+extern uint8 thr; /* 430069: 0x4040B */
 extern uint8 v_40419;
 extern uint8 v_4041A;
 extern uint8 v_4041B;
 extern uint8 v_4041C;
 extern uint8 v_4041D;
-extern uint8 v_40420;
+extern uint8 ctr_rest_sa; /* 430069: 0x40420 */
 extern uint8 v_40421;
-extern uint8 v_40422;
+extern uint8 sum_p_diag_sav; /* 430069: 0x40422 */
 extern uint8 fac_thd_er_is_diag; /* 430069: 0x40426 */
 extern uint8 v_40427;
 extern uint8 t_tco_min; /* 430069: 0x40428 */
@@ -1046,7 +1581,7 @@ extern uint8 fac_knk_diag; /* 430069: 0x4042C */
 extern uint8 v_4042D;
 extern uint8 maf_add_tia_fac; /* 430069: 0x4042E */
 extern uint8 toil;            /* 430069: 0x4042F */
-extern uint8 v_40430;
+extern uint8 toil_st; /* 430069: 0x40430 */
 extern uint8 fac_ron_ad_max; /* 430069: 0x40431 */
 extern uint8 tco;            /* 430069: 0x40433 */
 extern uint8 v_40434;
@@ -1055,18 +1590,18 @@ extern uint8 fac_toil_facron; /* 430069: 0x40436 */
 extern uint8 iga_tco_is;      /* 430069: 0x40437 */
 extern uint8 fac_knks_thd;    /* 430069: 0x40438 */
 extern uint8 tco_raw;         /* 430069: 0x40439 */
-extern uint8 v_4043A;
-extern uint8 v_4043C;
+extern uint8 tco_ex_st; /* 430069: 0x4043A */
+extern uint8 toil_stop; /* 430069: 0x4043C */
 extern uint8 v_4043D;
 extern uint8 v_4043E;
-extern uint8 v_4043F;
+extern uint8 tia_st_prev; /* 430069: 0x4043F */
 extern uint8 v_40440;
 extern uint8 v_40441;
 extern uint8 v_40442;
 extern uint8 v_40443, v_40445, v_40446, v_40447, v_40448, v_40449, v_4044A, v_4044B, v_4044C, v_4044D;
 extern uint8 v_4044F;
 extern uint8 tco_st; /* 430069: 0x40450 */
-extern uint8 v_40451;
+extern uint8 toil_max; /* 430069: 0x40451 */
 extern uint8 v_40452;
 extern uint8 v_40453;
 extern uint8 v_toil; /* 430069: 0x40455 */
@@ -1074,8 +1609,8 @@ extern uint8 v_40456;
 extern uint8 tco_raw_mon; /* 430069: 0x40457 */
 extern uint8 v_tia;       /* 430069: 0x40458 */
 extern uint8 fac_tco_tqi; /* 430069: 0x40459 */
-extern uint8 v_4045A;
-extern uint8 v_4045B;
+extern uint8 ctr_t_cop_step_2_1; /* 430069: 0x4045A */
+extern uint8 ctr_t_cop_step_2_2; /* 430069: 0x4045B */
 extern uint8 ti_pvs_tco_fac;  /* 430069: 0x4045E */
 extern uint8 ti_pvs_vo_fac;   /* 430069: 0x4045F */
 extern uint8 ti_vo_slow_wf;   /* 430069: 0x40460 */
@@ -1089,9 +1624,13 @@ extern uint8 ti_tco_sawup_is; /* 430069: 0x40467 */
 extern uint8 ti_tco_wup;      /* 430069: 0x40468 */
 extern uint8 ti_tco_wup_is;   /* 430069: 0x40469 */
 extern uint8 v_4046A;
-extern uint8 v_4046B;
-extern uint8 v_4046C, v_4046D, v_4046E, v_4046F, v_40470, v_40472;
-extern uint8 v_4047A;
+extern uint8 t_cop_not_act_bank1; /* 430069: 0x4046B */
+extern uint8 t_cop_not_act_bank2; /* 430069: 0x4046C */
+extern uint8 ov_ti_cast; /* 430069: 0x4046E */
+extern uint8 ti_fac_rest; /* 430069: 0x4046F */
+extern uint8 ov_ti_cast_rest; /* 430069: 0x40470 */
+extern uint8 v_4046D, v_40472;
+extern uint8 tco_ast; /* 430069: 0x4047A */
 extern uint8 v_4047D;
 extern uint8 vs; /* 430069: 0x4047F */
 extern uint8 v_40480;
@@ -1100,11 +1639,25 @@ extern uint8 v_40492;
 extern uint8 v_40494;
 extern uint8 v_40498;
 extern uint8 v_40493;
-extern uint8 v_4049C;
-extern uint8 v_4049D, v_4049F, v_404A0, v_404A1, v_404A2, v_404A3, v_404A4, v_404A5, v_404A7;
-extern uint8 v_404A8, v_404A9, v_404AA, v_404AB, v_404AC, v_404AD, v_404AE, v_404AF, v_404B0, v_404B1;
-extern uint8 v_404B2, v_404B3, v_404B4, v_404B8, v_404B9, v_404BA, v_404BB, v_404BC, v_404BD, v_404BE;
-extern sint8 v_404C1;          /* a copy of v_40101 (tam_v404c1_latch) */
+extern uint8 iga_ch; /* 430069: 0x4049C */
+extern uint8 iga_ch_2; /* 430069: 0x4049D */
+extern uint8 state_dmtl_eol; /* 430069: 0x404A5 */
+extern uint8 v_4049F, v_404A0, v_404A1, v_404A2, v_404A3, v_404A4, v_404A7;
+extern uint8 ctr_ena_rough_leak_1; /* 430069: 0x404A8 */
+extern uint8 ctr_ena_rough_leak_test_1; /* 430069: 0x404A9 */
+extern uint8 ctr_ena_small_leak_test_2; /* 430069: 0x404AA */
+extern uint8 ctr_t_dly_igk; /* 430069: 0x404AB */
+extern uint8 fac_cur_dmtl; /* 430069: 0x404AE */
+extern uint8 t_dly_dmtl_pwl; /* 430069: 0x404AF */
+extern uint8 t_dly_dmtls; /* 430069: 0x404B0 */
+extern uint8 t_dly_req_pwl_dmtl; /* 430069: 0x404B1 */
+extern uint8 v_404AC, v_404AD;
+extern uint8 ctr_cnl_small_leak_mes; /* 430069: 0x404B2 */
+extern uint8 ctr_cnl_rough_leak_mes_fuc; /* 430069: 0x404B3 */
+extern uint8 ctr_rep_rough_leak_mes_fuc; /* 430069: 0x404B4 */
+extern uint8 ftl_ini; /* 430069: 0x404B9 */
+extern uint8 v_404B8, v_404BA, v_404BB, v_404BC, v_404BD, v_404BE;
+extern sint8 v_404C1;          /* a copy of tam (tam_v404c1_latch) */
 extern uint8 v_404BF, v_404C9, v_404E7, v_404E9, v_404EB, v_404ED, v_404EF, v_40509, v_4050C;
 extern uint8 v_4050D, v_4050E, v_4050F, v_4051C, v_4051D, v_40531, v_40534, v_40535, v_40536, v_40537;
 extern uint8 v_40544, v_40545, v_40580, v_40581, v_40584, v_40585, v_40594, v_40595, v_405A2, v_405A3;
@@ -1118,17 +1671,29 @@ extern uint8 v_40767;
 extern uint8 v_4076E;
 extern uint8 v_4076F[];
 extern uint8 v_40825;
-extern uint8 v_4083D, v_40849, v_40852, v_40863, v_40883, v_40889, v_4088D, v_40895, v_40951;
-extern uint8 v_40ABF;
-extern uint8 v_40C0B, v_40C0D, v_40C65;
-extern union w16b v_40C2A;   /* EOL sequence (lam_postcat_v403da_fsm): maf_kgh / 4 accumulated per step; DS2 sends both bytes */
+extern uint8 iga_add_pste; /* 430069: 0x40849 */
+extern uint8 cam_ad_in; /* 430069: 0x40951 */
+extern uint8 v_4083D, v_40852, v_40863, v_40883, v_40889, v_4088D, v_40895;
+extern uint8 cam_ad_ex; /* 430069: 0x40ABF */
+extern uint8 ctr_stop_fsd; /* 430069: 0x40C65 */
+extern uint8 v_40C0B, v_40C0D;
+extern union w16b v_40C2A;   /* EOL sequence (vls_eol_rich_lean_test_step): maf_kgh / 4 accumulated per step; DS2 sends both bytes */
 extern uint8 v_40DAB, v_40DB0;
 extern uint8 v_40DB1, v_40DB2, v_40DB3;
 extern uint8 v_40F1E, v_40F1F, v_40F20;
 extern uint8 v_40F21, v_40F51, v_40F52, v_40F53;
-extern uint8 v_40F59, v_40F5B, v_40F5D, v_40F5F, v_40F61, v_40F63, v_40F65, v_40F67, v_40F69, v_40F6B;
-extern uint8 v_40F6C, v_40F6D, v_40F7F, v_40F81, v_40F83, v_40F84, v_40F85, v_40FA7, v_40FA9, v_40FAB;
-extern uint8 v_40FAC, v_40FAD, v_40FBF, v_40FC1, v_40FC3, v_40FC4, v_40FC5, v_41048, v_41049, v_4104A;
+extern uint8 state_lsh_up_1; /* 430069: 0x40F69 */
+extern uint8 v_40F59, v_40F5B, v_40F5D, v_40F5F, v_40F61, v_40F63, v_40F65, v_40F67, v_40F6B;
+extern uint8 lshwpm_up_1; /* 430069: 0x40F6C */
+extern uint8 state_lsh_up_2; /* 430069: 0x40F81 */
+extern uint8 lshwpm_up_2; /* 430069: 0x40F84 */
+extern uint8 state_lsh_down_1; /* 430069: 0x40FA9 */
+extern uint8 v_40F6D, v_40F7F, v_40F83, v_40F85, v_40FA7, v_40FAB;
+extern uint8 lshwpm_down_1; /* 430069: 0x40FAC */
+extern uint8 state_lsh_down_2; /* 430069: 0x40FC1 */
+extern uint8 lshwpm_down_2; /* 430069: 0x40FC4 */
+extern uint8 ctr_cycnr_lsh_diag_down_2; /* 430069: 0x40FC5 */
+extern uint8 v_40FAD, v_40FBF, v_40FC3, v_41048, v_41049, v_4104A;
 extern uint8 v_4104B;
 extern uint8 ff_tco_raw; /* 430069: 0x4104C */
 extern uint8 ff_tia;     /* 430069: 0x4104D */
@@ -1138,7 +1703,10 @@ extern uint8 v_410D7;
 extern uint8 v_410D8;
 extern uint8 v_410D9;
 extern uint8 v_410DB;
-extern uint8 v_410DC, v_410DD, v_410DE, v_410DF, v_411C5, v_411E6[], v_411F0;
+extern uint8 ctr_sa_diag_1; /* 430069: 0x410DC */
+extern uint8 ctr_sa_diag_2; /* 430069: 0x410DD */
+extern uint8 mis_nr_b; /* 430069: 0x410DF */
+extern uint8 v_410DE, v_411C5, v_411E6[], v_411F0;
 extern uint8 v_415BF, v_415C8, v_415CB, v_415D4;
 extern uint8 v_41AF5, v_41AF7;
 extern uint8 v_41AF9, v_41AFB, v_41B76, v_41B80, v_41B8E, v_41B90, v_41B92, v_41B93;
@@ -1151,12 +1719,12 @@ extern uint8 x_E102, x_E103, x_E13B, x_E14D, x_E156, x_E157, x_E158, x_E159, x_E
 extern uint8 x_E175;
 extern uint8 x_E177;
 extern uint8 x_E179;
-extern uint8 x_E1E5;
-extern uint8 x_E1E6;
-extern uint8 x_E1E7;
-extern uint8 x_E1E9;
-extern uint8 x_E1EA;
-extern uint8 x_E1EB;
+extern uint8 mis_a_win_maf_bol; /* 430069: 0xE1E5 */
+extern uint8 mis_a_win_n_32_tol; /* 430069: 0xE1E6 */
+extern uint8 mis_a_win_maf_tol; /* 430069: 0xE1E7 */
+extern uint8 mis_b_win_maf_bol; /* 430069: 0xE1E9 */
+extern uint8 mis_b_win_n_32_tol; /* 430069: 0xE1EA */
+extern uint8 mis_b_win_maf_tol; /* 430069: 0xE1EB */
 extern uint8 iga_cat; /* 430069: 0xE2A9 */
 extern uint8 x_E2B9, x_E2BA, x_E2BB, x_E2BC, x_E2BD, x_E2BE, x_E2BF, x_E2C0, x_E2C1, x_E2C2;
 extern uint8 x_E2C3;
@@ -1181,14 +1749,36 @@ extern uint8 x_E602;
 extern uint8 x_E603;
 extern uint8 x_E7D8, x_E7D9, x_E7DA, x_E7DB, x_E7DC;
 extern uint8 x_E7DF, x_E7E0, x_E7E1, x_E7E2, x_E7E3, x_E7E4, x_E7E5, x_E7E6, x_E7E7, x_E7E8;
-extern uint8 x_E7E9, x_E7EB, x_E7EC, x_E7ED, x_E7EE, x_EE10[];
-extern volatile bit b_FD0A_12, b_FD0A_5, b_FD0A_6, b_FD0A_7, b_FD0C_1, b_FD0C_2, b_FF6E_7, b_FF92_6, b_FF92_7, b_FFB0_13;
+extern uint8 err_code_mu_mu; /* 430069: 0xE7E9 */
+extern uint8 x_E7EB, x_E7EC, x_E7ED, x_E7EE, x_EE10[];
+extern volatile bit lv_n_lim_etc_mon, lv_msr_inh_mon, lv_amt_inh_mon, b_FD0A_7, lv_err_tq_loss_mon, lv_err_tqi_isc_mon, b_FF6E_7, b_FF92_6, b_FF92_7, b_FFB0_13;
 extern volatile sint16 v_40958;
-extern volatile uint16 i_FDE6, v_404C2, v_404F4, v_404F8, v_406AC, v_406AE, x_E5A6;
-extern volatile uint8 i_FBDC, i_FBF2, i_FBF5, v_40005, v_40007, v_40008, v_4000F, v_40010;
-extern volatile uint8 v_40011, v_40012, v_40013, v_40014, v_40036, v_4003B, v_40037, v_4004C, v_4004D, v_4004F, v_40050;
-extern volatile uint8 v_40059, v_4005A, v_4005B, v_4005C, v_4005D, v_4005E, v_40079, v_4007A, v_4007B, v_4007C;
-extern volatile uint8 v_4007D, v_4007E, v_400AF, v_400B0, v_400B1, v_400B2, v_400B3, v_400B4, x_E612;
+extern volatile uint16 t_iga_ch_mon; /* 430069: 0x404C2 */
+extern volatile uint16 maf_sub_mmv_mon; /* 430069: 0x404F4 */
+extern volatile uint16 tqi_sp_mon; /* 430069: 0x406AC */
+extern volatile uint16 i_FDE6, v_404F8, v_406AE, x_E5A6;
+extern volatile uint8 abc_n_32_mon; /* 430069: 0x40005 */
+extern volatile uint8 tco_mon; /* 430069: 0x4000F */
+extern volatile uint8 t_tco_grd_mon; /* 430069: 0x40010 */
+extern volatile uint8 i_FBDC, i_FBF2, i_FBF5, v_40007, v_40008;
+extern volatile uint8 tqi_av_mon; /* 430069: 0x40013 */
+extern volatile uint8 t_msr_inh_mon; /* 430069: 0x40036 */
+extern volatile uint8 abc_msr_mon; /* 430069: 0x40037 */
+extern volatile uint8 pvs_cru_mon; /* 430069: 0x4004C */
+extern volatile uint8 t_cru_inh_mon; /* 430069: 0x4004D */
+extern volatile uint8 v_40011, v_40012, v_40014, v_4003B, v_4004F, v_40050;
+extern volatile uint8 maf_mon; /* 430069: 0x40059 */
+extern volatile uint8 abc_maf_mon; /* 430069: 0x4005A */
+extern volatile uint8 abc_tps_ratio_mon; /* 430069: 0x4005B */
+extern volatile uint8 envd_0_mon; /* 430069: 0x40079 */
+extern volatile uint8 envd_1_mon; /* 430069: 0x4007A */
+extern volatile uint8 envd_2_mon; /* 430069: 0x4007B */
+extern volatile uint8 envd_3_mon; /* 430069: 0x4007C */
+extern volatile uint8 v_4005C, v_4005D, v_4005E;
+extern volatile uint8 pvs_av_mon; /* 430069: 0x4007D */
+extern volatile uint8 tqi_req_tot_mon; /* 430069: 0x400B0 */
+extern volatile uint8 tqi_max_mon; /* 430069: 0x400B3 */
+extern volatile uint8 v_4007E, v_400AF, v_400B1, v_400B2, v_400B4, x_E612;
 extern volatile uint8 x_EE15E[];
 extern const uint16 x_EE27A[6];
 extern volatile uint8 x_E613;
@@ -1284,8 +1874,8 @@ extern uint16 ti_ad_add_2; /* 430069: 0x40DEA */
 extern uint16 ti_ad_fac_1; /* 430069: 0x40C82 */
 extern uint16 ti_ad_fac_2; /* 430069: 0x40DF0 */
 extern uint16 ti_bank_1; /* 430069: 0x40DAA */
-extern uint16 ti_lam_1; /* 430069: 0x40C72 */
-extern uint16 ti_lam_2; /* 430069: 0x40DE0 */
+extern uint16 lam_1; /* 430069: 0x40C72 */
+extern uint16 lam_2; /* 430069: 0x40DE0 */
 extern uint16 tps_av; /* 430069: 0xE15E */
 extern uint8 iga_cyl_1; /* 430069: 0xFBAB */
 extern uint8 knk_ad_idx_1[0x180]; /* 430069: 0x40221 */
@@ -1304,47 +1894,167 @@ extern bit b_FDB0_12, b_FDB0_13, b_FDB0_14, b_FDB0_15, b_FDB0_2, b_FDB0_8, b_FDB
 extern bit b_FDB4_15, b_FDB6_6, b_FDB6_9, b_FDB8_10, b_FDB8_11, b_FDBC_1, b_FDBC_14, b_FDBC_15;
 extern bit b_FDC2_10, b_FDC4_4, b_FDC4_5, b_FDC4_6, b_FDF0_11, e_F164_6, flag_afterrun_out, flag_at_in_gear;
 extern bit flag_ds2_relay_ovr, opst_puc, opst_stop;
-extern const sint8 c_70E2F, c_70E3B;
-extern const uint16 c_6C6A8[6], c_6CA86, c_6CA88, c_6CA8A, c_6CA8C, c_6CA8E, c_70750, c_70752;
-extern const uint16 c_708BE, c_708CC, c_7090C, c_70946, c_709B0, w_70888, w_7093E, w_70940;
+extern const sint8 c_n_grd_min; /* 430069: 0x70E2F */
+extern const sint8 c_tam_n_sp_add_heat; /* 430069: 0x70E3B */
+extern const uint16 c_maf_int_vls_cat_post_puc; /* 430069: 0x70750 */
+extern const uint16 c_maf_int_vls_cat_puc; /* 430069: 0x70752 */
+extern const uint16 c_6C6A8[6], c_6CA86, c_6CA88, c_6CA8A, c_6CA8C, c_6CA8E;
+extern const uint16 c_t_iga_amt; /* 430069: 0x708BE */
+extern const uint16 c_t_max_ctr_amt_diag; /* 430069: 0x708CC */
+extern const uint16 c_t_tco_can_ast; /* 430069: 0x7090C */
+extern const uint16 c_thr_is; /* 430069: 0x70946 */
+extern const uint16 c_tq_stnd; /* 430069: 0x709B0 */
+extern const uint16 w_70888, w_7093E, w_70940;
 extern const uint8 c_6D60E[], c_6D7B0[], c_6D7C6[], c_6D9EC[], c_6DA02[], c_6DA5A[], c_6DD9E[], c_6DDB4[];
-extern const uint8 c_6DDCA[], c_6DDE0[], c_6E5D2[], c_6FFB0, c_70A80, c_70A93, c_70B0A, c_70B1A;
-extern const uint8 c_70B1B, c_70BFD, c_70C01, c_70C1C, c_70C38, c_70C91, c_70CA3, c_70CD2;
-extern const uint8 c_70CEC, c_70CFF, c_70D26, c_70D54, c_70D91, c_70DB3, c_70DCB, c_70DD5;
-extern const uint8 c_70E0E, y_70B35, y_70B36, y_70B70, y_70CA0, y_70CED;
+extern const uint8 c_abc_max_cam; /* 430069: 0x70A80 */
+extern const uint8 c_abc_max_ivvt; /* 430069: 0x70A93 */
+extern const uint8 c_cam_op_ex; /* 430069: 0x70B0A */
+extern const uint8 c_conf_cha_cdn_bat; /* 430069: 0x70B1A */
+extern const uint8 c_6DDCA[], c_6DDE0[], c_6E5D2[], c_6FFB0;
+extern const uint8 c_n_max_hys; /* 430069: 0x70BFD */
+extern const uint8 c_n_max_hys_ti_cor; /* 430069: 0x70C01 */
+extern const uint8 c_n_min_vs_max; /* 430069: 0x70C1C */
+extern const uint8 c_t_dly_vs_sp_cru_max; /* 430069: 0x70C91 */
+extern const uint8 c_t_max_lam_ld; /* 430069: 0x70CA3 */
+extern const uint8 c_tam_hys; /* 430069: 0x70CD2 */
+extern const uint8 c_70C38;
+extern const uint8 c_tco_hys_cat; /* 430069: 0x70CEC */
+extern const uint8 c_tco_min_fsd_pu; /* 430069: 0x70CFF */
+extern const uint8 c_toil_hys_cat; /* 430069: 0x70D54 */
+extern const uint8 c_vb_min_sync; /* 430069: 0x70D91 */
+extern const uint8 c_vls_lam_afl; /* 430069: 0x70DB3 */
+extern const uint8 c_vs_iga_is_cor; /* 430069: 0x70DCB */
+extern const uint8 c_vs_max_ch_2_intr; /* 430069: 0x70DD5 */
+extern const uint8 s_wk_nd; /* 430069: 0x70E0E */
+extern const uint8 y_70B35, y_70B36, y_70B70, y_70CA0, y_70CED;
 extern huge_uint16 * const fc_00250;
-extern sint16 v_s16_40CBE, v_s16_40E2C, x_E110;
+extern sint16 state_sa_diag; /* 430069: 0xE110 */
+extern sint16 v_s16_40CBE, v_s16_40E2C;
 extern sint32 x_s32_E37C;
 extern sint8 v_400E0, v_4020C, v_s8_40101, v_s8_4020A, v_s8_4020B;
 extern uint16 CC18_FE64, CCM6_FF26, e_F164, fv_80000, i_F8DC, i_FDB0, i_u16_FDA0, v_404E6;
-extern uint16 v_404E8, v_404EA, v_404EC, v_404EE, v_4050A, v_40532, v_405BA, v_405BE;
-extern uint16 v_406A0, v_406A2, v_406A4, v_406A6, v_406A8, v_406B0, v_406B2, v_406B4;
-extern uint16 v_406FE, v_4070A, v_4070C, v_40720, v_4075A, v_40766, v_407EA;
+extern uint16 v_404E8, v_404EA, v_404EC, v_404EE, v_4050A, v_40532;
+extern uint16 v_tps_ad_el_bol_1; /* 430069: 0x406A0 */
+extern uint16 v_tps_ad_el_bol_2; /* 430069: 0x406A2 */
+extern uint16 tps_sp_pvs; /* 430069: 0x406A4 */
+extern uint16 tps_sum_av; /* 430069: 0x406A6 */
+extern uint16 tps_sum_sp; /* 430069: 0x406A8 */
+extern uint16 n_vs_cru; /* 430069: 0x406B0 */
+extern uint16 v_406B2, v_406B4;
+extern uint16 fco; /* 430069: 0x4070A */
+extern uint16 ti_ad_cyl_lam_1_1; /* 430069: 0x4075A */
+extern uint16 km_ctr_pvs_bls; /* 430069: 0x40766 */
+extern uint16 v_4070C, v_407EA;
 extern sint16 v_40856;
-extern uint16 v_40878, v_40882, v_40888, v_4088C, v_40894, v_40904, v_40906, v_40908;
-extern uint16 v_4090A, v_40C0A, v_40C0C, v_40C24, v_40C26, v_40C6A, v_40C6E, v_40C70;
-extern uint16 v_40DA6, v_40DA8, v_40DC8, v_40DCA, v_40DD8, v_40DDC, v_40DDE, v_40F14;
-extern uint16 v_40F16, v_40F36, v_40F38, v_40F58, v_40F5A, v_40F5C, v_40F5E, v_40F60;
+extern uint16 n_sp_is; /* 430069: 0x40878 */
+extern uint16 isapwm_ad_mmv_is; /* 430069: 0x40882 */
+extern uint16 isapwm_is; /* 430069: 0x40888 */
+extern uint16 isapwm_dri_ad_mmv_is; /* 430069: 0x4088C */
+extern uint16 isapwm_accin_ad_mmv_is; /* 430069: 0x40894 */
+extern uint16 v_40904, v_40906, v_40908;
+extern uint16 maf_int_diag_afl; /* 430069: 0x40C24 */
+extern uint16 maf_int_diag_afr; /* 430069: 0x40C26 */
+extern uint16 lam_1_bitword_1; /* 430069: 0x40C6A */
+extern uint16 v_4090A, v_40C0A, v_40C0C, v_40C6E, v_40C70;
+extern uint16 tib_1; /* 430069: 0x40DA6 */
+extern uint16 ti_cop_cbk_1; /* 430069: 0x40DA8 */
+extern uint16 r_ls_up_1; /* 430069: 0x40DC8 */
+extern uint16 r_ls_down_1; /* 430069: 0x40DCA */
+extern uint16 lam_2_bitword_1; /* 430069: 0x40DD8 */
+extern uint16 tib_2; /* 430069: 0x40F14 */
+extern uint16 v_40DDC, v_40DDE;
+extern uint16 ti_cop_cbk_2; /* 430069: 0x40F16 */
+extern uint16 r_ls_up_2; /* 430069: 0x40F36 */
+extern uint16 r_ls_down_2; /* 430069: 0x40F38 */
+extern uint16 n_lim; /* 430069: 0x40F58 */
+extern uint16 trt_n_lim; /* 430069: 0x40F5A */
+extern uint16 ctr_n_max_amt_gs; /* 430069: 0x40F5C */
+extern uint16 v_40F5E, v_40F60;
 extern uint16 v_40F62, v_40F64, v_40F96, v_40F98, v_40F9A, v_40F9C, v_40F9E, v_40FA0;
-extern uint16 v_40FA2, v_40FA4, v_40FFA, v_41006, v_4102E, v_41AF4, v_41AF6, v_41AF8;
-extern uint16 v_41AFA, v_428C0[], w_4050C, w_4050E, w_40514, w_40516, w_40534, w_40536;
+extern uint16 pvs_tqi; /* 430069: 0x40FFA */
+extern uint16 pvs_av_cor; /* 430069: 0x41006 */
+extern uint16 ctr_cur_dmtl_ref_dif_max; /* 430069: 0x41AF4 */
+extern uint16 ctr_rough_leak_mes; /* 430069: 0x41AF6 */
+extern uint16 ctr_small_leak_mes; /* 430069: 0x41AF8 */
+extern uint16 v_40FA2, v_40FA4, v_4102E;
+extern uint16 ctr_dmtl_act; /* 430069: 0x41AFA */
+extern uint16 v_428C0[], w_4050C, w_4050E, w_40514, w_40516, w_40534, w_40536;
 extern uint16 w_4053C, w_4053E, w_40C20, w_40C22, w_40C24, w_40C26, w_40C6A, w_40DD8;
-extern uint16 x_E02A, x_E02E, x_E030, x_E032, x_E036, x_E038, x_E03A, x_E03C;
-extern uint16 x_E03E, x_E040, x_E042, x_E05C, x_E062, x_E06A, x_E092, x_E094;
-extern uint16 x_E0A2, x_E0AE, x_E0B2, x_E0BC, x_E13A, x_E140, x_E14C, x_E172;
-extern uint16 x_E174, x_E176, x_E178, x_E1D4, x_E1E0, x_E20E, x_E2FA, x_E300;
-extern uint16 x_E348, x_E34C, x_E3CA, x_E3E4, x_E3FA, x_E4C0[], x_E53E, x_E586;
+extern uint16 fac_iga_tqr; /* 430069: 0xE02A */
+extern uint16 fac_tqd_etcu; /* 430069: 0xE02E */
+extern uint16 fac_tqd_iga_asr; /* 430069: 0xE030 */
+extern uint16 tqi; /* 430069: 0xE032 */
+extern uint16 tqi_maf_cor_asr; /* 430069: 0xE036 */
+extern uint16 tqi_tqr; /* 430069: 0xE038 */
+extern uint16 tqi_tps_av_mmv; /* 430069: 0xE03A */
+extern uint16 tqi_tps_maf; /* 430069: 0xE03C */
+extern uint16 tqi_tps_sp; /* 430069: 0xE03E */
+extern uint16 tqi_lim; /* 430069: 0xE042 */
+extern uint16 fac_tqi_cor_iga; /* 430069: 0xE05C */
+extern uint16 tqi_msr; /* 430069: 0xE062 */
+extern uint16 tqi_pvs_ref; /* 430069: 0xE06A */
+extern uint16 t_tqi_lim_max_save; /* 430069: 0xE092 */
+extern uint16 tqi_lim_ctr; /* 430069: 0xE094 */
+extern uint16 x_E040;
+extern uint16 tqi_lim_dif_ctl_act_max; /* 430069: 0xE0A2 */
+extern uint16 tq_loss_ecf; /* 430069: 0xE0AE */
+extern uint16 t_tqi_lim_act; /* 430069: 0xE0B2 */
+extern uint16 tqi_maf_amt; /* 430069: 0xE0BC */
+extern uint16 saf_kgh; /* 430069: 0xE13A */
+extern uint16 saf_mdl; /* 430069: 0xE140 */
+extern uint16 ram_tps_av; /* 430069: 0xE14C */
+extern uint16 v_tps_ad_lih_1; /* 430069: 0xE172 */
+extern uint16 v_tps_ad_lih_2; /* 430069: 0xE174 */
+extern uint16 v_tps_ad_bol_1; /* 430069: 0xE176 */
+extern uint16 v_tps_ad_bol_2; /* 430069: 0xE178 */
+extern uint16 vls_cyc_ratio_mv_1; /* 430069: 0xE1D4 */
+extern uint16 mis_sum_carb_1; /* 430069: 0xE20E */
+extern uint16 nl_5; /* 430069: 0xE2FA */
+extern uint16 nl_2; /* 430069: 0xE300 */
+extern uint16 x_E1E0;
+extern uint16 pvs_grd; /* 430069: 0xE348 */
+extern uint16 pvs_max; /* 430069: 0xE34C */
+extern uint16 x_E3CA, x_E3E4, x_E3FA, x_E4C0[], x_E53E, x_E586;
 extern uint16 x_E626, x_EFC8, x_u16_E378;
 extern uint32 x_u32_E582, xl_E378;
 extern uint8 T4CON_FF44, T4IC_FF64, e_F160, e_F16C, e_F184, eb_F162, eb_F168, fv_41CE8;
-extern uint8 i_F6CF, i_F7CD, i_FB55, i_FB5A, i_FB5C, i_FB5D, i_FB5E, i_FB67;
+extern uint8 tqi_amt_can; /* 430069: 0xFB5A */
+extern uint8 tqi_maf_amt_can; /* 430069: 0xFB5D */
+extern uint8 gear_req_ltc; /* 430069: 0xFB67 */
+extern uint8 i_F6CF, i_F7CD, i_FB55, i_FB5C, i_FB5E;
 extern uint8 i_FBB1[], i_FBE0, i_FBEB, i_FBEC, i_FC19, i_FC1A, i_FC1B, i_u8_arr_FBAB[6];
-extern uint8 v_400FB, v_400FC, v_40100, v_40107, v_4010A, v_40110, v_40118, v_40119;
-extern uint8 v_4011A, v_4011B, v_4011D, v_40121, v_40180, v_401AA, v_401AC, v_401AD;
-extern uint8 v_401AE, v_401C1, v_401CA, v_401EB, v_4020E, v_4021D, v_4021E, v_403EA;
-extern uint8 v_403F3, v_403F4, v_403FE, v_403FF, v_40400, v_40401, v_4040D, v_4042F;
-extern uint8 v_4047F, v_406AD, v_40847, v_4086F, v_40972, v_40AE0, v_40C1B, v_40D0F;
-extern uint8 v_40D12, v_40D25, v_40D28, v_40E7D, v_40E80, v_40E93, v_40E96, v_41052[];
+extern uint8 gear_sel_disp; /* 430069: 0x400FB */
+extern uint8 state_cc; /* 430069: 0x400FC */
+extern uint8 state_msw_can; /* 430069: 0x40100 */
+extern uint8 sf_tqd; /* 430069: 0x40118 */
+extern uint8 tqi_asr_can; /* 430069: 0x40119 */
+extern uint8 v_40107, v_4010A, v_40110;
+extern uint8 tqi_maf_asr_can; /* 430069: 0x4011A */
+extern uint8 tqi_msr_can; /* 430069: 0x4011B */
+extern uint8 n_ecf; /* 430069: 0x4011D */
+extern uint8 ecfpwm_ecf; /* 430069: 0x40121 */
+extern uint8 gear_aj; /* 430069: 0x401AD */
+extern uint8 v_40180, v_401AA;
+extern uint8 gear_ef; /* 430069: 0x401AE */
+extern uint8 iga_end_mw_knk; /* 430069: 0x401C1 */
+extern uint8 fac_iga_tra_gear; /* 430069: 0x401CA */
+extern uint8 tq_accin_can; /* 430069: 0x401EB */
+extern uint8 iga_dif_1; /* 430069: 0x4021D */
+extern uint8 iga_dif_2; /* 430069: 0x4021E */
+extern uint8 n_max_av; /* 430069: 0x403EA */
+extern uint8 v_403F3, v_403F4, v_403FE, v_403FF, v_40400, v_40401, v_4040D;
+extern uint8 iga_isapwm_lgrd; /* 430069: 0x40847 */
+extern uint8 cam_av_in; /* 430069: 0x40972 */
+extern uint8 cam_av_ex; /* 430069: 0x40AE0 */
+extern uint8 cam_sp_in_lgrd; /* 430069: 0x40C1B */
+extern uint8 v_4047F, v_406AD, v_4086F, v_40D0F;
+extern uint8 vls_up_1; /* 430069: 0x40D12 */
+extern uint8 cat_diag_err_1; /* 430069: 0x40D25 */
+extern uint8 vls_down_1; /* 430069: 0x40D28 */
+extern uint8 vls_up_2; /* 430069: 0x40E80 */
+extern uint8 cat_diag_err_2; /* 430069: 0x40E93 */
+extern uint8 vls_down_2; /* 430069: 0x40E96 */
+extern uint8 v_40E7D, v_41052[];
 extern uint8 v_41056[], v_41076[], v_4107A[], v_4109A[], v_4109E[], v_410BE[], v_410C2[], v_410D6;
 extern uint8 v_414FF, v_41523, v_4155C, v_41B74, v_41B84, v_41B85, v_41B86, v_41B87;
 extern uint8 v_41B88, v_41B89, v_41B8A, v_41B8B, v_41B8C, v_u8_40824, v_u8_4288A, v_u8_arr_40C6A[];
@@ -1364,17 +2074,39 @@ extern bit b37_FD28_9, b37_FDBA_2, b_FD08_10, b_FD12_9, b_FD1A_4, b_FD20_4, b_FD
 extern bit b_FD28_3, b_FD34_13, b_FD34_9, b_FD38_9, b_FD3E_0, b_FD3E_1, b_FD42_7, b_FD44_6;
 extern bit b_FD50_12, b_FD6E_1, b_FD7A_6, b_FD7E_12, b_FD7E_14, b_FD7E_8, b_FD80_3, b_FD84_4;
 extern bit b_FD94_7, b_FD98_0, b_FD98_2, b_FDB6_0, b_FDB6_10, b_FDC0_7, b_FDC0_9, b_FDE8_4;
-extern const uint16 c37_708F0, c_700C8, c_70914;
-extern const uint8 c_6DC12[], c_6FE80[7], c_70B1C, c_70C51, c_70CAE;
+extern const uint16 c_amp_hys; /* 430069: 0x700C8 */
+extern const uint16 c_t_tooth_max; /* 430069: 0x70914 */
+extern const uint16 c37_708F0;
+extern const uint8 c_state_clu_amt_dft; /* 430069: 0x70C51 */
+extern const uint8 c_t_mtc_isa_off; /* 430069: 0x70CAE */
+extern const uint8 c_6DC12[], c_6FE80[7];
 extern huge_uint8 *i_hp_F906;
-extern uint16 i_FDDC, iw_F906, iw_F908, v_404C8, v_40FD6, v_411C6, x37_E19C, x_E05A;
-extern uint16 x_E0E4, x_E15E, x_E1A6, x_E29E, x_E2F6, x_E324, x_E328, x_E32A;
-extern uint16 x_E32C, x_E334, x_E336, x_E33A, x_E652, x_E68A;
+extern uint16 amp_mes; /* 430069: 0x404C8 */
+extern uint16 map_; /* 430069: 0x40FD6 */
+extern uint16 vs_mes; /* 430069: 0x411C6 */
+extern uint16 fac_tqi_cor; /* 430069: 0xE05A */
+extern uint16 i_FDDC, iw_F906, iw_F908, x37_E19C;
+extern uint16 tps_av_prj; /* 430069: 0xE15E */
+extern uint16 maf_ivvt; /* 430069: 0xE328 */
+extern uint16 maf_ign; /* 430069: 0xE32A */
+extern uint16 x_E1A6, x_E2F6;
+extern uint16 ram_maf_iga; /* 430069: 0xE32C */
+extern uint16 maf_sub_diag; /* 430069: 0xE334 */
+extern uint16 maf_sub_diag_ref; /* 430069: 0xE336 */
+extern uint16 ans_mon2; /* 430069: 0xE68A */
+extern uint16 x_E652;
 extern uint32 vl_404C6;
 extern uint8 fv_41CEA, i_F752, i_F753, i_F754, i_F78C, i_F78D, i_F78E, i_F907;
-extern uint8 i_F908, i_F909, i_FCB5, i_FCB6, v_40019, v_4007F, v_40096, v_4016E;
-extern uint8 v_40171, v_401B3, v_40404, v_40405, v_40409, v_4040A, v_40425, v_40432;
-extern uint8 v_40433, v_40450, x_E00D, x_E00E, x_E010, x_E011, x_E012, x_E014;
+extern uint8 i_F908, i_F909, i_FCB5, i_FCB6, v_40019, v_40096, v_4016E;
+extern uint8 pq_main_col; /* 430069: 0x40404 */
+extern uint8 pq_turb_sys; /* 430069: 0x40405 */
+extern uint8 sum_hfm; /* 430069: 0x40409 */
+extern uint8 sum_hfm_diag; /* 430069: 0x4040A */
+extern uint8 tia; /* 430069: 0x40432 */
+extern uint8 v_40171, v_401B3, v_40425;
+extern uint8 tst_rec_idx_mon2; /* 430069: 0xE00D */
+extern uint8 err_cod_1_mc_mu; /* 430069: 0xE00E */
+extern uint8 x_E010, x_E011, x_E012, x_E014;
 extern uint8 x_E1A9, x_E7DE, x_u8_E379, x_u8_E37A, x_u8_E37B;
 extern volatile uint16 WDTCON_FFAE;
 extern bit b_FDDA_6;
@@ -1391,13 +2123,13 @@ extern bit b_FD0C_0;
 extern bit b_FD0C_3;
 extern bit b_FD7E_13;
 extern bit b_FD84_9;
-extern const uint16 c_700CC;
-extern const uint8 c_70B2B;
-extern const uint8 c_70C2C;
-extern const uint8 c_70C2D;
-extern const uint8 c_70D8B;
-extern const uint8 c_70D8F;
-extern const uint8 c_70D90;
+extern const uint16 c_amt_gs_dly_er; /* 430069: 0x700CC */
+
+extern const uint8 c_nr_cam_1_cam_2_ebr_det; /* 430069: 0x70C2C */
+extern const uint8 c_nr_cam_1_edge_ebr_det; /* 430069: 0x70C2D */
+extern const uint8 c_vb_min_jump; /* 430069: 0x70D8B */
+extern const uint8 c_vb_min_obd1; /* 430069: 0x70D8F */
+extern const uint8 c_vb_min_obd2; /* 430069: 0x70D90 */
 extern const uint16 c_isapwm_accin_max_ad_is; /* 430069: 0x706CA */
 extern const uint16 c_isapwm_accin_min_ad_is; /* 430069: 0x70E4C */
 extern const uint16 c_isapwm_ad_max_is; /* 430069: 0x706CE */
@@ -1405,11 +2137,11 @@ extern const uint16 c_isapwm_min_ad_is; /* 430069: 0x70E5C */
 extern const uint8 c_tco_accin_ad_min_is; /* 430069: 0x70CD4 */
 extern const uint8 c_tco_ad_min_is; /* 430069: 0x70CD6 */
 extern uint16 e_F052;
-extern uint16 i_FD94;
+extern uint16 cps_flags; /* 430069: 0xFD94 */
 extern uint16 i_FD98;
 extern volatile uint16 s_FE30;
 extern volatile uint16 s_FE32;
-extern uint8 v_40009;
+extern uint8 pv_av_mon; /* 430069: 0x40009 */
 extern uint8 v_4000A;
 extern uint8 v_4019A[6];
 extern uint16 v_40502[OBD_EXTRA_MAX];

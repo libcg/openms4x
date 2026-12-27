@@ -36,8 +36,8 @@ struct e8 { uint8 st; uint8 b1; uint8 b2; uint8 pad[5]; };
 struct t6 { uint16 base; uint16 w2; uint16 w4; };
 
 #define SEL(a, b, c, d, e, m, out) \
-        i_FB6F = a; x_E398 = b; knk_ret = c; x_E394 = d; x_E396 = e; \
-        b_FD6A_14 = (v_40C1E & m) != 0; out = b_FD6A_14;
+        knks_1_6 = a; nl_1___6 = b; knk_ret = c; x_E394 = d; t_seg_cor_1_6 = e; \
+        lv_knk_1___6 = (v_40C1E & m) != 0; out = lv_knk_1___6;
 
 /* C167CR on-chip CAN message object, 16 bytes at CAN_OBJ_ADDR + 16 n */
 struct can_obj {
@@ -75,7 +75,7 @@ extern bit e_F166_6, e_F18E_6;
 extern struct can_msg * v_can_msg_ptr_arr_428C0[CAN_OBJECTS];
 extern struct cmsg * v_cmsg_ptr_arr_428C0[15];
 extern struct e8 v_4283A[8];
-extern uint16 x_E2F8;
+extern uint16 nl_1; /* 430069: 0xE2F8 */
 extern uint8 e_F166, e_F18E, v_403A2;
 
 extern void byte_copy(uint8 *dst, const uint8 *src, uint16 n);
@@ -122,12 +122,12 @@ void can_pend_mask_dispatch(void) /* 430069: 0x46D88 */
 void can_cyl_data_select(void) /* 430069: 0x5E836 */
 {
     switch (cyl_idx_cur) {
-    case 0: SEL(i_FC39, x_E2F8, v_403A2, x_E236, x_E1F6, c_6CA84, b_FD6A_15) break;
-    case 1: SEL(i_FC3A, x_E2FA, v_403A3, x_E238, x_E1F8, c_6CA86, b_FD6C_0) break;
-    case 2: SEL(i_FC3B, x_E2FC, v_403A4, x_E23A, x_E1FA, c_6CA88, b_FD6C_1) break;
-    case 3: SEL(i_FC3C, x_E2FE, v_403A5, x_E23C, x_E1FC, c_6CA8A, b_FD6C_2) break;
-    case 4: SEL(i_FC3D, x_E300, v_403A6, x_E23E, x_E1FE, c_6CA8C, b_FD6C_3) break;
-    case 5: SEL(i_FC3E, x_E302, v_403A7, x_E240, x_E200, c_6CA8E, b_FD6C_4) break;
+    case 0: SEL(knks_1, nl_1, iga_knk_by_firing_order, seg_ad_1, x_E1F6, c_6CA84, lv_knk_1) break;
+    case 1: SEL(knks_5, nl_5, iga_knk_5, seg_ad_5, x_E1F8, c_6CA86, lv_knk_5) break;
+    case 2: SEL(knks_3, nl_3, iga_knk_3, seg_ad_3, x_E1FA, c_6CA88, lv_knk_3) break;
+    case 3: SEL(knks_6, nl_6, iga_knk_6, seg_ad_6, x_E1FC, c_6CA8A, lv_knk_6) break;
+    case 4: SEL(knks_2, nl_2, iga_knk_2, seg_ad_2, x_E1FE, c_6CA8C, lv_knk_2) break;
+    case 5: SEL(knks_4, nl_4, iga_knk_4, seg_ad_4, x_E200, c_6CA8E, lv_knk_4) break;
     }
 }
 
@@ -356,12 +356,12 @@ void can_v4200e_state_init(void) /* 430069: 0x6250C */
 
 void can_v4287c_proto_fsm(uint8 *p) /* 430069: 0x62962 */
 {
-    switch (v_4287C) {
+    switch (can_protocol_state) {
     case 0:
         if (p[0] == 0x22 && p[2] == 0x6F) {
             b_FD6E_7 = 0;
             b_FD6E_3 = 1;
-            v_4287C = 0x20;
+            can_protocol_state = 0x20;
         } else
             v_42002++;
         break;
@@ -370,10 +370,10 @@ void can_v4287c_proto_fsm(uint8 *p) /* 430069: 0x62962 */
         case 0x22:
             if (p[2] == 0x6E) {
                 b_FD6E_3 = 0;
-                v_4287C = 0;
+                can_protocol_state = 0;
             } else if (p[2] == 0x70) {
                 b_FD6E_3 = 0;
-                v_4287C = 0x30;
+                can_protocol_state = 0x30;
             } else
                 v_42002++;
             break;
@@ -403,12 +403,12 @@ void can_v4287c_proto_fsm(uint8 *p) /* 430069: 0x62962 */
     case 0x30:
         if (p[0] == 0x22) {
             if (p[2] == 0x6E)
-                v_4287C = 0;
+                can_protocol_state = 0;
             else if (p[2] == 0x6F) {
                 b_FD6E_7 = 0;
                 b_FD6E_3 = 1;
                 can_v41bb8_buf_clear();
-                v_4287C = 0x20;
+                can_protocol_state = 0x20;
             } else
                 v_42002++;
         } else
@@ -500,9 +500,9 @@ void can_i_f8dc_status_check(void) /* 430069: 0x45C80 */
 /* can_rx_slot1_process: CAN receive of two status messages. Message 1 (can_xef10_slot_read(1) == 1): fault 77 debounce (b_FDBA_13); without
    the fault, b_FD1C_10, v_406F6/v_406F8, the three 6/7-bit fields of x_E1A5/x_E1A8/x_E1A9 into can_rx_fuel_level..v_40104
    (each held for c_70B3B invalid frames, b_FD24_4..6, any of them b_FD24_3), b_FD20_0 and v_406FC; when no frame
-   came, the timeout counter v_4010E (limit c_70B96, error type 8) or the request set-up of x_EF22/x_EF26.
-   Message 2 the same for fault 78 (b_FDBA_14, v_4010F, c_70B97, x_EF32/x_EF36) with the bits of x_E1A3/x_E1A4,
-   the signed byte x_E1A6 into v_40101 and the temp_mmv_sub_cat map. Then the v_400FD sequence on v_40107. */
+   came, the timeout counter v_4010E (limit c_icl_2_cycnr_max, error type 8) or the request set-up of x_EF22/x_EF26.
+   Message 2 the same for fault 78 (b_FDBA_14, v_4010F, c_icl_3_cycnr_max, x_EF32/x_EF36) with the bits of x_E1A3/x_E1A4,
+   the signed byte x_E1A6 into tam and the temp_mmv_sub_cat map. Then the v_400FD sequence on v_40107. */
 inline bit nzw(uint16 x) { return x != 0; }
 extern void can_rx_slot1_timeout_reset(void);
 extern void ee_ac_load_comp_calc(void);
@@ -519,8 +519,15 @@ extern const uint8 c_6D08E[];
 #endif
 extern volatile uint16 x_vol_u16_EF22, x_vol_u16_EF26, x_vol_u16_EF32, x_vol_u16_EF36;
 extern uint8 v_4010E, v_4010F, v_40103, v_40104, v_40114, v_40115, v_40116, v_40108;
-extern sint8 v_40101;
-extern const uint8 c_70A6C, c_70AB7, c_70A6D, c_70AB8, c_70B3B, c_70B96, c_70B97, c_70D60;
+extern sint8 tam; /* 430069: 0x40101 */
+extern const uint8 c_abc_inc_tout_icl_2; /* 430069: 0x70A6C */
+extern const uint8 c_abc_max_tout_icl_2; /* 430069: 0x70AB7 */
+extern const uint8 c_abc_inc_tout_icl_3; /* 430069: 0x70A6D */
+extern const uint8 c_abc_max_tout_icl_3; /* 430069: 0x70AB8 */
+extern const uint8 c_icl_2_cycnr_max; /* 430069: 0x70B96 */
+extern const uint8 c_icl_3_cycnr_max; /* 430069: 0x70B97 */
+extern const uint8 c_tout_efp_crash; /* 430069: 0x70D60 */
+extern const uint8 c_70B3B;
 extern bit b_FD22_9, b_FD22_10, b_FD24_4, b_FD24_5, b_FD24_6, flag_ac_req, flag_afterrun_req;
 /* Process incoming CAN slot 1 frame and update engine/vehicle RX flags. */
 void can_rx_slot1_process(void) /* 430069: 0x5599C */
@@ -530,16 +537,16 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
         if (can_xef10_slot_read(1) == 1) {
             v_4010E = 0;
             if (b_FD22_3) {
-                FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_70A6C, c_70AB7, b_FDBA_13)
+                FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_abc_inc_tout_icl_2, c_abc_max_tout_icl_2, b_FDBA_13)
             }
             if (b_FDBA_13)
                 can_rx_slot1_timeout_reset();
             else {
                 b_FD1C_10 = nzw((uint16)(x_E1A5 & 0x80) >> 7);
                 v_406F6 = RX_E1A6;
-                if (!b_FD1E_8)
+                if (!lv_t_rel_can_rec)
                     v_406F8 = v_406F6;
-                b_FD1E_8 = 1;
+                lv_t_rel_can_rec = 1;
 #if SW_GEN >= 430066
                 if (flag_igk_on) {
                     if ((x_E1A5 & 0x7F) != 0x7F) {
@@ -587,9 +594,9 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
         } else if (b_FD22_9 && x_vol_u16_EF22 == 0x60C2) {
             if (b_FD22_3) {
                 v_4010E++;
-                if (v_4010E == c_70B96) {
+                if (v_4010E == c_icl_2_cycnr_max) {
                     fmon_fault_type = 8;
-                    FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_70A6C, c_70AB7, b_FDBA_13)
+                    FLT_REPORT4(FLT_077, FDEF_5599C(FLT_077), c_abc_inc_tout_icl_2, c_abc_max_tout_icl_2, b_FDBA_13)
                     v_4010E = 0;
                     if (b_FDBA_13)
                         can_rx_slot1_timeout_reset();
@@ -606,18 +613,18 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
         if (can_xef10_slot_read(2) == 2) {
             v_4010F = 0;
             if (b_FD22_3) {
-                FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_70A6D, c_70AB8, b_FDBA_14)
+                FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_abc_inc_tout_icl_3, c_abc_max_tout_icl_3, b_FDBA_14)
             }
             if (b_FDBA_14)
                 ee_ac_load_comp_calc();
             else {
                 i_vol_u16_FDAE = x_E1A3;
-                v_401EB = (uint8)i_vol_u16_FDAE & 0x1F;
+                tq_accin_can = (uint8)i_vol_u16_FDAE & 0x1F;
                 if (scratch_bit5)
                     b_FD1C_14 = 1;
                 else
                     b_FD1C_14 = 0;
-                b_FD9C_7 = b_FDAE_6;
+                lv_accin = b_FDAE_6;
                 flag_ac_req = b_FDAE_7;
                 if (!cfg_can_egs_present && flag_ac_req)
                     cfg_can_egs_present = 1;
@@ -637,22 +644,22 @@ void can_rx_slot1_process(void) /* 430069: 0x5599C */
                     can_rx_slot1_valid = 1;
                 else {
                     can_rx_slot1_valid = 0;
-                    b_FD1E_10 = 1;
+                    lv_tam_rec = 1;
                     if ((sint8)t < 0)
-                        v_40101 = 0x80 - t;
+                        tam = 0x80 - t;
                     else
-                        v_40101 = t;
+                        tam = t;
                 }
                 i_vol_u16_FDAE = x_E1A4;
 #if SW_GEN >= 430055
-                if (c_70B1B == 0) {
+                if (c_conf_cru_main_swi == 0) {
                     if (cfg_can_egs_present) {
                         if (scratch_bit0)
                             goto hot;
                         flag_idle_heat_req = 0;
-                    } else if (v_40101 < c_70E3B)
+                    } else if (tam < c_tam_n_sp_add_heat)
                         flag_idle_heat_req = 1;
-                    else if (add_s8_sat_hi(c_70CD2, c_70E3B) < v_40101)
+                    else if (add_s8_sat_hi(c_tam_hys, c_tam_n_sp_add_heat) < tam)
                         flag_idle_heat_req = 0;
                     goto ok;
 hot:
@@ -665,21 +672,21 @@ ok:
                         flag_idle_heat_req = 1;
                     else
                         flag_idle_heat_req = 0;
-                } else if (v_40101 < c_70E3B)
+                } else if (tam < c_tam_n_sp_add_heat)
                     flag_idle_heat_req = 1;
-                else if (add_s8_sat_hi(c_70CD2, c_70E3B) < v_40101)
+                else if (add_s8_sat_hi(c_tam_hys, c_tam_n_sp_add_heat) < tam)
                     flag_idle_heat_req = 0;
 #endif
                 if (scratch_bit2)
                     b_FD1E_5 = 1;
                 else
                     b_FD1E_5 = 0;
-                v_4011D = (x_E1A4 & 0xF0) >> 4;
+                n_ecf = (x_E1A4 & 0xF0) >> 4;
                 if (!b_FD24_7) {
                     tab_axis_x_u8(ldp_tco__temp_sub_ecf_ini, tco);
-                    tab_axis_y_u8(ldp_tam__temp_sub_ecf_ini, (uint8)(v_40101 + 0x80));
+                    tab_axis_y_u8(ldp_tam__temp_sub_ecf_ini, (uint8)(tam + 0x80));
                     temp_mmv_sub_cat = tab_map_u8(ip_temp_sub_ecf_ini__tco__tam);
-                    if (sub_u8_sat(tco_start_ee_snap, c_70CEC) <= tco && sub_u8_sat(v_4043C, c_70D54) <= v_40434 &&
+                    if (sub_u8_sat(tco_start_ee_snap, c_tco_hys_cat) <= tco && sub_u8_sat(toil_stop, c_toil_hys_cat) <= v_40434 &&
                         km_ctr_ee_flags > temp_mmv_sub_cat)
                         temp_mmv_sub_cat = km_ctr_ee_flags;
                 }
@@ -688,9 +695,9 @@ ok:
         } else if (b_FD22_10 && x_vol_u16_EF32 == 0xA0C2) {
             if (b_FD22_3) {
                 v_4010F++;
-                if (v_4010F == c_70B97) {
+                if (v_4010F == c_icl_3_cycnr_max) {
                     fmon_fault_type = 8;
-                    FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_70A6D, c_70AB8, b_FDBA_14)
+                    FLT_REPORT4(FLT_078, FDEF_5599C(FLT_078), c_abc_inc_tout_icl_3, c_abc_max_tout_icl_3, b_FDBA_14)
                     v_4010F = 0;
                     if (b_FDBA_14)
                         ee_ac_load_comp_calc();
@@ -706,9 +713,9 @@ ok:
         }
         switch (v_400FD) {
         case 0:
-            if (v_40108 == 0 && v_40107 == 1 && c_70D60 > 0) {
+            if (v_40108 == 0 && v_40107 == 1 && c_tout_efp_crash > 0) {
                 v_400FD = 1;
-                v_4010A = c_70D60 - 1;
+                v_4010A = c_tout_efp_crash - 1;
             }
             break;
         case 1:
@@ -750,7 +757,7 @@ void can_rx_slot1_timeout_reset(void) /* 430069: 0x55E74 */
 {
     b_FD1C_10 = 1;
     v_406F6 = 0;
-    b_FD1E_8 = 0;
+    lv_t_rel_can_rec = 0;
 #if SW_GEN >= 430066
     can_rx_fuel_level &= 0x80;
     b_FD24_4 = 1;

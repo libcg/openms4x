@@ -8,12 +8,12 @@
 #include "protos.h"
 
 
-/* Scale (a + (v_400E0 << 7)) by n_32/maf_add_cor 2D map. */
+/* Scale (a + (cppwm_as << 7)) by n_32/maf_add_cor 2D map. */
 uint16 util_maf_corr_div_map(uint16 a) /* 430069: 0x20972 */
 {
     tab_axis_x_u8(ldpm_n_32_7, n_32);
     tab_axis_y_u8(ldpm_maf_add_cor_1, maf_add_cor);
-    return div_frac_u16_sat(add_u16_s16_sat(a, v_400E0 << 4), tab_map_u16(ip_cps_dif_map__n__maf_cor));
+    return div_frac_u16_sat(add_u16_s16_sat(a, cppwm_as << 4), tab_map_u16(ip_cps_dif_map__n__maf_cor));
 }
 
 /* flagrec_load (copy a status byte into the bit word i_FDA0, set .7/clear .6 when .5, write it back); i_FDA0 is read as volatile, as in the fault modules */

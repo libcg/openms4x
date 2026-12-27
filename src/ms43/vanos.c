@@ -99,33 +99,33 @@ extern void fmon_report(uint8 *a, const uint8 *b);
 
 /* far calibration objects of ivvt_pwm_vb_cor (axis set by tab_axis_x_u8/tab_axis_y_u8, value read by tab_curve_u16/tab_curve_u8/tab_map_u8) */
 
-/* Initialize VANOS post-start timers v_400EF/v_400F0 and compute x_E470. */
+/* Initialize VANOS post-start timers ti_as_0/ti_as_1 and compute x_E470. */
 void vanos_ti_as_timer_init(void) /* 430069: 0x1DC06 */
 {
     if (!b_FD1C_0) {
-        v_400EF = t_ti_as_0;
-        v_400F0 = t_ti_as_1;
-        v_400F1 = t_ti_as_2;
-        v_400F2 = t_ti_as_3;
-        v_400F3 = t_ti_as_4;
-        v_400F4 = t_ti_as_5;
-        v_400EC = t_soi_as;
-        v_400ED = t_td_as;
-        v_400DF = t_cam_sp_as_in;
-        v_400DE = t_cam_sp_as_ex;
-        v_400E7 = t_isapwm_erg_as;
-        v_400EA = t_lshpwm_as_up_1;
-        v_400EB = t_lshpwm_as_up_2;
-        v_400E8 = t_lshpwm_as_down_1;
-        v_400E9 = t_lshpwm_as_down_2;
-        v_u8_400E0 = t_cppwm_as;
-        v_400E1 = t_iga_as_0;
-        v_400E2 = t_iga_as_1;
-        v_400E3 = t_iga_as_2;
-        v_400E4 = t_iga_as_3;
-        v_400E5 = t_iga_as_4;
-        v_400E6 = t_iga_as_5;
-        v_400EE = t_n_perc_ecf_as;
+        ti_as_0 = t_ti_as_0;
+        ti_as_1 = t_ti_as_1;
+        ti_as_2 = t_ti_as_2;
+        ti_as_3 = t_ti_as_3;
+        ti_as_4 = t_ti_as_4;
+        ti_as_5 = t_ti_as_5;
+        soi_as = t_soi_as;
+        td_as = t_td_as;
+        cam_sp_as_in = t_cam_sp_as_in;
+        cam_sp_as_ex = t_cam_sp_as_ex;
+        isapwm_erg_as = t_isapwm_erg_as;
+        lshpwm_as_up_1 = t_lshpwm_as_up_1;
+        lshpwm_as_up_2 = t_lshpwm_as_up_2;
+        lshpwm_as_down_1 = t_lshpwm_as_down_1;
+        lshpwm_as_down_2 = t_lshpwm_as_down_2;
+        cppwm_as_u8 = t_cppwm_as;
+        iga_as_0 = t_iga_as_0;
+        iga_as_1 = t_iga_as_1;
+        iga_as_2 = t_iga_as_2;
+        iga_as_3 = t_iga_as_3;
+        iga_as_4 = t_iga_as_4;
+        iga_as_5 = t_iga_as_5;
+        n_perc_ecf_as = t_n_perc_ecf_as;
     }
     vanos_xe470_scale_calc();
 }
@@ -225,9 +225,9 @@ void vls_diag(uint8 k) /* 430069: 0x1E80C; name inferred */
         } else if (p->w12A >= c_vls_cycnr_afl_ratio_mv_max)
             fmon_fault_type = 4;
         else if (p == &v_ch_40C6A)
-            FLT_CLR(v_4110C, FLT_030);
+            FLT_CLR(fault_bits_2, FLT_030);
         else
-            FLT_CLR(v_4110C, FLT_040);
+            FLT_CLR(fault_bits_2, FLT_040);
         if (p == &v_ch_40C6A) {
             FLT_REPORT(FLT_030, c_6D322, b_FDB4_14)
             v_4058C = mul_u16_shr8_sat(p->w128, c_vls_max_cycnr >> 1);
@@ -260,8 +260,8 @@ void vls_diag(uint8 k) /* 430069: 0x1E80C; name inferred */
 void vanos_nmax_flags_update(void) /* 430069: 0x23FEA */
 {
     flt_vanos_any = b_FDBA_0 || flt_vanos_in_stage || flt_vanos_ex_stage;
-    b_FD26_12 = (pedal_limp_state & 0xEE) != 0;
-    b_FD26_13 = (pedal_limp_state & 0x10) != 0;
+    lv_dyn_lim_1_act = (pedal_limp_state & 0xEE) != 0;
+    lv_dyn_lim_2_act = (pedal_limp_state & 0x10) != 0;
     n_max_limit();
 }
 
@@ -281,35 +281,35 @@ void vo_cor_calc(void) /* 430069: 0x348AC; name inferred */
     isapwm_vo_add = tab_map_u16(ip_isapwm_vo_add__tco__vo);
 }
 
-/* Compute scaled VANOS timing product x_E470 from v_u16_4074E + v_4075A. */
+/* Compute scaled VANOS timing product x_E470 from ti_cyl_lam_1_1_u16 + ti_ad_cyl_lam_1_1. */
 void vanos_xe470_scale_calc(void) /* 430069: 0x45B38 */
 {
-    scratch_u32 = mul_u32_u16_sat((uint32)v_u16_4074E + v_4075A, (uint16)v_400EF << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_1_u16 + ti_ad_cyl_lam_1_1, (uint16)ti_as_0 << 5);
     x_E470 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)v_40750 + v_4075C, (uint16)v_400F0 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_5 + ti_ad_cyl_lam_2_5, (uint16)ti_as_1 << 5);
     x_E472 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)v_40752 + v_4075E, (uint16)v_400F1 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_3 + ti_ad_cyl_lam_1_3, (uint16)ti_as_2 << 5);
     x_E474 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)v_40754 + v_40760, (uint16)v_400F2 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_6 + ti_ad_cyl_lam_2_6, (uint16)ti_as_3 << 5);
     x_E476 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)v_40756 + v_40762, (uint16)v_400F3 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_1_2 + ti_ad_cyl_lam_1_2, (uint16)ti_as_4 << 5);
     x_E478 = (uint16)(scratch_u32 >> 16);
-    scratch_u32 = mul_u32_u16_sat((uint32)v_40758 + v_40764, (uint16)v_400F4 << 5);
+    scratch_u32 = mul_u32_u16_sat((uint32)ti_cyl_lam_2_4 + ti_ad_cyl_lam_2_4, (uint16)ti_as_5 << 5);
     x_E47A = (uint16)(scratch_u32 >> 16);
 }
 
 void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
 {
     tab_axis_x_u8(ldpm_vb_1, vb);
-    x_E47C = (uint16)tab_curve_u8(ip_ti_add_dly__vb) << 3;
+    ti_add_dly = (uint16)tab_curve_u8(ip_ti_add_dly__vb) << 3;
 #if SW_GEN >= 430055
-    if (b_FD32_3)
-        x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8_FD32), (sint8)v_400ED << 4);
+    if (lv_ign_coil)
+        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_pc__vb), (sint8)td_as << 4);
     else
-        x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8), (sint8)v_400ED << 4);
+        ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)td_as << 4);
     ign_xe4bc_update();
-#else   /* one curve; the x_E4BC request (ign_xe4bc_update in 430069) is written inline */
-    x_E4B8 = add_u16_s16_sat(tab_curve_u16(CURVE_E4B8), (sint8)v_400ED << 4);
+#else   /* one curve; the td_mpl request (ign_xe4bc_update in 430069) is written inline */
+    ram_td = add_u16_s16_sat(tab_curve_u16(ip_td_300__vb), (sint8)td_as << 4);
     E4BC_UPDATE()
 #endif
     if (flag_vb_low_supply)
@@ -322,26 +322,26 @@ void ivvt_pwm_vb_cor(void) /* 430069: 0x58504; name inferred */
         tab_axis_x_u8(ldpm_tmag_1, tmag);
         tab_axis_y_u8(ldp_vb__ivvthpwm, vb);
         if ((b_FD38_13 || b_FDA2_2 || b_FD82_3) && !b_FD8E_8) {
-            BANK_A(0).m_40A79 = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(0).m_40A82), (sint8)(v_40A85[i_FB6B] - 0x80));
-            s_FE30 = TO_FE3X(BANK_A(0).m_40A79);
+            BANK_A(0).ivvtpwm = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(0).m_40A82), (sint8)(v_40A85[i_FB6B] - 0x80));
+            s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm);
         }
         if ((b_FD38_12 || b_FDA4_2 || b_FD82_4) && !b_FD8E_9) {
-            BANK_A(1).m_40A79 = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(1).m_40A82), (sint8)(v_40BF3[i_FB6B] - 0x80));
-            s_FE32 = TO_FE3X(BANK_A(1).m_40A79);
+            BANK_A(1).ivvtpwm = add_u8_s16_sat(add_u8_s16_sat(tab_map_u8(ip_ivvthpwm__tmag__vb), (sint8)BANK_A(1).m_40A82), (sint8)(v_40BF3[i_FB6B] - 0x80));
+            s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm);
         }
     } else {
         BANK_A(0).m_40A78 = c_ivvtpwm_rtd_in;
         if (!b_FD8E_8)
-            BANK_A(0).m_40A79 = mul_hi_shr7_u8(BANK_A(0).m_40A78, fac_ivvtpwm_vb);
+            BANK_A(0).ivvtpwm = mul_hi_shr7_u8(BANK_A(0).m_40A78, fac_ivvtpwm_vb);
         else
-            BANK_A(0).m_40A79 = BANK_A(0).m_40A81;
-        s_FE30 = TO_FE3X(BANK_A(0).m_40A79);
+            BANK_A(0).ivvtpwm = BANK_A(0).m_40A81;
+        s_FE30 = TO_FE3X(BANK_A(0).ivvtpwm);
         BANK_A(1).m_40A78 = c_ivvtpwm_adc_ex;
         if (!b_FD8E_9)
-            BANK_A(1).m_40A79 = mul_hi_shr7_u8(BANK_A(1).m_40A78, fac_ivvtpwm_vb);
+            BANK_A(1).ivvtpwm = mul_hi_shr7_u8(BANK_A(1).m_40A78, fac_ivvtpwm_vb);
         else
-            BANK_A(1).m_40A79 = BANK_A(1).m_40A81;
-        s_FE32 = TO_FE3X(BANK_A(1).m_40A79);
+            BANK_A(1).ivvtpwm = BANK_A(1).m_40A81;
+        s_FE32 = TO_FE3X(BANK_A(1).ivvtpwm);
     }
     vs_filter();
     pvs_bls_plaus();
@@ -379,9 +379,9 @@ void ch_timers_reset(void) /* 430069: 0x5D75E; name inferred */
     vanos_in_timer_done = 0;
     b_FD52_13 = 0;
     t_iga_ch = 0;
-    b_FD52_14 = 0;
+    lv_ti_ch = 0;
     t_ch_ti = 0;
-    v_4049C = 0x80;
+    iga_ch = 0x80;
 }
 
 void ch_time_calc(void) /* 430069: 0x5D776; name inferred */
@@ -403,9 +403,9 @@ void ch_time_calc(void) /* 430069: 0x5D776; name inferred */
         } else
             t_ch_ti = tab_curve_u16_idx(id_t_ch_ti_cat_var__tco_st);
         if (t_ch_ti) {
-            b_FD52_14 = 1;
-            b_FD3E_11 = 1;
-            b_FD3E_10 = 1;
+            lv_ti_ch = 1;
+            lv_cat_afr_ch_1 = 1;
+            lv_cat_afr_ch_2 = 1;
         }
     }
 }
@@ -415,9 +415,9 @@ void ch_2_timer_reset(void) /* 430069: 0x5D8B0; name inferred */
     vanos_ex_timer_done = 0;
     b_FD52_10 = 0;
     t_ch_2 = 0;
-    v_4049D = 0x80;
-    b_FD52_8 = 0;
-    b_FD52_7 = 0;
+    iga_ch_2 = 0x80;
+    lv_ch_2_iga = 0;
+    lv_ch_2_intr = 0;
     x_E38E = 0;
     b_FD52_9 = 0;
     x_E38E = 0;
@@ -438,18 +438,18 @@ void ch_2_time_calc(void) /* 430069: 0x5D8D4; name inferred */
             b_FD52_10 = 1;
             fac_iga_ch_2_calc();
             if (vs > c_vs_max_ch_2_intr) {
-                b_FD52_7 = 1;
+                lv_ch_2_intr = 1;
                 x_E38E = 0;
             } else {
-                b_FD52_7 = 0;
+                lv_ch_2_intr = 0;
                 x_E38E = x_E38C;
             }
             if (vs > c_vs_max_ch_2_intr || flag_at_in_gear) {
-                b_FD52_6 = 1;
+                lv_ch_2_red_act = 1;
                 LO_BYTE(x_E38A) = 0;
                 HI_BYTE(x_E38A) = c_fac_iga_ch_2_is;
             } else {
-                b_FD52_6 = 0;
+                lv_ch_2_red_act = 0;
                 x_E38A = 0xFFFF;
             }
         }

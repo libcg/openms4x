@@ -104,7 +104,7 @@ void sfr_cc18_p82_disable(void) /* 430069: 0x1F444, 430037: 0x1FC74 */
     e_F164_6 = 0;                         /* CC18IC interrupt enable */
     P8_FFD4_2 = 1;
     b_FD24_10 = 0;
-    v_40121 = 0;
+    ecfpwm_ecf = 0;
 }
 
 /* Configure P8.6 push-pull input and CCM5 channel-2 capture mode. */
@@ -130,13 +130,13 @@ void sfr_ssc_irq_init(void) /* 430069: 0x5F56C, 430037: 0x54B2A */
     _bfld(CC7IC_F186, 0x00FF, 0x006A);    /* ILVL 10, GLVL 2, enabled */
 }
 
-/* Disable CC28 interrupt, set P7.4 input, and clear b_FD7E_4/5. */
+/* Disable CC28 interrupt, set P7.4 input, and clear lv_cru_new_data/5. */
 void sfr_cc28_p74_reset(void) /* 430069: 0x5E240, 430037: 0x53800 */
 {
     _bfld(CC28IC_F178, 0x00FF, 0x0000);   /* CC28 interrupt off */
     DP7_FFD2_4 = 0;                       /* P7.4 input */
     b_FD7E_5 = 0;
-    b_FD7E_4 = 0;
+    lv_cru_new_data = 0;
     i_FBEB = 0;
     i_FBEC = 0;
     b_FD7E_6 = P7_FFD0_4;                 /* current P7.4 level */

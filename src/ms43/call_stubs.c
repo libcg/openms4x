@@ -11,20 +11,20 @@
 extern void fmon_ign_coil_bank_diag(void);
 extern void lam_bank_ramp_update(void);
 extern void iga_corr_ramp_step(void);
-extern void f_1DD58(void);
+extern void mil_conf_select(void);
 extern void idle_air_flow_ctrl_step(void);
-extern void idle_torque_reserve_calc(void);
-extern void isa_pwm_ctrl_update(void);
+extern void isa_load_and_pvs_calc(void);
+extern void isa_idle_pid_update(void);
 extern void lam_ch_bank_reset_sel(void);
 extern void comm_desc_table_init(void);
-extern void f_62532(void);
+extern void sess_idle(void);
 
-void sched_chain_ign_lam_diag(void) /* 430069: 0x3F53E */ { fmon_ign_coil_bank_diag(); f_2D4A6(); iga_corr_ramp_step(); lam_bank_ramp_update(); }
-void fmon_chain_1dd58_3afa6_1e232(void) /* 430069: 0x2474A */ { f_1DD58(); lam_ch_bank_reset_sel(); ds2_bank0_flt028_031_clr(); }
-void sched_chain_isa_pwm_ctrl(void) /* 430069: 0x31916 */ { idle_air_flow_ctrl_step(); isa_pwm_ctrl_update(); idle_torque_reserve_calc(); }
-void sched_chain_5f3d2_5f3bc(void) /* 430069: 0x49698 */ { hw_cc_ch5_ch7_disable_b(); hw_cc_ch5_ch7_disable_a(); }
-void sched_chain_5f3d2_5fdde(void) /* 430069: 0x496A2 */ { hw_cc_ch5_ch7_disable_b(); hw_relay_pin_clear(); }
-void sys_chain_comm_init(void) /* 430069: 0x61B6E */ { can_v4200e_state_init(); comm_desc_table_init(); f_62532(); }
+void sched_chain_ign_lam_diag(void) /* 430069: 0x3F53E */ { fmon_ign_coil_bank_diag(); iga_base(); iga_corr_ramp_step(); lam_bank_ramp_update(); }
+void fmon_mil_select_and_lambda_reset(void) /* 430069: 0x2474A */ { mil_conf_select(); lam_ch_bank_reset_sel(); ds2_bank0_flt028_031_clr(); }
+void sched_chain_isa_pwm_ctrl(void) /* 430069: 0x31916 */ { idle_air_flow_ctrl_step(); isa_idle_pid_update(); isa_load_and_pvs_calc(); }
+void sched_disable_cc5_cc7_both(void) /* 430069: 0x49698 */ { hw_cc_ch5_ch7_disable_b(); hw_cc_ch5_ch7_disable_a(); }
+void sched_disable_cc5_cc7_and_clear_relay(void) /* 430069: 0x496A2 */ { hw_cc_ch5_ch7_disable_b(); hw_relay_pin_clear(); }
+void sys_chain_comm_init(void) /* 430069: 0x61B6E */ { can_v4200e_state_init(); comm_desc_table_init(); sess_idle(); }
 
 #if SW_GEN >= 430055
 /* stub_noop_1709e, l_170A0, l_170A2: three empty far-table callbacks (430069 only). */
@@ -63,7 +63,7 @@ void stub_noop_609bc(void) /* 430069: 0x609BC */ { }
 /* ---- boot_prog_iface dispatch-table callbacks (0x2FFEC / 0x3FB3C..0x3FB40 in 430069) ---- */
 
 extern uint8 i_F8FE;
-extern void f_6387A(void);
+extern void periph_reinit(void);
 
 #if SW_GEN >= 430055
 /* Empty far-table callback stub at 0x3FB3C. */
@@ -82,12 +82,12 @@ void cb_boot_prog_noop(void) /* 430069: 0x2FFEC */
 {
 }
 
-/* Reset i_F8FE and invoke f_6387A when ACR state ecu_sys_state is 0 or 5. */
+/* Reset i_F8FE and invoke periph_reinit when ACR state ecu_sys_state is 0 or 5. */
 void cb_acr_state_reset(void) /* 430069: 0x3FB40 */
 {
     if (ecu_sys_state == 0 || ecu_sys_state == 5) {
         i_F8FE = 0;
-        f_6387A();
+        periph_reinit();
     } else {
         i_F8FE = 1;
     }

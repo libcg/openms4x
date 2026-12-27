@@ -202,7 +202,7 @@ uint8 can_obj_config(struct qn *q) /* 430069: 0x62064; name inferred */
 }
 
 extern uint8 v_428A6, v_428A8, v_42892, v_42894;
-extern void f_6258C(uint8 *p);
+extern void diag_session_fsm(uint8 *p);
 /* fn_62aaa.c - two periodic start-up-phase countdown timers. While the phase
  * bit is set, each counts its byte down by one per call; on reaching zero it
  * seeds a small message buffer and hands it to the matching send helper. Both
@@ -216,7 +216,7 @@ void can_startup_timer_2f(void) /* 430069: 0x62AAA; name inferred */
     } else {
         v_428A6 = 0x2F;
         v_428A8 = 0x8C;
-        f_6258C(&v_428A6);
+        diag_session_fsm(&v_428A6);
     }
 }
 
@@ -239,12 +239,12 @@ void can_send_msg_30(void) /* 430069: 0x62C42; name inferred */
 	can_v4287c_proto_fsm(&v_42892);
 }
 
-/* can_clear_phase_check - drop a status bit, then run f_62FAE unless the flagged bit of a
+/* can_clear_phase_check - drop a status bit, then run cal_pages_to_ram unless the flagged bit of a
  * hardware word is set. Both programs build from this file. */
 void can_clear_phase_check(void) /* 430069: 0x62EBA; name inferred */
 {
     b_FD6E_1 = 0;
-    if (!(i_F8DC & 0x4000)) f_62FAE();
+    if (!(i_F8DC & 0x4000)) cal_pages_to_ram();
 }
 
 

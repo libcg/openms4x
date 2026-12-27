@@ -10,15 +10,16 @@
 #include "protos.h"
 #include "sess.h"
 
-extern uint16 i_F9C0[4], v_40830;
+extern uint16 fac_gr_mmv_av; /* 430069: 0x40830 */
+extern uint16 i_F9C0[4];
 
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
 
 /* Read and validate EEPROM record 0 into eng_run_time_ee. */
-void ee_load_rec0_v40824(void) /* 430069: 0x58FB2 */
+void ee_load_engine_run_time(void) /* 430069: 0x58FB2 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     if (ee_read_block(0, 6, 1) == 1 && ee_u16_seq_check(p, 1) == 1)
         eng_run_time_ee = *p;
     else
@@ -26,10 +27,10 @@ void ee_load_rec0_v40824(void) /* 430069: 0x58FB2 */
 }
 
 /* Store eng_run_time_ee into EEPROM record 0. */
-void ee_store_rec0_v40824(void) /* 430069: 0x58FE0 */
+void ee_store_engine_run_time(void) /* 430069: 0x58FE0 */
 {
     uint16 *p;
-    p = i_F9C0;
+    p = ee_record_scratch;
     p[0] = eng_run_time_ee;
     p[1] = eng_run_time_ee + 1;
     p[2] = eng_run_time_ee + 2;

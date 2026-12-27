@@ -61,10 +61,10 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                         x_E023 = i_FC2A;
                         x_E024 = i_FC2B;
                         if (x_E022 == 0x32) {
-                            x_E00E = i_FC2C;
+                            err_cod_1_mc_mu = i_FC2C;
                             x_E00F = i_FC2D;
-                            if (x_E00F > 1 && x_E00E != 0)
-                                b_FD7E_14 = 1;
+                            if (x_E00F > 1 && err_cod_1_mc_mu != 0)
+                                lv_err_tmp_mu = 1;
                             if ((uint8)b_FDDA_6 == 1 || !b_FD82_8)
                                 f_61192(4);
                             b_FD7E_12 = 0;
@@ -135,7 +135,7 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                             x_E012 = x_E013;
                             if (b_FD7E_10) {
                                 if (i_FC28 & 0x80)
-                                    b_FD7E_14 = 1;
+                                    lv_err_tmp_mu = 1;
                                 else {
                                     b_FD7E_10 = 0;
                                     b_FD82_8 = 0;
@@ -154,12 +154,12 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                                 }
                             }
                             if (x_E01B == 2 && i_FC2A == 0) {
-                                x_E00D = x_E01A;
+                                tst_rec_idx_mon2 = x_E01A;
                                 ENQ_HI(0x22);
                             }
                             if (x_E01B == 3) {
-                                x_E68C.w -= x_E00D;
-                                x_E68C.w += mon_find_code_idx(x_E68A);
+                                x_E68C.w -= tst_rec_idx_mon2;
+                                x_E68C.w += mon_find_code_idx(ans_mon2);
                                 if (i_FC2A != 0)
                                     ENQ_HI(0x22);
                             }
@@ -189,7 +189,7 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                                 x_E01E = 0;
                             else
                                 x_E01E = 1 + q;
-                            if (b_FD80_2 || b_FD7E_8)
+                            if (lv_off_mtc_iv_mu_mon || b_FD7E_8)
                                 x_E68C.w = c_6E4D2[x_E01A];
                             i_FC31 = x_E68C.b.hi;
                             i_FC32 = x_E68C.b.lo;
@@ -228,8 +228,8 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
                 case 0x3B:
                     b_FD80_4 = 0;
                     b_FD7E_11 = 1;
-                    b_FD7E_13 = 1;
-                    x_E00E = i_FC28;
+                    lv_err_mu = 1;
+                    err_cod_1_mc_mu = i_FC28;
                     x_E00F = i_FC29;
                     if (x_E028 != 0)
                         x_E028--;
@@ -282,7 +282,7 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
         i_FC33 = 0;
         i_FC34 = 0;
         i_FC35 = 0;
-        i_FC36 = x_E7E9;
+        i_FC36 = err_code_mu_mu;
         i_FC37 = sw_reset_cnt;
         mon_l2_wdg_state = 0x12;
     }
@@ -290,7 +290,7 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
     if (mon_l2_wdg_state == 0x3B) {
         b_FD7E_12 = 0;
         i_FC30 = 0x3B;
-        i_FC31 = x_E7E9;
+        i_FC31 = err_code_mu_mu;
         i_FC32 = sw_reset_cnt;
         if (x_E028 != 0xFF)
             x_E028++;
@@ -319,15 +319,15 @@ void mon_l2_watchdog_step(void) /* 430069: 0x609D2 */
         if (sw_reset_cnt <= 7) {
             if (x_E026 < 0x33) {
                 x_E026++;
-                b_FD7E_14 = 1;
+                lv_err_tmp_mu = 1;
             } else if (!b_FD7E_10) {
-                b_FD7E_14 = 0;
+                lv_err_tmp_mu = 0;
             }
         } else {
-            b_FD7E_13 = 1;
+            lv_err_mu = 1;
         }
     } else if (!b_FD7E_10) {
-        b_FD7E_14 = 0;
+        lv_err_tmp_mu = 0;
     }
 
     i_FC38 = xor_checksum_8(&i_FC30);

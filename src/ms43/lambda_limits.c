@@ -33,8 +33,16 @@ void lam_clamp(uint16 *p) /* 430069: 0x5D086; name inferred */
    lam_lch_avg_check and lam_lch_delta_check whenever the byte at C5 changes).  If a blocking condition holds, it recentres the block like
    lam_clamp.  Otherwise, once the byte has moved far enough from its last value, it runs either the factor
    adaptation (ti_ad_fac_update) or the additive one (ti_ad_add_step) and limits the four lambda words by the result. */
-extern const uint16 c_70780, c_707C2;
-extern const uint8 c_70D51, c_70BBD, c_70BBC, c_70BD8, c_70BD7, c_70D33, c_70D34, c_70D35;
+extern const uint16 c_maf_ti_ad_max; /* 430069: 0x70780 */
+extern const uint16 c_n_ti_ad_fac_min; /* 430069: 0x707C2 */
+extern const uint8 c_tia_ti_ad_max; /* 430069: 0x70D51 */
+extern const uint8 c_lam_p_sum_ad_is; /* 430069: 0x70BBD */
+extern const uint8 c_lam_p_sum_ad; /* 430069: 0x70BBC */
+extern const uint8 c_maf_ti_ad_fac_min; /* 430069: 0x70BD8 */
+extern const uint8 c_maf_ti_ad_add_max; /* 430069: 0x70BD7 */
+extern const uint8 c_ti_ad_cor_crlc; /* 430069: 0x70D33 */
+extern const uint8 c_ti_ad_cor_crlc_cp; /* 430069: 0x70D34 */
+extern const uint8 c_ti_ad_cor_crlc_is; /* 430069: 0x70D35 */
 extern uint8 tia;
 extern uint16 ti_ad_fac_update(uint16 *p, uint16 a, uint8 k);
 extern uint16 ti_ad_add_step(uint16 *p, uint8 b);
@@ -48,8 +56,8 @@ void lam_adapt_limits_update(uint16 *p) /* 430069: 0x5CA2E */
     if (!flt_maf_sensor
         && ((lam_bank_sel && !flt_o2_up_b2_stuck && !flt_o2_up_bank2 && !flt_o2_up_b2_diag) || (!lam_bank_sel && !flt_o2_up_b1_stuck && !flt_o2_up_bank1 && !flt_o2_up_b1_diag))
         && !flt_cp_valve_stage && !flt_misfire_cyl1 && !flt_misfire_cyl2 && !flt_misfire_cyl3 && !flt_misfire_cyl4 && !flt_misfire_cyl5 && !flt_misfire_cyl6
-        && !b_FDB6_14 && !b_FDB6_15 && !b_FDB8_0 && !b_FDB8_1 && !b_FDB8_2 && !b_FDB8_3 && !flt_cp_purge_flow && !b_FD2A_4) {
-        if (b_FDB0_13 && maf_kgh < c_70780 && tco > c_tco_ti_ad_min && tia < c_70D51 && b_FDB0_10 && b_FDB0_11
+        && !b_FDB6_14 && !b_FDB6_15 && !b_FDB8_0 && !b_FDB8_1 && !b_FDB8_2 && !b_FDB8_3 && !flt_cp_purge_flow && !lv_mis_a_state) {
+        if (b_FDB0_13 && maf_kgh < c_maf_ti_ad_max && tco > c_tco_ti_ad_min && tia < c_tia_ti_ad_max && b_FDB0_10 && b_FDB0_11
             && !flt_tps_plaus && !flt_tia_plaus && !flt_crank_cam_sync && !flt_vanos_in_stage && !flt_vanos_ex_stage
             && !flt_tco_plaus && !b_FDC2_15 && !b_FDC2_13 && !flt_sa_valve_stage && !flt_sa_flow_diag && flag_sa_diag_done
             && ((lam_bank_sel && !flt_o2_heat_up_b2 && !b_FDB4_7 && !b_FDB4_11) || (!lam_bank_sel && !flt_o2_heat_up_b1 && !b_FDB4_5 && !b_FDB4_9))
@@ -58,26 +66,26 @@ void lam_adapt_limits_update(uint16 *p) /* 430069: 0x5CA2E */
 #endif
             ) {
             if (opst_idle) {
-                if ((uint8)(((uint8 *)p)[LA_C5] - ((uint8 *)p)[LA_B2]) >= c_70BBD)
+                if ((uint8)(((uint8 *)p)[LA_C5] - ((uint8 *)p)[LA_B2]) >= c_lam_p_sum_ad_is)
                     goto step;
                 return;
-            } else if ((uint8)(((uint8 *)p)[LA_C5] - ((uint8 *)p)[LA_B2]) < c_70BBC)
+            } else if ((uint8)(((uint8 *)p)[LA_C5] - ((uint8 *)p)[LA_B2]) < c_lam_p_sum_ad)
                 return;
             step: {
                 ((uint8 *)p)[LA_B2] = ((uint8 *)p)[LA_C5];
-                tab_axis_x_u8(TB_f5CA2E_1, n_32);
-                hi = tab_curve_u8(TB_f5CA2E_2);
-                lo = tab_curve_u8(TB_f5CA2E_3);
-                if (((maf_hi8 > c_70BD8 || n_engine > c_707C2) && lo < maf_hi8 && hi > maf_hi8)
-                    || (maf_hi8 < c_70BD7 && n_engine < c_n_ti_ad_add_max)) {
+                tab_axis_x_u8(ldpm_n_32_30, n_32);
+                hi = tab_curve_u8(ip_maf_ti_ad_max__n);
+                lo = tab_curve_u8(ip_maf_ti_ad_min__n);
+                if (((maf_hi8 > c_maf_ti_ad_fac_min || n_engine > c_n_ti_ad_fac_min) && lo < maf_hi8 && hi > maf_hi8)
+                    || (maf_hi8 < c_maf_ti_ad_add_max && n_engine < c_n_ti_ad_add_max)) {
                     lam_cat_mon_active = 1;
                     if (b_FD94_2 && cppwm > 0)
-                        s = c_70D34;
+                        s = c_ti_ad_cor_crlc_cp;
                     else if (opst_idle)
-                        s = c_70D35;
+                        s = c_ti_ad_cor_crlc_is;
                     else
-                        s = c_70D33;
-                    if ((maf_hi8 > c_70BD8 || n_engine > c_707C2) && lo < maf_hi8 && hi > maf_hi8) {
+                        s = c_ti_ad_cor_crlc;
+                    if ((maf_hi8 > c_maf_ti_ad_fac_min || n_engine > c_n_ti_ad_fac_min) && lo < maf_hi8 && hi > maf_hi8) {
                         k = ti_ad_fac_update(p, p[16], s);
                         goto limit;
                     }
@@ -135,7 +143,7 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 		else if (b_FD1A_5) { step = 1; last = 0; mask = 1; }
 		else { step = 0; last = 0; }
 		if (y_40433 >= y_70CED && (!teg_dew_b2_dry || !teg_dew_b1_dry))
-			y_403FD = f_51174(y_403FD, 1);
+			y_403FD = add_u8_sat(y_403FD, 1);
 		for (y_40402 = 0; last >= y_40402; y_40402 += step) {
 			switch (y_40402) {
 			case 0:
@@ -296,8 +304,8 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 					v40133_mask_clr(1);
 					y_40D0F = 0x80;
 					y_40E7D = 0x80;
-					if (!b_FD3C_10) w_40C20 = 0;
-					if (!b_FD3C_11) w_40C22 = 0;
+					if (!lv_vls_down_maf_int_puc) w_40C20 = 0;
+					if (!lv_vls_down_maf_int) w_40C22 = 0;
 					w_40C24 = 0;
 					w_40C26 = 0;
 					y_403DB = 0;
@@ -323,10 +331,10 @@ void lsh_heater_bank_fsm(void) /* 430069: 0x3A61A; name inferred */
 #if SW_GEN >= 430064
 			p->wA = mulfrac_u16(vb_adc_raw * vb_adc_raw, (uint16)p->v6 << 8);
 			switch (y_40402) {
-			case 0: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
-			case 1: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
-			case 2: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
-			case 3: p->wC = f_511B6(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
+			case 0: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
+			case 1: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B36 << 8); break;
+			case 2: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
+			case 3: p->wC = lerp_u16(p->wC, mul_u16_sat(p->wA / 100, y_70B70), (uint16)y_70B35 << 8); break;
 			}
 #endif
 			switch (y_40402) {

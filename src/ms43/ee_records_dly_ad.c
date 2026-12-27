@@ -38,16 +38,16 @@ void ee_store_dly_ad(void) /* 430069: 0x5B62E; name inferred */
         !flt_misfire_cyl5 && !flt_misfire_cyl6 && !flt_sa_flow_diag)
     {
         if (!b_FDB4_5 && !flt_o2_up_b1_diag)
-            ADAPT_STEP(v_s16_40CBE, v_s16_40CC0)
+            ADAPT_STEP(t_dly_ad_1_s16, t_dly_ad_mmv_1_s16)
         if (!b_FDB4_7 && !flt_o2_up_b2_diag)
-            ADAPT_STEP(v_s16_40E2C, v_s16_40E2E)
+            ADAPT_STEP(t_dly_ad_2_s16, t_dly_ad_mmv_2_s16)
     }
-    p = (struct ee_rec_v40d60 *)i_F9C0;
-    p->v40cbe = v_s16_40CBE;
-    p->v40d60 = v_40D60;
+    p = (struct ee_rec_v40d60 *)ee_record_scratch;
+    p->v40cbe = t_dly_ad_1_s16;
+    p->v40d60 = cat_diag_1;
     p->m40cc8[0] = BANK_B(0).m_40CC8;
-    p->v40e2c = v_s16_40E2C;
-    p->v40ece = v_40ECE;
+    p->v40e2c = t_dly_ad_2_s16;
+    p->v40ece = cat_diag_2;
     p->m40cc8[1] = BANK_B(1).m_40CC8;
     EE_STORE_CHK(EE_REC_V40D60, 14, p);
 }

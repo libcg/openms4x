@@ -15,13 +15,13 @@
 #define ldp_n_32__iga_maf_n_toil_is                            (0x001D04E6)   /* iga_base */
 #define ldpm_n_32_7                                            (0x001D0249)   /* util_maf_corr_div_map, cp_lam_cor */
 #define ldp_n_32__lam_dif_max_cp                               (0x001D05E4)   /* cp_diag, cp_lam_adapt, lam_ctl_limit */
-#define AX_v_408A6                                             (0x001D1370)   /* idle_torque_reserve_calc */
-#define TB_v_408C6                                             (0x001E3528)   /* idle_torque_reserve_calc */
-#define AX_v_41008                                             (0x001D0E38)   /* idle_torque_reserve_calc */
-#define AX_v_40080                                             (0x001D039D)   /* idle_torque_reserve_calc */
-#define TB_v_401EC                                             (0x001D294A)   /* idle_torque_reserve_calc: map over v_41008 x v_40080 */
-#define AX_v_4086E                                             (0x001D0E18)   /* idle_torque_reserve_calc */
-#define TB_x_E2F6                                              (0x001D2946)   /* idle_torque_reserve_calc */
+#define ldp_isapwm__pvs_isa_isapwm                             (0x001D1370)   /* isa_load_and_pvs_calc */
+#define ip_pvs_isa_isapwm__isapwm                              (0x001E3528)   /* isa_load_and_pvs_calc */
+#define ldp_pvs_cor_rpl__fac_pvs_isa                           (0x001D0E38)   /* isa_load_and_pvs_calc */
+#define ldp_n_32__fac_pvs_isa                                  (0x001D039D)   /* isa_load_and_pvs_calc */
+#define ip_fac_pvs_isa__pvs_cor_rpl__n                         (0x001D294A)   /* isa_load_and_pvs_calc: map over pvs_cor_rpl x v_40080 */
+#define ldp_isapwm__fac_pq_isa                                 (0x001D0E18)   /* isa_load_and_pvs_calc */
+#define ip_fac_pq_isa__isapwm                                  (0x001D2946)   /* isa_load_and_pvs_calc */
 #define ldpm_n_32_1                                            (0x001D07CE)   /* vls_diag */
 #define ldpm_tam_dew_1                                         (0x001D07E5)   /* teg_dew_model */
 #define ldp_n_dif_spi__isapwm_n_sp_add_s                       (0x001D058D)   /* map_sched_rr */
@@ -281,700 +281,673 @@
 #define id_lam_tco_min__tco_st                                 (0x001D1B3C)
 #define id_t_max_ls__tco_st                                    (0x001D1CFD)
 #define ldp_f3BD0C                                             (0x001D0873)   /* opstate_amb_press_corr axis over (amb_press_norm >> 8) */
-#define TB_f3BD0C                                              (0x001F0E24)   /* opstate_amb_press_corr curve read into v_41172 */
-#define TB_f317D8_1                                            (0x001D01F6)   /* isa_adapt_limit_diag axis over v_4086F */
-#define TB_f317D8_2                                            (0x001F234C)   /* isa_adapt_limit_diag curve, the v_408C2 limit */
-#define TB_f317D8_3                                            (0x001F2344)   /* isa_adapt_limit_diag curve, the v_408C4 limit */
-#define TB_f31C86_1                                            (0x001D057C)   /* isa_pwm_ctrl_update axis over (eng_rpm_accel + 0x80) */
-#define TB_f31C86_2                                            (0x001D36A0)   /* isa_pwm_ctrl_update curve read into v_4088A */
-#define TB_f31C86_3                                            (0x001D1082)   /* isa_pwm_ctrl_update axis over isa_rpm_err_corr */
-#define TB_f31C86_4                                            (0x001E2266)   /* isa_pwm_ctrl_update curve added to v_40856 */
-#define TB_f31C86_5                                            (0x001E2276)   /* isa_pwm_ctrl_update curve added to v_40856 */
-#define TB_f31C86_6                                            (0x001D1094)   /* isa_pwm_ctrl_update axis over isa_rpm_err_corr */
-#define TB_f31C86_7                                            (0x001D36AA)   /* isa_pwm_ctrl_update curve read into v_40890 */
-#define TB_f16C0A_1                                            (0x001D05F3)   /* teg_model_update axis over tco */
-#define TB_f16C0A_2                                            (0x001E2698)   /* teg_model_update curve, the x_E13E upper limit */
-#define TB_f16C0A_3                                            (0x001E26A8)   /* teg_model_update curve, the x_E13E lower limit */
-#define TB_f1201A_1                                            (0x001D0A16)   /* thr_pos_plaus_diag axis over n_32 */
-#define TB_f1201A_2                                            (0x001F1CE4)   /* thr_pos_plaus_diag curve, the x_E156/x_E158 limit */
-#define TB_f293DC_1                                            (0x001D01AA)   /* eng_thermal_rpm_limit map axis over n_32 */
-#define TB_f293DC_2                                            (0x001D01B7)   /* eng_thermal_rpm_limit map axis over x_E334 >> 8 */
-#define TB_f293DC_3                                            (0x001D1D77)   /* eng_thermal_rpm_limit map read into v_40184 (cfg_can_egs_present set) */
-#define TB_f293DC_4                                            (0x001D1D2F)   /* eng_thermal_rpm_limit map read into v_40184 */
-#define TB_f293DC_5                                            (0x001D0047)   /* eng_thermal_rpm_limit map axis over n_32 */
-#define TB_f29A00_1                                            (0x001D15BA)   /* eng_rough_run_segment_calc map axis over n_engine */
-#define TB_f29A00_2                                            (0x001D0852)   /* eng_rough_run_segment_calc map axis over maf_hi8 */
-#define TB_f29A00_3                                            (0x001F0CC4)   /* eng_rough_run_segment_calc map read into v_40800[cyl_idx_knock] */
-#define TB_f293DC_6                                            (0x001D0050)   /* eng_thermal_rpm_limit map axis over v_40184 */
-#define TB_f293DC_7                                            (0x001D179A)   /* eng_thermal_rpm_limit map read into v_40181 */
-#define TB_f293DC_8                                            (0x001D02DE)   /* eng_thermal_rpm_limit axis over (v_40183 + 0x80) */
-#define TB_f293DC_9                                            (0x001D24A5)   /* eng_thermal_rpm_limit curve read into v_40182 */
-#define TB_f293DC_10                                           (0x001D249D)   /* eng_thermal_rpm_limit curve added to v_407EE */
-#define TB_f52E70_1                                            (0x001F2642)   /* mon_l2_fd0a_10_check axis over mon_l2_rpm_cmp */
-#define TB_f52E70_2                                            (0x001F264B)   /* mon_l2_fd0a_10_check axis over the limited step */
-#define TB_f52E70_3                                            (0x001F2734)   /* mon_l2_fd0a_10_check map */
-#define TB_f52E70_4                                            (0x001F261F)   /* mon_l2_fd0a_10_check axis over the limited step */
-#define TB_f52E70_5                                            (0x001F26EC)   /* mon_l2_fd0a_10_check curve (divisor scale) */
-#define TB_f52E70_6                                            (0x001F2654)   /* mon_l2_fd0a_10_check axis over mon_l2_rpm_cmp */
-#define TB_f52E70_7                                            (0x001F265D)   /* mon_l2_fd0a_10_check axis over the step byte */
-#define TB_f52E70_8                                            (0x001F2774)   /* mon_l2_fd0a_10_check map */
-#define TB_f52E70_9                                            (0x001F26D6)   /* mon_l2_fd0a_10_check axis over idle_tq_reserve */
-#define TB_f52E70_10                                           (0x001F26E8)   /* mon_l2_fd0a_10_check curve (read twice) */
-#define TB_f52E70_11                                           (0x001F2638)   /* mon_l2_fd0a_10_check axis over the step byte */
-#define TB_f52E70_12                                           (0x001F288A)   /* mon_l2_fd0a_10_check curve (muldiv factor) */
-#define TB_f52E70_13                                           (0x001F263F)   /* mon_l2_fd0a_10_check axis over the high byte */
-#define TB_f52E70_14                                           (0x001F2732)   /* mon_l2_fd0a_10_check curve (subtracted from the high byte) */
-#define TB_f523AE_1                                            (0x001F2626)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
-#define TB_f523AE_2                                            (0x001F262F)   /* mon_l2_ign_tq_limit axis over v_40059 */
-#define TB_f523AE_3                                            (0x001F26F2)   /* mon_l2_ign_tq_limit map */
-#define TB_f523AE_4                                            (0x001F2616)   /* mon_l2_ign_tq_limit axis over the corrected byte */
-#define TB_f523AE_5                                            (0x001F26E0)   /* mon_l2_ign_tq_limit curve */
-#define TB_f523AE_6                                            (0x001F26BF)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
-#define TB_f523AE_7                                            (0x001F26D0)   /* mon_l2_ign_tq_limit axis over v_40059 */
-#define TB_f523AE_8                                            (0x001F284A)   /* mon_l2_ign_tq_limit map, the factor */
-#define TB_f52518_1                                            (0x001F26B5)   /* mon_l2_fd08_9_check axis over mon_l2_rpm_cmp */
-#define TB_f52518_2                                            (0x001F26BA)   /* mon_l2_fd08_9_check axis over v_406AD */
-#define TB_f52518_3                                            (0x001F283A)   /* mon_l2_fd08_9_check map, the threshold v_40016 */
-#define TB_f53A3A_1                                            (0x001F2691)   /* mon_l2_load_limit_step axis over mon_l2_rpm_cmp */
-#define TB_f53A3A_2                                            (0x001F269A)   /* mon_l2_load_limit_step axis over the larger of v_4004C / v_4007D */
-#define TB_f53A3A_3                                            (0x001F27FA)   /* mon_l2_load_limit_step first map */
-#define TB_f53A3A_4                                            (0x001F266D)   /* mon_l2_load_limit_step axis over mon_l2_rpm_cmp */
-#define TB_f53A3A_5                                            (0x001F2676)   /* mon_l2_load_limit_step axis over v_4000F */
-#define TB_f53A3A_6                                            (0x001F27BA)   /* mon_l2_load_limit_step second map */
-#define TB_f5BE52_1                                            (0x001D3756)   /* f_5BE52 map read (b_FD40_5 set), times c_70BB7 */
-#define TB_f5BE52_2                                            (0x001D3752)   /* f_5BE52 map read (b_FD40_5 clear), times c_70BB6 */
-#define TB_f5BE52_3                                            (0x001D379A)   /* f_5BE52 map read (b_FDAE_10 set, b_FDAE_11 clear), times c_70BB8 */
-#define TB_f5CA2E_1                                            (0x001D067E)   /* lam_adapt_limits_update axis over n_32 */
-#define TB_f5CA2E_2                                            (0x001D390A)   /* lam_adapt_limits_update upper maf_hi8 bound curve */
-#define TB_f5CA2E_3                                            (0x001D3910)   /* lam_adapt_limits_update lower maf_hi8 bound curve */
-#define TB_f5BE52_4                                            (0x001D37DE)   /* f_5BE52 map read (b_FDAE_10 clear, b_FDAE_11 set), times c_70BB8 */
-#define TB_f5BFEA_1                                            (0x001D3712)   /* f_5BFEA map read (b_FD40_5 set), times c_70BB7 */
-#define TB_f5A376_1                                            (0x001D061B)   /* lam_bank_trim_clamp_step axis over v_4007F */
-#define TB_f5A376_2                                            (0x001E2950)   /* lam_bank_trim_clamp_step curve: x_E33A at or above it */
-#define TB_f5A376_3                                            (0x001E2944)   /* lam_bank_trim_clamp_step curve: x_E33A at or below it */
-#define TB_f5BFEA_2                                            (0x001D36D2)   /* f_5BFEA map read (b_FD40_5 clear), times c_70BB6 */
-#define TB_f5BFEA_3                                            (0x001D375A)   /* f_5BFEA map read (b_FDAE_10 set, b_FDAE_11 clear), times c_70BB8 */
-#define TB_f5BFEA_4                                            (0x001D379E)   /* f_5BFEA map read (b_FDAE_10 clear, b_FDAE_11 set), times c_70BB8 */
-#define TB_f5DA6A_1                                            (0x001D048A)   /* iga_corr_curve_update curve axis over n_32 */
-#define TB_f5DA6A_2                                            (0x001D2C6F)   /* iga_corr_curve_update curve over n_32 */
-#define TB_f5DA6A_3                                            (0x001D0466)   /* iga_corr_curve_update map axis over n_32 */
-#define TB_f5DA6A_4                                            (0x001D046F)   /* iga_corr_curve_update map axis over maf_hi8 */
-#define TB_f5DA6A_5                                            (0x001D2BAF)   /* iga_corr_curve_update map read (b_FD9C_3 set) */
-#define TB_f5DA6A_6                                            (0x001D2C2F)   /* iga_corr_curve_update map read */
-#define TB_f5DD0E_1                                            (0x001D076B)   /* iga_overrun_and_phase_ctrl axis over v_40450 */
-#define TB_f5DD0E_2                                            (0x001E373A)   /* iga_overrun_and_phase_ctrl curve, compared with x_E29E */
-#define TB_f297F6_1                                            (0x001D0742)   /* opstate_fan_or_aux_req axis over v_4007F */
-#define TB_f297F6_2                                            (0x001D3B2C)   /* opstate_fan_or_aux_req curve into v_40185, b_FD9C_0 set, v_401AE 2 */
-#define TB_f297F6_3                                            (0x001D3B31)   /* ... v_401AE 3 */
-#define TB_f297F6_4                                            (0x001D3B36)   /* ... v_401AE 4 */
-#define TB_f297F6_5                                            (0x001D3B3B)   /* ... v_401AE 5 and 6 */
-#define TB_f297F6_6                                            (0x001D3B27)   /* ... other v_401AE */
-#define TB_f297F6_7                                            (0x001D3B45)   /* opstate_fan_or_aux_req curve into v_40185, b_FD9C_0 clear, v_401AC 2 */
-#define TB_f297F6_8                                            (0x001D3B4A)   /* ... v_401AC 3 */
-#define TB_f297F6_9                                            (0x001D3B4F)   /* ... v_401AC 4 */
-#define TB_f297F6_10                                           (0x001D3B54)   /* ... v_401AC 5 */
-#define TB_f297F6_11                                           (0x001D3B40)   /* ... other v_401AC */
-#define TB_f3A296_1                                            (0x001D00EC)   /* opstate_rpm_window_fsm axis over v_4007F */
-#define TB_f3A296_2                                            (0x001D1BD7)   /* opstate_rpm_window_fsm curve into v_403F3 */
-#define TB_f2FED6_1                                            (0x001D06F1)   /* disa_flap_ctrl_update axis over tia */
-#define TB_f2FED6_2                                            (0x001E3178)   /* disa_flap_ctrl_update n_engine correction curve (0x400 = none) */
-#define TB_f2FED6_3                                            (0x001D0B20)   /* disa_flap_ctrl_update y axis over the corrected speed */
-#define TB_f2FED6_4                                            (0x001D1C2F)   /* disa_flap_ctrl_update curve compared with x_E34B */
-#define TB_f2FED6_5                                            (0x001D0B32)   /* disa_flap_ctrl_update y axis over v_411BC */
-#define TB_f2FED6_6                                            (0x001D0B44)   /* disa_flap_ctrl_update x axis over v_411BA */
-#define TB_f2FED6_7                                            (0x001D1E01)   /* disa_flap_ctrl_update map: nonzero sets b_FDCE_13 */
-#define TB_f2FED6_8                                            (0x001D1DF9)   /* disa_flap_ctrl_update curve: nonzero sets b_FDCE_13 */
-#define TB_f1A8BA_1                                            (0x001D05FC)   /* tps_dual_ch_plaus_diag axis over v_4007F */
-#define TB_f1A8BA_2                                            (0x001D1144)   /* tps_dual_ch_plaus_diag axis over x_u16_E156 / x_u16_E158 (times 4) */
-#define TB_f1A8BA_3                                            (0x001E2738)   /* tps_dual_ch_plaus_diag map, the channel airflow model */
-#define TB_f13876_3                                            (0x001D1C7F)   /* sa_diag_flow_fsm */
-#define TB_f13876_4                                            (0x001D1C3F)   /* sa_diag_flow_fsm */
-#define TB_f5CD9E_1                                            (0x001D1446)   /* f_5CD9E axis over x_E324 */
-#define TB_f5CD9E_2                                            (0x001E384C)   /* f_5CD9E curve (b_FD3E_7 / b_FD3E_8) */
-#define TB_f5CD9E_3                                            (0x001E385C)   /* f_5CD9E curve (b_FD3E_9, 11 / 12, 10) */
-#define TB_f5CD9E_4                                            (0x001E380C)   /* f_5CD9E curve (b_FD3E_5 / b_FD3E_6) */
-#define TB_f5CD9E_5                                            (0x001D0D9A)   /* f_5CD9E map axis over x_E0E4 */
-#define TB_f5CD9E_6                                            (0x001D0389)   /* f_5CD9E map axis over x_E33B */
-#define TB_f5CD9E_7                                            (0x001E1DCA)   /* f_5CD9E map read */
-#define TB_f1EC24_1                                            (0x001D07CE)   /* lam_cat_osc_ratio_eval axis over n_32 */
-#define TB_f1EC24_2                                            (0x001D14DE)   /* lam_cat_osc_ratio_eval axis over maf */
-#define TB_f1EC24_3                                            (0x001E0078)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
-#define TB_f1EC24_4                                            (0x001E00B8)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
-#define TB_f1EEBE_1                                            (0x001D00F8)   /* lam_cat_osc_thresh_calc axis over v_4007F */
-#define TB_f1EEBE_2                                            (0x001D00FF)   /* lam_cat_osc_thresh_calc axis over x_E33B */
-#define TB_f1EEBE_3                                            (0x001E0F5C)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 set */
-#define TB_f1EEBE_4                                            (0x001E0FA4)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 clear */
-#define TB_f1EEBE_5                                            (0x001D1260)   /* lam_cat_osc_thresh_calc axis over high word of m_40D68 */
-#define TB_f1EEBE_6                                            (0x001D399B)   /* lam_cat_osc_thresh_calc curve, divisor for m_40D64 */
+#define ip_ti_amp_cor__fac_amp                                 (0x001F0E24)   /* opstate_amb_press_corr curve read into ov_ti_amp_cor */
+#define ldp_n_grd__isapwm_d_is                                 (0x001D057C)   /* isa_idle_pid_update axis over (eng_rpm_accel + 0x80) */
+#define ip_isapwm_d_is__n_grd                                  (0x001D36A0)   /* isa_idle_pid_update curve read into isapwm_d_is */
+#define ldpm_n_dif_cor_2                                       (0x001D1082)   /* isa_idle_pid_update axis over isa_rpm_err_corr */
+#define ip_isapwm_neg_i_is__n_dif_kor                          (0x001E2266)   /* isa_idle_pid_update curve added to isapwm_i_is */
+#define ip_isapwm_pos_i_is__n_dif_cor                          (0x001E2276)   /* isa_idle_pid_update curve added to isapwm_i_is */
+#define ldp_n_dif_cor__isapwm_p_is                             (0x001D1094)   /* isa_idle_pid_update axis over isa_rpm_err_corr */
+#define ip_isapwm_p_is__n_dif_cor                              (0x001D36AA)   /* isa_idle_pid_update curve read into isapwm_p_is */
+#define ldpm_tco_2                                             (0x001D05F3)   /* teg_model_update axis over tco */
+#define ip_lamb_ch_max_sa__tco                                 (0x001E2698)   /* teg_model_update curve, the lamb_ch upper limit */
+#define ip_lamb_ch_min_sa__tco                                 (0x001E26A8)   /* teg_model_update curve, the lamb_ch lower limit */
+#define ldp_n__tps_max_tps_ratio_diag                          (0x001D0A16)   /* thr_pos_plaus_diag axis over n_32 */
+#define ip_tps_max_tps_ratio_diag__n                           (0x001F1CE4)   /* thr_pos_plaus_diag curve, the tps_av_1_lo_u8/tps_av_2_lo_u8 limit */
+#define ldpm_n_32_28                                           (0x001D01AA)   /* eng_thermal_rpm_limit map axis over n_32 */
+#define ldpm_maf_sub_diag_1                                    (0x001D01B7)   /* eng_thermal_rpm_limit map axis over maf_sub_diag >> 8 */
+#define id_tco_sp_ect_acin__n__maf_sub                         (0x001D1D77)   /* eng_thermal_rpm_limit map read into tco_sp (cfg_can_egs_present set) */
+#define id_tco_sp_ect__n__maf_sub                              (0x001D1D2F)   /* eng_thermal_rpm_limit map read into tco_sp */
+#define ldp_n_32__ectpwm_add                                   (0x001D0047)   /* eng_thermal_rpm_limit map axis over n_32 */
+#define ldp_n__thd_er_is_diag                                  (0x001D15BA)   /* eng_rough_run_segment_calc map axis over n_engine */
+#define ldp_maf__thd_er_is_diag                                (0x001D0852)   /* eng_rough_run_segment_calc map axis over maf_hi8 */
+#define ip_thd_er_is_diag__n__maf                              (0x001F0CC4)   /* eng_rough_run_segment_calc map read into v_40800[cyl_idx_knock] */
+#define ldp_tco_sp__ectpwm_add                                 (0x001D0050)   /* eng_thermal_rpm_limit map axis over tco_sp */
+#define id_ectpwm_add__n__tco_sp                               (0x001D179A)   /* eng_thermal_rpm_limit map read into v_40181 */
+#define ldp_tco_dif__ectpwm_p                                  (0x001D02DE)   /* eng_thermal_rpm_limit axis over (v_40183 + 0x80) */
+#define ip_ectpwm_p__tco_dif                                   (0x001D24A5)   /* eng_thermal_rpm_limit curve read into ectpwm_tco_p */
+#define ip_ectpwm_i__tco_dif                                   (0x001D249D)   /* eng_thermal_rpm_limit curve added to ectpwm_tco_i */
+#define ldp_n_32_mon__maf_sub_mon                              (0x001F2642)   /* mon_l2_maf_error_check axis over mon_l2_rpm_cmp */
+#define ldp_tps_av_mon__maf_sub_mon                            (0x001F264B)   /* mon_l2_maf_error_check axis over the limited step */
+#define ip_maf_sub_mon                                         (0x001F2734)   /* mon_l2_maf_error_check map */
+#define ldp_tps_av_mon__fac_tps_isa_mon                        (0x001F261F)   /* mon_l2_maf_error_check axis over the limited step */
+#define ip_fac_tps_isa_mon                                     (0x001F26EC)   /* mon_l2_maf_error_check curve (divisor scale) */
+#define ldp_n_32_mon__pq_main_col_tq                           (0x001F2654)   /* mon_l2_maf_error_check axis over mon_l2_rpm_cmp */
+#define ldp_tps_sum_av_mon__pq_main_col                        (0x001F265D)   /* mon_l2_maf_error_check axis over the step byte */
+#define ip_pq_main_col_tq_mon                                  (0x001F2774)   /* mon_l2_maf_error_check map */
+#define ldp_isapwm__fac_pq_isa_mon                             (0x001F26D6)   /* mon_l2_maf_error_check axis over idle_tq_reserve */
+#define ip_fac_pq_isa_mon                                      (0x001F26E8)   /* mon_l2_maf_error_check curve (read twice) */
+#define ldp_pq_turb_sys_mon__fac_pq_isa                        (0x001F2638)   /* mon_l2_maf_error_check axis over the step byte */
+#define ip_maf_max_isa_mon                                     (0x001F288A)   /* mon_l2_maf_error_check curve (muldiv factor) */
+#define ldp_maf_sub__maf_sub_mmv_thd_mon                       (0x001F263F)   /* mon_l2_maf_error_check axis over the high byte */
+#define ip_maf_sub_mmv_thd_mon                                 (0x001F2732)   /* mon_l2_maf_error_check curve (subtracted from the high byte) */
+#define ldp_n_32__iga_ref_mon                                  (0x001F2626)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
+#define ldp_maf__iga_ref_mon                                   (0x001F262F)   /* mon_l2_ign_tq_limit axis over maf_mon */
+#define ip_iga_ref_mon                                         (0x001F26F2)   /* mon_l2_ign_tq_limit map */
+#define ldp_iga_dif_av__eff_iga_mon                            (0x001F2616)   /* mon_l2_ign_tq_limit axis over the corrected byte */
+#define ip_eff_iga_mon                                         (0x001F26E0)   /* mon_l2_ign_tq_limit curve */
+#define ldp_n_32__tqi_ref_mon                                  (0x001F26BF)   /* mon_l2_ign_tq_limit axis over mon_l2_rpm_cmp */
+#define ldp_maf__tqi_ref_mon                                   (0x001F26D0)   /* mon_l2_ign_tq_limit axis over maf_mon */
+#define ip_tqi_ref_mon                                         (0x001F284A)   /* mon_l2_ign_tq_limit map, the factor */
+#define ldp_n_32__tqi_dif_max_mon                              (0x001F26B5)   /* mon_l2_tqi_av_check axis over mon_l2_rpm_cmp */
+#define ldp_tqi_sp__tqi_dif_max_mon                            (0x001F26BA)   /* mon_l2_tqi_av_check axis over v_406AD */
+#define ip_tqi_dif_max_mon                                     (0x001F283A)   /* mon_l2_tqi_av_check map, the threshold tqi_dif_max_mon */
+#define ldp_n_32_mon__tqi_max_mon                              (0x001F2691)   /* mon_l2_load_limit_step axis over mon_l2_rpm_cmp */
+#define ldp_pvs_max_mon__tqi_max_mon                           (0x001F269A)   /* mon_l2_load_limit_step axis over the larger of pvs_cru_mon / pvs_av_mon */
+#define ip_tq_max_mon                                          (0x001F27FA)   /* mon_l2_load_limit_step first map */
+#define ldp_n_32_mon__tq_loss_mon                              (0x001F266D)   /* mon_l2_load_limit_step axis over mon_l2_rpm_cmp */
+#define ldp_tco_mon__tq_loss_mon                               (0x001F2676)   /* mon_l2_load_limit_step axis over tco_mon */
+#define ip_tq_loss_mon                                         (0x001F27BA)   /* mon_l2_load_limit_step second map */
+#define ip_lam_i_is_2__n__maf                                  (0x001D3756)   /* f_5BE52 map read (b_FD40_5 set), times c_lam_fac_i_2 */
+#define ip_lam_i_is_1__n__maf                                  (0x001D3752)   /* f_5BE52 map read (b_FD40_5 clear), times c_lam_fac_i_1 */
+#define ip_lam_neg_p_is__n__maf                                (0x001D379A)   /* f_5BE52 map read (b_FDAE_10 set, b_FDAE_11 clear), times c_lam_fac_p */
+#define ldpm_n_32_30                                           (0x001D067E)   /* lam_adapt_limits_update axis over n_32 */
+#define ip_maf_ti_ad_max__n                                    (0x001D390A)   /* lam_adapt_limits_update upper maf_hi8 bound curve */
+#define ip_maf_ti_ad_min__n                                    (0x001D3910)   /* lam_adapt_limits_update lower maf_hi8 bound curve */
+#define ip_lam_pos_p_is__n__maf                                (0x001D37DE)   /* f_5BE52 map read (b_FDAE_10 clear, b_FDAE_11 set), times c_lam_fac_p */
+#define ip_lam_i_2__n__maf                                     (0x001D3712)   /* f_5BFEA map read (b_FD40_5 set), times c_lam_fac_i_2 */
+#define ldpm_n_32_21                                           (0x001D061B)   /* lam_bank_trim_clamp_step axis over n_32 */
+#define ip_maf_dly_ad_min__n                                   (0x001E2950)   /* lam_bank_trim_clamp_step curve: maf at or above it */
+#define ip_maf_dly_ad_max__n                                   (0x001E2944)   /* lam_bank_trim_clamp_step curve: maf at or below it */
+#define ip_lam_i_1__n__maf                                     (0x001D36D2)   /* f_5BFEA map read (b_FD40_5 clear), times c_lam_fac_i_1 */
+#define ip_lam_neg_p__n__maf                                   (0x001D375A)   /* f_5BFEA map read (b_FDAE_10 set, b_FDAE_11 clear), times c_lam_fac_p */
+#define ip_lam_pos_p__n__maf                                   (0x001D379E)   /* f_5BFEA map read (b_FDAE_10 clear, b_FDAE_11 set), times c_lam_fac_p */
+#define ldp_n_32__iga_ch_is                                    (0x001D048A)   /* iga_corr_curve_update curve axis over n_32 */
+#define ip_iga_ch_is__n                                        (0x001D2C6F)   /* iga_corr_curve_update curve over n_32 */
+#define ldpm_n_32_26                                           (0x001D0466)   /* iga_corr_curve_update map axis over n_32 */
+#define ldpm_maf_10                                            (0x001D046F)   /* iga_corr_curve_update map axis over maf_hi8 */
+#define ip_iga_ch__n__maf                                      (0x001D2BAF)   /* iga_corr_curve_update map read (b_FD9C_3 set) */
+#define ip_iga_ch_cat_var__n__maf                              (0x001D2C2F)   /* iga_corr_curve_update map read */
+#define ldp_tco_st__t_ch_dew_max                               (0x001D076B)   /* iga_overrun_and_phase_ctrl axis over tco_st */
+#define ip_t_ch_dew_max__tco_st                                (0x001E373A)   /* iga_overrun_and_phase_ctrl curve, compared with t_ast */
+#define ldpm_n_32_27                                           (0x001D0742)   /* opstate_fan_or_aux_req axis over n_32 */
+#define ip_pvs_min_at_2_ef__n_32                               (0x001D3B2C)   /* opstate_fan_or_aux_req curve into ov_pvs_min_ef, b_FD9C_0 set, gear_ef 2 */
+#define ip_pvs_min_at_3_ef__n_32                               (0x001D3B31)   /* ... gear_ef 3 */
+#define ip_pvs_min_at_4_ef__n_32                               (0x001D3B36)   /* ... gear_ef 4 */
+#define ip_pvs_min_at_5_ef__n_32                               (0x001D3B3B)   /* ... gear_ef 5 and 6 */
+#define ip_pvs_min_at_1_ef__n_32                               (0x001D3B27)   /* ... other gear_ef */
+#define ip_pvs_min_mt_2_ef__n_32                               (0x001D3B45)   /* opstate_fan_or_aux_req curve into ov_pvs_min_ef, b_FD9C_0 clear, gear 2 */
+#define ip_pvs_min_mt_3_ef__n_32                               (0x001D3B4A)   /* ... gear 3 */
+#define ip_pvs_min_mt_4_ef__n_32                               (0x001D3B4F)   /* ... gear 4 */
+#define ip_pvs_min_mt_5_ef__n_32                               (0x001D3B54)   /* ... gear 5 */
+#define ip_pvs_min_mt_1_ef__n_32                               (0x001D3B40)   /* ... other gear */
+#define ldp_n_32__n_max_cycnr_diag                             (0x001D00EC)   /* opstate_rpm_window_fsm axis over n_32 */
+#define id_n_max_cycnr_diag__n                                 (0x001D1BD7)   /* opstate_rpm_window_fsm curve into v_403F3 */
+#define ldp_tia__n_vim_tia                                     (0x001D06F1)   /* disa_flap_ctrl_update axis over tia */
+#define ip_n_vim_tia__tia                                      (0x001E3178)   /* disa_flap_ctrl_update n_engine correction curve (0x400 = none) */
+#define ldp_n_vim__pvs_fl_vim                                  (0x001D0B20)   /* disa_flap_ctrl_update y axis over the corrected speed */
+#define id_pvs_fl_vim__n_vim                                   (0x001D1C2F)   /* disa_flap_ctrl_update curve compared with x_E34B */
+#define ldpm_n_vim_1                                           (0x001D0B32)   /* disa_flap_ctrl_update y axis over v_411BC */
+#define ldp_maf__vim_pl                                        (0x001D0B44)   /* disa_flap_ctrl_update x axis over v_411BA */
+#define id_vim_pl__n_vim__maf                                  (0x001D1E01)   /* disa_flap_ctrl_update map: nonzero sets lv_vim */
+#define id_vim_fl__n_vim                                       (0x001D1DF9)   /* disa_flap_ctrl_update curve: nonzero sets lv_vim */
+#define ldpm_n_32_6                                            (0x001D05FC)   /* tps_dual_ch_plaus_diag axis over n_32 */
+#define ldp_tps_av__maf_1_diag                                 (0x001D1144)   /* tps_dual_ch_plaus_diag axis over tps_av_1_u16 / tps_av_2_u16 (times 4) */
+#define ip_maf_1_diag__n__tps_av                               (0x001E2738)   /* tps_dual_ch_plaus_diag map, the channel airflow model */
+#define id_saf_kgh_diag_min__n__maf                            (0x001D1C7F)   /* sa_diag_flow_fsm */
+#define id_saf_kgh_diag_max__n__maf                            (0x001D1C3F)   /* sa_diag_flow_fsm */
+#define ldpm_maf_kgh_6                                         (0x001D1446)   /* f_5CD9E axis over maf_kgh */
+#define ip_t_dly_puc__maf_kgh                                  (0x001E384C)   /* f_5CD9E curve (lv_cat_afr_puc_1 / lv_cat_afr_puc_2) */
+#define ip_t_dly_sap__maf_kgh                                  (0x001E385C)   /* f_5CD9E curve (lv_cat_afr_sap_1, 11 / 12, 10) */
+#define ip_t_dly_hst__maf_kgh                                  (0x001E380C)   /* f_5CD9E curve (lv_cat_afr_hst_1 / lv_cat_afr_hst_2) */
+#define ip_fac_lam_dly__n__maf                                 (0x001E1DCA)   /* f_5CD9E map read */
+#define ip_t_vls_cyc_afl_max__n__maf                           (0x001E0078)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
+#define ip_t_vls_cyc_afr_max__n__maf                           (0x001E00B8)   /* lam_cat_osc_ratio_eval map u8 (bank lean/rich) */
+#define ldp_n__o2_int_max_at                                   (0x001D00F8)   /* lam_cat_osc_thresh_calc axis over n_32 */
+#define ldp_maf__o2_int_max_at                                 (0x001D00FF)   /* lam_cat_osc_thresh_calc axis over maf_high_byte */
+#define id_o2_int_max_at__n__maf                               (0x001E0F5C)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 set */
+#define id_o2_int_max_mt__n__maf                               (0x001E0FA4)   /* lam_cat_osc_thresh_calc map, b_FD9C_0 clear */
+#define ldp_vls_cat_o2_sum__o2_cat_int_m                       (0x001D1260)   /* lam_cat_osc_thresh_calc axis over high word of vls_cat_o2_sum_long */
+#define ip_o2_cat_int_max__vls_cat_o2_su                       (0x001D399B)   /* lam_cat_osc_thresh_calc curve, divisor for o2_cat_quo */
 
 /* from camctl.c */
-#define TB_f34C8C_1                                            (0x001D02BA)
-#define TB_f34C8C_2                                            (0x001D02C3)
-#define TB_f34C8C_3                                            (0x001D0328)
-#define TB_f34C8C_4                                            (0x001D0776)
-#define TB_f34C8C_5                                            (0x001D077F)
-#define TB_f34C8C_6                                            (0x001D0969)
-#define TB_f34C8C_7                                            (0x001E0D3B)
-#define TB_f34C8C_8                                            (0x001E0D3F)
-#define TB_f34C8C_9                                            (0x001D008D)
-#define TB_f34C8C_10                                           (0x001D1836)
-#define TB_f34C8C_11                                           (0x001D05D8)
+#define ldpm_n_32_24                                           (0x001D02BA)
+#define ldpm_n_32_22                                           (0x001D0328)
+#define ldpm_cam_dif_ctl_x_1                                   (0x001D0776)
+#define ldpm_dly_ivvt_y_1                                      (0x001D077F)
+#define ldpm_n_32_47                                           (0x001D0969)
+#define ip_toil_max_ivvt_diag__n                               (0x001E0D3B)
+#define ip_toil_min_ivvt_diag__n                               (0x001E0D3F)
+#define ldp_vel_drift__ivvthpwm_cor_ad                         (0x001D008D)
+#define id_ivvthpwm_cor_ad__vel_drift                          (0x001D1836)
 
 /* from ee_records.c */
-#define TB_215D2_AX                                            (0x001D1182)
-#define TB_215D2_C1                                            (0x001D3818)
-#define TB_215D2_C2                                            (0x001D381E)
-#define TB_215D2_C3                                            (0x001D38A4)
-#define TB_215D2_C4                                            (0x001D38AA)
+#define ldpm_n_15                                              (0x001D1182)
+#define ip_maf_max_cyl_lam__n                                  (0x001D3818)
+#define ip_maf_max_cyl_lam_ad__n                               (0x001D381E)
+#define ip_maf_min_cyl_lam__n                                  (0x001D38A4)
+#define ip_maf_min_cyl_lam_ad__n                               (0x001D38AA)
 
 /* from fault_monitor.c */
-#define TB_f369DA_0                                            (0x001D044A)   /* n_32 axis */
-#define TB_f369DA_1                                            (0x001D3987)
-#define TB_f369DA_2                                            (0x001D2B13)
+#define ip_gain_knk__n                                         (0x001D2B13)
 
 /* from fuel.c */
-#define TB_f441EC_0                                            (0x001D0FCE)
-#define TB_f441EC_1                                            (0x001D1658)
-#define TB_f441EC_2                                            (0x001F141C)
-#define TB_f441EC_3                                            (0x001F10D4)
-#define TB_f441EC_4                                            (0x001D0AFE)
-#define TB_f441EC_5                                            (0x001D1666)
-#define TB_f441EC_6                                            (0x001F1464)
-#define TB_f441EC_7                                            (0x001F111C)
-#define TB_f441EC_8                                            (0x001F15E4)
-#define TB_f441EC_9                                            (0x001F129C)
-#define TB_f441EC_10                                           (0x001D1410)
-#define TB_f441EC_11                                           (0x001D3BF5)
-#define TB_f441EC_12                                           (0x001D3B81)
-#define TB_f441EC_13                                           (0x001D141E)
-#define TB_f441EC_14                                           (0x001D1430)
-#define TB_f441EC_15                                           (0x001D3C19)
-#define TB_f441EC_16                                           (0x001D3BA5)
-#define TB_f441EC_17                                           (0x001D01CC)
-#define TB_f441EC_18                                           (0x001D1DBF)
-#define TB_f441EC_19                                           (0x001D1DC7)
-#define TB_f441EC_20                                           (0x001D01C3)
-#define TB_f441EC_21                                           (0x001E1198)
-#define TB_f441EC_22                                           (0x001E1188)
-#define TB_f1F0AE_1                                            (0x001D06B5)
-#define TB_f1F0AE_2                                            (0x001D394A)
-#define TB_f1F0AE_3                                            (0x001D00C2)
-#define TB_f1F0AE_4                                            (0x001D1B7C)
-#define TB_f1F0AE_5                                            (0x001D0040)
-#define TB_f1F0AE_6                                            (0x001D3950)
-#define TB_f1F0AE_7                                            (0x001D06BC)
-#define TB_f1F0AE_8                                            (0x001D3956)
-#define TB_f1F0AE_9                                            (0x001D06DC)
-#define TB_f1F0AE_10                                           (0x001D3979)
-#define TB_f1F0AE_11                                           (0x001D0581)
-#define TB_f1F0AE_12                                           (0x001E2222)
+#define ldpm_n_2                                               (0x001D0FCE)
+#define ldpm_maf_3                                             (0x001D1658)
+#define ip_ti_tco_2_is_ivvt__n__maf                            (0x001F141C)
+#define ip_ti_tco_1_is_ivvt__n__maf                            (0x001F10D4)
+#define ldpm_n_11                                              (0x001D0AFE)
+#define ldpm_maf_8                                             (0x001D1666)
+#define ip_ti_tco_2_pl_ivvt_1__n__maf                          (0x001F1464)
+#define ip_ti_tco_1_pl_ivvt_1__n__maf                          (0x001F111C)
+#define ip_ti_tco_2_pl_ivvt_2__n__maf                          (0x001F15E4)
+#define ip_ti_tco_1_pl_ivvt_2__n__maf                          (0x001F129C)
+#define ldpm_ti_tot_2                                          (0x001D1410)
+#define ip_soi_tco_2_is__n__ti                                 (0x001D3BF5)
+#define ip_soi_tco_1_is__n__ti                                 (0x001D3B81)
+#define ldpm_n_1                                               (0x001D141E)
+#define ldpm_ti_tot_1                                          (0x001D1430)
+#define ip_soi_tco_2_pl__n__ti                                 (0x001D3C19)
+#define ip_soi_tco_1_pl__n__ti                                 (0x001D3BA5)
+#define ldpm_tco_21                                            (0x001D01CC)
+#define id_ti_tco_neg_wf__tco                                  (0x001D1DBF)
+#define id_ti_tco_pos_wf__tco                                  (0x001D1DC7)
+#define ldpm_n_32_49                                           (0x001D01C3)
+#define id_ti_inc_wf__n                                        (0x001E1198)
+#define id_ti_dec_wf__n                                        (0x001E1188)
+#define ldp_tco_ex__n_ecf                                      (0x001D06B5)
+#define ip_n_ecf__tco_ex                                       (0x001D394A)
+#define ldp_n_ecf__n_ecf_min_accin                             (0x001D00C2)
+#define id_n_ecf_min_accin__n_ecf                              (0x001D1B7C)
+#define tbl_ldpm_temp_mmv_sub_cat_1                            (0x001D0040)
+#define ip_n_ecf_temp_cat__temp_cat                            (0x001D3950)
+#define ldp_vs__n_ecf_vs_cor                                   (0x001D06BC)
+#define ip_n_ecf_vs_cor__vs                                    (0x001D3956)
+#define ldp_n_ecf_cor_fil__n_perc_ecf                          (0x001D06DC)
+#define ip_n_perc_ecf__n_ecf_cor_fil                           (0x001D3979)
+#define ldp_ecfpwm_ecf__isapwm_ecf_add                         (0x001D0581)
+#define ip_isapwm_ecf_add__ecfpwm                              (0x001E2222)
 
 /* from lambda_limits.c */
 #define ldp_751F6                                              (0x001D1136)
 #define ip_759C6                                               (0x001D37E2)
 
 /* from load_model.c */
-#define F_1D_002C                                              (0x001D002CUL)
-#define F_1D_06BB                                              (0x001D0685UL)
-#define F_1D_1250                                              (0x001D1190UL)
-#define F_1F_2B84                                              (0x001F2604UL)
-#define F_1F_2B8C                                              (0x001F260CUL)
-#define F_MAP1                                                 (0x001E29C0UL)
-#define F_MAP2                                                 (0x001E2A80UL)
-#define F_MAP3                                                 (0x001E2B40UL)
-#define F_MAP4                                                 (0x001E2C00UL)
-#define F_MAP5                                                 (0x001E2CC0UL)
-#define F_MAP6                                                 (0x001E2D80UL)
-#define F_MAP7                                                 (0x001E2E40UL)
-#define F_MAP8                                                 (0x001E2F00UL)
+#define ldpm_n_32_16                                           (0x001D002CUL)
+#define ldpm_n_32_10                                           (0x001D0685UL)
+#define ldpm_map_1                                             (0x001D1190UL)
+#define id_map_grd_iga_tra__n                                  (0x001F2604UL)
+#define id_map_grd_tra_knk__n                                  (0x001F260CUL)
+#define ip_maf_vo_1__map__n                                    (0x001E29C0UL)
+#define ip_maf_vo_2__map__n                                    (0x001E2A80UL)
+#define ip_maf_vo_3__map__n                                    (0x001E2B40UL)
+#define ip_maf_vo_4__map__n                                    (0x001E2C00UL)
+#define ip_maf_vo_5__map__n                                    (0x001E2CC0UL)
+#define ip_maf_vo_6__map__n                                    (0x001E2D80UL)
+#define ip_maf_vo_7__map__n                                    (0x001E2E40UL)
+#define ip_maf_vo_8__map__n                                    (0x001E2F00UL)
 
 /* from opstate.c */
-#define TB_f2A3EC_1                                            (0x001D066E)
-#define TB_f2A3EC_2                                            (0x001D38FC)
-#define TB_f2A3EC_3                                            (0x001D0031)
-#define TB_f2A3EC_4                                            (0x001D178A)
-#define TB_f2A3EC_5                                            (0x001D0EF6)
-#define TB_f2A3EC_6                                            (0x001D2DF3)
-#define TB_f2A3EC_7                                            (0x001D2D4B)
-#define TB_f2A3EC_8                                            (0x001D2D47)
-#define TB_f2A3EC_9                                            (0x001D0086)
-#define TB_f2A3EC_10                                           (0x001D1D03)
-#define TB_f2A3EC_11                                           (0x001D1D09)
-#define TB_f2A3EC_12                                           (0x001E0F1C)
-#define TB_f2A3EC_13                                           (0x001D0036)
-#define TB_f2A3EC_14                                           (0x001D178E)
-#define TB_f2A3EC_15                                           (0x001D021B)
-#define TB_f2A3EC_16                                           (0x001D0B80)
-#define TB_f2A3EC_17                                           (0x001D1EA4)
-#define TB_f2A3EC_18                                           (0x001D1E64)
-#define TB_f2A3EC_19                                           (0x001D1EC4)
-#define TB_f2A3EC_20                                           (0x001D1E84)
-#define TB_f2A3EC_21                                           (0x001D1E44)
-#define TB_f2A3EC_22                                           (0x001D0161)
-#define TB_f2A3EC_23                                           (0x001E36FA)
-#define TB_f2A3EC_24                                           (0x001D02CC)
-#define TB_f2A3EC_25                                           (0x001E1B66)
-#define TB_f2A3EC_26                                           (0x001E30CC)
-#define TB_f3D3AA_0                                            (0x001D0AFE)
-#define TB_f3D3AA_1                                            (0x001D1C1F)
-#define TB_f3D3AA_2                                            (0x001D1C0F)
-#define TB_f3D3AA_5                                            (0x001D073B)
-#define TB_f3D3AA_6                                            (0x001D3B1B)
-#define TB_f3D3AA_7                                            (0x001D002C)
-#define TB_f3D3AA_8                                            (0x001D1C37)
-#define TB_f3D3AA_9                                            (0x001D0071)
-#define TB_f3D3AA_10                                           (0x001D1C3B)
-#define TB_f3D3AA_11                                           (0x001D3B21)
+#define ldp_n_32__maf_mmv_pu                                   (0x001D066E)
+#define ip_maf_mmv_pu__n                                       (0x001D38FC)
+#define tbl_ldp_n_32__deacc_n                                  (0x001D0031)
+#define ldpm_n_32_45                                           (0x001D0086)
+#define id_t_slow_pu_iga__n                                    (0x001D1D03)
+#define id_t_slow_pu_isa__n                                    (0x001D1D09)
+#define id_isapwm_slow_pu__n                                   (0x001E0F1C)
+#define ldpm_toil_3                                            (0x001D0036)
+#define id_dly_st_ivvt__toil                                   (0x001D178E)
+#define ldpm_tco_st_6                                          (0x001D021B)
+#define ip_cam_sp_add_in_ch_2_is_at__tco                       (0x001D1EA4)
+#define ip_cam_sp_add_ex_ch_2_is_at__tco                       (0x001D1E64)
+#define ip_cam_sp_add_in_ch_2_is_mt__tco                       (0x001D1EC4)
+#define ip_cam_sp_add_ex_ch_2_is_mt__tco                       (0x001D1E84)
+#define ip_cam_sp_add_cat_pl_ex__tco_st_                       (0x001D1E44)
+#define tbl_ldpm_tco_st_2                                      (0x001D0161)
+#define ip_t_ch_2_n_sp__tco_st__km_ctr                         (0x001E36FA)
+#define ldpm_tco_st_3                                          (0x001D02CC)
+#define ip_dri_n_sp_add_ch_2__tco_st__km                       (0x001E1B66)
+#define ip_n_sp_add_ch_2__tco_st__km_ctr                       (0x001E30CC)
+#define id_pvs_fl_ivvt__n                                      (0x001D1C1F)
+#define id_pvs_fl__n                                           (0x001D1C0F)
+#define ldpm_pvs_max_2                                         (0x001D073B)
+#define ip_pvs_grd_max_neg_er__pvs_max                         (0x001D3B1B)
+#define tbl_ldpm_n_32_16                                       (0x001D002C)
+#define id_pvs_grd_iga_tra__n                                  (0x001D1C37)
+#define ldpm_n_32_23                                           (0x001D0071)
+#define id_pvs_grd_tra_knk__n                                  (0x001D1C3B)
+#define ip_pvs_grd_max_pos_er__pvs_max                         (0x001D3B21)
 
 /* from scheduler.c */
-#define TB_f58740_1                                            (0x001D0358)   /* vs axis (y) of TB_f58740_2 */
-#define TB_f58740_2                                            (0x001D268C)   /* -> v_401CA */
+#define ldp_vs__fac_iga_tra_gear                               (0x001D0358)   /* vs axis (y) of ip_fac_iga_tra_gear__gear__vs */
+#define ip_fac_iga_tra_gear__gear__vs                          (0x001D268C)   /* -> fac_iga_tra_gear */
 
 /* from secondary_air.c */
-#define TB_f3E464_1                                            (0x001D1174UL)
-#define TB_f3E464_2                                            (0x001D396DUL)
-#define TB_f3E464_3                                            (0x001E2978UL)
-#define TB_f3E464_4                                            (0x001D38B0UL)
+#define ldpm_fac_amp_1                                         (0x001D1174UL)
+#define ip_n_min_diag_sa__fac_amp                              (0x001D396DUL)
+#define ip_maf_kgh_max_diag_sa__fac_amp                        (0x001E2978UL)
+#define ip_maf_min_diag_sa__fac_amp                            (0x001D38B0UL)
 
 /* from speed_limits.c */
-#define TB_f58BE2_1                                            (0x001D00DF)   /* axis over gear */
-#define TB_f58BE2_2                                            (0x001D1BCC)   /* automatic: curve into v_403ED */
-#define TB_f58BE2_3                                            (0x001D1BDB)   /* automatic: curve into v_403EE */
-#define TB_f58BE2_4                                            (0x001D1BE7)   /* manual: curve into v_403ED */
-#define TB_f58BE2_5                                            (0x001D1BE1)   /* manual: curve into v_403EE */
-#define TB_f58BE2_6                                            (0x001D0AC4)   /* axis over v_4082A */
-#define TB_f58BE2_7                                            (0x001D1810)   /* curve: detected gear */
-#define TB_f58BE2_8                                            (0x001E0F40)   /* automatic: rpm ceiling curve */
-#define TB_f58BE2_9                                            (0x001E0F4C)   /* manual: rpm ceiling curve */
+#define ldpm_gear_3                                            (0x001D00DF)   /* axis over gear */
+#define id_n_max_at__gear                                      (0x001D1BCC)   /* automatic: curve into n_max */
+#define id_n_max_max_at__gear                                  (0x001D1BDB)   /* automatic: curve into n_max_max */
+#define id_n_max_mt__gear                                      (0x001D1BE7)   /* manual: curve into n_max */
+#define id_n_max_max_mt__gear                                  (0x001D1BE1)   /* manual: curve into n_max_max */
+#define ldp_n_vs_cru__gear                                     (0x001D0AC4)   /* axis over v_4082A */
+#define id_gear__n_vs_cru                                      (0x001D1810)   /* curve: detected gear */
+#define id_n_max_vs_max_at__gear                               (0x001E0F40)   /* automatic: rpm ceiling curve */
+#define id_n_max_vs_max_mt__gear                               (0x001E0F4C)   /* manual: rpm ceiling curve */
 
 /* from tabcalc.c */
-#define CAL_1D083A                                             (0x001D07D7)
-#define CAL_1D0841                                             (0x001D07DE)
-#define CAL_1D16D4                                             (0x001D1574)
-#define CAL_1D0C98                                             (0x001D0C12)
-#define CAL_1D0CAA                                             (0x001D0C24)
-#define CAL_1E05B1                                             (0x001E02AC)
-#define CAL_1E05F1                                             (0x001E02EC)
-#define CAL_1D0CD8                                             (0x001D0C52)
-#define CAL_1E0549                                             (0x001E0244)
-#define CAL_1E06B5                                             (0x001E03B0)
-#define CAL_1D24A4                                             (0x001D2312)
-#define CAL_1D24D8                                             (0x001D2346)
-#define CAL_1D0C86                                             (0x001D0C00)
-#define CAL_1F0B8C                                             (0x001F060C)
-#define CAL_1F0B9C                                             (0x001F061C)
-#define CAL_1F0DAC                                             (0x001F082C)
-#define CAL_1F0DBC                                             (0x001F083C)
-#define CAL_1D085F                                             (0x001D07FC)
-#define CAL_1D086C                                             (0x001D0809)
-#define CAL_1D088B                                             (0x001D0828)
-#define CAL_1D0B6C                                             (0x001D0AFE)
-#define CAL_1D0C74                                             (0x001D0BEE)
-#define CAL_1D0CBC                                             (0x001D0C36)
-#define CAL_1D2498                                             (0x001D2306)
-#define CAL_1D249E                                             (0x001D230C)
-#define CAL_1E04F9                                             (0x001E01F4)
-#define CAL_1E0501                                             (0x001E01FC)
-#define CAL_1E0509                                             (0x001E0204)
-#define CAL_1E0665                                             (0x001E0360)
-#define CAL_1E066D                                             (0x001E0368)
-#define CAL_1E0675                                             (0x001E0370)
-#define CAL_1E197C                                             (0x001E160E)
-#define CAL_1E199C                                             (0x001E162E)
-#define CAL_1E19BC                                             (0x001E164E)
-#define CAL_1E1A3C                                             (0x001E16CE)
-#define CAL_1E1AD8                                             (0x001E176A)
-#define CAL_1E1B58                                             (0x001E17EA)
-#define CAL_1E1BD8                                             (0x001E186A)
-#define CAL_1E1BF8                                             (0x001E188A)
-#define CAL_1E1C18                                             (0x001E18AA)
-#define CAL_1E1C98                                             (0x001E192A)
-#define CAL_1E1D18                                             (0x001E19AA)
-#define CAL_1E1D98                                             (0x001E1A2A)
-#define CAL_1F0954                                             (0x001F03D4)
-#define CAL_1F099C                                             (0x001F041C)
-#define CAL_1F09E4                                             (0x001F0464)
-#define CAL_1F0AA4                                             (0x001F0524)
-#define CAL_1F0B04                                             (0x001F0584)
-#define CAL_1F0B4C                                             (0x001F05CC)
-#define CAL_1F0B6C                                             (0x001F05EC)
-#define CAL_1F0BAC                                             (0x001F062C)
-#define CAL_1F0C2C                                             (0x001F06AC)
-#define CAL_1F0CAC                                             (0x001F072C)
-#define CAL_1F0D0C                                             (0x001F078C)
-#define CAL_1F0D6C                                             (0x001F07EC)
-#define CAL_1F0D8C                                             (0x001F080C)
-#define CAL_1F0DCC                                             (0x001F084C)
-#define CAL_1F0E4C                                             (0x001F08CC)
-#define CAL_1F0ECC                                             (0x001F094C)
-#define CAL_1F0F2C                                             (0x001F09AC)
-#define CAL_1F0F8C                                             (0x001F0A0C)
-#define CAL_1F0FD4                                             (0x001F0A54)
-#define CAL_1F101C                                             (0x001F0A9C)
-#define CAL_1F10DC                                             (0x001F0B5C)
-#define CAL_1F113C                                             (0x001F0BBC)
+#define ldp_ecfpwm_ecf__temp_ecf_up_1                          (0x001D07D7)
+#define ldp_ecfpwm_ecf__temp_ecf_up_2                          (0x001D07DE)
+#define ldp_saf_kgh__temp_sap_up                               (0x001D1574)
+#define ldpm_n_17                                              (0x001D0C12)
+#define ldpm_maf_17                                            (0x001D0C24)
+#define ip_temp_sp_tco__n__maf                                 (0x001E02AC)
+#define ip_temp_sp_toil__n__maf                                (0x001E02EC)
+#define ldpm_temp_sp_toil_dif_1                                (0x001D0C52)
+#define ip_temp_fac_toil__temp_sp_toil_d                       (0x001E0244)
+#define ip_temp_wall_fac_toil__temp_sp_t                       (0x001E03B0)
+#define ip_crlc_fac_toil__tempsptoildif                        (0x001D2312)
+#define ip_crlc_wall_fac_toil__tmptoildi                       (0x001D2346)
+#define ldpm_maf_kgh_17                                        (0x001D0C00)
+#define ip_temp_sub_puc_up_1__maf_kgh                          (0x001F060C)
+#define ip_temp_sub_puc_up_2__maf_kgh                          (0x001F061C)
+#define ip_temp_sub_wall_puc_up_1__maf_k                       (0x001F082C)
+#define ip_temp_sub_wall_puc_up_2__maf_k                       (0x001F083C)
+#define ldpm_fac_ti_dif_i_1                                    (0x001D07FC)
+#define ldpm_iga_dif_1                                         (0x001D0809)
+#define ldpm_vs_17                                             (0x001D0828)
+#define ldpm_maf_int_puc_temp_sub_1                            (0x001D0BEE)
+#define ldpm_maf_kgh_18                                        (0x001D0C36)
+#define ip_crlc_dew_wall_down__maf_kgh                         (0x001D2306)
+#define ip_crlc_dew_wall_up__maf_kgh                           (0x001D230C)
+#define ip_temp_fac_maf_fac_ti_dif__maf                        (0x001E01F4)
+#define ip_temp_fac_maf_iga_dif__maf                           (0x001E01FC)
+#define ip_temp_fac_maf_vs__maf                                (0x001E0204)
+#define ip_temp_wall_fac_maf_fac_ti_dif_                       (0x001E0360)
+#define ip_temp_wall_fac_maf_iga_dif__ma                       (0x001E0368)
+#define ip_temp_wall_fac_maf_vs__maf                           (0x001E0370)
+#define ip_crlc_dec_puc_up_1__maf_int_pu                       (0x001E160E)
+#define ip_crlc_dec_puc_up_2__maf_int_pu                       (0x001E162E)
+#define ip_crlc_dec_up_1__n__maf                               (0x001E164E)
+#define ip_crlc_dec_up_2__n__maf                               (0x001E16CE)
+#define ip_crlc_inc_up_1__n__maf                               (0x001E176A)
+#define ip_crlc_inc_up_2__n__maf                               (0x001E17EA)
+#define ip_crlc_wall_dec_puc_up_1__maf_i                       (0x001E186A)
+#define ip_crlc_wall_dec_puc_up_2__maf_i                       (0x001E188A)
+#define ip_crlc_wall_dec_up_1__n__maf                          (0x001E18AA)
+#define ip_crlc_wall_dec_up_2__n__maf                          (0x001E192A)
+#define ip_crlc_wall_inc_up_1__n__maf                          (0x001E19AA)
+#define ip_crlc_wall_inc_up_2__n__maf                          (0x001E1A2A)
+#define ip_temp_ecf_up_1__ecfpwm_ecf__ma                       (0x001F03D4)
+#define ip_temp_ecf_up_2__ecfpwm_ecf__ma                       (0x001F041C)
+#define ip_temp_fac_ti_dif_up__n__fac_ti                       (0x001F0464)
+#define ip_temp_iga_dif_up__n__iga_dif_i                       (0x001F0524)
+#define ip_temp_sap_up__saf_kgh__maf_kgh                       (0x001F0584)
+#define ip_temp_sub_ivvt_fl_up_1__n                            (0x001F05CC)
+#define ip_temp_sub_ivvt_fl_up_2__n                            (0x001F05EC)
+#define ip_temp_sub_up_1__n__maf                               (0x001F062C)
+#define ip_temp_sub_up_2__n__maf                               (0x001F06AC)
+#define ip_temp_sub_vs_up_1__n__vs                             (0x001F072C)
+#define ip_temp_sub_vs_up_2__n__vs                             (0x001F078C)
+#define ip_temp_sub_wall_ivvt_fl_up_1__n                       (0x001F07EC)
+#define ip_temp_sub_wall_ivvt_fl_up_2__n                       (0x001F080C)
+#define ip_temp_sub_wall_up_1__n__maf                          (0x001F084C)
+#define ip_temp_sub_wall_up_2__n__maf                          (0x001F08CC)
+#define ip_temp_sub_wall_vs_up_1__n__vs                        (0x001F094C)
+#define ip_temp_sub_wall_vs_up_2__n__vs                        (0x001F09AC)
+#define ip_temp_wall_ecf_up_1__ecfpwm_ec                       (0x001F0A0C)
+#define ip_temp_wall_ecf_up_2__ecfpwm_ec                       (0x001F0A54)
+#define ip_temp_wall_fac_ti_dif_up__n__f                       (0x001F0A9C)
+#define ip_temp_wall_iga_dif_up__n__iga_                       (0x001F0B5C)
+#define ip_temp_wall_sap_up__saf_kgh__ma                       (0x001F0BBC)
 
 /* from throttle_adapt.c */
-#define TB_f1AF9A_1                                            (0x001D0599)   /* axis over v_4007F */
-#define TB_f1AF9A_2                                            (0x001D16B0)   /* axis over x_E34A */
-#define TB_f1AF9A_3                                            (0x001F1F5C)   /* map, added to x_E194 */
-#define TB_f1AF9A_4                                            (0x001D10AE)   /* axis over x_E34A */
-#define TB_f1AF9A_5                                            (0x001E2286)   /* map, added to x_E198 */
-#define TB_f1AF9A_6                                            (0x001D0E8A)   /* axis over x_E15E */
-#define TB_f1AF9A_7                                            (0x001D2AD9)   /* curve, the divisor */
+#define ldpm_n_32_3                                            (0x001D0599)   /* axis over n_32 */
+#define ldpm_pvs_3                                             (0x001D16B0)   /* axis over pvs */
+#define ip_tps_sp_pvs__pvs__n                                  (0x001F1F5C)   /* map, added to tps_sp_pvs_add_low_n */
+#define ldpm_pvs_2                                             (0x001D10AE)   /* axis over pvs */
+#define ip_isapwm_pvs__pvs__n                                  (0x001E2286)   /* map, added to isapwm_pvs_add_low_n */
 
 /* from vanos.c */
-#define CURVE_E4B8_FD32                                        (0x001F03A4)   /* b_FD32_3 set */
-#define CURVE_E4B8                                             (0x001F0374)
+#define ip_td_pc__vb                                           (0x001F03A4)   /* lv_ign_coil set */
+#define ip_td_300__vb                                          (0x001F0374)
 
 /* from vanos_main.c */
-#define TB_f32C92_AXISIDX                                      (0x001D0036)
-#define TB_f32C92_CURVEIDX                                     (0x001D1CC7)
-#define TB_f32C92_AXVB                                         (0x001D037B)
-#define TB_f32C92_FACVB                                        (0x001D2746)
-#define TB_f32C92_AXTMAG                                       (0x001D05D8)
-#define TB_f32C92_AXVB2                                        (0x001D05DF)
-#define TB_f32C92_HPWM                                         (0x001D36BA)
-#define TB_f32C92_X1                                           (0x001D0BAC)
-#define TB_f32C92_Y1                                           (0x001D0BBA)
-#define TB_f32C92_M1A                                          (0x001D21DA)
-#define TB_f32C92_M1B                                          (0x001D1FF2)
-#define TB_f32C92_M1C                                          (0x001D20E6)
-#define TB_f32C92_M1D                                          (0x001D1EFE)
-#define TB_f32C92_X2                                           (0x001D0B8A)
-#define TB_f32C92_C2A                                          (0x001D21CA)
-#define TB_f32C92_C2B                                          (0x001D1FE2)
-#define TB_f32C92_C2C                                          (0x001D20D6)
-#define TB_f32C92_C2D                                          (0x001D1EEE)
-#define TB_f32C92_Y2                                           (0x001D0BC8)
-#define TB_f32C92_M3A                                          (0x001D21FE)
-#define TB_f32C92_M3B                                          (0x001D2016)
-#define TB_f32C92_M3C                                          (0x001D210A)
-#define TB_f32C92_M3D                                          (0x001D1F22)
-#define TB_f32C92_AXN                                          (0x001D07C3)
-#define TB_f32C92_AXL                                          (0x001D07C7)
-#define TB_f32C92_MAP1                                         (0x001E0059)
-#define TB_f32C92_MAP2                                         (0x001E006F)
-#define TB_f32C92_MAP3                                         (0x001E0066)
-#define TB_f32C92_MAP4                                         (0x001E0050)
+#define id_sum_cam_ad__toil                                    (0x001D1CC7)
+#define ldpm_n_13                                              (0x001D0BAC)
+#define ldpm_maf_ivvt_1                                        (0x001D0BBA)
+#define ip_cam_sp_tco_2_in_is__n__maf_iv                       (0x001D21DA)
+#define ip_cam_sp_tco_1_in_is__n__maf_iv                       (0x001D1FF2)
+#define ip_cam_sp_tco_2_ex_is__n__maf_iv                       (0x001D20E6)
+#define ip_cam_sp_tco_1_ex_is__n__maf_iv                       (0x001D1EFE)
+#define ldpm_n_5                                               (0x001D0B8A)
+#define ip_cam_sp_tco_2_in_fl__n                               (0x001D21CA)
+#define ip_cam_sp_tco_1_in_fl__n                               (0x001D1FE2)
+#define ip_cam_sp_tco_2_ex_fl__n                               (0x001D20D6)
+#define ip_cam_sp_tco_1_ex_fl__n                               (0x001D1EEE)
+#define ldpm_maf_ivvt_2                                        (0x001D0BC8)
+#define ip_cam_sp_tco_2_in_pl__n__maf_iv                       (0x001D21FE)
+#define ip_cam_sp_tco_1_in_pl__n__maf_iv                       (0x001D2016)
+#define ip_cam_sp_tco_2_ex_pl__n__maf_iv                       (0x001D210A)
+#define ip_cam_sp_tco_1_ex_pl__n__maf_iv                       (0x001D1F22)
+#define ldpm_n_32_50                                           (0x001D07C3)
+#define ldpm_toil_4                                            (0x001D07C7)
+#define ip_t_sum_min_ivvt_adc_in__n__toi                       (0x001E0059)
+#define ip_t_sum_min_ivvt_rtd_in__n__toi                       (0x001E006F)
+#define ip_t_sum_min_ivvt_rtd_ex__n__toi                       (0x001E0066)
+#define ip_t_sum_min_ivvt_adc_ex__n__toi                       (0x001E0050)
 
 /* promoted from the C sources */
-#define CAL_1D01F7                                             (0x001D01E4)
-#define CAL_1E153A                                             (0x001E11CC)
-#define CAL_1D01FB                                             (0x001D01E8)
-#define CAL_1E1546                                             (0x001E11D8)
-#define CAL_1E1EF8                                             (0x001E1B42)
-#define CAL_1E1F5C                                             (0x001E1BA6)
-#define CAL_1E3614                                             (0x001E310C)
-#define CAL_1D0470                                             (0x001D0443)
-#define CAL_1E22C4                                             (0x001E1F0E)
-#define CAL_1D185A                                             (0x001D16FA)
-#define CAL_1F2814                                             (0x001F2294)
-#define CAL_1F2804                                             (0x001F2284)
-#define CAL_1D186C                                             (0x001D170C)
-#define CAL_1F2834                                             (0x001F22B4)
-#define CAL_1F2824                                             (0x001F22A4)
-#define CAL_1D1E1F_OFS                                         (0x1CBF)
-#define CAL_1D189A                                             (0x001D173A)
-#define CAL_1E1161                                             (0x001E0E43)
-#define CAL_1D0900                                             (0x001D089DUL)
-#define CAL_1E0E5E                                             (0x001E0B59UL)
-#define CAL_1E0DDE                                             (0x001E0AD9UL)
-#define CAL_1E0D9E                                             (0x001E0A99UL)
-#define CAL_1E0E1E                                             (0x001E0B19UL)
-#define CAL_1D0919                                             (0x001D08B6UL)
-#define CAL_1E0B39                                             (0x001E0834UL)
-#define CAL_1E0BB9                                             (0x001E08B4UL)
-#define CAL_1E0C39                                             (0x001E0934UL)
-#define CAL_1E0BF9                                             (0x001E08F4UL)
-#define CAL_1D067F                                             (0x001D0649)
-#define CAL_1D0691                                             (0x001D065B)
-#define CAL_1D3A4C                                             (0x001D3868)
-#define CAL_1D068A                                             (0x001D0654)
-#define CAL_1D3A10                                             (0x001D382C)
-#define CAL_1D195C                                             (0x001D17FCUL)
-#define CAL_1D194C                                             (0x001D17ECUL)
-#define CAL_1E1540                                             (0x001E11D2)
-#define CAL_1D0600                                             (0x001D05D3)
-#define CAL_1D118E                                             (0x001D10EE)
-#define CAL_1E28DC                                             (0x001E2526)
-#define CAL_1D05D8                                             (0x001D05AB)
-#define CAL_1E277C                                             (0x001E23C6)
-#define CAL_1E2784                                             (0x001E23CE)
-#define CAL_1D05C1                                             (0x001D0594)
-#define CAL_1D1118                                             (0x001D1078)
-#define CAL_1E25FC                                             (0x001E2246)
-#define CAL_1D0594                                             (0x001D0567)
-#define CAL_1D10E4                                             (0x001D1044)
-#define CAL_1E2458                                             (0x001E20A2)
-#define CAL_1E2558                                             (0x001E21A2)
-#define CAL_1D059D                                             (0x001D0570)
-#define CAL_1E24C8                                             (0x001E2112)
-#define CAL_1E24B8                                             (0x001E2102)
-#define CAL_1D0EF2                                             (0x001D0E6C)
-#define CAL_1E2278                                             (0x001E1EC2)
-#define CAL_1D0573                                             (0x001D0546)
-#define CAL_1D10B0                                             (0x001D1010)
-#define CAL_1E230C                                             (0x001E1F56)
-#define CAL_1D0217                                             (0x001D0204)
-#define CAL_1E233C                                             (0x001E1F86)
-#define CAL_1D04C7                                             (0x001D049A)
-#define CAL_1D2E1F                                             (0x001D2C8D)
-#define CAL_1E362C                                             (0x001E3124)
-#define CAL_1D2E19                                             (0x001D2C87)
-#define CAL_1E3620                                             (0x001E3118)
-#define CAL_1E1206                                             (0x001E0EE8)
-#define CAL_1E1276                                             (0x001E0F58)
-#define CAL_1D107C                                             (0x001D0FDC)
-#define CAL_1D3470                                             (0x001D32D2)
-#define CAL_1D35D4                                             (0x001D3436)
-#define CAL_1D101A                                             (0x001D0F7A)
-#define CAL_1D1044                                             (0x001D0FA4)
-#define CAL_1D3315                                             (0x001D3177)
-#define CAL_1D31D5                                             (0x001D3037)
-#define CAL_1D3494                                             (0x001D32F6)
-#define CAL_1D069F                                             (0x001D0669)
-#define CAL_1D3AC0                                             (0x001D38DC)
-#define CAL_1D3AA0                                             (0x001D38BC)
-#define CAL_1E11F9                                             (0x001E0EDB)
-#define CAL_1E11FF                                             (0x001E0EE1)
-#define CAL_1D2E81                                             (0x001D2CEF)
-#define CAL_1D2E41                                             (0x001D2CAF)
-#define CAL_1D196C                                             (0x001D180C)
-#define CAL_1D1CEC                                             (0x001D1B8C)
-#define CAL_1D18DA                                             (0x001D177A)
-#define CAL_1E11E9                                             (0x001E0ECB)
-#define CAL_1E120A                                             (0x001E0EEC)
-#define CAL_1D1CA2                                             (0x001D1B42)
-#define CAL_1D1CB2                                             (0x001D1B52)
-#define CAL_1D03EE                                             (0x001D03C1)
-#define CAL_1E2270                                             (0x001E1EBA)
-#define CAL_1E2268                                             (0x001E1EB2)
-#define CAL_1D0698                                             (0x001D0662)
-#define CAL_1D3A9A                                             (0x001D38B6)
-#define CAL_1D1702                                             (0x001D15A2)
-#define CAL_1D170C                                             (0x001D15AC)
-#define CAL_1F1214                                             (0x001F0C94)
-#define CAL_1D08A8                                             (0x001D0845)
-#define CAL_1D16F4                                             (0x001D1594)
-#define CAL_1F1184                                             (0x001F0C04)
-#define CAL_1D08BA                                             (0x001D0857)
-#define CAL_1F1264                                             (0x001F0CE4)
-#define CAL_1D0418                                             (0x001D03EB)
-#define CAL_1D2C13                                             (0x001D2A81)
-#define CAL_1D040E                                             (0x001D03E1)
-#define CAL_1D2C0B                                             (0x001D2A79)
-#define CAL_1D0413                                             (0x001D03E6)
-#define CAL_1D2C0F                                             (0x001D2A7D)
-#define CAL_1D06DB                                             (0x001D06A5)
-#define CAL_1E3396                                             (0x001E2FE0)
-#define CAL_1D09EB                                             (0x001D097C)
-#define CAL_1D09F2                                             (0x001D0983)
-#define CAL_1F1ED4                                             (0x001F1954)
-#define CAL_1F1EC8                                             (0x001F1948)
-#define CAL_1D09F9                                             (0x001D098A)
-#define CAL_1D0A00                                             (0x001D0991)
-#define CAL_1F1F28                                             (0x001F19A8)
-#define CAL_1F1F1C                                             (0x001F199C)
-#define CAL_1D0A07                                             (0x001D0998)
-#define CAL_1D0A0E                                             (0x001D099F)
-#define CAL_1F1F7C                                             (0x001F19FC)
-#define CAL_1F1F70                                             (0x001F19F0)
-#define CAL_1D0A15                                             (0x001D09A6)
-#define CAL_1D0A1C                                             (0x001D09AD)
-#define CAL_1F1FD0                                             (0x001F1A50)
-#define CAL_1F1FC4                                             (0x001F1A44)
-#define CAL_1D0A23                                             (0x001D09B4)
-#define CAL_1D0A2A                                             (0x001D09BB)
-#define CAL_1F2024                                             (0x001F1AA4)
-#define CAL_1F2018                                             (0x001F1A98)
-#define CAL_1D0A31                                             (0x001D09C2)
-#define CAL_1D0A38                                             (0x001D09C9)
-#define CAL_1F2078                                             (0x001F1AF8)
-#define CAL_1F206C                                             (0x001F1AEC)
-#define CAL_1D0A3F                                             (0x001D09D0)
-#define CAL_1D0A46                                             (0x001D09D7)
-#define CAL_1F20CC                                             (0x001F1B4C)
-#define CAL_1F20C0                                             (0x001F1B40)
-#define CAL_1D0A4D                                             (0x001D09DE)
-#define CAL_1D0A54                                             (0x001D09E5)
-#define CAL_1F2120                                             (0x001F1BA0)
-#define CAL_1F2114                                             (0x001F1B94)
-#define CAL_1D0A5B                                             (0x001D09EC)
-#define CAL_1D0A62                                             (0x001D09F3)
-#define CAL_1F2174                                             (0x001F1BF4)
-#define CAL_1F2168                                             (0x001F1BE8)
-#define CAL_1D0A69                                             (0x001D09FA)
-#define CAL_1D0A70                                             (0x001D0A01)
-#define CAL_1F21C8                                             (0x001F1C48)
-#define CAL_1F21BC                                             (0x001F1C3C)
-#define CAL_1D0A77                                             (0x001D0A08)
-#define CAL_1D0A7E                                             (0x001D0A0F)
-#define CAL_1F221C                                             (0x001F1C9C)
-#define CAL_1F2210                                             (0x001F1C90)
-#define CAL_1D09DD                                             (0x001D096E)
-#define CAL_1D09E4                                             (0x001D0975)
-#define CAL_1F1E80                                             (0x001F1900)
-#define CAL_1F1E74                                             (0x001F18F4)
-#define CAL_1D0296                                             (0x001D0277)
-#define CAL_1E1AC8                                             (0x001E175A)
-#define CAL_1E20D0                                             (0x001E1D1A)
-#define CAL_1D029B                                             (0x001D027C)
-#define CAL_1E1AD0                                             (0x001E1762)
-#define CAL_1E20D8                                             (0x001E1D22)
-#define CAL_1D035C                                             (0x001D032F)
-#define CAL_1D0363                                             (0x001D0336)
-#define CAL_1D27AA                                             (0x001D2618)
-#define CAL_1D038C                                             (0x001D035F)
-#define CAL_1D0393                                             (0x001D0366)
-#define CAL_1D2842                                             (0x001D26B0)
-#define CAL_1D06CD                                             (0x001D0697)
-#define CAL_1D06D4                                             (0x001D069E)
-#define CAL_1D3AFA                                             (0x001D3916)
-#define CAL_1D0B40                                             (0x001D0AD2)
-#define CAL_1D1CCC                                             (0x001D1B6C)
-#define CAL_1D0E20_UL                                          (0x001D0D9AUL)
-#define CAL_1D03B6_UL                                          (0x001D0389UL)
-#define CAL_1E11A9                                             (0x001E0E8BUL)
-#define CAL_1D07EB                                             (0x001D078FUL)
-#define CAL_1E3D9C                                             (0x001E3834UL)
-#define CAL_1E3D84                                             (0x001E381CUL)
-#define CAL_1D0CCA                                             (0x001D0C44UL)
-#define CAL_1E20C4                                             (0x001E1D0EUL)
-#define CAL_1E1ABC                                             (0x001E174EUL)
-#define CAL_1D0BC0                                             (0x001D0B52UL)
-#define CAL_1D1F91                                             (0x001D1E31UL)
-#define CAL_1E2D52                                             (0x001E299CUL)
-#define CAL_1E2D5E                                             (0x001E29A8UL)
-#define CAL_1D075C                                             (0x001D0700)
-#define CAL_1D3CC3                                             (0x001D398F)
-#define CAL_1D3CC9                                             (0x001D3995)
-#define CAL_1D0D64                                             (0x001D0CDE)
-#define CAL_1E2080                                             (0x001E1CCA)
-#define CAL_1D066F                                             (0x001D0639)
-#define CAL_1E2D46                                             (0x001E2990)
-#define CAL_1E2D3A                                             (0x001E2984)
-#define CAL_1D0808                                             (0x001D07ACUL)
-#define CAL_1E02A3                                             (0x001D3DCFUL)
-#define CAL_1D0801                                             (0x001D07A5UL)
-#define CAL_1E029D                                             (0x001D3DC9UL)
-#define CAL_1D08CD                                             (0x001D086A)
-#define CAL_1E07B3                                             (0x001E04AE)
-#define CAL_1E0853                                             (0x001E054E)
-#define CAL_1E08F3                                             (0x001E05EE)
-#define CAL_1E0993                                             (0x001E068E)
-#define CAL_1E0A33                                             (0x001E072E)
-#define CAL_1E0803                                             (0x001E04FE)
-#define CAL_1E08A3                                             (0x001E059E)
-#define CAL_1E0943                                             (0x001E063E)
-#define CAL_1E09E3                                             (0x001E06DE)
-#define CAL_1E0A83                                             (0x001E077E)
-#define CAL_1E0703                                             (0x001E03FE)
-#define CAL_1D1610                                             (0x001D14B0UL)
-#define CAL_1D0815                                             (0x001D07B9UL)
-#define CAL_1F078E                                             (0x001F020EUL)
-#define CAL_1F073E                                             (0x001F01BEUL)
-#define CAL_1F0752                                             (0x001F01D2UL)
-#define CAL_1D00F1                                             (0x001D00F1UL)
-#define CAL_1D1E2D                                             (0x001D1CCDUL)
-#define CAL_1D1E45                                             (0x001D1CE5UL)
-#define CAL_1D1E39                                             (0x001D1CD9UL)
-#define CAL_1D1E33                                             (0x001D1CD3UL)
-#define CAL_1D1E4B                                             (0x001D1CEBUL)
-#define CAL_1D1E3F                                             (0x001D1CDFUL)
-#define CAL_1D007D                                             (0x001D007DUL)
-#define CAL_1D198E                                             (0x001D182EUL)
-#define CAL_1D048A                                             (0x001D045DUL)
-#define CAL_1D0F52                                             (0x001D0ECCUL)
-#define CAL_1D2D0D                                             (0x001D2B7BUL)
-#define CAL_1D2CDD                                             (0x001D2B4BUL)
-#define CAL_1D0781                                             (0x001D0725UL)
-#define CAL_1E36BA                                             (0x001E31B2UL)
-#define CAL_1E169C                                             (0x001E132EUL)
-#define CAL_1E178C                                             (0x001E141EUL)
-#define CAL_1D1D5B                                             (0x001D1BFBUL)
-#define CAL_1D1D65                                             (0x001D1C05UL)
-#define CAL_1D1CD2                                             (0x001D1B72UL)
-#define CAL_1D1F45                                             (0x001D1DE5UL)
-#define CAL_1D1F3B                                             (0x001D1DDBUL)
-#define CAL_1D1F4F                                             (0x001D1DEFUL)
-#define CAL_1D1E75                                             (0x001D1D15UL)
-#define CAL_1D1E85                                             (0x001D1D25UL)
-#define CAL_1D1CC2                                             (0x001D1B62UL)
-#define CAL_1D1984                                             (0x001D1824UL)
-#define CAL_1D197A                                             (0x001D181AUL)
-#define CAL_1E1392                                             (0x001E1074UL)
-#define CAL_1D18BE                                             (0x001D175EUL)
-#define CAL_1D18C8                                             (0x001D1768UL)
-#define CAL_1E134E                                             (0x001E1030UL)
-#define CAL_1E1326                                             (0x001E1008UL)
-#define CAL_1E133A                                             (0x001E101CUL)
-#define CAL_1F2C23                                             (0x001F26A3UL)
-#define CAL_1F2C2C                                             (0x001F26ACUL)
-#define CAL_1E10A1                                             (0x001E0D83UL)
-#define CAL_1F2BFF                                             (0x001F267FUL)
-#define CAL_1F2C08                                             (0x001F2688UL)
-#define CAL_1E1061                                             (0x001E0D43UL)
-#define CAL_1D0521                                             (0x001D04F4UL)
-#define CAL_1D052A                                             (0x001D04FDUL)
-#define CAL_1D3195                                             (0x001D2FF7UL)
-#define CAL_1D0314                                             (0x001D02E7UL)
-#define CAL_1D263F                                             (0x001D24ADUL)
-#define CAL_1D0AE9                                             (0x001D0A7AUL)
-#define CAL_1D0AFA                                             (0x001D0A8BUL)
-#define CAL_1E1121                                             (0x001E0E03UL)
-#define CAL_1D0ACD                                             (0x001D0A5EUL)
-#define CAL_1D0AD2                                             (0x001D0A63UL)
-#define CAL_1E10E1                                             (0x001E0DC3UL)
-#define CAL_1D06C8_OFS                                         (0x0692)
-#define CAL_1E338E_OFS                                         (0x2FD8)
-#define CAL_1D01EF                                             (0x001D01DC)
-#define CAL_1D01F3                                             (0x001D01E0)
-#define CAL_1E1516                                             (0x001E11A8)
-#define CAL_1E1528                                             (0x001E11BA)
-#define CAL_1D034F                                             (0x001D0322)
-#define CAL_1D2782                                             (0x001D25F0)
-#define CAL_1D2787                                             (0x001D25F5)
-#define CAL_1D2773                                             (0x001D25E1)
-#define CAL_1D277D                                             (0x001D25EB)
-#define CAL_1D2778                                             (0x001D25E6)
-#define CAL_1D0E32                                             (0x001D0DAC)
-#define CAL_1D2A73                                             (0x001D28E1)
-#define CAL_1D2A6E                                             (0x001D28DC)
-#define CAL_1D14C4                                             (0x001D1394)
-#define CAL_1E3A50                                             (0x001E3548)
-#define CAL_1D0EA8                                             (0x001D0E22)
-#define CAL_1D0EB4                                             (0x001D0E2E)
-#define CAL_1F06B4                                             (0x001F0134)
-#define CAL_1E2240                                             (0x001E1E8A)
-#define CAL_1E3A58                                             (0x001E3550)
-#define CAL_1D0788                                             (0x001D072C)
-#define CAL_1E3A26                                             (0x001E351E)
-#define CAL_1D1D32                                             (0x001D1BD2UL)
-#define CAL_1D13FA                                             (0x001D12CA)
-#define CAL_1D078E                                             (0x001D0732)
-#define CAL_1D3D27                                             (0x001D39F3)
-#define CAL_1D3D87                                             (0x001D3A53)
-#define CAL_1D1358                                             (0x001D1228UL)
-#define CAL_1E3544                                             (0x001E303CUL)
-#define CAL_1D1334                                             (0x001D1204UL)
-#define CAL_1E3534                                             (0x001E302CUL)
-#define CAL_1D1346                                             (0x001D1216UL)
-#define CAL_1D3C6E                                             (0x001D393AUL)
-#define CAL_1D1322                                             (0x001D11F2UL)
-#define CAL_1E3524                                             (0x001E301CUL)
-#define CAL_1D12EE                                             (0x001D11BEUL)
-#define CAL_1E34F4                                             (0x001E2FECUL)
-#define CAL_1D0708                                             (0x001D06ACUL)
-#define CAL_1D3C76                                             (0x001D3942UL)
-#define CAL_1D0FDE                                             (0x001D0F3E)
-#define CAL_1D1000                                             (0x001D0F60)
-#define CAL_1D30A5                                             (0x001D2F07)
-#define CAL_1D2FE5                                             (0x001D2E47)
-#define CAL_1D0AD7                                             (0x001D0A68)
-#define CAL_1F2844                                             (0x001F22C4)
-#define CAL_1D0268_OFS                                         (0x0249)
-#define CAL_1D0273_OFS                                         (0x0254)
-#define CAL_1E15AC_OFS                                         (0x123E)
+#define ldpm_n_32_17                                           (0x001D01E4)
+#define ip_accin_dly_2__n                                      (0x001E11CC)
+#define ldpm_cha_cdn_bat_1                                     (0x001D01E8)
+#define ip_acin_n_sp_add_ccb__cha_cdn_ba                       (0x001E11D8)
+#define ip_dri_acin_n_sp_add_ccb__cha_cd                       (0x001E1B42)
+#define ip_dri_n_sp_add_cha_cdn_bat__cha                       (0x001E1BA6)
+#define ip_n_sp_add_cha_cdn_bat__cha_cdn                       (0x001E310C)
+#define ldp_pq_main_col__fco_map_cor                           (0x001D0443)
+#define ip_fco_map_cor__pq_main_col                            (0x001E1F0E)
+#define ldpm_tqi_dif_1                                         (0x001D16FA)
+#define ip_tqi_dif_p__tqi_dif                                  (0x001F2294)
+#define ip_tqi_dif_i__tqi_dif                                  (0x001F2284)
+#define ldpm_tqi_lim_dif_1                                     (0x001D170C)
+#define ip_tqi_lim_dif_p__tqi_lim_dif                          (0x001F22B4)
+#define ip_tqi_lim_dif_i__tqi_lim_dif                          (0x001F22A4)
+#define id_stop_dec_fsd__toil_max_ofs                          (0x1CBF)
+#define ldp_maf_kgh__vls_cat_max_cycnr                         (0x001D173A)
+#define ip_vls_cat_max_cycnr__maf_kgh                          (0x001E0E43)
+#define ldpm_n_32_9                                            (0x001D089DUL)
+#define ip_ti_tco_pos_wf__n__tco                               (0x001E0B59UL)
+#define ip_ti_tco_neg_wf__n__tco                               (0x001E0AD9UL)
+#define ip_ti_tco_neg_fast_wf__n__tco                          (0x001E0A99UL)
+#define ip_ti_tco_pos_fast_wf__n__tco                          (0x001E0B19UL)
+#define ldpm_maf_7                                             (0x001D08B6UL)
+#define ip_ti_fac_fast_wf__maf__n                              (0x001E0834UL)
+#define ip_ti_fac_neg_fast_wf__maf__n                          (0x001E08B4UL)
+#define ip_ti_fac_slow_wf__maf__n                              (0x001E0934UL)
+#define ip_ti_fac_neg_slow_wf__maf__n                          (0x001E08F4UL)
+#define ldpm_n_32_4                                            (0x001D0649)
+#define ldp_iga_dif__maf_min_cop_ron                           (0x001D065B)
+#define ip_maf_min_cop_ron__n__iga_dif                         (0x001D3868)
+#define ldp_iga_dif__maf_min_cop                               (0x001D0654)
+#define ip_maf_min_cop__n__iga_dif                             (0x001D382C)
+#define id_fac_ti_rpl__cycnr                                   (0x001D17FCUL)
+#define id_fac_ti_ris__cycnr                                   (0x001D17ECUL)
+#define ip_accin_dly_3__n                                      (0x001E11D2)
+#define ldp_vs__isapwm_vs_at                                   (0x001D05D3)
+#define ldp_n_dif__isapwm_vs_at                                (0x001D10EE)
+#define ip_isapwm_vs_at__vs__n_dif                             (0x001E2526)
+#define ldpm_n_32_11                                           (0x001D05AB)
+#define ip_isapwm_sap__n                                       (0x001E23C6)
+#define ip_isapwm_sap_tra__n                                   (0x001E23CE)
+#define ldp_n_32__isapwm_n_sp_min                              (0x001D0594)
+#define ldp_n_sp_dif__isapwm_n_sp_min                          (0x001D1078)
+#define ip_isapwm_n_sp_min__n__sp_dif_vb                       (0x001E2246)
+#define ldpm_tco_13                                            (0x001D0567)
+#define ldpm_n_dif_ch_2_1                                      (0x001D1044)
+#define ip_isapwm_ch_2_n__tco__n_dif_ch_                       (0x001E20A2)
+#define ip_isapwm_dri_ch_2_n__tco__n_dif                       (0x001E21A2)
+#define ldp_iga_dif_ch_1__isapwm_ch_iga                        (0x001D0570)
+#define ip_isapwm_ch_iga__tco__igadifch                        (0x001E2112)
+#define ip_isapwm_ch_dec__tco                                  (0x001E2102)
+#define ldp_n__fac_t_accin_inc                                 (0x001D0E6C)
+#define ip_fac_t_accin_inc__n                                  (0x001E1EC2)
+#define ldpm_pq_turb_sys_1                                     (0x001D0546)
+#define ldpm_n_9                                               (0x001D1010)
+#define ip_isapwm_accin_n_maf__n__pq                           (0x001E1F56)
+#define ldpm_tq_accin_can_1                                    (0x001D0204)
+#define ip_isapwm_accin_tra__n__tq_acc                         (0x001E1F86)
+#define ldpm_toil_6                                            (0x001D049A)
+#define ip_iga_cs_is_amt__toil                                 (0x001D2C8D)
+#define ip_n_sp_add_cs_amt__toil                               (0x001E3124)
+#define ip_iga_cs_is__toil                                     (0x001D2C87)
+#define ip_n_sp_add_cs__toil                                   (0x001E3118)
+#define id_dri_n_sp_min_vb__vb_mmv                             (0x001E0EE8)
+#define id_n_sp_min_vb__vb_mmv                                 (0x001E0F58)
+#define ldpm_maf_iga_3                                         (0x001D0FDC)
+#define ip_iga_tco_1_is_ivvt__n__maf                           (0x001D32D2)
+#define ip_iga_tco_2_is_ivvt__n__maf                           (0x001D3436)
+#define ldpm_n_14                                              (0x001D0F7A)
+#define ldpm_maf_iga_2                                         (0x001D0FA4)
+#define ip_iga_ron_98_pl_ivvt__n__maf                          (0x001D3177)
+#define ip_iga_ron_91_pl_ivvt__n__maf                          (0x001D3037)
+#define ip_iga_tco_1_pl_ivvt__n__maf                           (0x001D32F6)
+#define ldpm_tco_24                                            (0x001D0669)
+#define ip_maf_min_knk_ron__n__tco                             (0x001D38DC)
+#define ip_maf_min_knk__n__tco                                 (0x001D38BC)
+#define id_iga_dec_knk_1__n                                    (0x001E0EDB)
+#define id_iga_dec_knk_2__n                                    (0x001E0EE1)
+#define ip_iga_knk_diag_ron__n__maf                            (0x001D2CEF)
+#define ip_iga_knk_diag__n__maf                                (0x001D2CAF)
+#define id_fac_tra_n_cycnr_knk                                 (0x001D180C)
+#define id_n_grd_max_knk__n                                    (0x001D1B8C)
+#define id_cycnr_n_grd_tra_knk__n                              (0x001D177A)
+#define id_add_knk__n                                          (0x001E0ECB)
+#define id_iga_inc_knk__n                                      (0x001E0EEC)
+#define id_maf_min_knk_ad__n                                   (0x001D1B42)
+#define id_maf_min_knk_ad_2__n                                 (0x001D1B52)
+#define ldpm_n_32_52                                           (0x001D03C1)
+#define ip_fac_ron_inc__n                                      (0x001E1EBA)
+#define ip_fac_ron_dec__n                                      (0x001E1EB2)
+#define ldp_n_32__maf_min_er                                   (0x001D0662)
+#define ip_maf_min_er__n_32                                    (0x001D38B6)
+#define ldp_n__thd_er_is                                       (0x001D15A2)
+#define ldp_maf__thd_er_is                                     (0x001D15AC)
+#define ip_thd_er_is__n__maf                                   (0x001F0C94)
+#define ldp_n_32__thd_at_er                                    (0x001D0845)
+#define ldpm_maf_2                                             (0x001D1594)
+#define ip_thd_at_er__n_32__maf                                (0x001F0C04)
+#define ldp_n_32__thd_mt_er                                    (0x001D0857)
+#define ip_thd_mt_er__n_32__maf                                (0x001F0CE4)
+#define ldp_iga_mv_12__fac_thd_er_is                           (0x001D03EB)
+#define ip_fac_thd_er_is__iga_mv_12                            (0x001D2A81)
+#define ldp_iga_ch_2__fac_thd_er_ch_2                          (0x001D03E1)
+#define ip_fac_thd_er_ch_2__iga_ch_2                           (0x001D2A79)
+#define ldp_iga_ch_3__fac_thd_er_ch_3                          (0x001D03E6)
+#define ip_fac_thd_er_ch_3__iga_ch_3                           (0x001D2A7D)
+#define ldp_n_32__mis_fac_thd_iv_er                            (0x001D06A5)
+#define ip_mis_fac_thd_iv_er__n_32                             (0x001E2FE0)
+#define ldpm_n_32_32                                           (0x001D097C)
+#define ldp_maf__tors_0_mt_er                                  (0x001D0983)
+#define ip_tors_0_mt_er__n_32__maf                             (0x001F1954)
+#define ip_tors_0_mt__n_32                                     (0x001F1948)
+#define ldpm_n_32_33                                           (0x001D098A)
+#define ldp_maf__tors_1_at_er                                  (0x001D0991)
+#define ip_tors_1_at_er__n_32__maf                             (0x001F19A8)
+#define ip_tors_1_at__n_32                                     (0x001F199C)
+#define ldpm_n_32_34                                           (0x001D0998)
+#define ldp_maf__tors_1_mt_er                                  (0x001D099F)
+#define ip_tors_1_mt_er__n_32__maf                             (0x001F19FC)
+#define ip_tors_1_mt__n_32                                     (0x001F19F0)
+#define ldpm_n_32_35                                           (0x001D09A6)
+#define ldp_maf__tors_2_at_er                                  (0x001D09AD)
+#define ip_tors_2_at_er__n_32__maf                             (0x001F1A50)
+#define ip_tors_2_at__n_32                                     (0x001F1A44)
+#define ldpm_n_32_36                                           (0x001D09B4)
+#define ldp_maf__tors_2_mt_er                                  (0x001D09BB)
+#define ip_tors_2_mt_er__n_32__maf                             (0x001F1AA4)
+#define ip_tors_2_mt__n_32                                     (0x001F1A98)
+#define ldpm_n_32_37                                           (0x001D09C2)
+#define ldp_maf__tors_3_at_er                                  (0x001D09C9)
+#define ip_tors_3_at_er__n_32__maf                             (0x001F1AF8)
+#define ip_tors_3_at__n_32                                     (0x001F1AEC)
+#define ldpm_n_32_38                                           (0x001D09D0)
+#define ldp_maf__tors_3_mt_er                                  (0x001D09D7)
+#define ip_tors_3_mt_er__n_32__maf                             (0x001F1B4C)
+#define ip_tors_3_mt__n_32                                     (0x001F1B40)
+#define ldpm_n_32_39                                           (0x001D09DE)
+#define ldp_maf__tors_4_at_er                                  (0x001D09E5)
+#define ip_tors_4_at_er__n_32__maf                             (0x001F1BA0)
+#define ip_tors_4_at__n_32                                     (0x001F1B94)
+#define ldpm_n_32_40                                           (0x001D09EC)
+#define ldp_maf__tors_4_mt_er                                  (0x001D09F3)
+#define ip_tors_4_mt_er__n_32__maf                             (0x001F1BF4)
+#define ip_tors_4_mt__n_32                                     (0x001F1BE8)
+#define ldpm_n_32_41                                           (0x001D09FA)
+#define ldp_maf__tors_5_at_er                                  (0x001D0A01)
+#define ip_tors_5_at_er__n_32__maf                             (0x001F1C48)
+#define ip_tors_5_at__n_32                                     (0x001F1C3C)
+#define ldpm_n_32_42                                           (0x001D0A08)
+#define ldp_maf__tors_5_mt_er                                  (0x001D0A0F)
+#define ip_tors_5_mt_er__n_32__maf                             (0x001F1C9C)
+#define ip_tors_5_mt__n_32                                     (0x001F1C90)
+#define ldpm_n_32_31                                           (0x001D096E)
+#define ldp_maf__tors_0_at_er                                  (0x001D0975)
+#define ip_tors_0_at_er__n_32__maf                             (0x001F1900)
+#define ip_tors_0_at__n_32                                     (0x001F18F4)
+#define ldpm_n_32_43                                           (0x001D0277)
+#define ip_crlc_drv2_at_er__n_32                               (0x001E175A)
+#define ip_fac_drv2_at_er__n_32                                (0x001E1D1A)
+#define ldpm_n_32_44                                           (0x001D027C)
+#define ip_crlc_drv2_mt_er__n_32                               (0x001E1762)
+#define ip_fac_drv2_mt_er__n_32                                (0x001E1D22)
+#define ldp_n_32__fac_er                                       (0x001D032F)
+#define ldp_maf__fac_er                                        (0x001D0336)
+#define ip_fac_er__n__maf                                      (0x001D2618)
+#define ldp_n_32__fac_igcfb                                    (0x001D035F)
+#define ldp_maf__fac_igcfb                                     (0x001D0366)
+#define ip_fac_igcfb__n__maf                                   (0x001D26B0)
+#define ldp_n_32__mis_a_fac                                    (0x001D0697)
+#define ldp_maf__mis_a_fac                                     (0x001D069E)
+#define ip_mis_a_fac__n__maf                                   (0x001D3916)
+#define ldp_temp_sub_cat__mis_a_obd                            (0x001D0AD2)
+#define id_mis_a_obd_cat__temp_sub_cat                         (0x001D1B6C)
+#define cal_ldpm_n_7                                           (0x001D0D9AUL)
+#define cal_ldpm_maf_4                                         (0x001D0389UL)
+#define ip_vls_sp_dly__n__maf                                  (0x001E0E8BUL)
+#define ldpm_vls_dif_dly_i_1                                   (0x001D078FUL)
+#define ip_t_dly_p__vls_dif_dly_i                              (0x001E3834UL)
+#define ip_t_dly_i__vls_dif_dly_i                              (0x001E381CUL)
+#define ldpm_maf_kgh_3                                         (0x001D0C44UL)
+#define ip_fac_dly_p__maf_kgh                                  (0x001E1D0EUL)
+#define ip_crlc_dly_i__maf_kgh                                 (0x001E174EUL)
+#define ldp_maf_kgh__vls_down_crlc                             (0x001D0B52UL)
+#define id_vls_down_crlc__maf_kgh                              (0x001D1E31UL)
+#define ip_maf_lam_dly_i_max__n                                (0x001E299CUL)
+#define ip_maf_lam_dly_i_min__n                                (0x001E29A8UL)
+#define ldpm_vls_down_1                                        (0x001D0700)
+#define ip_o2_cat_1__vls_down_1                                (0x001D398F)
+#define ip_o2_cat_2__vls_down_2                                (0x001D3995)
+#define ldp_cat_diag__fac_cat_diag                             (0x001D0CDE)
+#define ip_fac_cat_dly__cat_diag                               (0x001E1CCA)
+#define ldpm_n_32_29                                           (0x001D0639)
+#define ip_maf_lam_cat_min__n                                  (0x001E2990)
+#define ip_maf_lam_cat_max__n                                  (0x001E2984)
+#define ldp_tam_dew_up__t_on_dew_up                            (0x001D07ACUL)
+#define ip_t_on_dew_up__tam_dew                                (0x001D3DCFUL)
+#define ldp_tam_dew_down__t_on_dew_down                        (0x001D07A5UL)
+#define ip_t_on_dew_down__tam_dew                              (0x001D3DC9UL)
+#define cal_ldpm_maf_11                                        (0x001D086A)
+#define ip_ti_cop_nr_1_1__n__maf                               (0x001E04AE)
+#define ip_ti_cop_nr_2_1__n__maf                               (0x001E054E)
+#define ip_ti_cop_nr_3_1__n__maf                               (0x001E05EE)
+#define ip_ti_cop_nr_4_1__n__maf                               (0x001E068E)
+#define ip_ti_cop_nr_5_1__n__maf                               (0x001E072E)
+#define ip_ti_cop_nr_1_2__n__maf                               (0x001E04FE)
+#define ip_ti_cop_nr_2_2__n__maf                               (0x001E059E)
+#define ip_ti_cop_nr_3_2__n__maf                               (0x001E063E)
+#define ip_ti_cop_nr_4_2__n__maf                               (0x001E06DE)
+#define ip_ti_cop_nr_5_2__n__maf                               (0x001E077E)
+#define ip_ti_add_cop_step_2__n__maf                           (0x001E03FE)
+#define ldpm_n_3                                               (0x001D14B0UL)
+#define ldpm_maf_12                                            (0x001D07B9UL)
+#define ip_t_seg_grd_st_2_aj__n__maf                           (0x001F020EUL)
+#define ip_t_seg_grd_end_aj__n                                 (0x001F01BEUL)
+#define ip_t_seg_grd_st_1_aj__n__maf                           (0x001F01D2UL)
+#define cal_ldpm_gear_1                                        (0x001D00F1UL)
+#define id_t_dly_iga_aj_at__gear                               (0x001D1CCDUL)
+#define id_t_max_aj_at__gear                                   (0x001D1CE5UL)
+#define id_t_iga_inc_aj_at__gear                               (0x001D1CD9UL)
+#define id_t_dly_iga_aj_mt__gear                               (0x001D1CD3UL)
+#define id_t_max_aj_mt__gear                                   (0x001D1CEBUL)
+#define id_t_iga_inc_aj_mt__gear                               (0x001D1CDFUL)
+#define ldpm_n_32_2                                            (0x001D007DUL)
+#define id_iga_lgrd_st_aj__n                                   (0x001D182EUL)
+#define ldpm_n_32_53                                           (0x001D045DUL)
+#define ldpm_maf_19                                            (0x001D0ECCUL)
+#define ip_iga_aj_ron_98__n__maf                               (0x001D2B7BUL)
+#define ip_iga_aj_ron_91__n__maf                               (0x001D2B4BUL)
+#define ldp_n_32__pvs_av_lih_max                               (0x001D0725UL)
+#define ip_pvs_av_lih_max__n                                   (0x001E31B2UL)
+#define ip_cppwm_min__n__maf                                   (0x001E132EUL)
+#define ip_cppwm_min_cat_var__n__maf                           (0x001E141EUL)
+#define id_pvs_av_mon2__idx                                    (0x001D1BFBUL)
+#define id_pvs_cru_mon2__idx                                   (0x001D1C05UL)
+#define id_n_32_mon2__idx                                      (0x001D1B72UL)
+#define id_tqi_msr_mon2__idx                                   (0x001D1DE5UL)
+#define id_tqi_amt_mon2__idx                                   (0x001D1DDBUL)
+#define id_tqi_sp_mon2__idx                                    (0x001D1DEFUL)
+#define id_t_tqi_mon2__idx                                     (0x001D1D15UL)
+#define id_tco_mon2__idx                                       (0x001D1D25UL)
+#define id_maf_mon2__idx                                       (0x001D1B62UL)
+#define id_iga_igc_mon2__idx                                   (0x001D1824UL)
+#define id_iga_egr_mon2__idx                                   (0x001D181AUL)
+#define id_t_iga_ch_mon2__idx                                  (0x001E1074UL)
+#define id_abc_tqi_av_mon2__idx                                (0x001D175EUL)
+#define id_abc_tqi_n_max_mon2__idx                             (0x001D1768UL)
+#define id_state_iv_mon2__idx                                  (0x001E1030UL)
+#define id_sf_1_mon2__idx                                      (0x001E1008UL)
+#define id_sf_2_mon2__idx                                      (0x001E101CUL)
+#define ldp_n_32_mon__tqi_max_mon2                             (0x001F26A3UL)
+#define ldp_pvs_max_mon__tqi_max_mon2                          (0x001F26ACUL)
+#define ip_tq_max_mon2                                         (0x001E0D83UL)
+#define ldp_n_32_mon__tq_loss_mon2                             (0x001F267FUL)
+#define ldp_tco_mon__tq_loss_mon2                              (0x001F2688UL)
+#define ip_tq_loss_mon2                                        (0x001E0D43UL)
+#define ldp_n_32__iga_ref_mon2                                 (0x001D04F4UL)
+#define ldp_maf__iga_ref_mon2                                  (0x001D04FDUL)
+#define ip_iga_ref_mon2                                        (0x001D2FF7UL)
+#define ldp_iga_dif_av__eff_iga_mon2                           (0x001D02E7UL)
+#define ip_eff_iga_mon2                                        (0x001D24ADUL)
+#define ldp_n_32__tqi_ref_mon2                                 (0x001D0A7AUL)
+#define ldp_maf__tqi_ref_mon2                                  (0x001D0A8BUL)
+#define ip_tqi_ref_mon2                                        (0x001E0E03UL)
+#define ldp_n_32__tqi_dif_max_mon2                             (0x001D0A5EUL)
+#define ldp_tqi_sp__tqi_dif_max_mon2                           (0x001D0A63UL)
+#define ip_tqi_dif_max_mon2                                    (0x001E0DC3UL)
+#define ldp_tco__map_ini_ast_ofs                               (0x0692)
+#define ip_map_ini_ast__tco_ofs                                (0x2FD8)
+#define ldpm_n_21                                              (0x001D01DC)
+#define ldpm_pvs_cru_1                                         (0x001D01E0)
+#define ip_ac_neg_cru_ac__n__pvs_cru                           (0x001E11A8)
+#define ip_ac_neg_cru_resu__n__pvs_cru                         (0x001E11BA)
+#define ldpm_t_ctl_cru_1                                       (0x001D0322)
+#define ip_fac_ctl_cru_deacc__t_ctl_cru                        (0x001D25F0)
+#define ip_fac_ctl_cru_rest__t_ctl_cru                         (0x001D25F5)
+#define ip_fac_ctl_cc_cru_ac__t_ctl_cru                        (0x001D25E1)
+#define ip_fac_ctl_cru_ac__t_ctl_cru                           (0x001D25EB)
+#define ip_fac_ctl_cc_cru_deacc__tctlcru                       (0x001D25E6)
+#define ldpm_vs_sp_dif_cru_1                                   (0x001D0DAC)
+#define ip_fac_lgrd_cru_tip__vs_sp_dif                         (0x001D28E1)
+#define ip_fac_lgrd_cru_rest__vs_sp_dif                        (0x001D28DC)
+#define ldp_vs_fil__pvs_max_cru                                (0x001D1394)
+#define ip_pvs_max_cru__vs_fil                                 (0x001E3548)
+#define ldpm_vs_sp_cru_1                                       (0x001D0E22)
+#define ldp_vs_dif_cru                                         (0x001D0E2E)
+#define ip_t_rst_cru__vs_sp_cru                                (0x001F0134)
+#define ip_fac_prop_cru__vs_sp_cru__vs_d                       (0x001E1E8A)
+#define ip_pvs_min_set_cru__vs_sp_cru                          (0x001E3550)
+#define ldp_n_32                                               (0x001D072C)
+#define ip_pvs_dec_cru__n_32                                   (0x001E351E)
+#define id_n_max_cycnr__vs                                     (0x001D1BD2UL)
+#define ldpm_pvs_max_1                                         (0x001D12CA)
+#define ldpm_n_32_25                                           (0x001D0732)
+#define ip_pvs_dif_cr_neg__pvs_max__n                          (0x001D39F3)
+#define ip_pvs_dif_neg_fac__pvs_max__n                         (0x001D3A53)
+#define ldp_tps_dif_mtcpwm_p                                   (0x001D1228UL)
+#define ip_mtcpwm_p__tps_dif                                   (0x001E303CUL)
+#define ldp_tps_dif_mtcpwm_i                                   (0x001D1204UL)
+#define ip_mtcpwm_i__tps_dif                                   (0x001E302CUL)
+#define ldp_tps_av_lih_dif__mtcpwm_i_fac                       (0x001D1216UL)
+#define ip_mtcpwm_i_fac__tps_av_lih_dif                        (0x001D393AUL)
+#define ldp_tps_dif_grd_mtcpwm_d                               (0x001D11F2UL)
+#define ip_mtcpwm_d__tps_dif_grd                               (0x001E301CUL)
+#define ldp_tps_sp_lih_dif__mtcpwm_add                         (0x001D11BEUL)
+#define ip_mtcpwm_add__tps_sp_lih_dif                          (0x001E2FECUL)
+#define ldp_vb_mtcpwm_vb_fac                                   (0x001D06ACUL)
+#define ip_mtcpwm_vb_fac__vb                                   (0x001D3942UL)
+#define ldpm_n_4                                               (0x001D0F3E)
+#define ldpm_maf_iga_1                                         (0x001D0F60)
+#define ip_iga_optm_tco_2__n__maf                              (0x001D2F07)
+#define ip_iga_optm_tco_1__n__maf                              (0x001D2E47)
+#define ldp_maf__tqi_maf                                       (0x001D0A68)
+#define ip_tqi_maf__n__maf                                     (0x001F22C4)
+#define ldpm_n_32_7_ofs                                        (0x0249)
+#define ldpm_maf_1_ofs                                         (0x0254)
+#define ip_cppwm_max__n__maf_ofs                               (0x123E)
 
 #endif

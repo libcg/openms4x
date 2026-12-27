@@ -35,14 +35,14 @@ void fault_entry_flags_a(uint8 k) /* 430069: 0x41F08; name inferred */
             f = v_s6_arr_41052[j].f4;
             b = v_s6_arr_41076[j].f4;
             c = v_s6_arr_4109A[j].f4;
-            if (!(v_40197 < 3 && !(uint8)(0x40 & f) && (!(uint8)(b & 0x40) || (uint8)(b & 0x10)) &&
+            if (!(mis_a_obd_ctr < 3 && !(uint8)(0x40 & f) && (!(uint8)(b & 0x40) || (uint8)(b & 0x10)) &&
                   (!(uint8)(c & 0x40) || (uint8)(c & 0x10)))) {
                 if (!(f & 0x10)) {
                     v_41056[j * 6] |= 0x30;
                     i_FDA0 = v_411E4[k].a;
                     b_FDA0_4 = 1;
                     fmon_entry_latch = 1;
-                    n_4250C((uint8 *)(v_s6_arr_41052 + j), x_u8_arr_E1E4);
+                    n_4250C((uint8 *)(v_s6_arr_41052 + j), mis_a_window_limits);
                     f = v_s6_arr_41052[j].f4;
                     if (b_FD1C_10)
                         b_FDA0_7 = 1;
@@ -74,13 +74,13 @@ void fault_entry_flags_b(uint8 k) /* 430069: 0x4209A; name inferred */
     uint8 g;
     if (fmon_obd_cycle_en) {
         if ((j = fmem_env_slot_find(k)) < 6) {
-            if (!b_FD2A_2) {
+            if (!lv_er_carb_b4) {
                 if (!((f = v_s6_arr_41076[j].f4) & 0x10)) {
                     v_4107A[j * 6] |= 0x30;
                     i_FDA0 = v_411E4[k].a;
                     b_FDA0_4 = 1;
                     fmon_entry_latch = 1;
-                    n_4250C((uint8 *)(v_s6_arr_41076 + j), x_u8_arr_E1E8);
+                    n_4250C((uint8 *)(v_s6_arr_41076 + j), mis_b_window_limits);
                     f = v_s6_arr_41076[j].f4;
                     if (b_FD1C_10)
                         b_FDA0_7 = 1;
@@ -98,13 +98,13 @@ void fault_entry_flags_b(uint8 k) /* 430069: 0x4209A; name inferred */
                     }
                     v_411E4[k].a = (uint8)i_FDA0;
                 }
-            } else if (v_40198 >= 4) {
+            } else if (mis_b4_obd_ctr >= 4) {
                 if (!((g = v_s6_arr_4109A[j].f4) & 0x10)) {
                     v_4109E[j * 6] |= 0x30;
                     i_FDA0 = v_411E4[k].a;
                     b_FDA0_4 = 1;
                     fmon_entry_latch = 1;
-                    n_4250C((uint8 *)(v_s6_arr_4109A + j), x_u8_arr_E1E8);
+                    n_4250C((uint8 *)(v_s6_arr_4109A + j), mis_b_window_limits);
                     g = v_s6_arr_4109A[j].f4;
                     if (b_FD1C_10)
                         b_FDA0_7 = 1;

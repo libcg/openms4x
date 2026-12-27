@@ -37,8 +37,8 @@ extern struct s12b v_411E4[0xA2];
 #if SW_GEN >= 430066
 extern void obd_pid_reply_air_stat(uint8 a);
 #define REPLY12()   obd_pid_reply_air_stat((uint8)sa_pump_relay_cmd)
-#define REPLY4_CUR  v_401BA
-#define REPLY4_REC  v_4104A
+#define REPLY4_CUR  obd_calculated_load
+#define REPLY4_REC  fmem_snapshot_obd_load
 #define PID_LOAD_REPLY(a)  obd_pid_reply_u8(a)
 #else
 #if SW_VARIANT_70
@@ -58,7 +58,7 @@ void f37_14E26(uint16 a);
 #define PID_LOAD_REPLY(a)  f37_14E26(a)
 #endif
 #define REPLY4_CUR  eng_load
-#define REPLY4_REC  ((uint16)v_4104A << 8)
+#define REPLY4_REC  ((uint16)fmem_snapshot_obd_load << 8)
 /* PID_SEC_AIR reply (obd_pid_reply_air_stat) takes no argument in 430037/430056 */
 extern void obd_pid_reply_air_stat(void);
 #define REPLY12()   obd_pid_reply_air_stat()
@@ -107,13 +107,13 @@ void f70_16BDA(uint16 a)
 }
 #elif SW_GEN < 430064
 extern const uint8 c56_70B65;
-/* f56_14FA4 (430056): OBD PID calculated load encoder (saturating a / c56_70B65). */
+/* f56_14FA4 (430056): OBD PID calculated load encoder (saturating a / c_maf_max_v56). */
 void f56_14FA4(uint16 a)
 {
-    if ((uint8)(a >> 8) >= c56_70B65)
+    if ((uint8)(a >> 8) >= c_maf_max_v56)
         obd_tx_d0 = 0xFF;
     else
-        obd_tx_d0 = (uint8)(a / c56_70B65);
+        obd_tx_d0 = (uint8)(a / c_maf_max_v56);
     obd_tx_len = 7;
 }
 #elif SW_GEN < 430066
@@ -132,14 +132,14 @@ void f64_14FB4(uint16 a)
 /* obd_pid_reply_temp: OBD PID coolant/IAT temperature encoder (0.75 * raw + offset). */
 void obd_pid_reply_temp(uint8 a) /* 430069: 0x1504A; 430037: 0x14E52 */
 {
-    obd_tx_d0 = f_51BC4(f_518F6(a, 0xC0), 8);
+    obd_tx_d0 = sub_u8_sat(f_518F6(a, 0xC0), 8);
     obd_tx_len = 7;
 }
 
 /* obd_pid_reply_fuel_trim: OBD PID fuel-trim encoder ((a >> 9) + 0x40 saturating). */
 void obd_pid_reply_fuel_trim(uint16 a) /* 430069: 0x1506E; 430037: 0x14E76 */
 {
-    obd_tx_d0 = f_51174((uint8)(a >> 9), 0x40);
+    obd_tx_d0 = add_u8_sat((uint8)(a >> 9), 0x40);
     obd_tx_len = 7;
 }
 
@@ -155,7 +155,7 @@ void obd_pid_reply_rpm(uint16 a) /* 430069: 0x1508C; 430037: 0x14E94 */
 /* obd_pid_reply_ign_adv: OBD PID ignition timing advance encoder. */
 void obd_pid_reply_ign_adv(uint8 a) /* 430069: 0x150B2; 430037: 0x14EBA */
 {
-    obd_tx_d0 = f_518F6(f_51174(a, 0x6C), 0xC0);
+    obd_tx_d0 = f_518F6(add_u8_sat(a, 0x6C), 0xC0);
     obd_tx_len = 7;
 }
 
@@ -171,13 +171,13 @@ void obd_pid_reply_maf(uint16 a) /* 430069: 0x150D8; 430037: 0x14EE0 */
     obd_tx_len = 8;
 }
 
-/* obd_pid_reply_tps: OBD PID throttle position encoder (430069: a >> 2; 430037: scaled via f_51434). */
+/* obd_pid_reply_tps: OBD PID throttle position encoder (430069: a >> 2; 430037: scaled via div_frac_u8_sat). */
 void obd_pid_reply_tps(uint16 a) /* 430069: 0x15102; 430037: 0x14F0A */
 {
 #if SW_GEN >= 430066
     obd_tx_d0 = (uint8)(a >> 2);
 #else
-    obd_tx_d0 = f_51434(a, 0xB333);
+    obd_tx_d0 = div_frac_u8_sat(a, 0xB333);
 #endif
     obd_tx_len = 7;
 }
@@ -280,16 +280,16 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
         switch (x_E612) {
         case PID_SUPPORTED_01_20: obd_m01_pid_supp_01_20(); break;
         case PID_MONITOR_STATUS: obd_pid01_monitor_status(); break;
-        case PID_FUEL_SYS: obd_pid_fuel_sys(BANK_B(0).m_40C6E, BANK_B(1).m_40C6E, BANK_B(0).m_40C70, BANK_B(1).m_40C70); break;
+        case PID_FUEL_SYS: obd_pid_fuel_sys(BANK_B(0).lam_state_1, BANK_B(1).lam_state_1, BANK_B(0).lam_state_2, BANK_B(1).lam_state_2); break;
         case PID_LOAD: PID_LOAD_REPLY(REPLY4_CUR); break;
         case PID_COOLANT:
             tab_axis_x_u16(ldp_v_tco__tco, v_tco);
             obd_pid_reply_temp(tab_curve_u8(ip_tco_raw__v_tco));
             break;
-        case PID_STFT_B1: obd_pid_reply_fuel_trim(ti_lam_1); break;
+        case PID_STFT_B1: obd_pid_reply_fuel_trim(lam_1); break;
         case PID_LTFT_B1: obd_pid_reply_fuel_trim(ti_ad_fac_1); break;
         case PID_STFT_B2:
-            if (eol_test_mode == 2) obd_pid_reply_fuel_trim(ti_lam_2); else obd_tx_more = OBD_NO_REPLY;
+            if (eol_test_mode == 2) obd_pid_reply_fuel_trim(lam_2); else obd_tx_more = OBD_NO_REPLY;
             break;
         case PID_LTFT_B2:
             if (eol_test_mode == 2) obd_pid_reply_fuel_trim(ti_ad_fac_2); else obd_tx_more = OBD_NO_REPLY;
@@ -305,14 +305,14 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
         case PID_THROTTLE: obd_pid_reply_tps(OBD_PID_TPS_VALUE); break;   /* 430037 replies with tps_av */
         case PID_SEC_AIR: REPLY12(); break;
         case PID_O2_PRESENT: obd_pid_reply_o2_present(); break;
-        case PID_O2_B1S1: obd_pid_o2_sensor(BANK_B(0).m_40D16, ti_lam_1); break;
-        case PID_O2_B1S2: obd_pid_o2_sensor(BANK_B(0).m_40D27, O2_NO_TRIM); break;
+        case PID_O2_B1S1: obd_pid_o2_sensor(BANK_B(0).vls_raw, lam_1); break;
+        case PID_O2_B1S2: obd_pid_o2_sensor(BANK_B(0).vls_down_prev_diag, O2_NO_TRIM); break;
         case PID_OBD_STANDARD: init_obd_xe605_default(); break;
         case PID_O2_B2S1:
-            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).m_40D16, ti_lam_2); else obd_tx_more = OBD_NO_REPLY;
+            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).vls_raw, lam_2); else obd_tx_more = OBD_NO_REPLY;
             break;
         case PID_O2_B2S2:
-            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).m_40D27, O2_NO_TRIM); else obd_tx_more = OBD_NO_REPLY;
+            if (eol_test_mode == 2) obd_pid_o2_sensor(BANK_B(1).vls_down_prev_diag, O2_NO_TRIM); else obd_tx_more = OBD_NO_REPLY;
             break;
         case PID_SUPPORTED_21_40: obd_m01_pid_supp_21_40(); break;
         case PID_DIST_MIL:
@@ -330,25 +330,25 @@ void obd_service_dispatch(void) /* 430069: 0x14324 */
         } else if (x_E613 == 0) {
             switch (x_E612) {
             case PID_FREEZE_DTC: obd_m02_freeze_dtc(); break;
-            case PID_FUEL_SYS: obd_pid_fuel_sys(v_41036, v_41038, v_4103E, v_41040); break;
+            case PID_FUEL_SYS: obd_pid_fuel_sys(fmem_snapshot_lam_state_1_b1, fmem_snapshot_lam_state_1_b2, fmem_snapshot_lam_state_2_b1, fmem_snapshot_lam_state_2_b2); break;
             case PID_LOAD: PID_LOAD_REPLY(REPLY4_REC); break;
             case PID_COOLANT: obd_pid_reply_temp(ff_tco_raw); break;
-            case PID_STFT_B1: obd_pid_reply_fuel_trim(v_4102E); break;
-            case PID_LTFT_B1: obd_pid_reply_fuel_trim(v_4103A); break;
+            case PID_STFT_B1: obd_pid_reply_fuel_trim(fmem_snapshot_lam_1); break;
+            case PID_LTFT_B1: obd_pid_reply_fuel_trim(fmem_snapshot_ti_ad_fac_1); break;
             case PID_STFT_B2:
-                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(v_41030); else obd_tx_more = OBD_NO_REPLY;
+                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(fmem_snapshot_lam_2); else obd_tx_more = OBD_NO_REPLY;
                 break;
             case PID_LTFT_B2:
-                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(v_4103C); else obd_tx_more = OBD_NO_REPLY;
+                if (eol_test_mode == 2) obd_pid_reply_fuel_trim(fmem_snapshot_ti_ad_fac_2); else obd_tx_more = OBD_NO_REPLY;
                 break;
-            case PID_RPM: obd_pid_reply_rpm(v_41042); break;
-            case PID_SPEED: obd_pid_reply_speed(v_4104B); break;
+            case PID_RPM: obd_pid_reply_rpm(fmem_snapshot_n_engine); break;
+            case PID_SPEED: obd_pid_reply_speed(fmem_snapshot_vs); break;
 #if SW_GEN >= 430066   /* freeze-frame PIDs 0x0E..0x12 are 430069 only */
-            case PID_TIMING_ADV: obd_pid_reply_ign_adv((uint8)~v_41048); break;
+            case PID_TIMING_ADV: obd_pid_reply_ign_adv((uint8)~fmem_snapshot_iga_cyl_1); break;
             case PID_IAT: obd_pid_reply_temp(ff_tia); break;
-            case PID_MAF: obd_pid_reply_maf(v_41044); break;
-            case PID_THROTTLE: obd_pid_reply_tps(v_41046); break;
-            case PID_SEC_AIR: obd_pid_reply_air_stat(v_41049); break;
+            case PID_MAF: obd_pid_reply_maf(fmem_snapshot_maf_flow); break;
+            case PID_THROTTLE: obd_pid_reply_tps(fmem_snapshot_tps_ch1_adc); break;
+            case PID_SEC_AIR: obd_pid_reply_air_stat(fmem_snapshot_sa_pump_relay_cmd); break;
 #endif
             default: obd_tx_more = OBD_NO_REPLY; break;
             }
@@ -516,7 +516,7 @@ out:
 }
 
 /* ---- OBD-II Mode 01/02/05/06/09 reply builders (moved from functions.c) ---- */
-extern const uint8 c_70B1F;
+extern const uint8 c_conf_eobd; /* 430069: 0x70B1F */
 extern uint8 v_40096, y_4056C, y_4056E;
 extern uint16 v_40508, v_4050A, v_40530, v_40532;
 extern uint16 w_4050C, w_4050E, w_40510, w_40512, w_40514, w_40516, w_40518, w_4051A;
@@ -612,13 +612,13 @@ void obd_pid_o2_sensor(uint16 arg1, uint16 arg2) /* 430069: 0x1514E; name inferr
 	if (arg2 == 0xFFFF)
 		obd_tx_d1 = 0xFF;
 	else
-		obd_tx_d1 = f_51174((uint8)(arg2 >> 9), 0x40);
+		obd_tx_d1 = add_u8_sat((uint8)(arg2 >> 9), 0x40);
 	obd_tx_len = 8;
 }
 
 void obd_m01_pid_supp_21_40(void) /* 430069: 0x151AC; name inferred */
 {
-	if (c_70B1F == 1)
+	if (c_conf_eobd == 1)
 		obd_tx_d0 = 0x80;
 	else
 		obd_tx_d0 = 0;
@@ -808,7 +808,7 @@ void obd_m06_tid01_reply(void) /* 430069: 0x15948; name inferred */
 }
 
 #if SW_GEN < 430066
-extern const uint8 c_70C97;
+extern const uint8 c_vls_down_thd_afl_diag; /* 430069: 0x70C97 */
 #endif
 
 /* Mode 09 (OBD) frame builder: one 4-data-byte frame per call, frame state in v_40096 */
@@ -881,7 +881,7 @@ void obd_m06_tid02_reply(void) /* 430069: 0x159D8; name inferred */
 		break;
 #else
 	case 4:
-		if (w_4052A == c_70C97)
+		if (w_4052A == c_vls_down_thd_afl_diag)
 			obd_tx_d0 = 0;
 		else
 			obd_tx_d0 = 0x80;
@@ -912,7 +912,7 @@ void obd_m06_tid02_reply(void) /* 430069: 0x159D8; name inferred */
 		NEXT();
 		break;
 	case 9:
-		if (w_40552 == c_70C97)
+		if (w_40552 == c_vls_down_thd_afl_diag)
 			obd_tx_d0 = 0;
 		else
 			obd_tx_d0 = 0x80;
@@ -1044,12 +1044,12 @@ void obd_m09_calid_count(void) /* 430069: 0x1613E; name inferred */
 }
 
 /* obd_m06_tid_cat_reply (037 f37_159B0): OBD mode 6 reply, one test per frame (v_40096 = test index 0..3, bank 2 tests only with
-   eol_test_mode == 2): byte A = 0x80 when the limit equals c_7081C, | the test number; then the value and the limit word,
+   eol_test_mode == 2): byte A = 0x80 when the limit equals c_r_ls_min_diag, | the test number; then the value and the limit word,
    high byte first.  Twin: link order between f_159D8 and f_15E2C in both (388 B each), called from obd.c mode 6
    (0x14B62 / 0x14976). */
-extern const uint16 c_7081C;    /* = c_r_ls_min_diag (lambda.c) */
+extern const uint16 c_r_ls_min_diag; /* 430069: 0x7081C */    /* = c_r_ls_min_diag (lambda.c) */
 #define OBD6_TEST(val, lim, k) \
-	{ uint16 l_ = lim, c_ = c_7081C; \
+	{ uint16 l_ = lim, c_ = c_r_ls_min_diag; \
 	if (l_ == c_) \
 		obd_tx_d0 = 0x80; \
 	else \
@@ -1098,7 +1098,7 @@ extern volatile uint8 i_FBF1, i_FBF6;
 extern uint8 i_FBF4;
 extern uint8 *i_F912;
 extern void obd_frame_rx_dispatch(void);
-extern void f_11992(void);
+extern void obd_tx_start(void);
 
 /* iso9141_tx_fsm (037 f37_115DA): ISO-9141 / KWP slow-init and OBD reply byte TX state machine. */
 void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
@@ -1138,7 +1138,7 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
         if (obd_tx_more != 2) {
             if ((i_FBF2 == 1 || i_F902 > 22) && !b_FD80_12) {
                 i_FBF6 = 0;
-                f_11992();
+                obd_tx_start();
             } else {
                 i_FBF5 = 9;
                 x_E3BA = 4;
@@ -1156,7 +1156,7 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
                 obd_frame_rx_dispatch();
                 if (obd_tx_more != 2) {
                     i_FBF6 = 0;
-                    f_11992();
+                    obd_tx_start();
                 } else {
                     i_FBF2 = 0;
                     i_FBF5 = 10;
@@ -1172,7 +1172,7 @@ void iso9141_tx_fsm(void) /* 430069: 0x1171A; name inferred */
                 }
                 i_FBF1--;
             } else
-                f_11992();
+                obd_tx_start();
         } else {
             i_FBF2 = 0;
             x_E3BA = 4;
@@ -1196,9 +1196,12 @@ void task_queue_hi_push_iso(void) /* 430069: 0x11864; name inferred */
 
 
 extern volatile uint8 i_FBF6;
-extern void asc0_uart_hw_init(void), f_1FA82(void);
+extern void asc0_uart_hw_init(void), asc0_rx_reset(void);
 
-extern uint16 v_40DC8, v_40F36, v_40DCA, v_40F38;
+extern uint16 r_ls_up_1; /* 430069: 0x40DC8 */
+extern uint16 r_ls_up_2; /* 430069: 0x40F36 */
+extern uint16 r_ls_down_1; /* 430069: 0x40DCA */
+extern uint16 r_ls_down_2; /* 430069: 0x40F38 */
 
 /* iso9141_state_reset - clear a group of status flags and their scratch counters, then
  * run the two re-initialisation routines. Both programs build from this file;
@@ -1213,5 +1216,5 @@ void iso9141_state_reset(void) /* 430069: 0x11974; name inferred */
     i_FBF2 = 0;
     i_FBF6 = 0;
     asc0_uart_hw_init();
-    f_1FA82();
+    asc0_rx_reset();
 }

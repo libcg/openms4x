@@ -6,5 +6,5 @@
 #include "globals.h"
 
 
-/* Set v_4046D to 0xFF and clear b_FD4E_4. */
-void cb_v4046d_ff_clr_fd4e4(void) /* 430069: 0x453E8 */ { v_4046D = 0xFF; b_FD4E_4 = 0; }
+/* Set v_4046D to 0xFF and clear lv_rest. */
+void cb_v4046d_ff_clr_fd4e4(void) /* 430069: 0x453E8 */ { v_4046D = 0xFF; lv_rest = 0; }

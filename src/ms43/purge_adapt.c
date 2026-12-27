@@ -23,7 +23,8 @@ extern const uint8 c_lam_mv_crlc;        /* 430069: 0x70BB9 */
 extern const uint8 c_lam_sum_mv_mmv_clc; /* 430069: 0x70BC0 */
 extern sint16 v_s16_40714;
 extern struct ctx * v_4071A;
-extern volatile uint16 v_40732, v_40734;
+extern volatile uint16 lam_mv_mmv; /* 430069: 0x40732 */
+extern volatile uint16 lam_mv_mmv_dif; /* 430069: 0x40734 */
 
 extern uint16 limit_s16_signed(uint16 a, uint16 b);
 extern sint16 add_s16_sat(sint16 a, sint16 b);
@@ -37,24 +38,24 @@ void cp_lam_adapt(void) /* 430069: 0x21264; name inferred */
 #if SW_GEN >= 430055
     _atomic(1);
 #endif
-    _bfld(i_FD94, 0x007F, 0x0004);
+    _bfld(cps_flags, 0x007F, 0x0004);
 #if SW_GEN >= 430055
     _atomic(1);
 #endif
-    _bfld(i_FD94, 0x0F00, 0x0000);
+    _bfld(cps_flags, 0x0F00, 0x0000);
     b_FD92_2 = 0;
     b_FD92_3 = 0;
-    BANK_B(0).m_40C70 |= 0x2000;
-    BANK_B(1).m_40C70 |= 0x2000;
-    cppwm = cp_flow_scale_clamp(v_40724);
+    BANK_B(0).lam_state_2 |= 0x2000;
+    BANK_B(1).lam_state_2 |= 0x2000;
+    cppwm = cp_flow_scale_clamp(cppwm_max_cor);
     if ((uint8)(v_4071A->bC5 - v_4071A->bB3) > 1 && maf_kgh < c_maf_lam_tol_tra && maf_kgh > c_maf_lam_tra_bol && cppwm > 0 &&
-        lam_cp >= c_lam_min_tra_ld && v_40724 < c_cppwm_max_cor_max) {
-        v_40732 = lerp_u16(v_40732, v_4071A->w20, c_lam_mv_crlc << 8);
-        v_40734 = lam_limit(v_40736, -v_40732);
+        lam_cp >= c_lam_min_tra_ld && cppwm_max_cor < c_cppwm_max_cor_max) {
+        lam_mv_mmv = lerp_u16(lam_mv_mmv, v_4071A->w20, c_lam_mv_crlc << 8);
+        lam_mv_mmv_dif = lam_limit(lammw_te_vers, -lam_mv_mmv);
         v_40716 = v_s16_40714;
         tab_axis_x_u8(ldp_n_32__lam_dif_max_cp, n_32);
         tab_axis_y_u8(ldp_maf__lam_dif_max_cp, maf_hi8);
-        v_s16_40714 = add_s16_sat(add_s16_sat(tab_map_u16(ip_lam_dif_max_cp__n__maf), lam_mv_dif_cp + OFS16_ZERO), v_40732 + OFS16_ZERO);
+        v_s16_40714 = add_s16_sat(add_s16_sat(tab_map_u16(ip_lam_dif_max_cp__n__maf), lam_mv_dif_cp + OFS16_ZERO), lam_mv_mmv + OFS16_ZERO);
         if (v_4012D < c_lam_sum_mv_mmv_clc)
             v_4012D++;
         else {
@@ -76,23 +77,23 @@ void cp_lam_adapt(void) /* 430069: 0x21264; name inferred */
             }
         }
     }
-    if (v_40734 > c_lam_mv_mmv_dif_cp || -v_40734 > c_lam_mv_mmv_dif_cp) {
+    if (lam_mv_mmv_dif > c_lam_mv_mmv_dif_cp || -lam_mv_mmv_dif > c_lam_mv_mmv_dif_cp) {
         t = lam_mv_dif_cp;
-        lam_mv_dif_cp = limit_s16_signed(lam_limit(lam_mv_dif_cp, -v_40734) + OFS16_ZERO, c_lam_mv_dif_max_cp_1) + OFS16_ZERO;
+        lam_mv_dif_cp = limit_s16_signed(lam_limit(lam_mv_dif_cp, -lam_mv_mmv_dif) + OFS16_ZERO, c_lam_mv_dif_max_cp_1) + OFS16_ZERO;
         if (t != lam_mv_dif_cp) {
             t = cp_lam_adapt_err;
             cp_lam_tra(0);
             d = lam_limit(t, -cp_lam_adapt_err);
             lam_ti_update(d);
-            v_40732 = lam_limit(v_40732, d);
+            lam_mv_mmv = lam_limit(lam_mv_mmv, d);
             if (d != 0x8000) {
-                v_40736 = v_40732;
-                v_40734 = 0x8000;
+                lammw_te_vers = lam_mv_mmv;
+                lam_mv_mmv_dif = 0x8000;
             }
-            v_40730 = lam_limit(v_40730, -d);
+            lam_mv_dif_cp_cor = lam_limit(lam_mv_dif_cp_cor, -d);
         } else
             cp_lam_tra(1);
-        if (v_40730 > c_lam_mv_dif_cor_max_cp || -v_40730 > c_lam_mv_dif_cor_max_cp)
+        if (lam_mv_dif_cp_cor > c_lam_mv_dif_cor_max_cp || -lam_mv_dif_cp_cor > c_lam_mv_dif_cor_max_cp)
             b_FD94_13 = 1;
     } else
         cp_lam_tra(1);
