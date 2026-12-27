@@ -539,6 +539,16 @@ extern uint32 ccp_mta_addr;                  /* 430069: 0x41AB8; CCP Memory Tran
 #define flag_igk_on              b_FD78_6    /* ignition key KL15 / ECU supply active */
 #define flag_task_q_hi_ovf       b_FD84_6    /* high-priority task ring overflow */
 #define flag_task_q_med_ovf      b_FD84_7    /* medium-priority task ring overflow */
+
+/* Knock adaptation requests and lambda sampling inhibits. */
+#define fac_ron_inc_req                  b_FD3A_11
+#define fac_ron_dec_req                  b_FD3A_12
+#define fac_ron_ad_inhibit               b_FD3A_13
+#define vls_up_sample_inhibit_1          b_FD78_0
+#define vls_down_sample_inhibit_1        b_FD78_1
+#define vls_up_sample_inhibit_2          b_FD78_2
+#define vls_down_sample_inhibit_2        b_FD78_3
+
 #define flag_ds2_relay_ovr       b_FD8C_3    /* DS2 actuator override active for afterrun relay */
 #define flag_afterrun_req        b_FDCE_5    /* afterrun / cooling fan relay request */
 #define flag_afterrun_out        b_FDCC_5    /* afterrun / cooling fan relay output mirror */
@@ -1314,10 +1324,12 @@ extern uint16 ti_add_reac_scc_4; /* 430069: 0xE494 */
 extern uint16 x_E4A2, x_E4A4, x_E4A6, x_E4A8;
 extern uint16 ram_td; /* 430069: 0xE4B8 */
 extern uint16 td_mpl; /* 430069: 0xE4BC */
-extern uint16 x_E4B6, x_E4BA, x_E51A, x_E520, x_E522, x_E524, x_E526;
+extern uint16 x_E4B6, x_E4BA, x_E51A, x_E520, x_E526;
+extern uint16 adc_v_ls_up_1; /* 430069: 0xE522 */
+extern uint16 adc_v_ls_up_2; /* 430069: 0xE524 */
 extern uint16 x_E52A;
-extern uint16 x_E52C;
-extern uint16 x_E52E;
+extern uint16 adc_v_ls_down_2; /* 430069: 0xE52C */
+extern uint16 adc_v_ls_down_1; /* 430069: 0xE52E */
 extern uint16 x_E532;
 extern uint16 x_E534;
 extern uint16 x_E536;
@@ -1533,13 +1545,15 @@ extern uint8 iga_knk_3; /* 430069: 0x403A4 */
 extern uint8 iga_knk_6; /* 430069: 0x403A5 */
 extern uint8 iga_knk_2; /* 430069: 0x403A6 */
 extern uint8 iga_knk_4; /* 430069: 0x403A7 */
-extern uint8 v_403A8[12];
+extern uint8 iga_history_12[12]; /* 430069: 0x403A8 */
 extern uint8 iga_mv_12; /* 430069: 0x403B4 */
 extern uint8 maf_knk; /* 430069: 0x403B7 */
 extern uint8 n_knk; /* 430069: 0x403B8 */
 extern uint8 iga_mv_1; /* 430069: 0x403D3 */
 extern uint8 iga_mv_2; /* 430069: 0x403D4 */
-extern uint8 v_403B9[6], v_403C3[6], v_403D0, v_403D1;
+extern uint8 v_403B9[6], v_403C3[6];
+extern uint8 cycnr_ad_adc_knk; /* 430069: 0x403D0 */
+extern uint8 cycnr_ad_rtd_knk; /* 430069: 0x403D1 */
 extern uint8 vls_up_afr_1_eol; /* 430069: 0x403DD */
 extern uint8 vls_up_afr_2_eol; /* 430069: 0x403DE */
 extern uint8 vls_up_afl_1_eol; /* 430069: 0x403DF */

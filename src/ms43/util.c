@@ -750,29 +750,29 @@ void lam_adc_channels_sample(void) /* 430069: 0x5937A */
     uint16 t;
     if (flag_eol_mode_active) {
         t = BANK_B(0).vls_raw;
-        if (!b_FD78_0)
-            t = ADC_VALUE(x_E522);
+        if (!vls_up_sample_inhibit_1)
+            t = ADC_VALUE(adc_v_ls_up_1);
         if (t > U8_MAX)
             BANK_B(0).vls_raw = 0xFF;
         else
             BANK_B(0).vls_raw = t;
         t = BANK_B(0).vls_down_prev_diag;
-        if (!b_FD78_1)
-            t = ADC_VALUE(x_E52E);
+        if (!vls_down_sample_inhibit_1)
+            t = ADC_VALUE(adc_v_ls_down_1);
         if (t > U8_MAX)
             BANK_B(0).vls_down_prev_diag = 0xFF;
         else
             BANK_B(0).vls_down_prev_diag = t;
         t = BANK_B(1).vls_raw;
-        if (!b_FD78_2)
-            t = ADC_VALUE(x_E524);
+        if (!vls_up_sample_inhibit_2)
+            t = ADC_VALUE(adc_v_ls_up_2);
         if (t > U8_MAX)
             BANK_B(1).vls_raw = 0xFF;
         else
             BANK_B(1).vls_raw = t;
         t = BANK_B(1).vls_down_prev_diag;
-        if (!b_FD78_3)
-            t = ADC_VALUE(x_E52C);
+        if (!vls_down_sample_inhibit_2)
+            t = ADC_VALUE(adc_v_ls_down_2);
         if (t > U8_MAX)
             BANK_B(1).vls_down_prev_diag = 0xFF;
         else

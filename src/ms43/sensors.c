@@ -581,8 +581,8 @@ uint16 temp_adc_sample(uint8 sel, uint16 v) /* 430069: 0x29320; name inferred */
 {
     switch (sel) {
     case 0: v = ADC_VALUE(adc_v_tia); break;
-    case 1: v = ADC_VALUE(x_E522); break;
-    case 2: v = ADC_VALUE(x_E524); break;
+    case 1: v = ADC_VALUE(adc_v_ls_up_1); break;
+    case 2: v = ADC_VALUE(adc_v_ls_up_2); break;
     case 3: v = ADC_VALUE(adc_v_tco); break;
     case 4: v = ADC_VALUE(x_E53A); break;
     case 5: v = ADC_VALUE(adc_v_toil); break;
@@ -595,8 +595,8 @@ uint16 temp_adc_sample(uint8 sel, uint16 v) /* 430069: 0x29320; name inferred */
     case 16: v = ADC_VALUE(x_E53E); break;
     case 23: v = knks_2; break;
     case 24: v = knks_5; break;
-    case 25: v = ADC_VALUE(x_E52E); break;
-    case 26: v = ADC_VALUE(x_E52C); break;
+    case 25: v = ADC_VALUE(adc_v_ls_down_1); break;
+    case 26: v = ADC_VALUE(adc_v_ls_down_2); break;
     default: b_FD28_10 = 1;
     }
     return v;

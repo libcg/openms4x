@@ -1190,7 +1190,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 #endif
 				tab_axis_y_u16(ldpm_maf_19, maf);
 			a = tab_map_u8(ip_iga_aj_ron_98__n__maf);
-			iga_aj = (sint8)(f_51516(x_E305, (sint16)tab_map_u8(ip_iga_aj_ron_91__n__maf) - (sint16)(uint8)a, 0x00FF) + a);
+			iga_aj = (sint8)(f_51516(fac_ron_ad_hi, (sint16)tab_map_u8(ip_iga_aj_ron_91__n__maf) - (sint16)(uint8)a, 0x00FF) + a);
 			iga_aj = iga_aj + 0x80;
 			if (aj_trig > 2)
 				iga_aj_cor = f_5169A(iga_aj, c_fac_iga_aj_3);

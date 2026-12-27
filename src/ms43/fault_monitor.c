@@ -283,7 +283,7 @@ void fault_rec_startup_clear(void) /* 430069: 0x41ABE; name inferred */
         v_411C2 = 0;
         v_411C4 = 0;
     }
-    b_FD3A_13 = 0;
+    fac_ron_ad_inhibit = 0;
 }
 
 extern bit b_FD9E_0, b_FD9E_1;
@@ -1682,7 +1682,7 @@ void fmon_o2_heater_diag(void) /* 430069: 0x3BF6A; 430037: 0x3E190; name inferre
    data addresses): the mean of the six high bytes of nl_by_firing_order scaled by curve ip_nl_sp__n corrects nl_fac_mmv
    (add_u16_s16_sat, limited to c_nl_fac_mmv_min..c_nl_fac_mmv_max in the high byte; 0x8000 while opst_stop/8 or b_FDB8_12/13);
    knk_pwm from curve ip_gain_knk__n times the high byte (saturating); the mean iga_mv_knk of iga_knk_by_firing_order[0..5] drives the
-   hysteresis counters v_403D0 / v_403D1 (b_FD3A_11 low, b_FD3A_12 high), the count cycnr_fac_ron_low (knk_ad_ee_loaded) and the
+   hysteresis counters cycnr_ad_adc_knk / cycnr_ad_rtd_knk (low mean requests a RON factor increase, high mean a decrease), the count cycnr_fac_ron_low (knk_ad_ee_loaded) and the
    fault reports 60 / 61 on bank masks 0x15 / 0x2A of diag_stat_knk. */
 struct f369da_hl { uint8 lo, hi; };
 extern struct f369da_hl x_E2F8_hl[6];   /* 430069: 0xE2F8, nl_by_firing_order as low/high bytes */
@@ -1699,7 +1699,8 @@ extern const uint8 c_iga_mv_knk_ron; /* 430069: 0x70BA2 */
 extern const uint8 c_n_min_knk_diag; /* 430069: 0x70C15 */
 extern const uint8 c_abc_inc_knk; /* 430069: 0x70A4D */
 extern const uint8 c_abc_max_knk; /* 430069: 0x70A94 */
-extern const uint8 c_7011E, c_7011C;
+extern const uint8 c_cycnr_ad_adc_knk; /* 430069: 0x7011C */
+extern const uint8 c_cycnr_ad_rtd_knk; /* 430069: 0x7011E */
 extern const uint16 c_fac_ron_ad_min; /* 430069: 0x7068E */
 extern const uint16 c_cycnr_fac_ron_low_min; /* 430069: 0x70120 */
 extern bit b_FDB8_12, b_FDB8_13, b_FD3A_11, b_FD3A_12, b_FD9E_11, b_FD9E_2;
@@ -1718,13 +1719,13 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 		s = nl_fac_mmv;
 		t = (sint16)((sint16)(0x0080 - t) * c_nl_fac_crlc) >> 3;
 		nl_fac_mmv = add_u16_s16_sat(nl_fac_mmv, t);
-		if (x_E307 > c_nl_fac_mmv_max)
+		if (nl_fac_mmv_hi > c_nl_fac_mmv_max)
 			nl_fac_mmv = c_nl_fac_mmv_max << 8;
-		else if (x_E307 < c_nl_fac_mmv_min)
+		else if (nl_fac_mmv_hi < c_nl_fac_mmv_min)
 			nl_fac_mmv = c_nl_fac_mmv_min << 8;
 	} else
 		s = nl_fac_mmv = 0x8000;
-	t = (uint16)tab_curve_u8(ip_gain_knk__n) * x_E307;
+	t = (uint16)tab_curve_u8(ip_gain_knk__n) * nl_fac_mmv_hi;
 	if (t >= 0x7FFF) {
 		knk_pwm = 0xFFFF;
 		nl_fac_mmv = s;
@@ -1738,38 +1739,38 @@ void fmon_ign_coil_bank_diag(void) /* 430069: 0x369DA; name inferred */
 	if (s > 0x0080)
 		s = 0x0080;
 	knk_ron_adapt_idx = s;
-	if (knk_ad_ron && !b_FD3A_13) {
+	if (knk_ad_ron && !fac_ron_ad_inhibit) {
 		if (iga_mv_knk > c_iga_min_ad) {
-			v_403D1 = c_7011E;
-			if (!v_403D0) {
-				b_FD3A_11 = 0;
-				b_FD3A_12 = 1;
+			cycnr_ad_rtd_knk = c_cycnr_ad_rtd_knk;
+			if (!cycnr_ad_adc_knk) {
+				fac_ron_inc_req = 0;
+				fac_ron_dec_req = 1;
 			} else {
-				v_403D0--;
-				b_FD3A_11 = 0;
-				b_FD3A_12 = 0;
+				cycnr_ad_adc_knk--;
+				fac_ron_inc_req = 0;
+				fac_ron_dec_req = 0;
 			}
 		} else if (iga_mv_knk < c_iga_max_ad) {
-			v_403D0 = c_7011C;
-			if (!v_403D1) {
-				b_FD3A_11 = 1;
-				b_FD3A_12 = 0;
+			cycnr_ad_adc_knk = c_cycnr_ad_adc_knk;
+			if (!cycnr_ad_rtd_knk) {
+				fac_ron_inc_req = 1;
+				fac_ron_dec_req = 0;
 			} else {
-				v_403D1--;
-				b_FD3A_11 = 0;
-				b_FD3A_12 = 0;
+				cycnr_ad_rtd_knk--;
+				fac_ron_inc_req = 0;
+				fac_ron_dec_req = 0;
 			}
 		} else {
-			v_403D1 = c_7011E;
-			v_403D0 = c_7011C;
-			b_FD3A_11 = 0;
-			b_FD3A_12 = 0;
+			cycnr_ad_rtd_knk = c_cycnr_ad_rtd_knk;
+			cycnr_ad_adc_knk = c_cycnr_ad_adc_knk;
+			fac_ron_inc_req = 0;
+			fac_ron_dec_req = 0;
 		}
 	} else {
-		v_403D1 = c_7011E;
-		v_403D0 = c_7011C;
-		b_FD3A_11 = 0;
-		b_FD3A_12 = 0;
+		cycnr_ad_rtd_knk = c_cycnr_ad_rtd_knk;
+		cycnr_ad_adc_knk = c_cycnr_ad_adc_knk;
+		fac_ron_inc_req = 0;
+		fac_ron_dec_req = 0;
 	}
 	if (fac_ron_ad > c_fac_ron_ad_min && iga_mv_knk < c_iga_mv_knk_ron) {
 		cycnr_fac_ron_low++;

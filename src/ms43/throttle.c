@@ -1322,7 +1322,7 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
 
 void pvs_fac_shift_calc(void) /* 430069: 0x3D328; name inferred */
 {
-    thr = x_E0FF;
+    thr = pvs_av_hi;
     pvs_history_3 = pvs_av_vol_u16;
     pvs_history_2 = pvs_av_vol_u16;
     pvs_history_1 = pvs_av_vol_u16;

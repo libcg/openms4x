@@ -314,7 +314,7 @@ corr_done:
                     tab_axis_x_u16(ldpm_n_14, n_engine);
                     tab_axis_y_u16(ldpm_maf_iga_2, ram_maf_iga);
                     rate = tab_map_u8(ip_iga_ron_98_pl_ivvt__n__maf);
-                    v_401C8 = (uint16)muldiv_s16_sat(x_E305, (uint16)tab_map_u8(ip_iga_ron_91_pl_ivvt__n__maf) - (uint8)rate, 0xFF) + rate;
+                    v_401C8 = (uint16)muldiv_s16_sat(fac_ron_ad_hi, (uint16)tab_map_u8(ip_iga_ron_91_pl_ivvt__n__maf) - (uint8)rate, 0xFF) + rate;
                     igab_ivvt = lerp_u8_q5(tab_map_u8(ip_iga_tco_1_pl_ivvt__n__maf), v_401C8, v_s8_4020B);
                     }
                 } else
@@ -1024,8 +1024,8 @@ void knk_ron_ad(void) /* 430069: 0x35B78; name inferred */
     nl_fac_mmv = (uint16)tab_curve_u8(ip_nl_sp__n) << 8;
     n_knk = n_32;
     maf_knk = maf_hi8;
-    v_403D0 = c_cycnr_ad_adc_knk;
-    v_403D1 = c_cycnr_ad_rtd_knk;
+    cycnr_ad_adc_knk = c_cycnr_ad_adc_knk;
+    cycnr_ad_rtd_knk = c_cycnr_ad_rtd_knk;
     iga_mv_knk = knk_ron_adapt_idx = 0x80;
     v_403D5 = 6;
     tab_axis_x_u8_idx(ldpm_n_32_8, n_knk);
@@ -1060,7 +1060,7 @@ extern uint8 iga_dif_1; /* 430069: 0x4021D */
 extern uint8 iga_dif_2; /* 430069: 0x4021E */
 extern uint8 v_40021, v_40022;
 extern uint8 iga_1___6; /* 430069: 0x403B5 */
-extern uint8 v_40431, v_40438;
+extern uint8 v_40438;
 extern uint8 v_u8_arr_403A2[6], i_u8_arr_FBAB[6];
 extern uint8 v_403CA[6], v_40221[384], i_arr_FC39[6];
 extern uint8 iga_1; /* 430069: 0xFBAB */
@@ -1460,24 +1460,24 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
 #if SW_GEN >= 430055
         v_40189 == 0 &&
 #endif
-        sub_u8_sat(i_u8_arr_FBAB[cyl_idx_cur], iga_1___6) > c_iga_dif_max_er && cycnr_dly_er < c_iga_dif_cycnr_er)
+        sub_u8_sat(iga_cyl_1_u8_arr[cyl_idx_cur], iga_1___6) > c_iga_dif_max_er && cycnr_dly_er < c_iga_dif_cycnr_er)
         cycnr_dly_er = c_iga_dif_cycnr_er;
-    v_403A8[cyl_idx_bank_ofs] = i_u8_arr_FBAB[cyl_idx_cur];
+    iga_history_12[cyl_idx_bank_ofs] = iga_cyl_1_u8_arr[cyl_idx_cur];
     v = 0;
     for (d = 0; d < 12; d++)
-        v += v_403A8[d];
+        v += iga_history_12[d];
     iga_mv_12 = ~(v / 12);
-    iga_1___6 = i_u8_arr_FBAB[cyl_idx_cur];
-    if (b_FD3A_11) {
+    iga_1___6 = iga_cyl_1_u8_arr[cyl_idx_cur];
+    if (fac_ron_inc_req) {
         tab_axis_x_u8(ldpm_n_32_52, n_32);
         fac_ron_ad = add_u16_sat(fac_ron_ad, tab_curve_u16(ip_fac_ron_inc__n) / c_cycnr_fac_ron);
-    } else if (b_FD3A_12) {
+    } else if (fac_ron_dec_req) {
         tab_axis_x_u8(ldpm_n_32_52, n_32);
         fac_ron_ad = sub_u16_sat(fac_ron_ad, tab_curve_u16(ip_fac_ron_dec__n) / c_cycnr_fac_ron);
     }
-    if (x_E305 > v_40431) {
+    if (fac_ron_ad_hi > fac_ron_ad_max) {
         fac_ron_ad = 0xFFFF;
-        b_FD3A_13 = 1;
+        fac_ron_ad_inhibit = 1;
     }
 }
 
@@ -1569,7 +1569,8 @@ void iga_ch3_delay_step(void) /* 430069: 0x5DA44; name inferred */
 extern const uint8 c_fac_iga_ch_3; /* 430069: 0x70B6B */
 extern uint8 iga_ch_3; /* 430069: 0xE383 */
 extern uint8 ov_fac_iga_ch_2_is; /* 430069: 0xE38B */
-extern uint8 v_4049E, x_E38F, x_u8_E382;
+extern uint8 x_E38F, x_u8_E382;
+extern uint8 iga_prev_pvs_av_hi; /* 430069: 0x4049E */
 extern uint8 tab_dcurve_w_u8_idx(uint16 t, uint16 x);
 void iga_corr_curve_update(void) /* 430069: 0x5DA6A; name inferred */
 {
@@ -1596,9 +1597,9 @@ void iga_corr_curve_update(void) /* 430069: 0x5DA6A; name inferred */
 	}
 	if (vanos_ex_timer_done) {
 		t = scale_centered_u8(scale_centered_u8(scale_centered_u8(
-			tab_dmap_bb_u8(DTAB_61C4, n_32, x_E0FF),
+			tab_dmap_bb_u8(DTAB_61C4, n_32, pvs_av_hi),
 			(uint16)tab_dcurve_w_u8_idx(DTAB_61BC, km_ctr)), x_E38F), ov_fac_iga_ch_2_is);
-		if (!opst_part_load || (t > iga_ch_2 && v_4049E <= x_E0FF))
+		if (!opst_part_load || (t > iga_ch_2 && iga_prev_pvs_av_hi <= pvs_av_hi))
 			iga_ch_2 = t;
 		if (iga_ch_2 < 0x80)
 			lv_ch_2_iga = 1;
@@ -1607,7 +1608,7 @@ void iga_corr_curve_update(void) /* 430069: 0x5DA6A; name inferred */
 		if (!b_FD52_10 && iga_ch_2 == 0x80)
 			vanos_ex_timer_done = 0;
 	}
-	v_4049E = x_E0FF;
+	iga_prev_pvs_av_hi = pvs_av_hi;
 	if (flag_iga_overrun_act && !iga_lgrd_ramp_dir && !iga_lgrd_ramp_done) {
 		tab_axis_x_u8(ldp_n_32__iga_ch_is, n_32);
 		x_u8_E382 = 0;

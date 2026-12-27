@@ -498,7 +498,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     for (i = 0; i < 6; i++)
         iga_cyl_1_u8_arr[i] = 0xB0;
     for (i = 0; i < 12; i++)
-        v_403A8[i] = 0xB0;
+        iga_history_12[i] = 0xB0;
     iga_mv_12 = 0x4F;
     ti_bank_1 = 0;
     ti_bank_2 = 0;

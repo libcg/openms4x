@@ -2611,10 +2611,10 @@ static inline bit nzb(uint8 x) { return x != 0; }
 #define F36_START(k) { *c_6CB1C[k].p1C = *c_6CB1C[k].pE; *c_6CB1C[k].p20 = *c_6CB1C[k].p22; \
 	if ((k) == 0) y_40D0E = 3; else if ((k) == 1) y_40E7C = 3; \
 	switch (k) { \
-	case 0: b_FD78_0 = 1; i_FBC0 = 0; break; \
-	case 1: b_FD78_2 = 1; i_FBC8 = 0; break; \
-	case 2: b_FD78_1 = 1; i_FBC4 = 0; break; \
-	case 3: b_FD78_3 = 1; i_FBCC = 0; break; \
+	case 0: vls_up_sample_inhibit_1 = 1; i_FBC0 = 0; break; \
+	case 1: vls_up_sample_inhibit_2 = 1; i_FBC8 = 0; break; \
+	case 2: vls_down_sample_inhibit_1 = 1; i_FBC4 = 0; break; \
+	case 3: vls_down_sample_inhibit_2 = 1; i_FBCC = 0; break; \
 	} \
 	b_FD3E_3 = 1; *c_6CB1C[k].p24 = *c_6CB1C[k].p2A; *c_6CB1C[k].p2E = *c_6CB1C[k].p2C; }
 void lam_bank_diag_pass(void) /* 430069: 0x36E88; name inferred */
@@ -2631,22 +2631,22 @@ void lam_bank_diag_pass(void) /* 430069: 0x36E88; name inferred */
 		for (i = 0; i <= last; i += step) {
 			switch (i) {
 			case 0:
-				b_FD3E_2 = b_FD78_0;
+				b_FD3E_2 = vls_up_sample_inhibit_1;
 				b_FD3E_3 = nzw((w_40C6A >> 4) & 1);
 				b_FD3E_4 = nzw((w_40C6A >> 6) & 1);
 				break;
 			case 1:
-				b_FD3E_2 = b_FD78_2;
+				b_FD3E_2 = vls_up_sample_inhibit_2;
 				b_FD3E_3 = nzw((w_40DD8 >> 4) & 1);
 				b_FD3E_4 = nzw((w_40DD8 >> 6) & 1);
 				break;
 			case 2:
-				b_FD3E_2 = b_FD78_1;
+				b_FD3E_2 = vls_down_sample_inhibit_1;
 				b_FD3E_3 = nzw((w_40C6A >> 5) & 1);
 				b_FD3E_4 = nzw((w_40C6A >> 7) & 1);
 				break;
 			case 3:
-				b_FD3E_2 = b_FD78_3;
+				b_FD3E_2 = vls_down_sample_inhibit_2;
 				b_FD3E_3 = nzw((w_40DD8 >> 5) & 1);
 				b_FD3E_4 = nzw((w_40DD8 >> 7) & 1);
 				break;
@@ -2655,10 +2655,10 @@ void lam_bank_diag_pass(void) /* 430069: 0x36E88; name inferred */
 				if (!b_FD3E_2) {
 					if (b_FD3E_3) {
 						switch (i) {
-						case 0: if (!b_FD78_0) w_40DD4 = x_E522 & 0x03FF; break;
-						case 1: if (!b_FD78_2) w_40F42 = x_E524 & 0x03FF; break;
-						case 2: if (!b_FD78_1) w_40DD6 = x_E52E & 0x03FF; break;
-						case 3: if (!b_FD78_3) w_40F44 = x_E52C & 0x03FF; break;
+						case 0: if (!vls_up_sample_inhibit_1) vls_up_sample_1 = adc_v_ls_up_1 & 0x03FF; break;
+						case 1: if (!vls_up_sample_inhibit_2) vls_up_sample_2 = adc_v_ls_up_2 & 0x03FF; break;
+						case 2: if (!vls_down_sample_inhibit_1) vls_down_sample_1 = adc_v_ls_down_1 & 0x03FF; break;
+						case 3: if (!vls_down_sample_inhibit_2) vls_down_sample_2 = adc_v_ls_down_2 & 0x03FF; break;
 						}
 						*c_6CB1C[i].p18 = absdiff_u16(*c_6CB1C[i].p8, *c_6CB1C[i].p14);
 						if (*c_6CB1C[i].p18 < *c_6CB1C[i].p1A) {

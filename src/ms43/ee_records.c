@@ -830,10 +830,10 @@ extern uint16 mul_u16_shr6_sat(uint16 a, uint16 b);
 void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
 {
     if (c_EC598[cyl_idx_cur] == 0) {
-        if (v_40D0E != 0 && !b_FD78_0)
+        if (v_40D0E != 0 && !vls_up_sample_inhibit_1)
             v_40D0E--;
     } else {
-        if (v_40E7C != 0 && !b_FD78_2)
+        if (v_40E7C != 0 && !vls_up_sample_inhibit_2)
             v_40E7C--;
     }
 

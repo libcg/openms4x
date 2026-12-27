@@ -335,7 +335,7 @@ void tq_limit_init_step(void) /* 430069: 0x10000 */
 
     if (flt_tps_plaus) {
         if (fac_tqd_tps < fac_tqd_tps_maf) fac_tqd_tps_min = fac_tqd_tps; else fac_tqd_tps_min = fac_tqd_tps_maf;
-        w9 = tab_curve_near_u16(T_4086, x_E0FF);
+        w9 = tab_curve_near_u16(T_4086, pvs_av_hi);
         if (b_FD08_12) {
             x_E02C = w9;
         } else {
