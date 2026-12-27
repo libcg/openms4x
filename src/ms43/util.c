@@ -50,9 +50,6 @@ extern uint8 tia;
 extern volatile uint16 S0TIC_vol_u16_FF6C, S0RIC_vol_u16_FF6E, S0EIC_vol_u16_FF70;
 
 extern void flagrec_load(uint8 *p);
-extern uint16 tab_axis_x_u8(uint16 a, uint16 b, uint8 c);
-extern void tab_axis_y_u8(uint16 a, uint16 b, uint8 c);
-extern uint16 tab_map_u16(uint16 a, uint16 b);
 extern void (*fc_0020C)(void);
 extern void (*fc_00208)(void);
 /* a value saved across a call */
@@ -198,9 +195,9 @@ void filter_first_order(void) /* 430069: 0x1E1B8 */
 /* Purge-system (CPS) flow 2D map lookup over engine speed n_32 and load maf_hi8. */
 uint16 cps_flow_map_lookup(void) /* 430069: 0x20944 */
 {
-    tab_axis_x_u8(ldpm_n_32_7_ofs, 0x001D, n_32);
-    tab_axis_y_u8(ldpm_maf_1_ofs, 0x001D, maf_hi8);
-    return tab_map_u16(ip_cppwm_max__n__maf_ofs, 0x001E);
+    tab_axis_x_u8(ldpm_n_32_7, n_32);
+    tab_axis_y_u8(ldpm_maf_1, maf_hi8);
+    return tab_map_u16(ip_cppwm_max__n__maf);
 }
 
 /* Enforce a minimum floor of 2 on the 23 diagnostic byte timers i_FBFE..i_FC18. */

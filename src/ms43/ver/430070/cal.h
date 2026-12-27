@@ -647,7 +647,7 @@
 #define ldpm_tqi_lim_dif_1                                     (0x001D171A)
 #define ip_tqi_lim_dif_p__tqi_lim_dif                          (0x001F22FC)
 #define ip_tqi_lim_dif_i__tqi_lim_dif                          (0x001F22EC)
-#define id_stop_dec_fsd__toil_max_ofs                          (0x1CCD)
+#define id_stop_dec_fsd__toil_max                              (0x001D1CCD)
 #define ldp_maf_kgh__vls_cat_max_cycnr                         (0x001D1748)
 #define ip_vls_cat_max_cycnr__maf_kgh                          (0x001E0E43)
 #define ldpm_n_32_9                                            (0x001D08ABUL)
@@ -899,8 +899,8 @@
 #define ldp_n_32__tqi_dif_max_mon2                             (0x001D0A6CUL)
 #define ldp_tqi_sp__tqi_dif_max_mon2                           (0x001D0A71UL)
 #define ip_tqi_dif_max_mon2                                    (0x001E0DC3UL)
-#define ldp_tco__map_ini_ast_ofs                               (0x06A0)
-#define ip_map_ini_ast__tco_ofs                                (0x3020)
+#define ldp_tco__map_ini_ast                                   (0x001D06A0)
+#define ip_map_ini_ast__tco                                    (0x001E3020)
 #define ldpm_n_21                                              (0x001D01EA)
 #define ldpm_pvs_cru_1                                         (0x001D01EE)
 #define ip_ac_neg_cru_ac__n__pvs_cru                           (0x001E11F0)
@@ -946,9 +946,8 @@
 #define ip_iga_optm_tco_1__n__maf                              (0x001D2E55)
 #define ldp_maf__tqi_maf                                       (0x001D0A76)
 #define ip_tqi_maf__n__maf                                     (0x001F230C)
-#define ldpm_n_32_7_ofs                                        (0x0257)
-#define ldpm_maf_1_ofs                                         (0x0262)
-#define ip_cppwm_max__n__maf_ofs                               (0x1286)
+#define ldpm_maf_1                                             (0x001D0262)
+#define ip_cppwm_max__n__maf                                   (0x001E1286)
 
 
 /* 430070-specific calibration constants */

@@ -647,7 +647,7 @@
 #define ldpm_tqi_lim_dif_1                                     (0x001D1868)
 #define ip_tqi_lim_dif_p__tqi_lim_dif                          (0x001F2834)
 #define ip_tqi_lim_dif_i__tqi_lim_dif                          (0x001F2824)
-#define id_stop_dec_fsd__toil_max_ofs                          (0x1E1B)
+#define id_stop_dec_fsd__toil_max                              (0x001D1E1B)
 #define ldp_maf_kgh__vls_cat_max_cycnr                         (0x001D1896)
 #define ip_vls_cat_max_cycnr__maf_kgh                          (0x001E115C)
 #define ldpm_n_32_9                                            (0x001D08FBUL)
@@ -899,8 +899,8 @@
 #define ldp_n_32__tqi_dif_max_mon2                             (0x001D0AC8UL)
 #define ldp_tqi_sp__tqi_dif_max_mon2                           (0x001D0ACDUL)
 #define ip_tqi_dif_max_mon2                                    (0x001E10DCUL)
-#define ldp_tco__map_ini_ast_ofs                               (0x06C3)
-#define ip_map_ini_ast__tco_ofs                                (0x3380)
+#define ldp_tco__map_ini_ast                                   (0x001D06C3)
+#define ip_map_ini_ast__tco                                    (0x001E3380)
 #define ldpm_n_21                                              (0x001D01EA)
 #define ldpm_pvs_cru_1                                         (0x001D01EE)
 #define ip_ac_neg_cru_ac__n__pvs_cru                           (0x001E1508)
@@ -946,9 +946,8 @@
 #define ip_iga_optm_tco_1__n__maf                              (0x001D2FE1)
 #define ldp_maf__tqi_maf                                       (0x001D0AD2)
 #define ip_tqi_maf__n__maf                                     (0x001F2844)
-#define ldpm_n_32_7_ofs                                        (0x0263)
-#define ldpm_maf_1_ofs                                         (0x026E)
-#define ip_cppwm_max__n__maf_ofs                               (0x159E)
+#define ldpm_maf_1                                             (0x001D026E)
+#define ip_cppwm_max__n__maf                                   (0x001E159E)
 
 #define ldpm_maf_11                                            (0x001D082E)   /* tco_plaus_diag */
 #define TB_f42B2C_1                                            (0x001E047C)   /* tco_plaus_diag */

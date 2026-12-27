@@ -94,8 +94,6 @@ extern uint8 v_410DA[6];
 extern uint16 tab_curve_near_u16(const uint16 *tbl, uint8 x);
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
-extern void tab_axis_x_u8_idx(uint16 t, uint16 n, uint16 x);
-extern uint8 tab_curve_u8_idx(uint16 t, uint16 n);
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
 
 #if SW_GEN >= 430055   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
@@ -2611,8 +2609,8 @@ void ee_store_fsd_stop_counter(void) /* 430069: 0x5B7E8 */
     uint16 *p;
     p = ee_record_scratch;
     if (b_FD40_0) {
-        tab_axis_x_u8_idx(0x0157, 0x001D, toil_max);
-        ctr_stop_fsd = sub_u8_sat(ctr_stop_fsd, tab_curve_u8_idx(id_stop_dec_fsd__toil_max_ofs, 0x001D));
+        tab_axis_x_u8_idx(ldp_toil_max__stop_dec_fsd, toil_max);
+        ctr_stop_fsd = sub_u8_sat(ctr_stop_fsd, tab_curve_u8_idx(id_stop_dec_fsd__toil_max));
     }
     *(uint8 *)p = ctr_stop_fsd;
     ((uint8 *)p)[1] = 0;
