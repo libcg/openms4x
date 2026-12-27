@@ -7670,7 +7670,7 @@
 },
 "bits": {
 "FD20_6": "FD24_4 FDC6_0: 430037 has one bit for both; the CAN receive f_5599C/f37_1DF0E sets and clears it for an invalid field 1 (0x1DFA0, 0x1DFA4; f37_1E312 sets it) where 430069 uses FD24.4, and the DMTL twins read it (0x4C5EA, 0x4D288) where 430069 reads FDC6.0 (0x46FAC, 0x47C4C; 430037 has no fault-monitor write of it). f_5599C's 430037 digest needs FD24_4.",
-"FD94_8": "FD20_8 FD9C_8: pvs_grd_min_adapt (0x1D912) tests FD94.8 in 430037 where 430069 tests FD20.8 (430037 has no FD20.8, set only from byte 4 of the 430069 EE record, and no separate FD9C.8 branch); FD9C.8 is FD94.8 in the carved twins f_30560/f37_33A7E and f_30FC8/f37_343D2 (11 sites).",
+"FD94_8": "FD20_8 FD9C_8: anti_jerk_arm_pedal_window (0x1D912) tests FD94.8 in 430037 where 430069 tests FD20.8 (430037 has no FD20.8, set only from byte 4 of the 430069 EE record, and no separate FD9C.8 branch); FD9C.8 is FD94.8 in the carved twins f_30560/f37_33A7E and f_30FC8/f37_343D2 (11 sites).",
 "FD72_10": "FD28_3 FD28_4 FD7A_6: 430069 latches the CC14INT flag FD7A.6 into FD28.3 and FD28.4 (f_2460E, no 430037 twin); 430037 sets FD72.10 in CC14INT (f_63918/f37_58CFC) and uses that one bit directly where 430069 uses the latches (f_224FA digest, f_34BAA/f37_37C5E digest).",
 "FD42_6": "FD3C_4 FD46_7: 430037 has one bit for both; the 430037 digests of f_412AC (FD3C_4) and of f_46F40, f_28618, f_407AA, f_41F08, f_4209A, f_2B46E, f_2B27C, f_2B666 (FD46_7) need it.",
 "FDAA_8": "FD4A_11 FDB2_8: 430069 keeps an aggregate bit FD4A_11 = FDB2_8 || FDB2_7; 430037 tests the single fault bit (faults.h LAMBDA_PLAUS_FAULT). Digests of f_25C1E, f_2A1F2, f_1F5DE, f_42B2C (FD4A_11); FDB2_8 through the word map FDB2 -> FDAA.",

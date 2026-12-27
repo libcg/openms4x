@@ -891,7 +891,7 @@ extern const uint8 c_pvs_grd_bol_rpl; /* 430069: 0x70C3F */
 extern const uint16 c_lam_mv_dif_cp_fl; /* 430069: 0x70712 */
 extern const uint16 c_pvs_grd_dly_er; /* 430069: 0x707F8 */
 extern bit b_FD44_10, b_FD44_2;
-extern void ac_delay(void), pvs_grd_min_adapt(void);
+extern void ac_delay(void), anti_jerk_arm_pedal_window(void);
 #if SW_GEN >= 430055
 #define F3D3AA_GATE   (!v_40189)
 #else
@@ -1008,7 +1008,7 @@ void opstate_full_load_and_ac_step(void) /* 430069: 0x3D3AA; name inferred */
 		tab_axis_x_u8_idx(ldpm_n_32_23, n_32);
 		if (tab_curve_u8_idx(id_pvs_grd_tra_knk__n) <= pvs_grd_hi)
 			pvs_grd_above_tra_knk = 1;
-		pvs_grd_min_adapt();
+		anti_jerk_arm_pedal_window();
 		if (F3D3AA_GATE) {
 			tab_axis_x_u8(ldpm_pvs_max_2, pvs_max_hi);
 			if (tab_curve_u8(ip_pvs_grd_max_pos_er__pvs_max) <= pvs_grd_hi && ac_load_delay_tmr < c_pvs_grd_dly_er) {
@@ -1053,7 +1053,10 @@ extern const uint8 c_vs_min_aj_amt; /* 430069: 0x70DE1 */
 extern sint8 f_5169A(sint8 a, uint8 b);
 extern sint8 sub_s8_sat_lo(sint8 a, uint8 b);
 
-void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
+/* A fast pedal change opens a window for the first intervention. Segment
+   timing selects the triggers. Repeat triggers use a second threshold
+   and scale the ignition recovery time. */
+void anti_jerk_ignition_step(void) /* 430069: 0x1D342; name inferred */
 {
 	sint16 d;
 	uint16 a, b;
@@ -1222,7 +1225,7 @@ void opstate_overrun_fuel_adapt(void) /* 430069: 0x1D342; name inferred */
 	}
 }
 
-void opstate_overrun_exit_a(void) /* 430069: 0x1D872; name inferred */
+void anti_jerk_end_sequence(void) /* 430069: 0x1D872; name inferred */
 {
 	aj_intervention_timer = 0;
 	if (aj_trig > 1) {
@@ -1239,7 +1242,7 @@ void opstate_overrun_exit_a(void) /* 430069: 0x1D872; name inferred */
 	b_FD1A_3 = 0;
 }
 
-void opstate_overrun_exit_b(void) /* 430069: 0x1D8BE; name inferred */
+void anti_jerk_end_intervention(void) /* 430069: 0x1D8BE; name inferred */
 {
 	aj_intervention_timer = 0;
 	iga_ramp_lim_active = 1;

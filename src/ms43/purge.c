@@ -702,19 +702,15 @@ void cp_diag_flags_clear(void) /* 430069: 0x20718 */
     }
 }
 
-/* cp_lam_diff_latch (037 f37_20754): purge step switch. With cp_phase_active set (leaving): lam_mv_dif_cp_latched_abs = abs_s16_to_u16(lam_mv_dif_cp
- * + 0x8000), cp_phase_timer from c_t_ti_ad_1 / c_t_ti_ad_1_cat_var (flag_eol_mode_active), state state_t_sdl_cp = 4, cp_phase_active and b_FD92_1 cleared,
- * fac_inc_cor_cp = 0xFF. Otherwise (entering): state 3 with cp_phase_timer from c_t_cp_3 / c_t_cp_3_cat_var once sum_t_cp_2 has reached
- * c_sum_t_cp_2 and bits 6 and 7 are set in both lam_state_2_bank_1 and lam_state_2_bank_2; else state 2, sum_t_cp_2 counted up to c_sum_t_cp_2 and
- * cp_phase_timer = c_t_cp_2. Then cp_phase_active and b_FD94_13 set and v_4012C = 0. */
 extern const uint16 c_t_ti_ad_1; /* 430069: 0x7090E */
 extern const uint16 c_t_ti_ad_1_cat_var; /* 430069: 0x70910 */
 extern const uint16 c_t_cp_2; /* 430069: 0x70852 */
 extern const uint16 c_t_cp_3; /* 430069: 0x70854 */
 extern const uint16 c_t_cp_3_cat_var; /* 430069: 0x70856 */
 extern const uint8 c_sum_t_cp_2; /* 430069: 0x70C6F */
-/* Latch lambda differential for canister-purge adaptation and arm timer cp_phase_timer. */
-void cp_lam_diff_latch(void) /* 430069: 0x20756 */
+/* Leaving purge latches the lambda difference and starts adaptation (state 4).
+   On entry, use state 2 until the counter and both banks allow state 3. */
+void cp_switch_purge_phase(void) /* 430069: 0x20756 */
 {
     if (cp_phase_active) {
         lam_mv_dif_cp_latched_abs = abs_s16_to_u16(lam_mv_dif_cp + 0x8000);

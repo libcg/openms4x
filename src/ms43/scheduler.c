@@ -1351,14 +1351,14 @@ void sched_task_slow_diag(void) /* 430069: 0x3F2C0; name inferred */
 }
 
 /* sched_task_cyl_diag (037 f37_2FF32): task. Runs the per-cylinder steps fmon_misfire_cyl_diag / fmon_misfire_cyl_check, knk_diag_window_update, eng_rough_run_segment_calc when opst_idle,
-   opstate_overrun_fuel_adapt and iga_corr_curve_update (430037: counts cycnr_dly_er down to 0 after fmon_misfire_cyl_check).  430069 only: while lv_supp_st_act (set by
+   anti_jerk_ignition_step and iga_corr_curve_update (430037: counts cycnr_dly_er down to 0 after fmon_misfire_cyl_check).  430069 only: while lv_supp_st_act (set by
    km_ctr_supp_check) counts cycnr_supp_st up (sticking at 0xFF); up to c_cycnr_supp_st it sets b_FD50_12, past it it ends the
    suppression: clears lv_supp_st_act, fcut_req_mon_l2_a and fcut_all_req_km, rebuilds cyl_fuel_cut_mask and the six fcut_cyl1_active..fcut_cyl6_active bits. */
 #if SW_GEN >= 430055
 extern const uint8 c_cycnr_supp_st; /* 430069: 0x70B45 */
 extern uint8 cycnr_supp_st; /* 430069: 0x4047E */
 #endif
-extern void fmon_misfire_cyl_diag(void), fmon_misfire_cyl_check(void), knk_diag_window_update(void), eng_rough_run_segment_calc(void), opstate_overrun_fuel_adapt(void), iga_corr_curve_update(void);
+extern void fmon_misfire_cyl_diag(void), fmon_misfire_cyl_check(void), knk_diag_window_update(void), eng_rough_run_segment_calc(void), anti_jerk_ignition_step(void), iga_corr_curve_update(void);
 void sched_task_cyl_diag(void) /* 430069: 0x3F43E; name inferred */
 {
 	fmon_misfire_cyl_diag();
@@ -1370,7 +1370,7 @@ void sched_task_cyl_diag(void) /* 430069: 0x3F43E; name inferred */
 	knk_diag_window_update();
 	if (opst_idle)
 		eng_rough_run_segment_calc();
-	opstate_overrun_fuel_adapt();
+	anti_jerk_ignition_step();
 	iga_corr_curve_update();
 #if SW_GEN >= 430055
 	if (lv_supp_st_act) {
@@ -1637,7 +1637,7 @@ void sched_task_o2_heater_env(void) /* 430069: 0x58A56; name inferred */
 	}
 	if (c_conf_cha_cdn_bat == 3 || (c_conf_cha_cdn_bat == 2 && cfg_trans_auto) ||
 	    (c_conf_cha_cdn_bat == 1 && !cfg_trans_auto))
-		isa_start_offset_calc();
+		battery_charge_idle_lift_update();
 }
 
 void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */

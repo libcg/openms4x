@@ -593,7 +593,7 @@ void tps_diag_flags_init(void) /* 430069: 0x1A858 */
     tps_maf_dif_mmv_2 = 0;
 }
 
-void pvs_grd_min_adapt(void) /* 430069: 0x1D912; name inferred */
+void anti_jerk_arm_pedal_window(void) /* 430069: 0x1D912; name inferred */
 {
     if (cfg_trans_smg) {
         if (pvs_grd_hi > c_pvs_grd_min_aj_amt) {

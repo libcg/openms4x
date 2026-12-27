@@ -16,7 +16,7 @@ void cb_noop_13870(void) /* 430069: 0x13870 */ { }
 void cb_clear_sa_diag_start(void) /* 430069: 0x13872 */ { lv_sa_t_diag_start = 0; }
 
 #if SW_GEN >= 430055
-void cb_clr_fd38_9(void) /* 430069: 0x328BA */ { idle_ch_2_enabled = 0; }
+void idle_end_ch_2_lift(void) /* 430069: 0x328BA */ { idle_ch_2_enabled = 0; }
 #endif
 
 void cb_set_lam_2_word1_bit8(void) /* 430069: 0x3AF7E */ { lam_2_bitword_1 |= 0x0100; }

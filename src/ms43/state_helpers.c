@@ -22,7 +22,7 @@ void v40134_mask_clr(uint8 a) /* 430069: 0x2001A */ { v_40134 &= (uint8)~a; }
 void v40132_mask_set(uint8 a) /* 430069: 0x2004A */ { v_40132 |= a; }
 void v40132_mask_clr(uint8 a) /* 430069: 0x20052 */ { v_40132 &= (uint8)~a; }
 void cb_clear_v40480_pair(void) /* 430069: 0x243BC */ { v_40480 = 0; v_40481 = 0; }
-void cb_set_fd36_13_clr_14(void) /* 430069: 0x32888 */ { isa_moving_timer_started = 0; isa_use_moving_i_limits = 1; }
+void isa_select_moving_i_limits(void) /* 430069: 0x32888 */ { isa_moving_timer_started = 0; isa_use_moving_i_limits = 1; }
 void cb_clear_vls_down_scg_count_1(void) /* 430069: 0x37FAC */ { vls_down_scg_diag_cnt_1 = 0; }
 void cb_clear_vls_down_scg_count_2(void) /* 430069: 0x37FB2 */ { vls_down_scg_diag_cnt_2 = 0; }
 void cb_clear_vls_up_diag_counts_1(void) /* 430069: 0x37FB8 */ { vls_up_scg_diag_cnt_1 = 0; vls_up_ol_diag_cnt_1 = 0; }
@@ -135,8 +135,8 @@ void isa_shutdown_enter_state_6(void) /* 430069: 0x31C7E */ { isa_shutdown_state
 /* Twins found through their slot in the seg6.ds task table (the 430037 bytes differ only by the bit layout, so an
  * instruction-sequence search did not find them); cb_clr_fd2a12_fd4612 also clears b37_FD28_9 in 430037 */
 void cb_clr_fd12_9(void) /* 430069: 0x19892, 430037: 0x18EFE */ { b_FD12_9 = 0; }
-void cb_clr_fd1a_4(void) /* 430069: 0x1D960, 430037: 0x1CDD8 */ { aj_trigger_delay_active = 0; }
-void cb_clr_fd1a_1(void) /* 430069: 0x1D964, 430037: 0x1CDDC */ { aj_ignition_delay_active = 0; }
+void anti_jerk_end_trigger_delay(void) /* 430069: 0x1D960, 430037: 0x1CDD8 */ { aj_trigger_delay_active = 0; }
+void anti_jerk_end_ignition_delay(void) /* 430069: 0x1D964, 430037: 0x1CDDC */ { aj_ignition_delay_active = 0; }
 void cb_clr_fd34_13(void) /* 430069: 0x31924, 430037: 0x34C06 */ { b_FD34_13 = 0; }
 void cb_set_fd44_6(void) /* 430069: 0x3D6AC, 430037: 0x3F2BE */ { b_FD44_6 = 1; }
 /* fmon_flt097_reset_hook / fmon_flt116_reset_hook: the hooks of fault-definition records 97 / 116 (430037 records 95 / 114, same fault codes) */

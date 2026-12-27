@@ -150,12 +150,12 @@ ac_callbacks.c cb_ac_relay_engage
 ac_callbacks.c cb_ac_relay_release
 ac_callbacks.c cb_ac_event_16_enqueue
 ac_callbacks.c cb_clr_fd9e_14
-opstate.c opstate_overrun_fuel_adapt
-opstate.c opstate_overrun_exit_a
-opstate.c opstate_overrun_exit_b
-throttle.c pvs_grd_min_adapt
-flag_bits.c flag_clr_fd1a_2
-state_helpers.c cb_clr_fd1a_4 cb_clr_fd1a_1
+opstate.c anti_jerk_ignition_step
+opstate.c anti_jerk_end_sequence
+opstate.c anti_jerk_end_intervention
+throttle.c anti_jerk_arm_pedal_window
+flag_bits.c anti_jerk_end_pedal_window
+state_helpers.c anti_jerk_end_trigger_delay anti_jerk_end_ignition_delay
 ee_records.c ee_load_cat_variant ee_store_rec_v400f7
 util.c rom_cal_ident_check
 hw_init.c conf_init
@@ -206,7 +206,7 @@ state_helpers.c v40132_mask_clr
 dmtl.c dmtl_lam_diff_snapshot
 purge.c cppwm_calc
 purge.c cp_ctrl_main_step
-purge.c cp_diag_flags_clear cp_lam_diff_latch
+purge.c cp_diag_flags_clear cp_switch_purge_phase
 purge.c cp_fac_ramp
 util.c cps_flow_map_lookup
 util_interp.c util_maf_corr_div_map
@@ -372,11 +372,11 @@ idle.c isapwm_i_limit
 idle.c isa_speed_err_update
 idle.c idle_rpm_setpoint_calc
 idle.c isa_load_ref_gate
-flag_bits.c flag_clr_fd36_10
-state_helpers.c cb_set_fd36_13_clr_14
+flag_bits.c isa_end_derivative_action
+state_helpers.c isa_select_moving_i_limits
 idle.c isa_vb_filter_step
 flag_bits.c f37_35A7A
-idle.c isa_start_offset_calc
+idle.c battery_charge_idle_lift_update
 ee_records.c ee_load_battery_charge_condition ee_store_battery_charge_condition
 idle.c isapwm_lgrd
 vanos_main.c vanos_bank_a_ctrl_init
@@ -543,7 +543,7 @@ fuel.c fuel_trans_state_clear
 util.c fuel_wallfilm_start_init fuel_wf_flag_fd4c13_set
 fuel.c fuel_wall_film_trans_step
 vanos.c vanos_xe470_scale_calc
-flag_bits.c flag_set_fd4e_0
+flag_bits.c fuel_enable_wall_film
 util.c lerp_weighted_s32_sat
 opstate.c disa_flap_ctrl_update
 speed_limits.c vlim_wheel_speed_calc

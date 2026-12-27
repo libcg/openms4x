@@ -1795,11 +1795,9 @@ void isa_idle_pid_update(void) /* 430069: 0x31C86; name inferred */
 	}
 }
 
-/* isa_start_offset_calc: a signed offset (near curves and maps, -0x8000 / -0x80 centred) chosen by the start state opst_stop/8 and
-   b_FD38_6 (cleared here), plus the flag_igk_on corrections, stored to cha_cdn_bat_grd and integrated (add_s32_sat) into the
-   long bat_charge_accum, which is kept between c_cha_cdn_bat_min * 1800 and c_cha_cdn_bat_max * 1800 (x_E378 / x_E37C). bat_charge_accum / 128 updates
-   bat_charge_hyst when it falls or rises by at least c_cha_cdn_bat_hys * 256, and its high byte bat_charge_cond indexes four near curves
-   (acin_n_sp_add_cha_cdn_bat, dri_acin_n_sp_add_cha_cdn_bat, dri_n_sp_add_cha_cdn_bat, n_sp_add_cha_cdn_bat). */
+/* Integrate the estimated change in battery charge within calibrated limits.
+   Track a falling charge immediately, but require hysteresis on the way up.
+   The result selects four idle lifts for the drive and A/C combinations. */
 extern uint16 tab_curve_near_u16(uint16 t, uint16 x);
 extern uint8 tab_dcurve_b_u8(uint16 t, uint16 x);
 extern uint16 div_s32_u16_sat_pos(sint32 a, uint16 b);
@@ -1816,7 +1814,7 @@ extern const uint8 c_conf_cru_main_swi; /* 430069: 0x70B1B */
 extern const uint8 c_cha_cdn_bat_min; /* 430069: 0x70B12 */
 extern const uint8 c_cha_cdn_bat_max; /* 430069: 0x70B11 */
 extern const uint8 c_cha_cdn_bat_hys; /* 430069: 0x70B0F */
-void isa_start_offset_calc(void) /* 430069: 0x328BE; name inferred */
+void battery_charge_idle_lift_update(void) /* 430069: 0x328BE; name inferred */
 {
 	sint16 a;
 	uint16 v;
