@@ -135,8 +135,8 @@ void isa_shutdown_enter_state_6(void) /* 430069: 0x31C7E */ { isa_shutdown_state
 /* Twins found through their slot in the seg6.ds task table (the 430037 bytes differ only by the bit layout, so an
  * instruction-sequence search did not find them); cb_clr_fd2a12_fd4612 also clears b37_FD28_9 in 430037 */
 void cb_clr_fd12_9(void) /* 430069: 0x19892, 430037: 0x18EFE */ { b_FD12_9 = 0; }
-void cb_clr_fd1a_4(void) /* 430069: 0x1D960, 430037: 0x1CDD8 */ { b_FD1A_4 = 0; }
-void cb_clr_fd1a_1(void) /* 430069: 0x1D964, 430037: 0x1CDDC */ { b_FD1A_1 = 0; }
+void cb_clr_fd1a_4(void) /* 430069: 0x1D960, 430037: 0x1CDD8 */ { aj_trigger_delay_active = 0; }
+void cb_clr_fd1a_1(void) /* 430069: 0x1D964, 430037: 0x1CDDC */ { aj_ignition_delay_active = 0; }
 void cb_clr_fd34_13(void) /* 430069: 0x31924, 430037: 0x34C06 */ { b_FD34_13 = 0; }
 void cb_set_fd44_6(void) /* 430069: 0x3D6AC, 430037: 0x3F2BE */ { b_FD44_6 = 1; }
 /* fmon_flt097_reset_hook / fmon_flt116_reset_hook: the hooks of fault-definition records 97 / 116 (430037 records 95 / 114, same fault codes) */

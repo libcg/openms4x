@@ -661,7 +661,7 @@ tail:
 		tab_axis_x_u8_idx(ldpm_n_32_49, n_32);
 		x_E484 = tab_curve_u16_idx(id_ti_inc_wf__n);
 		x_E486 = tab_curve_u16_idx(id_ti_dec_wf__n);
-		if (b_FD4C_13 && b_FD42_15 && !lv_fl && !ign_ramp_en_flag)
+		if (b_FD4C_13 && pvs_grd_below_bol_or_falling && !lv_fl && !ign_ramp_en_flag)
 			b_FD70_7 = 1;
 		else {
 			b_FD70_7 = 0;

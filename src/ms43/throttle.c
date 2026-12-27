@@ -596,22 +596,22 @@ void tps_diag_flags_init(void) /* 430069: 0x1A858 */
 void pvs_grd_min_adapt(void) /* 430069: 0x1D912; name inferred */
 {
     if (cfg_trans_smg) {
-        if (x_E349 > c_pvs_grd_min_aj_amt) {
-            b_FD1A_2 = 1;
-            x_E3F8 = c_t_pvs_grd_min_aj;
+        if (pvs_grd_hi > c_pvs_grd_min_aj_amt) {
+            aj_pedal_window_active = 1;
+            aj_pedal_window_timer = c_t_pvs_grd_min_aj;
         }
     }
 #if SW_GEN >= 430055   /* 430037 has no flag_at_in_gear branch */
     else if (flag_at_in_gear) {
-        if (x_E349 > c_pvs_grd_min_dri_aj) {
-            b_FD1A_2 = 1;
-            x_E3F8 = c_t_pvs_grd_min_aj;
+        if (pvs_grd_hi > c_pvs_grd_min_dri_aj) {
+            aj_pedal_window_active = 1;
+            aj_pedal_window_timer = c_t_pvs_grd_min_aj;
         }
     }
 #endif
-    else if (x_E349 > c_pvs_grd_min_aj) {
-        b_FD1A_2 = 1;
-        x_E3F8 = c_t_pvs_grd_min_aj;
+    else if (pvs_grd_hi > c_pvs_grd_min_aj) {
+        aj_pedal_window_active = 1;
+        aj_pedal_window_timer = c_t_pvs_grd_min_aj;
     }
 }
 

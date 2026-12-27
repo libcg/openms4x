@@ -1277,7 +1277,7 @@ void er_calc(void) /* 430069: 0x562D6; name inferred */
 
 /* sens_maf_accum_step (037 0x419C0): integrators of maf_kgh / 4. Normally, once bit 4 is set in either bank's lam_state_2:
  * maf_int_dly_puc counted down (lv_cat_afr_puc_1 or lv_cat_afr_puc_2), maf_int_dly_sap_ch up (lv_cat_afr_sap_1..12) and maf_int_dly_hst up (lv_cat_afr_hst_1 or lv_cat_afr_hst_2);
- * with opst_puc maf_int_puc counted up and t_puc_cat_purge = x_E3E0. Then both banks' maf_int_dly_p_i up, and their maf_int_cat
+ * with opst_puc maf_int_puc counted up and t_puc_cat_purge = t_puc_dly_min. Then both banks' maf_int_dly_p_i up, and their maf_int_cat
  * while bit 3 of x_E1BE is set. All saturating. */
 extern uint8 t_puc_cat_purge; /* 430069: 0x403E8 */
 void sens_maf_accum_step(void) /* 430069: 0x5ADEA */
@@ -1293,7 +1293,7 @@ void sens_maf_accum_step(void) /* 430069: 0x5ADEA */
         }
     } else {
         maf_int_puc = add_u16_sat(maf_int_puc, maf_kgh >> 2);
-        t_puc_cat_purge = (uint8)x_E3E0;
+        t_puc_cat_purge = (uint8)t_puc_dly_min;
     }
     BANK_B(0).maf_int_dly_p_i = add_u16_sat(BANK_B(0).maf_int_dly_p_i, maf_kgh >> 2);
     BANK_B(1).maf_int_dly_p_i = add_u16_sat(BANK_B(1).maf_int_dly_p_i, maf_kgh >> 2);
@@ -1319,7 +1319,7 @@ void maf_int_dly_puc_max_calc(void) /* 430069: 0x5AECA */
         }
     }
     v_403E9 = c_t_min_puc_dly;
-    x_E3E0 = 0;
+    t_puc_dly_min = 0;
     b_FD3E_15 = 0;
 }
 

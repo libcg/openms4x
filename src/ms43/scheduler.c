@@ -1082,7 +1082,7 @@ extern const uint8 c_t_cru_asr_off; /* 430069: 0x70C7A */
 extern const uint8 c_t_cru_esp_brake_off; /* 430069: 0x70C7B */
 extern const uint8 c_t_cru_esp_off; /* 430069: 0x70C7C */
 extern const uint8 c_n_min_knk_ad_at; /* 430069: 0x70C14 */
-extern uint8 v_403A1;
+extern uint8 knk_ad_min_rpm_idx_at; /* 430069: 0x403A1 */
 extern void lam_b0_adapt_sum_update(void), sens_o2_heater_diag(void), lam_bank_d25_bit4_check(void), vs_max_toil_limit(void);
 
 
@@ -1644,10 +1644,10 @@ void sched_knk_axis_idx_update(void) /* 430069: 0x58BBE; name inferred */
 {
 	if (cfg_trans_auto) {
 		tab_axis_x_u8_idx(ldpm_n_32_8, c_n_min_knk_ad_at);
-		v_403A1 = i_FB6B;
+		knk_ad_min_rpm_idx_at = i_FB6B;
 		return;
 	}
-	v_403A1 = 0;
+	knk_ad_min_rpm_idx_at = 0;
 }
 
 

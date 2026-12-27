@@ -593,7 +593,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     sa_diag_timers();
     if (cfg_sa_diag_dis)
         opst_x_e13c_reset_max_b();
-    x_E400 = 0;
+    t_mis_min_puc = 0;
     v_4047D = 0;
     _bfld(i_FDAC, 0x0300, 0);
     _bfld(i_FDAC, MASK_LO8, 0);
@@ -625,15 +625,15 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     idle_rpm_err_filter_latched = 0;
     isa_40ms_update = 0;
     isa_first_idle_update = 0;
-    x_E3B2 = 0;
-    x_E3B4 = 0;
-    x_E3F8 = 0;
+    aj_trigger_window_timer = 0;
+    aj_intervention_timer = 0;
+    aj_pedal_window_timer = 0;
     aj_trig = 0;
     iga_ramp_lim_active = 0;
     b_FD1A_3 = 0;
     lv_aj_act = 0;
     iga_aj_cor = 0;
-    b_FD1A_2 = 0;
+    aj_pedal_window_active = 0;
     ign_tq_red_req_b = 0;
     ign_tq_red_req_a = 0;
     ign_ramp_hold_flag = 0;
@@ -654,7 +654,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     b_FD32_8 = 0;
     b_FD32_7 = 0;
     b_FD32_14 = 0;
-    x_E3BE = 0;
+    t_dly_iga_tra = 0;
     lv_wup = 0;
     tipr_ti_filt = 0x1000;
     v_40472 = 0;
@@ -780,12 +780,12 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     b_FD30_3 = 0;
     b_FD2E_11 = 0;
     b_FD2E_13 = 0;
-    x_E2B0 = 0;
-    x_E2AE = 0;
-    x_E2AC = 0;
+    iga_max_puc_target = 0;
+    iga_lgrd_max_puc = 0;
+    iga_puc_blend_step = 0;
     ign_ramp_init_flag = 0;
-    x_E3DC = 0;
-    x_E3DE = 0;
+    t_slow_pu_iga = 0;
+    t_slow_pu_isa = 0;
     x_E410 = 0;
     iga_ramp_decay_tmr = 0;
     b_FD2A_15 = 0;

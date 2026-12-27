@@ -251,7 +251,7 @@ after_FD1C_15:
                     can_rx_gear_sel = 5;
 #endif
                 state_cc = x_E1A3 >> 6;
-                if (!flag_at_in_gear || !b_FD1A_2 || state_cc_aj) {
+                if (!flag_at_in_gear || !aj_pedal_window_active || state_cc_aj) {
                     switch (state_cc) {
                     case 0:
                         state_cc_aj = s_wk_auf != 0;
@@ -380,7 +380,7 @@ end_msg0:
                 lv_gp = scratch_bit0;
                 i_FB55 = (x_E1A8 >> 2) & 0x0F;
                 state_clu_amt = x_E1A8 >> 6;
-                if (can_rx_gear_sel == 0 || !b_FD1A_2 || state_cc_aj) {
+                if (can_rx_gear_sel == 0 || !aj_pedal_window_active || state_cc_aj) {
                     switch (state_clu_amt) {
                     case 0:
                         state_cc_aj = c_state_clu_amt_open != 0;
@@ -1089,7 +1089,7 @@ end_msg4:
                 else
                     t = pvs_av_cor >> 8;
             } else
-                t = x_E34D;
+                t = pvs_max_hi;
             if (t >= 0xC9)
                 t = 0xFE;
             else

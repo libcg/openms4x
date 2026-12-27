@@ -95,7 +95,7 @@ extern uint16 teg_dew_acc_up_b2;             /* 430069: 0x405B0; bank 2 upstream
 extern uint16 teg_dew_acc_dn_b1;             /* 430069: 0x405BC; bank 1 downstream exhaust dew-point energy accumulator */
 extern uint16 teg_dew_acc_dn_b2;             /* 430069: 0x405C0; bank 2 downstream exhaust dew-point energy accumulator */
 extern uint8 warmup_enrich_stage;            /* 430069: 0xFB6A; warmup fuel enrichment state/stage byte */
-extern uint8 overrun_fuel_ad_step;           /* 430069: 0x400DA; overrun fuel-cut adaptation lookup step */
+extern uint8 t_iga_inc_aj;                   /* 430069: 0x400DA; gear-dependent anti-jerk ignition recovery time */
 extern uint8 opstate_rpm_win_st;             /* 430069: 0x403EB; operating-state RPM window FSM state */
 extern uint16 ac_load_delay_tmr;             /* 430069: 0xE3B0; A/C compressor engage / load-compensation delay timer */
 
@@ -534,6 +534,15 @@ extern uint32 ccp_mta_addr;                  /* 430069: 0x41AB8; CCP Memory Tran
 #define lv_hdmtl_on                              b_FDCE_4
 #define lv_im_ef                                 b_FDCE_6
 #define lv_vim                                   b_FDCE_13
+
+/* Pedal gradient thresholds and anti-jerk timing. */
+#define pvs_grd_above_tra_knk                    b_FD44_10
+#define pvs_grd_above_iga_tra                    b_FD42_14
+#define pvs_grd_below_bol_or_falling             b_FD42_15
+#define pvs_grd_pu_reached                       b_FD44_0
+#define aj_ignition_delay_active                 b_FD1A_1
+#define aj_pedal_window_active                   b_FD1A_2
+#define aj_trigger_delay_active                  b_FD1A_4
 
 /* Idle controller timing, transition history and load compensation. */
 #define flag_at_in_gear_prev                     b_FD9C_9
@@ -1281,7 +1290,10 @@ extern uint16 n_min_er; /* 430069: 0xE29C */
 extern uint16 t_ast; /* 430069: 0xE29E */
 extern uint16 t_ast_rest; /* 430069: 0xE2A0 */
 extern uint16 cycnr_puc; /* 430069: 0xE2A2 */
-extern uint16 x_E2A4, x_E2AC, x_E2AE, x_E2B0, x_E2B4;
+extern uint16 x_E2A4, x_E2B4;
+extern uint16 iga_puc_blend_step; /* 430069: 0xE2AC */
+extern uint16 iga_lgrd_max_puc; /* 430069: 0xE2AE */
+extern uint16 iga_max_puc_target; /* 430069: 0xE2B0 */
 extern uint16 nl_3; /* 430069: 0xE2FC */
 extern uint16 x_E2C6, x_E2CE, x_E2E4, x_E2E6, x_E2E8, x_E2EA;
 extern uint16 nl_6; /* 430069: 0xE2FE */
@@ -1306,11 +1318,11 @@ extern uint16 t_seg_cor_1_6; /* 430069: 0xE396 */
 extern uint16 nl_1___6; /* 430069: 0xE398 */
 extern uint16 x_E39A, x_E39C, x_E3A6, x_E3A8, x_E3AA, x_E3AC, x_E3AE, x_E3D4;
 extern uint16 isa_rise_delay; /* 430069: 0xE3A0 */
-extern uint16 x_E3B2;
-extern uint16 x_E3B4;
-extern uint16 x_E3B8;
+extern uint16 aj_trigger_window_timer; /* 430069: 0xE3B2 */
+extern uint16 aj_intervention_timer; /* 430069: 0xE3B4 */
+extern uint16 aj_ignition_delay_timer; /* 430069: 0xE3B8 */
 extern uint16 x_E3BA;
-extern uint16 x_E3BE;
+extern uint16 t_dly_iga_tra; /* 430069: 0xE3BE */
 extern uint16 ctr_dly_safm_diag_intr; /* 430069: 0xE3C0 */
 extern uint16 x_E3C4;
 extern uint16 t_ch_ti; /* 430069: 0xE3C6; name inferred */
@@ -1322,9 +1334,9 @@ extern uint16 x_E3D2;
 extern uint16 t_ch_2; /* 430069: 0xE3D6; name inferred */
 extern uint16 x_E3D8;
 extern uint16 x_E3DA;
-extern uint16 x_E3DC;
-extern uint16 x_E3DE;
-extern uint16 x_E3E0;
+extern uint16 t_slow_pu_iga; /* 430069: 0xE3DC */
+extern uint16 t_slow_pu_isa; /* 430069: 0xE3DE */
+extern uint16 t_puc_dly_min; /* 430069: 0xE3E0 */
 extern uint16 t_sav_on; /* 430069: 0xE3E6 */
 extern uint16 x_E3EA;
 extern uint16 x_E3EE;
@@ -1332,10 +1344,11 @@ extern uint16 t_max_diag_sap; /* 430069: 0xE3F0 */
 extern uint16 t_max_diag_sav; /* 430069: 0xE3F2 */
 extern uint16 x_E3F4;
 extern uint16 isa_ad_cycle_timer; /* 430069: 0xE3F6 */
-extern uint16 x_E3F8;
+extern uint16 aj_pedal_window_timer; /* 430069: 0xE3F8 */
 extern uint16 x_E3FC;
 extern uint16 x_E3FE;
-extern uint16 x_E400, x_E402, x_E408, x_E40A, x_E40E, x_E410, x_E412, x_E414, x_E416, x_E418, x_E404;
+extern uint16 x_E402, x_E408, x_E40A, x_E40E, x_E410, x_E412, x_E414, x_E416, x_E418, x_E404;
+extern uint16 t_mis_min_puc; /* 430069: 0xE400 */
 extern uint16 x_E41A, x_E41C, x_E41E, x_E420, x_E422, x_E424, x_E428, x_E42A, x_E42C, x_E432;
 extern uint16 tipr_cst; /* 430069: 0xE46E */
 extern uint16 ti_add_dly; /* 430069: 0xE47C */
@@ -1479,7 +1492,8 @@ extern uint8 temp_fac_ex_up;     /* 430069: 0x400AC */
 extern uint8 v_400AD, v_400B5, v_400B8, v_400B9, v_400BA, v_400BB, v_400BC, v_400BD, v_400C1;
 extern uint8 v_400C5, v_400C8, v_400CA, v_400CB, v_400CC, v_400CD, v_400CE, v_400CF, v_400D0, v_400D1, v_400D2;
 extern uint8 aj_trig; /* 430069: 0x400DD */
-extern uint8 v_400D3, v_400D4, v_400D5, v_400D6, v_400D7, v_400D8, v_400E1;
+extern uint8 v_400D3, v_400D4, v_400D5, v_400D6, v_400D7, v_400E1;
+extern uint8 t_dly_iga_aj; /* 430069: 0x400D8 */
 extern sint8 iga_aj_cor; /* 430069: 0x400DC */
 extern sint8 v_400DE, v_400DF;   /* cam setpoint offsets, used signed */
 extern uint8 v_400E2, v_400E3, v_400E4, v_400E5, v_400E6, v_400E7, v_400E8, v_400E9, v_400EA, v_400EB;
@@ -1540,12 +1554,12 @@ extern uint8 v_401C0;
 extern uint8 fac_tia_tco; /* 430069: 0x401C2 */
 extern uint8 igab_adc;    /* 430069: 0x401C3 */
 extern uint8 v_401C4;
-extern uint8 v_401C7;
+extern uint8 iga_knk_diag_correction; /* 430069: 0x401C7 */
 extern uint8 v_401C9;
 extern uint8 v_401CB;
 extern uint8 v_401CF;
 extern uint8 iga_tia_tco_is; /* 430069: 0x401D1 */
-extern uint8 v_401D2;
+extern uint8 iga_toil_is_correction; /* 430069: 0x401D2 */
 extern uint8 iga_tco_st; /* 430069: 0x401D6 */
 extern uint8 v_401D8;
 extern uint8 v_401DB;
@@ -1580,7 +1594,8 @@ extern uint8 maf_knk; /* 430069: 0x403B7 */
 extern uint8 n_knk; /* 430069: 0x403B8 */
 extern uint8 iga_mv_1; /* 430069: 0x403D3 */
 extern uint8 iga_mv_2; /* 430069: 0x403D4 */
-extern uint8 v_403B9[6], v_403C3[6];
+extern uint8 knk_ad_cell_by_cyl[6]; /* 430069: 0x403B9 */
+extern uint8 iga_inc_knk_remainder[6]; /* 430069: 0x403C3 */
 extern uint8 cycnr_ad_adc_knk; /* 430069: 0x403D0 */
 extern uint8 cycnr_ad_rtd_knk; /* 430069: 0x403D1 */
 extern uint8 vls_up_afr_1_eol; /* 430069: 0x403DD */
@@ -1589,7 +1604,8 @@ extern uint8 vls_up_afl_1_eol; /* 430069: 0x403DF */
 extern uint8 vls_up_afl_2_eol; /* 430069: 0x403E0 */
 extern uint8 vls_down_afr_1_eol; /* 430069: 0x403E1 */
 extern uint8 vls_down_afr_2_eol; /* 430069: 0x403E2 */
-extern uint8 v_403D5, v_403DA, v_403DB;
+extern uint8 v_403DA, v_403DB;
+extern uint8 knk_ad_initial_reads_left; /* 430069: 0x403D5 */
 extern uint8 vls_down_afl_1_eol; /* 430069: 0x403E3 */
 extern uint8 vls_down_afl_2_eol; /* 430069: 0x403E4 */
 extern uint8 fac_lam_pu;  /* 430069: 0x403E5 */
@@ -1780,7 +1796,7 @@ extern uint8 maf_iga; /* 430069: 0xE32D; name inferred */
 extern uint8 x_E32F;
 extern uint8 x_E331;
 extern uint8 maf_hi8; /* 430069: 0xE33B; name inferred */
-extern uint8 x_E349;
+extern uint8 pvs_grd_hi; /* 430069: 0xE349 */
 extern uint8 x_E377;
 extern uint8 x_E386;
 extern uint8 iga_tco_ch_at; /* 430069: 0xE387; name inferred */
@@ -2103,7 +2119,8 @@ extern uint8 v_414FF, v_41523, v_4155C, v_41B74, v_41B84, v_41B85, v_41B86, v_41
 extern uint8 v_41B88, v_41B89, v_41B8A, v_41B8B, v_41B8C, v_u8_40824, v_u8_4288A, v_u8_arr_40C6A[];
 extern uint8 v_u8_arr_40DD8[], v_u8_arr_41B74[], v_u8_arr_4200B[], vb_40C0A, vb_40C0C, x_E003, x_E004, x_E007;
 extern uint8 x_E008, x_E009, x_E00A, x_E1A3, x_E1A4, x_E1A5, x_E1A8, x_E305;
-extern uint8 x_E319, x_E34B, x_E34D, x_E600, x_u8_EF00, xb_E2D6, xb_E2F4, y_403DB;
+extern uint8 x_E319, x_E34B, x_E600, x_u8_EF00, xb_E2D6, xb_E2F4, y_403DB;
+extern uint8 pvs_max_hi; /* 430069: 0xE34D */
 extern uint8 y_403FD, y_40402, y_40433, y_40D0F, y_40E7D;
 extern volatile uint16 ADCIC_FF98, ADCON_FFA0, CC7IC_F186, DPP0_FE00, ONES_FF1E, S0CON_FFB0, T1_FE52, T8_F052;
 extern volatile uint16 e_F162, e_F168, i_FDA0, i_vol_u16_FDAE, s_FE1A, x_vol_u16_E0FE, x_vol_u16_E378;

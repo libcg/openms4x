@@ -962,7 +962,7 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
                             } else {
                                 lam_diag_step_rdy = 1;
                             }
-                            p->pvs_grd_sum_dly = add_u16_sat(p->pvs_grd_sum_dly, x_E349);
+                            p->pvs_grd_sum_dly = add_u16_sat(p->pvs_grd_sum_dly, pvs_grd_hi);
                             if (p->pvs_grd_sum_dly > 0) {
                                 if (++p->m_40D11 > c_pvs_grd_dec_dly_sum) {
                                     p->m_40D11 = 0;
@@ -1346,7 +1346,7 @@ void lam_cat_monitor_step(void) /* 430069: 0x1DD90 */
             } else
                 b_FDB0_1 = 1;
 
-            p->pvs_grd_sum = add_u16_sat(p->pvs_grd_sum, x_E349);
+            p->pvs_grd_sum = add_u16_sat(p->pvs_grd_sum, pvs_grd_hi);
             if (p->pvs_grd_sum > 0) {
                 if (++p->pvs_grd_dec_ctl > c_pvs_grd_dec_sum) {
                     p->pvs_grd_dec_ctl = 0;

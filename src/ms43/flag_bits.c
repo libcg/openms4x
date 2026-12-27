@@ -9,7 +9,7 @@
 #include "globals.h"
 
 void flag_clear_v_ref_1_error(void) /* 430069: 0x13860 */ { lv_err_v_ref_1 = 0; }
-void flag_clr_fd1a_2(void) /* 430069: 0x1D95C */ { b_FD1A_2 = 0; }
+void flag_clr_fd1a_2(void) /* 430069: 0x1D95C */ { aj_pedal_window_active = 0; }
 void flag_request_cp_diag_step(void) /* 430069: 0x1F5DA */ { cp_diag_step_req = 1; }
 void flag_clr_fd26_10(void) /* 430069: 0x240B2 */ { b_FD26_10 = 0; }
 void flag_clr_fd32_14(void) /* 430069: 0x2D638 */ { b_FD32_14 = 0; }
