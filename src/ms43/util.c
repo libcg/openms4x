@@ -587,7 +587,7 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 #endif
 
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
-/* tco_reset_diag_to_start_temperature: tco_st_diag_reset with tco_st in place of tco_st, and flt_tco_model_ok cleared first */
+/* Same as tco_st_diag_reset, but clears flt_tco_model_ok first. */
 void tco_reset_diag_to_start_temperature(void) /* 430069: 0x42722 */
 {
     flt_tco_model_ok = 0;
