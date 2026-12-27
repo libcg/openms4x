@@ -170,7 +170,7 @@ void rpm_crank_vars_reset(void) /* 430069: 0x1279C */
     x_E0E8 = 0xFFFF;
     x_E0F8 = 0xFFFF;
     x_E0F6 = 0xFFFF;
-    v_40083 = 0;
+    eng_rpm_accel_prev = 0;
     eng_rpm_accel = 0;
 }
 
@@ -615,16 +615,16 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     lv_n_max = 0;
     maf = 0;
     isa_pwm_ctrl_active = 0;
-    b_FD36_10 = 0;
-    b_FD36_11 = 0;
-    b_FD36_12 = 0;
-    b_FD36_13 = 0;
-    b_FD36_14 = 0;
+    isa_d_active = 0;
+    isa_d_triggered = 0;
+    isa_i_boost_applied = 0;
+    isa_use_moving_i_limits = 0;
+    isa_moving_timer_started = 0;
     b_FD34_14 = 0;
     b_FD34_15 = 0;
-    b_FD36_15 = 0;
-    b_FD38_0 = 0;
-    b_FD38_1 = 0;
+    idle_rpm_err_filter_latched = 0;
+    isa_40ms_update = 0;
+    isa_first_idle_update = 0;
     x_E3B2 = 0;
     x_E3B4 = 0;
     x_E3F8 = 0;
@@ -708,7 +708,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     lv_cd_cop_2 = 0;
     lv_ci_cop_2 = 0;
     lv_cycnr_is = 0;
-    x_E3F6 = 0;
+    isa_ad_cycle_timer = 0;
     b_FD34_11 = 0;
     x_E3D0 = 0;
     if (b_FD24_7) {

@@ -179,7 +179,7 @@ void engine_speed_calc(void) /* 430069: 0x127DA; name inferred */
         v_40080 = n_32 = n_engine >> 5;
     x_E21A[cyl_idx_misfire] = x_E1F2;
     x_E1F2 = x_E59C;
-    v_40083 = eng_rpm_accel;
+    eng_rpm_accel_prev = eng_rpm_accel;
     s = cyl_period_ticks[i];
     s += cyl_period_ticks[cyl_idx_knock];
     s += cyl_period_ticks[cyl_idx_misfire];

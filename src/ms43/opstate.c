@@ -27,7 +27,8 @@ extern uint16 lam_mv_dif_cp; /* 430069: 0x40C5E */
 extern uint16 sum_crlc_ti_ad_fac_clc_1; /* 430069: 0x40D36 */
 extern uint16 sum_crlc_ti_ad_add_clc_2; /* 430069: 0x40EA2 */
 extern uint16 t_tooth_max; /* 430069: 0xE580 */
-extern uint16 v_40858, v_4090E, v_40910, v_40912, v_40C2C, x_E3C2, x_E406, x_E40C, x_E582, x_E584;
+extern uint16 v_4090E, v_40910, v_40912, v_40C2C, x_E3C2, x_E406, x_E40C, x_E582, x_E584;
+extern uint16 isapwm_slow_pu; /* 430069: 0x40858 */
 extern const uint8 c_accin_dly_4; /* 430069: 0x70ACA */
 extern const uint8 c_cycnr_supp_dyn_dly_er; /* 430069: 0x70B44 */
 extern const uint8 c_fac_cam_sp_in_isapwm_min; /* 430069: 0x70B52 */
@@ -194,7 +195,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                         tab_axis_x_u8_idx(ldpm_n_32_45, n_32);
                         x_E3DC = tab_curve_u8_idx(id_t_slow_pu_iga__n);
                         x_E3DE = tab_curve_u8_idx(id_t_slow_pu_isa__n);
-                        v_40858 = tab_curve_u16_idx(id_isapwm_slow_pu__n);
+                        isapwm_slow_pu = tab_curve_u16_idx(id_isapwm_slow_pu__n);
                         b_FD34_13 = 1;
                     }
                 }
@@ -222,7 +223,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                     iga_puc_deacc();
                 }
                 if ((b_FD2C_1 && n_32 >= ram_n_min_puc) ||
-                    (!(n_32 < n_hys_puc + ram_n_min_puc || b_FD36_10) &&
+                    (!(n_32 < n_hys_puc + ram_n_min_puc || isa_d_active) &&
                      (n_32 >= v_401AA || (n_32 < v_401AA && c_n_grd_min <= eng_rpm_accel)))) {
                     if (!b_FD2C_13) {
                         n_hys_puc = n_hys_min_puc;
@@ -350,7 +351,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             b_FD30_6 = 0;
             iga_ramp_decay_tmr = 0;
         } else {
-            if ((ign_ramp_en_flag = ign_ramp_en_flag | b_FD48_2) || b_FD36_10 || n_32 < ram_n_min_puc) {
+            if ((ign_ramp_en_flag = ign_ramp_en_flag | b_FD48_2) || isa_d_active || n_32 < ram_n_min_puc) {
                 if (n_engine >= n_end_is) {
                     ST_SET(0, 0, 0, 0, 1, 0);
                     warmup_enrich_stage = 0x10;
@@ -482,7 +483,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                 _bfld(sys_flags_fd9a, 0x0007, 0x0002);
                 i_FD98 = 4;
                 b_FD34_15 = 1;
-                b_FD38_2 = 0;
+                isa_tracking_min_rpm = 0;
                 b_FD34_14 = 1;
                 b_FD38_8 = 0;
                 cat_ch3_idle_timer_reset();

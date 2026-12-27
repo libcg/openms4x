@@ -112,7 +112,7 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
         break;
     case 2:
         tab_axis_x_u8(ldp_n_dif_spi__isapwm_n_sp_add_s, n_dif_spi);
-        v_41158 = (tab_curve_u8(ip_isapwm_n_sp_add_spi__n_dif_si) - OFS8_ZERO) << 5;
+        isapwm_n_sp_add_spi = (tab_curve_u8(ip_isapwm_n_sp_add_spi__n_dif_si) - OFS8_ZERO) << 5;
         tab_axis_x_u8(ldpm_tco_4, tco);
         isapwm = tab_curve_u16(ip_isapwm__tco);
         isapwm_dri = tab_curve_u16(ip_isapwm_dri__tco);
@@ -130,11 +130,11 @@ void map_sched_rr(void) /* 430069: 0x433D8; name inferred */
         acin_n_sp_add_heat = tab_curve_u16(ip_acin_n_sp_add_heat__tco);
         dri_acin_n_sp_add_heat = tab_curve_u16(ip_dri_acin_n_sp_add_heat__tco);
         n_sp_add_sif = mulfrac_s16(((uint8)n_dif_spi - OFS8_ZERO) << 3, tab_curve_u8(ip_fac_n_sp_add_sif__tco) << 8);
-        v_41158 = mulfrac_s16(v_41158, tab_curve_u8(ip_fac_isapwm_n_sp_add_sif__tco) << 8);
+        isapwm_n_sp_add_spi = mulfrac_s16(isapwm_n_sp_add_spi, tab_curve_u8(ip_fac_isapwm_n_sp_add_sif__tco) << 8);
         n_min_puc = tab_curve_u8(ip_n_min_puc__tco);
         iga_tco_is = tab_curve_u8(ip_iga_tco_is__tco);
         n_min_accin_puc = tab_curve_u8(ip_n_min_accin_puc__tco);
-        v_40892 = tab_curve_near_u16(DTAB_4EDA, tco);
+        isapwm_start_dec = tab_curve_near_u16(DTAB_4EDA, tco);
         tco_diag_select();
         break;
     case 3:
@@ -1144,7 +1144,7 @@ void task_queue_lo_push_21(void) /* 430069: 0x3179C; name inferred */
 		flag_task_q_lo_ovf = 1;
 		task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
 	}
-	x_E3F6 = 1;
+	isa_ad_cycle_timer = 1;
 	lv_cycnr_is = 1;
 	b_FD36_1 = 1;
 }

@@ -638,25 +638,25 @@ void pvs_bls_plaus(void) /* 430069: 0x246D4; name inferred */
 void is_ad_tps_cond(void) /* 430069: 0x31558; name inferred */
 {
     if (!opst_stop && !opst_start && tps_av <= c_tps_av_tol_is_ad) {
-        if (x_E3F6 == 0) {
-            x_E3F6 = c_t_cycnr_is;
+        if (isa_ad_cycle_timer == 0) {
+            isa_ad_cycle_timer = c_t_cycnr_is;
             b_FD36_1 = 0;
         }
     } else {
         lv_cycnr_is = 0;
-        x_E3F6 = 0;
+        isa_ad_cycle_timer = 0;
         b_FD34_11 = 0;
     }
     QPUSH(3);
-    if (n_engine <= v_40870) {
-        b_FD38_0 = 0;
+    if (n_engine <= isa_fast_update_rpm_limit) {
+        isa_40ms_update = 0;
         is_ad_tps_shift = 0;
         if ((main_loop_tick & 3) == 3)
-            b_FD38_0 = 1;
+            isa_40ms_update = 1;
         QPUSH(4);
     } else if ((main_loop_tick & 3) == 0) {
         is_ad_tps_shift = 2;
-        b_FD38_0 = 1;
+        isa_40ms_update = 1;
         QPUSH(4);
     }
 }

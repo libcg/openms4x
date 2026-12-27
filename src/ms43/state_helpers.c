@@ -22,7 +22,7 @@ void v40134_mask_clr(uint8 a) /* 430069: 0x2001A */ { v_40134 &= (uint8)~a; }
 void v40132_mask_set(uint8 a) /* 430069: 0x2004A */ { v_40132 |= a; }
 void v40132_mask_clr(uint8 a) /* 430069: 0x20052 */ { v_40132 &= (uint8)~a; }
 void cb_clear_v40480_pair(void) /* 430069: 0x243BC */ { v_40480 = 0; v_40481 = 0; }
-void cb_set_fd36_13_clr_14(void) /* 430069: 0x32888 */ { b_FD36_14 = 0; b_FD36_13 = 1; }
+void cb_set_fd36_13_clr_14(void) /* 430069: 0x32888 */ { isa_moving_timer_started = 0; isa_use_moving_i_limits = 1; }
 void cb_clear_vls_down_scg_count_1(void) /* 430069: 0x37FAC */ { vls_down_scg_diag_cnt_1 = 0; }
 void cb_clear_vls_down_scg_count_2(void) /* 430069: 0x37FB2 */ { vls_down_scg_diag_cnt_2 = 0; }
 void cb_clear_vls_up_diag_counts_1(void) /* 430069: 0x37FB8 */ { vls_up_scg_diag_cnt_1 = 0; vls_up_ol_diag_cnt_1 = 0; }

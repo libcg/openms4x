@@ -1220,7 +1220,7 @@ extern uint8 n_ecf_cor_fil; /* 430069: 0x40125 */
 extern uint8 n_perc; /* 430069: 0x40127 */
 extern uint8 n_perc_ecf; /* 430069: 0x40128 */
 extern uint8 v_40124, v_40126, v_40129;
-extern uint16 v_4085C;
+extern uint16 isapwm_ecf_target; /* 430069: 0x4085C */
 extern bit b_FD24_11, b_FD24_12;
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
 
@@ -1321,7 +1321,7 @@ void fuel_ecf_pwm_temp_step(void) /* 430069: 0x1F0AE */
                 else
                     ecfpwm_igk_off = w;
                 tab_axis_x_u8(ldp_ecfpwm_ecf__isapwm_ecf_add, ecfpwm_igk_off);
-                v_4085C = tab_curve_u16(ip_isapwm_ecf_add__ecfpwm);
+                isapwm_ecf_target = tab_curve_u16(ip_isapwm_ecf_add__ecfpwm);
                 if (b_FD8C_8)
                     ecfpwm_igk_off = v_40123;
                 ECF_PWM_START(ecfpwm_igk_off);

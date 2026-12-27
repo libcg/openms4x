@@ -21,7 +21,7 @@ extern sint16 isa_tco_cor(uint16 a, uint16 b, uint16 c, uint16 d);
 
 void isa_ad_update(void) /* 430069: 0x31A38; name inferred */
 {
-    if (b_FD38_0) {
+    if (isa_40ms_update) {
 #if SW_GEN >= 430055
         isapwm_mmv_is = lerp_s16(isapwm_mmv_is, isapwm_is, (uint16)c_isapwm_crlc_is << 8);
 #else   /* 430037: offset-binary form through lerp_u16 (no lerp_s16) */
@@ -36,21 +36,21 @@ void isa_ad_update(void) /* 430069: 0x31A38; name inferred */
         else
             lv_n_dyw = 0;
         if (lv_isapwm_dyw && lv_n_dyw) {
-            v_40854--;
-            if (v_40854 == 0) {
+            isa_ad_stable_cycles_left--;
+            if (isa_ad_stable_cycles_left == 0) {
                 isapwm_ad_is = isapwm_mmv_is;
-                v_40854 = c_dyw_cycnr_is;
+                isa_ad_stable_cycles_left = c_dyw_cycnr_is;
             }
         } else
-            v_40854 = c_dyw_cycnr_is;
+            isa_ad_stable_cycles_left = c_dyw_cycnr_is;
     }
     if (lv_cycnr_is && pvs_cor_rpl < c_thr_is) {
-        if (!((flag_at_in_gear && !b_FD9C_9 && !flag_ac_delay_armed && !b_FD9C_11) ||
-              (flag_ac_delay_armed && !b_FD9C_11 && !flag_at_in_gear && !b_FD9C_9))) {
-            if (!flag_ac_delay_armed && b_FD9C_11)
+        if (!((flag_at_in_gear && !flag_at_in_gear_prev && !flag_ac_delay_armed && !flag_ac_delay_armed_prev) ||
+              (flag_ac_delay_armed && !flag_ac_delay_armed_prev && !flag_at_in_gear && !flag_at_in_gear_prev))) {
+            if (!flag_ac_delay_armed && flag_ac_delay_armed_prev)
                 isapwm_accin_ad_mmv_is = isa_tco_cor(isapwm_accin_ad_mmv_is, c_isapwm_accin_min_ad_is, c_isapwm_accin_max_ad_is, c_tco_accin_ad_min_is);
-            else if ((flag_ac_delay_armed && !b_FD9C_11 && flag_at_in_gear && b_FD9C_9) ||
-                     (!flag_at_in_gear && b_FD9C_9 && !flag_ac_delay_armed && !b_FD9C_11))
+            else if ((flag_ac_delay_armed && !flag_ac_delay_armed_prev && flag_at_in_gear && flag_at_in_gear_prev) ||
+                     (!flag_at_in_gear && flag_at_in_gear_prev && !flag_ac_delay_armed && !flag_ac_delay_armed_prev))
                 isapwm_dri_ad_mmv_is = isa_tco_cor(isapwm_dri_ad_mmv_is, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
         } else
             isapwm_ad_mmv_is = isa_tco_cor(isapwm_ad_mmv_is, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
