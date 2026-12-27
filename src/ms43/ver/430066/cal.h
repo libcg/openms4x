@@ -376,9 +376,9 @@
 #define ldp_tia__n_vim_tia                                     (0x001D0748)   /* disa_flap_ctrl_update axis over tia */
 #define ip_n_vim_tia__tia                                      (0x001E3672)   /* disa_flap_ctrl_update n_engine correction curve (0x400 = none) */
 #define ldp_n_vim__pvs_fl_vim                                  (0x001D0B8A)   /* disa_flap_ctrl_update y axis over the corrected speed */
-#define id_pvs_fl_vim__n_vim                                   (0x001D1D8B)   /* disa_flap_ctrl_update curve compared with x_E34B */
-#define ldpm_n_vim_1                                           (0x001D0B9C)   /* disa_flap_ctrl_update y axis over v_411BC */
-#define ldp_maf__vim_pl                                        (0x001D0BAE)   /* disa_flap_ctrl_update x axis over v_411BA */
+#define id_pvs_fl_vim__n_vim                                   (0x001D1D8B)   /* disa_flap_ctrl_update curve compared with pvs_hi */
+#define ldpm_n_vim_1                                           (0x001D0B9C)   /* disa_flap_ctrl_update y axis over n_vim_hyst */
+#define ldp_maf__vim_pl                                        (0x001D0BAE)   /* disa_flap_ctrl_update x axis over maf_vim_hyst */
 #define id_vim_pl__n_vim__maf                                  (0x001D1F5D)   /* disa_flap_ctrl_update map: nonzero sets lv_vim */
 #define id_vim_fl__n_vim                                       (0x001D1F55)   /* disa_flap_ctrl_update curve: nonzero sets lv_vim */
 #define ldpm_n_32_6                                            (0x001D062D)   /* tps_dual_ch_plaus_diag axis over n_32 */

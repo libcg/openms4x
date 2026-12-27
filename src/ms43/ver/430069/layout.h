@@ -56,7 +56,7 @@
 #define EE_REC_V40706        (0x032E)   /* ee_store_rec_v40706 / ee_load_km_ctr: t_rel_can_es, temp_mmv_wall_stop_up.. */
 #define EE_REC_V41972        (0x0056)   /* ee_store_fault_store / ee_load_fault_store: v_41972, sys_ee_fault_flags, fault-monitor copies */
 #define EE_REC_XE1D4         (0x036C)   /* ee_store_rec_xe1d4 / ee_load_rec_xe1d4: vls_cyc_ratio_mv_1, ti_ad_cyl_lam_1_1.. */
-#define EE_REC_V40D60        (0x02F2)   /* ee_store_dly_ad / ee_load_dly_ad: cat_diag_1, t_dly_ad_2, bank m_40CC8 */
+#define EE_REC_V40D60        (0x02F2)   /* ee_store_dly_ad / ee_load_dly_ad: cat_diag_1, t_dly_ad_2, bank fac_cat_dly */
 #define EE_REC_V40C7C        (0x02E6)   /* ee_store_ti_ad / ee_load_ti_ad: ti_ad_add_1, ti_ad_fac_1, ti_ad_add_2, ti_ad_fac_2 */
 #define EE_REC_V40C0C        (0x028A)   /* ee_store_rec_v40c0c / ee_load_rec_v40c0c: v_40C0C, cam_ad_in.. */
 
