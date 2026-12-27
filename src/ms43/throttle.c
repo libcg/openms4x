@@ -1310,13 +1310,13 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
         (tq_limit_mode == 2 && pvs_tqi > pvs_driv_max)) {
 #endif
         pvs = pvs_tqi;
-    } else if (b_FD0A_3 && v_40FFF > x_E34B) {
+    } else if (b_FD0A_3 && v_40FFF > pvs_hi) {
         pvs = slew_u16(pvs_driv_max, pvs, tab_dcurve_w_u16(DTAB_4D34, pvs_driv_max));
     } else {
         pvs = pvs_driv_max;
         b_FD0A_3 = 0;
     }
-    thr = x_E34B;
+    thr = pvs_hi;
     thr_adapt_airflow_step();
 }
 

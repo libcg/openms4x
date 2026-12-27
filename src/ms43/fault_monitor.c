@@ -1922,17 +1922,17 @@ void fmon_maf_corr_plaus_diag(void) /* 430069: 0x3BDB2; name inferred */
 	if (flag_igk_on) {
 		if (n_32 < c_n_max_hfm_diag && n_32 > c_n_min_hfm_diag && maf_high_byte < c_maf_max_hfm_diag && maf_high_byte > c_maf_min_hfm_diag &&
 #if SW_GEN < 430055
-		    !b_FD94_7 && ((v37_40BEC | v37_40D4A) & 1) == 1 && !b37_FD48_5 && !b_FDB2_0 &&
+		    !cp_phase_active && ((v37_40BEC | v37_40D4A) & 1) == 1 && !b37_FD48_5 && !b_FDB2_0 &&
 #elif SW_VARIANT_70
-		    !b_FD94_7 && ((v70_40C74 | v70_40DD2) & 1) == 1 && !b70_FD4C_12 && !b_FDB2_0 &&
+		    !cp_phase_active && ((v70_40C74 | v70_40DD2) & 1) == 1 && !b70_FD4C_12 && !b_FDB2_0 &&
 #elif SW_GEN < 430056
-		    !b_FD94_7 && ((v55_40C36 | v55_40D94) & 1) == 1 && !b55_FD4A_2 && !b_FDB2_0 &&
+		    !cp_phase_active && ((v55_40C36 | v55_40D94) & 1) == 1 && !b55_FD4A_2 && !b_FDB2_0 &&
 #elif SW_GEN < 430064
-		    !b_FD94_7 && ((lam_state_2_bank_1_v56 | lam_state_2_bank_2_v56) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
+		    !cp_phase_active && ((lam_state_2_bank_1_v56 | lam_state_2_bank_2_v56) & 1) == 1 && !b56_FD4A_6 && !b_FDB2_0 &&
 #elif SW_GEN < 430066
-		    !b_FD94_7 && ((v64_40C4A | v64_40DB6) & 1) == 1 && !b64_FD4C_2 && !b_FDB2_0 &&
+		    !cp_phase_active && ((v64_40C4A | v64_40DB6) & 1) == 1 && !b64_FD4C_2 && !b_FDB2_0 &&
 #elif SW_GEN < 430069
-		    !b_FD94_7 && ((lam_state_2_bank_1 | lam_state_2_bank_2) & 1) == 1 && !b66_FD4C_14 && !b_FDB2_0 &&
+		    !cp_phase_active && ((lam_state_2_bank_1 | lam_state_2_bank_2) & 1) == 1 && !b66_FD4C_14 && !b_FDB2_0 &&
 #endif
 		    !flt_tia_plaus && !flt_cp_valve_stage && vanos_bank_a_state != 3 && !flt_crank_cam_sync && !b_FDB2_3 && !flt_vanos_any && !flt_tps_plaus && !flt_cp_purge_flow
 #if SW_GEN >= 430069

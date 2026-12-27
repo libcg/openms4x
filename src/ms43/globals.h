@@ -535,6 +535,20 @@ extern uint32 ccp_mta_addr;                  /* 430069: 0x41AB8; CCP Memory Tran
 #define lv_im_ef                                 b_FDCE_6
 #define lv_vim                                   b_FDCE_13
 
+/* Idle setpoint selection, intake switching and canister purge. */
+#define idle_cs_targets_latched                  b_FD38_3
+#define idle_ch_2_reduced                        b_FD38_4
+#define idle_ch_2_reduction_pending              b_FD38_5
+#define idle_dri_acin_hold                       b_FD38_8
+#define idle_ch_2_enabled                        b_FD38_9
+#define idle_bat_drive_hold                      b_FD38_10
+#define idle_heat_drive_hold                     b_FD38_11
+#define idle_speed_diag_override                 b_FD8C_9
+#define idle_entry_pending                       b_FD34_14
+#define vim_diag_override                        b_FD8C_6
+#define vim_output_cmd                           b_FDCC_13
+#define cp_phase_active                          b_FD94_7
+
 /* Fuel film, lambda delay correction and sensor plausibility. */
 #define tia_diag_span_reached                    b_FD4C_2
 #define tia_plaus_speed_met                      b_FD4C_3
@@ -904,7 +918,10 @@ extern uint16 v37_40CEA, v37_40E46, v37_40E48, v_404C4, v_404C6, v_404CC, v_404C
 extern uint16 v_404F0, v_404F2, v_40500, v_40510, v_40512, v_40518, v_4051A, v_40520, v_40522, v_40524;
 extern uint16 v_40526, v_40538, v_4053A, v_40540, v_40542, v_40548, v_4054A, v_4054C, v_4054E, v_4055A;
 extern uint16 v_4055C, v_4055E, v_40560, v_40562, v_40564, v_40566, v_40568, v_4056A, v_4056C, v_4056E;
-extern uint16 v_40570, v_40572, v_40574, v_40576, v_40578, v_4057A, v_4057C, v_4057E, v_4058C, v_4058E;
+extern uint16 v_40570, v_40572, v_40574, v_40578, v_4057C, v_4058C, v_4058E;
+extern uint16 diagcps_saved_lam_limit; /* 430069: 0x40576 */
+extern uint16 diagcps_saved_sum_limit; /* 430069: 0x4057A */
+extern uint16 diagcps_saved_maf_limit; /* 430069: 0x4057E */
 extern uint16 v_40590;
 extern uint16 v_40592;
 extern uint16 v_4059A;
@@ -955,24 +972,24 @@ extern uint16 t_rel_can_es; /* 430069: 0x40706 */
 extern uint16 v_40708;
 extern uint16 v_40712;
 extern uint16 v_40716;
-extern uint16 v_4071C;
-extern uint16 v_4071E;
+extern uint16 lam_mv_dif_cp_abs; /* 430069: 0x4071C */
+extern uint16 cppwm_max; /* 430069: 0x4071E */
 extern uint16 cppwm;     /* 430069: 0x40720 */
 extern uint16 cppwm_cps; /* 430069: 0x40722 */
 extern uint16 cppwm_max_cor; /* 430069: 0x40724 */
-extern uint16 v_40726;
-extern uint16 v_40728;
+extern uint16 lam_mv_dif_cp_latched_abs; /* 430069: 0x40726 */
+extern uint16 cppwm_clc_ref; /* 430069: 0x40728 */
 extern uint16 v_4072A;
-extern uint16 v_4072E;
+extern uint16 lam_tra_max_dif; /* 430069: 0x4072E */
 extern uint16 lam_mv_dif_cp_cor; /* 430069: 0x40730 */
 extern uint16 lammw_te_vers; /* 430069: 0x40736 */
-extern uint16 v_40738;
+extern uint16 cppwm_min; /* 430069: 0x40738 */
 extern uint16 lam_cp; /* 430069: 0x4073A */
-extern uint16 v_4073C;
+extern uint16 lam_cp_ref; /* 430069: 0x4073C */
 extern uint16 t_cp; /* 430069: 0x4073E */
 extern uint16 cppwm_clc; /* 430069: 0x40740 */
 extern uint16 lam_mv_beg; /* 430069: 0x40742 */
-extern uint16 v_40744;
+extern uint16 t_diagcps_n_3; /* 430069: 0x40744 */
 extern uint16 ti_cyl_lam_2_5; /* 430069: 0x40750 */
 extern uint16 ti_cyl_lam_1_3; /* 430069: 0x40752 */
 extern uint16 ti_cyl_lam_2_6; /* 430069: 0x40754 */
@@ -998,7 +1015,7 @@ extern uint16 t_sum_rst_fsd_2; /* 430069: 0x4083A */
 extern uint16 v_40834;
 extern uint16 v_40836;
 extern uint16 iga_cs_is; /* 430069: 0x4083E */
-extern uint16 v_40840;
+extern uint16 iga_cs_is_ramp; /* 430069: 0x40840 */
 extern uint16 v_40846;
 extern uint16 v_40848;
 extern uint16 isa_ad_stable_cycles_left; /* 430069: 0x40854 */
@@ -1040,7 +1057,7 @@ extern uint16 idle_rpm_err_prev_3; /* 430069: 0x408DA */
 extern sint16 tqi_min_isa_diag; /* 430069: 0x408C2 */
 extern sint16 tqi_max_isa_diag; /* 430069: 0x408C4 */
 extern sint16 n_dif_mmv; /* 430069: 0x408DC */
-extern uint16 v_408E2;
+extern uint16 n_sp_is_diag; /* 430069: 0x408E2 */
 extern uint16 n_sp_add_sif; /* 430069: 0x408E6 */
 extern uint16 ov_isapwm_ini_i_st; /* 430069: 0x408E8 */
 extern uint16 dri_acin_n_sp_is;       /* 430069: 0x408EA */
@@ -1052,7 +1069,7 @@ extern uint16 acin_n_sp_add_heat;     /* 430069: 0x408F4 */
 extern uint16 n_sp_is_base;                /* 430069: 0x408F6 */
 extern uint16 vb_mmv; /* 430069: 0x408F8 */
 extern uint16 n_sp_add_bas; /* 430069: 0x408FA */
-extern uint16 v_4090C;
+extern uint16 bat_charge_hyst; /* 430069: 0x4090C */
 extern uint16 v_40926;
 extern uint16 v_40948;
 extern uint16 v_4094A;
@@ -1173,7 +1190,9 @@ extern uint16 cycnr_st; /* 430069: 0x4119C */
 extern uint16 cycnr_st_ast; /* 430069: 0x4119E */
 extern uint16 ti_fl; /* 430069: 0x411A0 */
 extern uint16 km_ctr_supp_st; /* 430069: 0x411CA */
-extern uint16 v_411BA, v_411BC, v_411BE, v_411C2, v_411CC;
+extern uint16 v_411BE, v_411C2, v_411CC;
+extern uint16 maf_vim_hyst; /* 430069: 0x411BA */
+extern uint16 n_vim_hyst; /* 430069: 0x411BC */
 extern volatile uint16 v_411C0;
 extern uint16 v_411CE, v_411D0, v_411D2, v_4126A, v_41282, v_412B2, v_41372, v_4137E, v_413DE, v_413EA;
 extern uint16 cur_dmtl; /* 430069: 0x41AFC */
@@ -1347,7 +1366,7 @@ extern uint16 t_dly_iga_tra; /* 430069: 0xE3BE */
 extern uint16 ctr_dly_safm_diag_intr; /* 430069: 0xE3C0 */
 extern uint16 x_E3C4;
 extern uint16 t_ch_ti; /* 430069: 0xE3C6; name inferred */
-extern uint16 x_E3C8;
+extern uint16 cp_phase_timer; /* 430069: 0xE3C8 */
 extern uint16 x_E3CC;
 extern uint16 t_iga_ch; /* 430069: 0xE3CE; name inferred */
 extern uint16 x_E3D0;
@@ -1368,7 +1387,9 @@ extern uint16 isa_ad_cycle_timer; /* 430069: 0xE3F6 */
 extern uint16 aj_pedal_window_timer; /* 430069: 0xE3F8 */
 extern uint16 x_E3FC;
 extern uint16 x_E3FE;
-extern uint16 x_E402, x_E408, x_E40A, x_E40E, x_E410, x_E412, x_E414, x_E416, x_E418, x_E404;
+extern uint16 x_E402, x_E40A, x_E40E, x_E410, x_E412, x_E414, x_E416, x_E404;
+extern uint16 diagcps_timer; /* 430069: 0xE408 */
+extern uint16 t_max_lam_ld; /* 430069: 0xE418 */
 extern uint16 t_mis_min_puc; /* 430069: 0xE400 */
 extern uint16 x_E41A, x_E41C, x_E41E, x_E420, x_E422, x_E424, x_E428, x_E42A, x_E42C, x_E432;
 extern uint16 tipr_cst; /* 430069: 0xE46E */
@@ -1411,7 +1432,8 @@ extern uint16 maf_count_b; /* 430069: 0xE56C */
 extern uint16 x_E574, x_E576, x_E578, x_E59C, x_E5AE, x_E5E6, x_E5EC[], x_E628, x_E62A, x_E62C;
 extern uint16 x_E62E, x_E630, x_E632, x_E638, x_E63A, x_E63C, x_E63E, x_E644, x_E646, x_E648;
 extern uint16 x_E654[15], x_E67A, x_E688, x_E7FC, x_E7FE, x_EF10[56];
-extern uint32 i_F63E, i_F642, i_F646, v_4084E, v_408FC, v_40DAC, v_40F1A, v_41AEE;
+extern uint32 i_F63E, i_F642, i_F646, v_4084E, v_40DAC, v_40F1A, v_41AEE;
+extern uint32 bat_charge_accum; /* 430069: 0x408FC */
 extern uint32 x_E2DC, x_E2E0, x_E2EC, x_E42E, x_E44E, x_E452, x_E456, x_E512;
 extern uint32 x_E672, x_E676, x_E680, x_E684;
 extern uint32 maf_sum_a; /* 430069: 0xE562 */
@@ -1528,12 +1550,13 @@ extern uint8 v_4011F;
 extern uint8 v_40120;
 extern uint8 ecfpwm_igk_off; /* 430069: 0x40121 */
 extern uint8 v_40123;
-extern uint8 v_4012A;
+extern uint8 sum_t_cp_2; /* 430069: 0x4012A */
 extern uint8 fac_ramp_cp; /* 430069: 0x4012B */
 extern uint8 v_4012C;
 extern uint8 v_4012D;
 extern uint8 state_t_sdl_cp; /* 430069: 0x40136 */
-extern uint8 v_40130, v_40131, v_40132, v_40133, v_40134, v_40135;
+extern uint8 v_40130, v_40132, v_40133, v_40134, v_40135;
+extern uint8 fac_inc_cor_cp; /* 430069: 0x40131 */
 extern uint8 sum_cppwm_diagcps; /* 430069: 0x40139 */
 extern uint8 sum_diag_diagcps; /* 430069: 0x4013B */
 extern uint8 ctr_pvs_bls; /* 430069: 0x40154 */
@@ -1596,7 +1619,7 @@ extern uint8 isapwm_tco_fac_is; /* 430069: 0x401EA */
 extern uint8 n_dif_spi;         /* 430069: 0x401ED */
 extern uint8 v_401EE;
 extern uint8 v_401F1;
-extern uint8 v_401F9;
+extern uint8 idle_duration_ticks; /* 430069: 0x401F9 */
 extern uint8 v_401FA[6], v_40200[6], v_4020A, v_4020B;
 extern uint8 idle_sp_mode_prev; /* 430069: 0x401F7 */
 extern sint8 v_40206, v_40207, v_40208, v_40209;   /* cam setpoint factors, stored as value - 0x80 */
@@ -2040,11 +2063,14 @@ extern uint16 isapwm_ad_mmv_is; /* 430069: 0x40882 */
 extern uint16 isapwm_is; /* 430069: 0x40888 */
 extern uint16 isapwm_dri_ad_mmv_is; /* 430069: 0x4088C */
 extern uint16 isapwm_accin_ad_mmv_is; /* 430069: 0x40894 */
-extern uint16 v_40904, v_40906, v_40908;
+extern uint16 n_sp_add_cha_cdn_bat; /* 430069: 0x40904 */
+extern uint16 dri_n_sp_add_cha_cdn_bat; /* 430069: 0x40906 */
+extern uint16 acin_n_sp_add_cha_cdn_bat; /* 430069: 0x40908 */
 extern uint16 maf_int_diag_afl; /* 430069: 0x40C24 */
 extern uint16 maf_int_diag_afr; /* 430069: 0x40C26 */
 extern uint16 lam_1_bitword_1; /* 430069: 0x40C6A */
-extern uint16 v_4090A, v_40C0A, v_40C0C, v_40C6E, v_40C70;
+extern uint16 v_40C0A, v_40C0C, v_40C6E, v_40C70;
+extern uint16 dri_acin_n_sp_add_cha_cdn_bat; /* 430069: 0x4090A */
 extern uint16 tib_1; /* 430069: 0x40DA6 */
 extern uint16 ti_cop_cbk_1; /* 430069: 0x40DA8 */
 extern uint16 r_ls_up_1; /* 430069: 0x40DC8 */
@@ -2149,7 +2175,8 @@ extern uint8 v_414FF, v_41523, v_4155C, v_41B74, v_41B84, v_41B85, v_41B86, v_41
 extern uint8 v_41B88, v_41B89, v_41B8A, v_41B8B, v_41B8C, v_u8_40824, v_u8_4288A, v_u8_arr_40C6A[];
 extern uint8 v_u8_arr_40DD8[], v_u8_arr_41B74[], v_u8_arr_4200B[], vb_40C0A, vb_40C0C, x_E003, x_E004, x_E007;
 extern uint8 x_E008, x_E009, x_E00A, x_E1A3, x_E1A4, x_E1A5, x_E1A8, x_E305;
-extern uint8 x_E319, x_E34B, x_E600, x_u8_EF00, xb_E2D6, xb_E2F4, y_403DB;
+extern uint8 x_E319, x_E600, x_u8_EF00, xb_E2D6, xb_E2F4, y_403DB;
+extern uint8 pvs_hi; /* 430069: 0xE34B */
 extern uint8 pvs_max_hi; /* 430069: 0xE34D */
 extern uint8 y_403FD, y_40402, y_40433, y_40D0F, y_40E7D;
 extern volatile uint16 ADCIC_FF98, ADCON_FFA0, CC7IC_F186, DPP0_FE00, ONES_FF1E, S0CON_FFB0, T1_FE52, T8_F052;

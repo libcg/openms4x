@@ -203,7 +203,7 @@ void ds2_diag_state_reset(void) /* 430069: 0x1F5B4 */
 {
     sum_cppwm_diagcps = 0;
     sum_diag_diagcps = 0;
-    v_40744 = 0;
+    t_diagcps_n_3 = 0;
     diag_tev_flags &= 0xC440;
     if (ds2_act_purge_state != 1) {
         b_FD96_7 = 1;
@@ -1833,11 +1833,11 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
             if (idle_acr_rpm_below_max()) {
                 n = ds2_rx_arg1;
                 if (n == DS2_ARG_ON || n == DS2_ARG_OFF) {
-                    b_FD8C_6 = 1;
+                    vim_diag_override = 1;
                     if (n == DS2_ARG_ON)
-                        b_FDCC_13 = 1;
+                        vim_output_cmd = 1;
                     else
-                        b_FDCC_13 = 0;
+                        vim_output_cmd = 0;
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
             } else
@@ -1895,8 +1895,8 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
             if (idle_acr_diag_cond_check()) {
                 n = ds2_rx_arg1;
                 if (n >= c_acr_diag_set_is_min && n <= c_acr_diag_set_is_max) {
-                    b_FD8C_9 = 1;
-                    v_408E2 = n << 5;
+                    idle_speed_diag_override = 1;
+                    n_sp_is_diag = n << 5;
                     lv_req_shiftlock = 1;
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
@@ -2375,9 +2375,9 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
             ds2_reply_param_err();
         break;
     case 0x88:
-        if (b_FD8C_6) {
-            b_FD8C_6 = 0;
-            b_FDCC_13 = !nzb((uint8)((uint8)lv_vim ^ 1));
+        if (vim_diag_override) {
+            vim_diag_override = 0;
+            vim_output_cmd = !nzb((uint8)((uint8)lv_vim ^ 1));
         }
         break;
     case 0x8A:
@@ -2413,9 +2413,9 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
             ds2_reply_param_err();
         break;
     case 0x90:
-        if (b_FD8C_9) {
-            b_FD8C_9 = 0;
-            v_408E2 = 0;
+        if (idle_speed_diag_override) {
+            idle_speed_diag_override = 0;
+            n_sp_is_diag = 0;
         }
         break;
     case 0x91:

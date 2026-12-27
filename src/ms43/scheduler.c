@@ -1630,10 +1630,10 @@ void sched_task_o2_heater_env(void) /* 430069: 0x58A56; name inferred */
 		v_400BC = 0;
 	}
 	if (opst_idle) {
-		if (v_401F9 < 0xFF)
-			v_401F9++;
+		if (idle_duration_ticks < 0xFF)
+			idle_duration_ticks++;
 	} else {
-		v_401F9 = 0;
+		idle_duration_ticks = 0;
 	}
 	if (c_conf_cha_cdn_bat == 3 || (c_conf_cha_cdn_bat == 2 && cfg_trans_auto) ||
 	    (c_conf_cha_cdn_bat == 1 && !cfg_trans_auto))

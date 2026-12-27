@@ -62,8 +62,8 @@ void lam_mv_dif_cp_calc(sint16 d) /* 430069: 0x20AEE; name inferred */
         t = 0x5000;
     cp_lam_adapt_err = limit_s16_signed(t, c_lam_mv_dif_max_cp_1) + OFS16_ZERO;
     lam_mv_dif_cp = limit_s16_signed(t, c_lam_mv_dif_max_cp_1) + OFS16_ZERO;
-    v_4073C = lam_cp;
-    v_40728 = cppwm_clc;
+    lam_cp_ref = lam_cp;
+    cppwm_clc_ref = cppwm_clc;
 }
 
 void lam_ti_update(uint16 k) /* 430069: 0x20B58; name inferred */
@@ -435,8 +435,12 @@ void lam_ctl_init(void) /* 430069: 0x59422; name inferred */
     vls_ini_check(v_u8_arr_40DD8);
 }
 
+/* This bit gates delay control while i_FDB0 holds the bank's lam_state_2.
+   The catalyst monitor below reuses the scratch word for other flags. */
+#define lam_dly_active b_FDB0_8
+
 /* lam_bank_trim_clamp_step (037 f37_40F60): per-bank step over block B, banks 1..eol_test_mode (b_FD40_5 = bank 2), when flag_eol_mode_active.
-   The bank's flag words lam_state_1 / lam_state_2 are worked on in i_FDAE / i_FDB0 and written back. With b_FDB0_8 and
+   The bank's flag words lam_state_1 / lam_state_2 are worked on in i_FDAE / i_FDB0 and written back. With lam_dly_active and
    lam_diag_step_rdy, maf inside the window of the two curves over n_32 (430069: and the bank's b_FD3E_0 / b_FD3E_1
    clear) sets cat_diag_sf bit 13 and moves t_dly_ad_mmv toward m_40CBC by the fraction c_crlc_dly_ad_mmv, limited to cal_c_t_dly_ad_max..cal_c_t_dly_ad_min;
    otherwise bit 13 is cleared. */
@@ -462,7 +466,7 @@ void lam_bank_trim_clamp_step(void) /* 430069: 0x5A376 */
                 i_FDAE = p->lam_state_1;
                 i_FDB0 = p->lam_state_2;
             }
-            if (b_FDB0_8 && lam_diag_step_rdy) {
+            if (lam_dly_active && lam_diag_step_rdy) {
                 tab_axis_x_u8(ldpm_n_32_21, n_32);
                 if (tab_curve_u16(ip_maf_dly_ad_min__n) <= maf && tab_curve_u16(ip_maf_dly_ad_max__n) >= maf
 #if SW_GEN >= 430064
@@ -712,7 +716,7 @@ void lam_ctrl_main_step(void) /* 430069: 0x59842 */
             }
         }
 
-        if (b_FDB0_8) {
+        if (lam_dly_active) {
             tab_axis_x_u16(cal_ldpm_n_7, n_engine);
             tab_axis_y_u8(cal_ldpm_maf_4, maf_high_byte);
             /* Downstream voltage error feeds both delay terms. The P term
@@ -923,30 +927,30 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
         skip_5bccc:;
         }
 
-        if (!b_FD40_5 && b_FDB0_8) {
+        if (!b_FD40_5 && lam_dly_active) {
                 if (flt_o2_dn_bank1 || flt_o2_dn_bank1 || b_FDC2_1 || b_FDC0_15 || b_FDC2_3) {
                     p->t_dly_p = p->t_dly_i.s = p->t_dly_ad = 0;
-                    b_FDB0_8 = 0;
+                    lam_dly_active = 0;
                     lam_diag_step_rdy = 0;
                 }
                 if (flt_o2_heat_up_b1 || b_FDB4_9 || flt_o2_up_bank1 || flt_o2_up_b1_diag || flt_o2_up_b1_stuck ||
                     b_FDBC_14 || flt_o2_heat_dn_b1 || b_FDB6_0 || b_FDB4_15 || b_FDB4_14 ||
                     !b_FDAE_6 || p->cat_diag >= c_cat_diag_max_dly || (FMON(FLT_035).st & FMON_ST_CYCLED) ||
                     p->r_ls_down.w >= c_r_ls_down_dly_max || lv_err_vls_down_act_chk_1 || (teg_dew_energy_b1 >> 8) <= (uint16)c_temp_min_cat_dly) {
-                    b_FDB0_8 = 0;
+                    lam_dly_active = 0;
                     lam_diag_step_rdy = 0;
                 }
-        } else if (b_FDB0_8) {
+        } else if (lam_dly_active) {
                 if (flt_o2_dn_bank2 || flt_o2_dn_bank2 || b_FDC2_2 || b_FDC2_0 || b_FDC2_4) {
                     p->t_dly_p = p->t_dly_i.s = p->t_dly_ad = 0;
-                    b_FDB0_8 = 0;
+                    lam_dly_active = 0;
                     lam_diag_step_rdy = 0;
                 }
             if (flt_o2_heat_up_b2 || b_FDB4_11 || flt_o2_up_bank2 || flt_o2_up_b2_diag || flt_o2_up_b2_stuck ||
                 b_FDBC_15 || flt_o2_heat_dn_b2 || b_FDB6_10 || b_FDB6_9 || b_FDB6_8 ||
                 !b_FDAE_6 || p->cat_diag >= c_cat_diag_max_dly || (FMON(FLT_044).st & FMON_ST_CYCLED) ||
                 p->r_ls_down.w >= c_r_ls_down_dly_max || lv_err_vls_down_act_chk_2 || (teg_dew_energy_b2 >> 8) <= (uint16)c_temp_min_cat_dly) {
-                b_FDB0_8 = 0;
+                lam_dly_active = 0;
                 lam_diag_step_rdy = 0;
             }
         }
@@ -956,7 +960,7 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
         else
             p->maf_int_dly = 0;
 
-        if (b_FDB0_8) {
+        if (lam_dly_active) {
             if (b_FDAE_3 && !scratch_bit1 && !b_FDAE_14 && !b_FDB0_4) {
                 tab_axis_x_u8(ldpm_n_32_21, n_32);
                 if (tab_curve_u16(ip_maf_lam_dly_i_max__n) > maf &&
@@ -1001,19 +1005,19 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
                     }
                 } else {
                     if (p->maf_int_dly > c_maf_int_min_dly) {
-                        b_FDB0_8 = 1;
+                        lam_dly_active = 1;
                     } else {
-                        b_FDB0_8 = 0;
+                        lam_dly_active = 0;
                         lam_diag_step_rdy = 0;
                     }
                 }
             } else {
-                b_FDB0_8 = 0;
+                lam_dly_active = 0;
                 lam_diag_step_rdy = 0;
             }
         }
 
-        if (!b_FDB0_8)
+        if (!lam_dly_active)
             p->vls_down_dly_filtered.w = (uint16)p->vls_down << 8;
         if (!b_FDAE_8 && (uint8)(p->sum_p_jump - p->sum_p_ls_diag) >= 2)
             b_FDAE_8 = 1;
@@ -1023,6 +1027,8 @@ void lam_sensor_diag_step(void) /* 430069: 0x59E68 */
     }
 }
 
+
+#undef lam_dly_active
 
 /* lam_cat_monitor_fsm (037 f37_1EBCA): rear O2 / catalyst monitor state machine on current bank (v_40C68). */
 #if SW_GEN >= 430055

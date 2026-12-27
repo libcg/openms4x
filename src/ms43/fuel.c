@@ -1129,7 +1129,7 @@ uint16 fuel_lam_closed_loop_step(uint16 *p) /* 430069: 0x5A486 */
                     if ((uint16 *)v_4071A == p)
                         v_4071A[LA_B3] = v_4071A[LA_C5b];
                 }
-                x_E418 = c_t_max_lam_ld;
+                t_max_lam_ld = c_t_max_lam_ld;
                 if ((cyl_fuel_cut_mask & 0x3F) || (inh_swi_iv & 0x1FFF)) {
                     cppwm = 0;
                     cp_lam_adapt_err = 0x8000;
@@ -1190,12 +1190,12 @@ uint16 fuel_lam_closed_loop_step(uint16 *p) /* 430069: 0x5A486 */
                     if (b_FD92_4) {
                         b_FD94_9 = 1;
                         b_FD92_4 = 0;
-                        x_E418 = 0;
+                        t_max_lam_ld = 0;
                         v_4071A[LA_C6] = v_4071A[LA_C5b];
                     } else if (b_FD92_6) {
                         b_FD94_11 = 1;
                         b_FD92_6 = 0;
-                        x_E418 = 0;
+                        t_max_lam_ld = 0;
                         v_4071A[LA_C6] = v_4071A[LA_C5b];
                     }
                 }

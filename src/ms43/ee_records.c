@@ -1567,8 +1567,8 @@ void ee_load_battery_charge_condition(void) /* 430069: 0x32A94 */
         bat_charge_cond = *(uint8 *)p;
     else
         bat_charge_cond = c_cha_cdn_bat_ini;
-    v_4090C = (uint16)bat_charge_cond << 8;
-    v_408FC = (uint32)bat_charge_cond * 0x0708;
+    bat_charge_hyst = (uint16)bat_charge_cond << 8;
+    bat_charge_accum = (uint32)bat_charge_cond * 0x0708;
 }
 
 void ee_store_battery_charge_condition(void) /* 430069: 0x32B08 */

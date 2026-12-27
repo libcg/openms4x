@@ -489,7 +489,7 @@ bit cps_diag_tco_cond(void) /* 430069: 0x1F5DE; name inferred */
     }
     b_FD96_2 = 0;
     cp_diag_step_req = 0;
-    x_E408 = 0;
+    diagcps_timer = 0;
     if (ds2_act_purge_state != 1)
         b_FD96_10 = 1;
     ds2_session_active = 0;

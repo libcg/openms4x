@@ -106,22 +106,22 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
         (c_conf_cha_cdn_bat == 1 && !cfg_trans_auto)) {
         ee_load_battery_charge_condition();
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40908 = tab_curve_u16(ip_acin_n_sp_add_ccb__cha_cdn_ba);
+        acin_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_acin_n_sp_add_ccb__cha_cdn_ba);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_4090A = tab_curve_u16(ip_dri_acin_n_sp_add_ccb__cha_cd);
+        dri_acin_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_dri_acin_n_sp_add_ccb__cha_cd);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40906 = tab_curve_u16(ip_dri_n_sp_add_cha_cdn_bat__cha);
+        dri_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_dri_n_sp_add_cha_cdn_bat__cha);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40904 = tab_curve_u16(ip_n_sp_add_cha_cdn_bat__cha_cdn);
+        n_sp_add_cha_cdn_bat = tab_curve_u16(ip_n_sp_add_cha_cdn_bat__cha_cdn);
     } else {
         bat_charge_cond = 0;
-        v_4090C = 0;
-        v_408FC = 0;
+        bat_charge_hyst = 0;
+        bat_charge_accum = 0;
         cha_cdn_bat_grd = 0;
-        v_40908 = 0;
-        v_4090A = 0;
-        v_40906 = 0;
-        v_40904 = 0;
+        acin_n_sp_add_cha_cdn_bat = 0;
+        dri_acin_n_sp_add_cha_cdn_bat = 0;
+        dri_n_sp_add_cha_cdn_bat = 0;
+        n_sp_add_cha_cdn_bat = 0;
     }
     vb_mmv = 0x89D0;
     pedal_etc_predrive_diag();

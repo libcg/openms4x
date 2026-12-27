@@ -140,11 +140,11 @@ extern const uint8 c56_70C24, c56_70C23;
 #define LAM_HOLD_ON  c_t_dly_fuc_can_off
 #endif
 
-/* Snapshot lam_mv_dif_cp high byte into v_40130 and x_E3C8 into t_cp. */
+/* Snapshot lam_mv_dif_cp high byte into v_40130 and cp_phase_timer into t_cp. */
 void dmtl_lam_diff_snapshot(void) /* 430069: 0x2005C */
 {
     v_40130 = lam_mv_dif_cp >> 8;
-    t_cp = x_E3C8;
+    t_cp = cp_phase_timer;
 }
 
 void dmtl_main(void) /* 430069: 0x46F40 */
@@ -743,7 +743,7 @@ void dmtl_main(void) /* 430069: 0x46F40 */
             t_vb_dly_dmtl--;
         lv_ena_main_dmtl_fuc = (uint8)(FMON(FLT_155).st & 4) == 0 && ecu_sys_state == 4 && lv_ena_leak_dmtl && (lv_err_amp || amb_press > c_amp_dmtl_max) &&
             (can_rx_slot1_valid || c_conf_cru_main_swi != 0 || (tam_s8 > c_tam_dmtl_min && tam_s8 <= c_tam_dmtl_max)) &&
-            (b_FD2C_15 || tco_st >= c_tco_st_dmtl_min) && v_40726 < c_lam_mv_dif_cp_dmtl_max &&
+            (b_FD2C_15 || tco_st >= c_tco_st_dmtl_min) && lam_mv_dif_cp_latched_abs < c_lam_mv_dif_cp_dmtl_max &&
             (dmtl_ref_phase_en || dmtl_fault_latched || (dmtl_run_inhibit && !lv_ftl_dmtl_min)) && (flag_vs_valid || vs < c_vs_dmtl_max) &&
             v_400FD != 2 && !dmtl_eol_test_req && b_FD68_0;
         if (!lv_ftl_dmtl_max && (dmtl_run_inhibit || dmtl_ref_phase_en || dmtl_fault_latched) && v_41B3C >= c_t_ast_dmtl_max && lv_ena_main_dmtl_fuc)

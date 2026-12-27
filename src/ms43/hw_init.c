@@ -620,7 +620,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     isa_i_boost_applied = 0;
     isa_use_moving_i_limits = 0;
     isa_moving_timer_started = 0;
-    b_FD34_14 = 0;
+    idle_entry_pending = 0;
     b_FD34_15 = 0;
     idle_rpm_err_filter_latched = 0;
     isa_40ms_update = 0;
@@ -672,7 +672,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     lam_bank_accum_init();
     lam_ch_ctrl_flags_init();
     x_E3A6 = 0;
-    x_E3C8 = 0;
+    cp_phase_timer = 0;
     cps_flags = 0;
     i_FD92 = 0;
     lam_mv_dif_cp = OFS16_ZERO;
@@ -799,8 +799,8 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #endif
     b_FD4C_13 = 0;
-    v_411BC = 0;
-    v_411BA = 0;
+    n_vim_hyst = 0;
+    maf_vim_hyst = 0;
     v_40C1A = v_40846 = 0x8000;   /* one chained statement */
     b_FD30_5 = 0;
     er_calc();

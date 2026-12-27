@@ -20,14 +20,19 @@ extern uint8 sum_p_jump_1; /* 430069: 0x40D2F */
 extern uint8 sum_p_ramp_intr_1; /* 430069: 0x40D30 */
 extern uint8 sum_p_jump_2; /* 430069: 0x40E9D */
 extern uint8 sum_p_ramp_intr_2; /* 430069: 0x40E9E */
-extern uint8 v_401A6, v_401A7, v_401F5, x_E321, x_E323;
+extern uint8 v_401A6, v_401A7, x_E321, x_E323;
+extern uint8 n_sp_ch_2_update_countdown; /* 430069: 0x401F5 */
 extern uint16 n_end_is; /* 430069: 0x408E0 */
 extern uint16 maf_int_puc; /* 430069: 0x40C2E */
 extern uint16 lam_mv_dif_cp; /* 430069: 0x40C5E */
 extern uint16 sum_crlc_ti_ad_fac_clc_1; /* 430069: 0x40D36 */
 extern uint16 sum_crlc_ti_ad_add_clc_2; /* 430069: 0x40EA2 */
 extern uint16 t_tooth_max; /* 430069: 0xE580 */
-extern uint16 v_4090E, v_40910, v_40912, v_40C2C, x_E3C2, x_E406, x_E40C, x_E582, x_E584;
+extern uint16 v_40C2C, x_E3C2, x_E406, x_E582, x_E584;
+extern uint16 n_sp_ch_2_target; /* 430069: 0x4090E */
+extern uint16 n_sp_ch_2_add; /* 430069: 0x40910 */
+extern uint16 n_sp_ch_2_step; /* 430069: 0x40912 */
+extern uint16 t_ch_2_n_sp; /* 430069: 0xE40C */
 extern uint16 isapwm_slow_pu; /* 430069: 0x40858 */
 extern const uint8 c_accin_dly_4; /* 430069: 0x70ACA */
 extern const uint8 c_cycnr_supp_dyn_dly_er; /* 430069: 0x70B44 */
@@ -136,7 +141,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             ign_ramp_en_flag = 0; b_FD4E_1 = 0;
             ti_ast = 0;
             ti_bank_decay_1 = 0; ti_bank_decay_2 = 0;
-            x_E3C8 = 0;
+            cp_phase_timer = 0;
             cps_flags = 0;
             i_FD92 = 0;
             lam_mv_dif_cp = 0x8000;
@@ -157,8 +162,8 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                 warmup_enrich_stage = 4;
                 _bfld(sys_flags_fd9a, 0x0007, 0x0002);
                 i_FD98 = 0x20;
-                b_FD34_14 = 1;
-                b_FD38_8 = 0;
+                idle_entry_pending = 1;
+                idle_dri_acin_hold = 0;
                 b_FD2E_12 = 1;
                 cat_ch3_idle_timer_reset();
             } else {
@@ -290,8 +295,8 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                 b_FD30_2 = 0;
                 t_slow_pu_iga = 0;
                 t_slow_pu_isa = 0;
-                b_FD34_14 = 1;
-                b_FD38_8 = 0;
+                idle_entry_pending = 1;
+                idle_dri_acin_hold = 0;
                 ST_CLRDIAG;
                 ign_ramp_init_flag = 0;
                 iga_ramp_decay_tmr = 0;
@@ -362,8 +367,8 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                     warmup_enrich_stage = 4;
                     _bfld(sys_flags_fd9a, 0x0007, 0x0002);
                     i_FD98 = 0x1000;
-                    b_FD34_14 = 1;
-                    b_FD38_8 = 0;
+                    idle_entry_pending = 1;
+                    idle_dri_acin_hold = 0;
                     b_FD2E_12 = 1;
                     cat_ch3_idle_timer_reset();
                 }
@@ -398,7 +403,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             ti_bank_decay_1 = 0; ti_bank_decay_2 = 0;
             isa_ad_limit();
             b_FD34_15 = 0; b_FD36_7 = 0; b_FD36_6 = 0;
-            x_E3C8 = 0;
+            cp_phase_timer = 0;
             cps_flags = 0;
             i_FD92 = 0;
             lam_mv_dif_cp = 0x8000;
@@ -415,7 +420,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             iga_lgrd_ch();
             ST_ADAPT;
             b_FD30_5 = 1;
-            b_FD38_8 = 0;
+            idle_dri_acin_hold = 0;
         } else if (!ST_ON) {
             ST_SET(0, 0, 0, 1, 0, 0);
             warmup_enrich_stage = 8;
@@ -434,7 +439,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             b_FD2E_12 = 1;
             wall_film_enabled = 1;
             x_E3C2 = 0;
-            b_FD38_8 = 0;
+            idle_dri_acin_hold = 0;
 #if SW_GEN >= 430055
             v_40189 = 0;
 #endif
@@ -456,7 +461,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             b_FD30_5 = 1;
             wall_film_enabled = 1;
             x_E3C2 = 0;
-            b_FD38_8 = 0;
+            idle_dri_acin_hold = 0;
 #if SW_GEN >= 430055
             v_40189 = 0;
 #endif
@@ -484,8 +489,8 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
                 i_FD98 = 4;
                 b_FD34_15 = 1;
                 isa_tracking_min_rpm = 0;
-                b_FD34_14 = 1;
-                b_FD38_8 = 0;
+                idle_entry_pending = 1;
+                idle_dri_acin_hold = 0;
                 cat_ch3_idle_timer_reset();
                 wall_film_enabled = 0;
                 x_E3C2 = c_t_ti_tra_pas;
@@ -502,10 +507,10 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             if (cfg_o2_dn_present)
                 x_E406 = c_tia_tco_ex_diag;
             t_ast = 0;
-            x_E3C8 = c_t_cp_1;
+            cp_phase_timer = c_t_cp_1;
             state_t_sdl_cp = 1;
             b_FD94_13 = 1;
-            b_FD94_7 = 1;
+            cp_phase_active = 1;
 #if SW_GEN >= 430055
             _atomic(1);
 #endif
@@ -525,7 +530,7 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             sum_crlc_ti_ad_add_clc_2 = 0;
             sum_crlc_ti_ad_fac_clc_1 = 0;
             sum_crlc_ti_ad_add_clc_2 = 0;
-            v_4012A = 0;
+            sum_t_cp_2 = 0;
             ov_fac_ramp_cp = 0x10;
             b_FD24_13 = 0;
             tab_axis_x_u8_idx(ldpm_toil_3, toil);
@@ -572,29 +577,29 @@ void opstate_mode_update(void) /* 430069: 0x2A3EC */
             if (vehicle_speed_u8 <= c_vs_max_ch_2) {
                 tab_axis_x_u8(tbl_ldpm_tco_st_2, tco_st);
                 tab_axis_y_u16(ldpm_km_ctr_1, km_ctr);
-                if ((x_E40C = tab_map_u16(ip_t_ch_2_n_sp__tco_st__km_ctr)) != 0) {
+                if ((t_ch_2_n_sp = tab_map_u16(ip_t_ch_2_n_sp__tco_st__km_ctr)) != 0) {
                     tab_axis_x_u8(ldpm_tco_st_3, tco_st);
                     tab_axis_y_u16(ldpm_km_ctr_1, km_ctr);
                     if (flag_at_in_gear)
-                        v_4090E = tab_map_u16(ip_dri_n_sp_add_ch_2__tco_st__km);
+                        n_sp_ch_2_target = tab_map_u16(ip_dri_n_sp_add_ch_2__tco_st__km);
                     else
-                        v_4090E = tab_map_u16(ip_n_sp_add_ch_2__tco_st__km_ctr);
-                    b_FD38_9 = 1;
+                        n_sp_ch_2_target = tab_map_u16(ip_n_sp_add_ch_2__tco_st__km_ctr);
+                    idle_ch_2_enabled = 1;
                     if (vehicle_speed_u8 > c_vs_max_ch_2_intr) {
-                        b_FD38_4 = 1;
-                        v_4090E = mulfrac_u16(v_4090E, (uint16)c_fac_ch_2_n_sp_red << 8);
+                        idle_ch_2_reduced = 1;
+                        n_sp_ch_2_target = mulfrac_u16(n_sp_ch_2_target, (uint16)c_fac_ch_2_n_sp_red << 8);
                     } else
-                        b_FD38_4 = 0;
-                    v_40912 = (uint16)c_n_sp_lgrd_is << 3;
-                    v_401F5 = 0;
-                    b_FD38_5 = 0;
+                        idle_ch_2_reduced = 0;
+                    n_sp_ch_2_step = (uint16)c_n_sp_lgrd_is << 3;
+                    n_sp_ch_2_update_countdown = 0;
+                    idle_ch_2_reduction_pending = 0;
                 }
             } else {
-                v_4090E = 0;
-                b_FD38_9 = 0;
-                b_FD38_4 = 0;
+                n_sp_ch_2_target = 0;
+                idle_ch_2_enabled = 0;
+                idle_ch_2_reduced = 0;
             }
-            v_40910 = v_4090E;
+            n_sp_ch_2_add = n_sp_ch_2_target;
             opst_flag_fd5c1_set();
 #if SW_GEN >= 430055
             b_FD50_12 = 0;
@@ -815,9 +820,9 @@ void eng_rough_run_segment_calc(void) /* 430069: 0x29A00; name inferred */
 	}
 }
 
-/* disa_flap_ctrl_update (037 0x4A3DA): a tia-corrected engine speed and maf, each latched into v_411BC / v_411BA once it
-   moves by more than its threshold, select a map that sets or clears lv_vim (copied to b_FDCC_13 unless
-   b_FD8C_6 holds it); cleared during start (opst_stop / opst_start) or below the c_tco_min_vim coolant threshold. */
+/* disa_flap_ctrl_update (037 0x4A3DA): a tia-corrected engine speed and maf, each latched into n_vim_hyst / maf_vim_hyst once it
+   moves by more than its threshold, select a map that sets or clears lv_vim (copied to vim_output_cmd unless
+   vim_diag_override holds it); cleared during start (opst_stop / opst_start) or below the c_tco_min_vim coolant threshold. */
 extern const uint16 c_n_hys_vim; /* 430069: 0x707A4 */
 extern const uint8 c_maf_hys_vim; /* 430069: 0x70BC8 */
 extern const uint8 c_tco_min_vim; /* 430069: 0x70D0D */
@@ -828,38 +833,38 @@ void disa_flap_ctrl_update(void) /* 430069: 0x2FED6; name inferred */
 
 	tab_axis_x_u8(ldp_tia__n_vim_tia, tia);
 	n = add_u16_s16_sat(n_engine, tab_curve_u16(ip_n_vim_tia__tia) - 0x400);
-	if (absdiff_u16(n, v_411BC) > c_n_hys_vim)
-		v_411BC = n;
-	if (absdiff_u16(maf, v_411BA) > (uint16)c_maf_hys_vim << 8)
-		v_411BA = maf;
+	if (absdiff_u16(n, n_vim_hyst) > c_n_hys_vim)
+		n_vim_hyst = n;
+	if (absdiff_u16(maf, maf_vim_hyst) > (uint16)c_maf_hys_vim << 8)
+		maf_vim_hyst = maf;
 	if (opst_stop || opst_start || tco < c_tco_min_vim) {
 		lv_vim = 0;
-		if (!b_FD8C_6)
-			b_FDCC_13 = 0;
+		if (!vim_diag_override)
+			vim_output_cmd = 0;
 	} else {
 		tab_axis_y_u16_idx(ldp_n_vim__pvs_fl_vim, n);
-		if (tab_curve_u8_idx(id_pvs_fl_vim__n_vim) > x_E34B) {
-			tab_axis_y_u16_idx(ldpm_n_vim_1, v_411BC);
-			tab_axis_x_u16_idx(ldp_maf__vim_pl, v_411BA);
+		if (tab_curve_u8_idx(id_pvs_fl_vim__n_vim) > pvs_hi) {
+			tab_axis_y_u16_idx(ldpm_n_vim_1, n_vim_hyst);
+			tab_axis_x_u16_idx(ldp_maf__vim_pl, maf_vim_hyst);
 			if (tab_map_u8_idx(id_vim_pl__n_vim__maf) == 0) {
 				lv_vim = 0;
-				if (!b_FD8C_6)
-					b_FDCC_13 = 0;
+				if (!vim_diag_override)
+					vim_output_cmd = 0;
 			} else {
 				lv_vim = 1;
-				if (!b_FD8C_6)
-					b_FDCC_13 = 1;
+				if (!vim_diag_override)
+					vim_output_cmd = 1;
 			}
 		} else {
-			tab_axis_y_u16_idx(ldpm_n_vim_1, v_411BC);
+			tab_axis_y_u16_idx(ldpm_n_vim_1, n_vim_hyst);
 			if (tab_curve_u8_idx(id_vim_fl__n_vim) == 0) {
 				lv_vim = 0;
-				if (!b_FD8C_6)
-					b_FDCC_13 = 0;
+				if (!vim_diag_override)
+					vim_output_cmd = 0;
 			} else {
 				lv_vim = 1;
-				if (!b_FD8C_6)
-					b_FDCC_13 = 1;
+				if (!vim_diag_override)
+					vim_output_cmd = 1;
 			}
 		}
 	}

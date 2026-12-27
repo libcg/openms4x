@@ -371,7 +371,7 @@ void ign_trim_state_init(void) /* 430069: 0x2C27C */
     b_FD36_8 = 0;
     iga_trim_blend = OFS16_ZERO;
     iga_tra_knk = 0x80;
-    v_40926 = v_40840 = iga_cs_is = 0x8000;
+    v_40926 = iga_cs_is_ramp = iga_cs_is = 0x8000;
     iga_mv_knk = 0x80;
     iga_ch = 0x80;
     iga_ch_2 = 0x80;

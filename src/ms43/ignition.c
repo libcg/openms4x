@@ -87,7 +87,7 @@ extern const uint16 c_iga_lgrd_3; /* 430069: 0x706AE */
 extern const uint8 fc_70B9F;
 extern const uint16 c_iga_lgrd_1; /* 430069: 0x706AA */
 extern uint8 iga_ch_3; /* 430069: 0xE383 */
-extern uint8 v_401D5;
+extern uint8 iga_cs_is_target; /* 430069: 0x401D5 */
 extern bit b_FD38_3;
 extern volatile uint16 v_vol_40926, x_vol_E2B4;
 extern uint8 x_u8_E2B3;
@@ -409,33 +409,33 @@ corr_done:
 
         }
         /* common corrections */
-        if (b_FD38_3 && !vanos_ex_timer_done) {
+        if (idle_cs_targets_latched && !vanos_ex_timer_done) {
 #if SW_GEN >= 430064
             b_FD32_15 = 1;
 #endif
-            v_40840 = sub_u16_sat(v_40840, c_iga_lgrd_cs_is << v_40425);
-            if (HI_BYTE(v_40840) <= v_401D5) {
-                HI_BYTE(v_40840) = v_401D5;
-                LO_BYTE(v_40840) = 0;
+            iga_cs_is_ramp = sub_u16_sat(iga_cs_is_ramp, c_iga_lgrd_cs_is << v_40425);
+            if (HI_BYTE(iga_cs_is_ramp) <= iga_cs_is_target) {
+                HI_BYTE(iga_cs_is_ramp) = iga_cs_is_target;
+                LO_BYTE(iga_cs_is_ramp) = 0;
             }
 #if SW_GEN >= 430064
             v_4084A = c_708C0;
 #endif
-            iga_cs_is = mul_s16_shr8_sat(v_40840 + 0x8000, tab_dcurve_w_u8(c_6C70C, idle_rpm_err + 0x8000) << 1) + 0x8000;
+            iga_cs_is = mul_s16_shr8_sat(iga_cs_is_ramp + 0x8000, tab_dcurve_w_u8(c_6C70C, idle_rpm_err + 0x8000) << 1) + 0x8000;
 #if SW_GEN >= 430064
         } else if (v_4084A == 0) {
             b_FD32_15 = 0;
 #else
         } else {
 #endif
-            if (v_40840 < 0x8000) {
-                v_40840 = add_u16_sat(v_40840, cal_c_iga_lgrd_cs_is << v_40425);
-                if (v_40840 > 0x8000) {
-                    iga_cs_is = v_40840 = 0x8000;
+            if (iga_cs_is_ramp < 0x8000) {
+                iga_cs_is_ramp = add_u16_sat(iga_cs_is_ramp, cal_c_iga_lgrd_cs_is << v_40425);
+                if (iga_cs_is_ramp > 0x8000) {
+                    iga_cs_is = iga_cs_is_ramp = 0x8000;
                 } else
-                    iga_cs_is = mul_s16_shr8_sat(v_40840 + 0x8000, tab_dcurve_w_u8(c_6C70C, idle_rpm_err + 0x8000) << 1) + 0x8000;
+                    iga_cs_is = mul_s16_shr8_sat(iga_cs_is_ramp + 0x8000, tab_dcurve_w_u8(c_6C70C, idle_rpm_err + 0x8000) << 1) + 0x8000;
             } else {
-                iga_cs_is = v_40840 = 0x8000;
+                iga_cs_is = iga_cs_is_ramp = 0x8000;
             }
         }
 #if SW_GEN >= 430064   /* 430037: no v_4084A / x_E2C6 / v_40848 block */
@@ -1066,7 +1066,8 @@ extern uint8 x_E305;
 extern uint8 iga_asr; /* 430069: 0x40020 */
 extern uint8 iga_dif_1; /* 430069: 0x4021D */
 extern uint8 iga_dif_2; /* 430069: 0x4021E */
-extern uint8 v_40021, v_40022;
+extern uint8 v_40021;
+extern uint8 iga_optm_tco_2; /* 430069: 0x40022 */
 extern uint8 iga_1___6; /* 430069: 0x403B5 */
 extern uint8 v_40438;
 extern uint8 v_u8_arr_403A2[6], i_u8_arr_FBAB[6];
@@ -1443,14 +1444,14 @@ void ign_angle_main_calc(void) /* 430069: 0x35C84 */
 #endif
     iga_mv_1 = ((uint8)~iga_1 + (uint8)~iga_2 + (uint8)~iga_3) / 3;
     if (iga_asr < v_40021 && iga_mv_1 < v_40021)
-        iga_dif_1 = sub_u8_sat(v_40022, v_40021);
+        iga_dif_1 = sub_u8_sat(iga_optm_tco_2, v_40021);
     else
-        iga_dif_1 = sub_u8_sat(v_40022, iga_mv_1);
+        iga_dif_1 = sub_u8_sat(iga_optm_tco_2, iga_mv_1);
     iga_mv_2 = ((uint8)~iga_6 + (uint8)~iga_5 + (uint8)~iga_4) / 3;
     if (iga_asr < v_40021 && iga_mv_2 < v_40021)
-        iga_dif_2 = sub_u8_sat(v_40022, v_40021);
+        iga_dif_2 = sub_u8_sat(iga_optm_tco_2, v_40021);
     else
-        iga_dif_2 = sub_u8_sat(v_40022, iga_mv_2);
+        iga_dif_2 = sub_u8_sat(iga_optm_tco_2, iga_mv_2);
     v_401C0 = ((uint16)iga_mv_1 + iga_mv_2) >> 1;
 #if SW_GEN >= 430055
     if (flt_crank_sensor) {
