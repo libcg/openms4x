@@ -535,6 +535,20 @@ extern uint32 ccp_mta_addr;                  /* 430069: 0x41AB8; CCP Memory Tran
 #define lv_im_ef                                 b_FDCE_6
 #define lv_vim                                   b_FDCE_13
 
+/* Fuel film, lambda delay correction and sensor plausibility. */
+#define tia_diag_span_reached                    b_FD4C_2
+#define tia_plaus_speed_met                      b_FD4C_3
+#define tia_plaus_idle_met                       b_FD4C_4
+#define tia_plaus_load_met                       b_FD4C_6
+#define tco_span_test_done                       b_FD4A_10
+#define wall_film_enabled                        b_FD4E_0
+#define ti_bank_decay_1                          b_FD4E_2
+#define ti_bank_decay_2                          b_FD4E_3
+#define n_dly_stable                             b_FDA8_2
+#define maf_dly_stable                           b_FDA8_9
+#define lam_dly_p_in_range                       b_FD40_6
+#define fsd_low_maf_inhibit                      b_FD40_3
+
 /* Pedal gradient thresholds and anti-jerk timing. */
 #define pvs_grd_above_tra_knk                    b_FD44_10
 #define pvs_grd_above_iga_tra                    b_FD42_14
@@ -1087,7 +1101,10 @@ extern uint16 vls_cycnr_afr_ratio_mv_2; /* 430069: 0x40F00 */
 extern uint16 vls_cycnr_afl_ratio_mv_2; /* 430069: 0x40F02 */
 extern uint16 ti_bank_2; /* 430069: 0x40F18 */
 extern uint16 v_40F2E, v_40F30, v_40F32, v_40F34;
-extern uint16 v_40F4E, v_40F54, v_40F56, v_40F6E, v_40F70, v_40F72, v_40F74, v_40F76, v_40F78;
+extern uint16 v_40F6E, v_40F70, v_40F72, v_40F74, v_40F76, v_40F78;
+extern uint16 fsd_pu_reac_timer; /* 430069: 0x40F4E */
+extern uint16 t_dly_reac_fsd_maf; /* 430069: 0x40F54 */
+extern uint16 t_maf_min_fsd; /* 430069: 0x40F56 */
 extern uint16 v_40F7A, v_40F7C, v_40F86, v_40F88, v_40F8A, v_40F8C, v_40F8E, v_40F90, v_40F92, v_40F94;
 extern uint16 v_40FAE, v_40FB0, v_40FB2, v_40FB4, v_40FB6, v_40FB8, v_40FBA, v_40FBC, v_40FC6, v_40FC8;
 extern uint16 v_40FCA;
@@ -1129,9 +1146,9 @@ extern uint16 isapwm_n_sp_add_spi; /* 430069: 0x41158 */
 extern uint16 v_tco_b; /* 430069: 0x4115C; name inferred */
 extern uint16 v_tco;   /* 430069: 0x4115E */
 extern uint16 v_41162;
-extern uint16 v_41164;
-extern uint16 v_41166;
-extern uint16 v_41168;
+extern uint16 tia_plaus_speed_time; /* 430069: 0x41164 */
+extern uint16 tia_plaus_idle_time; /* 430069: 0x41166 */
+extern uint16 tia_plaus_load_time; /* 430069: 0x41168 */
 extern uint16 ti_slow_wf_thd_min; /* 430069: 0x4116A */
 extern uint16 ti_fast_wf_thd_min; /* 430069: 0x4116C */
 extern uint16 ov_ti_cop_1; /* 430069: 0x4116E */
@@ -1213,7 +1230,9 @@ extern uint16 x_E090, x_E0E6, x_E0E8;
 extern uint16 state_sa_diag_err; /* 430069: 0xE10E */
 extern uint16 saf_diag_min; /* 430069: 0xE112 */
 extern uint16 saf_diag_max; /* 430069: 0xE114 */
-extern uint16 x_E0F6, x_E0F8, x_E104, x_E116;
+extern uint16 x_E104, x_E116;
+extern uint16 t_seg_sum_current; /* 430069: 0xE0F6 */
+extern uint16 t_seg_sum_previous; /* 430069: 0xE0F8 */
 extern uint16 saf_kgh_diag; /* 430069: 0xE11C */
 extern uint16 ctr_safm_diag; /* 430069: 0xE11E */
 extern uint16 saf_kgh_dif_sav_diag; /* 430069: 0xE126 */
@@ -1307,13 +1326,15 @@ extern uint16 maf_kgh_diag; /* 430069: 0xE326 */
 extern uint16 maf; /* 430069: 0xE33A */
 extern uint16 x_E35A;
 extern uint16 t_puc_int_ect_diag; /* 430069: 0xE360 */
-extern uint16 x_E364;
-extern uint16 x_E366;
-extern uint16 x_E368;
-extern uint16 x_E36A;
-extern uint16 x_E36C;
-extern uint16 x_E36E;
-extern uint16 x_E370, x_E372, x_E380, x_E382, x_E38A, x_E38E, x_E394;
+extern uint16 ti_fast_wf_state_lo; /* 430069: 0xE364 */
+extern uint16 ti_fast_wf_state_hi; /* 430069: 0xE366 */
+extern uint16 ti_slow_wf_state_lo; /* 430069: 0xE368 */
+extern uint16 ti_slow_wf_state_hi; /* 430069: 0xE36A */
+extern uint16 ti_pvs_wf_state_lo; /* 430069: 0xE36C */
+extern uint16 ti_pvs_wf_state_hi; /* 430069: 0xE36E */
+extern uint16 x_E380, x_E382, x_E38A, x_E38E, x_E394;
+extern uint16 ti_pvs_wf_prev; /* 430069: 0xE370 */
+extern uint16 ti_pvs_wf_filter_gain; /* 430069: 0xE372 */
 extern uint16 t_seg_cor_1_6; /* 430069: 0xE396 */
 extern uint16 nl_1___6; /* 430069: 0xE398 */
 extern uint16 x_E39A, x_E39C, x_E3A6, x_E3A8, x_E3AA, x_E3AC, x_E3AE, x_E3D4;
@@ -1476,7 +1497,7 @@ extern uint8 v_40054;
 extern uint8 v_40055;
 extern uint8 v_40056;
 extern uint8 n_32; /* 430069: 0x4007F */
-extern uint8 v_40080;
+extern uint8 n_32_idle; /* 430069: 0x40080 */
 extern sint8 eng_rpm_accel_prev; /* 430069: 0x40083 */
 extern uint8 v_40081, v_40085, v_40086, v_4008E;
 extern uint8 v_4008F;
@@ -1532,7 +1553,7 @@ extern uint8 mis_nr_off_iv; /* 430069: 0x40199 */
 extern uint8 v_401A1;
 extern uint8 v_401A2;
 extern uint8 v_401A3;
-extern uint8 v_401A4;
+extern uint8 tia_st; /* 430069: 0x401A4 */
 extern uint8 n_max_tol_st;    /* 430069: 0x401A5 */
 extern uint8 n_min_accin_puc; /* 430069: 0x401A6 */
 extern uint8 n_min_puc;       /* 430069: 0x401A7 */
@@ -1611,7 +1632,7 @@ extern uint8 vls_down_afl_2_eol; /* 430069: 0x403E4 */
 extern uint8 fac_lam_pu;  /* 430069: 0x403E5 */
 extern uint8 lam_tco_min; /* 430069: 0x403E6 */
 extern uint8 t_max_ls;    /* 430069: 0x403E7 */
-extern uint8 v_403E9;
+extern uint8 t_min_puc_dly; /* 430069: 0x403E9 */
 extern uint8 n_max; /* 430069: 0x403ED */
 extern uint8 n_max_max; /* 430069: 0x403EE */
 extern uint8 v_403EF;
@@ -1657,7 +1678,16 @@ extern uint8 tia_st_prev; /* 430069: 0x4043F */
 extern uint8 v_40440;
 extern uint8 v_40441;
 extern uint8 v_40442;
-extern uint8 v_40443, v_40445, v_40446, v_40447, v_40448, v_40449, v_4044A, v_4044B, v_4044C, v_4044D;
+extern uint8 tia_diag_span; /* 430069: 0x40443 */
+extern uint8 tco_raw_diag_span; /* 430069: 0x40445 */
+extern uint8 tco_raw_diag_min; /* 430069: 0x40446 */
+extern uint8 tco_raw_diag_max; /* 430069: 0x40447 */
+extern uint8 tco_model_diag_span; /* 430069: 0x40448 */
+extern uint8 tco_model_diag_min; /* 430069: 0x40449 */
+extern uint8 tco_model_diag_max; /* 430069: 0x4044A */
+extern uint8 tia_diag_min; /* 430069: 0x4044B */
+extern uint8 tia_diag_max; /* 430069: 0x4044C */
+extern uint8 tia_plaus_idle_count; /* 430069: 0x4044D */
 extern uint8 v_4044F;
 extern uint8 tco_st; /* 430069: 0x40450 */
 extern uint8 toil_max; /* 430069: 0x40451 */

@@ -163,13 +163,13 @@ void rpm_crank_vars_reset(void) /* 430069: 0x1279C */
     sint16 i;
     n_32 = 0;
     n_engine = 0;
-    v_40080 = 0;
+    n_32_idle = 0;
     rpm_from_period = 0;
     for (i = 0; i < 6; i++)
         cyl_period_ticks[i] = 0xFFFF;
     x_E0E8 = 0xFFFF;
-    x_E0F8 = 0xFFFF;
-    x_E0F6 = 0xFFFF;
+    t_seg_sum_previous = 0xFFFF;
+    t_seg_sum_current = 0xFFFF;
     eng_rpm_accel_prev = 0;
     eng_rpm_accel = 0;
 }
@@ -644,8 +644,8 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     ign_ramp_en_flag = 0;
     b_FD4E_1 = 0;
     ti_ast = 0;
-    b_FD4E_2 = 0;
-    b_FD4E_3 = 0;
+    ti_bank_decay_1 = 0;
+    ti_bank_decay_2 = 0;
     full_load_state = 0;
     iga_tra_knk = 0x80;
     lv_tra_iga = 0;

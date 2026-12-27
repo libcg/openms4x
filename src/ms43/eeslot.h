@@ -42,7 +42,7 @@ struct ee_rec_v40d60 {
     sint16 v40e2c;      /* bank 1 adaptation value */
     uint16 v40d60;
     uint16 v40ece;
-    uint16 m40cc8[2];   /* BANK_B(0/1).m_40CC8 */
+    uint16 fac_cat_dly_bank[2];   /* BANK_B(0/1).fac_cat_dly */
     uint16 chk;
 };
 

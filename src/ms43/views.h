@@ -301,4 +301,11 @@
 #define nr_ip_maf_fraction                         x_u8_E31C
 #define nr_ip_maf_index                            x_E31D
 #define maf_mes_hi                                 x_E31F
+
+/* Full-width filter states also accessed as individual words. */
+#define ti_fast_wf_state                         x_s32_E364
+#define ti_slow_wf_state                         x_s32_E368
+#define ti_pvs_wf_state                          x_s32_E36C
+#define maf_dly_filter                           v_u32_40F46
+#define n_dly_filter                             v_u32_40F4A
 #endif

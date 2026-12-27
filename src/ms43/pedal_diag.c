@@ -455,16 +455,16 @@ void pvs_diag(void) /* 430069: 0x135EC */
 }
 
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
-/* Load FLT_007 monitor status into b_FDB2_7 and latch tco_st into v_40446/7. */
+/* Load the FLT_007 monitor status and seed both coolant ranges with the start temperature. */
 void pedal_flt007_tco_latch(void) /* 430069: 0x426CE */
 {
     flagrec_load(FMON_REC(FLT_007));
     b_FDB2_7 = fmon_fault_active;
-    v_40446 = v_40447 = tco_st;
-    v_40449 = v_4044A = tco_st;
-    v_40445 = 0;
-    v_40448 = 0;
-    b_FD4A_10 = 0;
+    tco_raw_diag_min = tco_raw_diag_max = tco_st;
+    tco_model_diag_min = tco_model_diag_max = tco_st;
+    tco_raw_diag_span = 0;
+    tco_model_diag_span = 0;
+    tco_span_test_done = 0;
 }
 #endif
 

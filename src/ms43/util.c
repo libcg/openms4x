@@ -564,7 +564,7 @@ void n_425D2(uint8 *p)
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_diag_bounds_init_a(void) /* 430069: 0x426B0 */ {
 #if SW_GEN >= 430069
-    v_4044B = v_4044C = v_401A4;
+    tia_diag_min = tia_diag_max = tia_st;
     v_40441 = v_40442 = tco;
 #else
     v_40441 = v_40442 = 0x40;
@@ -575,11 +575,11 @@ void tco_diag_bounds_init_a(void) /* 430069: 0x426B0 */ {
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_st_diag_reset(void) /* 430069: 0x426FE */
 {
-    v_40446 = v_40447 = tco_st;
-    v_40449 = v_4044A = tco_st;
-    v_40445 = 0;
-    v_40448 = 0;
-    b_FD4A_10 = 0;
+    tco_raw_diag_min = tco_raw_diag_max = tco_st;
+    tco_model_diag_min = tco_model_diag_max = tco_st;
+    tco_raw_diag_span = 0;
+    tco_model_diag_span = 0;
+    tco_span_test_done = 0;
 }
 #endif
 
@@ -588,17 +588,17 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 void tco_reset_diag_to_start_temperature(void) /* 430069: 0x42722 */
 {
     flt_tco_model_ok = 0;
-    v_40446 = v_40447 = tco_st;
-    v_40449 = v_4044A = tco_st;
-    v_40445 = 0;
-    v_40448 = 0;
-    b_FD4A_10 = 0;
+    tco_raw_diag_min = tco_raw_diag_max = tco_st;
+    tco_model_diag_min = tco_model_diag_max = tco_st;
+    tco_raw_diag_span = 0;
+    tco_model_diag_span = 0;
+    tco_span_test_done = 0;
 }
 #endif
 
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_diag_bounds_init_b(void) /* 430069: 0x42750 */ {
-    v_4044C = v_4044B = v_401A4;
+    tia_diag_max = tia_diag_min = tia_st;
 #if SW_GEN >= 430069
     v_40441 = v_40442 = tco;
 #endif
@@ -630,8 +630,8 @@ void fuel_wallfilm_start_init(void) /* 430069: 0x45434 */
     if (b_FD4E_5)
         ov_ti_cast_rest = tab_dcurve_b_u8(DTAB_4F24, tco);
     b_FD4E_1 = 1;
-    b_FD4E_2 = 1;
-    b_FD4E_3 = 1;
+    ti_bank_decay_1 = 1;
+    ti_bank_decay_2 = 1;
 }
 
 void fuel_wf_flag_fd4c13_set(void) /* 430069: 0x45470 */ { b_FD4C_13 = 1; }

@@ -704,7 +704,7 @@ void idle_air_flow_ctrl_step(void) /* 430069: 0x30560 */
         if (opst_idle)
             tab_axis_x_u8(ldpm_n_32_11, (uint8)(n_sp_is >> 5));
         else
-            tab_axis_x_u8(ldpm_n_32_11, v_40080);
+            tab_axis_x_u8(ldpm_n_32_11, n_32_idle);
         isapwm_sap = tab_curve_u16(ip_isapwm_sap__n);
         if (b_FD46_13 && !isa_sap_transient_loaded) {
             isapwm_tra_sap = tab_curve_u16(ip_isapwm_sap_tra__n) + 0x8000;
@@ -731,7 +731,7 @@ void idle_air_flow_ctrl_step(void) /* 430069: 0x30560 */
     idle_air_mass_sp = add_u16_s16_sat(idle_air_mass_sp, v_40864);
 
     if (idle_sp_mode == 6) {
-        tab_axis_x_u8(ldp_n_32__isapwm_n_sp_min, v_40080);
+        tab_axis_x_u8(ldp_n_32__isapwm_n_sp_min, n_32_idle);
         tab_axis_y_u16(ldp_n_sp_dif__isapwm_n_sp_min, n_sp_dif_vb);
         idle_air_mass_sp = add_u16_sat(idle_air_mass_sp, tab_map_u16(ip_isapwm_n_sp_min__n__sp_dif_vb));
     }
@@ -925,7 +925,7 @@ void isa_load_and_pvs_calc(void) /* 430069: 0x30FC8 */
     tab_axis_x_u16(ldp_isapwm__pvs_isa_isapwm, isapwm_load_tot);
     pvs_isa_1 = tab_curve_u16(ip_pvs_isa_isapwm__isapwm);
     tab_axis_x_u16(ldp_pvs_cor_rpl__fac_pvs_isa, pvs_cor_rpl);
-    tab_axis_y_u8(ldp_n_32__fac_pvs_isa, v_40080);
+    tab_axis_y_u8(ldp_n_32__fac_pvs_isa, n_32_idle);
     fac_pvs_isa = tab_map_u8(ip_fac_pvs_isa__pvs_cor_rpl__n);
     pvs_isa = mulfrac_u16((uint16)fac_pvs_isa << 8, pvs_isa_1);
     if (pvs_isa <= 0x3FFF)
@@ -1700,7 +1700,7 @@ void isa_idle_pid_update(void) /* 430069: 0x31C86; name inferred */
 	if (!lv_ct || (sint16)idle_rpm_err > 0) {
 		isa_d_active = 0;
 		isa_d_min_timer = 0;
-	} else if ((v_40080 < n_max_inf || rpm_from_period < n_end_is) && c_n_grd_min_d > eng_rpm_accel && !isa_d_triggered) {
+	} else if ((n_32_idle < n_max_inf || rpm_from_period < n_end_is) && c_n_grd_min_d > eng_rpm_accel && !isa_d_triggered) {
 		isa_d_active = 1;
 		isa_d_triggered = 1;
 		isa_d_min_timer = c_t_min_d_isa;
@@ -1719,7 +1719,7 @@ void isa_idle_pid_update(void) /* 430069: 0x31C86; name inferred */
 	} else
 		isapwm_d_is = s;
 	s = isapwm_i_is;
-	if (v_40080 < n_max_inf && pvs_cor_rpl < c_thr_is) {
+	if (n_32_idle < n_max_inf && pvs_cor_rpl < c_thr_is) {
 		if (!isa_i_boost_applied && c_n_grd_isapwm_i_add > eng_rpm_accel) {
 			isapwm_i_is = add_s16_sat_hi(c_isapwm_add_i, isapwm_i_is);
 			isa_i_boost_applied = 1;

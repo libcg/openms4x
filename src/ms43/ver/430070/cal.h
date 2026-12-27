@@ -19,7 +19,7 @@
 #define ip_pvs_isa_isapwm__isapwm                              (0x001E3570)   /* isa_load_and_pvs_calc */
 #define ldp_pvs_cor_rpl__fac_pvs_isa                           (0x001D0E46)   /* isa_load_and_pvs_calc */
 #define ldp_n_32__fac_pvs_isa                                  (0x001D03AB)   /* isa_load_and_pvs_calc */
-#define ip_fac_pvs_isa__pvs_cor_rpl__n                         (0x001D2958)   /* isa_load_and_pvs_calc: map over pvs_cor_rpl x v_40080 */
+#define ip_fac_pvs_isa__pvs_cor_rpl__n                         (0x001D2958)   /* isa_load_and_pvs_calc: map over pvs_cor_rpl x n_32_idle */
 #define ldp_isapwm__fac_pq_isa                                 (0x001D0E26)   /* isa_load_and_pvs_calc */
 #define ip_fac_pq_isa__isapwm                                  (0x001D2954)   /* isa_load_and_pvs_calc */
 #define ldpm_n_32_1                                            (0x001D07DC)   /* vls_diag */

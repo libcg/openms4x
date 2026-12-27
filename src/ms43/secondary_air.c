@@ -1071,7 +1071,7 @@ after_11:
                             lam_diag_sav_max = p->lam.w;
                             sum_p_diag_sav = p->sum_p_jump;
                         } else if ((uint8)(p->sum_p_jump - sum_p_diag_sav) >= c_sum_p_sa_diag) {
-                            if ((uint16)add_s16_sat((sint16)(lam_diag_sav_max + 0x8000), -(p->m_40C8A + 0x8000)) > c_lam_dif_sav_min_diag)
+                            if ((uint16)add_s16_sat((sint16)(lam_diag_sav_max + 0x8000), -(p->lam_mv + 0x8000)) > c_lam_dif_sav_min_diag)
                                 fmon_fault_type = 8;
                             else
                                 FLT_CLR(fault_bits_2, FLT_096);

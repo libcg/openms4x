@@ -2563,14 +2563,14 @@ void ee_load_dly_ad(void) /* 430069: 0x5B4F8; name inferred */
             cat_diag_1 = 0;
         else
             cat_diag_1 = p->v40d60;
-        if (p->m40cc8[0] == EE_NO_VALUE)
-            BANK_B(0).m_40CC8 = EE_NO_VALUE;
+        if (p->fac_cat_dly_bank[0] == EE_NO_VALUE)
+            BANK_B(0).fac_cat_dly = EE_NO_VALUE;
         else
-            BANK_B(0).m_40CC8 = p->m40cc8[0];
-        if (p->m40cc8[1] == EE_NO_VALUE)
-            BANK_B(1).m_40CC8 = EE_NO_VALUE;
+            BANK_B(0).fac_cat_dly = p->fac_cat_dly_bank[0];
+        if (p->fac_cat_dly_bank[1] == EE_NO_VALUE)
+            BANK_B(1).fac_cat_dly = EE_NO_VALUE;
         else
-            BANK_B(1).m_40CC8 = p->m40cc8[1];
+            BANK_B(1).fac_cat_dly = p->fac_cat_dly_bank[1];
         if (p->v40e2c == -1)
             t_dly_ad_2_s16 = 0;
         else {
@@ -2587,10 +2587,10 @@ void ee_load_dly_ad(void) /* 430069: 0x5B4F8; name inferred */
     } else {
         t_dly_ad_1_s16 = 0;
         cat_diag_1 = 0;
-        BANK_B(0).m_40CC8 = EE_NO_VALUE;
+        BANK_B(0).fac_cat_dly = EE_NO_VALUE;
         t_dly_ad_2_s16 = 0;
         cat_diag_2 = 0;
-        BANK_B(1).m_40CC8 = EE_NO_VALUE;
+        BANK_B(1).fac_cat_dly = EE_NO_VALUE;
     }
 }
 

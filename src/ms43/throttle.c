@@ -1348,27 +1348,27 @@ void pvs_fac_shift_calc(void) /* 430069: 0x3D328; name inferred */
 
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* fmon_flt1210_reset_hook: fault-record handler (code 0x1210): clear the FD4C_0..6 / FD4A_9 flags and counters, reseed
-   v_4044B/v_4044C from v_401A4 and v_40441/v_40442 from tco */
+   tia_diag_min/tia_diag_max from tia_st and v_40441/v_40442 from tco */
 void fmon_flt1210_reset_hook(void) /* 430069: 0x4262A */
 {
     b_FD4C_1 = 0;
     b_FD4C_0 = 0;
     flt_tia_plaus = 0;
 #if SW_GEN >= 430069
-    v_4044D = 0;
-    v_41168 = 0;
-    b_FD4C_6 = 0;
+    tia_plaus_idle_count = 0;
+    tia_plaus_load_time = 0;
+    tia_plaus_load_met = 0;
 #else
     v_40441 = v_40442 = 0x40;
 #endif
     b_FD4C_5 = 0;
-    b_FD4C_4 = 0;
-    v_41166 = 0;
-    b_FD4C_3 = 0;
-    v_41164 = 0;
-    b_FD4C_2 = 0;
-    v_40443 = 0;
-    v_4044C = v_4044B = v_401A4;
+    tia_plaus_idle_met = 0;
+    tia_plaus_idle_time = 0;
+    tia_plaus_speed_met = 0;
+    tia_plaus_speed_time = 0;
+    tia_diag_span_reached = 0;
+    tia_diag_span = 0;
+    tia_diag_max = tia_diag_min = tia_st;
 #if SW_GEN >= 430069
     v_40441 = v_40442 = tco;
 #endif
@@ -1382,20 +1382,20 @@ void fmon_v41246_flag_sync(void) /* 430069: 0x42668 */
     b_FD4C_0 = 0;
 #if SW_GEN >= 430069
     v_40441 = v_40442 = tco;
-    v_4044B = v_4044C = v_401A4;
-    v_4044D = 0;
-    v_41168 = 0;
-    b_FD4C_6 = 0;
+    tia_diag_min = tia_diag_max = tia_st;
+    tia_plaus_idle_count = 0;
+    tia_plaus_load_time = 0;
+    tia_plaus_load_met = 0;
 #else
     v_40441 = v_40442 = 0x40;
 #endif
     b_FD4C_5 = 0;
-    b_FD4C_4 = 0;
-    v_41166 = 0;
-    b_FD4C_3 = 0;
-    v_41164 = 0;
-    b_FD4C_2 = 0;
-    v_40443 = 0;
+    tia_plaus_idle_met = 0;
+    tia_plaus_idle_time = 0;
+    tia_plaus_speed_met = 0;
+    tia_plaus_speed_time = 0;
+    tia_diag_span_reached = 0;
+    tia_diag_span = 0;
 }
 #endif
 
