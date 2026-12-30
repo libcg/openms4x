@@ -1,6 +1,12 @@
-# MS43 matching decompilation.
+# Matching decompilation of Siemens MS42 and MS43 firmware.
 #
-# Version targets are lowercase, e.g. make ms430037.
+# Version targets are lowercase, e.g. make ms420110c6 or make ms430037.
+#   make ms420110c6            extract and byte-check MS42 0110C6 against roms/MS420110C6.bin
+#   make ms420110c6-extract    extract local MS42 assembly for 0110C6
+#   make ms420110c6-check      byte-check MS42 0110C6 against its stock dump
+#   make ms42                  run every MS42 version, oldest first
+#   make ms42-extract, ms42-check, ms42-ci-stubs
+#
 #   make ms430037              build MS43 430037 and byte-check it against roms/MS430037.bin
 #   make ms430037-extract      extract local MS43 files for 430037
 #   make ms430037-build        build images/ms43_430037_{code,zerocal}.bin without the byte check
@@ -8,9 +14,10 @@
 #   make ms43                  run every MS43 version, sequentially, oldest first
 #   make ms43-extract, ms43-check, ms43-ci-stubs
 #
-#   make                       run every MS43 version (same as make ms43)
-#   make check                 byte-check every MS43 version against its stock dump
-#   make ci-stubs              ROM-free MS43 stubs, for checkouts without roms/
+# Shared targets:
+#   make                       run every MS42 and MS43 version
+#   make check                 byte-check every version of both families against its stock dump
+#   make ci-stubs              ROM-free stubs for both families, for checkouts without roms/
 #   make clean                 remove build outputs and the c166cc binaries
 #   make distclean             also remove locally extracted files
 # Pass IMAGES=/path/to/dir to read stock dumps from another directory (default: roms/).
@@ -23,15 +30,16 @@
 SW_VERSION ?= 430069
 PY         ?= python3
 IMG        := images/ms43_$(SW_VERSION)
-IMAGES     ?= roms
+IMAGES     ?= $(if $(MS42_IMAGES),$(MS42_IMAGES),roms)
 export SW_VERSION
 
+MS42_VERSIONS := 011025 0110ab 0110ad 0110c6
 MS43_VERSIONS := 430037 430055 430056 430064 430066 430069 430070
 
-.DEFAULT_GOAL := ms43
+.DEFAULT_GOAL := _internal_default
 
 .PHONY: c166cc clean distclean
-.PHONY: check ci-stubs ms43 ms43-extract ms43-check ms43-ci-stubs
+.PHONY: check ci-stubs ms42 ms43 ms42-extract ms43-extract ms42-check ms43-check ms42-ci-stubs ms43-ci-stubs
 .PHONY: ms43-link ms43-link-test ms43-carve ms43-carve-check ms43-merge ms43-test
 .PHONY: _internal_ms43_extract
 
@@ -57,7 +65,7 @@ clean:
 	rm -rf link/out link/obj link/cache link/snap link/snap430037 link/snap430055 link/snap430056 link/snap430064 link/snap430066 link/snap430070 link/snap*.tmp
 
 distclean: clean
-	rm -rf src/ms43/generated src/ms43/asm src/ms43/boot/asm src/ms43/data
+	rm -rf src/ms43/generated src/ms43/asm src/ms43/boot/asm src/ms43/data src/ms42/asm src/ms42/boot/asm
 
 # ---- link of the code area from the linker script link/ms<version>.ld (+ link/ms43.ld): see link/README.md
 ms43-link: c166cc _internal_ms43_extract
@@ -143,6 +151,44 @@ ms43-check: c166cc
 
 ms43-ci-stubs:
 	$(PY) tools/ms43_ci_stubs.py
+
+define MS42_RULES
+.PHONY: ms42$(1) ms42$(1)-extract ms42$(1)-check
+ms42$(1) ms42$(1)-check: c166cc ms42$(1)-extract
+	@test -f "$(IMAGES)/MS42$(2).bin" || { echo "ms42$(1)-check: missing $(IMAGES)/MS42$(2).bin"; exit 2; }
+	@tmp=$$$$(mktemp); $(PY) tools/ms42_match.py --version $(2) --images "$(IMAGES)" > $$$$tmp 2>&1; rc=$$$$?; cat $$$$tmp; \
+	if grep -q UNCOVERED $$$$tmp; then rc=1; fi; rm -f $$$$tmp; exit $$$$rc
+
+ms42$(1)-extract:
+	$$(PY) tools/ms42_extract_asm.py --images "$(IMAGES)" --version $(2)
+
+endef
+$(eval $(call MS42_RULES,011025,011025))
+$(eval $(call MS42_RULES,0110ab,0110AB))
+$(eval $(call MS42_RULES,0110ad,0110AD))
+$(eval $(call MS42_RULES,0110c6,0110C6))
+
+ms42: c166cc
+	@$(MAKE) --no-print-directory ms42-prepare
+	+$(MAKE) --no-print-directory -j$(JOBS) $(addprefix ms42,$(MS42_VERSIONS))
+
+ms42-extract:
+	@set -e; for v in $(MS42_VERSIONS); do $(MAKE) --no-print-directory ms42$$v-extract; done
+
+ms42-check: c166cc
+	@$(MAKE) --no-print-directory ms42-prepare
+	+$(MAKE) --no-print-directory -j$(JOBS) $(addsuffix -check,$(addprefix ms42,$(MS42_VERSIONS)))
+
+ms42-ci-stubs:
+	$(PY) tools/ms42_ci_stubs.py
+
+.PHONY: _internal_default
+_internal_default: c166cc
+	+@$(MAKE) --no-print-directory ms42; a=$$?; $(MAKE) --no-print-directory ms43; b=$$?; test $$a -eq 0 -a $$b -eq 0
+
+check: ms42-check ms43-check
+
+ci-stubs: ms42-ci-stubs ms43-ci-stubs
 
 check: ms43-check
 ci-stubs: ms43-ci-stubs
@@ -236,3 +282,11 @@ $(ccobj)/image.bin: $(foreach f,$(CC_FILES),$(ccobj)/i/$(call CC_KEY,$(f)).bin) 
 	$(CCFILE) combine-image --src $(CC_SRC) --dir $(ccobj) --out $(ccobj)/image
 
 -include $(wildcard link/obj/*/d/*.d)
+
+.PHONY: ms42-prepare
+# Extract the shared local MS42 assembly once.
+ms42-prepare:
+	@set -e; \
+	for v in 011025 0110AB 0110AD 0110C6; do \
+	  if [ -f "$(IMAGES)/MS42$$v.bin" ]; then $(PY) tools/ms42_extract_asm.py --images "$(IMAGES)" --version $$v; fi; \
+	done

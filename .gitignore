@@ -27,6 +27,8 @@ src/ms43/data/
 src/ms43/generated/
 src/ms43/asm/
 src/ms43/boot/asm/
+src/ms42/asm/
+src/ms42/boot/asm/
 
 # Disassembly listings and reference dumps
 disasm/
