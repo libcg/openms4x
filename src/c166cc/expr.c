@@ -651,7 +651,7 @@ Op g_widen(Gen *g, Op op, int size, int want) {
     if (op.size >= size) return op;
     sg = op.sign;
     g_free(g, op);
-    if (want >= 0 && reg_has(g, want) && !busy_tmp_has(g, want) && op.val < 8) {
+    if (want >= 0 && (reg_has(g, want) || (g->has_cur_rv_target && want == g->cur_rv_target)) && !busy_tmp_has(g, want) && op.val < 8) {
         r = want;
         busy_add(g, r);
     } else if (F.WIDARG8 && strcmp(op.kind, "reg") == 0 && op.val >= 8 && g->has_arg_want && param_reg(g->arg_want) &&
@@ -3032,7 +3032,7 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
         Type *ty = g_etype(g, e);
         Type *lt = g_etype(g, e->left);
         int osz = ty->size;
-        int bw = F.BYTEWANT && lt->size == 1 && osz == 2 && want >= 0 && reg_has(g, want) && !nk(e->left, NK_ID);
+        int bw = F.BYTEWANT && lt->size == 1 && osz == 2 && want >= 0 && (reg_has(g, want) || (g->has_cur_rv_target && want == g->cur_rv_target)) && !nk(e->left, NK_ID);
         Op l = g_expr(g, e->left, osz, bw ? -1 : want, 0);
         int rc = 0, rc_set = cval(e->right, &rc);
         int mw = op && !strcmp(op, "*") && rc_set && rc > 2 && (((rc + 1) & rc) == 0) &&
