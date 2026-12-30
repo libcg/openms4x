@@ -431,3 +431,4 @@ diff	testdata/negbwant_param	testdata/negbwant_param/negbwant_param.expected	bar
 diff	testdata/cmpb_r8call	testdata/cmpb_r8call/cmpb_r8call.expected	bar,drop
 diff	testdata/lmul_rhs_avoid_phi	testdata/lmul_rhs_avoid_phi/lmul_rhs_avoid_phi.expected	bar,drop
 diff	testdata/cptrone_sym_addr	testdata/cptrone_sym_addr/cptrone_sym_addr.expected	bar,drop
+diff	testdata/xrnpshr_rom	testdata/xrnpshr_rom/xrnpshr_rom.expected	bar,drop

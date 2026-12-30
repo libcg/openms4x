@@ -584,7 +584,7 @@ static int xrnp_src(Gen *g, Node *e, Var *dst) {
         while (nk(l, NK_Cast)) l = l->expr;
         if (nk(l, NK_ID)) {
             Var *v = g_lookup(g, l->name);
-            return v && ((strcmp(v->where, "mem") == 0 && v->addr >= 0x8000) || strcmp(v->where, "reg") == 0);
+            return v && (strcmp(v->where, "mem") == 0 || strcmp(v->where, "reg") == 0);
         }
     }
     return nk(e, NK_ArrayRef) || is_unop(e, "*");
