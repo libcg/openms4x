@@ -1,0 +1,4 @@
+movb rl4, [0xE000]
+movbz r12, rl4
+mov r4, r12
+rets

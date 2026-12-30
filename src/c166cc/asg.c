@@ -2561,6 +2561,15 @@ static int reg_assign(Gen *g, Var *v, Node *rhs) {
     zo = (set_has(&g->zo_vars, v->name) && size == 2) || (set_has(&g->zo_bvars, v->name) && size == 1);
     {
         int n0 = g->nout;
+        if (F.BYTEPAR && size == 2 && kind_is(op, "mem") && op.size == 1 && nk(rhs, NK_Cast) &&
+            cc_type(rhs->to_type, g->typedefs)->size == 1) {
+            int t = g_alloc(g, 1, 0, 1);
+            g_emitf(g, "movb %s, [0x%04X]", cc_rname(t, 1), op.val & 0xFFFF);
+            g_emitf(g, "%s r%d, %s", op.sign ? "movbs" : "movbz", v->reg, cc_rname(t, 1));
+            g_clobber(g, t);
+            g_clobber(g, v->reg);
+            g_free(g, op_reg(t, 1));
+        } else
         g_to_reg(g, op, v->reg, size, zo);
         /* MOVIFL: a constant moved into a register variable sets the flags of the register */
         if (F.MOVIFL && kind_is(op, "imm") && g->nout == n0 + 1 &&
