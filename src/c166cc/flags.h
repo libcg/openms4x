@@ -666,6 +666,16 @@ typedef struct Flags {
     int NATIVE_ASM_LABEL_ADDRESSES; /* Place native assembly labels at the address encoded in their names */
     int CANONICAL_IMAGE_NAMES; /* Keep original function names in the emitted image */
     int CALLS_KILL_ARGUMENT_BYTES; /* Treat byte registers R1-R5 as dead after calls */
+    int EXCLUDE_SMALL_ALU_CONSTANTS; /* Do not track small constants (0-15) as external-RAM ALU operands */
+    int SCAN_ASSIGNMENT_NODE_FIELDS; /* Scan assignment lvalue and rvalue nodes when tracking read operands */
+    int PROTECT_FAR_AND_VOLATILE_CACHES; /* Protect cached far-address, far-load, and volatile external-RAM registers */
+    int RELEASE_R2_FOR_BYTE_OPERANDS; /* Allow a requested byte operand to reuse R2 holding an external-RAM ALU constant */
+    int PROTECT_CACHES_FOR_CONST_AND_INDIRECT; /* Keep cached registers protected for constant and indirect requested operands */
+    int TRACK_MULTIPLY_REGISTER_LIFETIMES; /* Protect zero high halves and release multiply/divide register halves after their last byte use */
+    int NEXTFIT_AFTER_MDL_STORE; /* Advance next-fit allocation after storing MDL to memory */
+    int RETAIN_SCRATCH_ALU_CONSTANTS; /* Retain aged external-RAM ALU constants cached in the first scratch register */
+    int COMPARE_PRESERVES_MDL; /* Treat compare instructions as preserving the MDL register */
+    int CONSECUTIVE_LEAF_LONG_PAIRS; /* Allow leaf long locals to use any two consecutive registers */
     int DEFAULT_DPP0;
     int DEFAULT_DPP1;
     int DEFAULT_DPP2;

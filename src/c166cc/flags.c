@@ -695,6 +695,16 @@ void flags_load(void) {
     F.NATIVE_ASM_LABEL_ADDRESSES = 0;
     F.CANONICAL_IMAGE_NAMES = 0;
     F.CALLS_KILL_ARGUMENT_BYTES = 0;
+    F.EXCLUDE_SMALL_ALU_CONSTANTS = 0;
+    F.SCAN_ASSIGNMENT_NODE_FIELDS = 0;
+    F.PROTECT_FAR_AND_VOLATILE_CACHES = 0;
+    F.RELEASE_R2_FOR_BYTE_OPERANDS = 0;
+    F.PROTECT_CACHES_FOR_CONST_AND_INDIRECT = 0;
+    F.TRACK_MULTIPLY_REGISTER_LIFETIMES = 0;
+    F.NEXTFIT_AFTER_MDL_STORE = 0;
+    F.RETAIN_SCRATCH_ALU_CONSTANTS = 0;
+    F.COMPARE_PRESERVES_MDL = 0;
+    F.CONSECUTIVE_LEAF_LONG_PAIRS = 0;
     F.DEFAULT_DPP0 = 0;
     F.DEFAULT_DPP1 = 0;
     F.DEFAULT_DPP2 = 0;
@@ -769,6 +779,16 @@ static FeatureOption features[] = {
     {"--native-asm-label-addresses", &F.NATIVE_ASM_LABEL_ADDRESSES, 1, GROUP_LAYOUT},
     {"--canonical-image-names", &F.CANONICAL_IMAGE_NAMES, 1, GROUP_NONE},
     {"--calls-kill-argument-bytes", &F.CALLS_KILL_ARGUMENT_BYTES, 1, GROUP_CODEGEN},
+    {"--exclude-small-alu-constants", &F.EXCLUDE_SMALL_ALU_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--scan-assignment-node-fields", &F.SCAN_ASSIGNMENT_NODE_FIELDS, 1, GROUP_CODEGEN},
+    {"--protect-far-and-volatile-caches", &F.PROTECT_FAR_AND_VOLATILE_CACHES, 1, GROUP_CODEGEN},
+    {"--release-r2-for-byte-operands", &F.RELEASE_R2_FOR_BYTE_OPERANDS, 1, GROUP_CODEGEN},
+    {"--protect-caches-for-const-and-indirect", &F.PROTECT_CACHES_FOR_CONST_AND_INDIRECT, 1, GROUP_CODEGEN},
+    {"--track-multiply-register-lifetimes", &F.TRACK_MULTIPLY_REGISTER_LIFETIMES, 1, GROUP_CODEGEN},
+    {"--nextfit-after-mdl-store", &F.NEXTFIT_AFTER_MDL_STORE, 1, GROUP_CODEGEN},
+    {"--retain-scratch-alu-constants", &F.RETAIN_SCRATCH_ALU_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--compare-preserves-mdl", &F.COMPARE_PRESERVES_MDL, 1, GROUP_CODEGEN},
+    {"--consecutive-leaf-long-pairs", &F.CONSECUTIVE_LEAF_LONG_PAIRS, 1, GROUP_CODEGEN},
     {"--copy-frame-bytes-via-register", &F.FRMEM, 0, GROUP_CODEGEN},
     {"--short-reset-branches", &F.SRSTLONG, 0, GROUP_CODEGEN},
     {"--direct-r6-r7-byte-narrowing", &F.WNARROW67, 0, GROUP_CODEGEN},
