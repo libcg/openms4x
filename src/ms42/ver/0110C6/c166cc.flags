@@ -2,3 +2,20 @@
 * --memory-layout=direct-512k
 * --codegen-profile=tasking-inline-mul
 * --canonical-image-names
+
+# Per-file overrides.
+sensors.c --no-xrnp
+sys_init.c --no-xrnp
+ring_leaves.c --no-xrnp
+can_io.c --no-xrnp
+lambda.c --no-xrnp
+o2_heater.c --no-xrnp
+o2_diag.c --no-xrnp
+safety_spi.c --no-xrnp
+safety_spi.c --no-uclim2
+flash_rw.c --dpp 1=1
+flash_rw.c --icall 0x0031BE
+flash_rw.c --far-long-helper 0x0031C4
+boot_main.c --dpp 1=1
+boot_main.c --icall 0x0031BE
+boot_leaves.c --no-fark2
