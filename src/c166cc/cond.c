@@ -681,8 +681,11 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
         Op l;
         busy_add(g, rr);
         l = g_expr(g, e->left, 1, -1, 1);
-        g_emitf(g, "cmpb %s, %s", cc_rname(l.val, 1), cc_rname(rr, 1));
-        g_free(g, l);
+        {
+            int lr = (strcmp(l.kind, "reg") == 0 && l.val < 8) ? l.val : g_to_some_reg(g, l, 1, 0);
+            g_emitf(g, "cmpb %s, %s", cc_rname(lr, 1), cc_rname(rr, 1));
+            g_free(g, op_reg(lr, 1));
+        }
         g_free(g, op_reg(rr, 1));
         return cc_strdup(cc_ccmap(e->op, signed_));
     }
