@@ -1625,12 +1625,17 @@ void g_call(Gen *g, Node *e) {
                 g->has_cur_arg = 1;
                 g->cur_arg = r;
             }
-            /* NEGIDX: -(word array element or pointer member) as an argument is read straight into the argument register */
-            if (F.NEGIDX && is_unop(ae2, "-") && g_etype(g, ae2->expr)->size == 2 &&
-                (nk(ae2->expr, NK_ArrayRef) ||
-                 (nk(ae2->expr, NK_StructRef) && ae2->expr->op && strcmp(ae2->expr->op, "->") == 0))) {
-                g->has_cur_arg = 1;
-                g->cur_arg = r;
+            /* NEGIDX: -(word array element or pointer member) as an argument (or left operand of +/-) is read straight into the argument register */
+            {
+                Node *ne = ae2;
+                if (nk(ne, NK_BinaryOp) && ne->op && (strcmp(ne->op, "-") == 0 || strcmp(ne->op, "+") == 0))
+                    ne = ne->left;
+                if (F.NEGIDX && is_unop(ne, "-") && g_etype(g, ne->expr)->size == 2 &&
+                    (nk(ne->expr, NK_ArrayRef) ||
+                     (nk(ne->expr, NK_StructRef) && ne->expr->op && strcmp(ne->expr->op, "->") == 0))) {
+                    g->has_cur_arg = 1;
+                    g->cur_arg = r;
+                }
             }
             g->has_arg_want = 1;
             g->arg_want = r;
