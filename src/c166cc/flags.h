@@ -678,6 +678,22 @@ typedef struct Flags {
     int CONSECUTIVE_LEAF_LONG_PAIRS; /* Allow leaf long locals to use any two consecutive registers */
     int CACHE_MEMSET_ZERO; /* Cache the zero value written by an inline constant-size memset */
     int LONG_RESET_BRANCHES_IN_LOOPS; /* Use long branches over software-reset paths involving loop breaks or watchdog sequences */
+    int CACHE_ZERO_HIGH_WORDS; /* Mark cached zero high words of long values as zero extensions */
+    int MIXED_SIGN_WORD_MULTIPLIES; /* Recognize mixed-sign variable word multiplications as 16-bit multiplies */
+    int TARGET_LONG_REGISTER_PAIRS; /* Evaluate long multiplies, shifts, and conversions directly into requested register pairs */
+    int EXTENDED_LONG_WIDENING; /* Use additional widening sequences for negated and sign-extended values */
+    int TARGETED_LONG_ARITHMETIC; /* Change evaluation order and targeting for long arithmetic expressions */
+    int SEGMENT6_ARITHMETIC_HELPERS; /* Call long division and multiplication helpers in segment 6 */
+    int REORDER_LONG_MULTIPLY_OPERANDS; /* Reorder inline long-multiply operands and protect the low product in R4 */
+    int BYTE_MOVES_FOR_LONG_SHIFT8; /* Shift a long right by eight bits using byte moves */
+    int ORDERED_LONG_SHIFT_SCRATCH; /* Choose and allocate additional temporaries for long shifts */
+    int LOAD_ZERO_FROM_ZEROS_REGISTER; /* Load zero from the ZEROS special-function register after a long left shift by 16 */
+    int HIGH_WORD_FIRST_LONG_STORES; /* Store the high word first for zero-displacement indirect long stores through low registers */
+    int EXTENDED_HUGE_POINTER_CONSTANTS; /* Load nonzero segmented huge-pointer constants and use short immediate forms */
+    int WIDEN_WORD_INTO_LONG_ASSIGNMENT; /* Use specialized widening when assigning a word variable to a long register */
+    int SEPARATE_FAR_NULL_ASSIGNMENT; /* Assign far null pointer constants through a temporary pair */
+    int TARGETED_LONG_TRUNCATION; /* Use additional targeted sequences when truncating long expressions */
+    int LOAD_SIGNED_LONG_MEMORY_SHIFTS; /* Load signed long memory values before truncating their right shifts */
     int DEFAULT_DPP0;
     int DEFAULT_DPP1;
     int DEFAULT_DPP2;

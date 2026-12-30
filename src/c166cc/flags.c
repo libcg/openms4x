@@ -707,6 +707,22 @@ void flags_load(void) {
     F.CONSECUTIVE_LEAF_LONG_PAIRS = 0;
     F.CACHE_MEMSET_ZERO = 0;
     F.LONG_RESET_BRANCHES_IN_LOOPS = 0;
+    F.CACHE_ZERO_HIGH_WORDS = 0;
+    F.MIXED_SIGN_WORD_MULTIPLIES = 0;
+    F.TARGET_LONG_REGISTER_PAIRS = 0;
+    F.EXTENDED_LONG_WIDENING = 0;
+    F.TARGETED_LONG_ARITHMETIC = 0;
+    F.SEGMENT6_ARITHMETIC_HELPERS = 0;
+    F.REORDER_LONG_MULTIPLY_OPERANDS = 0;
+    F.BYTE_MOVES_FOR_LONG_SHIFT8 = 0;
+    F.ORDERED_LONG_SHIFT_SCRATCH = 0;
+    F.LOAD_ZERO_FROM_ZEROS_REGISTER = 0;
+    F.HIGH_WORD_FIRST_LONG_STORES = 0;
+    F.EXTENDED_HUGE_POINTER_CONSTANTS = 0;
+    F.WIDEN_WORD_INTO_LONG_ASSIGNMENT = 0;
+    F.SEPARATE_FAR_NULL_ASSIGNMENT = 0;
+    F.TARGETED_LONG_TRUNCATION = 0;
+    F.LOAD_SIGNED_LONG_MEMORY_SHIFTS = 0;
     F.DEFAULT_DPP0 = 0;
     F.DEFAULT_DPP1 = 0;
     F.DEFAULT_DPP2 = 0;
@@ -793,6 +809,22 @@ static FeatureOption features[] = {
     {"--consecutive-leaf-long-pairs", &F.CONSECUTIVE_LEAF_LONG_PAIRS, 1, GROUP_CODEGEN},
     {"--cache-memset-zero", &F.CACHE_MEMSET_ZERO, 1, GROUP_CODEGEN},
     {"--long-reset-branches-in-loops", &F.LONG_RESET_BRANCHES_IN_LOOPS, 1, GROUP_CODEGEN},
+    {"--cache-zero-high-words", &F.CACHE_ZERO_HIGH_WORDS, 1, GROUP_CODEGEN},
+    {"--mixed-sign-word-multiplies", &F.MIXED_SIGN_WORD_MULTIPLIES, 1, GROUP_CODEGEN},
+    {"--target-long-register-pairs", &F.TARGET_LONG_REGISTER_PAIRS, 1, GROUP_CODEGEN},
+    {"--extended-long-widening", &F.EXTENDED_LONG_WIDENING, 1, GROUP_CODEGEN},
+    {"--targeted-long-arithmetic", &F.TARGETED_LONG_ARITHMETIC, 1, GROUP_CODEGEN},
+    {"--segment6-arithmetic-helpers", &F.SEGMENT6_ARITHMETIC_HELPERS, 1, GROUP_CODEGEN},
+    {"--reorder-long-multiply-operands", &F.REORDER_LONG_MULTIPLY_OPERANDS, 1, GROUP_CODEGEN},
+    {"--byte-moves-for-long-shift8", &F.BYTE_MOVES_FOR_LONG_SHIFT8, 1, GROUP_CODEGEN},
+    {"--ordered-long-shift-scratch", &F.ORDERED_LONG_SHIFT_SCRATCH, 1, GROUP_CODEGEN},
+    {"--load-zero-from-zeros-register", &F.LOAD_ZERO_FROM_ZEROS_REGISTER, 1, GROUP_CODEGEN},
+    {"--high-word-first-long-stores", &F.HIGH_WORD_FIRST_LONG_STORES, 1, GROUP_CODEGEN},
+    {"--extended-huge-pointer-constants", &F.EXTENDED_HUGE_POINTER_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--widen-word-into-long-assignment", &F.WIDEN_WORD_INTO_LONG_ASSIGNMENT, 1, GROUP_CODEGEN},
+    {"--separate-far-null-assignment", &F.SEPARATE_FAR_NULL_ASSIGNMENT, 1, GROUP_CODEGEN},
+    {"--targeted-long-truncation", &F.TARGETED_LONG_TRUNCATION, 1, GROUP_CODEGEN},
+    {"--load-signed-long-memory-shifts", &F.LOAD_SIGNED_LONG_MEMORY_SHIFTS, 1, GROUP_CODEGEN},
     {"--copy-frame-bytes-via-register", &F.FRMEM, 0, GROUP_CODEGEN},
     {"--short-reset-branches", &F.SRSTLONG, 0, GROUP_CODEGEN},
     {"--direct-r6-r7-byte-narrowing", &F.WNARROW67, 0, GROUP_CODEGEN},
