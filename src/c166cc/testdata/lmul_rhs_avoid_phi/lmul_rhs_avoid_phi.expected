@@ -1,0 +1,8 @@
+mov r4, [0xE002]
+movbz r2, [0xE004]
+shl r2, #8
+mulu r4, r2
+mov r5, [0xFE0C]
+mov r4, [0xFE0E]
+mov [0xE000], 0xFE0C
+rets

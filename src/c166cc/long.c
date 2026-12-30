@@ -509,7 +509,12 @@ static LVal lmul16(Gen *g, Node *e, int want) {
     else if (ra == 2 || ra == 3) { plo = 2; phi = 3; }
     else if (ra == 12 || ra == 14) { plo = ra; phi = ra + 1; }
     else { plo = 10; phi = 11; }
-    if (!bconst) rb_op = g_expr(g, b, 2, -1, 0);
+    if (!bconst) {
+        int phi_was_busy = busy_has(g, phi);
+        if (!phi_was_busy) busy_add(g, phi);
+        rb_op = g_expr(g, b, 2, -1, 0);
+        if (!phi_was_busy) busy_del(g, phi);
+    }
     else rb_op = op_imm((int)bc, 2, NULL);
     if (strcmp(rb_op.kind, "reg") == 0 && rb_op.size == 1) rb_op = g_widen(g, rb_op, 2, -1);
     if (strcmp(rb_op.kind, "reg") == 0 && rb_op.val != plo && rb_op.val != phi) {
