@@ -755,7 +755,6 @@ static LVal lexpr_indirect(Gen *g, Node *e, int want) {
             g_emitf(g, "mov r%d, [r%d+#0x0002]", p.hi, a.val);
             g_emitf(g, "mov r%d, [r%d]", p.lo, a.val);
         }
-        a.seg = -1;
         g_free(g, a);
         g_clobber(g, p.lo);
         g_clobber(g, p.hi);

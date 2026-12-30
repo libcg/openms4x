@@ -423,3 +423,4 @@ diff	testdata/regbit	testdata/regbit/regbit.expected	bar,drop
 diff	testdata/lshift_var	testdata/lshift_var/lshift_var.expected	bar,drop
 diff	testdata/cmpval_alloc	testdata/cmpval_alloc/cmpval_alloc.expected	bar,drop
 diff	testdata/blkcoalesce	testdata/blkcoalesce/blkcoalesce.expected	bar,drop
+diff	testdata/farlrd_seg	testdata/farlrd_seg/farlrd_seg.expected	bar,drop
