@@ -3994,6 +3994,7 @@ Op g_expr(Gen *g, Node *e, int size, int want, int narrow) {
             }
             g_emitf(g, "mov r%d, #0x%04X", r, o16 & 0xFFFF);
             g_clobber(g, r);
+            if (F.SYMADDRK && g->nsymk < 16) g->symk[g->nsymk++] = o16 & 0xFFFF;
             cache_put_const(g, r, o16 & 0xFFFF, 2, NULL, 0, g->stmt_no);
             return op_reg(r, 2);
         }

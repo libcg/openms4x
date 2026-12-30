@@ -1151,6 +1151,32 @@ static int try_postinc(Gen *g, Node *a) {
         Var *sv = NULL;
         sz = base_or_1(pv->ty);
         if (F.HUGEPCPY && is_unop(a->rvalue, "*") && (sid = inc_id(a->rvalue->expr, "p++")) != NULL &&
+            (sv = g_lookup(g, sid->name)) != NULL && sv->ty && sv->frame && ty_is_ptr(sv->ty) &&
+            sv->ty->is_huge && pv->ty->is_huge && base_or_1(sv->ty) == sz) {
+            LVal sp = g_lpair(g, sid, -1);
+            r = g_alloc(g, sz, (1u << sp.lo) | (1u << sp.hi), 1);
+            copy_txt(rn, sizeof rn, cc_rname(r, sz));
+            g_emitf(g, "exts r%d, #1", sp.hi);
+            g_emitf(g, "%s %s, [r%d]", sz == 1 ? "movb" : "mov", rn, sp.lo);
+            g_emitf(g, "exts r%d, #1", pv->reg + 1);
+            g_emitf(g, "%s [r%d], %s", sz == 1 ? "movb" : "mov", pv->reg, rn);
+            g_emitf(g, "add r%d, #%d", sp.lo, sz);
+            g_emitf(g, "addc r%d, #0", sp.hi);
+            g_emitf(g, "mov [0x%05X], r%d", sv->addr & 0x1FFFF, sp.lo);
+            g_emitf(g, "mov [0x%05X], r%d", (sv->addr + 2) & 0x1FFFF, sp.hi);
+            g_emitf(g, "add r%d, #%d", pv->reg, sz);
+            g_emitf(g, "addc r%d, #0", pv->reg + 1);
+            g_clobber(g, r);
+            g_clobber(g, sp.lo);
+            g_clobber(g, sp.hi);
+            g_clobber(g, pv->reg);
+            g_clobber(g, pv->reg + 1);
+            g_free(g, op_reg(r, sz));
+            g_lfree(g, sp);
+            clr_flags(g);
+            return 1;
+        }
+        if (F.HUGEPCPY && is_unop(a->rvalue, "*") && (sid = inc_id(a->rvalue->expr, "p++")) != NULL &&
             (sv = g_lookup(g, sid->name)) != NULL && sv->ty && strcmp(sv->where, "reg") == 0 && ty_is_ptr(sv->ty) &&
             sv->ty->is_huge && !pv->ty->is_huge && base_or_1(sv->ty) == sz) {
             /* HUGEPCPY: `*d++ = *s++` from a huge register pointer: read through EXTS, store, then step the
