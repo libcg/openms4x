@@ -583,10 +583,12 @@ static LVal lexpr_widen(Gen *g, Node *x, int want) {
         if (strcmp(op.kind, "reg") != 0 || op.val != r) g_free(g, op);
         busy_add(g, r);
         if (pair_is(r, r + 1) && !busy_has(g, r + 1)) {
+            Cache *hc;
             lo = r;
             hi = r + 1;
             busy_add(g, hi);
-            hz = 0;
+            hc = F.LZHI ? cache_get(g, hi) : NULL;
+            hz = hc && strcmp(hc->kind, "const") == 0 && hc->ival == 0 && hc->size == 2;
         } else {
             LVal p;
             hz = zhi_cached(g, want);
