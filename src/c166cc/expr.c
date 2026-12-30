@@ -2123,7 +2123,8 @@ static int expr_unary(Gen *g, Node *e, int size, int want, int narrow, Op *out) 
         int r;
         char rn[16];
         Cache *cc;
-        if (F.NEGBWANT && sz == 2 && x.size == 1 && want >= 6 && reg_has(g, want) &&
+        if (F.NEGBWANT && sz == 2 && x.size == 1 &&
+            ((want >= 6 && reg_has(g, want)) || (want >= 0 && param_reg(want) && !busy_has(g, want))) &&
             (strcmp(x.kind, "mem") == 0 || (strcmp(x.kind, "reg") == 0 && x.val < 8 && x.val != want))) {
             /* NEGBWANT: a byte negated (or complemented) into a word register variable is extended into it */
             g_to_reg(g, x, want, 2, 0);

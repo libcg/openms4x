@@ -427,3 +427,4 @@ diff	testdata/farlrd_seg	testdata/farlrd_seg/farlrd_seg.expected	bar,drop
 diff	testdata/far_ind2ind	testdata/far_ind2ind/far_ind2ind.expected	bar,drop
 diff	testdata/huge_ladd	testdata/huge_ladd/huge_ladd.expected	bar,drop,flags=--units --far-long-helper 0x10100
 diff	testdata/bytepar_cast	testdata/bytepar_cast/bytepar_cast.expected	bar,drop
+diff	testdata/negbwant_param	testdata/negbwant_param/negbwant_param.expected	bar,drop
