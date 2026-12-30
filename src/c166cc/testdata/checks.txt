@@ -416,3 +416,4 @@ diff	testdata/lmap_global	testdata/lmap_global/lmap_global.expected	bar,drop,sw=
 diff	testdata/r9memmove	testdata/r9memmove/r9memmove.expected	bar,drop
 diff	testdata/mdhsfr	testdata/mdhsfr/mdhsfr.expected	bar,drop
 diff	testdata/ptrdiff_sh	testdata/ptrdiff_sh/ptrdiff_sh.expected	bar,drop
+diff	testdata/rolptrwant	testdata/rolptrwant/rolptrwant.expected	bar,drop

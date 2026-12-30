@@ -3564,7 +3564,18 @@ static int expr_rotate(Gen *g, Node *e, int want, Op *out) {
         *out = regty(r, 2, 0, type_new("int", 2, 0));
         return 1;
     }
-    x = g_expr(g, a0, 2, want, 0);
+    {
+        int saved_cur = g->has_cur_arg, saved_arg = g->cur_arg;
+        if (want >= 0 && param_reg(want) && !busy_has(g, want) &&
+            is_unop(a0, "*") && a0->expr && (is_unop(a0->expr, "p++") || nk(a0->expr, NK_ID))) {
+            /* a rotate of *p++ is read into the wanted register, as *p++ itself is when it is a call argument */
+            g->has_cur_arg = 1;
+            g->cur_arg = want;
+        }
+        x = g_expr(g, a0, 2, want, 0);
+        g->has_cur_arg = saved_cur;
+        g->cur_arg = saved_arg;
+    }
     r = g_to_owned_reg(g, x, 2, want, 0);
     if (cval(a1, &k)) {
         g_emitf(g, "%s r%d, #%d", mn, r, k & 15);
