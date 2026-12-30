@@ -434,3 +434,4 @@ diff	testdata/cptrone_sym_addr	testdata/cptrone_sym_addr/cptrone_sym_addr.expect
 diff	testdata/xrnpshr_rom	testdata/xrnpshr_rom/xrnpshr_rom.expected	bar,drop
 diff	testdata/alurmem_load	testdata/alurmem_load/alurmem_load.expected	bar,drop
 diff	testdata/swsrc_empty_dflt	testdata/swsrc_empty_dflt/swsrc_empty_dflt.expected	bar,drop
+diff	testdata/sfrbmov_const	testdata/sfrbmov_const/sfrbmov_const.expected	bar,drop

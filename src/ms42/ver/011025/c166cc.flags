@@ -1,0 +1,4 @@
+# Explicit c166cc options for software version 011025.
+* --memory-layout=direct-512k
+* --codegen-profile=tasking-inline-mul
+* --preserve-boolean-merge-jumps

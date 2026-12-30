@@ -67,7 +67,7 @@ static int native37(const char *name) {
     int i = 0;
     if (!name) return 0;
     while (name[i] && name[i] >= 'a' && name[i] <= 'z') i++;
-    return i > 0 && (strncmp(name + i, "37_", 3) == 0 || strncmp(name + i, "55_", 3) == 0 || strncmp(name + i, "56_", 3) == 0 || strncmp(name + i, "64_", 3) == 0 || strncmp(name + i, "66_", 3) == 0 || strncmp(name + i, "70_", 3) == 0);
+    return i > 0 && (strncmp(name + i, "37_", 3) == 0 || strncmp(name + i, "55_", 3) == 0 || strncmp(name + i, "56_", 3) == 0 || strncmp(name + i, "64_", 3) == 0 || strncmp(name + i, "66_", 3) == 0 || strncmp(name + i, "70_", 3) == 0 || strncmp(name + i, "42_", 3) == 0 || strncmp(name + i, "25_", 3) == 0);
 }
 
 void cc_phys_of_name(const char *name, int *phys, int *bit, int *has_bit) {
@@ -78,7 +78,7 @@ void cc_phys_of_name(const char *name, int *phys, int *bit, int *has_bit) {
         *has_bit = -1; /* no address suffix */
         return;
     }
-    if (0x50000 <= a && a < 0x80000 && !(0x70000 <= a && a < 0x74000) && strncmp(name, "fl_", 3) != 0)
+    if (!F.DIRECT_FLASH_ADDRESSES && 0x50000 <= a && a < 0x80000 && !(0x70000 <= a && a < 0x74000) && strncmp(name, "fl_", 3) != 0)
         a += 0x80000;
     if (cc_vmap_active() && !native37(name))
         cc_vmap_data(a, b, hb, name, &a, &b);
@@ -135,6 +135,7 @@ void cc_func_load(const char *name, int *off, int *seg, int *off16) {
     else if (strncmp(p, "64_", 3) == 0) { nat = 430064; p += 3; }
     else if (strncmp(p, "66_", 3) == 0) { nat = 430066; p += 3; }
     else if (strncmp(p, "70_", 3) == 0) { nat = 430070; p += 3; }
+    else if (strncmp(p, "25_", 3) == 0) { nat = 0x011025; p += 3; }
     else if (*p == '_') p++;
     else cc_raise("function name must be f_<fileoffset>: %s", name);
     n = strlen(p);
@@ -150,7 +151,7 @@ void cc_func_load(const char *name, int *off, int *seg, int *off16) {
         *seg = 0;
         *off16 = o;
     } else {
-        int phys = o + 0x80000;
+        int phys = F.DIRECT_FLASH_ADDRESSES ? o : o + 0x80000;
         *seg = phys >> 16;
         *off16 = phys & 0xFFFF;
     }
@@ -172,6 +173,10 @@ static char *sym_symbol(const char *kind, const char *hexa) {
     if (!hexval(hexa, (int)n, &a)) cc_raise("BindError: bad address 0x%s", hexa);
     if (strcmp(kind, "fn") == 0)
         return cc_strf(a < 0x10000 ? "n_%05X" : "f_%05X", a);
+    if (F.LOW_CALIBRATION_SYMBOLS) {
+        if (n == 5 && 0x48000 <= a && a < 0x54000) return cc_strf("c_%05X", a);
+        if (n == 5 && 0x54000 <= a && a < 0x80000) return cc_strf("fl_%05X", a);
+    }
     if (n == 5 && 0x70000 <= a && a < 0x74000) return cc_strf("c_%05X", a);
     if (n == 5 && 0x74000 <= a && a < 0x80000) return cc_strf("fl_%05X", a);
     if (n == 5 && a < 0x10000) return cc_strf("fl_%05X", a);   /* boot sector constant (raw low flash, page 0-3) */
@@ -206,7 +211,11 @@ void sym_reset(void) {
 }
 
 static void bind_one(const char *name, const char *sym) {
-    void *old = map_get(&binds, name);
+    void *old;
+    if ((name[0] == 'f' || name[0] == 'n') && name[1] == '_' && strlen(name) == 7 &&
+        (sym[0] == 'f' || sym[0] == 'n') && sym[1] == '_' && strcmp(name + 2, sym + 2) == 0)
+        return;
+    old = map_get(&binds, name);
     if (old && strcmp(old, sym) != 0)
         cc_raise("BindError: %s bound to %s and %s", name, (char *)old, sym);
     map_put(&binds, name, (void *)sym);
@@ -343,7 +352,7 @@ static void scan_c_text(const char *text, const char *where) {
         size_t wn;
         int cut, bi, bl, init_open = 0;
         while (*q == ' ' || *q == '\t') q++;
-        if (!((strncmp(q, "430069:", 7) == 0 || strncmp(q, "430066:", 7) == 0 || strncmp(q, "430064:", 7) == 0 || strncmp(q, "430056:", 7) == 0 || strncmp(q, "430055:", 7) == 0 || strncmp(q, "430070:", 7) == 0 || strncmp(q, "430037:", 7) == 0))) {
+        if (!((strncmp(q, "430069:", 7) == 0 || strncmp(q, "430066:", 7) == 0 || strncmp(q, "430064:", 7) == 0 || strncmp(q, "430056:", 7) == 0 || strncmp(q, "430055:", 7) == 0 || strncmp(q, "430070:", 7) == 0 || strncmp(q, "430037:", 7) == 0 || strncmp(q, "0110C6:", 7) == 0 || strncmp(q, "0110AD:", 7) == 0 || strncmp(q, "0110AB:", 7) == 0 || strncmp(q, "011025:", 7) == 0))) {
             p += 2;
             continue;
         }

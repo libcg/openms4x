@@ -264,6 +264,7 @@ typedef struct Flags {
     int EXTSMERGE;
     int HUGERFDD;
     int LCALLST;
+    int PTRKEEP;
     int CONTSTMT;
     int EXTRBITJ;
     int ASGMOVFL;
@@ -417,6 +418,11 @@ typedef struct Flags {
     int ANDLDW;
     int ORLDW;
     int MULK2;
+    int MULK3;
+    int FNOPFL;
+    int FARLDNB; /* MS42: far-indexed byte load avoids overwriting its base/page register */
+    int DIVFIRSTK; /* MS42: DIVFIRSTR also applies to integer constant dividends */
+    int ASGCOPY; /* MS42: byte (r = expr) op mem copies r into a scratch register */
     int SHLMERGE;
     int LZOR;
     int ADDRNL;
@@ -480,6 +486,16 @@ typedef struct Flags {
     int NEXTFITK;
     int CZNOREQ;
     int VOLCALLW;
+    int VOLCALLWI;
+    int HOMEPTRC;
+    int LMULBCACHE;
+    int NEGRVBIN;
+    int PTRSTKEEP;
+    int LCALLPROT;
+    int DIVMPROT;
+    int LCALLADD;
+    int STCMPW;
+    int BITKILLNF;
     int CTRB80;
     int ARGLD3V;
     int CS2RVT;
@@ -618,7 +634,8 @@ typedef struct Flags {
     int PIDXBASE;/* word array member through a pointer indexed by a byte reg var: base before index */
     int ADDIND;  /* indirect word += indexed array member through pointer: rhs address first, add r, [r] */
     int LTRARG;  /* (uint16)long_reg_var in a word call-argument expression keeps the argument register as target */
-    int PSTOREMEM;/* *p = x (p near pointer in memory, x byte in memory): mov r, [p]; movb [r], [x] */
+    int PSTOREMEM;
+    int BOOLNOTHR;/* *p = x (p near pointer in memory, x byte in memory): mov r, [p]; movb [r], [x] */
     int SW_VERSION;
     int CHAINBK;
     int BYTE8SR;
@@ -641,7 +658,28 @@ typedef struct Flags {
     int LMULDIV;
     int MEMSETLEAF;
     int TERN0CALL;
+    int LMULINL; /* MS42: inline 32x32 multiply instead of 0x0B:0xFBC2 helper */
+    int DIRECT_FLASH_ADDRESSES; /* Map flash, function, and helper addresses to their direct file offsets */
+    int LOW_CALIBRATION_SYMBOLS; /* Name bound addresses in 0x48000-0x7FFFF as calibration or flash symbols */
+    int CALIBRATION_DATA_PAGES; /* Reset DPP0-DPP3 to data pages 0x12, 0x14, 0x13, and 0x03 */
+    int DPP3_EXTERNAL_RAM; /* Use the external RAM window 0xC000-0xEFFF, XRAM 0xE000-0xE7FF, and mapped aliases */
+    int NATIVE_ASM_LABEL_ADDRESSES; /* Place native assembly labels at the address encoded in their names */
+    int CANONICAL_IMAGE_NAMES; /* Keep original function names in the emitted image */
+    int CALLS_KILL_ARGUMENT_BYTES; /* Treat byte registers R1-R5 as dead after calls */
+    int DEFAULT_DPP0;
+    int DEFAULT_DPP1;
+    int DEFAULT_DPP2;
+    int DEFAULT_DPP3;
+    int EXTERNAL_RAM_START;
+    int EXTERNAL_RAM_END;
+    int XRAM_START;
+    int XRAM_END;
+    int DEFAULT_INDIRECT_CALL_ADDRESS;
 } Flags;
 extern Flags F;
 void flags_load(void);
+int flags_option_is_known(const char *arg);
+int flags_option_record(int argc, char **argv, int a, const char *file);
+void flags_apply_file(const char *path);
+extern char *flags_address_map;
 #endif

@@ -175,7 +175,12 @@ static int cond_sw(const char *s, int ver, int *nat) {
     else return 0;
     while (*p == ' ' || *p == '\t') p++;
     if (!isdigit((unsigned char)*p)) return 0;
-    while (isdigit((unsigned char)*p)) num = num * 10 + (*p++ - '0');
+    {
+        char *end = NULL;
+        num = (int)strtol(p, &end, 0);
+        if (!end || end == p) return 0;
+        p = end;
+    }
     while (*p == ' ' || *p == '\t') p++;
     if (*p) return 0;
     *nat = op_eq && num != 430069;

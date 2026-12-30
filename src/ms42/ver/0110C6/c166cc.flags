@@ -1,0 +1,4 @@
+# Explicit c166cc options for software version 0110C6.
+* --memory-layout=direct-512k
+* --codegen-profile=tasking-inline-mul
+* --canonical-image-names

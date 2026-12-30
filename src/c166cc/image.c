@@ -159,7 +159,7 @@ static int name_base(const char *name) {
 static int swtab_near(unsigned toff) {
     volatile int near = -1;
     CC_TRY(jn) {
-        near = cc_near_addr((int)toff + 0x80000) & 0xFFFF;
+        near = cc_near_addr(F.DIRECT_FLASH_ADDRESSES ? (int)toff : (int)toff + 0x80000) & 0xFFFF;
     } CC_CATCH(jn) {
         near = -1;
     } CC_END;
@@ -252,7 +252,8 @@ static void unit_ok(int off, const unsigned char *code, int len, char **lines, i
     org = u_run >= 0 ? u_run : off;         /* labels and jump-table words at the run address */
     for (i = 0; i < len; i++) fprintf(stdout, "%02X", code[i]);
     fprintf(stdout, "\nnlines %d\n", nlines);
-    for (i = 0; i < nlines; i++) fprintf(stdout, "|%s\n", lines[i]);
+    for (i = 0; i < nlines; i++)
+        if (strcmp(lines[i], "; voidret")) fprintf(stdout, "|%s\n", lines[i]);
     if (!asm_lines) {
         CC_TRY(jf) {
             cc_layout_labels(lines, nlines, org, &lnames, &lpcs, &nl);
@@ -336,7 +337,7 @@ static int target_of(const char *name, int *off) {
 }
 
 static void shown_name(char *dst, size_t n, const char *name, int off, int ver) {
-    if (ver == 430069) snprintf(dst, n, "%s", name);
+    if (ver == 430069 || F.CANONICAL_IMAGE_NAMES) snprintf(dst, n, "%s", name);
     else snprintf(dst, n, "f_%05X", off);
 }
 
@@ -601,9 +602,13 @@ static void collect_labels(AFn *fns, int nf, int ver) {
         int len = 0;
         char ebuf[256];
         CC_TRY(jf) {
-            int s = 0, o16 = 0, oo = 0;
-            cc_func_load(fns[fi].name, &oo, &s, &o16);
-            off = oo;
+            if (F.NATIVE_ASM_LABEL_ADDRESSES && fns[fi].native) {
+                off = (int)strtol(fns[fi].name + 2, NULL, 16);
+            } else {
+                int s = 0, o16 = 0, oo = 0;
+                cc_func_load(fns[fi].name, &oo, &s, &o16);
+                off = oo;
+            }
             if (ver != 430069 && !fns[fi].native) tr = cc_asm_translate(body);
             cc_asm_collect = 1;
             st = cc_asm_symbols(tr ? tr : body, off);
@@ -726,7 +731,12 @@ static void compile_asm_in(const char *dir, const char *sub, int ver, int option
                 translated = (char *)trtxt;
                 use = translated;
             }
-            tr = target_of(fns[fi].name, &off);
+            if (F.NATIVE_ASM_LABEL_ADDRESSES && fns[fi].native) {
+                off = (int)strtol(fns[fi].name + 2, NULL, 16);
+                tr = 0;
+            } else {
+                tr = target_of(fns[fi].name, &off);
+            }
             if (tr) {
                 unit_status(tr == 1 ? "ABSENT" : "UNGUARDED", cc_errmsg, 0);
                 free(body);

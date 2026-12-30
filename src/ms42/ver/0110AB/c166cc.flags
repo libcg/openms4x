@@ -1,0 +1,3 @@
+# Explicit c166cc options for software version 0110AB.
+* --memory-layout=direct-512k
+* --codegen-profile=tasking-inline-mul
