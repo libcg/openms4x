@@ -1890,7 +1890,23 @@ static void binop_into(Gen *g, Var *v, const char *op, Node *rhs_e) {
         if (cval(rhs_e, &c)) rhs_e = n_int(c * base_or_1(v->ty));
     }
     {
-        Op rhs = g_expr(g, rhs_e, size, -1, size == 1);
+        Op rhs;
+        int used_mem = 0;
+        if (F.CMPRMEM && alu_mem_op(op) && nk(rhs_e, NK_ID)) {
+            Var *rv = g_lookup(g, rhs_e->name);
+            if (rv && strcmp(rv->where, "mem") == 0 && !rv->frame && !rv->has_page &&
+                rv->ty && rv->ty->size == size && !ty_is_bit(rv->ty) &&
+                strcmp(rv->ty->kind, "array") != 0 && strcmp(rv->ty->kind, "struct") != 0) {
+                int cr = g_find_cached(g, "var", 0, 0, rv->name, size, NULL);
+                if (cr >= 0 && g->cmpz_on[cr] && !strcmp(g->cmpz_name[cr], rv->name)) {
+                    rhs = op_mem(rv->addr, size);
+                    rhs.sign = rv->ty->sign;
+                    rhs.ty = rv->ty;
+                    used_mem = 1;
+                }
+            }
+        }
+        if (!used_mem) rhs = g_expr(g, rhs_e, size, -1, size == 1);
         if (size == 2 && rhs.size == 1 && (kind_is(rhs, "reg") || kind_is(rhs, "mem"))) {
             if (kind_is(rhs, "mem")) {
                 int r = g_alloc(g, 2, 0, 1);
