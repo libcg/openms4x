@@ -15,6 +15,8 @@ struct fmon {
     uint8 tst;
 };
 
+struct s12b { uint8 a; uint8 b; uint8 pad[10]; };
+
 extern struct fmon v_C632[];
 #define FMON(n)             (v_C632[n])
 #define FMON_REC(n)         (v_C632 + (n))
