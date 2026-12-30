@@ -750,6 +750,7 @@ static LVal lexpr_indirect(Gen *g, Node *e, int want) {
             g_emitf(g, "extp r%d, #2", page);
             g_emitf(g, "mov r%d, [r%d+]", p.lo, a.val);
             g_emitf(g, "mov r%d, [r%d]", p.hi, a.val);
+            g_clobber(g, a.val);
         } else {
             g_emitf(g, "extp r%d, #2", page);
             g_emitf(g, "mov r%d, [r%d+#0x0002]", p.hi, a.val);
@@ -2110,7 +2111,8 @@ int g_lcompare(Gen *g, Node *e, const char *lab, int when) {
     char lo[48], hi[48];
     if (nk(e->right, NK_Constant) && ends_u(e->right->value)) signed_ = 0;
     l0 = is_unop(e->left, "*") ||
-         (nk(e->left, NK_ArrayRef) && lcval(e->left->subscript, &sub) && sub == 0);
+         (nk(e->left, NK_ArrayRef) && lcval(e->left->subscript, &sub) && sub == 0 &&
+          !(nk(e->left->name_n, NK_Cast) && is_binop(e->left->name_n->expr, "+")));
     if (F.LCMPR && l0 && !has_rc &&
         (nk(e->right, NK_BinaryOp) || is_unop(e->right, "~"))) {
         r = g_lpair(g, e->right, -1);

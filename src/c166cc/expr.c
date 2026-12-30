@@ -902,10 +902,25 @@ Op g_far_addr(Gen *g, Node *ae) {
     huge = bt->is_huge;
     bsz = (bt->base && bt->base->size) ? bt->base->size : 1;
     if (base != ae) disp = cright * bsz;
-    if (F.FARVIEW && !huge && nk(base, NK_Cast) && nk(base->expr, NK_ID) &&
-        strcmp(g_lookup(g, base->expr->name)->where, "reg") == 0) {
-        Type *it = etype_or_null(g, base->expr);
-        if (it && ty_is_ptr(it) && it->is_far && !it->is_huge) base = base->expr;
+    if (F.FARVIEW && !huge && nk(base, NK_Cast)) {
+        Node *in = base->expr;
+        int off = 0;
+        if (is_binop(in, "+") && cval(in->right, &off) && nk(in->left, NK_Cast)) {
+            Type *lt = etype_or_null(g, in->left);
+            Type *it = etype_or_null(g, in->left->expr);
+            if (lt && it && ty_is_ptr(lt) && ty_is_ptr(it) &&
+                lt->is_far && !lt->is_huge && lt->base && lt->base->size == 1 &&
+                it->is_far && !it->is_huge) {
+                disp += off;
+                base = in->left->expr;
+            }
+        } else if (nk(in, NK_ID)) {
+            Type *it = etype_or_null(g, in);
+            if (it && ty_is_ptr(it) && it->is_far && !it->is_huge &&
+                (strcmp(g_lookup(g, in->name)->where, "reg") == 0 ||
+                 (it->base && strcmp(it->base->kind, "struct") == 0)))
+                base = in;
+        }
     }
     if (F.LHUGEV && huge && nk(base, NK_Cast) && nk(base->expr, NK_ID) && g_lookup(g, base->expr->name) &&
         strcmp(g_lookup(g, base->expr->name)->where, "reg") == 0) {
@@ -995,7 +1010,10 @@ Op g_far_addr(Gen *g, Node *ae) {
         LVal x = g_lpair(g, base, -1);
         Op o = op_ind(x.lo, disp, 2);
         if (huge) o.seg = x.hi;
-        else set_page_reg(&o, x.hi);
+        else {
+            set_page_reg(&o, x.hi);
+            if (!disp && !nk(base, NK_ID)) o.tmpaddr = 1;
+        }
         return o;
     }
 }

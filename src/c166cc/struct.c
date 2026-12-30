@@ -76,8 +76,11 @@ static Var *ensure_mem(Gen *g, const Var *of, const char *nm, Type *ft, int addr
 
 static Type *uint_n(int size) { return type_new("int", size, 0); }
 
+static Node *byte_ptr_plus_q(Node *p, int off, int is_far, int is_huge) {
+    return n_binop("+", n_cast_t(type_ptr(uint_n(1), is_far, is_huge), p), n_int(off));
+}
 static Node *byte_ptr_plus(Node *p, int off) {
-    return n_binop("+", n_cast_t(type_ptr(uint_n(1), 0, 0), p), n_int(off));
+    return byte_ptr_plus_q(p, off, 0, 0);
 }
 
 static Node *visit(Ds *d, Node *n);
@@ -239,6 +242,9 @@ static Node *rewrite(Ds *d, Node *e) {
         }
     }
     {
+        Type *pt = ty(d, m.p);
+        int is_far = (pt && ty_is_ptr(pt)) ? pt->is_far : 0;
+        int is_huge = (pt && ty_is_ptr(pt)) ? pt->is_huge : 0;
         Node *p = visit(d, m.p);
         if (F.BFPTR && e->op && strcmp(e->op, ".") == 0) {
             /* BFPTR (wrong-code fix): a bit-field reached through a pointer is read from its container word and
@@ -253,13 +259,13 @@ static Node *rewrite(Ds *d, Node *e) {
             }
         }
         if (strcmp(m.ft->kind, "array") == 0)
-            return n_cast_t(type_ptr(m.ft->base, 0, 0), byte_ptr_plus(p, m.off));
+            return n_cast_t(type_ptr(m.ft->base, is_far, is_huge), byte_ptr_plus_q(p, m.off, is_far, is_huge));
         if (strcmp(m.ft->kind, "struct") == 0)
             cc_raise("struct: structure-valued member %s used as a value", fld_name(e));
         if (m.ft->size <= 0) cc_raise("struct: member %s: bad member size", fld_name(e));
         if (m.off % m.ft->size)
-            return n_index(n_cast_t(type_ptr(m.ft, 0, 0), byte_ptr_plus(p, m.off)), n_int(0));
-        return n_index(n_cast_t(type_ptr(m.ft, 0, 0), p), n_int(m.off / m.ft->size));
+            return n_index(n_cast_t(type_ptr(m.ft, is_far, is_huge), byte_ptr_plus_q(p, m.off, is_far, is_huge)), n_int(0));
+        return n_index(n_cast_t(type_ptr(m.ft, is_far, is_huge), p), n_int(m.off / m.ft->size));
     }
 }
 
