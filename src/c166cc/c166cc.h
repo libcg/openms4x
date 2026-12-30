@@ -345,6 +345,7 @@ struct Gen {
     int hugeld_line;
     int andb_depth;
     int last_ind_on, last_ind_r, last_ind_a, last_ind_line, last_ind_disp;
+    int r4_moved_to;
     AddrImm *addr_imm;
     int naddr_imm, cap_addr_imm;
     int symk[16], nsymk;            /* SYMADDRK: internal-RAM object addresses loaded as immediates */

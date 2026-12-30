@@ -498,6 +498,13 @@ static LVal lmul16(Gen *g, Node *e, int want) {
     }
     if (!took) ra = g_to_some_reg(g, op, 2, 0);
     busy_add(g, ra);
+    if (ra == 5 && busy_has(g, 4) && !reg_has(g, 4) && !busy_has(g, 10)) {
+        busy_add(g, 10);
+        g_emitf(g, "mov r10, r4");
+        g_clobber(g, 10);
+        busy_del(g, 4);
+        g->r4_moved_to = 10;
+    }
     if (ra == 4 || ra == 5) { plo = 4; phi = 5; }
     else if (ra == 2 || ra == 3) { plo = 2; phi = 3; }
     else if (ra == 12 || ra == 14) { plo = ra; phi = ra + 1; }

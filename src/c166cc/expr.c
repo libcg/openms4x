@@ -3182,7 +3182,13 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
             rhs = pdcmp_rhs(g, e->right->expr, dst, osz);
             rc_set = 2;
         }
-        if (rc_set == 0) rhs = g_expr(g, e->right, osz, -1, 0);
+        if (rc_set == 0) {
+            int prev_r4m = g->r4_moved_to;
+            g->r4_moved_to = 0;
+            rhs = g_expr(g, e->right, osz, -1, 0);
+            if (dst == 4 && g->r4_moved_to) { dst = g->r4_moved_to; g->r4_moved_to = prev_r4m; }
+            else if (!g->r4_moved_to) g->r4_moved_to = prev_r4m;
+        }
         else if (rc_set == 1) rhs = op_imm(rc, osz, NULL);
         if (!strcmp(op, "-") && strcmp(rhs.kind, "imm") == 0 && ty_ptr_or_arr(lt) &&
             ty_ptr_or_arr(g_etype(g, e->right))) {
