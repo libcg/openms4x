@@ -1,0 +1,44 @@
+mov r4, r12
+mov r4, r12
+mov r5, r13
+or r14, r14
+jmpr cc_EQ, _L2
+cmp r14, #0x0010
+jmpr cc_ULT, _L1
+sub r14, #0x0010
+mov r5, r4
+shl r5, r14
+mov r4, [0xFF1C]
+jmpr cc_UC, _L2
+_L1:
+mov r2, r4
+shl r4, r14
+shl r5, r14
+neg r14
+add r14, #0x0010
+shr r2, r14
+or r5, r2
+_L2:
+mov r10, r12
+mov r11, r13
+or r14, r14
+jmpr cc_EQ, _L4
+cmp r14, #0x0010
+jmpr cc_ULT, _L3
+sub r14, #0x0010
+mov r10, r11
+shr r10, r14
+mov r11, [0xFF1C]
+jmpr cc_UC, _L4
+_L3:
+mov r2, r11
+shr r10, r14
+shr r11, r14
+neg r14
+add r14, #0x0010
+shl r2, r14
+or r10, r2
+_L4:
+xor r4, r10
+xor r5, r11
+rets

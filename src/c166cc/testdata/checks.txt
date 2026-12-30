@@ -420,3 +420,5 @@ diff	testdata/rolptrwant	testdata/rolptrwant/rolptrwant.expected	bar,drop
 diff	testdata/faridxr_b	testdata/faridxr_b/faridxr_b.expected	bar,drop
 diff	testdata/negidx_bin	testdata/negidx_bin/negidx_bin.expected	bar,drop
 diff	testdata/regbit	testdata/regbit/regbit.expected	bar,drop
+diff	testdata/lshift_var	testdata/lshift_var/lshift_var.expected	bar,drop
+diff	testdata/cmpval_alloc	testdata/cmpval_alloc/cmpval_alloc.expected	bar,drop

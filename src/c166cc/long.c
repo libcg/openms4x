@@ -1432,6 +1432,59 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
         }
         return p;
     }
+    if (nk(e, NK_BinaryOp) && e->op && (!strcmp(e->op, ">>") || !strcmp(e->op, "<<")) &&
+        !cval(e->right, &sh)) {
+        int is_l = e->op[0] == '<';
+        int is_s = !is_l && g_etype(g, e->left)->sign;
+        LVal p = g_lpair(g, e->left, want);
+        Op cop = g_expr(g, e->right, 2, -1, 0);
+        int cr = g_to_some_reg(g, cop, 2, (1u << p.lo) | (1u << p.hi));
+        int tmp = g_alloc(g, 2, (1u << p.lo) | (1u << p.hi) | (1u << cr), 1);
+        char *l_lt = g_newlab(g);
+        char *l_done = g_newlab(g);
+        g_emitf(g, "or r%d, r%d", cr, cr);
+        g_emitf(g, "jmpr cc_EQ, %s", l_done);
+        g_emitf(g, "cmp r%d, #0x0010", cr);
+        g_emitf(g, "jmpr cc_ULT, %s", l_lt);
+        g_emitf(g, "sub r%d, #0x0010", cr);
+        if (is_l) {
+            g_emitf(g, "mov r%d, r%d", p.hi, p.lo);
+            g_emitf(g, "shl r%d, r%d", p.hi, cr);
+            g_emitf(g, "mov r%d, [0xFF1C]", p.lo);
+        } else {
+            g_emitf(g, "mov r%d, r%d", p.lo, p.hi);
+            g_emitf(g, "%s r%d, r%d", is_s ? "ashr" : "shr", p.lo, cr);
+            if (is_s) g_emitf(g, "ashr r%d, #15", p.hi);
+            else g_emitf(g, "mov r%d, [0xFF1C]", p.hi);
+        }
+        g_emitf(g, "jmpr cc_UC, %s", l_done);
+        g_label(g, l_lt);
+        if (is_l) {
+            g_emitf(g, "mov r%d, r%d", tmp, p.lo);
+            g_emitf(g, "shl r%d, r%d", p.lo, cr);
+            g_emitf(g, "shl r%d, r%d", p.hi, cr);
+            g_emitf(g, "neg r%d", cr);
+            g_emitf(g, "add r%d, #0x0010", cr);
+            g_emitf(g, "shr r%d, r%d", tmp, cr);
+            g_emitf(g, "or r%d, r%d", p.hi, tmp);
+        } else {
+            g_emitf(g, "mov r%d, r%d", tmp, p.hi);
+            g_emitf(g, "shr r%d, r%d", p.lo, cr);
+            g_emitf(g, "%s r%d, r%d", is_s ? "ashr" : "shr", p.hi, cr);
+            g_emitf(g, "neg r%d", cr);
+            g_emitf(g, "add r%d, #0x0010", cr);
+            g_emitf(g, "shl r%d, r%d", tmp, cr);
+            g_emitf(g, "or r%d, r%d", p.lo, tmp);
+        }
+        g_label(g, l_done);
+        g_free(g, op_reg(tmp, 2));
+        g_free(g, op_reg(cr, 2));
+        g_clobber(g, cr);
+        g_clobber(g, tmp);
+        g_clobber(g, p.lo);
+        g_clobber(g, p.hi);
+        return p;
+    }
     if (nk(e, NK_ArrayRef) || is_unop(e, "*")) return lexpr_indirect(g, e, want);
     if (F.LCHAIN && nk(e, NK_Assignment) && e->op && !strcmp(e->op, "=") &&
         (nk(e->lvalue, NK_ArrayRef) || is_unop(e->lvalue, "*"))) {

@@ -209,6 +209,17 @@ void g_expr_stmt(Gen *g, Node *e) {
             g_emitf(g, "mov ONES, [0x%04X]", v->addr & 0xFFFF);
             return;
         }
+        if (v && v->ty && !ty_is_bit(v->ty)) {
+            int sz = v->ty->size >= 2 ? 2 : 1;
+            int r = g_to_some_reg(g, g_expr(g, e, sz, -1, 0), sz, 0);
+            g_free(g, op_reg(r, sz));
+            return;
+        }
+    }
+    if (nk(e, NK_BinaryOp) || nk(e, NK_UnaryOp) || nk(e, NK_TernaryOp)) {
+        Op op = g_expr(g, e, 0, -1, 0);
+        g_free(g, op);
+        return;
     }
     if (nk(e, NK_ExprList)) {
         Node *x;
@@ -375,15 +386,28 @@ static void bitdisc(Gen *g, Node *e) {
             g_free(g, op_reg(r, 1));
             return;
         }
-        if (!v || !v->ty || !ty_is_bit(v->ty)) cc_raise("unsupported statement ID");
-        g_emitf(g, "bmov PSW.6, 0x%04X.%d", v->addr & 0xFFFF, v->bit);
-        return;
+        if (v && v->ty && ty_is_bit(v->ty)) {
+            g_emitf(g, "bmov PSW.6, 0x%04X.%d", v->addr & 0xFFFF, v->bit);
+            return;
+        }
+        if (v && v->ty && !ty_is_bit(v->ty) && !v->ty->is_vol) {
+            Op op = g_expr(g, e, 0, -1, 0);
+            int r = g_to_some_reg(g, op, v->ty->size >= 2 ? 2 : 1, 0);
+            g_free(g, op_reg(r, v->ty->size >= 2 ? 2 : 1));
+            return;
+        }
+        cc_raise("unsupported statement ID");
     }
     if (nk(e, NK_BinaryOp) && e->op && (!strcmp(e->op, "||") || !strcmp(e->op, "&&"))) {
         char *l = g_newlab(g);
         g_cond(g, e->left, l, strcmp(e->op, "||") == 0, NULL);
         bitdisc(g, e->right);
         g_label(g, l);
+        return;
+    }
+    if (nk(e, NK_BinaryOp) || nk(e, NK_UnaryOp) || nk(e, NK_TernaryOp)) {
+        Op op = g_expr(g, e, 0, -1, 0);
+        g_free(g, op);
         return;
     }
     cc_raise("unsupported statement %s", nk_name(e->kind));

@@ -4320,6 +4320,21 @@ Op g_expr(Gen *g, Node *e, int size, int want, int narrow) {
         o.callres = 1;
         return o;
     }
+    if (F.CMPVAL && nk(e, NK_BinaryOp) && e->op &&
+        (!strcmp(e->op, ">") || !strcmp(e->op, "<") || !strcmp(e->op, ">=") ||
+         !strcmp(e->op, "<=") || !strcmp(e->op, "==") || !strcmp(e->op, "!="))) {
+        char *lf = g_newlab(g), *le = g_newlab(g);
+        int r;
+        g_cond(g, e, lf, 0, NULL);
+        r = g_alloc(g, 2, 0, 1);
+        g_emitf(g, "mov r%d, #1", r);
+        g_emitf(g, "jmpr cc_UC, %s", le);
+        g_label(g, lf);
+        g_emitf(g, "mov r%d, #0", r);
+        g_label(g, le);
+        g_clobber(g, r);
+        return op_reg(r, 2);
+    }
     cc_raise("expr %s%s%s is not ported", nk_name(e->kind), e->op ? " " : "", e->op ? e->op : "");
     return op_none();
 }
