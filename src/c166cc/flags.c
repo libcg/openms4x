@@ -734,6 +734,20 @@ void flags_load(void) {
     F.TEST_STORED_FRAME_SIGN = 0;
     F.EQUALITY_TEST_AFTER_BMOVN = 0;
     F.ALTERNATE_NEGATIVE_BIT_BRANCH = 0;
+    F.IMMEDIATE_ZERO_INTO_R4 = 0;
+    F.DESCRIBE_VOLATILE_EXTERNAL_READS = 0;
+    F.AVOID_RECENT_EXTP_REGISTERS = 0;
+    F.CACHE_FAR_INDEX_PAGES = 0;
+    F.FAR_COMPUTED_BYTE_INDEX = 0;
+    F.REUSE_INDIRECT_ADDRESS_REGISTERS = 0;
+    F.EXTEND_CALL_ARGUMENT_TEMPORARIES = 0;
+    F.COPY_HUGE_POSTINCREMENT_POINTERS = 0;
+    F.CACHE_LOW_FAR_WORD_READS = 0;
+    F.EXTENDED_RIGHT_FIRST_EVALUATION = 0;
+    F.SKIP_DIVISOR_FIRST_FOR_CONSTANTS = 0;
+    F.PROTECT_DIVISION_REMAINDER_BASE = 0;
+    F.PROTECT_CACHED_MULTIPLIERS = 0;
+    F.CACHE_LOADED_BYTE_VARIABLES = 0;
     F.DEFAULT_DPP0 = 0;
     F.DEFAULT_DPP1 = 0;
     F.DEFAULT_DPP2 = 0;
@@ -743,6 +757,7 @@ void flags_load(void) {
     F.XRAM_START = 0;
     F.XRAM_END = 0;
     F.DEFAULT_INDIRECT_CALL_ADDRESS = 0;
+    F.BACKWARD_CALL_LIMIT = 0;
     F.CHAINBK = env_on("C166CC_CHAINBK", 1);
     F.BYTE8SR = env_on("C166CC_BYTE8SR", 1);
     F.LIRAMK = env_on("C166CC_LIRAMK", 1);
@@ -847,6 +862,20 @@ static FeatureOption features[] = {
     {"--test-stored-frame-sign", &F.TEST_STORED_FRAME_SIGN, 1, GROUP_CODEGEN},
     {"--equality-test-after-bmovn", &F.EQUALITY_TEST_AFTER_BMOVN, 1, GROUP_CODEGEN},
     {"--alternate-negative-bit-branch", &F.ALTERNATE_NEGATIVE_BIT_BRANCH, 1, GROUP_CODEGEN},
+    {"--immediate-zero-into-r4", &F.IMMEDIATE_ZERO_INTO_R4, 1, GROUP_CODEGEN},
+    {"--describe-volatile-external-reads", &F.DESCRIBE_VOLATILE_EXTERNAL_READS, 1, GROUP_CODEGEN},
+    {"--avoid-recent-extp-registers", &F.AVOID_RECENT_EXTP_REGISTERS, 1, GROUP_CODEGEN},
+    {"--cache-far-index-pages", &F.CACHE_FAR_INDEX_PAGES, 1, GROUP_CODEGEN},
+    {"--far-computed-byte-index", &F.FAR_COMPUTED_BYTE_INDEX, 1, GROUP_CODEGEN},
+    {"--reuse-indirect-address-registers", &F.REUSE_INDIRECT_ADDRESS_REGISTERS, 1, GROUP_CODEGEN},
+    {"--extend-call-argument-temporaries", &F.EXTEND_CALL_ARGUMENT_TEMPORARIES, 1, GROUP_CODEGEN},
+    {"--copy-huge-postincrement-pointers", &F.COPY_HUGE_POSTINCREMENT_POINTERS, 1, GROUP_CODEGEN},
+    {"--cache-low-far-word-reads", &F.CACHE_LOW_FAR_WORD_READS, 1, GROUP_CODEGEN},
+    {"--extended-right-first-evaluation", &F.EXTENDED_RIGHT_FIRST_EVALUATION, 1, GROUP_CODEGEN},
+    {"--skip-divisor-first-for-constants", &F.SKIP_DIVISOR_FIRST_FOR_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--protect-division-remainder-base", &F.PROTECT_DIVISION_REMAINDER_BASE, 1, GROUP_CODEGEN},
+    {"--protect-cached-multipliers", &F.PROTECT_CACHED_MULTIPLIERS, 1, GROUP_CODEGEN},
+    {"--cache-loaded-byte-variables", &F.CACHE_LOADED_BYTE_VARIABLES, 1, GROUP_CODEGEN},
     {"--copy-frame-bytes-via-register", &F.FRMEM, 0, GROUP_CODEGEN},
     {"--short-reset-branches", &F.SRSTLONG, 0, GROUP_CODEGEN},
     {"--direct-r6-r7-byte-narrowing", &F.WNARROW67, 0, GROUP_CODEGEN},
@@ -888,7 +917,8 @@ static int takes_value(const char *name) {
     return !strcmp(name, "--codegen-profile") || !strcmp(name, "--memory-layout") ||
            !strcmp(name, "--address-map") || !strcmp(name, "--default-indirect-call") ||
            !strcmp(name, "--default-data-pages") || !strcmp(name, "--external-ram-range") ||
-           !strcmp(name, "--xram-range");
+           !strcmp(name, "--xram-range") ||
+           !strcmp(name, "--backward-call-limit");
 }
 
 static int find_feature(const char *name, int *disable) {
@@ -946,6 +976,7 @@ static void apply_recorded(const RecordedOption *r) {
         for (i = 0; features[i].option; i++)
             if (features[i].group == GROUP_CODEGEN) apply_feature(i, 0);
         F.DEFAULT_INDIRECT_CALL_ADDRESS = 0x06002A;
+        F.BACKWARD_CALL_LIMIT = 0x80;
         return;
     }
     if (!strcmp(n, "--memory-layout")) {
@@ -963,6 +994,10 @@ static void apply_recorded(const RecordedOption *r) {
     }
     if (!strcmp(n, "--default-indirect-call")) {
         F.DEFAULT_INDIRECT_CALL_ADDRESS = parse_number(v, n);
+        return;
+    }
+    if (!strcmp(n, "--backward-call-limit")) {
+        F.BACKWARD_CALL_LIMIT = parse_number(v, n);
         return;
     }
     if (!strcmp(n, "--default-data-pages")) {

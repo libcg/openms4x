@@ -255,7 +255,7 @@ void g_to_reg(Gen *g, Op op, int r, int size, int zo) {
     }
     if (strcmp(op.kind, "imm") == 0) {
         int cr = g_find_cached(g, "const", 1, op.val & 0xFFFF, NULL, size, op.sym);
-        if (cr >= 0 && cr != r)
+        if (cr >= 0 && cr != r && !(F.IMMEDIATE_ZERO_INTO_R4 && cr == 10 && r == 4 && (op.val & 0xFFFF) == 0))
             g_emitf(g, "%s %s, %s", size == 1 ? "movb" : "mov", cc_rname(r, size), cc_rname(cr, size));
         else
             g_emitf(g, "%s %s, %s", size == 1 ? "movb" : "mov", cc_rname(r, size), g_src_text(g, op, size, 1, 1));
@@ -281,6 +281,11 @@ void g_to_reg(Gen *g, Op op, int r, int size, int zo) {
         else if (F.VOLLDB && op.ty && op.ty->is_vol && size == op.size && op.size == 1 &&
                  op.val >= 0x8000 && op.val < 0xC000)
             g_setdesc(g, r, "@vld", size, "ld", NULL);
+        else if (F.DESCRIBE_VOLATILE_EXTERNAL_READS && op.sym && op.ty && op.ty->is_vol && size == op.size && op.size == 2 &&
+                 op.val >= 0xCE00 && op.val < 0xE000 && g_read_after(g, op.sym)) {
+            g_setdesc(g, r, "@vol", size, "ld", NULL);
+            g->vol_of_on[r] = 1; g->vol_of_addr[r] = op.val; g->vol_of_line[r] = g->nout;
+        }
         return;
     }
     if (strcmp(op.kind, "reg") == 0) {
@@ -680,8 +685,19 @@ Op g_widen(Gen *g, Op op, int size, int want) {
         if (F.R14C && g->last_ind_on && strcmp(op.kind, "reg") == 0 && g->last_ind_r == op.val &&
             g->last_ind_line == g->nout) {
             Cache *c = cache_get(g, g->last_ind_a);
-            if ((c && strcmp(c->kind, "var") == 0) || g_mdl_live(g, g->last_ind_a))
+            if ((c && strcmp(c->kind, "var") == 0) || g_mdl_live(g, g->last_ind_a)) {
                 avoid |= rbit(g->last_ind_a);
+                if (F.AVOID_RECENT_EXTP_REGISTERS && g->nout >= 2) {
+                    int k;
+                    for (k = g->nout - 1; k >= g->nout - 3 && k >= 0; k--) {
+                        const char *t = g->out[k]; while (*t == ' ') t++;
+                        if (!strncmp(t, "extp r", 6) && t[6] >= '0' && t[6] <= '7' && t[7] == ',') {
+                            avoid |= rbit(t[6] - '0');
+                            break;
+                        }
+                    }
+                }
+            }
         }
         if (F.MDL_PROT && g->has_mdl && g_mdl_live(g, g->mdl_r) &&
             !(F.MDLWORD && strcmp(op.kind, "reg") == 0 && op.val == g->mdl_r))
@@ -699,7 +715,7 @@ Op g_widen(Gen *g, Op op, int size, int want) {
                     g_protected(g, rr, 2)) {
                     Var *gv = map_get(g->globals, c->name);
                     if (!gv) gv = map_get(&g->vars, c->name);
-                    if (gv && !(gv->has_addr && gv->addr >= 0xFD00 && gv->addr < 0xFE00))
+                    if ((gv && !(gv->has_addr && gv->addr >= 0xFD00 && gv->addr < 0xFE00)) || (F.CACHE_FAR_INDEX_PAGES && !strcmp(c->name, "@fhi")))
                         wp |= rbit(rr);
                 }
             }
@@ -735,6 +751,76 @@ int real_call(Node *e) {
     }
     return 0;
 }
+
+/* MULDIVMDL: a word product left in MDL by mul/mulu and read back into its
+   destination can be divided without writing that register back to MDL, and
+   the read-back itself is dead when nothing between it and the divide reads
+   the destination (0110C6 f_2554A: mul r4, r5; mov r5, [0x00AC]; div r5). */
+static int mdl_holds_reg(Gen *g, int r) {
+    int i, rb = -1;
+    char pat[32];
+    if (r < 0 || r > 15) return 0;
+    snprintf(pat, sizeof pat, "mov r%d, [0xFE0E]", r);
+    for (i = g->nout - 1; i >= 0; i--) {
+        const char *t = g->out[i];
+        while (*t == ' ' || *t == '	') t++;
+        if (*t == '_' || strchr(t, ':') == t + strcspn(t, ":")) {
+            /* labels end the straight-line region */
+            if (strchr(t, ':')) return 0;
+        }
+        if (!strcmp(t, pat)) { rb = i; break; }
+        if (strstr(t, "FE0E") || strstr(t, "FE0C") || strstr(t, "MDL") || strstr(t, "MDH") ||
+            strstr(t, "calls") || strstr(t, "call ") || !strncmp(t, "div", 3) || strstr(t, " div"))
+            return 0;
+        if (i < g->nout - 12) return 0;
+    }
+    if (rb < 1) return 0;
+    {
+        const char *prev = g->out[rb - 1];
+        while (*prev == ' ' || *prev == '	') prev++;
+        if (strncmp(prev, "mul ", 4) && strncmp(prev, "mulu ", 5)) return 0;
+    }
+    /* The dividend register must still hold the product. Any later mention
+       means it may have been overwritten, so MDL is not known to match it. */
+    {
+        int j;
+        char rr[8], rl[8], rh[8];
+        snprintf(rr, sizeof rr, "r%d", r);
+        snprintf(rl, sizeof rl, "rl%d", r);
+        snprintf(rh, sizeof rh, "rh%d", r);
+        for (j = rb + 1; j < g->nout; j++) {
+            const char *t = g->out[j];
+            if (strstr(t, rl) || strstr(t, rh) || strstr(t, rr))
+                return 0;
+        }
+    }
+    /* drop the read-back when r is not read afterwards */
+    {
+        int used = 0, j;
+        char rr[8];
+        snprintf(rr, sizeof rr, "r%d", r);
+        for (j = rb + 1; j < g->nout; j++) {
+            const char *t = g->out[j];
+            const char *p = t;
+            while ((p = strstr(p, rr))) {
+                char after = p[strlen(rr)];
+                char before = p == t ? ' ' : p[-1];
+                if ((before < '0' || before > '9') && (after < '0' || after > '9') &&
+                    !((before >= 'a' && before <= 'z')) && after != 'l' && after != 'h') {
+                    /* destination of a mov into r is a write, still treat as use if it is a source later */
+                    used = 1;
+                }
+                p += strlen(rr);
+            }
+        }
+        if (!used) {
+            memmove(&g->out[rb], &g->out[rb + 1], (size_t)(g->nout - rb - 1) * sizeof(char *));
+            g->nout--;
+        }
+    }
+    return 1;
+}
+
 void g_alu(Gen *g, const char *op, Op dst, Op src, int size, int sign) {
     char dn[16];
     const char *mn = NULL;
@@ -774,12 +860,13 @@ void g_alu(Gen *g, const char *op, Op dst, Op src, int size, int sign) {
         g->mdl_r = dst.val;
         g->mdl_line = g->nout;
         g->mdl_stmt = g->stmt_no;
+        g->mdl_is_div = 0;
         g_free(g, src);
     } else if (!strcmp(op, "/") || !strcmp(op, "%")) {
         int reused = 0;
         if (strcmp(src.kind, "imm") == 0 && F.DIVK && g->has_div_k &&
             g->div_k_v == (src.val & 0xFFFF) && !busy_has(g, g->div_k_r) &&
-            g->stmt_no == g->div_k_stmt + 1) {
+            (g->stmt_no == g->div_k_stmt + 1 || (F.DIVMPROT && g->stmt_no == g->div_k_stmt))) {
             Cache *c = cache_get(g, g->div_k_r);
             if (c && strcmp(c->kind, "const") == 0 && c->key_int && c->ival == g->div_k_v) {
                 busy_add(g, g->div_k_r);
@@ -802,7 +889,8 @@ void g_alu(Gen *g, const char *op, Op dst, Op src, int size, int sign) {
             }
             src = op_reg(r2, 2);
         }
-        g_emitf(g, "mov [0xFE0E], %s", dn);
+        if (!mdl_holds_reg(g, dst.val))
+            g_emitf(g, "mov [0xFE0E], %s", dn);
         g_emitf(g, "%s r%d", sign ? "div" : "divu", src.val);
         g_emitf(g, "mov %s, [0x%04X]", dn, !strcmp(op, "/") ? 0xFE0E : 0xFE0C);
         if (F.DIVRB && !strcmp(op, "/")) {
@@ -810,6 +898,7 @@ void g_alu(Gen *g, const char *op, Op dst, Op src, int size, int sign) {
             g->mdl_r = dst.val;
             g->mdl_line = g->nout;
             g->mdl_stmt = g->stmt_no;
+            g->mdl_is_div = 1;
         }
         g_free(g, src);
     } else {
@@ -956,11 +1045,33 @@ Op g_far_addr(Gen *g, Node *ae) {
                     g_emitf(g, "add r%d, r%d", x.lo, iv->reg);
                 }
                 g_clobber(g, x.lo);
+                if (F.CACHE_FAR_INDEX_PAGES && iv->ty->size == 2)
+                    cache_put_var(g, x.hi, "@fhi", 2, "pst", NULL);
                 o = op_ind(x.lo, 0, 2);
                 set_page_reg(&o, x.hi);
                 o.tmpaddr = 1;
                 return o;
             }
+        }
+        if (F.FAR_COMPUTED_BYTE_INDEX && bsz == 1 && !nk(ae->right, NK_ID)) {
+            LVal x = g_lpair(g, ae->left, -1);
+            Op idx, o;
+            int r;
+            busy_add(g, x.lo);
+            busy_add(g, x.hi);
+            idx = g_expr(g, ae->right, 2, -1, 0);
+            if (strcmp(idx.kind, "reg") == 0 && idx.size == 1) idx = g_widen(g, idx, 2, -1);
+            r = g_to_owned_reg(g, idx, 2, -1, 0);
+            g_emitf(g, "add r%d, r%d", x.lo, r);
+            g_clobber(g, x.lo);
+            g_free(g, op_reg(r, 2));
+            busy_del(g, x.lo);
+            busy_del(g, x.hi);
+            cache_put_var(g, x.hi, "@fhi", 2, "pst", NULL);
+            o = op_ind(x.lo, 0, 2);
+            set_page_reg(&o, x.hi);
+            o.tmpaddr = 1;
+            return o;
         }
         Op idx = g_expr(g, ae->right, 2, -1, 0);
         int r;
@@ -1293,7 +1404,7 @@ Op g_addr_operand(Gen *g, Node *ae) {
     {
         Op op = g_expr(g, ae, 2, -1, 0);
         if (strcmp(op.kind, "reg") == 0) return op_ind(op.val, 0, 2);
-        return op_ind(g_to_owned_reg(g, op, 2, -1, 0), 0, 2);
+        return op_ind(F.REUSE_INDIRECT_ADDRESS_REGISTERS ? g_to_some_reg(g, op, 2, 0) : g_to_owned_reg(g, op, 2, -1, 0), 0, 2);
     }
 }
 
@@ -1556,7 +1667,7 @@ void g_call(Gen *g, Node *e) {
                    widened first, as the unspilled path does; the high byte was left undefined. A call result is
                    extended in place (stock 069 f_59348 0x5935C `movbz r4, rl4; mov [-r0], r4`) */
                 if (F.ARGSPILLW && op.size == 1 && (!p->pt || p->pt->size >= 2)) {
-                    if (nk(ae, NK_FuncCall) && op.val < 8) {
+                    if ((nk(ae, NK_FuncCall) || (F.EXTEND_CALL_ARGUMENT_TEMPORARIES && !reg_has(g, op.val))) && op.val < 8) {
                         g_emitf(g, "%s r%d, rl%d", op.sign ? "movbs" : "movbz", op.val, op.val);
                         g_clobber(g, op.val);
                         op = op_reg(op.val, 2);
@@ -1777,7 +1888,7 @@ void g_call(Gen *g, Node *e) {
                 g_emit(g, "add r4, r2");
                 g_emit(g, "addc r5, r3");
                 g_emit(g, cc_helper_calls(0x0B, 0xFBB4));
-                g_emit(g, "mov DPP0, #0x001C");
+                g_emitf(g, "mov DPP0, #0x%04X", DPP[0] & 0xFFFF);
                 g_emit(g, "mov r4, r10");
                 g_emit(g, "mov r5, r11");
                 g_emit(g, cc_helper_calls(0x0B, 0xFBAE));
@@ -1814,7 +1925,7 @@ void g_call(Gen *g, Node *e) {
         if (dist && strcmp(dist, "far") == 0)
             g_emitf(g, "calls 0x%02X:0x%04X", seg & 0xFF, o16 & 0xFFFF);
         else if (strncmp(name, "n_", 2) == 0 && F.CALLRB && fname_off(g->fname, &me) &&
-            me >= 0x8000 && me < 0xA000 && off < me && me - off < 0xC0)
+            me >= 0x8000 && me < 0xA000 && off < me && me - off < (F.BACKWARD_CALL_LIMIT ? F.BACKWARD_CALL_LIMIT : 0xC0))
             g_emitf(g, "callr 0x%05X", off);
         else if (strncmp(name, "n_", 2) == 0)
             g_emitf(g, "calla cc_UC, 0x%05X", off);
@@ -1862,7 +1973,8 @@ static int id_cached(Gen *g, Var *v) {
             (!busy_has(g, r) || hold_has(g, r) || g->fshold[r])) {
             g->fshold[r] = NULL;
             busy_add(g, r);
-            if (v->frame && !(F.CHOLDPTR && strs_has(&g->ovf_homes, v->name) && !(v->ty && ty_is_ptr(v->ty))))
+            if (v->frame && !(F.CHOLDPTR && strs_has(&g->ovf_homes, v->name) && !(v->ty && ty_is_ptr(v->ty))) &&
+                !(F.HOMEPTRC && strs_has(&g->ovf_homes, v->name)))
                 g_hold(g, r);
             return r;
         }
@@ -2088,6 +2200,15 @@ static int expr_unary(Gen *g, Node *e, int size, int want, int narrow, Op *out) 
            and negated there (069 f_5640E 0x56F9E: mov r9, [0x00E4]; shl r9, #6; neg r9) */
         if (F.NEGRVSH && nw < 0 && sz == 2 && ety->size == 2 && want >= 6 && reg_has(g, want) && negrvsh_ok(g, e->expr))
             nw = want;
+        if (F.NEGRVBIN && nw < 0 && sz == 2 && ety->size == 2 && want >= 6 && reg_has(g, want) &&
+            nk(e->expr, NK_BinaryOp) && e->expr->op &&
+            (!strcmp(e->expr->op, "&") || !strcmp(e->expr->op, "|") || !strcmp(e->expr->op, "^")) &&
+            nk(e->expr->left, NK_ID) && nk(e->expr->right, NK_ID)) {
+            Var *lv = g_lookup(g, e->expr->left->name), *rv = g_lookup(g, e->expr->right->name);
+            if (lv && rv && !strcmp(lv->where, "reg") && !strcmp(rv->where, "reg") &&
+                lv->reg != want && rv->reg != want)
+                nw = want;
+        }
         x = g_expr(g, e->expr, sz, nw, narrow && sz == 1);
         if (F.NEGRV && nw >= 8 && nw == want && strcmp(x.kind, "reg") == 0 && x.val != want && x.val < 8 &&
             !reg_has(g, x.val) && g->nout > 0) {
@@ -2427,10 +2548,23 @@ static int expr_deref(Gen *g, Node *e, int want, Op *out) {
             copy_rname(rn, sizeof rn, r, ty->size);
             if (F.HUGEPINCR && pv->ty && ty_is_ptr(pv->ty) && pv->ty->is_huge) {
                 /* HUGEPINCR: *p++ of a huge register pointer reads through EXTS and steps the pair */
-                g_emitf(g, "exts r%d, #1", pv->reg + 1);
-                g_emitf(g, "%s %s, [r%d]", ty->size == 1 ? "movb" : "mov", rn, pv->reg);
-                g_emitf(g, "add r%d, #%d", pv->reg, ty->size);
-                g_emitf(g, "addc r%d, #0", pv->reg + 1);
+                if (F.COPY_HUGE_POSTINCREMENT_POINTERS) {
+                    LVal t = g_lalloc(g, -1);
+                    g_emitf(g, "mov r%d, r%d", t.lo, pv->reg);
+                    g_emitf(g, "mov r%d, r%d", t.hi, pv->reg + 1);
+                    g_emitf(g, "add r%d, #%d", pv->reg, ty->size);
+                    g_emitf(g, "addc r%d, #0", pv->reg + 1);
+                    g_emitf(g, "exts r%d, #1", t.hi);
+                    g_emitf(g, "%s %s, [r%d]", ty->size == 1 ? "movb" : "mov", rn, t.lo);
+                    g_clobber(g, t.lo);
+                    g_clobber(g, t.hi);
+                    g_lfree(g, t);
+                } else {
+                    g_emitf(g, "exts r%d, #1", pv->reg + 1);
+                    g_emitf(g, "%s %s, [r%d]", ty->size == 1 ? "movb" : "mov", rn, pv->reg);
+                    g_emitf(g, "add r%d, #%d", pv->reg, ty->size);
+                    g_emitf(g, "addc r%d, #0", pv->reg + 1);
+                }
                 g_clobber(g, pv->reg);
                 g_clobber(g, pv->reg + 1);
                 clr_flags(g);
@@ -2605,8 +2739,13 @@ static int expr_deref(Gen *g, Node *e, int want, Op *out) {
             r = g_alloc(g, 1, 1u << g->hugeld_r, 1);
         } else {
             /* Tell g_protected the load is indexed so CMPROMX (and kin) can see [Rn]/[Rn+#d]. */
-            if (strcmp(a.kind, "ind") == 0) set_req(g, a);
-            r = g_alloc(g, ty->size, 0, 1);
+            unsigned exm = 0;
+            if (strcmp(a.kind, "ind") == 0) {
+                set_req(g, a);
+                if (F.FARLDNB && ty->size == 1 && page_reg_of(&a) >= 0)
+                    exm = (1u << a.val) | (1u << page_reg_of(&a));
+            }
+            r = g_alloc(g, ty->size, exm, 1);
             if (strcmp(a.kind, "ind") == 0) clear_req(g);
         }
         copy_rname(rn, sizeof rn, r, ty->size);
@@ -2630,6 +2769,8 @@ static int expr_deref(Gen *g, Node *e, int want, Op *out) {
         }
         g_free(g, a);
         set_flags(g, r);
+        if (F.CACHE_LOW_FAR_WORD_READS && strcmp(a.kind, "mem") == 0 && a.val >= 0x10000 && a.val < 0x20000 && ty->size == 2 && !ty->is_vol)
+            g_setdesc(g, r, cc_strf("@f%04X", a.val & 0xFFFF), 2, "ld", NULL);
         *out = regty(r, ty->size, ty->sign, ty);
         return 1;
     }
@@ -2639,13 +2780,17 @@ static int expr_deref(Gen *g, Node *e, int want, Op *out) {
 static int right_first(Gen *g, Node *e, int want) {
     const char *op;
     int simple_l, simple_r;
-    if (!nk(e, NK_BinaryOp) || !op_arith(e->op)) return 0;
+    if (!nk(e, NK_BinaryOp) || !(op_arith(e->op) || (F.EXTENDED_RIGHT_FIRST_EVALUATION && (!strcmp(e->op, "/") || !strcmp(e->op, "%")) && !nk(e->left, NK_BinaryOp) && !finder_any(e->left, NK_FuncCall) && finder_any(e->right, NK_FuncCall)))) return 0;
     op = e->op;
     simple_l = g_is_simple(g, e->left);
     if (!(simple_l ||
           (F.REGLF && op_logic3(op) && regonly(g, e->left) && !nk(e->left, NK_ID) && reads_mem(g, e->right) &&
            !finder_any(e->right, NK_FuncCall)) ||
           (F.MASKRF && !strcmp(op, "|") && maskleaf(g, e->left) && idxside(e->right)) ||
+          (F.EXTENDED_RIGHT_FIRST_EVALUATION && !strcmp(op, "+") && is_binop(e->left, "<<") &&
+           regonly(g, e->left->left) && cval_is(e->left->right) && idxside(e->right)) ||
+          (F.EXTENDED_RIGHT_FIRST_EVALUATION && !strcmp(op, "-") && is_unop(e->left, "-") &&
+           nk(e->left->expr, NK_ID) && is_binop(e->right, "*")) ||
           (F.CALLRF && finder_any(e->right, NK_FuncCall) && !finder_any(e->left, NK_FuncCall))))
         return 0;
     simple_r = g_is_simple(g, e->right);
@@ -2692,6 +2837,7 @@ static int divfirstr_left(Gen *g, Node *e) {
     while (nk(e, NK_Cast)) e = e->expr;
     if (nk(e, NK_BinaryOp) && e->op && !strcmp(e->op, "<<") && cval(e->right, &k)) e = e->left;
     while (nk(e, NK_Cast)) e = e->expr;
+    if (F.DIVFIRSTK && cval(e, &k)) return 1;
     if (!nk(e, NK_ID)) return 0;
     v = g_lookup(g, e->name);
     return v && v->has_reg && v->reg >= 6 && v->ty && v->ty->size == 2;
@@ -2950,6 +3096,7 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
             g->mdl_r = rl;
             g->mdl_line = g->nout;
             g->mdl_stmt = g->stmt_no;
+            g->mdl_is_div = 1;
         }
         g_free(g, op_reg(rd, 2));
         g_clobber(g, rl);
@@ -2957,7 +3104,7 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
         *out = regty(rl, 2, sg, ty);
         return 1;
     }
-    if (F.DIVFIRST && (!strcmp(op, "/") || !strcmp(op, "%")) && nk(e->left, NK_ID) &&
+    if (F.DIVFIRST && (!strcmp(op, "/") || !strcmp(op, "%")) && nk(e->left, NK_ID) && !(F.SKIP_DIVISOR_FIRST_FOR_CONSTANTS && cval_is(e->right)) &&
         !finder_any(e->right, NK_FuncCall)) {
         Var *lv = g_lookup(g, e->left->name);
         if (strcmp(lv->where, "mem") == 0 && lv->ty && (lv->ty->size == 2 || (F.DIVFIRSTB && lv->ty->size == 1 &&
@@ -2989,6 +3136,13 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
             g_emitf(g, "mov [0xFE0E], r%d", rl);
             g_emitf(g, "%s r%d", sg ? "div" : "divu", rd);
             g_emitf(g, "mov r%d, [0x%04X]", rl, !strcmp(op, "/") ? 0xFE0E : 0xFE0C);
+            if (F.DIVRB && F.PROTECT_DIVISION_REMAINDER_BASE && !strcmp(op, "/")) {
+                g->has_mdl = 1;
+                g->mdl_r = rl;
+                g->mdl_line = g->nout;
+                g->mdl_stmt = g->stmt_no;
+                g->mdl_is_div = 1;
+            }
             g_free(g, op_reg(rd, 2));
             g_clobber(g, rl);
             set_flags(g, rl);
@@ -3092,6 +3246,47 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
                 *out = regty(t, osz, ty->sign, ty);
                 return 1;
             }
+            if (F.MULK3 && k > 1 && osz == 2) {
+                int s2, s1 = 0, a = 0, b = 0;
+                for (s2 = -1; s2 <= 1; s2 += 2) {
+                    int q = k - s2, bb = 0, k1;
+                    if (q <= 0) continue;
+                    while ((q & 1) == 0) { q >>= 1; bb++; }
+                    k1 = q;
+                    if (bb >= 2 && k1 >= 3) {
+                        if (((k1 + 1) & k1) == 0) {
+                            a = bit_length((unsigned)(k1 + 1)) - 1;
+                            s1 = -1;
+                            b = bb;
+                            break;
+                        }
+                        if (((k1 - 1) & (k1 - 2)) == 0) {
+                            a = bit_length((unsigned)(k1 - 1)) - 1;
+                            s1 = 1;
+                            b = bb;
+                            break;
+                        }
+                    }
+                }
+                if (s1) {
+                    xr = g_to_some_reg(g, l, osz, 0);
+                    busy_add(g, xr);
+                    if (F.MULWANT && want >= 0 && reg_has(g, want) && want != xr) t = want;
+                    else if (F.MULARG && want >= 0 && param_reg(want) && want != xr && !busy_has(g, want)) t = want;
+                    else t = g_alloc(g, 2, 0, 1);
+                    g_emitf(g, "mov r%d, r%d", t, xr);
+                    g_emitf(g, "shl r%d, #%d", t, a);
+                    g_emitf(g, "%s r%d, r%d", s1 < 0 ? "sub" : "add", t, xr);
+                    g_emitf(g, "shl r%d, #%d", t, b);
+                    g_emitf(g, "%s r%d, r%d", s2 < 0 ? "sub" : "add", t, xr);
+                    if (m) g_emitf(g, "shl r%d, #%d", t, m);
+                    g_clobber(g, t);
+                    set_flags(g, t);
+                    g_free(g, op_reg(xr, osz));
+                    *out = regty(t, osz, ty->sign, ty);
+                    return 1;
+                }
+            }
         }
         if (((F.DIVARG && op && (!strcmp(op, "/") || !strcmp(op, "%"))) || (F.ALUARG && op && op_bit5(op))) &&
             osz == 2 && want >= 0 && param_reg(want) &&
@@ -3132,9 +3327,15 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
         }
         {
             int pd_ = !strcmp(op, "-") && ty_ptr_or_arr(lt) && ty_ptr_or_arr(g_etype(g, e->right));
+            int mul_keep = -1;
+            if (F.PROTECT_CACHED_MULTIPLIERS && !strcmp(op, "*") && osz == 2 && nk(e->right, NK_ID)) {
+                int cr = g_find_cached(g, "var", 0, 0, e->right->name, 2, NULL);
+                if (cr >= 0 && !busy_has(g, cr)) { busy_add(g, cr); mul_keep = cr; }
+            }
             if (pd_) g->in_ptrdiff++;
             dst = g_to_owned_reg(g, l, osz, want, 0);
             if (pd_) g->in_ptrdiff--;
+            if (mul_keep >= 0) busy_del(g, mul_keep);
         }
         if (rc_set && op_addsub(op) && ty_ptr_or_arr(lt) && lt->base &&
             (lt->base->size ? lt->base->size : 1) > 1)
@@ -3986,11 +4187,20 @@ Op g_expr(Gen *g, Node *e, int size, int want, int narrow) {
             return op_reg(r, 2);
         }
         if (strcmp(v->where, "home") == 0) {
-            if (!g->in_args && v->has_reg && home_has(g, v->reg)) {
+            if (!g->in_args && v->has_reg && home_has(g, v->reg) && !(v->ty && v->ty->is_vol)) {
                 o = op_reg(v->reg, v->ty->size);
                 o.sign = v->ty->sign;
                 o.ty = v->ty;
                 return o;
+            }
+            if (F.HOMEPTRC && v->ty && ty_is_ptr(v->ty)) {
+                r = id_cached(g, v);
+                if (r >= 0) {
+                    o = op_reg(r, v->ty->size);
+                    o.sign = v->ty->sign;
+                    o.ty = v->ty;
+                    return o;
+                }
             }
             if (want >= 0 && want >= 12 && !busy_has(g, want) && v->ty->size == 2) {
                 r = want;
@@ -4015,6 +4225,8 @@ Op g_expr(Gen *g, Node *e, int size, int want, int narrow) {
             g_emitf(g, "%s %s, %s", v->ty->size == 1 ? "movb" : "mov", cc_rname(r, v->ty->size),
                     v->addr ? cc_strf("[r0+#0x%04X]", v->addr) : "[r0]");
             g_clobber(g, r);
+            if (((F.HOMEPTRC && v->ty && ty_is_ptr(v->ty)) || (F.CACHE_LOADED_BYTE_VARIABLES && v->ty && v->ty->size == 1)) && r < 12)
+                g_setdesc(g, r, v->name, v->ty->size, "ld", NULL);
             o = op_reg(r, v->ty->size);
             o.sign = v->ty->sign;
             o.ty = v->ty;
@@ -4044,6 +4256,14 @@ Op g_expr(Gen *g, Node *e, int size, int want, int narrow) {
         }
         if (strcmp(v->where, "reg") == 0 && v->ty->size == 1 && v->reg >= 8 && F.BYTE8) {
             int prev = -1, t;
+            if (want >= 0 && want < 8 && reg_has(g, want)) {
+                g_emitf(g, "mov r%d, r%d", want, v->reg);
+                g_clobber(g, want);
+                o = op_reg(want, 1);
+                o.sign = v->ty->sign;
+                o.ty = v->ty;
+                return o;
+            }
             for (;;) {
                 int r2 = cache_iter(g, prev);
                 Cache *c;

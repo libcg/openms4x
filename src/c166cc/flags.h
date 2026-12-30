@@ -705,6 +705,20 @@ typedef struct Flags {
     int TEST_STORED_FRAME_SIGN; /* Branch directly on the sign flag after storing a signed frame word */
     int EQUALITY_TEST_AFTER_BMOVN; /* Use equality branches after an inverted bit move */
     int ALTERNATE_NEGATIVE_BIT_BRANCH; /* Copy the negative flag to another PSW bit for certain conditional branches */
+    int IMMEDIATE_ZERO_INTO_R4; /* Load zero into R4 directly instead of copying it from R10 */
+    int DESCRIBE_VOLATILE_EXTERNAL_READS; /* Record repeated volatile word reads from the DPP3 external-RAM area */
+    int AVOID_RECENT_EXTP_REGISTERS; /* Avoid registers used by a recent extended-page instruction when widening */
+    int CACHE_FAR_INDEX_PAGES; /* Cache the high word of far indexed addresses and preserve it during widening */
+    int FAR_COMPUTED_BYTE_INDEX; /* Use specialized far addressing for computed byte indices */
+    int REUSE_INDIRECT_ADDRESS_REGISTERS; /* Reuse existing registers for indirect address operands */
+    int EXTEND_CALL_ARGUMENT_TEMPORARIES; /* Sign- or zero-extend byte temporaries used as call arguments in place */
+    int COPY_HUGE_POSTINCREMENT_POINTERS; /* Copy huge post-increment pointers before dereferencing them through EXTS */
+    int CACHE_LOW_FAR_WORD_READS; /* Record far word reads from the 0x10000-0x1FFFF range in the cache */
+    int EXTENDED_RIGHT_FIRST_EVALUATION; /* Evaluate the right operand first for additional division, addition, and subtraction patterns */
+    int SKIP_DIVISOR_FIRST_FOR_CONSTANTS; /* Skip the divisor-first path when the divisor of a variable is constant */
+    int PROTECT_DIVISION_REMAINDER_BASE; /* Mark the division result register as a live MDL value */
+    int PROTECT_CACHED_MULTIPLIERS; /* Keep cached variables used as word multipliers from being overwritten */
+    int CACHE_LOADED_BYTE_VARIABLES; /* Record byte variables loaded into low registers */
     int DEFAULT_DPP0;
     int DEFAULT_DPP1;
     int DEFAULT_DPP2;
@@ -714,6 +728,7 @@ typedef struct Flags {
     int XRAM_START;
     int XRAM_END;
     int DEFAULT_INDIRECT_CALL_ADDRESS;
+    int BACKWARD_CALL_LIMIT;
 } Flags;
 extern Flags F;
 void flags_load(void);

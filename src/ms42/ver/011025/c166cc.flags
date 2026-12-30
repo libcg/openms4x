@@ -2,3 +2,4 @@
 * --memory-layout=direct-512k
 * --codegen-profile=tasking-inline-mul
 * --preserve-boolean-merge-jumps
+* --backward-call-limit=0x88
