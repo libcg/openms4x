@@ -719,6 +719,23 @@ typedef struct Flags {
     int PROTECT_DIVISION_REMAINDER_BASE; /* Mark the division result register as a live MDL value */
     int PROTECT_CACHED_MULTIPLIERS; /* Keep cached variables used as word multipliers from being overwritten */
     int CACHE_LOADED_BYTE_VARIABLES; /* Record byte variables loaded into low registers */
+    int REUSE_CACHED_INCREMENT_VALUES; /* Reuse cached variable values for increment and decrement */
+    int ARRAY_ELEMENT_SFR_INDIRECT_STORES; /* Support array-element forms when storing indirect values into special-function registers */
+    int CACHE_PAGE_ADDRESS_CONSTANTS; /* Track constant offsets when extracting address offsets and pages */
+    int VARIABLE_FRAME_STORE_INDICES; /* Keep stores through frame arrays indexed by variables or other array elements */
+    int RETAIN_CONSTANT_POINTER_DISPLACEMENT; /* Retain displacement when storing through a constant pointer */
+    int VOLATILE_INDIRECT_ZERO_STORES; /* Use specialized indirect stores for zero assigned through volatile pointers */
+    int EXTENDED_INDIRECT_MEMORY_COPIES; /* Allow additional memory-to-memory copies through indirect pointers */
+    int RELOAD_MEMORY_POINTER_FOR_STORE; /* Load a pointer from memory into a temporary before an indirect store */
+    int TRACK_SELF_REFERENCING_STRUCT_STORES; /* Track successive stores through the same structure pointer */
+    int DIRECT_MEMORY_TO_TOP_OF_STACK; /* Copy memory words directly to the top-of-stack frame location */
+    int VOLATILE_LOW_ADDRESS_NOT_ROM; /* Do not describe volatile low-address values as ROM constants */
+    int LOOKAHEAD_DIVISION_STORES; /* Look ahead to a following division when storing a division result */
+    int CACHE_INTERNAL_RAM_BITWISE_STORES; /* Track bitwise word results stored into internal RAM */
+    int ALWAYS_TRACK_ARRAY_BYTE_CONSTANTS; /* Enable the additional byte-array constant assignment path independently of frame-byte moves */
+    int PRELOAD_COMPOUND_INDIRECT_RHS; /* Preload right operands for compound word assignments through pointers and arrays */
+    int CLEAR_CACHE_AFTER_COMPOUND_STORE; /* Clear the value cache after an indirect compound store */
+    int SPECIALIZED_COMPOUND_LONG_OPS; /* Use specialized compound long right-shift and memory-operand sequences */
     int DEFAULT_DPP0;
     int DEFAULT_DPP1;
     int DEFAULT_DPP2;

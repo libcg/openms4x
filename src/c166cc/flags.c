@@ -748,6 +748,23 @@ void flags_load(void) {
     F.PROTECT_DIVISION_REMAINDER_BASE = 0;
     F.PROTECT_CACHED_MULTIPLIERS = 0;
     F.CACHE_LOADED_BYTE_VARIABLES = 0;
+    F.REUSE_CACHED_INCREMENT_VALUES = 0;
+    F.ARRAY_ELEMENT_SFR_INDIRECT_STORES = 0;
+    F.CACHE_PAGE_ADDRESS_CONSTANTS = 0;
+    F.VARIABLE_FRAME_STORE_INDICES = 0;
+    F.RETAIN_CONSTANT_POINTER_DISPLACEMENT = 0;
+    F.VOLATILE_INDIRECT_ZERO_STORES = 0;
+    F.EXTENDED_INDIRECT_MEMORY_COPIES = 0;
+    F.RELOAD_MEMORY_POINTER_FOR_STORE = 0;
+    F.TRACK_SELF_REFERENCING_STRUCT_STORES = 0;
+    F.DIRECT_MEMORY_TO_TOP_OF_STACK = 0;
+    F.VOLATILE_LOW_ADDRESS_NOT_ROM = 0;
+    F.LOOKAHEAD_DIVISION_STORES = 0;
+    F.CACHE_INTERNAL_RAM_BITWISE_STORES = 0;
+    F.ALWAYS_TRACK_ARRAY_BYTE_CONSTANTS = 0;
+    F.PRELOAD_COMPOUND_INDIRECT_RHS = 0;
+    F.CLEAR_CACHE_AFTER_COMPOUND_STORE = 0;
+    F.SPECIALIZED_COMPOUND_LONG_OPS = 0;
     F.DEFAULT_DPP0 = 0;
     F.DEFAULT_DPP1 = 0;
     F.DEFAULT_DPP2 = 0;
@@ -876,6 +893,23 @@ static FeatureOption features[] = {
     {"--protect-division-remainder-base", &F.PROTECT_DIVISION_REMAINDER_BASE, 1, GROUP_CODEGEN},
     {"--protect-cached-multipliers", &F.PROTECT_CACHED_MULTIPLIERS, 1, GROUP_CODEGEN},
     {"--cache-loaded-byte-variables", &F.CACHE_LOADED_BYTE_VARIABLES, 1, GROUP_CODEGEN},
+    {"--reuse-cached-increment-values", &F.REUSE_CACHED_INCREMENT_VALUES, 1, GROUP_CODEGEN},
+    {"--array-element-sfr-indirect-stores", &F.ARRAY_ELEMENT_SFR_INDIRECT_STORES, 1, GROUP_CODEGEN},
+    {"--cache-page-address-constants", &F.CACHE_PAGE_ADDRESS_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--variable-frame-store-indices", &F.VARIABLE_FRAME_STORE_INDICES, 1, GROUP_CODEGEN},
+    {"--retain-constant-pointer-displacement", &F.RETAIN_CONSTANT_POINTER_DISPLACEMENT, 1, GROUP_CODEGEN},
+    {"--volatile-indirect-zero-stores", &F.VOLATILE_INDIRECT_ZERO_STORES, 1, GROUP_CODEGEN},
+    {"--extended-indirect-memory-copies", &F.EXTENDED_INDIRECT_MEMORY_COPIES, 1, GROUP_CODEGEN},
+    {"--reload-memory-pointer-for-store", &F.RELOAD_MEMORY_POINTER_FOR_STORE, 1, GROUP_CODEGEN},
+    {"--track-self-referencing-struct-stores", &F.TRACK_SELF_REFERENCING_STRUCT_STORES, 1, GROUP_CODEGEN},
+    {"--direct-memory-to-top-of-stack", &F.DIRECT_MEMORY_TO_TOP_OF_STACK, 1, GROUP_CODEGEN},
+    {"--volatile-low-address-not-rom", &F.VOLATILE_LOW_ADDRESS_NOT_ROM, 1, GROUP_CODEGEN},
+    {"--lookahead-division-stores", &F.LOOKAHEAD_DIVISION_STORES, 1, GROUP_CODEGEN},
+    {"--cache-internal-ram-bitwise-stores", &F.CACHE_INTERNAL_RAM_BITWISE_STORES, 1, GROUP_CODEGEN},
+    {"--always-track-array-byte-constants", &F.ALWAYS_TRACK_ARRAY_BYTE_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--preload-compound-indirect-rhs", &F.PRELOAD_COMPOUND_INDIRECT_RHS, 1, GROUP_CODEGEN},
+    {"--clear-cache-after-compound-store", &F.CLEAR_CACHE_AFTER_COMPOUND_STORE, 1, GROUP_CODEGEN},
+    {"--specialized-compound-long-ops", &F.SPECIALIZED_COMPOUND_LONG_OPS, 1, GROUP_CODEGEN},
     {"--copy-frame-bytes-via-register", &F.FRMEM, 0, GROUP_CODEGEN},
     {"--short-reset-branches", &F.SRSTLONG, 0, GROUP_CODEGEN},
     {"--direct-r6-r7-byte-narrowing", &F.WNARROW67, 0, GROUP_CODEGEN},
