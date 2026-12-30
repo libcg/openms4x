@@ -1,6 +1,6 @@
 # MS43 symbol names
 
-The source uses 430069 addresses as the common reference across firmware versions.
+The MS43 sources in `src/ms43/` use 430069 addresses as the common reference across firmware versions.
 
 ## Reading the names
 
@@ -46,3 +46,5 @@ is called `flt_vanos_any` in the source and maps to `LV_ISA_LIH_ACT`.
 The DMTL macros `LAM_HOLD_OFF` and `LAM_HOLD_ON` select the opposite
 `c_t_dly_fuc_can_on` and `c_t_dly_fuc_can_off` suffixes. These may name
 different sides of a transition. The choices and behavior are preserved.
+
+See also [MS43 architecture](architecture.md#3-naming-conventions) and [MS43 firmware](ms43.md).

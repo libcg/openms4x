@@ -5,7 +5,7 @@ order given by a linker script, checks the published SHA-256 in
 `link/hashes.json`, and runs the relocatability tests. It does not read a stock
 image.
 
-- Boot sector `0x00000-0x0FFFF`: `src/ms43/boot` (C and `asm/*.asm`), always complete.
+- Boot sector `0x00000-0x0FFFF`: `src/ms43/boot` (C and `asm/*.asm`).
 - Program: compiled C and assembly from `src/ms43/`; program data comes from
   the local data sources in `src/ms43/data/` (not in the repository).
 - `SW_VERSION=430037` links 430037 (`link/ms430037.ld`, output under `link/out/430037/`).

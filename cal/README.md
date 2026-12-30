@@ -21,7 +21,7 @@ Underlying tools: `tools/ms43_build.py`, `tools/ms43_merge_cal.py`
 (`--check-only`, `--fix-checksums`, `--copy-tail`, `--force`, `--strict`),
 library `tools/ms43cal.py`.
 
-A complete local link that includes `src/ms43/data/` matches the published
+A local link that includes `src/ms43/data/` matches the published
 `stock_zerocal` hash in `link/hashes.json`.
 
 ## Image layout

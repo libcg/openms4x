@@ -1,6 +1,6 @@
-# c166cc code-generation rules
+# c166cc code-generation rules for MS43
 
-Reference for the code-generation switches of the `c166cc` compiler in `src/c166cc/`. Each switch is an environment variable `C166CC_*` (or a name in `flags.h`): `1` turns it on, any other value turns it off. Switches are on by default unless marked **off**. `SW_VERSION` selects 430069 (default) or 430037.
+Reference for the default code-generation switches of the `c166cc` compiler in `src/c166cc/`, using MS43 examples. Each switch is an environment variable `C166CC_*` (or a name in `flags.h`): `1` turns it on, any other value turns it off. Switches are on by default unless marked **off**. `SW_VERSION` selects one of the seven MS43 versions listed in [MS43 firmware](ms43.md); the default is `430069`. MS42 builds use the explicit profiles described in [c166cc compiler](c166cc.md).
 
 Each bullet gives the rule: what the compiler emits and when. Addresses in examples are 430069 addresses.
 

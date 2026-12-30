@@ -1208,7 +1208,7 @@ def reloc_stats(res):
     return dict(kinds)
 
 def unrelocated_scan(res):
-    """Where absolute references can hide that the link does not relocate (honest known-unknowns)."""
+    """Where absolute references can hide that the link does not relocate (known unresolved cases)."""
     out = {}
     objs = res['objs']
     lookup = lookup_factory(res['doc'])
@@ -1802,7 +1802,7 @@ def build_report(S, doc, pack, res, tot, h, ver, st, selftests=None, boot=None):
     A('')
     A('## Known unresolved absolute references (not relocated)')
     ur = unrelocated_scan(res)
-    A('What would still break if code moved (honest residue after the data conversion):')
+    A('What would still break if code moved (remaining cases after the data conversion):')
     A('- **Constant-table objects** that might hide pointers or code (`calls/jmps seg:off` -> known object start inside `data_src:const_*` objects): ' +
       (', '.join('%s (%d B): %d' % x for x in ur['opaque_blob_far_call_candidates'][:12]) or 'none') + ('; ... (%d objects)' % len(ur['opaque_blob_far_call_candidates']) if len(ur['opaque_blob_far_call_candidates']) > 12 else ''))
     A('- **Address-valued immediates** (`mov rN,#0xNNNN` loading a table address that is then used through EXTP/EXTS/[rN]): plain numbers in the compiler output and in the disassembly. Immediates in 0x4000-0x7FFF: compiled functions %d in %d functions; carved code %d in %d objects. '
