@@ -631,7 +631,8 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
     /* MBRFIRST: so is a byte memory variable compared, as a word, with a computed right side (no call): the right
      * side first, then the byte is extended, and the compare is signed (both promote to int); 069 5E578, 2E572,
      * 5297C, 2C7E0. Not when the byte is still in a register from an earlier read (f_433D8 0x43542) */
-    if (!computed && F.MBRFIRST && size == 2 && !rc_set && nk(e->left, NK_ID) && nk(e->right, NK_BinaryOp) &&
+    if (!computed && F.MBRFIRST && size == 2 && !rc_set && nk(e->left, NK_ID) &&
+        (nk(e->right, NK_BinaryOp) || (nk(e->right, NK_UnaryOp) && e->right->op && !strcmp(e->right->op, "-"))) &&
         !cval(e->right, &dummy) && !finder_any(e->right, NK_FuncCall)) {
         Var *mv = g_lookup(g, e->left->name);
         if (mv && strcmp(mv->where, "mem") == 0 && mv->ty && mv->ty->size == 1 && !ty_is_bit(mv->ty) && !mv->frame &&

@@ -110,8 +110,19 @@ static void drop_cache_name(Gen *g, const char *name) {
         if (r < 0) break;
         prev = r;
         c = cache_get(g, r);
-        if (c && strcmp(c->kind, "var") == 0 && strcmp(c->name, name) == 0)
-            cache_del(g, r);
+        if (c && strcmp(c->kind, "var") == 0) {
+            if (c->alias[0] && strcmp(c->alias, name) == 0)
+                c->alias[0] = 0;
+            if (strcmp(c->name, name) == 0) {
+                if (c->alias[0]) {
+                    copy_txt(c->name, sizeof c->name, c->alias);
+                    c->alias[0] = 0;
+                    cache_set_how(g, r, "ld");
+                } else {
+                    cache_del(g, r);
+                }
+            }
+        }
         else if (F.LCALLST && c && strcmp(c->kind, "var") == 0 && strncmp(c->name, name, strlen(name)) == 0 &&
                  (strcmp(c->name + strlen(name), "#clo") == 0 || strcmp(c->name + strlen(name), "#chi") == 0))
             cache_del(g, r);
@@ -276,8 +287,19 @@ void g_invalidate_var(Gen *g, const char *name) {
         if (r < 0) break;
         prev = r;
         c = cache_get(g, r);
-        if (c && strcmp(c->kind, "var") == 0 && strcmp(c->name, name) == 0)
-            cache_del(g, r);
+        if (c && strcmp(c->kind, "var") == 0) {
+            if (c->alias[0] && strcmp(c->alias, name) == 0)
+                c->alias[0] = 0;
+            if (strcmp(c->name, name) == 0) {
+                if (c->alias[0]) {
+                    copy_txt(c->name, sizeof c->name, c->alias);
+                    c->alias[0] = 0;
+                    cache_set_how(g, r, "ld");
+                } else {
+                    cache_del(g, r);
+                }
+            }
+        }
     }
 }
 
@@ -2110,8 +2132,11 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         emit_slot(g, v->frame, v->addr, size, rn);
         g_invalidate_var(g, v->name);
         cc = cache_get(g, r);
-        if (cc && strcmp(cc->kind, "var") == 0 && nk(rhs, NK_ID) && strcmp(cc->name, rhs->name) == 0)
+        if (cc && strcmp(cc->kind, "var") == 0 && nk(rhs, NK_ID) && strcmp(cc->name, rhs->name) == 0) {
             cache_set_how(g, r, "st");
+            if (strcmp(v->name, rhs->name) != 0)
+                copy_txt(cc->alias, sizeof cc->alias, v->name);
+        }
         g_free(g, op_reg(r, size));
         return r;
     }

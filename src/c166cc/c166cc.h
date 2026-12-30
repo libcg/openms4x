@@ -225,6 +225,7 @@ typedef struct Cache {
     int key_int;
     int ival;
     char name[96];
+    char alias[96];
     int size;
     int how_set;
     char how[72];
