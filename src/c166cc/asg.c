@@ -2276,14 +2276,20 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
     return r;
 }
 
+static const char *bit_op(Var *v) {
+    if (strcmp(v->where, "reg") == 0)
+        return cc_strf("r%d.0", v->reg);
+    return cc_strf("0x%04X.%d", v->addr & 0xFFFF, v->bit);
+}
+
 static void bit_const(Gen *g, Var *v, int c) {
-    if (v->addr >= 0xF100 && v->addr < 0xF200) g_emit(g, "extr #1");
-    g_emitf(g, "%s 0x%04X.%d", c ? "bset" : "bclr", v->addr & 0xFFFF, v->bit);
+    if (strcmp(v->where, "reg") != 0 && v->addr >= 0xF100 && v->addr < 0xF200) g_emit(g, "extr #1");
+    g_emitf(g, "%s %s", c ? "bset" : "bclr", bit_op(v));
 }
 
 static void bit_value(Gen *g, Var *v, Node *rhs) {
     int c = 0;
-    drop_word_copies(g, v->addr);
+    if (strcmp(v->where, "reg") != 0) drop_word_copies(g, v->addr);
     if (!cval(rhs, &c)) {
         if (F.BITCHAIN) {
             int k = bitchain(g, rhs, 1, 0);
@@ -2403,10 +2409,10 @@ static void bit_value(Gen *g, Var *v, Node *rhs) {
             g->bc_stmt = 0;
             if (raised) cc_reraise();
             g_soft_label(g, nb);
-            g_emitf(g, "bset 0x%04X.%d", v->addr & 0xFFFF, v->bit);
+            g_emitf(g, "bset %s", bit_op(v));
             g_emitf(g, "jmpr cc_UC, %s", eb);
             g_label(g, fb);
-            g_emitf(g, "bclr 0x%04X.%d", v->addr & 0xFFFF, v->bit);
+            g_emitf(g, "bclr %s", bit_op(v));
             g_label(g, eb);
             return;
         }

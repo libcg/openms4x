@@ -419,3 +419,4 @@ diff	testdata/ptrdiff_sh	testdata/ptrdiff_sh/ptrdiff_sh.expected	bar,drop
 diff	testdata/rolptrwant	testdata/rolptrwant/rolptrwant.expected	bar,drop
 diff	testdata/faridxr_b	testdata/faridxr_b/faridxr_b.expected	bar,drop
 diff	testdata/negidx_bin	testdata/negidx_bin/negidx_bin.expected	bar,drop
+diff	testdata/regbit	testdata/regbit/regbit.expected	bar,drop

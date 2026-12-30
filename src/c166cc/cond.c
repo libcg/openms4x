@@ -57,6 +57,17 @@ static BitLeaf bit_addr_pos(int addr, int bit, int pos) {
     return b;
 }
 
+static BitLeaf bit_var_pos(Var *v, int pos) {
+    if (strcmp(v->where, "reg") == 0) {
+        BitLeaf b = bit_none();
+        b.ok = 1;
+        b.positive = pos;
+        snprintf(b.addr, sizeof b.addr, "r%d.0", v->reg);
+        return b;
+    }
+    return bit_addr_pos(v->addr, v->bit, pos);
+}
+
 BitLeaf g_bit_leaf(Gen *g, Node *e) {
     int neg = 0, c = 0;
     while (g_is_not(e)) {
@@ -68,7 +79,7 @@ BitLeaf g_bit_leaf(Gen *g, Node *e) {
             Var *v = g_lookup(g, e->left->name);
             if (v && v->ty && ty_is_bit(v->ty)) {
                 int pos = (c == 1) == (strcmp(e->op, "==") == 0);
-                return bit_addr_pos(v->addr, v->bit, pos != neg);
+                return bit_var_pos(v, pos != neg);
             }
             return bit_none();
         }
@@ -84,7 +95,7 @@ BitLeaf g_bit_leaf(Gen *g, Node *e) {
     if (nk(e, NK_ID)) {
         Var *v = g_lookup(g, e->name);
         if (v && v->ty && ty_is_bit(v->ty))
-            return bit_addr_pos(v->addr, v->bit, !neg);
+            return bit_var_pos(v, !neg);
     }
     if (F.BFPTR && nk(e, NK_FuncCall) && nk(e->name_n, NK_ID) && e->name_n->name && !strcmp(e->name_n->name, "_bfrp") &&
         e->args && e->args->exprs && e->args->exprs->next && e->args->exprs->next->next) {
@@ -1164,12 +1175,12 @@ char *g_cond_leaf(Gen *g, Node *e) {
     if (nk(e, NK_ID)) {
         Var *v = g_lookup(g, e->name);
         if (v && v->ty && ty_is_bit(v->ty))
-            return cc_strf("jb 0x%04X.%d", v->addr & 0xFFFF, v->bit);
+            return strcmp(v->where, "reg") == 0 ? cc_strf("jb r%d.0", v->reg) : cc_strf("jb 0x%04X.%d", v->addr & 0xFFFF, v->bit);
     }
     if (g_is_not(e) && nk(e->expr, NK_ID)) {
         Var *v = g_lookup(g, e->expr->name);
         if (v && v->ty && ty_is_bit(v->ty))
-            return cc_strf("jnb 0x%04X.%d", v->addr & 0xFFFF, v->bit);
+            return strcmp(v->where, "reg") == 0 ? cc_strf("jnb r%d.0", v->reg) : cc_strf("jnb 0x%04X.%d", v->addr & 0xFFFF, v->bit);
     }
     if (nk(e, NK_BinaryOp) && cmp_op(e->op)) {
         int farcmp = -1;
