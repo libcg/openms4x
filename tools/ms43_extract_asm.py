@@ -38,12 +38,18 @@ def c166mod():
     return c166
 
 
+IMAGES_DIR = None
+
+
 def find_stock(ver, override=None):
     if override:
         return override if os.path.isfile(override) else None
     env = os.environ.get('STOCK_' + ver)
     if env and os.path.isfile(env):
         return env
+    if IMAGES_DIR:
+        p = os.path.join(IMAGES_DIR, 'MS%s.bin' % ver)
+        return p if os.path.isfile(p) else None
     for rel in S.stock_candidates(ver):
         p = os.path.join(ROOT, rel)
         if os.path.isfile(p):
@@ -501,6 +507,7 @@ def main():
     ap = argparse.ArgumentParser(description='Extract local MS43 C166 assembly files from stock .bin')
     ap.add_argument('--version', default='all', choices=['430069', '430066', '430064', '430056', '430055', '430070', '430037', 'all'])
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--images', default=None, help='Directory of local stock images (default: roms/)')
     ap.add_argument('--extract', action='store_true', help='(maintenance) rebuild link/asm_carve/ from local sources')
     ap.add_argument('--stock-430069', default=None)
     ap.add_argument('--stock-430066', default=None)
@@ -510,6 +517,8 @@ def main():
     ap.add_argument('--stock-430070', default=None)
     ap.add_argument('--stock-430037', default=None)
     args = ap.parse_args()
+    global IMAGES_DIR
+    IMAGES_DIR = args.images
 
     req_vers = ['430069', '430066', '430064', '430056', '430055', '430070', '430037'] if (args.version == 'all' or args.extract) else [args.version]
     overrides = {'430069': args.stock_430069, '430056': args.stock_430056, '430055': args.stock_430055, '430064': args.stock_430064, '430066': args.stock_430066, '430070': args.stock_430070, '430037': args.stock_430037}

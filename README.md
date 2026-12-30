@@ -73,6 +73,13 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 
 | Command | What it does |
 |---|---|
+| `make ms430037 ... make ms430070` | Build that MS43 version and byte-check it when its stock dump is present; without it, build and check with ROM-free stubs |
+| `make ms43` | Run every MS43 version sequentially, oldest first |
+| `make ms430037-extract` | Extract local files for one MS43 version |
+| `make ms430037-build` | Build one MS43 version without the byte check |
+| `make ms430037-check` | Byte-check one MS43 version against its stock dump |
+| `make check` | Byte-check every MS43 version against its stock dump |
+| `make ci-stubs` | Generate ROM-free MS43 stubs in a separate checkout without stock dumps |
 | `make` / `make build` | Build `images/ms43_<ver>_{code,zerocal}.bin` |
 | `make extract` | Extract local tables, ident strings and assembly from `roms/` |
 | `make link` | Relocatable link, hash check and relocatability tests |
@@ -86,6 +93,8 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 | `make clean` | Remove build outputs |
 | `make distclean` | Also remove locally extracted files and `src/ms43/data/` |
 | `make -C src/c166cc check` | Compiler test suite |
+
+To read stock dumps from another directory, pass `IMAGES=/path/to/dir` to `make`.
 
 Add `SW_VERSION=430037`, `SW_VERSION=430055`, `SW_VERSION=430056`, `SW_VERSION=430064`, `SW_VERSION=430066` or `SW_VERSION=430070` to build 430037, 430055, 430056, 430064, 430066 or 430070.
 

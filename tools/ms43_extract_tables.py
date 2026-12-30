@@ -22,12 +22,18 @@ MANIFEST = os.path.join(ROOT, 'link', 'tables_manifest.json')
 OUT_DIR = os.path.join(ROOT, 'src', 'ms43', 'generated')
 
 
+IMAGES_DIR = None
+
+
 def find_stock(ver, override=None):
     if override:
         return override if os.path.isfile(override) else None
     env = os.environ.get('STOCK_' + ver)
     if env and os.path.isfile(env):
         return env
+    if IMAGES_DIR:
+        p = os.path.join(IMAGES_DIR, 'MS%s.bin' % ver)
+        return p if os.path.isfile(p) else None
     for rel in S.stock_candidates(ver):
         p = os.path.join(ROOT, rel)
         if os.path.isfile(p):
@@ -144,6 +150,7 @@ def main():
     ap = argparse.ArgumentParser(description='Extract local MS43 stock data tables into src/ms43/generated/')
     ap.add_argument('--version', default='all', choices=['430069', '430066', '430064', '430056', '430055', '430070', '430037', 'all'])
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--images', default=None, help='Directory of local stock images (default: roms/)')
     ap.add_argument('--stock-430069', default=None)
     ap.add_argument('--stock-430066', default=None)
     ap.add_argument('--stock-430064', default=None)
@@ -152,6 +159,8 @@ def main():
     ap.add_argument('--stock-430070', default=None)
     ap.add_argument('--stock-430037', default=None)
     args = ap.parse_args()
+    global IMAGES_DIR
+    IMAGES_DIR = args.images
 
     manifest = json.load(open(MANIFEST))
     req_vers = ['430069', '430066', '430064', '430056', '430055', '430070', '430037'] if args.version == 'all' else [args.version]
