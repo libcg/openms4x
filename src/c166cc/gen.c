@@ -1418,6 +1418,26 @@ Gen *g_new(Map *typedefs, Map *globals) {
     return g;
 }
 
+static void mark_branch_asg(Node *n, int in_branch, Map *branched) {
+    Node *c;
+    int nb;
+    if (!n) return;
+    if (in_branch && nk(n, NK_Assignment) && nk(n->lvalue, NK_ID))
+        set_add(branched, n->lvalue->name);
+    nb = in_branch || nk(n, NK_If) || nk(n, NK_Switch) || nk(n, NK_While) || nk(n, NK_DoWhile) || nk(n, NK_For);
+    for (c = n->block; c; c = c->next) mark_branch_asg(c, nb, branched);
+    for (c = n->stmts; c; c = c->next) mark_branch_asg(c, nb, branched);
+    mark_branch_asg(n->body, nb, branched);
+    mark_branch_asg(n->iftrue, nb, branched);
+    mark_branch_asg(n->iffalse, nb, branched);
+    mark_branch_asg(n->stmt, nb, branched);
+    mark_branch_asg(n->cond, nb, branched);
+    mark_branch_asg(n->init, nb, branched);
+    mark_branch_asg(n->expr, nb, branched);
+    mark_branch_asg(n->left, nb, branched);
+    mark_branch_asg(n->right, nb, branched);
+}
+
 static int const_rhs(Gen *g, Node *x) {
     int v = 0;
     volatile int raised = 0, ok = 0;
@@ -1910,8 +1930,9 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
     if (F.ARRCONST) arrconst_walk(g, fd->body);
     /* const pointers, zo vars, address-taken, frame, locals */
     {
-        Map good, bad, cvals;
-        map_init(&good); map_init(&bad); map_init(&cvals);
+        Map good, bad, cvals, branched;
+        map_init(&good); map_init(&bad); map_init(&cvals); map_init(&branched);
+        mark_branch_asg(fd->body, 0, &branched);
         nvec_init(&asg);
         finder_collect(fd->body, NK_Assignment, &asg);
         for (i = 0; i < asg.n; i++) {
@@ -1922,9 +1943,20 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 if (F.CPTRONE) {
                     /* CPTRONE: a pointer given two different constant addresses holds no one constant */
                     Node *y = a->rvalue;
-                    int cv = 0;
+                    int cv = 0, has_cv = 0;
                     while (nk(y, NK_Cast)) y = y->expr;
                     if (cval(y, &cv)) {
+                        has_cv = 1;
+                    } else if (set_has(&branched, a->lvalue->name)) {
+                        const char *nm = (is_unop(y, "&") && nk(y->expr, NK_ID)) ? y->expr->name
+                                         : (nk(y, NK_ID) ? y->name : NULL);
+                        Var *av = nm ? map_get(g->globals, nm) : NULL;
+                        if (av && strcmp(av->where, "mem") == 0 && av->has_addr) {
+                            cv = av->addr;
+                            has_cv = 1;
+                        }
+                    }
+                    if (has_cv) {
                         void *pv = map_get(&cvals, a->lvalue->name);
                         if (pv && (intptr_t)pv != (intptr_t)(cv & 0xFFFF) + 1) set_add(&bad, a->lvalue->name);
                         else map_put(&cvals, a->lvalue->name, (void *)((intptr_t)(cv & 0xFFFF) + 1));
