@@ -1996,8 +1996,14 @@ static int take_ptrdiff(Gen *g, Node *e, int want, Op *out) {
     g_free(g, rhs);
     es = lt->base->size;
     if ((es & (es - 1)) == 0) {
-        cc_raise("pointer difference by a power of two not modelled");
-        return 0;
+        int sh = 0;
+        while ((1 << sh) < es) sh++;
+        if (sh) g_emitf(g, "shr r%d, #%d", d, sh);
+        set_flags(g, d);
+        if (F.PDSUBM && !(want >= 0 && reg_has(g, want)) && strcmp(rhs.kind, "reg") == 0 && !reg_has(g, rhs.val))
+            g_setdesc(g, rhs.val, "@pdsub", 2, "st", NULL);
+        *out = regty(d, 2, 1, type_new("int", 2, 1));
+        return 1;
     }
     sr = g_alloc(g, 2, rbit(d), 1);
     if (es >= 16) g_emitf(g, "mov r%d, #0x%04X", sr, (unsigned)es & 0xFFFF);

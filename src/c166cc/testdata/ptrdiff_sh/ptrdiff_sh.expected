@@ -1,0 +1,4 @@
+sub r12, r13
+shr r12, #1
+mov r4, r12
+rets
