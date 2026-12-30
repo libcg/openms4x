@@ -1621,10 +1621,51 @@ static int label_referenced(Gen *g, const char *lab_line, int upto) {
     return 0;
 }
 
+static int blk_contains(Node *outer, Node *inner) {
+    NVec v;
+    int i, found = 0;
+    if (!outer || !inner) return 0;
+    if (outer == inner) return 1;
+    nvec_init(&v);
+    finder_collect(outer, NK_Compound, &v);
+    for (i = 0; i < v.n; i++)
+        if (v.p[i] == inner) { found = 1; break; }
+    free(v.p);
+    return found;
+}
+
+static Node *decl_scope(Node *fd_body, Node *d) {
+    NVec comps;
+    int i;
+    nvec_init(&comps);
+    finder_collect(fd_body, NK_Compound, &comps);
+    for (i = 0; i < comps.n; i++) {
+        Node *b = comps.p[i], *x;
+        for (x = b->block; x; x = x->next) {
+            if (x == d) { free(comps.p); return b; }
+            if (nk(x, NK_DeclList)) {
+                Node *dl;
+                for (dl = x->decls; dl; dl = dl->next)
+                    if (dl == d) { free(comps.p); return b; }
+            }
+        }
+    }
+    free(comps.p);
+    return fd_body;
+}
+
+static int scopes_disjoint(Node *fd_body, Node *s1, Node *s2) {
+    if (!s1 || !s2 || s1 == fd_body || s2 == fd_body || s1 == s2) return 0;
+    return !blk_contains(s1, s2) && !blk_contains(s2, s1);
+}
+
 char **g_function(Gen *g, Node *fd, int *nlines) {
     Node *ftype, *p;
     typedef struct { char *name; Type *ty; int is_stk; int reg; } Promo;
-    typedef struct { char *name; Type *ty; } Loc;
+    typedef struct { char *name; Type *ty; Node *scope; } Loc;
+    typedef struct { int reg; int sz; Node *scope; } RegUse;
+    RegUse ruses[160];
+    int nruses = 0;
     Promo promo[32];
     Loc locs[128];
     int np = 0, nloc = 0, ri = 0, soff = 0, i, j;
@@ -2079,7 +2120,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
             strs_add(&g->frame, d->name);
             continue;
         }
-        if (nloc < 128) { locs[nloc].name = d->name; locs[nloc].ty = ft; nloc++; }
+        if (nloc < 128) { locs[nloc].name = d->name; locs[nloc].ty = ft; locs[nloc].scope = decl_scope(fd->body, d); nloc++; }
     }
     for (i = 0; i < PARAM_N; i++)
         if (!reg_has(g, PARAM_REGS[i])) free_par[nfree++] = PARAM_REGS[i];
@@ -2110,6 +2151,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
         for (i = 0; i < np && na < 160; i++) {
             all[na].name = promo[i].name;
             all[na].ty = promo[i].ty;
+            all[na].scope = fd->body;
             na++;
         }
         for (li = 0; li < na; li++) {
@@ -2117,6 +2159,40 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
             int r = -1, promoted = is_promote_name(ln.name, pnames, np);
             int pi = -1;
             for (i = 0; i < np; i++) if (strcmp(promo[i].name, ln.name) == 0) pi = i;
+            /* Coalesce non-overlapping block-scoped locals into an already-saved register of the same class */
+            if (!promoted && ln.scope && ln.scope != fd->body && (ln.ty->size == 1 || ln.ty->size == 2 || ln.ty->size == 4)) {
+                int cand[4], nc = 0, ci;
+                if (ln.ty->size == 1) { cand[0] = bytesave[0]; cand[1] = bytesave[1]; nc = 2; }
+                else if (ln.ty->size == 2) { for (ci = 0; ci < 4; ci++) cand[ci] = wordsave[ci]; nc = 4; }
+                else { cand[0] = 8; cand[1] = 6; nc = 2; }
+                for (ci = 0; ci < nc && r < 0; ci++) {
+                    int cr = cand[ci], used_saved = 0, ok = 1, k;
+                    for (k = 0; k < g->nsaved; k++)
+                        if (g->saved[k] == cr) used_saved = 1;
+                    if (ln.ty->size == 4) {
+                        int used_hi = 0;
+                        for (k = 0; k < g->nsaved; k++)
+                            if (g->saved[k] == cr + 1) used_hi = 1;
+                        if (!used_hi) used_saved = 0;
+                    }
+                    if (!used_saved) continue;
+                    for (k = 0; k < nruses; k++) {
+                        int r_lo = ruses[k].reg, r_hi = ruses[k].reg + (ruses[k].sz == 4 ? 1 : 0);
+                        int c_lo = cr, c_hi = cr + (ln.ty->size == 4 ? 1 : 0);
+                        if (r_lo <= c_hi && c_lo <= r_hi) {
+                            if (!scopes_disjoint(fd->body, ruses[k].scope, ln.scope)) { ok = 0; break; }
+                        }
+                    }
+                    if (ok) r = cr;
+                }
+                if (r >= 0) {
+                    Var *v = var_new(ln.name, ln.ty, "reg");
+                    v->has_reg = 1; v->reg = r;
+                    map_put(&g->vars, ln.name, v);
+                    if (nruses < 160) { ruses[nruses].reg = r; ruses[nruses].sz = ln.ty->size; ruses[nruses].scope = ln.scope; nruses++; }
+                    continue;
+                }
+            }
             if (ln.ty->size == 4 && F.LEAFL && !g->has_calls) {
                 int x;
                 /* LEAFHP: a huge pointer takes the next two consecutive free registers (r13:r14 in loader routine
@@ -2136,7 +2212,9 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                         Var *v = var_new(ln.name, ln.ty, "reg");
                         v->has_reg = 1; v->reg = r;
                         map_put(&g->vars, ln.name, v);
-                        reg_add(g, r); reg_add(g, r + 1);
+                        reg_add(g, r);
+                        if (nruses < 160) { ruses[nruses].reg = r; ruses[nruses].sz = ln.ty->size; ruses[nruses].scope = ln.scope; nruses++; } reg_add(g, r + 1);
+                        if (nruses < 160) { ruses[nruses].reg = r; ruses[nruses].sz = 4; ruses[nruses].scope = ln.scope; nruses++; }
                     }
                     continue;
                 }
@@ -2186,6 +2264,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                     v->has_reg = 1; v->reg = r;
                     map_put(&g->vars, ln.name, v);
                     reg_add(g, r); reg_add(g, r + 1);
+                    if (nruses < 160) { ruses[nruses].reg = r; ruses[nruses].sz = 4; ruses[nruses].scope = ln.scope; nruses++; }
                 }
                 continue;
             }
@@ -2258,6 +2337,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 v->has_reg = 1; v->reg = r;
                 map_put(&g->vars, ln.name, v);
                 reg_add(g, r);
+                if (nruses < 160) { ruses[nruses].reg = r; ruses[nruses].sz = ln.ty->size; ruses[nruses].scope = ln.scope; nruses++; }
             }
         }
     }
