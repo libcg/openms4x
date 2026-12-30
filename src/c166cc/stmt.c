@@ -39,6 +39,7 @@ static int memset_inline(Gen *g, Node *e) {
     g_free(g, op_reg(rv, 1));
     g_free(g, op_reg(rd, 2));
     cache_drop_vars(g);
+    if (F.CACHE_MEMSET_ZERO && cval(a1, &n)) g_setdesc(g, rv, "#0", 1, "ld", "const");
     g->has_flags = 0;
     return 1;
 }
@@ -140,9 +141,39 @@ void g_expr_stmt(Gen *g, Node *e) {
             }
         }
         if (nk(nm, NK_ID) && nm->name && strcmp(nm->name, "_srst") == 0) {
-            if (F.SRSTLONG) {
+            if (F.SRSTLONG || (F.LONG_RESET_BRANCHES_IN_LOOPS && g->brk)) {
                 /* SRSTLONG: a conditional jump forward over a software reset block with a call is long (jmpa) */
                 int i, j, has_call = 0;
+                if (F.LONG_RESET_BRANCHES_IN_LOOPS) {
+                    int li = g->nout - 1;
+                    while (li >= 0 && strchr(g->out[li], ':')) li--;
+                    if (li >= 1 && strstr(g->out[li], "jmpr cc_") && !strstr(g->out[li], "cc_UC")) {
+                        char blab[64];
+                        const char *bc = strchr(g->out[li], ',');
+                        if (bc && sscanf(bc + 1, " %63s", blab) == 1) {
+                            size_t blen = strlen(blab);
+                            int bi = -1, k, lc = 0, lw = 0;
+                            for (k = li - 1; k >= 0; k--)
+                                if (!strncmp(g->out[k], blab, blen) && g->out[k][blen] == ':') { bi = k; break; }
+                            if (bi >= 0) {
+                                for (k = bi + 1; k < li; k++) {
+                                    if (strstr(g->out[k], "call")) lc = 1;
+                                    if (strstr(g->out[k], "srvwdt")) lw = 1;
+                                }
+                                if (lc && lw) {
+                                    char *s = cc_strdup(g->out[li]);
+                                    memcpy(strstr(s, "jmpr"), "jmpa", 4);
+                                    g->out[li] = s;
+                                    if (bi > 0 && strstr(g->out[bi - 1], "jmpr cc_UC")) {
+                                        char *u = cc_strdup(g->out[bi - 1]);
+                                        memcpy(strstr(u, "jmpr"), "jmpa", 4);
+                                        g->out[bi - 1] = u;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 for (i = g->nout - 1; i >= 0; i--) {
                     char lab[64];
                     const char *t = g->out[i];
@@ -455,6 +486,7 @@ static void s_return(Gen *g, Node *s) {
        is not yet a return. Emit the return here by setting endlab only when
        registers are restored. A leaf return falls through to the shared tail
        when this is the last statement; an earlier return must emit rets. */
+    if (g->rettype && !strcmp(g->rettype->kind, "void")) g_out_raw(g, "; voidret");
     g_emit(g, g->fn_far ? "rets" : "ret");
 }
 

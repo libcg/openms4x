@@ -676,6 +676,8 @@ typedef struct Flags {
     int RETAIN_SCRATCH_ALU_CONSTANTS; /* Retain aged external-RAM ALU constants cached in the first scratch register */
     int COMPARE_PRESERVES_MDL; /* Treat compare instructions as preserving the MDL register */
     int CONSECUTIVE_LEAF_LONG_PAIRS; /* Allow leaf long locals to use any two consecutive registers */
+    int CACHE_MEMSET_ZERO; /* Cache the zero value written by an inline constant-size memset */
+    int LONG_RESET_BRANCHES_IN_LOOPS; /* Use long branches over software-reset paths involving loop breaks or watchdog sequences */
     int DEFAULT_DPP0;
     int DEFAULT_DPP1;
     int DEFAULT_DPP2;

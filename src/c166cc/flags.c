@@ -705,6 +705,8 @@ void flags_load(void) {
     F.RETAIN_SCRATCH_ALU_CONSTANTS = 0;
     F.COMPARE_PRESERVES_MDL = 0;
     F.CONSECUTIVE_LEAF_LONG_PAIRS = 0;
+    F.CACHE_MEMSET_ZERO = 0;
+    F.LONG_RESET_BRANCHES_IN_LOOPS = 0;
     F.DEFAULT_DPP0 = 0;
     F.DEFAULT_DPP1 = 0;
     F.DEFAULT_DPP2 = 0;
@@ -789,6 +791,8 @@ static FeatureOption features[] = {
     {"--retain-scratch-alu-constants", &F.RETAIN_SCRATCH_ALU_CONSTANTS, 1, GROUP_CODEGEN},
     {"--compare-preserves-mdl", &F.COMPARE_PRESERVES_MDL, 1, GROUP_CODEGEN},
     {"--consecutive-leaf-long-pairs", &F.CONSECUTIVE_LEAF_LONG_PAIRS, 1, GROUP_CODEGEN},
+    {"--cache-memset-zero", &F.CACHE_MEMSET_ZERO, 1, GROUP_CODEGEN},
+    {"--long-reset-branches-in-loops", &F.LONG_RESET_BRANCHES_IN_LOOPS, 1, GROUP_CODEGEN},
     {"--copy-frame-bytes-via-register", &F.FRMEM, 0, GROUP_CODEGEN},
     {"--short-reset-branches", &F.SRSTLONG, 0, GROUP_CODEGEN},
     {"--direct-r6-r7-byte-narrowing", &F.WNARROW67, 0, GROUP_CODEGEN},
