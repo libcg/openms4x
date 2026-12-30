@@ -1,0 +1,11 @@
+mov r12, [0xC93E]
+movb rl4, [0xE049]
+cmpb rl4, [0x0397]
+jmpr cc_ULE, _L1
+movb rl5, [0xCA3F]
+jmpr cc_NE, _L2
+movb rl3, [r12+#0x00C5]
+movb [0xCA3F], rl3
+_L2:
+_L1:
+rets

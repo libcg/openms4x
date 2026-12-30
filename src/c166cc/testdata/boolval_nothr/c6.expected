@@ -1,0 +1,32 @@
+jmpr cc_UC, _L2
+_L1:
+mov r4, [r15]
+add r4, #0x000A
+mov [r15], r4
+movb rl4, [r12]
+subb rl4, #1
+movb [r12], rl4
+movb rl4, [r12]
+movb rl5, [r13]
+cmpb rl4, rl5
+jmpr cc_UGT, _L4
+movb rl4, [r12]
+movb rl5, [r13]
+cmpb rl4, rl5
+jmpr cc_ULT, _L5
+mov r4, #1
+jmpr cc_UC, _L3
+_L5:
+mov r4, #0
+_L6:
+jmpr cc_UC, _L3
+_L4:
+_L2:
+mov r4, [r14]
+mov r5, [r15]
+sub r4, r5
+cmp r4, #0x000A
+jmpr cc_UGE, _L1
+_L3:
+movb [r13], [r12]
+rets

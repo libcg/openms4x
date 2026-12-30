@@ -1,6 +1,7 @@
 # Explicit c166cc options for software version 0110AD.
 * --memory-layout=direct-512k
 * --codegen-profile=tasking-inline-mul
+* --address-map=link/ms42-vAD-addrs.json
 * --backward-call-limit=0x88
 
 # Per-file overrides.
