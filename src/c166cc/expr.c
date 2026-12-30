@@ -922,10 +922,21 @@ Op g_far_addr(Gen *g, Node *ae) {
          * page stays) */
         if (F.FARIDXR && bsz == 1 && nk(ae->right, NK_ID)) {
             Var *iv = g_lookup(g, ae->right->name);
-            if (iv && strcmp(iv->where, "reg") == 0 && iv->ty && iv->ty->size == 2) {
+            if (iv && strcmp(iv->where, "reg") == 0 && iv->ty && (iv->ty->size == 2 || iv->ty->size == 1)) {
                 LVal x = g_lpair(g, ae->left, -1);
                 Op o;
-                g_emitf(g, "add r%d, r%d", x.lo, iv->reg);
+                if (iv->ty->size == 1) {
+                    Op idx;
+                    busy_add(g, x.lo);
+                    busy_add(g, x.hi);
+                    idx = g_widen(g, g_expr(g, ae->right, 1, -1, 0), 2, -1);
+                    g_emitf(g, "add r%d, r%d", x.lo, idx.val);
+                    g_free(g, idx);
+                    busy_del(g, x.lo);
+                    busy_del(g, x.hi);
+                } else {
+                    g_emitf(g, "add r%d, r%d", x.lo, iv->reg);
+                }
                 g_clobber(g, x.lo);
                 o = op_ind(x.lo, 0, 2);
                 set_page_reg(&o, x.hi);
