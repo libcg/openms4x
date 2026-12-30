@@ -876,6 +876,22 @@ static LVal lexpr_arith(Gen *g, Node *e, int want) {
         }
     }
     has_rc = lcval(cur->right, &rc);
+    {
+        Type *plt = g_etype(g, cur->left);
+        if (F.FARADD && plt && ty_is_ptr(plt) && plt->is_far && !plt->is_huge &&
+            cur->op && (!strcmp(cur->op, "+") || !strcmp(cur->op, "-")) &&
+            !has_rc && !g_is_long(g, cur->right)) {
+            Op ro;
+            int rr;
+            p = g_lpair(g, cur->left, want);
+            ro = g_expr(g, cur->right, 2, -1, 0);
+            if (ro.size == 1) ro = g_widen(g, ro, 2, -1);
+            rr = g_to_some_reg(g, ro, 2, 0);
+            g_emitf(g, "%s r%d, r%d", !strcmp(cur->op, "+") ? "add" : "sub", p.lo, rr);
+            g_free(g, op_reg(rr, 2));
+            return p;
+        }
+    }
     if (hsc) {
         Node *cast = as_u32(hsc);
         if (!long_simple(g, cur->left)) {
