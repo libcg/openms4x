@@ -2976,6 +2976,34 @@ static int compound(Gen *g, Node *a) {
         (nk(lv, NK_ArrayRef) || is_unop(lv, "*"))) {
         Type *ty = g_etype(g, lv);
         if (ty && ty->size == 4 && strcmp(ty->kind, "int") == 0) {
+            if (F.RTHELPER && cc_opt_far_long_helper() && is_unop(lv, "*") && nk(lv->expr, NK_Cast)) {
+                Type *ct = g_etype(g, lv->expr);
+                long long kv = 0;
+                if (ct && ty_is_ptr(ct) && ct->is_huge && is_unop(lv->expr->expr, "&") &&
+                    nk(lv->expr->expr->expr, NK_ID) && g_lcval(a->rvalue, &kv)) {
+                    Var *tv = g_lookup(g, lv->expr->expr->expr->name);
+                    if (tv && !strcmp(tv->where, "mem") && !tv->frame && !tv->has_page) {
+                        int h = cc_opt_far_long_helper();
+                        unsigned lo16 = (unsigned)(kv & 0xFFFF), hi16 = (unsigned)((kv >> 16) & 0xFFFF);
+                        g_emitf(g, "mov r4, #0x%04X", (unsigned)tv->addr & 0xFFFF);
+                        g_emitf(g, "mov r5, #0x0000");
+                        g_emit(g, "mov [-r0], r4");
+                        g_emit(g, "mov [-r0], r5");
+                        g_emit(g, cc_helper_calls((h >> 16) & 0xFF, h & 0xFFFF));
+                        g_emitf(g, "%s r10, %s", !strcmp(opn, "+") ? "add" : "sub",
+                                lo16 <= 7 ? cc_strf("#%u", lo16) : cc_h16((int)lo16));
+                        g_emitf(g, "%s r11, %s", !strcmp(opn, "+") ? "addc" : "subc",
+                                hi16 <= 7 ? cc_strf("#%u", hi16) : cc_h16((int)hi16));
+                        g_emit(g, "mov r5, [r0+]");
+                        g_emit(g, "mov r4, [r0+]");
+                        g_emit(g, cc_helper_calls((h >> 16) & 0xFF, (h + 0x0E) & 0xFFFF));
+                        g_clobber(g, 4); g_clobber(g, 5); g_clobber(g, 10); g_clobber(g, 11);
+                        cache_clear(g);
+                        clr_flags(g);
+                        return -1;
+                    }
+                }
+            }
             Node *ae = nk(lv, NK_ArrayRef) ? n_binop("+", lv->name_n, lv->subscript) : lv->expr;
             Node *re = cast_u32_if(g, a->rvalue, 0);
             LVal x = g_lpair(g, re, -1);

@@ -1,0 +1,11 @@
+mov r4, #0xF800
+mov r5, #0x0000
+mov [-r0], r4
+mov [-r0], r5
+calls 0x01:0x0100
+add r10, #5
+addc r11, #0
+mov r5, [r0+]
+mov r4, [r0+]
+calls 0x01:0x010E
+rets
