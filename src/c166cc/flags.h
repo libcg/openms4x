@@ -694,6 +694,17 @@ typedef struct Flags {
     int SEPARATE_FAR_NULL_ASSIGNMENT; /* Assign far null pointer constants through a temporary pair */
     int TARGETED_LONG_TRUNCATION; /* Use additional targeted sequences when truncating long expressions */
     int LOAD_SIGNED_LONG_MEMORY_SHIFTS; /* Load signed long memory values before truncating their right shifts */
+    int CACHE_BITFIELD_MASK_REGISTERS; /* Cache computed bit-field mask registers */
+    int EXTENDED_COMPUTED_COMPARISONS; /* Treat additional arithmetic comparison operands as computed values */
+    int WIDEN_COMPARISON_BYTE_REGISTERS; /* Widen byte registers evaluated on the right side of word comparisons */
+    int PRELOAD_SPECIAL_COMPARISON_RHS; /* Evaluate certain negation and indirect comparison operands first */
+    int PROMOTE_MIXED_BYTE_POINTER_COMPARE; /* Allow byte pointer operands in word pointer-dereference comparisons */
+    int HOLD_LOW_RAM_ZERO_COMPARISONS; /* Treat low near-RAM variables like external RAM when retaining zero-comparison operands */
+    int REGISTER_HIGH_ADDRESS_COMPARE; /* Load high array addresses into a register before a less-than comparison */
+    int SIGNED_HUGE_POINTER_COMPARE; /* Use signed branches for huge-pointer <= and > comparisons */
+    int TEST_STORED_FRAME_SIGN; /* Branch directly on the sign flag after storing a signed frame word */
+    int EQUALITY_TEST_AFTER_BMOVN; /* Use equality branches after an inverted bit move */
+    int ALTERNATE_NEGATIVE_BIT_BRANCH; /* Copy the negative flag to another PSW bit for certain conditional branches */
     int DEFAULT_DPP0;
     int DEFAULT_DPP1;
     int DEFAULT_DPP2;

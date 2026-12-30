@@ -435,3 +435,4 @@ diff	testdata/xrnpshr_rom	testdata/xrnpshr_rom/xrnpshr_rom.expected	bar,drop
 diff	testdata/alurmem_load	testdata/alurmem_load/alurmem_load.expected	bar,drop
 diff	testdata/swsrc_empty_dflt	testdata/swsrc_empty_dflt/swsrc_empty_dflt.expected	bar,drop
 diff	testdata/sfrbmov_const	testdata/sfrbmov_const/sfrbmov_const.expected	bar,drop
+diff	testdata/cmp_arr_end_cache	testdata/cmp_arr_end_cache/cmp_arr_end_cache.expected	bar,drop,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul

@@ -723,6 +723,17 @@ void flags_load(void) {
     F.SEPARATE_FAR_NULL_ASSIGNMENT = 0;
     F.TARGETED_LONG_TRUNCATION = 0;
     F.LOAD_SIGNED_LONG_MEMORY_SHIFTS = 0;
+    F.CACHE_BITFIELD_MASK_REGISTERS = 0;
+    F.EXTENDED_COMPUTED_COMPARISONS = 0;
+    F.WIDEN_COMPARISON_BYTE_REGISTERS = 0;
+    F.PRELOAD_SPECIAL_COMPARISON_RHS = 0;
+    F.PROMOTE_MIXED_BYTE_POINTER_COMPARE = 0;
+    F.HOLD_LOW_RAM_ZERO_COMPARISONS = 0;
+    F.REGISTER_HIGH_ADDRESS_COMPARE = 0;
+    F.SIGNED_HUGE_POINTER_COMPARE = 0;
+    F.TEST_STORED_FRAME_SIGN = 0;
+    F.EQUALITY_TEST_AFTER_BMOVN = 0;
+    F.ALTERNATE_NEGATIVE_BIT_BRANCH = 0;
     F.DEFAULT_DPP0 = 0;
     F.DEFAULT_DPP1 = 0;
     F.DEFAULT_DPP2 = 0;
@@ -825,6 +836,17 @@ static FeatureOption features[] = {
     {"--separate-far-null-assignment", &F.SEPARATE_FAR_NULL_ASSIGNMENT, 1, GROUP_CODEGEN},
     {"--targeted-long-truncation", &F.TARGETED_LONG_TRUNCATION, 1, GROUP_CODEGEN},
     {"--load-signed-long-memory-shifts", &F.LOAD_SIGNED_LONG_MEMORY_SHIFTS, 1, GROUP_CODEGEN},
+    {"--cache-bitfield-mask-registers", &F.CACHE_BITFIELD_MASK_REGISTERS, 1, GROUP_CODEGEN},
+    {"--extended-computed-comparisons", &F.EXTENDED_COMPUTED_COMPARISONS, 1, GROUP_CODEGEN},
+    {"--widen-comparison-byte-registers", &F.WIDEN_COMPARISON_BYTE_REGISTERS, 1, GROUP_CODEGEN},
+    {"--preload-special-comparison-rhs", &F.PRELOAD_SPECIAL_COMPARISON_RHS, 1, GROUP_CODEGEN},
+    {"--promote-mixed-byte-pointer-compare", &F.PROMOTE_MIXED_BYTE_POINTER_COMPARE, 1, GROUP_CODEGEN},
+    {"--hold-low-ram-zero-comparisons", &F.HOLD_LOW_RAM_ZERO_COMPARISONS, 1, GROUP_CODEGEN},
+    {"--register-high-address-compare", &F.REGISTER_HIGH_ADDRESS_COMPARE, 1, GROUP_CODEGEN},
+    {"--signed-huge-pointer-compare", &F.SIGNED_HUGE_POINTER_COMPARE, 1, GROUP_CODEGEN},
+    {"--test-stored-frame-sign", &F.TEST_STORED_FRAME_SIGN, 1, GROUP_CODEGEN},
+    {"--equality-test-after-bmovn", &F.EQUALITY_TEST_AFTER_BMOVN, 1, GROUP_CODEGEN},
+    {"--alternate-negative-bit-branch", &F.ALTERNATE_NEGATIVE_BIT_BRANCH, 1, GROUP_CODEGEN},
     {"--copy-frame-bytes-via-register", &F.FRMEM, 0, GROUP_CODEGEN},
     {"--short-reset-branches", &F.SRSTLONG, 0, GROUP_CODEGEN},
     {"--direct-r6-r7-byte-narrowing", &F.WNARROW67, 0, GROUP_CODEGEN},

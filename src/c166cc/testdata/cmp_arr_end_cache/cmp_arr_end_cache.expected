@@ -1,0 +1,14 @@
+mov r12, #0xFFCC
+jmpr cc_UC, _L2
+_L1:
+movb rl4, #0
+movb [r12], rl4
+add r12, #1
+_L2:
+mov r4, #0xFFE2
+cmp r12, r4
+jmpr cc_ULT, _L1
+_L3:
+mov r5, #0x09C4
+mov [0xF76A], r5
+rets
