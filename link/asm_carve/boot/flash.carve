@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/boot/asm/flash.asm (zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 INC boot.inc
 O 0x01C04 flash_write_ram code asm    ; 430069: 0x01C04
 I*17

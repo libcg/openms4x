@@ -22,7 +22,7 @@ The C units are compiled by c166cc with the boot sector options from `boot.h`
 | `boot_tables.c` | Typed C data (`c166cc --cdata`): `boot_services`, baud rates, flash sectors, ROM check table, identification, loader routine table and module sum |
 | `loader_blocks.c` | Routines the loader copies to RAM (`0xE000`) and runs by number; compiled for that run address (`link/boot.ld` `run=0xE000`) |
 | `boot.c`, `boot_rx.c`, `boot_checksum.c` | Serial loader module C code (`0x08040-0x083E7`) |
-| `asm/*.asm` | Assembly-only boot code (below), extracted locally by `make extract` |
+| `asm/*.asm` | Assembly-only boot code (below), extracted locally by `make ms43-extract` |
 
 ## Assembly
 

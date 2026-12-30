@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/isr_bank_FADA.s (SW_VERSION 430056; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x641DE f_6BD3A:    ; 430069: 0x6BD3A
 I 1=!#i_FADA
 I 1=!cc12int_6BD60

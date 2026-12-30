@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Round-trip and negative tests for the calibration tooling, using synthetic donors.
-`python3 tools/test_cal.py` (or `make test`). Does not read a stock image or a donor collection.
+`python3 tools/test_cal.py` (or `make ms43-test`). Does not read a stock image or a donor collection.
 """
 import contextlib, io, os, struct, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -1,15 +1,14 @@
 # openms4x
 
 Matching C decompilation of Siemens MS43 engine-control firmware for the C167CR.
-It supports **MS430037**, **MS430055**, **MS430056**, **MS430064**, **MS430066**, **MS430069**, and **MS430070**; `SW_VERSION` selects the version
-(default `430069`).
+It supports **MS430037**, **MS430055**, **MS430056**, **MS430064**, **MS430066**, **MS430069**, and **MS430070**.
 
 The C sources in `src/ms43/` and `src/ms43/boot/` are written so the included
 C166 compiler (`src/c166cc`) produces bytes that match the stock firmware.
 
 **This repository contains no stock firmware.** It has no binaries, calibration
 maps, data tables, identification strings or stock C166 assembly. To build, you
-provide your own legally obtained 512 KB stock dump. `make extract` then
+provide your own legally obtained 512 KB stock dump. The version's extraction target (for example, `make ms430069-extract`) then
 extracts the tables, ident strings and assembly from it locally.
 
 ## Status
@@ -56,15 +55,15 @@ git submodule update --init
 
 Put your own 512 KB stock dump(s) in the gitignored `roms/` directory:
 
-- `roms/MS430037.bin` for `SW_VERSION=430037`
-- `roms/MS430055.bin` for `SW_VERSION=430055`
-- `roms/MS430056.bin` for `SW_VERSION=430056`
-- `roms/MS430064.bin` for `SW_VERSION=430064`
-- `roms/MS430066.bin` for `SW_VERSION=430066`
-- `roms/MS430069.bin` for `SW_VERSION=430069` (default)
-- `roms/MS430070.bin` for `SW_VERSION=430070`
+- `roms/MS430037.bin` for `make ms430037`
+- `roms/MS430055.bin` for `make ms430055`
+- `roms/MS430056.bin` for `make ms430056`
+- `roms/MS430064.bin` for `make ms430064`
+- `roms/MS430066.bin` for `make ms430066`
+- `roms/MS430069.bin` for `make ms430069`
+- `roms/MS430070.bin` for `make ms430070`
 
-`make extract` runs `tools/ms43_extract_tables.py` and
+`make ms430069-extract` (or any version's `-extract` target) runs `tools/ms43_extract_tables.py` and
 `tools/ms43_extract_asm.py`, which extract the constant tables, ident strings
 and assembly-only routines into the gitignored `src/ms43/generated/`,
 `src/ms43/asm/` and `src/ms43/boot/asm/`. `make` runs it automatically.
@@ -73,28 +72,36 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 
 | Command | What it does |
 |---|---|
-| `make` / `make build` | Build `images/ms43_<ver>_{code,zerocal}.bin` |
-| `make extract` | Extract local tables, ident strings and assembly from `roms/` |
-| `make link` | Relocatable link, hash check and relocatability tests |
-| `make link-test` | Link-script, relocatability and address-map tests |
-| `make harness` | Compare per-function SHA-256 with `link/hashes.json` |
-| `make harness STOCK=1` | Also byte-compare each function with `roms/MS43<ver>.bin` |
-| `make test` | Calibration tests with synthetic data |
-| `make merge DONOR=file.bin` | Merge a calibration (512 KB or 64 KB dump) into the build |
-| `make carve` | Regenerate local `src/ms43/data/` from `roms/` |
-| `make carve-check` | Check the local `src/ms43/data/` files and link all versions |
+| `make` | Run every MS43 version (same as `make ms43`) |
+| `make ms430037 ... make ms430070` | Build that MS43 version and byte-check it when its stock dump is present; without it, build and check with ROM-free stubs |
+| `make ms43` | Run every MS43 version sequentially, oldest first |
+| `make ms430037-extract` / `make ms43-extract` | Extract local tables, ident strings and assembly for one MS43 version / every MS43 version |
+| `make ms430037-build` | Build `images/ms43_<ver>_{code,zerocal}.bin` for one MS43 version without the byte check |
+| `make ms430037-check` | Byte-check one MS43 version against its stock dump |
+| `make check` / `make ms43-check` | Byte-check every MS43 version against its stock dump |
+| `make ci-stubs` / `make ms43-ci-stubs` | Generate ROM-free MS43 stubs in a separate checkout without stock dumps |
+| `make ms43-link` | Relocatable link, hash check and relocatability tests |
+| `make ms43-link-test` | Link-script, relocatability and address-map tests |
+| `make ms43-test` | Calibration tests with synthetic data |
+| `make ms43-merge DONOR=file.bin` | Merge a calibration (512 KB or 64 KB dump) into the build |
+| `make ms43-carve` | Regenerate local `src/ms43/data/` from `roms/` |
+| `make ms43-carve-check` | Check the local `src/ms43/data/` files and link all versions |
 | `make clean` | Remove build outputs |
 | `make distclean` | Also remove locally extracted files and `src/ms43/data/` |
 | `make -C src/c166cc check` | Compiler test suite |
 
-Add `SW_VERSION=430037`, `SW_VERSION=430055`, `SW_VERSION=430056`, `SW_VERSION=430064`, `SW_VERSION=430066` or `SW_VERSION=430070` to build 430037, 430055, 430056, 430064, 430066 or 430070.
+The link, calibration and carve tools (`ms43-link`, `ms43-link-test`, `ms43-carve`, `ms43-carve-check`, `ms43-merge`, `ms43-test`) use the version selected by `SW_VERSION` (default `430069`), for example `make SW_VERSION=430037 ms43-link`.
+
+To read stock dumps from another directory, pass `IMAGES=/path/to/dir` to `make`.
+
+Plain `make` runs every MS43 version. Use `make ms430037` through `make ms430070` to build and check a specific version, or its `-build` target to build without the byte check.
 
 ### Reference SHA-256 hashes
 
-`make` builds the source-only image (`MS43_DATA=0`, leaving per-ECU and `src/ms43/data/` regions erased as `0xFF`) and checks `images/ms43_<ver>_zerocal.bin` against `source_zerocal`.
-`make link` includes local `src/ms43/data/` when present and checks against `stock_zerocal` (which leaves both per-ECU `0x03C40-0x03FD9` erased as `0xFF` and calibration `0x70000-0x7EFFF` zeroed, so it contains no per-vehicle bytes and matches any stock dump of that version).
+`make ms430069-build` (and each version's `-build` target) builds the source-only image (`MS43_DATA=0`, leaving per-ECU and `src/ms43/data/` regions erased as `0xFF`) and checks `images/ms43_<ver>_zerocal.bin` against `source_zerocal`.
+`make ms43-link` includes local `src/ms43/data/` when present and checks against `stock_zerocal` (which leaves both per-ECU `0x03C40-0x03FD9` erased as `0xFF` and calibration `0x70000-0x7EFFF` zeroed, so it contains no per-vehicle bytes and matches any stock dump of that version).
 
-| Version | Local dump | `source_zerocal` (`make`) | `stock_zerocal` (`make link` with local data) |
+| Version | Local dump | `source_zerocal` (`make ms<ver>-build`) | `stock_zerocal` (`make ms43-link` with local data) |
 |---|---|---|---|
 | MS430037 | `roms/MS430037.bin` | `170a9025f3d5a582e4860dcb926b3740b798d32d163b216b6caaabcc66be456d` | `fc2ad79233819aea99309ec9e6d5d4fac7d9f3bd76ac54e82ff0bfc1ceed7d89` |
 | MS430055 | `roms/MS430055.bin` | `11b9fc0bd3a8acfe751eb4b8bb8cc7e0b86aa8c5daaf4eb033ee25738cd14a6a` | `a90474fe1c539911f1c6a03b6c7f8cbf3ebfa979432537a530116880946c044c` |
@@ -121,8 +128,8 @@ Add `SW_VERSION=430037`, `SW_VERSION=430055`, `SW_VERSION=430056`, `SW_VERSION=4
 | `src/ms43/*.c`, `*.h` | Program sources by subsystem, and shared headers |
 | `src/c166cc/` | Matching C166 compiler |
 | `link/` | Linker scripts, extraction manifest (`tables_manifest.json`), hashes, 430037/430055/430056/430064/430066/430070 address maps |
-| `link/asm_carve/` | Structural manifests (addresses, labels, symbolic operands only) for `make extract` |
-| `link/carve/` | Layout lists for `make carve` |
+| `link/asm_carve/` | Structural manifests (addresses, labels, symbolic operands only) for `make ms43-extract` |
+| `link/carve/` | Layout lists for `make ms43-carve` |
 | `tools/` | Extractors, image builder, linker, calibration merger, verification harness |
 | `cal/layout/` | Calibration layout and checksum rules |
 | `roms/` | Your local stock dumps (gitignored) |
