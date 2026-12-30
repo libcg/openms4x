@@ -1893,20 +1893,6 @@ static int tnest_has(Gen *g, Node *e) {
     for (i = 0; i < g->ntnest; i++) if (g->tnest[i] == e) return 1;
     return 0;
 }
-static int cache_st(Gen *g, const char *name, int size) {
-    int prev = -1;
-    for (;;) {
-        int r = cache_iter(g, prev);
-        Cache *c;
-        if (r < 0) break;
-        prev = r;
-        c = cache_get(g, r);
-        if (c && strcmp(c->kind, "var") == 0 && name && strcmp(c->name, name) == 0 &&
-            cache_how_is(c, "st") && c->size == size)
-            return 1;
-    }
-    return 0;
-}
 static void k_label(char *dst, size_t n, const char *src) {
     const char *p = src ? strstr(src, "_L") : NULL;
     if (!p) {
@@ -3157,7 +3143,7 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
             Var *rv2 = g_lookup(g, e->right->name);
             if (strcmp(rv2->where, "mem") == 0 && !rv2->frame && !rv2->has_page && rv2->ty && rv2->ty->size == osz &&
                 !ty_is_bit(rv2->ty) && strcmp(rv2->ty->kind, "array") != 0 && strcmp(rv2->ty->kind, "struct") != 0 &&
-                cache_st(g, rv2->name, osz)) {
+                g_find_cached(g, "var", 0, 0, rv2->name, osz, NULL) >= 0) {
                 rhs = op_mem(rv2->addr, osz);
                 rhs.sign = rv2->ty->sign;
                 rhs.ty = rv2->ty;
