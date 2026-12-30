@@ -1,0 +1,9 @@
+mov r4, [0xC9DC]
+cmp r4, #1
+jmpr cc_EQ, _L1
+mov r5, [0xC9DE]
+or r5, [0xC9DC]
+shl r5, #1
+mov [0xC9DE], r5
+_L1:
+rets

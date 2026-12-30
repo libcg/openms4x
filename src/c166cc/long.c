@@ -498,11 +498,23 @@ static LVal lmul16(Gen *g, Node *e, int want) {
     }
     if (!took) ra = g_to_some_reg(g, op, 2, 0);
     busy_add(g, ra);
+    if (ra == 5 && busy_has(g, 4) && !reg_has(g, 4) && !busy_has(g, 10)) {
+        busy_add(g, 10);
+        g_emitf(g, "mov r10, r4");
+        g_clobber(g, 10);
+        busy_del(g, 4);
+        g->r4_moved_to = 10;
+    }
     if (ra == 4 || ra == 5) { plo = 4; phi = 5; }
     else if (ra == 2 || ra == 3) { plo = 2; phi = 3; }
     else if (ra == 12 || ra == 14) { plo = ra; phi = ra + 1; }
     else { plo = 10; phi = 11; }
-    if (!bconst) rb_op = g_expr(g, b, 2, -1, 0);
+    if (!bconst) {
+        int phi_was_busy = busy_has(g, phi);
+        if (!phi_was_busy) busy_add(g, phi);
+        rb_op = g_expr(g, b, 2, -1, 0);
+        if (!phi_was_busy) busy_del(g, phi);
+    }
     else rb_op = op_imm((int)bc, 2, NULL);
     if (strcmp(rb_op.kind, "reg") == 0 && rb_op.size == 1) rb_op = g_widen(g, rb_op, 2, -1);
     if (strcmp(rb_op.kind, "reg") == 0 && rb_op.val != plo && rb_op.val != phi) {
@@ -583,10 +595,12 @@ static LVal lexpr_widen(Gen *g, Node *x, int want) {
         if (strcmp(op.kind, "reg") != 0 || op.val != r) g_free(g, op);
         busy_add(g, r);
         if (pair_is(r, r + 1) && !busy_has(g, r + 1)) {
+            Cache *hc;
             lo = r;
             hi = r + 1;
             busy_add(g, hi);
-            hz = 0;
+            hc = F.LZHI ? cache_get(g, hi) : NULL;
+            hz = hc && strcmp(hc->kind, "const") == 0 && hc->ival == 0 && hc->size == 2;
         } else {
             LVal p;
             hz = zhi_cached(g, want);
@@ -748,12 +762,12 @@ static LVal lexpr_indirect(Gen *g, Node *e, int want) {
             g_emitf(g, "extp r%d, #2", page);
             g_emitf(g, "mov r%d, [r%d+]", p.lo, a.val);
             g_emitf(g, "mov r%d, [r%d]", p.hi, a.val);
+            g_clobber(g, a.val);
         } else {
             g_emitf(g, "extp r%d, #2", page);
             g_emitf(g, "mov r%d, [r%d+#0x0002]", p.hi, a.val);
             g_emitf(g, "mov r%d, [r%d]", p.lo, a.val);
         }
-        a.seg = -1;
         g_free(g, a);
         g_clobber(g, p.lo);
         g_clobber(g, p.hi);
@@ -874,6 +888,22 @@ static LVal lexpr_arith(Gen *g, Node *e, int want) {
         }
     }
     has_rc = lcval(cur->right, &rc);
+    {
+        Type *plt = g_etype(g, cur->left);
+        if (F.FARADD && plt && ty_is_ptr(plt) && plt->is_far && !plt->is_huge &&
+            cur->op && (!strcmp(cur->op, "+") || !strcmp(cur->op, "-")) &&
+            !has_rc && !g_is_long(g, cur->right)) {
+            Op ro;
+            int rr;
+            p = g_lpair(g, cur->left, want);
+            ro = g_expr(g, cur->right, 2, -1, 0);
+            if (ro.size == 1) ro = g_widen(g, ro, 2, -1);
+            rr = g_to_some_reg(g, ro, 2, 0);
+            g_emitf(g, "%s r%d, r%d", !strcmp(cur->op, "+") ? "add" : "sub", p.lo, rr);
+            g_free(g, op_reg(rr, 2));
+            return p;
+        }
+    }
     if (hsc) {
         Node *cast = as_u32(hsc);
         if (!long_simple(g, cur->left)) {
@@ -1412,6 +1442,59 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
             g_emitf(g, "mov r%d, r%d", p.hi, p.lo);
             g_emitf(g, "mov r%d, #0", p.lo);
         }
+        return p;
+    }
+    if (nk(e, NK_BinaryOp) && e->op && (!strcmp(e->op, ">>") || !strcmp(e->op, "<<")) &&
+        !cval(e->right, &sh)) {
+        int is_l = e->op[0] == '<';
+        int is_s = !is_l && g_etype(g, e->left)->sign;
+        LVal p = g_lpair(g, e->left, want);
+        Op cop = g_expr(g, e->right, 2, -1, 0);
+        int cr = g_to_some_reg(g, cop, 2, (1u << p.lo) | (1u << p.hi));
+        int tmp = g_alloc(g, 2, (1u << p.lo) | (1u << p.hi) | (1u << cr), 1);
+        char *l_lt = g_newlab(g);
+        char *l_done = g_newlab(g);
+        g_emitf(g, "or r%d, r%d", cr, cr);
+        g_emitf(g, "jmpr cc_EQ, %s", l_done);
+        g_emitf(g, "cmp r%d, #0x0010", cr);
+        g_emitf(g, "jmpr cc_ULT, %s", l_lt);
+        g_emitf(g, "sub r%d, #0x0010", cr);
+        if (is_l) {
+            g_emitf(g, "mov r%d, r%d", p.hi, p.lo);
+            g_emitf(g, "shl r%d, r%d", p.hi, cr);
+            g_emitf(g, "mov r%d, [0xFF1C]", p.lo);
+        } else {
+            g_emitf(g, "mov r%d, r%d", p.lo, p.hi);
+            g_emitf(g, "%s r%d, r%d", is_s ? "ashr" : "shr", p.lo, cr);
+            if (is_s) g_emitf(g, "ashr r%d, #15", p.hi);
+            else g_emitf(g, "mov r%d, [0xFF1C]", p.hi);
+        }
+        g_emitf(g, "jmpr cc_UC, %s", l_done);
+        g_label(g, l_lt);
+        if (is_l) {
+            g_emitf(g, "mov r%d, r%d", tmp, p.lo);
+            g_emitf(g, "shl r%d, r%d", p.lo, cr);
+            g_emitf(g, "shl r%d, r%d", p.hi, cr);
+            g_emitf(g, "neg r%d", cr);
+            g_emitf(g, "add r%d, #0x0010", cr);
+            g_emitf(g, "shr r%d, r%d", tmp, cr);
+            g_emitf(g, "or r%d, r%d", p.hi, tmp);
+        } else {
+            g_emitf(g, "mov r%d, r%d", tmp, p.hi);
+            g_emitf(g, "shr r%d, r%d", p.lo, cr);
+            g_emitf(g, "%s r%d, r%d", is_s ? "ashr" : "shr", p.hi, cr);
+            g_emitf(g, "neg r%d", cr);
+            g_emitf(g, "add r%d, #0x0010", cr);
+            g_emitf(g, "shl r%d, r%d", tmp, cr);
+            g_emitf(g, "or r%d, r%d", p.lo, tmp);
+        }
+        g_label(g, l_done);
+        g_free(g, op_reg(tmp, 2));
+        g_free(g, op_reg(cr, 2));
+        g_clobber(g, cr);
+        g_clobber(g, tmp);
+        g_clobber(g, p.lo);
+        g_clobber(g, p.hi);
         return p;
     }
     if (nk(e, NK_ArrayRef) || is_unop(e, "*")) return lexpr_indirect(g, e, want);
@@ -2040,7 +2123,8 @@ int g_lcompare(Gen *g, Node *e, const char *lab, int when) {
     char lo[48], hi[48];
     if (nk(e->right, NK_Constant) && ends_u(e->right->value)) signed_ = 0;
     l0 = is_unop(e->left, "*") ||
-         (nk(e->left, NK_ArrayRef) && lcval(e->left->subscript, &sub) && sub == 0);
+         (nk(e->left, NK_ArrayRef) && lcval(e->left->subscript, &sub) && sub == 0 &&
+          !(nk(e->left->name_n, NK_Cast) && is_binop(e->left->name_n->expr, "+")));
     if (F.LCMPR && l0 && !has_rc &&
         (nk(e->right, NK_BinaryOp) || is_unop(e->right, "~"))) {
         r = g_lpair(g, e->right, -1);

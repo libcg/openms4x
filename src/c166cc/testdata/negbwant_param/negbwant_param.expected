@@ -1,0 +1,4 @@
+movbs r12, [0xE000]
+neg r12
+calls 0x09:0x0100
+rets

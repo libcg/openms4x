@@ -110,8 +110,19 @@ static void drop_cache_name(Gen *g, const char *name) {
         if (r < 0) break;
         prev = r;
         c = cache_get(g, r);
-        if (c && strcmp(c->kind, "var") == 0 && strcmp(c->name, name) == 0)
-            cache_del(g, r);
+        if (c && strcmp(c->kind, "var") == 0) {
+            if (c->alias[0] && strcmp(c->alias, name) == 0)
+                c->alias[0] = 0;
+            if (strcmp(c->name, name) == 0) {
+                if (c->alias[0]) {
+                    copy_txt(c->name, sizeof c->name, c->alias);
+                    c->alias[0] = 0;
+                    cache_set_how(g, r, "ld");
+                } else {
+                    cache_del(g, r);
+                }
+            }
+        }
         else if (F.LCALLST && c && strcmp(c->kind, "var") == 0 && strncmp(c->name, name, strlen(name)) == 0 &&
                  (strcmp(c->name + strlen(name), "#clo") == 0 || strcmp(c->name + strlen(name), "#chi") == 0))
             cache_del(g, r);
@@ -276,8 +287,19 @@ void g_invalidate_var(Gen *g, const char *name) {
         if (r < 0) break;
         prev = r;
         c = cache_get(g, r);
-        if (c && strcmp(c->kind, "var") == 0 && strcmp(c->name, name) == 0)
-            cache_del(g, r);
+        if (c && strcmp(c->kind, "var") == 0) {
+            if (c->alias[0] && strcmp(c->alias, name) == 0)
+                c->alias[0] = 0;
+            if (strcmp(c->name, name) == 0) {
+                if (c->alias[0]) {
+                    copy_txt(c->name, sizeof c->name, c->alias);
+                    c->alias[0] = 0;
+                    cache_set_how(g, r, "ld");
+                } else {
+                    cache_del(g, r);
+                }
+            }
+        }
     }
 }
 
@@ -562,7 +584,7 @@ static int xrnp_src(Gen *g, Node *e, Var *dst) {
         while (nk(l, NK_Cast)) l = l->expr;
         if (nk(l, NK_ID)) {
             Var *v = g_lookup(g, l->name);
-            return v && ((strcmp(v->where, "mem") == 0 && v->addr >= 0x8000) || strcmp(v->where, "reg") == 0);
+            return v && (strcmp(v->where, "mem") == 0 || strcmp(v->where, "reg") == 0);
         }
     }
     return nk(e, NK_ArrayRef) || is_unop(e, "*");
@@ -1129,6 +1151,32 @@ static int try_postinc(Gen *g, Node *a) {
         Var *sv = NULL;
         sz = base_or_1(pv->ty);
         if (F.HUGEPCPY && is_unop(a->rvalue, "*") && (sid = inc_id(a->rvalue->expr, "p++")) != NULL &&
+            (sv = g_lookup(g, sid->name)) != NULL && sv->ty && sv->frame && ty_is_ptr(sv->ty) &&
+            sv->ty->is_huge && pv->ty->is_huge && base_or_1(sv->ty) == sz) {
+            LVal sp = g_lpair(g, sid, -1);
+            r = g_alloc(g, sz, (1u << sp.lo) | (1u << sp.hi), 1);
+            copy_txt(rn, sizeof rn, cc_rname(r, sz));
+            g_emitf(g, "exts r%d, #1", sp.hi);
+            g_emitf(g, "%s %s, [r%d]", sz == 1 ? "movb" : "mov", rn, sp.lo);
+            g_emitf(g, "exts r%d, #1", pv->reg + 1);
+            g_emitf(g, "%s [r%d], %s", sz == 1 ? "movb" : "mov", pv->reg, rn);
+            g_emitf(g, "add r%d, #%d", sp.lo, sz);
+            g_emitf(g, "addc r%d, #0", sp.hi);
+            g_emitf(g, "mov [0x%05X], r%d", sv->addr & 0x1FFFF, sp.lo);
+            g_emitf(g, "mov [0x%05X], r%d", (sv->addr + 2) & 0x1FFFF, sp.hi);
+            g_emitf(g, "add r%d, #%d", pv->reg, sz);
+            g_emitf(g, "addc r%d, #0", pv->reg + 1);
+            g_clobber(g, r);
+            g_clobber(g, sp.lo);
+            g_clobber(g, sp.hi);
+            g_clobber(g, pv->reg);
+            g_clobber(g, pv->reg + 1);
+            g_free(g, op_reg(r, sz));
+            g_lfree(g, sp);
+            clr_flags(g);
+            return 1;
+        }
+        if (F.HUGEPCPY && is_unop(a->rvalue, "*") && (sid = inc_id(a->rvalue->expr, "p++")) != NULL &&
             (sv = g_lookup(g, sid->name)) != NULL && sv->ty && strcmp(sv->where, "reg") == 0 && ty_is_ptr(sv->ty) &&
             sv->ty->is_huge && !pv->ty->is_huge && base_or_1(sv->ty) == sz) {
             /* HUGEPCPY: `*d++ = *s++` from a huge register pointer: read through EXTS, store, then step the
@@ -1479,7 +1527,7 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
         }
     }
     if (F.IND2IND && (size == 1 || size == 2) && nk(rhs_e, NK_ArrayRef) && !cval(rhs_e->subscript, &c) &&
-        ty_is_ptr(g_etype(g, rhs_e->name_n)) && g_etype(g, rhs_e)->size == size && is_binop(addr, "+") &&
+        ty_is_ptr(g_etype(g, rhs_e->name_n)) && g_etype(g, rhs_e->name_n)->size == 2 && g_etype(g, rhs_e)->size == size && is_binop(addr, "+") &&
         !cval(addr->right, &c) && ty_is_ptr(g_etype(g, addr->left)) && !nk(rhs_e->name_n, NK_ID)) {
         Op sa = g_addr_operand(g, n_binop("+", rhs_e->name_n, rhs_e->subscript));
         Op da;
@@ -1745,7 +1793,7 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
         Var *bv;
         while (nk(base, NK_Cast)) base = base->expr;
         bv = nk(base, NK_ID) ? g_lookup(g, base->name) : NULL;
-        if (bv && strcmp(bv->where, "reg") == 0 && !set_has(&g->const_ptrs, bv->name) && bv->reg >= 10) {
+        if (bv && strcmp(bv->where, "reg") == 0 && !set_has(&g->const_ptrs, bv->name) && (bv->reg >= 10 || (bv->reg == 9 && size == 2))) {
             g_emitf(g, "%s [r%d], [0x%04X]", size == 1 ? "movb" : "mov", bv->reg, (unsigned)rhs.val);
             return;
         }
@@ -1868,7 +1916,23 @@ static void binop_into(Gen *g, Var *v, const char *op, Node *rhs_e) {
         if (cval(rhs_e, &c)) rhs_e = n_int(c * base_or_1(v->ty));
     }
     {
-        Op rhs = g_expr(g, rhs_e, size, -1, size == 1);
+        Op rhs;
+        int used_mem = 0;
+        if (F.CMPRMEM && alu_mem_op(op) && nk(rhs_e, NK_ID)) {
+            Var *rv = g_lookup(g, rhs_e->name);
+            if (rv && strcmp(rv->where, "mem") == 0 && !rv->frame && !rv->has_page &&
+                rv->ty && rv->ty->size == size && !ty_is_bit(rv->ty) &&
+                strcmp(rv->ty->kind, "array") != 0 && strcmp(rv->ty->kind, "struct") != 0) {
+                int cr = g_find_cached(g, "var", 0, 0, rv->name, size, NULL);
+                if (cr >= 0 && g->cmpz_on[cr] && !strcmp(g->cmpz_name[cr], rv->name)) {
+                    rhs = op_mem(rv->addr, size);
+                    rhs.sign = rv->ty->sign;
+                    rhs.ty = rv->ty;
+                    used_mem = 1;
+                }
+            }
+        }
+        if (!used_mem) rhs = g_expr(g, rhs_e, size, -1, size == 1);
         if (size == 2 && rhs.size == 1 && (kind_is(rhs, "reg") || kind_is(rhs, "mem"))) {
             if (kind_is(rhs, "mem")) {
                 int r = g_alloc(g, 2, 0, 1);
@@ -2025,7 +2089,11 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
     if (op.mdsrc && size == 2 && !v->has_page) {
         char slot[24];
         slot_of(slot, sizeof slot, v->frame, v->addr);
-        g_emitf(g, "mov %s, %s", slot, op.mdsrc);
+        if (!v->frame && (v->addr & 1) == 0 && v->addr >= 0xFE00 && v->addr <= 0xFFDE &&
+            strcmp(op.mdsrc, "MDH") == 0)
+            g_emitf(g, "mov 0x%04X, [0xFE0C]", v->addr & 0xFFFF);
+        else
+            g_emitf(g, "mov %s, %s", slot, op.mdsrc);
         if (F.MDHPROT && F.LMDPROT && strcmp(op.mdsrc, "MDH") == 0) {
             g->has_lmd = 1;
             g->lmd_svw = 0;
@@ -2106,8 +2174,11 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         emit_slot(g, v->frame, v->addr, size, rn);
         g_invalidate_var(g, v->name);
         cc = cache_get(g, r);
-        if (cc && strcmp(cc->kind, "var") == 0 && nk(rhs, NK_ID) && strcmp(cc->name, rhs->name) == 0)
+        if (cc && strcmp(cc->kind, "var") == 0 && nk(rhs, NK_ID) && strcmp(cc->name, rhs->name) == 0) {
             cache_set_how(g, r, "st");
+            if (strcmp(v->name, rhs->name) != 0)
+                copy_txt(cc->alias, sizeof cc->alias, v->name);
+        }
         g_free(g, op_reg(r, size));
         return r;
     }
@@ -2231,14 +2302,20 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
     return r;
 }
 
+static const char *bit_op(Var *v) {
+    if (strcmp(v->where, "reg") == 0)
+        return cc_strf("r%d.0", v->reg);
+    return cc_strf("0x%04X.%d", v->addr & 0xFFFF, v->bit);
+}
+
 static void bit_const(Gen *g, Var *v, int c) {
-    if (v->addr >= 0xF100 && v->addr < 0xF200) g_emit(g, "extr #1");
-    g_emitf(g, "%s 0x%04X.%d", c ? "bset" : "bclr", v->addr & 0xFFFF, v->bit);
+    if (strcmp(v->where, "reg") != 0 && v->addr >= 0xF100 && v->addr < 0xF200) g_emit(g, "extr #1");
+    g_emitf(g, "%s %s", c ? "bset" : "bclr", bit_op(v));
 }
 
 static void bit_value(Gen *g, Var *v, Node *rhs) {
     int c = 0;
-    drop_word_copies(g, v->addr);
+    if (strcmp(v->where, "reg") != 0) drop_word_copies(g, v->addr);
     if (!cval(rhs, &c)) {
         if (F.BITCHAIN) {
             int k = bitchain(g, rhs, 1, 0);
@@ -2358,10 +2435,10 @@ static void bit_value(Gen *g, Var *v, Node *rhs) {
             g->bc_stmt = 0;
             if (raised) cc_reraise();
             g_soft_label(g, nb);
-            g_emitf(g, "bset 0x%04X.%d", v->addr & 0xFFFF, v->bit);
+            g_emitf(g, "bset %s", bit_op(v));
             g_emitf(g, "jmpr cc_UC, %s", eb);
             g_label(g, fb);
-            g_emitf(g, "bclr 0x%04X.%d", v->addr & 0xFFFF, v->bit);
+            g_emitf(g, "bclr %s", bit_op(v));
             g_label(g, eb);
             return;
         }
@@ -2484,6 +2561,15 @@ static int reg_assign(Gen *g, Var *v, Node *rhs) {
     zo = (set_has(&g->zo_vars, v->name) && size == 2) || (set_has(&g->zo_bvars, v->name) && size == 1);
     {
         int n0 = g->nout;
+        if (F.BYTEPAR && size == 2 && kind_is(op, "mem") && op.size == 1 && nk(rhs, NK_Cast) &&
+            cc_type(rhs->to_type, g->typedefs)->size == 1) {
+            int t = g_alloc(g, 1, 0, 1);
+            g_emitf(g, "movb %s, [0x%04X]", cc_rname(t, 1), op.val & 0xFFFF);
+            g_emitf(g, "%s r%d, %s", op.sign ? "movbs" : "movbz", v->reg, cc_rname(t, 1));
+            g_clobber(g, t);
+            g_clobber(g, v->reg);
+            g_free(g, op_reg(t, 1));
+        } else
         g_to_reg(g, op, v->reg, size, zo);
         /* MOVIFL: a constant moved into a register variable sets the flags of the register */
         if (F.MOVIFL && kind_is(op, "imm") && g->nout == n0 + 1 &&
@@ -2899,6 +2985,34 @@ static int compound(Gen *g, Node *a) {
         (nk(lv, NK_ArrayRef) || is_unop(lv, "*"))) {
         Type *ty = g_etype(g, lv);
         if (ty && ty->size == 4 && strcmp(ty->kind, "int") == 0) {
+            if (F.RTHELPER && cc_opt_far_long_helper() && is_unop(lv, "*") && nk(lv->expr, NK_Cast)) {
+                Type *ct = g_etype(g, lv->expr);
+                long long kv = 0;
+                if (ct && ty_is_ptr(ct) && ct->is_huge && is_unop(lv->expr->expr, "&") &&
+                    nk(lv->expr->expr->expr, NK_ID) && g_lcval(a->rvalue, &kv)) {
+                    Var *tv = g_lookup(g, lv->expr->expr->expr->name);
+                    if (tv && !strcmp(tv->where, "mem") && !tv->frame && !tv->has_page) {
+                        int h = cc_opt_far_long_helper();
+                        unsigned lo16 = (unsigned)(kv & 0xFFFF), hi16 = (unsigned)((kv >> 16) & 0xFFFF);
+                        g_emitf(g, "mov r4, #0x%04X", (unsigned)tv->addr & 0xFFFF);
+                        g_emitf(g, "mov r5, #0x0000");
+                        g_emit(g, "mov [-r0], r4");
+                        g_emit(g, "mov [-r0], r5");
+                        g_emit(g, cc_helper_calls((h >> 16) & 0xFF, h & 0xFFFF));
+                        g_emitf(g, "%s r10, %s", !strcmp(opn, "+") ? "add" : "sub",
+                                lo16 <= 7 ? cc_strf("#%u", lo16) : cc_h16((int)lo16));
+                        g_emitf(g, "%s r11, %s", !strcmp(opn, "+") ? "addc" : "subc",
+                                hi16 <= 7 ? cc_strf("#%u", hi16) : cc_h16((int)hi16));
+                        g_emit(g, "mov r5, [r0+]");
+                        g_emit(g, "mov r4, [r0+]");
+                        g_emit(g, cc_helper_calls((h >> 16) & 0xFF, (h + 0x0E) & 0xFFFF));
+                        g_clobber(g, 4); g_clobber(g, 5); g_clobber(g, 10); g_clobber(g, 11);
+                        cache_clear(g);
+                        clr_flags(g);
+                        return -1;
+                    }
+                }
+            }
             Node *ae = nk(lv, NK_ArrayRef) ? n_binop("+", lv->name_n, lv->subscript) : lv->expr;
             Node *re = cast_u32_if(g, a->rvalue, 0);
             LVal x = g_lpair(g, re, -1);

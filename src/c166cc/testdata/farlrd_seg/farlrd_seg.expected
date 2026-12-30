@@ -1,0 +1,10 @@
+mov r4, [0xF800]
+mov r5, [0xF802]
+extp r5, #2
+mov r11, [r4+#0x0002]
+mov r10, [r4]
+mov r4, r12
+mov r5, r13
+add r4, r10
+addc r5, r11
+rets

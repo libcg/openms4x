@@ -141,16 +141,29 @@ static void add_global(Map *typedefs, Map *globals, Node *d) {
     ty = cc_type(d->type, typedefs);
     if (d->name[0] == 'l' && d->name[1] == '_') {
         const char *h = d->name + 2;
-        int ok = 1, a = 0;
+        int ok = 1;
         size_t n = strlen(h);
         if (n >= 4 && n <= 6) {
             size_t i;
             for (i = 0; i < n; i++) if (!isxdigit((unsigned char)h[i])) ok = 0;
             if (ok) {
-                a = (int)strtol(h, NULL, 16);
+                volatile int mapped = (int)strtol(h, NULL, 16), skip = 0;
+                if (cc_vmap_active()) {
+                    CC_TRY(jl) {
+                        int oa = mapped, ob = 0;
+                        cc_vmap_data(mapped, 0, 0, d->name, &oa, &ob);
+                        mapped = oa;
+                    } CC_CATCH(jl) {
+                        if (strncmp(cc_errmsg, "NoCounterpart:", 14) == 0)
+                            skip = 1;
+                        else
+                            cc_reraise();
+                    } CC_END;
+                    if (skip) return;
+                }
                 v = var_new(d->name, ty, "mem");
                 v->has_addr = 1;
-                v->addr = a;
+                v->addr = mapped;
                 map_put(globals, d->name, v);
                 return;
             }

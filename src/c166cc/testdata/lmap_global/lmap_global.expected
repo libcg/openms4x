@@ -1,0 +1,3 @@
+mov r4, [0xFDA8]
+mov r5, [0xFDAA]
+rets

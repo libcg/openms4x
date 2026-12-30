@@ -1,0 +1,6 @@
+mov r4, r13
+mulu r12, r4
+mov r13, [0xFE0C]
+mov r12, [0xFE0E]
+mov 0xFE52, [0xFE0C]
+rets

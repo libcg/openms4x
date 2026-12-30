@@ -1,0 +1,11 @@
+mov r4, [0xF800]
+cmp r4, [0xF802]
+jmpr cc_ULE, _L1
+mov r5, #1
+jmpr cc_UC, _L2
+_L1:
+mov r5, #0
+_L2:
+add r5, #1
+mov r4, r5
+rets
