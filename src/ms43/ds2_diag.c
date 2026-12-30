@@ -203,7 +203,7 @@ void ds2_diag_state_reset(void) /* 430069: 0x1F5B4 */
 {
     sum_cppwm_diagcps = 0;
     sum_diag_diagcps = 0;
-    v_40744 = 0;
+    t_diagcps_n_3 = 0;
     diag_tev_flags &= 0xC440;
     if (ds2_act_purge_state != 1) {
         b_FD96_7 = 1;
@@ -689,7 +689,7 @@ void ds2_reset_adaptations(void) /* 430069: 0x25904; name inferred */
         for (p = knk_ad_idx_1; p < knk_ad_idx_1 + 0x180; p++)
             *p = 0x80;
         fac_ron_ad = 0;
-        b_FD3A_13 = 0;
+        fac_ron_ad_inhibit = 0;
         knk_ad_ee_loaded = 0;
         cycnr_fac_ron_low = 0;
     }
@@ -973,9 +973,9 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[0] = x_E0E5;
         DS2_REPLY.data[1] = n_engine_u8;
         DS2_REPLY.data[2] = vs;
-        DS2_REPLY.data[3] = x_E0FF;
+        DS2_REPLY.data[3] = pvs_av_hi;
         DS2_REPLY.data[4] = pvs_av_u8;
-        DS2_REPLY.data[5] = x_E15F;
+        DS2_REPLY.data[5] = tps_av_hi;
         DS2_REPLY.data[6] = tps_av_u8;
         DS2_REPLY.data[7] = x_E32F;
         DS2_REPLY.data[8] = maf_flow_u8;
@@ -1016,9 +1016,9 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[13] = iga_cyl_1;
         DS2_REPLY.data[14] = v_40DAB;
         DS2_REPLY.data[15] = ti_bank_1_u8;
-        DS2_REPLY.data[16] = v_40889;
+        DS2_REPLY.data[16] = isapwm_is_hi;
         DS2_REPLY.data[17] = isapwm_is_lo_u8;
-        DS2_REPLY.data[18] = v_40863;
+        DS2_REPLY.data[18] = isapwm_cor_isa_hi;
         DS2_REPLY.data[19] = isapwm_cor_isa_u8;
         DS2_REPLY.data[20] = BANK_A(0).cam_av;
         DS2_REPLY.data[21] = BANK_A(1).cam_av;
@@ -1039,7 +1039,7 @@ void ds2_read_values(void) /* 430069: 0x25C1E; name inferred */
         DS2_REPLY.data[36] = nl_5_lo_u8;
         DS2_REPLY.data[37] = ecfpwm_igk_off;
         if (!lv_err_amp) {
-            DS2_REPLY.data[38] = v_404C9;
+            DS2_REPLY.data[38] = amb_press_hi;
             DS2_REPLY.data[39] = amb_press_u8;
         } else {
             LOOKUP_404D0(lsh_diag_res_tmp, amb_press_adc);
@@ -1833,11 +1833,11 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
             if (idle_acr_rpm_below_max()) {
                 n = ds2_rx_arg1;
                 if (n == DS2_ARG_ON || n == DS2_ARG_OFF) {
-                    b_FD8C_6 = 1;
+                    vim_diag_override = 1;
                     if (n == DS2_ARG_ON)
-                        b_FDCC_13 = 1;
+                        vim_output_cmd = 1;
                     else
-                        b_FDCC_13 = 0;
+                        vim_output_cmd = 0;
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
             } else
@@ -1895,8 +1895,8 @@ void ds2_actuator_control(void) /* 430069: 0x27006 */
             if (idle_acr_diag_cond_check()) {
                 n = ds2_rx_arg1;
                 if (n >= c_acr_diag_set_is_min && n <= c_acr_diag_set_is_max) {
-                    b_FD8C_9 = 1;
-                    v_408E2 = n << 5;
+                    idle_speed_diag_override = 1;
+                    n_sp_is_diag = n << 5;
                     lv_req_shiftlock = 1;
                 } else
                     DS2_REPLY.data[0] = DS2CTL_RANGE;
@@ -2375,9 +2375,9 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
             ds2_reply_param_err();
         break;
     case 0x88:
-        if (b_FD8C_6) {
-            b_FD8C_6 = 0;
-            b_FDCC_13 = !nzb((uint8)((uint8)lv_vim ^ 1));
+        if (vim_diag_override) {
+            vim_diag_override = 0;
+            vim_output_cmd = !nzb((uint8)((uint8)lv_vim ^ 1));
         }
         break;
     case 0x8A:
@@ -2413,9 +2413,9 @@ void req_code_handler(void) /* 430069: 0x27F06; name inferred */
             ds2_reply_param_err();
         break;
     case 0x90:
-        if (b_FD8C_9) {
-            b_FD8C_9 = 0;
-            v_408E2 = 0;
+        if (idle_speed_diag_override) {
+            idle_speed_diag_override = 0;
+            n_sp_is_diag = 0;
         }
         break;
     case 0x91:

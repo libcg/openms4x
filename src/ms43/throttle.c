@@ -593,25 +593,25 @@ void tps_diag_flags_init(void) /* 430069: 0x1A858 */
     tps_maf_dif_mmv_2 = 0;
 }
 
-void pvs_grd_min_adapt(void) /* 430069: 0x1D912; name inferred */
+void anti_jerk_arm_pedal_window(void) /* 430069: 0x1D912; name inferred */
 {
     if (cfg_trans_smg) {
-        if (x_E349 > c_pvs_grd_min_aj_amt) {
-            b_FD1A_2 = 1;
-            x_E3F8 = c_t_pvs_grd_min_aj;
+        if (pvs_grd_hi > c_pvs_grd_min_aj_amt) {
+            aj_pedal_window_active = 1;
+            aj_pedal_window_timer = c_t_pvs_grd_min_aj;
         }
     }
 #if SW_GEN >= 430055   /* 430037 has no flag_at_in_gear branch */
     else if (flag_at_in_gear) {
-        if (x_E349 > c_pvs_grd_min_dri_aj) {
-            b_FD1A_2 = 1;
-            x_E3F8 = c_t_pvs_grd_min_aj;
+        if (pvs_grd_hi > c_pvs_grd_min_dri_aj) {
+            aj_pedal_window_active = 1;
+            aj_pedal_window_timer = c_t_pvs_grd_min_aj;
         }
     }
 #endif
-    else if (x_E349 > c_pvs_grd_min_aj) {
-        b_FD1A_2 = 1;
-        x_E3F8 = c_t_pvs_grd_min_aj;
+    else if (pvs_grd_hi > c_pvs_grd_min_aj) {
+        aj_pedal_window_active = 1;
+        aj_pedal_window_timer = c_t_pvs_grd_min_aj;
     }
 }
 
@@ -638,25 +638,25 @@ void pvs_bls_plaus(void) /* 430069: 0x246D4; name inferred */
 void is_ad_tps_cond(void) /* 430069: 0x31558; name inferred */
 {
     if (!opst_stop && !opst_start && tps_av <= c_tps_av_tol_is_ad) {
-        if (x_E3F6 == 0) {
-            x_E3F6 = c_t_cycnr_is;
+        if (isa_ad_cycle_timer == 0) {
+            isa_ad_cycle_timer = c_t_cycnr_is;
             b_FD36_1 = 0;
         }
     } else {
         lv_cycnr_is = 0;
-        x_E3F6 = 0;
+        isa_ad_cycle_timer = 0;
         b_FD34_11 = 0;
     }
     QPUSH(3);
-    if (n_engine <= v_40870) {
-        b_FD38_0 = 0;
+    if (n_engine <= isa_fast_update_rpm_limit) {
+        isa_40ms_update = 0;
         is_ad_tps_shift = 0;
         if ((main_loop_tick & 3) == 3)
-            b_FD38_0 = 1;
+            isa_40ms_update = 1;
         QPUSH(4);
     } else if ((main_loop_tick & 3) == 0) {
         is_ad_tps_shift = 2;
-        b_FD38_0 = 1;
+        isa_40ms_update = 1;
         QPUSH(4);
     }
 }
@@ -1310,19 +1310,19 @@ void lam_postcat_trim_update(void) /* 430069: 0x3C5BA */
         (tq_limit_mode == 2 && pvs_tqi > pvs_driv_max)) {
 #endif
         pvs = pvs_tqi;
-    } else if (b_FD0A_3 && v_40FFF > x_E34B) {
+    } else if (b_FD0A_3 && v_40FFF > pvs_hi) {
         pvs = slew_u16(pvs_driv_max, pvs, tab_dcurve_w_u16(DTAB_4D34, pvs_driv_max));
     } else {
         pvs = pvs_driv_max;
         b_FD0A_3 = 0;
     }
-    thr = x_E34B;
+    thr = pvs_hi;
     thr_adapt_airflow_step();
 }
 
 void pvs_fac_shift_calc(void) /* 430069: 0x3D328; name inferred */
 {
-    thr = x_E0FF;
+    thr = pvs_av_hi;
     pvs_history_3 = pvs_av_vol_u16;
     pvs_history_2 = pvs_av_vol_u16;
     pvs_history_1 = pvs_av_vol_u16;
@@ -1348,27 +1348,27 @@ void pvs_fac_shift_calc(void) /* 430069: 0x3D328; name inferred */
 
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 /* fmon_flt1210_reset_hook: fault-record handler (code 0x1210): clear the FD4C_0..6 / FD4A_9 flags and counters, reseed
-   v_4044B/v_4044C from v_401A4 and v_40441/v_40442 from tco */
+   tia_diag_min/tia_diag_max from tia_st and v_40441/v_40442 from tco */
 void fmon_flt1210_reset_hook(void) /* 430069: 0x4262A */
 {
     b_FD4C_1 = 0;
     b_FD4C_0 = 0;
     flt_tia_plaus = 0;
 #if SW_GEN >= 430069
-    v_4044D = 0;
-    v_41168 = 0;
-    b_FD4C_6 = 0;
+    tia_plaus_idle_count = 0;
+    tia_plaus_load_time = 0;
+    tia_plaus_load_met = 0;
 #else
     v_40441 = v_40442 = 0x40;
 #endif
     b_FD4C_5 = 0;
-    b_FD4C_4 = 0;
-    v_41166 = 0;
-    b_FD4C_3 = 0;
-    v_41164 = 0;
-    b_FD4C_2 = 0;
-    v_40443 = 0;
-    v_4044C = v_4044B = v_401A4;
+    tia_plaus_idle_met = 0;
+    tia_plaus_idle_time = 0;
+    tia_plaus_speed_met = 0;
+    tia_plaus_speed_time = 0;
+    tia_diag_span_reached = 0;
+    tia_diag_span = 0;
+    tia_diag_max = tia_diag_min = tia_st;
 #if SW_GEN >= 430069
     v_40441 = v_40442 = tco;
 #endif
@@ -1382,20 +1382,20 @@ void fmon_v41246_flag_sync(void) /* 430069: 0x42668 */
     b_FD4C_0 = 0;
 #if SW_GEN >= 430069
     v_40441 = v_40442 = tco;
-    v_4044B = v_4044C = v_401A4;
-    v_4044D = 0;
-    v_41168 = 0;
-    b_FD4C_6 = 0;
+    tia_diag_min = tia_diag_max = tia_st;
+    tia_plaus_idle_count = 0;
+    tia_plaus_load_time = 0;
+    tia_plaus_load_met = 0;
 #else
     v_40441 = v_40442 = 0x40;
 #endif
     b_FD4C_5 = 0;
-    b_FD4C_4 = 0;
-    v_41166 = 0;
-    b_FD4C_3 = 0;
-    v_41164 = 0;
-    b_FD4C_2 = 0;
-    v_40443 = 0;
+    tia_plaus_idle_met = 0;
+    tia_plaus_idle_time = 0;
+    tia_plaus_speed_met = 0;
+    tia_plaus_speed_time = 0;
+    tia_diag_span_reached = 0;
+    tia_diag_span = 0;
 }
 #endif
 
@@ -2071,7 +2071,7 @@ void tps_dual_ch_plaus_diag(void) /* 430069: 0x1A8BA; name inferred */
 	if (b_FDBE_5 && b_FDBE_6) {
 		goto status;	/* both channels failed: nothing to compare */
 	} else if (b_FDBE_5 || lv_tps_maf_err_1) {
-		if (x_E31F <= c_maf_mes_max_stat) {
+		if (maf_mes_hi <= c_maf_mes_max_stat) {
 			tps_maf_dif_mmv_2 = lerp_u16(tps_maf_dif_mmv_2, tps_maf_dif_2, c_tps_maf_crlc_dif);
 		}
 		if (tps_maf_dif_mmv_2 > c_tps_maf_dif_mmv_thd || flt_maf_sensor) {
@@ -2084,7 +2084,7 @@ void tps_dual_ch_plaus_diag(void) /* 430069: 0x1A8BA; name inferred */
 		}
 		tps_maf_dif_mmv_1 = tps_maf_dif_1;
 	} else if (b_FDBE_6 || lv_tps_maf_err_2) {
-		if (x_E31F <= c_maf_mes_max_stat) {
+		if (maf_mes_hi <= c_maf_mes_max_stat) {
 			tps_maf_dif_mmv_1 = lerp_u16(tps_maf_dif_mmv_1, tps_maf_dif_1, c_tps_maf_crlc_dif);
 		}
 		if (tps_maf_dif_mmv_1 > c_tps_maf_dif_mmv_thd || flt_maf_sensor) {
@@ -2116,7 +2116,7 @@ void tps_dual_ch_plaus_diag(void) /* 430069: 0x1A8BA; name inferred */
 			} else {
 				tab_axis_x_u8(ldp_n__tps_max_tps_ratio_diag, n_32);
 				t = tab_curve_u16(ip_tps_max_tps_ratio_diag__n);
-				if (x_E31F <= c_maf_mes_max_stat && (t >= tps_av_1_u16 || t >= tps_av_2_u16)) {
+				if (maf_mes_hi <= c_maf_mes_max_stat && (t >= tps_av_1_u16 || t >= tps_av_2_u16)) {
 				if (v_400AD < c_t_tps_dif_int) {
 					v_400AD++;
 					tps_maf_dif_int_1 = add_u16_sat(tps_maf_dif_int_1, tps_maf_dif_1);

@@ -78,14 +78,14 @@ struct bank_b {
     uint16  ti_lam;
     uint16  m_40C86;
     uint16  m_40C88;
-    uint16  m_40C8A;
+    uint16  lam_mv;
     uint8 pad4[0x4];
     union w16b m_40C90;   /* b.hi: byte 40C91 */
     union w16b m_40C92;   /* b.hi: byte 40C93 */
     uint16  cat_diag_sf;
     uint16  t_vls_cycnr_afr;
     uint16  t_vls_cycnr_afl;
-    union w32w m_40C9A;
+    union w32w lam_mv_cat_filter;
     uint16  t_vls_cyc_afr;
     uint16  t_vls_cyc_afl;
     uint8 pad7[0x4];
@@ -99,14 +99,14 @@ struct bank_b {
     uint16  m_40CB4;
     uint16  m_40CB6;
     uint16  t_dly_p;
-    union w32w m_40CBA;
+    union w32w t_dly_i;
     sint16  t_dly_ad;   /* 430069 offset 0x54 */
     uint16 t_dly_ad_mmv;
     uint16  t_lam_dly;
     uint16  maf_int_dly;
     uint16  maf_int_dly_p_i;
-    uint16  m_40CC8;
-    union w32w m_40CCA;
+    uint16  fac_cat_dly;
+    union w32w lam_mv_dly_filter;
     uint16  m_40CCE;
     uint16  m_40CD0;
     uint8 pad13[0x2];
@@ -153,7 +153,7 @@ struct bank_b {
     uint8   vls_down_prev_diag;
     uint8   vls_down;
     uint8 pad20[0x1];
-    union w16b m_40D2A;
+    union w16b vls_down_dly_filtered;
     uint8 pad21[0x1];
     uint8   m_40D2D;
     uint8   sum_afl_afr;
@@ -166,7 +166,7 @@ struct bank_b {
     uint8   sum_p_ls_diag;
     uint8   vls_dif_dly;
     uint8   m_40D3A;
-    uint8   m_40D3B;   /* 430069 offset 0xD1 */
+    uint8   vls_sp_dly;   /* 430069 offset 0xD1 */
     uint8   m_40D3C;
     uint8   m_40D3D;
     uint16  t_dly;
@@ -264,14 +264,14 @@ struct bank_b {
     uint16  ti_lam;
     uint16  m_40C86;
     uint16  m_40C88;
-    uint16  m_40C8A;
+    uint16  lam_mv;
     uint8 pad4[0x4];
     union w16b m_40C90;   /* b.hi: byte 40C91 */
     union w16b m_40C92;   /* b.hi: byte 40C93 */
     uint16  cat_diag_sf;
     uint16  t_vls_cycnr_afr;
     uint16  t_vls_cycnr_afl;
-    union w32w m_40C9A;
+    union w32w lam_mv_cat_filter;
     uint16  t_vls_cyc_afr;
     uint16  t_vls_cyc_afl;
     uint8 pad7[0x4];
@@ -285,14 +285,14 @@ struct bank_b {
     uint16  m_40CB4;
     uint16  m_40CB6;
     uint16  t_dly_p;
-    union w32w m_40CBA;
+    union w32w t_dly_i;
     sint16  t_dly_ad;   /* 430069 offset 0x54 */
     uint16 t_dly_ad_mmv;
     uint16  t_lam_dly;
     uint16  maf_int_dly;
     uint16  maf_int_dly_p_i;
-    uint16  m_40CC8;
-    union w32w m_40CCA;
+    uint16  fac_cat_dly;
+    union w32w lam_mv_dly_filter;
     uint16  m_40CCE;
     uint16  m_40CD0;
     uint8 pad13[0x2];
@@ -338,7 +338,7 @@ struct bank_b {
     uint8   cycnr_cat_diag;
     uint8   vls_down_prev_diag;
     uint8   vls_down;
-    union w16b m_40D2A;
+    union w16b vls_down_dly_filtered;
     uint8 pad21[0x1];
     uint8   m_40D2D;
     uint8   sum_afl_afr;
@@ -351,7 +351,7 @@ struct bank_b {
     uint8   sum_p_ls_diag;
     uint8   vls_dif_dly;
     uint8   m_40D3A;
-    uint8   m_40D3B;   /* 430069 offset 0xD1 */
+    uint8   vls_sp_dly;   /* 430069 offset 0xD1 */
     uint8   m_40D3C;
     uint8   m_40D3D;
     uint16  t_dly;
@@ -449,14 +449,14 @@ struct bank_b {
     uint16  ti_lam;
     uint16  m_40C86;
     uint16  m_40C88;
-    uint16  m_40C8A;
+    uint16  lam_mv;
     uint8 pad4[0x4];
     union w16b m_40C90;   /* b.hi: byte 40C91 */
     union w16b m_40C92;   /* b.hi: byte 40C93 */
     uint16  cat_diag_sf;
     uint16  t_vls_cycnr_afr;
     uint16  t_vls_cycnr_afl;
-    union w32w m_40C9A;
+    union w32w lam_mv_cat_filter;
     uint16  t_vls_cyc_afr;
     uint16  t_vls_cyc_afl;
     uint8 pad7[0x4];
@@ -468,14 +468,14 @@ struct bank_b {
     uint16  m_40CB4;   /* 430069 offset 0x4A */
     uint16  m_40CB6;   /* 430069 offset 0x4C */
     uint16  t_dly_p;
-    union w32w m_40CBA;
+    union w32w t_dly_i;
     sint16  t_dly_ad;   /* 430069 offset 0x54 */
     uint16 t_dly_ad_mmv;
     uint16  t_lam_dly;   /* 430069 offset 0x58 */
     uint16  maf_int_dly;
     uint16  maf_int_dly_p_i;   /* 430069 offset 0x5C */
-    uint16  m_40CC8;   /* 430069 offset 0x5E */
-    union w32w m_40CCA;
+    uint16  fac_cat_dly;   /* 430069 offset 0x5E */
+    union w32w lam_mv_dly_filter;
     uint16  m_40CCE;   /* 430069 offset 0x64 */
     uint16  m_40CD0;   /* 430069 offset 0x66 */
     uint8 pad13[0x2];
@@ -521,7 +521,7 @@ struct bank_b {
     uint8   cycnr_cat_diag;   /* 430069 offset 0xBC */
     uint8   vls_down_prev_diag;   /* 430069 offset 0xBD */
     uint8   vls_down;   /* 430069 offset 0xBE */
-    union w16b m_40D2A;   /* 430069 offset 0xC0 */
+    union w16b vls_down_dly_filtered;   /* 430069 offset 0xC0 */
     uint8 pad20[0x1];
     uint8   m_40D2D;   /* 430069 offset 0xC3 */
     uint8   sum_afl_afr;   /* 430069 offset 0xC4 */
@@ -534,7 +534,7 @@ struct bank_b {
     uint8   sum_p_ls_diag;   /* 430069 offset 0xCE */
     uint8   vls_dif_dly;
     uint8   m_40D3A;   /* 430069 offset 0xD0 */
-    uint8   m_40D3B;   /* 430069 offset 0xD1 */
+    uint8   vls_sp_dly;   /* 430069 offset 0xD1 */
     uint8   m_40D3C;   /* 430069 offset 0xD2 */
     uint8   m_40D3D;   /* 430069 offset 0xD3 */
     uint16  t_dly;   /* 430069 offset 0xD4 */

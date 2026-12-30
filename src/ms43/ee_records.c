@@ -94,8 +94,6 @@ extern uint8 v_410DA[6];
 extern uint16 tab_curve_near_u16(const uint16 *tbl, uint8 x);
 extern uint8 ee_read_block(uint16 a, uint16 b, uint16 c);
 extern sint16 mulfrac_s16(uint16 a, uint16 b);
-extern void tab_axis_x_u8_idx(uint16 t, uint16 n, uint16 x);
-extern uint8 tab_curve_u8_idx(uint16 t, uint16 n);
 extern uint8 sub_u8_sat(uint8 a, uint8 b);
 
 #if SW_GEN >= 430055   /* 430069 also ORs in fcut_all_req_ign / fcut_all_req_km */
@@ -830,10 +828,10 @@ extern uint16 mul_u16_shr6_sat(uint16 a, uint16 b);
 void ee_cyl_adapt_step(void) /* 430069: 0x215D2, 430037: 0x21B8C */
 {
     if (c_EC598[cyl_idx_cur] == 0) {
-        if (v_40D0E != 0 && !b_FD78_0)
+        if (v_40D0E != 0 && !vls_up_sample_inhibit_1)
             v_40D0E--;
     } else {
-        if (v_40E7C != 0 && !b_FD78_2)
+        if (v_40E7C != 0 && !vls_up_sample_inhibit_2)
             v_40E7C--;
     }
 
@@ -1569,8 +1567,8 @@ void ee_load_battery_charge_condition(void) /* 430069: 0x32A94 */
         bat_charge_cond = *(uint8 *)p;
     else
         bat_charge_cond = c_cha_cdn_bat_ini;
-    v_4090C = (uint16)bat_charge_cond << 8;
-    v_408FC = (uint32)bat_charge_cond * 0x0708;
+    bat_charge_hyst = (uint16)bat_charge_cond << 8;
+    bat_charge_accum = (uint32)bat_charge_cond * 0x0708;
 }
 
 void ee_store_battery_charge_condition(void) /* 430069: 0x32B08 */
@@ -2565,14 +2563,14 @@ void ee_load_dly_ad(void) /* 430069: 0x5B4F8; name inferred */
             cat_diag_1 = 0;
         else
             cat_diag_1 = p->v40d60;
-        if (p->m40cc8[0] == EE_NO_VALUE)
-            BANK_B(0).m_40CC8 = EE_NO_VALUE;
+        if (p->fac_cat_dly_bank[0] == EE_NO_VALUE)
+            BANK_B(0).fac_cat_dly = EE_NO_VALUE;
         else
-            BANK_B(0).m_40CC8 = p->m40cc8[0];
-        if (p->m40cc8[1] == EE_NO_VALUE)
-            BANK_B(1).m_40CC8 = EE_NO_VALUE;
+            BANK_B(0).fac_cat_dly = p->fac_cat_dly_bank[0];
+        if (p->fac_cat_dly_bank[1] == EE_NO_VALUE)
+            BANK_B(1).fac_cat_dly = EE_NO_VALUE;
         else
-            BANK_B(1).m_40CC8 = p->m40cc8[1];
+            BANK_B(1).fac_cat_dly = p->fac_cat_dly_bank[1];
         if (p->v40e2c == -1)
             t_dly_ad_2_s16 = 0;
         else {
@@ -2589,10 +2587,10 @@ void ee_load_dly_ad(void) /* 430069: 0x5B4F8; name inferred */
     } else {
         t_dly_ad_1_s16 = 0;
         cat_diag_1 = 0;
-        BANK_B(0).m_40CC8 = EE_NO_VALUE;
+        BANK_B(0).fac_cat_dly = EE_NO_VALUE;
         t_dly_ad_2_s16 = 0;
         cat_diag_2 = 0;
-        BANK_B(1).m_40CC8 = EE_NO_VALUE;
+        BANK_B(1).fac_cat_dly = EE_NO_VALUE;
     }
 }
 
@@ -2611,8 +2609,8 @@ void ee_store_fsd_stop_counter(void) /* 430069: 0x5B7E8 */
     uint16 *p;
     p = ee_record_scratch;
     if (b_FD40_0) {
-        tab_axis_x_u8_idx(0x0157, 0x001D, toil_max);
-        ctr_stop_fsd = sub_u8_sat(ctr_stop_fsd, tab_curve_u8_idx(id_stop_dec_fsd__toil_max_ofs, 0x001D));
+        tab_axis_x_u8_idx(ldp_toil_max__stop_dec_fsd, toil_max);
+        ctr_stop_fsd = sub_u8_sat(ctr_stop_fsd, tab_curve_u8_idx(id_stop_dec_fsd__toil_max));
     }
     *(uint8 *)p = ctr_stop_fsd;
     ((uint8 *)p)[1] = 0;

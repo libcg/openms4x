@@ -45,9 +45,9 @@ void ee_store_dly_ad(void) /* 430069: 0x5B62E; name inferred */
     p = (struct ee_rec_v40d60 *)ee_record_scratch;
     p->v40cbe = t_dly_ad_1_s16;
     p->v40d60 = cat_diag_1;
-    p->m40cc8[0] = BANK_B(0).m_40CC8;
+    p->fac_cat_dly_bank[0] = BANK_B(0).fac_cat_dly;
     p->v40e2c = t_dly_ad_2_s16;
     p->v40ece = cat_diag_2;
-    p->m40cc8[1] = BANK_B(1).m_40CC8;
+    p->fac_cat_dly_bank[1] = BANK_B(1).fac_cat_dly;
     EE_STORE_CHK(EE_REC_V40D60, 14, p);
 }

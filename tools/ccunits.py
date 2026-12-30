@@ -103,7 +103,9 @@ def write_target_flags(root=ROOT):
     lines = []
     seen = set()
     cur_org = 0
-    for raw in open(boot_ld):
+    with open(boot_ld) as stream:
+        input_lines = stream.readlines()
+    for raw in input_lines:
         ln = raw.split('#', 1)[0].strip()
         if not ln:
             continue

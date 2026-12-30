@@ -654,7 +654,7 @@ jumptables obd_m06_tid02_reply obd_m06_tid05_reply obd_mode9_calid_reply
 tables_c.c .. pc_6C2B2
 jumptables tps_dual_ch_filter tps_ad_main
 tables_c.c .. pc_6C448
-jumptables opstate_overrun_fuel_adapt
+jumptables anti_jerk_ignition_step
 jumptables ee_load_cat_variant
 tables_c.c .. pc_6C48C
 jumptables can_rx_service_poll

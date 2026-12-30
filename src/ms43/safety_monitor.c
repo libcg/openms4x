@@ -38,7 +38,7 @@ extern uint16 f_616B6(uint16 a);
     task_q_hi_buf[task_q_hi_wr] = (code); \
     task_q_hi_wr = (task_q_hi_wr + 1) & 0x1F; \
     if (task_q_hi_wr == task_q_hi_rd) { \
-        b_FD84_6 = 1; \
+        flag_task_q_hi_ovf = 1; \
         task_q_hi_rd = (task_q_hi_rd + 1) & 0x1F; \
     } \
 }

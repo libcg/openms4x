@@ -174,9 +174,9 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         if (x_E19A <= 0) {
             if (!lv_iscl && opst_idle) {
                 if (vehicle_speed_u8 >= c_vs_iga_is_cor)
-                    x_E3A0 = c_t_iga_min_ris;
+                    isa_rise_delay = c_t_iga_min_ris;
                 else
-                    x_E3A0 = c_t_min_ris;
+                    isa_rise_delay = c_t_min_ris;
                 isa_enable_min_rpm = n_engine;
             }
             if (F1AF9A_REP)
@@ -188,9 +188,9 @@ void thr_adapt_airflow_step(void) /* 430069: 0x1AF9A */
         else {
             if (lv_iscl && opst_idle) {
                 if (vehicle_speed_u8 >= c_vs_iga_is_cor)
-                    x_E3A0 = c_t_iga_min_ris;
+                    isa_rise_delay = c_t_iga_min_ris;
                 else
-                    x_E3A0 = c_t_min_ris;
+                    isa_rise_delay = c_t_min_ris;
                 isa_enable_min_rpm = n_engine;
             }
             lv_iscl = 0;

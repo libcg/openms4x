@@ -438,7 +438,7 @@ void mon_l2_fault_env_check(void) /* 430069: 0x535D8; name inferred */
 	if (lv_err_pvs_mon) {
 		fmon_fault_type = 8;
 		envd_0_mon = 3;
-		envd_1_mon = x_E0FF;
+		envd_1_mon = pvs_av_hi;
 		envd_2_mon = (x_E532 & 0x03FF) >> 2;
 		envd_3_mon = (x_E52A & 0x03FF) >> 2;
 	}

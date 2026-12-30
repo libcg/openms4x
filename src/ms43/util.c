@@ -50,9 +50,6 @@ extern uint8 tia;
 extern volatile uint16 S0TIC_vol_u16_FF6C, S0RIC_vol_u16_FF6E, S0EIC_vol_u16_FF70;
 
 extern void flagrec_load(uint8 *p);
-extern uint16 tab_axis_x_u8(uint16 a, uint16 b, uint8 c);
-extern void tab_axis_y_u8(uint16 a, uint16 b, uint8 c);
-extern uint16 tab_map_u16(uint16 a, uint16 b);
 extern void (*fc_0020C)(void);
 extern void (*fc_00208)(void);
 /* a value saved across a call */
@@ -198,9 +195,9 @@ void filter_first_order(void) /* 430069: 0x1E1B8 */
 /* Purge-system (CPS) flow 2D map lookup over engine speed n_32 and load maf_hi8. */
 uint16 cps_flow_map_lookup(void) /* 430069: 0x20944 */
 {
-    tab_axis_x_u8(ldpm_n_32_7_ofs, 0x001D, n_32);
-    tab_axis_y_u8(ldpm_maf_1_ofs, 0x001D, maf_hi8);
-    return tab_map_u16(ip_cppwm_max__n__maf_ofs, 0x001E);
+    tab_axis_x_u8(ldpm_n_32_7, n_32);
+    tab_axis_y_u8(ldpm_maf_1, maf_hi8);
+    return tab_map_u16(ip_cppwm_max__n__maf);
 }
 
 /* Enforce a minimum floor of 2 on the 23 diagnostic byte timers i_FBFE..i_FC18. */
@@ -374,7 +371,7 @@ void ign_trim_state_init(void) /* 430069: 0x2C27C */
     b_FD36_8 = 0;
     iga_trim_blend = OFS16_ZERO;
     iga_tra_knk = 0x80;
-    v_40926 = v_40840 = iga_cs_is = 0x8000;
+    v_40926 = iga_cs_is_ramp = iga_cs_is = 0x8000;
     iga_mv_knk = 0x80;
     iga_ch = 0x80;
     iga_ch_2 = 0x80;
@@ -567,7 +564,7 @@ void n_425D2(uint8 *p)
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_diag_bounds_init_a(void) /* 430069: 0x426B0 */ {
 #if SW_GEN >= 430069
-    v_4044B = v_4044C = v_401A4;
+    tia_diag_min = tia_diag_max = tia_st;
     v_40441 = v_40442 = tco;
 #else
     v_40441 = v_40442 = 0x40;
@@ -578,11 +575,11 @@ void tco_diag_bounds_init_a(void) /* 430069: 0x426B0 */ {
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_st_diag_reset(void) /* 430069: 0x426FE */
 {
-    v_40446 = v_40447 = tco_st;
-    v_40449 = v_4044A = tco_st;
-    v_40445 = 0;
-    v_40448 = 0;
-    b_FD4A_10 = 0;
+    tco_raw_diag_min = tco_raw_diag_max = tco_st;
+    tco_model_diag_min = tco_model_diag_max = tco_st;
+    tco_raw_diag_span = 0;
+    tco_model_diag_span = 0;
+    tco_span_test_done = 0;
 }
 #endif
 
@@ -591,17 +588,17 @@ void tco_st_diag_reset(void) /* 430069: 0x426FE */
 void tco_reset_diag_to_start_temperature(void) /* 430069: 0x42722 */
 {
     flt_tco_model_ok = 0;
-    v_40446 = v_40447 = tco_st;
-    v_40449 = v_4044A = tco_st;
-    v_40445 = 0;
-    v_40448 = 0;
-    b_FD4A_10 = 0;
+    tco_raw_diag_min = tco_raw_diag_max = tco_st;
+    tco_model_diag_min = tco_model_diag_max = tco_st;
+    tco_raw_diag_span = 0;
+    tco_model_diag_span = 0;
+    tco_span_test_done = 0;
 }
 #endif
 
 #if SW_GEN >= 430066   /* 430069 only, no counterpart in 430037 */
 void tco_diag_bounds_init_b(void) /* 430069: 0x42750 */ {
-    v_4044C = v_4044B = v_401A4;
+    tia_diag_max = tia_diag_min = tia_st;
 #if SW_GEN >= 430069
     v_40441 = v_40442 = tco;
 #endif
@@ -633,8 +630,8 @@ void fuel_wallfilm_start_init(void) /* 430069: 0x45434 */
     if (b_FD4E_5)
         ov_ti_cast_rest = tab_dcurve_b_u8(DTAB_4F24, tco);
     b_FD4E_1 = 1;
-    b_FD4E_2 = 1;
-    b_FD4E_3 = 1;
+    ti_bank_decay_1 = 1;
+    ti_bank_decay_2 = 1;
 }
 
 void fuel_wf_flag_fd4c13_set(void) /* 430069: 0x45470 */ { b_FD4C_13 = 1; }
@@ -750,29 +747,29 @@ void lam_adc_channels_sample(void) /* 430069: 0x5937A */
     uint16 t;
     if (flag_eol_mode_active) {
         t = BANK_B(0).vls_raw;
-        if (!b_FD78_0)
-            t = ADC_VALUE(x_E522);
+        if (!vls_up_sample_inhibit_1)
+            t = ADC_VALUE(adc_v_ls_up_1);
         if (t > U8_MAX)
             BANK_B(0).vls_raw = 0xFF;
         else
             BANK_B(0).vls_raw = t;
         t = BANK_B(0).vls_down_prev_diag;
-        if (!b_FD78_1)
-            t = ADC_VALUE(x_E52E);
+        if (!vls_down_sample_inhibit_1)
+            t = ADC_VALUE(adc_v_ls_down_1);
         if (t > U8_MAX)
             BANK_B(0).vls_down_prev_diag = 0xFF;
         else
             BANK_B(0).vls_down_prev_diag = t;
         t = BANK_B(1).vls_raw;
-        if (!b_FD78_2)
-            t = ADC_VALUE(x_E524);
+        if (!vls_up_sample_inhibit_2)
+            t = ADC_VALUE(adc_v_ls_up_2);
         if (t > U8_MAX)
             BANK_B(1).vls_raw = 0xFF;
         else
             BANK_B(1).vls_raw = t;
         t = BANK_B(1).vls_down_prev_diag;
-        if (!b_FD78_3)
-            t = ADC_VALUE(x_E52C);
+        if (!vls_down_sample_inhibit_2)
+            t = ADC_VALUE(adc_v_ls_down_2);
         if (t > U8_MAX)
             BANK_B(1).vls_down_prev_diag = 0xFF;
         else

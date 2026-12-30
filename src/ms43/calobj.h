@@ -13,6 +13,7 @@
 #define ldpm_n_32_8           0x001D000B                     /* knk_ron_ad */
 #define ldp_tia__fac_knks_thd     0x001D0059                     /* map_sched_rr */
 #define ldpm_tco_st_8     0x001D0099                     /* warmup_enrich, ds2_adapt_init_and_reset */
+#define ldp_toil_max__stop_dec_fsd  0x001D0157
 #define ldp_tco_st     0x001D015C                     /* fsd_stop_max */
 #define ldpm_tco_st_5      0x001D016A                     /* ch_time_calc */
 #define ldpm_tco_st_2      0x001D0161                     /* ch_time_calc, ch_2_time_calc */

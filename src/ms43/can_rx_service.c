@@ -164,16 +164,16 @@ void can_rx_service_poll(void) /* 430069: 0x543F4 */
                 cfg_trans_auto = 1;
                 if (c_conf_cha_cdn_bat == 2) {
                     bat_charge_cond = c_cha_cdn_bat_ini;
-                    v_4090C = (uint16)bat_charge_cond << 8;
-                    v_408FC = (uint32)bat_charge_cond * 0x0708;
+                    bat_charge_hyst = (uint16)bat_charge_cond << 8;
+                    bat_charge_accum = (uint32)bat_charge_cond * 0x0708;
                     tab_axis_x_u8(ldpm_cha_cdn_bat_1, bat_charge_cond);
-                    v_40908 = tab_curve_u16(ip_acin_n_sp_add_ccb__cha_cdn_ba);
+                    acin_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_acin_n_sp_add_ccb__cha_cdn_ba);
                     tab_axis_x_u8(ldpm_cha_cdn_bat_1, bat_charge_cond);
-                    v_4090A = tab_curve_u16(ip_dri_acin_n_sp_add_ccb__cha_cd);
+                    dri_acin_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_dri_acin_n_sp_add_ccb__cha_cd);
                     tab_axis_x_u8(ldpm_cha_cdn_bat_1, bat_charge_cond);
-                    v_40906 = tab_curve_u16(ip_dri_n_sp_add_cha_cdn_bat__cha);
+                    dri_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_dri_n_sp_add_cha_cdn_bat__cha);
                     tab_axis_x_u8(ldpm_cha_cdn_bat_1, bat_charge_cond);
-                    v_40904 = tab_curve_u16(ip_n_sp_add_cha_cdn_bat__cha_cdn);
+                    n_sp_add_cha_cdn_bat = tab_curve_u16(ip_n_sp_add_cha_cdn_bat__cha_cdn);
                 }
             }
 #if SW_GEN >= 430055
@@ -251,7 +251,7 @@ after_FD1C_15:
                     can_rx_gear_sel = 5;
 #endif
                 state_cc = x_E1A3 >> 6;
-                if (!flag_at_in_gear || !b_FD1A_2 || state_cc_aj) {
+                if (!flag_at_in_gear || !aj_pedal_window_active || state_cc_aj) {
                     switch (state_cc) {
                     case 0:
                         state_cc_aj = s_wk_auf != 0;
@@ -380,7 +380,7 @@ end_msg0:
                 lv_gp = scratch_bit0;
                 i_FB55 = (x_E1A8 >> 2) & 0x0F;
                 state_clu_amt = x_E1A8 >> 6;
-                if (can_rx_gear_sel == 0 || !b_FD1A_2 || state_cc_aj) {
+                if (can_rx_gear_sel == 0 || !aj_pedal_window_active || state_cc_aj) {
                     switch (state_clu_amt) {
                     case 0:
                         state_cc_aj = c_state_clu_amt_open != 0;
@@ -1089,7 +1089,7 @@ end_msg4:
                 else
                     t = pvs_av_cor >> 8;
             } else
-                t = x_E34D;
+                t = pvs_max_hi;
             if (t >= 0xC9)
                 t = 0xFE;
             else

@@ -163,14 +163,14 @@ void rpm_crank_vars_reset(void) /* 430069: 0x1279C */
     sint16 i;
     n_32 = 0;
     n_engine = 0;
-    v_40080 = 0;
+    n_32_idle = 0;
     rpm_from_period = 0;
     for (i = 0; i < 6; i++)
         cyl_period_ticks[i] = 0xFFFF;
     x_E0E8 = 0xFFFF;
-    x_E0F8 = 0xFFFF;
-    x_E0F6 = 0xFFFF;
-    v_40083 = 0;
+    t_seg_sum_previous = 0xFFFF;
+    t_seg_sum_current = 0xFFFF;
+    eng_rpm_accel_prev = 0;
     eng_rpm_accel = 0;
 }
 
@@ -498,7 +498,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     for (i = 0; i < 6; i++)
         iga_cyl_1_u8_arr[i] = 0xB0;
     for (i = 0; i < 12; i++)
-        v_403A8[i] = 0xB0;
+        iga_history_12[i] = 0xB0;
     iga_mv_12 = 0x4F;
     ti_bank_1 = 0;
     ti_bank_2 = 0;
@@ -593,7 +593,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     sa_diag_timers();
     if (cfg_sa_diag_dis)
         opst_x_e13c_reset_max_b();
-    x_E400 = 0;
+    t_mis_min_puc = 0;
     v_4047D = 0;
     _bfld(i_FDAC, 0x0300, 0);
     _bfld(i_FDAC, MASK_LO8, 0);
@@ -615,25 +615,25 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     lv_n_max = 0;
     maf = 0;
     isa_pwm_ctrl_active = 0;
-    b_FD36_10 = 0;
-    b_FD36_11 = 0;
-    b_FD36_12 = 0;
-    b_FD36_13 = 0;
-    b_FD36_14 = 0;
-    b_FD34_14 = 0;
+    isa_d_active = 0;
+    isa_d_triggered = 0;
+    isa_i_boost_applied = 0;
+    isa_use_moving_i_limits = 0;
+    isa_moving_timer_started = 0;
+    idle_entry_pending = 0;
     b_FD34_15 = 0;
-    b_FD36_15 = 0;
-    b_FD38_0 = 0;
-    b_FD38_1 = 0;
-    x_E3B2 = 0;
-    x_E3B4 = 0;
-    x_E3F8 = 0;
+    idle_rpm_err_filter_latched = 0;
+    isa_40ms_update = 0;
+    isa_first_idle_update = 0;
+    aj_trigger_window_timer = 0;
+    aj_intervention_timer = 0;
+    aj_pedal_window_timer = 0;
     aj_trig = 0;
     iga_ramp_lim_active = 0;
-    b_FD1A_3 = 0;
+    aj_gear_hold = 0;
     lv_aj_act = 0;
     iga_aj_cor = 0;
-    b_FD1A_2 = 0;
+    aj_pedal_window_active = 0;
     ign_tq_red_req_b = 0;
     ign_tq_red_req_a = 0;
     ign_ramp_hold_flag = 0;
@@ -644,8 +644,8 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     ign_ramp_en_flag = 0;
     b_FD4E_1 = 0;
     ti_ast = 0;
-    b_FD4E_2 = 0;
-    b_FD4E_3 = 0;
+    ti_bank_decay_1 = 0;
+    ti_bank_decay_2 = 0;
     full_load_state = 0;
     iga_tra_knk = 0x80;
     lv_tra_iga = 0;
@@ -654,7 +654,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     b_FD32_8 = 0;
     b_FD32_7 = 0;
     b_FD32_14 = 0;
-    x_E3BE = 0;
+    t_dly_iga_tra = 0;
     lv_wup = 0;
     tipr_ti_filt = 0x1000;
     v_40472 = 0;
@@ -672,11 +672,11 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     lam_bank_accum_init();
     lam_ch_ctrl_flags_init();
     x_E3A6 = 0;
-    x_E3C8 = 0;
+    cp_phase_timer = 0;
     cps_flags = 0;
     i_FD92 = 0;
     lam_mv_dif_cp = OFS16_ZERO;
-    v_4012C = 0;
+    sum_ld = 0;
     v_4012D = 0;
     fac_ramp_cp = 0x10;
     b_FD24_13 = 0;
@@ -708,7 +708,7 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     lv_cd_cop_2 = 0;
     lv_ci_cop_2 = 0;
     lv_cycnr_is = 0;
-    x_E3F6 = 0;
+    isa_ad_cycle_timer = 0;
     b_FD34_11 = 0;
     x_E3D0 = 0;
     if (b_FD24_7) {
@@ -780,12 +780,12 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     b_FD30_3 = 0;
     b_FD2E_11 = 0;
     b_FD2E_13 = 0;
-    x_E2B0 = 0;
-    x_E2AE = 0;
-    x_E2AC = 0;
+    iga_max_puc_target = 0;
+    iga_lgrd_max_puc = 0;
+    iga_puc_blend_step = 0;
     ign_ramp_init_flag = 0;
-    x_E3DC = 0;
-    x_E3DE = 0;
+    t_slow_pu_iga = 0;
+    t_slow_pu_isa = 0;
     x_E410 = 0;
     iga_ramp_decay_tmr = 0;
     b_FD2A_15 = 0;
@@ -799,8 +799,8 @@ void warm_reinit(void) /* 430069: 0x29B6A; name inferred */
     cyl_fuel_cut_mask = fcut_req_ign_coil | fcut_req_ds2_acr | fcut_req_tps_adapt | fcut_req_mon_l2_a | fcut_req_tq_limit | fcut_req_overrun | fcut_req_knock;
 #endif
     b_FD4C_13 = 0;
-    v_411BC = 0;
-    v_411BA = 0;
+    n_vim_hyst = 0;
+    maf_vim_hyst = 0;
     v_40C1A = v_40846 = 0x8000;   /* one chained statement */
     b_FD30_5 = 0;
     er_calc();

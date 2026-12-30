@@ -17,9 +17,9 @@ void isa_ad_limit(void) /* 430069: 0x32056; name inferred */
     isapwm_p_is = 0;
     isapwm_d_is = 0;
     if (b_FD36_1) {
-        if (b_FD9C_11)
+        if (flag_ac_delay_armed_prev)
             goto mode_a;
-        if (!b_FD9C_9)
+        if (!flag_at_in_gear_prev)
             goto mode_c;
         isapwm_dri_ad_mmv_is = isa_tco_cor(isapwm_dri_ad_mmv_is, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
         goto done;
@@ -30,10 +30,10 @@ void isa_ad_limit(void) /* 430069: 0x32056; name inferred */
         isapwm_ad_mmv_is = isa_tco_cor(isapwm_ad_mmv_is, c_isapwm_min_ad_is, c_isapwm_ad_max_is, c_tco_ad_min_is);
     }
 done:
-    v_401F7 = idle_sp_mode;
+    idle_sp_mode_prev = idle_sp_mode;
     lv_isapwm_dyw = 0;
     lv_n_dyw = 0;
     b_FD36_8 = 0;
     isa_pwm_ctrl_active = 0;
-    x_E3A0 = 0;
+    isa_rise_delay = 0;
 }

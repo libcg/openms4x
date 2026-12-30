@@ -179,13 +179,13 @@ void ee_read_word(void) /* 430069: 0x3D88E; name inferred */
     }
 }
 
-/* ee_event_3e_enqueue (037 f37_3F4E2): queues event code 0x3E/0x3F in the task_q_lo_buf ring (head task_q_lo_wr, tail task_q_lo_rd, b_FD84_8 = overrun) */
+/* ee_event_3e_enqueue (037 f37_3F4E2): queues event code 0x3E/0x3F in the task_q_lo_buf ring (head task_q_lo_wr, tail task_q_lo_rd, flag_task_q_lo_ovf = overrun) */
 void ee_event_3e_enqueue(void) /* 430069: 0x3D8E6 */
 {
     task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_3E;
     task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
     if (task_q_lo_wr == task_q_lo_rd) {
-        b_FD84_8 = 1;
+        flag_task_q_lo_ovf = 1;
         task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
     }
 }
@@ -307,7 +307,7 @@ void ee_event_3f_enqueue(void) /* 430069: 0x3DBFA */
     task_q_lo_buf[task_q_lo_wr] = TASKQ_CODE_3F;
     task_q_lo_wr = (task_q_lo_wr + 1) & 0x1F;
     if (task_q_lo_wr == task_q_lo_rd) {
-        b_FD84_8 = 1;
+        flag_task_q_lo_ovf = 1;
         task_q_lo_rd = (task_q_lo_rd + 1) & 0x1F;
     }
 }

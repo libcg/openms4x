@@ -19,7 +19,7 @@
 #define ip_pvs_isa_isapwm__isapwm                              (0x001E3528)   /* isa_load_and_pvs_calc */
 #define ldp_pvs_cor_rpl__fac_pvs_isa                           (0x001D0E38)   /* isa_load_and_pvs_calc */
 #define ldp_n_32__fac_pvs_isa                                  (0x001D039D)   /* isa_load_and_pvs_calc */
-#define ip_fac_pvs_isa__pvs_cor_rpl__n                         (0x001D294A)   /* isa_load_and_pvs_calc: map over pvs_cor_rpl x v_40080 */
+#define ip_fac_pvs_isa__pvs_cor_rpl__n                         (0x001D294A)   /* isa_load_and_pvs_calc: map over pvs_cor_rpl x n_32_idle */
 #define ldp_isapwm__fac_pq_isa                                 (0x001D0E18)   /* isa_load_and_pvs_calc */
 #define ip_fac_pq_isa__isapwm                                  (0x001D2946)   /* isa_load_and_pvs_calc */
 #define ldpm_n_32_1                                            (0x001D07CE)   /* vls_diag */
@@ -376,9 +376,9 @@
 #define ldp_tia__n_vim_tia                                     (0x001D06F1)   /* disa_flap_ctrl_update axis over tia */
 #define ip_n_vim_tia__tia                                      (0x001E3178)   /* disa_flap_ctrl_update n_engine correction curve (0x400 = none) */
 #define ldp_n_vim__pvs_fl_vim                                  (0x001D0B20)   /* disa_flap_ctrl_update y axis over the corrected speed */
-#define id_pvs_fl_vim__n_vim                                   (0x001D1C2F)   /* disa_flap_ctrl_update curve compared with x_E34B */
-#define ldpm_n_vim_1                                           (0x001D0B32)   /* disa_flap_ctrl_update y axis over v_411BC */
-#define ldp_maf__vim_pl                                        (0x001D0B44)   /* disa_flap_ctrl_update x axis over v_411BA */
+#define id_pvs_fl_vim__n_vim                                   (0x001D1C2F)   /* disa_flap_ctrl_update curve compared with pvs_hi */
+#define ldpm_n_vim_1                                           (0x001D0B32)   /* disa_flap_ctrl_update y axis over n_vim_hyst */
+#define ldp_maf__vim_pl                                        (0x001D0B44)   /* disa_flap_ctrl_update x axis over maf_vim_hyst */
 #define id_vim_pl__n_vim__maf                                  (0x001D1E01)   /* disa_flap_ctrl_update map: nonzero sets lv_vim */
 #define id_vim_fl__n_vim                                       (0x001D1DF9)   /* disa_flap_ctrl_update curve: nonzero sets lv_vim */
 #define ldpm_n_32_6                                            (0x001D05FC)   /* tps_dual_ch_plaus_diag axis over n_32 */
@@ -647,7 +647,7 @@
 #define ldpm_tqi_lim_dif_1                                     (0x001D170C)
 #define ip_tqi_lim_dif_p__tqi_lim_dif                          (0x001F22B4)
 #define ip_tqi_lim_dif_i__tqi_lim_dif                          (0x001F22A4)
-#define id_stop_dec_fsd__toil_max_ofs                          (0x1CBF)
+#define id_stop_dec_fsd__toil_max                              (0x001D1CBF)
 #define ldp_maf_kgh__vls_cat_max_cycnr                         (0x001D173A)
 #define ip_vls_cat_max_cycnr__maf_kgh                          (0x001E0E43)
 #define ldpm_n_32_9                                            (0x001D089DUL)
@@ -899,8 +899,8 @@
 #define ldp_n_32__tqi_dif_max_mon2                             (0x001D0A5EUL)
 #define ldp_tqi_sp__tqi_dif_max_mon2                           (0x001D0A63UL)
 #define ip_tqi_dif_max_mon2                                    (0x001E0DC3UL)
-#define ldp_tco__map_ini_ast_ofs                               (0x0692)
-#define ip_map_ini_ast__tco_ofs                                (0x2FD8)
+#define ldp_tco__map_ini_ast                                   (0x001D0692)
+#define ip_map_ini_ast__tco                                    (0x001E2FD8)
 #define ldpm_n_21                                              (0x001D01DC)
 #define ldpm_pvs_cru_1                                         (0x001D01E0)
 #define ip_ac_neg_cru_ac__n__pvs_cru                           (0x001E11A8)
@@ -946,8 +946,7 @@
 #define ip_iga_optm_tco_1__n__maf                              (0x001D2E47)
 #define ldp_maf__tqi_maf                                       (0x001D0A68)
 #define ip_tqi_maf__n__maf                                     (0x001F22C4)
-#define ldpm_n_32_7_ofs                                        (0x0249)
-#define ldpm_maf_1_ofs                                         (0x0254)
-#define ip_cppwm_max__n__maf_ofs                               (0x123E)
+#define ldpm_maf_1                                             (0x001D0254)
+#define ip_cppwm_max__n__maf                                   (0x001E123E)
 
 #endif

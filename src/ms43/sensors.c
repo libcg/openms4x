@@ -174,29 +174,29 @@ void engine_speed_calc(void) /* 430069: 0x127DA; name inferred */
     rpm_from_period = n_engine;
     if (n_engine > 0x1FE0) {
         n_32 = 0xFF;
-        v_40080 = 0xFF;
+        n_32_idle = 0xFF;
     } else
-        v_40080 = n_32 = n_engine >> 5;
+        n_32_idle = n_32 = n_engine >> 5;
     x_E21A[cyl_idx_misfire] = x_E1F2;
     x_E1F2 = x_E59C;
-    v_40083 = eng_rpm_accel;
+    eng_rpm_accel_prev = eng_rpm_accel;
     s = cyl_period_ticks[i];
     s += cyl_period_ticks[cyl_idx_knock];
     s += cyl_period_ticks[cyl_idx_misfire];
     if (s > U16_MAX)
-        x_E0F6 = U16_MAX;
+        t_seg_sum_current = U16_MAX;
     else
-        x_E0F6 = s;
+        t_seg_sum_current = s;
     s = cyl_period_ticks[v_40086];
     s += cyl_period_ticks[v_40085];
     s += cyl_period_ticks[cam_pulse_diag_cnt];
     if (s > U16_MAX)
-        x_E0F8 = U16_MAX;
+        t_seg_sum_previous = U16_MAX;
     else
-        x_E0F8 = s;
-    s = (x_E0F6 >> 1) + (x_E0F8 >> 1);
-    i = sub_u16_s16_sat(x_E0F8, x_E0F6);
-    eng_rpm_accel = clamp_s16(muldiv_s16_sat(div_u32_u16_sat(shr_u32((uint32)div_u32_u16_sat(0x055D4A80, x_E0F6) * 0x5B8D, 5), x_E0F8), i, s),
+        t_seg_sum_previous = s;
+    s = (t_seg_sum_current >> 1) + (t_seg_sum_previous >> 1);
+    i = sub_u16_s16_sat(t_seg_sum_previous, t_seg_sum_current);
+    eng_rpm_accel = clamp_s16(muldiv_s16_sat(div_u32_u16_sat(shr_u32((uint32)div_u32_u16_sat(0x055D4A80, t_seg_sum_current) * 0x5B8D, 5), t_seg_sum_previous), i, s),
                       0xFF80, 0x007F);
     v_40081 = n_32;
 }
@@ -489,7 +489,7 @@ bit cps_diag_tco_cond(void) /* 430069: 0x1F5DE; name inferred */
     }
     b_FD96_2 = 0;
     cp_diag_step_req = 0;
-    x_E408 = 0;
+    diagcps_timer = 0;
     if (ds2_act_purge_state != 1)
         b_FD96_10 = 1;
     ds2_session_active = 0;
@@ -581,8 +581,8 @@ uint16 temp_adc_sample(uint8 sel, uint16 v) /* 430069: 0x29320; name inferred */
 {
     switch (sel) {
     case 0: v = ADC_VALUE(adc_v_tia); break;
-    case 1: v = ADC_VALUE(x_E522); break;
-    case 2: v = ADC_VALUE(x_E524); break;
+    case 1: v = ADC_VALUE(adc_v_ls_up_1); break;
+    case 2: v = ADC_VALUE(adc_v_ls_up_2); break;
     case 3: v = ADC_VALUE(adc_v_tco); break;
     case 4: v = ADC_VALUE(x_E53A); break;
     case 5: v = ADC_VALUE(adc_v_toil); break;
@@ -595,8 +595,8 @@ uint16 temp_adc_sample(uint8 sel, uint16 v) /* 430069: 0x29320; name inferred */
     case 16: v = ADC_VALUE(x_E53E); break;
     case 23: v = knks_2; break;
     case 24: v = knks_5; break;
-    case 25: v = ADC_VALUE(x_E52E); break;
-    case 26: v = ADC_VALUE(x_E52C); break;
+    case 25: v = ADC_VALUE(adc_v_ls_down_1); break;
+    case 26: v = ADC_VALUE(adc_v_ls_down_2); break;
     default: b_FD28_10 = 1;
     }
     return v;
@@ -628,14 +628,14 @@ void dist_min_calc(void) /* 430069: 0x2976C; name inferred */
 
 void eng_load_calc(void) /* 430069: 0x3B4B2; name inferred */
 {
-    if (b_FD78_11) {
-        maf_flow = div_u32_u16_sat(x_E562, x_E56A << 4);
-        x_E562 = 0;
-        x_E56A = 0;
+    if (maf_read_buffer_a) {
+        maf_flow = div_u32_u16_sat(maf_sum_a, maf_count_a << 4);
+        maf_sum_a = 0;
+        maf_count_a = 0;
     } else {
-        maf_flow = div_u32_u16_sat(x_E566, x_E56C << 4);
-        x_E566 = 0;
-        x_E56C = 0;
+        maf_flow = div_u32_u16_sat(maf_sum_b, maf_count_b << 4);
+        maf_sum_b = 0;
+        maf_count_b = 0;
     }
     eng_load = mul_u16_q15_sat(div_frac_u16_sat(maf_flow, n_engine), 0x8000);
 }
@@ -780,68 +780,68 @@ void tia_plaus_diag(void) /* 430069: 0x4278A */
         v_40442 = (sens_signed_u8_scale_4_3(tam_s8) < tco) ? sens_signed_u8_scale_4_3(tam_s8) : tco;
 #endif
 #if SW_GEN >= 430066 && SW_GEN < 430069
-        if (tia <= v_4044C)
+        if (tia <= tia_diag_max)
             d = d;
         else
-            v_4044C = tia;
+            tia_diag_max = tia;
 #else
-        if (tia > v_4044C)
-            v_4044C = tia;
+        if (tia > tia_diag_max)
+            tia_diag_max = tia;
 #endif
-        if (tia < v_4044B)
-            v_4044B = tia;
-        v_40443 = absdiff_s16(v_4044C, v_4044B);
-        if (v_40443 > c_tia_dif_diag)
-            b_FD4C_2 = 1;
+        if (tia < tia_diag_min)
+            tia_diag_min = tia;
+        tia_diag_span = absdiff_s16(tia_diag_max, tia_diag_min);
+        if (tia_diag_span > c_tia_dif_diag)
+            tia_diag_span_reached = 1;
         if (vs > c_vs_min_tia_plaus_diag) {
-            if (v_41164 < U16_MAX)
-                v_41164++;
-            if (v_41164 > c_t_vs_min_tia_plaus_diag)
-                b_FD4C_3 = 1;
+            if (tia_plaus_speed_time < U16_MAX)
+                tia_plaus_speed_time++;
+            if (tia_plaus_speed_time > c_t_vs_min_tia_plaus_diag)
+                tia_plaus_speed_met = 1;
         } else
-            v_41164 = 0;
+            tia_plaus_speed_time = 0;
 #if SW_GEN >= 430069
         if (maf > c_maf_min_int_cdn_tia_plaus) {
-            if (v_41168 < U16_MAX)
-                v_41168++;
-            if (v_41168 > c_t_load_is_cdn_tia_plaus)
-                b_FD4C_6 = 1;
+            if (tia_plaus_load_time < U16_MAX)
+                tia_plaus_load_time++;
+            if (tia_plaus_load_time > c_t_load_is_cdn_tia_plaus)
+                tia_plaus_load_met = 1;
         }
-        if (b_FD4C_3) {
-            if (opst_idle && vs < c_vs_max_is_cdn_tia_plaus && tco > c_tco_min_is_cdn_tia_plaus && b_FD4C_6) {
-                if (v_41166 < U16_MAX)
-                    v_41166++;
-                if (tab_dcurve_b_u16_idx(c_6CED2, (uint8)(tam_s8 + 0x80)) < v_41166) {
-                    if (v_4044D < U8_MAX)
-                        v_4044D++;
-                    v_41166 = 0;
-                    v_41168 = 0;
-                    b_FD4C_6 = 0;
-                    if (v_4044D >= c_ctr_is_cdn_tia_plaus)
-                        b_FD4C_4 = 1;
+        if (tia_plaus_speed_met) {
+            if (opst_idle && vs < c_vs_max_is_cdn_tia_plaus && tco > c_tco_min_is_cdn_tia_plaus && tia_plaus_load_met) {
+                if (tia_plaus_idle_time < U16_MAX)
+                    tia_plaus_idle_time++;
+                if (tab_dcurve_b_u16_idx(c_6CED2, (uint8)(tam_s8 + 0x80)) < tia_plaus_idle_time) {
+                    if (tia_plaus_idle_count < U8_MAX)
+                        tia_plaus_idle_count++;
+                    tia_plaus_idle_time = 0;
+                    tia_plaus_load_time = 0;
+                    tia_plaus_load_met = 0;
+                    if (tia_plaus_idle_count >= c_ctr_is_cdn_tia_plaus)
+                        tia_plaus_idle_met = 1;
                 }
             } else
-                v_41166 = 0;
+                tia_plaus_idle_time = 0;
         }
 #else
-        if (b_FD4C_3) {
+        if (tia_plaus_speed_met) {
             if (opst_idle) {
-                if (v_41166 < U16_MAX)
-                    v_41166++;
-                if (v_41166 > c66_708CA)
-                    b_FD4C_4 = 1;
+                if (tia_plaus_idle_time < U16_MAX)
+                    tia_plaus_idle_time++;
+                if (tia_plaus_idle_time > c66_708CA)
+                    tia_plaus_idle_met = 1;
             } else
-                v_41166 = 0;
+                tia_plaus_idle_time = 0;
         }
 #endif
-        if (add_u8_sat(v_40441, c_tia_plaus_dif_err) < tia && b_FD4C_3) {
+        if (add_u8_sat(v_40441, c_tia_plaus_dif_err) < tia && tia_plaus_speed_met) {
             fmon_fault_type = 1;
             FLT_REPORT4(FLT_009, c_6D154, c_abc_inc_tia_plaus, c_abc_max_tia_plaus, b_FDB2_9)
         } else if (sub_u8_sat(v_40442, c_tia_plaus_dif_err) > tia) {
             fmon_fault_type = 2;
             FLT_REPORT4(FLT_009, c_6D154, c_abc_inc_tia_plaus, c_abc_max_tia_plaus, b_FDB2_9)
-        } else if (b_FD4C_3 && b_FD4C_4) {
-            if (!b_FD4C_2) {
+        } else if (tia_plaus_speed_met && tia_plaus_idle_met) {
+            if (!tia_diag_span_reached) {
                 fmon_fault_type = 8;
                 FLT_REPORT4(FLT_009, c_6D154, c_abc_inc_tia_plaus, c_abc_max_tia_plaus, b_FDB2_9)
             } else
@@ -907,24 +907,24 @@ void tco_plaus_diag(void) /* 430069: 0x42B2C */
             FLT_CLR(fault_bits_1, FLT_008);
     } else
         fmon_fault_type = 0;
-#if SW_GEN >= 430066   /* 430037 has no b_FD4A_10 range check */
-    if (fmon_obd_cycle_en && !b_FD4A_10 && !b_FDB2_8 && b_FD1C_4) {
-        if (tco_raw_mon < v_40446)
-            v_40446 = tco_raw_mon;
-        if (tco_raw_mon > v_40447)
-            v_40447 = tco_raw_mon;
-        if (tco_model_est < v_40449)
-            v_40449 = tco_model_est;
-        if (tco_model_est > v_4044A)
-            v_4044A = tco_model_est;
-        v_40445 = limit_s16_signed(sub_s16_sat(v_40447, v_40446), 0xFE);
-        v_40448 = limit_s16_signed(sub_s16_sat(v_4044A, v_40449), 0xFE);
+#if SW_GEN >= 430066   /* 430037 has no tco_span_test_done range check */
+    if (fmon_obd_cycle_en && !tco_span_test_done && !b_FDB2_8 && b_FD1C_4) {
+        if (tco_raw_mon < tco_raw_diag_min)
+            tco_raw_diag_min = tco_raw_mon;
+        if (tco_raw_mon > tco_raw_diag_max)
+            tco_raw_diag_max = tco_raw_mon;
+        if (tco_model_est < tco_model_diag_min)
+            tco_model_diag_min = tco_model_est;
+        if (tco_model_est > tco_model_diag_max)
+            tco_model_diag_max = tco_model_est;
+        tco_raw_diag_span = limit_s16_signed(sub_s16_sat(tco_raw_diag_max, tco_raw_diag_min), 0xFE);
+        tco_model_diag_span = limit_s16_signed(sub_s16_sat(tco_model_diag_max, tco_model_diag_min), 0xFE);
         tab_axis_x_u8(ldpm_maf_11, tco_st);
-        if (tab_curve_u8(TB_f42B2C_2) < v_40448) {
-            if (tab_curve_u8(TB_f42B2C_1) > v_40445)
+        if (tab_curve_u8(TB_f42B2C_2) < tco_model_diag_span) {
+            if (tab_curve_u8(TB_f42B2C_1) > tco_raw_diag_span)
                 fmon_fault_type = 8;
             FLT_REPORT(FLT_007, c_6D128, b_FDB2_7)
-            b_FD4A_10 = 1;
+            tco_span_test_done = 1;
         }
     }
     if (b_FDB2_8 || b_FDB2_7)
@@ -1277,7 +1277,7 @@ void er_calc(void) /* 430069: 0x562D6; name inferred */
 
 /* sens_maf_accum_step (037 0x419C0): integrators of maf_kgh / 4. Normally, once bit 4 is set in either bank's lam_state_2:
  * maf_int_dly_puc counted down (lv_cat_afr_puc_1 or lv_cat_afr_puc_2), maf_int_dly_sap_ch up (lv_cat_afr_sap_1..12) and maf_int_dly_hst up (lv_cat_afr_hst_1 or lv_cat_afr_hst_2);
- * with opst_puc maf_int_puc counted up and t_puc_cat_purge = x_E3E0. Then both banks' maf_int_dly_p_i up, and their maf_int_cat
+ * with opst_puc maf_int_puc counted up and t_puc_cat_purge = t_puc_dly_min. Then both banks' maf_int_dly_p_i up, and their maf_int_cat
  * while bit 3 of x_E1BE is set. All saturating. */
 extern uint8 t_puc_cat_purge; /* 430069: 0x403E8 */
 void sens_maf_accum_step(void) /* 430069: 0x5ADEA */
@@ -1293,7 +1293,7 @@ void sens_maf_accum_step(void) /* 430069: 0x5ADEA */
         }
     } else {
         maf_int_puc = add_u16_sat(maf_int_puc, maf_kgh >> 2);
-        t_puc_cat_purge = (uint8)x_E3E0;
+        t_puc_cat_purge = (uint8)t_puc_dly_min;
     }
     BANK_B(0).maf_int_dly_p_i = add_u16_sat(BANK_B(0).maf_int_dly_p_i, maf_kgh >> 2);
     BANK_B(1).maf_int_dly_p_i = add_u16_sat(BANK_B(1).maf_int_dly_p_i, maf_kgh >> 2);
@@ -1318,15 +1318,15 @@ void maf_int_dly_puc_max_calc(void) /* 430069: 0x5AECA */
             BANK_B(1).lam_state_2 |= 0x0030;
         }
     }
-    v_403E9 = c_t_min_puc_dly;
-    x_E3E0 = 0;
+    t_min_puc_dly = c_t_min_puc_dly;
+    t_puc_dly_min = 0;
     b_FD3E_15 = 0;
 }
 
 /* sens_o2_heater_diag: per-bank step of a fault pair (faults 34/35 for bank 0, 43/44 for bank 1), run for banks 1..eol_test_mode
    with b_FD40_5 selecting the bank.  The bank's status words lam_state_1/cat_diag_sf are worked on in the bit RAM
    i_FDAE/i_FDB0 and written back.  b_FDB0_14 (enable) needs none of the blocking bits set; then the state
-   m_40D3A steps 0..5 on vls_down against m_40D3B, the counters m_40D3C/m_40D3D count n against t_dly_ad limits,
+   m_40D3A steps 0..5 on vls_down against vls_sp_dly, the counters m_40D3C/m_40D3D count n against t_dly_ad limits,
    and once either reaches c_abc_max_dly_ad_diag the faults are reported (fmon_fault_type = 1 or 2). */
 extern const uint8 c_abc_max_dly_ad_diag; /* 430069: 0x70A87 */
 extern const uint8 c_abc_inc_dly_ad_diag; /* 430069: 0x70A40 */
@@ -1383,25 +1383,25 @@ void sens_o2_heater_diag(void) /* 430069: 0x5AF3C */
             if (p->m_40D3A != 5) {
                 switch (p->m_40D3A) {
                 case 0:
-                    if (p->vls_down >= p->m_40D3B)
+                    if (p->vls_down >= p->vls_sp_dly)
                         p->m_40D3A = 1;
                     else
                         p->m_40D3A = 2;
                     break;
                 case 1:
-                    if (p->vls_down < p->m_40D3B)
+                    if (p->vls_down < p->vls_sp_dly)
                         p->m_40D3A = 4;
                     break;
                 case 2:
-                    if (p->vls_down >= p->m_40D3B)
+                    if (p->vls_down >= p->vls_sp_dly)
                         p->m_40D3A = 3;
                     break;
                 case 3:
-                    if (p->vls_down < p->m_40D3B)
+                    if (p->vls_down < p->vls_sp_dly)
                         p->m_40D3A = 5;
                     break;
                 case 4:
-                    if (p->vls_down >= p->m_40D3B)
+                    if (p->vls_down >= p->vls_sp_dly)
                         p->m_40D3A = 5;
                     break;
                 default:
@@ -1505,7 +1505,7 @@ void sens_tco_ex_plaus_reset(void) /* 430069: 0x5DF7C */
     b_FD54_7 = 0;
     b_FD54_4 = 0;
     b_FD54_5 = 0;
-    v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, tco_st, v_401A4);
+    v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, tco_st, tia_st);
     b_FD4A_12 = 0;
     b_FD54_8 = 0;
     v_404A0 = tco_ex_st;
@@ -1523,7 +1523,7 @@ void tco_ex_plaus_dly(void) /* 430069: 0x5DFC0; name inferred */
     b_FD54_4 = 0;
     b_FD54_5 = 0;
     b_FD54_8 = 0;
-    v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, tco_st, v_401A4);
+    v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, tco_st, tia_st);
     v_404A0 = tco_ex_st;
     v_404A1 = tco_ex_st;
     v_4049F = 0;
@@ -1541,7 +1541,7 @@ void tco_ex_plaus_dly_b(void) /* 430069: 0x5E010; name inferred */
     b_FD54_4 = 0;
     b_FD54_5 = 0;
     b_FD54_8 = 0;
-    v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, tco_st, v_401A4);
+    v_41AF2 = tab_dmap_bb_u16(DTAB_61D0, tco_st, tia_st);
     v_404A0 = tco_ex_st;
     v_404A1 = tco_ex_st;
     v_4049F = 0;

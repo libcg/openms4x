@@ -106,22 +106,22 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
         (c_conf_cha_cdn_bat == 1 && !cfg_trans_auto)) {
         ee_load_battery_charge_condition();
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40908 = tab_curve_u16(ip_acin_n_sp_add_ccb__cha_cdn_ba);
+        acin_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_acin_n_sp_add_ccb__cha_cdn_ba);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_4090A = tab_curve_u16(ip_dri_acin_n_sp_add_ccb__cha_cd);
+        dri_acin_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_dri_acin_n_sp_add_ccb__cha_cd);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40906 = tab_curve_u16(ip_dri_n_sp_add_cha_cdn_bat__cha);
+        dri_n_sp_add_cha_cdn_bat = tab_curve_u16(ip_dri_n_sp_add_cha_cdn_bat__cha);
         f_50060(ldpm_cha_cdn_bat_1, bat_charge_cond);
-        v_40904 = tab_curve_u16(ip_n_sp_add_cha_cdn_bat__cha_cdn);
+        n_sp_add_cha_cdn_bat = tab_curve_u16(ip_n_sp_add_cha_cdn_bat__cha_cdn);
     } else {
         bat_charge_cond = 0;
-        v_4090C = 0;
-        v_408FC = 0;
+        bat_charge_hyst = 0;
+        bat_charge_accum = 0;
         cha_cdn_bat_grd = 0;
-        v_40908 = 0;
-        v_4090A = 0;
-        v_40906 = 0;
-        v_40904 = 0;
+        acin_n_sp_add_cha_cdn_bat = 0;
+        dri_acin_n_sp_add_cha_cdn_bat = 0;
+        dri_n_sp_add_cha_cdn_bat = 0;
+        n_sp_add_cha_cdn_bat = 0;
     }
     vb_mmv = 0x89D0;
     pedal_etc_predrive_diag();
@@ -227,7 +227,7 @@ void sys_powerup_state_init(void) /* 430069: 0x30030 */
 struct t22w { uint8 b0; uint8 b1; uint16 *q2; uint16 *q4; uint16 *q6; uint16 *q8; uint8 pad[12]; };
 extern const struct t22w c_6D08E[];
 extern const uint16 c_t_efp; /* 430069: 0x708A6 */
-extern uint16 v_40508, v_40530, w_4051C, w_4051E, w_40544, w_40546, w_40510, w_40512, w_40518, w_4051A, w_40528, w_4052A, w_4052C, w_4052E, w_40538, w_4053A, w_40540, w_40542, w_40550, w_40552, w_40554, w_40556, w_40558, w_4055A, w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566, w_40568, w_4056A, w_40570, w_40572, w_40574, w_40576, w_40578, w_4057A, w_4057C, w_4057E;
+extern uint16 v_40508, v_40530, w_4051C, w_4051E, w_40544, w_40546, w_40510, w_40512, w_40518, w_4051A, w_40528, w_4052A, w_4052C, w_4052E, w_40538, w_4053A, w_40540, w_40542, w_40550, w_40552, w_40554, w_40556, w_40558, w_4055A, w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566, w_40568, w_4056A, w_40570, w_40572;
 extern uint8 y_4056C, y_4056E;
 extern void asc0_uart_hw_init(void), asc0_rx_reset(void), can_i_f8dc_status_check(void), sys_powerup_state_init(void);
 

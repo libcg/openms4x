@@ -524,7 +524,7 @@ extern uint16 w_4051C, w_4051E, w_40528, w_4052A, w_4052C, w_4052E;
 extern uint16 w_40534, w_40536, w_40538, w_4053A, w_4053C, w_4053E, w_40540, w_40542;
 extern uint16 w_40544, w_40546, w_40550, w_40552, w_40554, w_40556;
 extern uint16 w_40558, w_4055A, w_4055C, w_4055E, w_40560, w_40562, w_40564, w_40566;
-extern uint16 w_40568, w_4056A, w_40570, w_40572, w_40574, w_40576, w_40578, w_4057A, w_4057C, w_4057E;
+extern uint16 w_40568, w_4056A, w_40570, w_40572;
 
 void obd_reply_prepend_byte(uint16 v) /* 430069: 0x14300; name inferred */
 {
@@ -965,15 +965,15 @@ void obd_m06_tid05_reply(void) /* 430069: 0x15EC0; name inferred */
 		v_40096 = 0;
 	switch (v_40096) {
 	case 0:
-		FRAME(0x87, w_40574, w_40576);
+		FRAME(0x87, diagcps_saved_lam_diff, diagcps_saved_lam_limit);
 		NEXT();
 		break;
 	case 1:
-		FRAME(0x88, w_40578, w_4057A);
+		FRAME(0x88, diagcps_saved_sum, diagcps_saved_sum_limit);
 		NEXT();
 		break;
 	case 2:
-		FRAME(9, w_4057C, w_4057E);
+		FRAME(9, diagcps_saved_maf, diagcps_saved_maf_limit);
 		NEXT();
 		break;
 	case 3:

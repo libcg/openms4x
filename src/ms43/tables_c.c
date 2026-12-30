@@ -95,11 +95,11 @@ extern _far void cb_ac_relay_engage(void); /* 430069: 0x1D2D8 */
 extern _far void cb_ac_relay_release(void); /* 430069: 0x1D2F8 */
 extern _far void cb_ac_event_16_enqueue(void); /* 430069: 0x1D30C */
 extern _far void cb_clr_fd9e_14(void); /* 430069: 0x1D33E */
-extern _far void opstate_overrun_exit_a(void); /* 430069: 0x1D872 */
-extern _far void opstate_overrun_exit_b(void); /* 430069: 0x1D8BE */
-extern _far void flag_clr_fd1a_2(void); /* 430069: 0x1D95C */
-extern _far void cb_clr_fd1a_4(void); /* 430069: 0x1D960 */
-extern _far void cb_clr_fd1a_1(void); /* 430069: 0x1D964 */
+extern _far void anti_jerk_end_sequence(void); /* 430069: 0x1D872 */
+extern _far void anti_jerk_end_intervention(void); /* 430069: 0x1D8BE */
+extern _far void anti_jerk_end_pedal_window(void); /* 430069: 0x1D95C */
+extern _far void anti_jerk_end_trigger_delay(void); /* 430069: 0x1D960 */
+extern _far void anti_jerk_end_ignition_delay(void); /* 430069: 0x1D964 */
 extern _far void cal_blk_chk_slot(void); /* 430069: 0x1DCC8 */
 extern _far void lam_cat_monitor_step(void); /* 430069: 0x1DD90 */
 extern _far void filter_first_order(void); /* 430069: 0x1E1B8 */
@@ -112,7 +112,7 @@ extern _far void ds2_rx_timeout_check(void); /* 430069: 0x1FAAE */
 extern _far void asc0_rx_restart(void); /* 430069: 0x1FB3E */
 extern _far void cp_ctrl_main_step(void); /* 430069: 0x201AC */
 extern _far void cp_diag_flags_clear(void); /* 430069: 0x20718 */
-extern _far void cp_lam_diff_latch(void); /* 430069: 0x20756 */
+extern _far void cp_switch_purge_phase(void); /* 430069: 0x20756 */
 extern _far void ee_cyl_adapt_step(void); /* 430069: 0x215D2 */
 extern _far void fmon_crank_cam_step(void); /* 430069: 0x224FA */
 extern _far void fmon_cam_sensor_step(void); /* 430069: 0x22522 */
@@ -134,8 +134,8 @@ extern _far void sched_chain_isa_pwm_ctrl(void); /* 430069: 0x31916 */
 extern _far void cb_clr_fd34_13(void); /* 430069: 0x31924 */
 extern _far void idle_rpm_setpoint_calc(void); /* 430069: 0x32230 */
 extern _far void isa_load_ref_gate(void); /* 430069: 0x32848 */
-extern _far void flag_clr_fd36_10(void); /* 430069: 0x32884 */
-extern _far void cb_set_fd36_13_clr_14(void); /* 430069: 0x32888 */
+extern _far void isa_end_derivative_action(void); /* 430069: 0x32884 */
+extern _far void isa_select_moving_i_limits(void); /* 430069: 0x32888 */
 extern _far void vanos_bank_a_ctrl_init(void); /* 430069: 0x32C92 */
 extern _far void flag_set_fd3a_1(void); /* 430069: 0x34BA2 */
 extern _far void flag_set_fd3a_2(void); /* 430069: 0x34BA6 */
@@ -173,7 +173,7 @@ extern _far void tipr_calc(void); /* 430069: 0x4403C */
 extern _far void task_ring_push_17(void); /* 430069: 0x441B4 */
 extern _far void fuel_bank_adapt_step(void); /* 430069: 0x441EC */
 extern _far void cb_v4046d_ff_clr_fd4e4(void); /* 430069: 0x453E8 */
-extern _far void flag_set_fd4e_0(void); /* 430069: 0x45C36 */
+extern _far void fuel_enable_wall_film(void); /* 430069: 0x45C36 */
 extern _far void ccp_cmd_dispatch(void); /* 430069: 0x45D28 */
 extern _far void task_queue_push_can_evt(void); /* 430069: 0x46BEC */
 extern _far void can_ch_cur_pend_set(void); /* 430069: 0x46D08 */
@@ -221,7 +221,7 @@ extern _far void can_send_msg_30(void); /* 430069: 0x62C42 */
 #if SW_GEN >= 430055
 extern _far void ign_coil_v_check(void); /* 430069: 0x2DB9E */
 extern _far void isa_shutdown_enter_state_1(void); /* 430069: 0x31A30 */
-extern _far void cb_clr_fd38_9(void); /* 430069: 0x328BA */
+extern _far void idle_end_ch_2_lift(void); /* 430069: 0x328BA */
 #endif
 #if SW_GEN < 430055
 extern _far void f37_35A7A(void);
@@ -1059,35 +1059,35 @@ const tab_fn tab_6E286[2] = {   /* 430069: 0x6E286 */
 };
 
 const tab_fn tab_6E28E[19] = {   /* 430069: 0x6E28E */
-	sys_ee_fault_flags_update, isa_load_ref_gate, flag_clr_fd36_10, cb_set_fd36_13_clr_14,
+	sys_ee_fault_flags_update, isa_load_ref_gate, isa_end_derivative_action, isa_select_moving_i_limits,
 	cb_clr_fda8_4, cb_ac_relay_engage, cb_ac_relay_release, sa_pump_relay_enable,
-	ds2_rx_timeout_check, cb_clr_fd2a12_fd4612, opstate_overrun_exit_a, opstate_overrun_exit_b,
-	cb_clr_fd1a_4, cb_clr_fd1a_1, task_queue_hi_push_iso, cb_clr_fd12_9,
-	flag_clr_fd32_14, cb_noop_13870, flag_set_fd4e_0
+	ds2_rx_timeout_check, cb_clr_fd2a12_fd4612, anti_jerk_end_sequence, anti_jerk_end_intervention,
+	anti_jerk_end_trigger_delay, anti_jerk_end_ignition_delay, task_queue_hi_push_iso, cb_clr_fd12_9,
+	flag_clr_fd32_14, cb_noop_13870, fuel_enable_wall_film
 };
 
 #if SW_GEN >= 430055
 const tab_fn tab_6E2DA[38] = {   /* 430069: 0x6E2DA */
-	sched_set_relay_hold_bit, flag_clear_ti_ch, cp_lam_diff_latch, cb_ac_noop_1d2d6,
+	sched_set_relay_hold_bit, flag_clear_ti_ch, cp_switch_purge_phase, cb_ac_noop_1d2d6,
 	cb_ac_event_16_enqueue, cb_clr_fd52_13_14_e3c6, flag_set_fd4a_15, task_ring_push_17,
 	task_queue_lo_push_18, flag_clr_fd52_10, flag_set_fd52_11, iga_ch3_delay_step,
 	ign_deacc_puc_dispatch, cb_clr_fd34_13, flag_set_fd3e_15, cb_clear_lam_slow,
 	flag_set_fd3c_13, sa_diag_active_step, sa_valve_pump_ctrl_step, cb_start_both_sa_diag_banks,
 	sa_diag_activate_bank_1, sa_valve_diag_step, sa_timer_delta_cb_a, sa_timer_delta_cb_b,
-	cb_clear_sa_diag_start, task_queue_lo_push_21, flag_clr_fd1a_2, flag_set_fd3a_1,
+	cb_clear_sa_diag_start, task_queue_lo_push_21, anti_jerk_end_pedal_window, flag_set_fd3a_1,
 	flag_set_fd3a_2, fuel_rpm_accum_event_push, cb_req_flags_delay_collect, immo_timeout_fault_handle,
 	task_queue_lo_push_2f, flag_set_fd4a_14, flag_request_cp_diag_step, can_rx_slot1_process,
-	cb_clr_fd38_9, ign_coil_v_check
+	idle_end_ch_2_lift, ign_coil_v_check
 };
 #else
 const tab_fn tab_6E2DA[37] = {   /* 430069: 0x6E2DA */
-	sched_set_relay_hold_bit, flag_clear_ti_ch, cp_lam_diff_latch, cb_ac_noop_1d2d6,
+	sched_set_relay_hold_bit, flag_clear_ti_ch, cp_switch_purge_phase, cb_ac_noop_1d2d6,
 	cb_ac_event_16_enqueue, cb_clr_fd52_13_14_e3c6, flag_set_fd4a_15, task_ring_push_17,
 	task_queue_lo_push_18, flag_clr_fd52_10, flag_set_fd52_11, iga_ch3_delay_step,
 	ign_deacc_puc_dispatch, cb_clr_fd34_13, flag_set_fd3e_15, cb_clear_lam_slow,
 	flag_set_fd3c_13, sa_diag_active_step, sa_valve_pump_ctrl_step, cb_start_both_sa_diag_banks,
 	sa_diag_activate_bank_1, sa_valve_diag_step, sa_timer_delta_cb_a, sa_timer_delta_cb_b,
-	cb_clear_sa_diag_start, task_queue_lo_push_21, flag_clr_fd1a_2, flag_set_fd3a_1,
+	cb_clear_sa_diag_start, task_queue_lo_push_21, anti_jerk_end_pedal_window, flag_set_fd3a_1,
 	flag_set_fd3a_2, fuel_rpm_accum_event_push, cb_req_flags_delay_collect, immo_timeout_fault_handle,
 	task_queue_lo_push_2f, flag_set_fd4a_14, flag_request_cp_diag_step, can_rx_slot1_process,
 	f37_35A7A
