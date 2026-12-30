@@ -2932,6 +2932,12 @@ static int expr_binary(Gen *g, Node *e, int size, int want, int narrow, Op *out)
         g_emitf(g, "mov [0xFE0E], r%d", rl);
         g_emitf(g, "%s r%d", sg ? "div" : "divu", rd);
         g_emitf(g, "mov r%d, [0x%04X]", rl, !strcmp(op, "/") ? 0xFE0E : 0xFE0C);
+        if (F.DIVRB && !strcmp(op, "/")) {
+            g->has_mdl = 1;
+            g->mdl_r = rl;
+            g->mdl_line = g->nout;
+            g->mdl_stmt = g->stmt_no;
+        }
         g_free(g, op_reg(rd, 2));
         g_clobber(g, rl);
         set_flags(g, rl);
