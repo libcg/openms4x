@@ -290,7 +290,10 @@ void g_to_reg(Gen *g, Op op, int r, int size, int zo) {
             return;
         }
         if (size == 2 && op.size == 1 && op.val >= 8 && F.R8NARROW) {
-            int t = r < 8 ? r : g_alloc(g, 2, 0, 1);
+            unsigned av = 0;
+            int q, t;
+            for (q = 0; q < 8; q++) if (g_protected(g, q, 1)) av |= 1u << q;
+            t = r < 8 ? r : g_alloc(g, 2, av, 1);
             g_emitf(g, "mov %s, %s", cc_rname(t, 2), cc_rname(op.val, 2));
             g_clobber(g, t);
             g_emitf(g, "%s %s, %s", op.sign ? "movbs" : "movbz", cc_rname(r, 2), cc_rname(t, 1));
