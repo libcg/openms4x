@@ -1,0 +1,11 @@
+shl r14, #1
+mov r4, [r12]
+mov r5, [r12+#0x0002]
+add r4, r14
+extp r5, #1
+mov r2, [r4]
+shl r13, #1
+mov r4, [r12+#0x0004]
+add r4, r13
+mov [r4], r2
+rets

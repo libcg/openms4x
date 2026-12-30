@@ -1501,7 +1501,7 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
         }
     }
     if (F.IND2IND && (size == 1 || size == 2) && nk(rhs_e, NK_ArrayRef) && !cval(rhs_e->subscript, &c) &&
-        ty_is_ptr(g_etype(g, rhs_e->name_n)) && g_etype(g, rhs_e)->size == size && is_binop(addr, "+") &&
+        ty_is_ptr(g_etype(g, rhs_e->name_n)) && g_etype(g, rhs_e->name_n)->size == 2 && g_etype(g, rhs_e)->size == size && is_binop(addr, "+") &&
         !cval(addr->right, &c) && ty_is_ptr(g_etype(g, addr->left)) && !nk(rhs_e->name_n, NK_ID)) {
         Op sa = g_addr_operand(g, n_binop("+", rhs_e->name_n, rhs_e->subscript));
         Op da;
