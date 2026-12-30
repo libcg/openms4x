@@ -1,0 +1,50 @@
+; Structural layout for src/ms42/asm/prog1_asm.s (SW_VERSION 011025; zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make ms42-extract
+F 0x11ACA 44 f_11ACA:
+I*16
+F 0x1F002 20 f_1F002:
+I*7
+F 0x1F016 54 f_1F016:
+I*17
+F 0x1F19E 22 f_1F19E:
+I*7
+F 0x1FFD6 38 f_1FFD6:
+I*15
+F 0x22B48 18 f_22B48:
+I*6
+F 0x2470E 50 f_2470E:
+I*17
+F 0x2CC5A 54 f_2CC5A:
+I*18
+F 0x2FFC2 58 f_2FFC2:
+I*23
+F 0x3229E 114 f_3229E:
+I*43
+F 0x3A614 32 f_3A614:
+I*10
+F 0x3E9D4 8 f_3E9D4:
+I*4
+F 0x3E9DC 30 f_3E9DC:
+I*14
+F 0x3EA2E 44 f_3EA2E:
+I*14
+F 0x3FD90 82 f_3FD90:
+I*26
+F 0x3FDE2 128 f_3FDE2:
+I*37
+F 0x3FE62 36 f_3FE62:
+I*11
+F 0x3FE86 138 f_3FE86:
+I*48
+F 0x3FF10 22 f_3FF10:
+I*7
+F 0x3FF26 118 f_3FF26:
+I*39
+F 0x3FF9C 44 f_3FF9C:
+I*14
+F 0x3FFC8 22 f_3FFC8:
+I*10
+F 0x3FFDE 20 f_3FFDE:
+I*7
+F 0x3FFF2 14 f_3FFF2:
+I*5

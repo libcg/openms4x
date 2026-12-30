@@ -1,0 +1,32 @@
+; Structural layout for src/ms42/boot/asm/boot_core.asm (0110AD) (zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make ms42-extract
+O 0x00660 1118 n_00660 code asm    ; 0110AD: 0x00660
+I*414
+O 0x00ABE 4 n_00ABE code asm    ; 0110AD: 0x00ABE
+I*2
+O 0x010B0 58 n_010B0 code asm    ; 0110AD: 0x010B0
+I*19
+O 0x01330 56 n_01330 code asm    ; 0110AD: 0x01330
+I*26
+O 0x013C6 48 n_013C6 code asm    ; 0110AD: 0x013C6
+I*17
+O 0x0195C 34 n_0195C code asm    ; 0110AD: 0x0195C
+I*11
+O 0x0197E 32 n_0197E code asm    ; 0110AD: 0x0197E
+I*11
+O 0x02F1A 336 n_02F1A code asm    ; 0110AD: 0x02F1A
+I*122
+O 0x0306C 336 n_0306C code asm    ; 0110AD: 0x0306C
+I*112
+O 0x031BE 6 n_031BE code asm    ; 0110AD: 0x031BE
+I*3
+O 0x031C4 14 n_031C4 code asm    ; 0110AD: 0x031C4
+I*7
+O 0x031D2 56 n_031D2 code asm    ; 0110AD: 0x031D2
+I*18
+O 0x0320C 42 n_0320C code asm    ; 0110AD: 0x0320C
+I*11
+O 0x03238 42 n_03238 code asm    ; 0110AD: 0x03238
+I*11
+O 0x03264 42 n_03264 code asm    ; 0110AD: 0x03264
+I*11
