@@ -1004,7 +1004,15 @@ int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
             int low = 0, lh[8], nlh = 0, nf2 = 0, seq[5] = {2, 3, 1, 4, 5};
             for (i = 0; i < nf; i++) if (free_r[i] < 6) low = 1;
             if (low) {
+                int anylow = 0;
                 nu = 0;
+                for (i = 0; i < nf; i++)
+                    if (free_r[i] < 6 && !g_protected(g, free_r[i], size)) anylow = 1;
+                /* a near indirect load (no page or segment register) keeps the WFALL order */
+                if (!(g->has_req_op && strcmp(g->req_op.kind, "ind") == 0 && g->req_op.seg != -1)) anylow = 1;
+                if (!anylow) low = 0;
+            }
+            if (low) {
                 for (i = 0; i < norder; i++) {
                     Cache *c;
                     if (!in_list(free_r, nf, order[i]) || order[i] >= 6) continue;
