@@ -1745,7 +1745,7 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
         Var *bv;
         while (nk(base, NK_Cast)) base = base->expr;
         bv = nk(base, NK_ID) ? g_lookup(g, base->name) : NULL;
-        if (bv && strcmp(bv->where, "reg") == 0 && !set_has(&g->const_ptrs, bv->name) && bv->reg >= 10) {
+        if (bv && strcmp(bv->where, "reg") == 0 && !set_has(&g->const_ptrs, bv->name) && (bv->reg >= 10 || (bv->reg == 9 && size == 2))) {
             g_emitf(g, "%s [r%d], [0x%04X]", size == 1 ? "movb" : "mov", bv->reg, (unsigned)rhs.val);
             return;
         }
