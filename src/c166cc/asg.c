@@ -2025,7 +2025,11 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
     if (op.mdsrc && size == 2 && !v->has_page) {
         char slot[24];
         slot_of(slot, sizeof slot, v->frame, v->addr);
-        g_emitf(g, "mov %s, %s", slot, op.mdsrc);
+        if (!v->frame && (v->addr & 1) == 0 && v->addr >= 0xFE00 && v->addr <= 0xFFDE &&
+            strcmp(op.mdsrc, "MDH") == 0)
+            g_emitf(g, "mov 0x%04X, [0xFE0C]", v->addr & 0xFFFF);
+        else
+            g_emitf(g, "mov %s, %s", slot, op.mdsrc);
         if (F.MDHPROT && F.LMDPROT && strcmp(op.mdsrc, "MDH") == 0) {
             g->has_lmd = 1;
             g->lmd_svw = 0;

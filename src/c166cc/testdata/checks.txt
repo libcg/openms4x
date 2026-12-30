@@ -414,3 +414,4 @@ diag	testdata/safety	invalid SW_VERSION	err,merge,sw=
 diag	testdata/safety	invalid boolean switch	err,merge,env=C166CC_UCLIM2=yes
 diff	testdata/lmap_global	testdata/lmap_global/lmap_global.expected	bar,drop,sw=430037
 diff	testdata/r9memmove	testdata/r9memmove/r9memmove.expected	bar,drop
+diff	testdata/mdhsfr	testdata/mdhsfr/mdhsfr.expected	bar,drop
