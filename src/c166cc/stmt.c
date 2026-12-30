@@ -892,7 +892,7 @@ static void s_switch(Gen *g, Node *s) {
             if (!cval(items[i]->expr, &v)) cc_raise("case value is not constant");
             cs[k].val = v;
             cs[k].lab = labs[i];
-            empty[k] = case_empty_from(items, nitems, i);
+            empty[k] = (dflt && F.SWSRC) ? 0 : case_empty_from(items, nitems, i);
             k++;
         }
         for (k = 0; k < nc; k++)

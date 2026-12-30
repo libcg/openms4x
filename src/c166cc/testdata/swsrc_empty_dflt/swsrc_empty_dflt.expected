@@ -1,0 +1,20 @@
+extp #0x012, #1
+movbz r4, [0x0269]
+cmp r4, #0
+jmpr cc_EQ, _L2
+cmp r4, #2
+jmpr cc_EQ, _L1
+cmp r4, #3
+jmpr cc_EQ, _L4
+jmpr cc_UC, _L5
+_L2:
+bset 0xFD5E.1
+bset 0xFD5E.0
+rets
+_L4:
+bset 0xFD5E.1
+rets
+_L5:
+bset 0xFD5E.0
+_L1:
+rets
