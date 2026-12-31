@@ -74,7 +74,7 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 | Command | What it does |
 |---|---|
 | `make ms430037 ... make ms430070` | Build that MS43 version and byte-check it when its stock dump is present; without it, build and check with ROM-free stubs |
-| `make ms43` | Run every MS43 version sequentially, oldest first |
+| `make ms43` | Run every MS43 version in parallel, oldest first in the target list |
 | `make ms430037-extract` | Extract local files for one MS43 version |
 | `make ms430037-build` | Build one MS43 version without the byte check |
 | `make ms430037-check` | Byte-check one MS43 version against its stock dump |
@@ -95,6 +95,10 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 | `make -C src/c166cc check` | Compiler test suite |
 
 To read stock dumps from another directory, pass `IMAGES=/path/to/dir` to `make`.
+
+`make ms43` prepares the shared local files once, then checks the versions together with `make -j`. `JOBS` sets that job count and defaults to the number of processors. A single `make ms430069` runs the build and the byte check at the same time.
+
+`c166cc --units` and `c166cc --image` compile source files in parallel. `C166CC_JOBS` sets the worker count and defaults to the number of online processors; `C166CC_JOBS=1` compiles serially. Compiled files are cached under `link/cache/c166cc`, keyed by the preprocessed source, flags, compiler binary, and struct layouts. `C166CC_CACHE` selects another cache directory, and `C166CC_CACHE=0` disables the cache.
 
 Add `SW_VERSION=430037`, `SW_VERSION=430055`, `SW_VERSION=430056`, `SW_VERSION=430064`, `SW_VERSION=430066` or `SW_VERSION=430070` to build 430037, 430055, 430056, 430064, 430066 or 430070.
 

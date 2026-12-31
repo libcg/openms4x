@@ -442,7 +442,10 @@ def compile_sources(snap):
         pass
     res = _compile_sources(snap)
     os.makedirs(os.path.dirname(cpath), exist_ok=True)
-    pickle.dump((key, res), open(cpath, 'wb'))
+    tmp = '%s.tmp.%d' % (cpath, os.getpid())
+    with open(tmp, 'wb') as f:
+        pickle.dump((key, res), f)
+    os.replace(tmp, cpath)
     return res
 
 class SrcMap(OrderedDict):
