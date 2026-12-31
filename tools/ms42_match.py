@@ -286,8 +286,21 @@ def assemble_boot_asm(ver):
 def check_version(ver, img, denom):
     env = dict(os.environ)
     env['SW_VERSION'] = ver
-    ff = os.path.join(SRC, 'ver', ver, 'c166cc.flags')
-    proc = subprocess.run([CC, '--run', '0xE07E:ldr_pwm_freq_set', '--run', '0xE05C:ldr_ram_test_096CE', '--run', '0xE000:ldr_ssc_pwm_0991C', '--run', '0xE000:ldr_ssc_diag_09C0E', '--file-flags', ff, '--units', SRC], capture_output=True, text=True, env=env)
+    make = os.environ.get('MAKE') or 'make'
+    m = subprocess.run([make, '--no-print-directory', 'ms42-cc-units', 'SW_VERSION=%s' % ver],
+                       cwd=ROOT, env=env, close_fds=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    obj = os.path.join(ROOT, 'link', 'obj', 'ms42-%s' % ver)
+    class P:
+        pass
+    proc = P()
+    if m.returncode != 0:
+        proc.returncode = m.returncode
+        proc.stdout = ''
+        proc.stderr = (m.stdout + m.stderr).decode('utf-8', 'replace')
+    else:
+        proc.returncode = int(open(os.path.join(obj, 'ms42-units.rc')).read().strip())
+        proc.stdout = open(os.path.join(obj, 'ms42-units.out'), 'rb').read().decode('utf-8', 'replace')
+        proc.stderr = open(os.path.join(obj, 'ms42-units.err'), 'rb').read().decode('utf-8', 'replace')
     units = parse_units(proc.stdout + proc.stderr)
     ok = 0
     absent = 0

@@ -188,7 +188,7 @@ def _key(rel):
     return rel.replace('/', '__')
 
 
-def combine_units(src, objdir, prefix):
+def combine_units(src, objdir, prefix, asm='asm'):
     src_abs = src if os.path.isabs(src) else os.path.join(ROOT, src)
     stdout, stderr, rcs = [], [], []
     for rel in list_c(src_abs):
@@ -201,7 +201,7 @@ def combine_units(src, objdir, prefix):
                 stdout.append(rec.encode('utf-8'))
         stderr.append(_read(base + '.err'))
         rcs.append(_rc(base + '.rc'))
-    abase = os.path.join(objdir, 'u', 'asm')
+    abase = os.path.join(objdir, 'u', asm)
     for rec in _records(_read(abase + '.out').decode('utf-8', 'replace')):
         if not _file_of(rec).endswith('.c'):
             stdout.append(rec.encode('utf-8'))
@@ -262,10 +262,16 @@ def combine_image(src, objdir, prefix):
     return 0
 
 
+def _cpp_version():
+    v = os.environ.get('SW_VERSION', '')
+    # MS42 versions are written as 011025..0110C6 and are hexadecimal.
+    return '0x' + v if v.startswith('0110') else v
+
+
 def deps(src, rel, out, target):
     d = os.path.dirname(rel)
     inc = os.path.join(src, d) if d else src
-    cmd = ['cpp', '-M', '-MP', '-MT', target, '-undef', '-nostdinc', '-DSW_VERSION=%s' % os.environ.get('SW_VERSION', ''),
+    cmd = ['cpp', '-M', '-MP', '-MT', target, '-undef', '-nostdinc', '-DSW_VERSION=%s' % _cpp_version(),
            '-I', inc, '-I', src, os.path.join(src, rel)]
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True)
     if p.returncode != 0:
@@ -338,7 +344,7 @@ def main(argv):
         save_run(opts['out'], rc, out, err, img)
         return 0 if rc in (0, 1) else rc
     if cmd == 'combine-units':
-        return combine_units(src, opts['dir'], opts['out'])
+        return combine_units(src, opts['dir'], opts['out'], opts.get('asm', 'asm'))
     if cmd == 'combine-image':
         return combine_image(src, opts['dir'], opts['out'])
     if cmd == 'deps':

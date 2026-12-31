@@ -170,14 +170,14 @@ $(eval $(call MS42_RULES,0110c6,0110C6))
 
 ms42: c166cc
 	@$(MAKE) --no-print-directory ms42-prepare
-	+$(MAKE) --no-print-directory -j$(JOBS) $(addprefix ms42,$(MS42_VERSIONS))
+	+$(MAKE) --no-print-directory $(addprefix ms42,$(MS42_VERSIONS))
 
 ms42-extract:
 	@set -e; for v in $(MS42_VERSIONS); do $(MAKE) --no-print-directory ms42$$v-extract; done
 
 ms42-check: c166cc
 	@$(MAKE) --no-print-directory ms42-prepare
-	+$(MAKE) --no-print-directory -j$(JOBS) $(addsuffix -check,$(addprefix ms42,$(MS42_VERSIONS)))
+	+$(MAKE) --no-print-directory $(addsuffix -check,$(addprefix ms42,$(MS42_VERSIONS)))
 
 ms42-ci-stubs:
 	$(PY) tools/ms42_ci_stubs.py
@@ -233,7 +233,7 @@ FORCE:
 cc-units: $(ccobj)/units.out
 cc-image: $(ccobj)/image.bin
 
-$(ccobj)/env: FORCE
+link/obj/%/env: FORCE
 	@mkdir -p $(dir $@)
 	@$(CCFILE) stamp-env --out $@
 
@@ -290,3 +290,39 @@ ms42-prepare:
 	for v in 011025 0110AB 0110AD 0110C6; do \
 	  if [ -f "$(IMAGES)/MS42$$v.bin" ]; then $(PY) tools/ms42_extract_asm.py --images "$(IMAGES)" --version $$v; fi; \
 	done
+
+# ---- MS42 per-file compiles
+# Same scheme as the MS43 rules above, for the c166cc --units run of src/ms42.
+CC42_SRC := src/ms42
+cc42obj = link/obj/ms42-$(SW_VERSION)
+CC42_FILES := $(notdir $(wildcard src/ms42/*.c)) $(addprefix boot/,$(notdir $(wildcard src/ms42/boot/*.c)))
+CC42_INPUTS := $(shell find $(CC42_SRC) -type f \( -name '*.c' -o -name '*.h' -o -name '*.s' -o -name '*.asm' -o -name '*.inc' \) 2>/dev/null)
+CC42_RUN := --run 0xE07E:ldr_pwm_freq_set --run 0xE05C:ldr_ram_test_096CE --run 0xE000:ldr_ssc_pwm_0991C --run 0xE000:ldr_ssc_diag_09C0E
+
+.PHONY: ms42-cc-units
+ms42-cc-units: $(cc42obj)/ms42-units.out
+
+$(cc42obj)/ms42-binds: $(CC42_INPUTS) src/c166cc/c166cc $(cc42obj)/env
+	@mkdir -p $(dir $@)
+	@SW_VERSION=$(SW_VERSION) $(CCFILE) stamp-binds --src $(CC42_SRC) --out $@
+
+CC42_COMMON = $(cc42obj)/ms42-binds $(cc42obj)/env src/c166cc/c166cc tools/ccfile.py $(CC42_SRC)/ver/$(SW_VERSION)/c166cc.flags
+CC42_FF = $(CC42_RUN) --file-flags $(abspath $(CC42_SRC)/ver/$(SW_VERSION)/c166cc.flags)
+
+define CC42_FILE_RULES
+$$(cc42obj)/d/$(call CC_KEY,$(1)).d: $$(CC42_SRC)/$(1)
+	@mkdir -p $$(dir $$@)
+	@$$(CCFILE) deps --src $$(CC42_SRC) --file $(1) --out $$@ --target $$@
+
+$$(cc42obj)/u/$(call CC_KEY,$(1)).out: $$(CC42_SRC)/$(1) $$(cc42obj)/d/$(call CC_KEY,$(1)).d $$(CC42_COMMON)
+	@mkdir -p $$(dir $$@)
+	$$(CCFILE) units --src $$(CC42_SRC) --file $(1) --out $$(cc42obj)/u/$(call CC_KEY,$(1)) -- $$(CC42_FF)
+endef
+$(foreach f,$(CC42_FILES),$(eval $(call CC42_FILE_RULES,$(f))))
+
+$(cc42obj)/u/asm42.out: $(CC42_COMMON)
+	@mkdir -p $(dir $@)
+	$(CCFILE) asm-units --src $(CC42_SRC) --out $(cc42obj)/u/asm42 -- $(CC42_FF)
+
+$(cc42obj)/ms42-units.out: $(foreach f,$(CC42_FILES),$(cc42obj)/u/$(call CC_KEY,$(f)).out) $(cc42obj)/u/asm42.out
+	$(CCFILE) combine-units --src $(CC42_SRC) --dir $(cc42obj) --out $(cc42obj)/ms42-units --asm asm42
