@@ -74,7 +74,7 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 |---|---|
 | `make` | Run every MS43 version (same as `make ms43`) |
 | `make ms430037 ... make ms430070` | Build that MS43 version and byte-check it when its stock dump is present; without it, build and check with ROM-free stubs |
-| `make ms43` | Run every MS43 version sequentially, oldest first |
+| `make ms43` | Run every MS43 version in parallel, oldest first in the target list |
 | `make ms430037-extract` / `make ms43-extract` | Extract local tables, ident strings and assembly for one MS43 version / every MS43 version |
 | `make ms430037-build` | Build `images/ms43_<ver>_{code,zerocal}.bin` for one MS43 version without the byte check |
 | `make ms430037-check` | Byte-check one MS43 version against its stock dump |
@@ -93,6 +93,10 @@ and assembly-only routines into the gitignored `src/ms43/generated/`,
 The link, calibration and carve tools (`ms43-link`, `ms43-link-test`, `ms43-carve`, `ms43-carve-check`, `ms43-merge`, `ms43-test`) use the version selected by `SW_VERSION` (default `430069`), for example `make SW_VERSION=430037 ms43-link`.
 
 To read stock dumps from another directory, pass `IMAGES=/path/to/dir` to `make`.
+
+`make ms43` prepares the shared local files once, then checks the versions together with `make -j`. `JOBS` sets that job count and defaults to the number of processors. A single `make ms430069` runs the build and the byte check at the same time.
+
+`c166cc --units` and `c166cc --image` compile source files in parallel. `C166CC_JOBS` sets the worker count and defaults to the number of online processors; `C166CC_JOBS=1` compiles serially. Compiled files are cached under `link/cache/c166cc`, keyed by the preprocessed source, flags, compiler binary, and struct layouts. `C166CC_CACHE` selects another cache directory, and `C166CC_CACHE=0` disables the cache.
 
 Plain `make` runs every MS43 version. Use `make ms430037` through `make ms430070` to build and check a specific version, or its `-build` target to build without the byte check.
 

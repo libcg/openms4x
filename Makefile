@@ -79,8 +79,18 @@ define MS43_RULES
 ms$(1): c166cc
 	@set -e; \
 	if [ -f "$(IMAGES)/MS$(1).bin" ]; then \
-	  $$(MAKE) --no-print-directory ms$(1)-build; \
-	  $$(MAKE) --no-print-directory ms$(1)-check; \
+	  if [ -n "$${MS43_SERIAL_STEPS}" ]; then \
+	    $$(MAKE) --no-print-directory ms$(1)-build; \
+	    $$(MAKE) --no-print-directory ms$(1)-check; \
+	  else \
+	    $$(MAKE) --no-print-directory ms$(1)-extract; \
+	    bout=$$$$(mktemp); cout=$$$$(mktemp); \
+	    $$(MAKE) --no-print-directory ms$(1)-build > $$$$bout 2>&1 & bpid=$$$$!; \
+	    $$(MAKE) --no-print-directory ms$(1)-check > $$$$cout 2>&1 & cpid=$$$$!; \
+	    brc=0; crc=0; wait $$$$bpid || brc=$$$$?; wait $$$$cpid || crc=$$$$?; \
+	    cat $$$$bout; cat $$$$cout; rm -f $$$$bout $$$$cout; \
+	    if [ $$$$brc -ne 0 ] || [ $$$$crc -ne 0 ]; then exit 1; fi; \
+	  fi; \
 	else \
 	  if [ -f src/ms43/generated/tables_c_data.h ] && grep -q 'ROM-free CI stub' src/ms43/generated/tables_c_data.h; then \
 	    :; \
@@ -109,17 +119,50 @@ ms$(1)-check: c166cc ms$(1)-extract
 endef
 $(foreach v,$(MS43_VERSIONS),$(eval $(call MS43_RULES,$(v))))
 
-ms43:
-	@set -e; for v in $(MS43_VERSIONS); do $(MAKE) --no-print-directory ms$$v; done
+# Family runs prepare the shared local files once, then build the versions in parallel.
+# Each version writes only its own images, link/snap*, link/cache and link/out paths.
+JOBS ?= $(shell nproc 2>/dev/null || echo 4)
+# Run jobs in parallel by default. Only the top-level make sets this;
+# sub-makes share its jobserver. An explicit -j wins.
+ifeq ($(MAKELEVEL),0)
+ifeq ($(filter -j%,$(MAKEFLAGS)),)
+MAKEFLAGS += -j$(JOBS)
+endif
+endif
+
+ms43: c166cc
+	@$(MAKE) --no-print-directory ms43-prepare
+	+$(MAKE) --no-print-directory MS43_SERIAL_STEPS=1 $(addprefix ms,$(MS43_VERSIONS))
 
 ms43-extract:
 	@set -e; for v in $(MS43_VERSIONS); do $(MAKE) --no-print-directory ms$$v-extract; done
 
-ms43-check:
-	@set -e; for v in $(MS43_VERSIONS); do $(MAKE) --no-print-directory ms$$v-check; done
+ms43-check: c166cc
+	@$(MAKE) --no-print-directory ms43-prepare
+	+$(MAKE) --no-print-directory $(addsuffix -check,$(addprefix ms,$(MS43_VERSIONS)))
 
 ms43-ci-stubs:
 	$(PY) tools/ms43_ci_stubs.py
 
 check: ms43-check
 ci-stubs: ms43-ci-stubs
+
+.PHONY: ms43-prepare
+# Extract the shared local MS43 files once (or write ROM-free stubs when no stock dump and no local files exist).
+ms43-prepare:
+	@set -e; \
+	selected=; \
+	for v in $(MS43_VERSIONS); do \
+	  if [ -f "$(IMAGES)/MS$$v.bin" ]; then selected=$$v; break; fi; \
+	done; \
+	if [ -n "$$selected" ]; then \
+	  $(MAKE) --no-print-directory ms$$selected-extract; \
+	elif [ -f src/ms43/generated/tables_c_data.h ] && grep -q 'ROM-free CI stub' src/ms43/generated/tables_c_data.h; then \
+	  :; \
+	else \
+	  existing=$$(ls -A src/ms43/generated src/ms43/asm src/ms43/boot/asm 2>/dev/null || true); \
+	  if [ -n "$$existing" ]; then \
+	    echo "ms43: stock dumps missing from $(IMAGES); existing local MS43 files were left unchanged" >&2; exit 2; \
+	  fi; \
+	  $(PY) tools/ms43_ci_stubs.py --force; \
+	fi
