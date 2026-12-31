@@ -54,7 +54,7 @@ ms43-test: c166cc _internal_ms43_extract
 clean:
 	$(MAKE) -C src/c166cc clean
 	rm -f images/ms43_*.bin
-	rm -rf link/out link/cache link/snap link/snap430037 link/snap430055 link/snap430056 link/snap430064 link/snap430066 link/snap430070 link/snap*.tmp
+	rm -rf link/out link/obj link/cache link/snap link/snap430037 link/snap430055 link/snap430056 link/snap430064 link/snap430066 link/snap430070 link/snap*.tmp
 
 distclean: clean
 	rm -rf src/ms43/generated src/ms43/asm src/ms43/boot/asm src/ms43/data
@@ -166,3 +166,73 @@ ms43-prepare:
 	  fi; \
 	  $(PY) tools/ms43_ci_stubs.py --force; \
 	fi
+
+# ---- per-file compiles
+# Each C file is compiled by its own c166cc process into link/obj/<version>/, and make -j
+# runs those processes together.  A file is recompiled only when it, a header it includes,
+# the address bindings, the per-file flags, the environment or the compiler changed.
+# tools/ccfile.py prepares the one-file view of the tree and combines the outputs.
+CCFILE := $(PY) tools/ccfile.py
+CC_SRC := src/ms43
+CC_CFLAGS := $(notdir $(wildcard src/ms43/*.c))
+CC_BFILES := $(addprefix boot/,$(notdir $(wildcard src/ms43/boot/*.c)))
+CC_FILES := $(CC_CFLAGS) $(CC_BFILES)
+CC_INPUTS := $(shell find $(CC_SRC) -type f \( -name '*.c' -o -name '*.h' -o -name '*.s' -o -name '*.asm' -o -name '*.inc' \) 2>/dev/null)
+CC_KEY = $(subst /,__,$1)
+ccobj = link/obj/$(SW_VERSION)
+
+.PHONY: cc-units cc-image FORCE
+FORCE:
+
+cc-units: $(ccobj)/units.out
+cc-image: $(ccobj)/image.bin
+
+$(ccobj)/env: FORCE
+	@mkdir -p $(dir $@)
+	@$(CCFILE) stamp-env --out $@
+
+$(ccobj)/flags: link/boot.ld tools/ccunits.py FORCE
+	@mkdir -p $(dir $@)
+	@$(CCFILE) stamp-flags --out $@
+
+$(ccobj)/binds: $(CC_INPUTS) src/c166cc/c166cc $(ccobj)/env
+	@mkdir -p $(dir $@)
+	@SW_VERSION=$(SW_VERSION) $(CCFILE) stamp-binds --src $(CC_SRC) --out $@
+
+CC_COMMON = $(ccobj)/binds $(ccobj)/flags $(ccobj)/env src/c166cc/c166cc tools/ccfile.py
+CC_FF = --file-flags $(abspath $(ccobj)/flags)
+
+define CC_FILE_RULES
+$$(ccobj)/d/$(call CC_KEY,$(1)).d: $$(CC_SRC)/$(1)
+	@mkdir -p $$(dir $$@)
+	@$$(CCFILE) deps --src $$(CC_SRC) --file $(1) --out $$@ --target $$@
+
+$$(ccobj)/u/$(call CC_KEY,$(1)).out: $$(CC_SRC)/$(1) $$(ccobj)/d/$(call CC_KEY,$(1)).d $$(CC_COMMON)
+	@mkdir -p $$(dir $$@)
+	$$(CCFILE) units --src $$(CC_SRC) --file $(1) --out $$(ccobj)/u/$(call CC_KEY,$(1)) -- $$(CC_FF)
+
+$$(ccobj)/i/$(call CC_KEY,$(1)).bin: $$(CC_SRC)/$(1) $$(ccobj)/d/$(call CC_KEY,$(1)).d $$(CC_COMMON)
+	@mkdir -p $$(dir $$@)
+	$$(CCFILE) image --src $$(CC_SRC) --file $(1) --out $$(ccobj)/i/$(call CC_KEY,$(1)) -- $$(CC_FF)
+endef
+$(foreach f,$(CC_FILES),$(eval $(call CC_FILE_RULES,$(f))))
+
+$(ccobj)/u/asm.out: $(CC_COMMON)
+	@mkdir -p $(dir $@)
+	$(CCFILE) asm-units --src $(CC_SRC) --out $(ccobj)/u/asm -- $(CC_FF)
+
+$(ccobj)/i/asm.bin: $(CC_COMMON)
+	@mkdir -p $(dir $@)
+	$(CCFILE) asm-image --src $(CC_SRC) --out $(ccobj)/i/asm -- $(CC_FF)
+
+$(ccobj)/i/stub.bin: $(CC_COMMON)
+	@mkdir -p $(dir $@)
+	$(CCFILE) stub-image --src $(CC_SRC) --out $(ccobj)/i/stub -- $(CC_FF)
+
+$(ccobj)/units.out: $(foreach f,$(CC_FILES),$(ccobj)/u/$(call CC_KEY,$(f)).out) $(ccobj)/u/asm.out
+	$(CCFILE) combine-units --src $(CC_SRC) --dir $(ccobj) --out $(ccobj)/units
+
+$(ccobj)/image.bin: $(foreach f,$(CC_FILES),$(ccobj)/i/$(call CC_KEY,$(f)).bin) $(ccobj)/i/asm.bin $(ccobj)/i/stub.bin
+	$(CCFILE) combine-image --src $(CC_SRC) --dir $(ccobj) --out $(ccobj)/image
+
+-include $(wildcard link/obj/*/d/*.d)

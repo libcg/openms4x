@@ -135,13 +135,61 @@ def write_target_flags(root=ROOT):
     return path
 
 
+def _same_tree(a, b):
+    """True when two source trees hold the same files with the same contents (src/ms43/data excluded)."""
+    def walk(root):
+        out = {}
+        for dp, dns, fns in os.walk(root):
+            rel = os.path.relpath(dp, root)
+            if rel == 'data' or rel.startswith('data' + os.sep):
+                dns[:] = []
+                continue
+            for fn in fns:
+                p = os.path.join(dp, fn)
+                out[os.path.normpath(os.path.join(rel, fn))] = p
+        return out
+    if not (os.path.isdir(a) and os.path.isdir(b)):
+        return False
+    fa, fb = walk(a), walk(b)
+    if set(fa) != set(fb):
+        return False
+    for k in fa:
+        with open(fa[k], 'rb') as x, open(fb[k], 'rb') as y:
+            if x.read() != y.read():
+                return False
+    return True
+
+
+def make_outputs(target, version):
+    """Ask make to bring link/obj/<version> up to date; returns the object directory."""
+    import subprocess
+    make = os.environ.get('MAKE') or 'make'
+    env = dict(os.environ, SW_VERSION=str(version))
+    r = subprocess.run([make, '--no-print-directory', target, 'SW_VERSION=%d' % int(version)],
+                       cwd=ROOT, env=env, close_fds=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if r.returncode != 0:
+        raise RuntimeError((r.stdout + r.stderr).decode('utf-8', 'replace').strip() or 'make %s failed' % target)
+    return os.path.join(ROOT, 'link', 'obj', '%d' % int(version))
+
+
 def load_units(src_dir):
     if not os.path.isfile(CC):
         raise RuntimeError('c166cc is not built (%s)' % CC)
+    live = os.path.join(ROOT, 'src', 'ms43')
+    src_abs = src_dir if os.path.isabs(src_dir) else os.path.join(ROOT, src_dir)
+    version = os.environ.get('SW_VERSION', '430069')
+    if os.path.realpath(src_abs) == os.path.realpath(live) or _same_tree(src_abs, live):
+        obj = make_outputs('cc-units', version)
+        rc = int(open(os.path.join(obj, 'units.rc')).read().strip())
+        out = open(os.path.join(obj, 'units.out'), 'rb').read()
+        err = open(os.path.join(obj, 'units.err'), 'rb').read().decode('utf-8', 'replace')
+        if rc not in (0, 1):
+            raise RuntimeError(err.strip() or 'c166cc --units failed')
+        return parse_units(out.decode('utf-8', 'replace'))
     ff = write_target_flags(ROOT)
     try:
-        cmd = [CC] + (['--file-flags', ff] if ff else []) + ['--units', src_dir]
-        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        extra = ['--file-flags', ff] if ff else []
+        p = subprocess.run([CC] + extra + ['--units', src_dir], cwd=ROOT, capture_output=True, text=True)
     finally:
         if ff and os.path.exists(ff):
             os.unlink(ff)

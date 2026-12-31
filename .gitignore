@@ -66,3 +66,4 @@ cal/items/disasm_refs_*.json
 # Internal working notes and scratch (kept locally, not part of the repo)
 docs/parked/
 attic/
+link/obj/
