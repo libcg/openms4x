@@ -98,7 +98,7 @@ To read stock dumps from another directory, pass `IMAGES=/path/to/dir` to `make`
 
 `make ms43` prepares the shared local files once, then checks the versions together with `make -j`. `JOBS` sets that job count and defaults to the number of processors. A single `make ms430069` runs the build and the byte check at the same time.
 
-`c166cc --units` and `c166cc --image` compile source files in parallel. `C166CC_JOBS` sets the worker count and defaults to the number of online processors; `C166CC_JOBS=1` compiles serially. Compiled files are cached under `link/cache/c166cc`, keyed by the preprocessed source, flags, compiler binary, and struct layouts. `C166CC_CACHE` selects another cache directory, and `C166CC_CACHE=0` disables the cache.
+The build tools compile each source file in its own `c166cc` process and combine the results. `CC_FILE_JOBS` sets that process count and defaults to the number of online processors; `CC_FILE_JOBS=1` runs `c166cc` once on the whole tree. `make ms43` and `make ms43-check` set `CC_FILE_JOBS=1` because the versions already run together. Results are cached under `link/cache/files`, keyed by the source tree, flags, `SW_VERSION`, and the compiler binary. `CC_FILE_CACHE=0` disables the cache.
 
 Add `SW_VERSION=430037`, `SW_VERSION=430055`, `SW_VERSION=430056`, `SW_VERSION=430064`, `SW_VERSION=430066` or `SW_VERSION=430070` to build 430037, 430055, 430056, 430064, 430066 or 430070.
 

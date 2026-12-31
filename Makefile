@@ -150,14 +150,14 @@ JOBS ?= $(shell nproc 2>/dev/null || echo 4)
 
 ms43: c166cc
 	@$(MAKE) --no-print-directory ms43-prepare
-	+$(MAKE) --no-print-directory -j$(JOBS) MS43_SERIAL_STEPS=1 $(addprefix ms,$(MS43_VERSIONS))
+	+$(MAKE) --no-print-directory -j$(JOBS) MS43_SERIAL_STEPS=1 CC_FILE_JOBS=1 $(addprefix ms,$(MS43_VERSIONS))
 
 ms43-extract:
 	@set -e; for v in $(MS43_VERSIONS); do $(MAKE) --no-print-directory ms$$v-extract; done
 
 ms43-check: c166cc
 	@$(MAKE) --no-print-directory ms43-prepare
-	+$(MAKE) --no-print-directory -j$(JOBS) $(addsuffix -check,$(addprefix ms,$(MS43_VERSIONS)))
+	+$(MAKE) --no-print-directory -j$(JOBS) CC_FILE_JOBS=1 $(addsuffix -check,$(addprefix ms,$(MS43_VERSIONS)))
 
 ms43-ci-stubs:
 	$(PY) tools/ms43_ci_stubs.py

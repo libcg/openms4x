@@ -140,8 +140,15 @@ def load_units(src_dir):
         raise RuntimeError('c166cc is not built (%s)' % CC)
     ff = write_target_flags(ROOT)
     try:
-        cmd = [CC] + (['--file-flags', ff] if ff else []) + ['--units', src_dir]
-        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        import ccparallel
+        extra = ['--file-flags', ff] if ff else []
+        rc, out, err = ccparallel.compile_units(CC, src_dir, extra, ROOT, os.environ.copy())
+        class P:
+            pass
+        p = P()
+        p.returncode = rc
+        p.stdout = out.decode('utf-8', 'replace')
+        p.stderr = err.decode('utf-8', 'replace')
     finally:
         if ff and os.path.exists(ff):
             os.unlink(ff)

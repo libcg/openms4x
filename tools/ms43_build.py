@@ -87,8 +87,17 @@ def main(argv=None):
     raw_tmp = '%s.cc.tmp.%d' % (code_path, os.getpid())
     ff = ccunits.write_target_flags(ROOT)
     try:
-        cmd = [CC] + (['--file-flags', ff] if ff else []) + ['--image', raw_tmp, SRC]
-        r = subprocess.run(cmd, cwd=ROOT)
+        import ccparallel
+        extra = ['--file-flags', ff] if ff else []
+        rc, out, err = ccparallel.compile_image(CC, raw_tmp, SRC, extra, ROOT, os.environ.copy())
+        sys.stdout.buffer.write(out)
+        sys.stdout.buffer.flush()
+        sys.stderr.buffer.write(err)
+        sys.stderr.buffer.flush()
+        class R:
+            pass
+        r = R()
+        r.returncode = rc
         if r.returncode != 0:
             return r.returncode
         code = open(raw_tmp, 'rb').read()
