@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/boot/asm/boot_main.asm (zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 INC boot.inc
 O 0x02004 adc_supply_sample code asm    ; 430069: 0x02004
 I

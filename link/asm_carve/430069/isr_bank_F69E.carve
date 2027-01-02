@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/isr_bank_F69E.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x65062 f_65062:    ; 430069: 0x65062
 I 1=!#i_F69E
 I

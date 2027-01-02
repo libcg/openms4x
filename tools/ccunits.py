@@ -135,16 +135,26 @@ def write_target_flags(root=ROOT):
     return path
 
 
+def make_outputs(target, version):
+    """Ask make to bring link/obj/<version> up to date; returns the object directory."""
+    import subprocess
+    make = os.environ.get('MAKE') or 'make'
+    env = dict(os.environ, SW_VERSION=str(version))
+    r = subprocess.run([make, '--no-print-directory', target, 'SW_VERSION=%d' % int(version)],
+                       cwd=ROOT, env=env, close_fds=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if r.returncode != 0:
+        raise RuntimeError((r.stdout + r.stderr).decode('utf-8', 'replace').strip() or 'make %s failed' % target)
+    return os.path.join(ROOT, 'link', 'obj', '%d' % int(version))
+
+
 def load_units(src_dir):
     if not os.path.isfile(CC):
         raise RuntimeError('c166cc is not built (%s)' % CC)
-    ff = write_target_flags(ROOT)
-    try:
-        cmd = [CC] + (['--file-flags', ff] if ff else []) + ['--units', src_dir]
-        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    finally:
-        if ff and os.path.exists(ff):
-            os.unlink(ff)
-    if p.returncode not in (0, 1):
-        raise RuntimeError(p.stderr.strip() or 'c166cc --units failed')
-    return parse_units(p.stdout)
+    version = os.environ.get('SW_VERSION', '430069')
+    obj = make_outputs('cc-units', version)
+    rc = int(open(os.path.join(obj, 'units.rc')).read().strip())
+    out = open(os.path.join(obj, 'units.out'), 'rb').read()
+    err = open(os.path.join(obj, 'units.err'), 'rb').read().decode('utf-8', 'replace')
+    if rc not in (0, 1):
+        raise RuntimeError(err.strip() or 'c166cc --units failed')
+    return parse_units(out.decode('utf-8', 'replace'))

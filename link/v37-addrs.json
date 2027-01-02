@@ -7664,7 +7664,7 @@
 "FFFF": "FFFF"
 },
 "shared": {
-"note": "430037 addresses that more than one 430069 key maps to, with the evidence (tools/ms43_mapchk.py, run by make link-test, fails on any other). Each source is verified by stock 430037 code: dropping its entry changes the named functions' 430037 digests, or carved twins use the target at the same instruction.",
+"note": "430037 addresses that more than one 430069 key maps to, with the evidence (tools/ms43_mapchk.py, run by make ms43-link-test, fails on any other). Each source is verified by stock 430037 code: dropping its entry changes the named functions' 430037 digests, or carved twins use the target at the same instruction.",
 "code": {
 "14EAC": "1503C 150A4: 430037 keeps one store-reply-byte function where 430069 has two identical ones. f_1503C is bound to 0x14EAC (obd.c); the 430037 digest of f_14324 needs 150A4 -> 14EAC for its f_150A4 call."
 },

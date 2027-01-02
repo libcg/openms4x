@@ -1,6 +1,6 @@
 # Linking the MS43 code area
 
-`make link` links the code area `0x00000-0x6FFFF` from source objects in the
+`make ms43-link` links the code area `0x00000-0x6FFFF` from source objects in the
 order given by a linker script, checks the published SHA-256 in
 `link/hashes.json`, and runs the relocatability tests. It does not read a stock
 image.
@@ -13,11 +13,13 @@ image.
 ## Commands
 
 ```
-make link          # link + published-hash check + relocatability tests
-make link-test     # same checks via tools/test_link.py, plus link-script tests
-make carve         # regenerate local src/ms43/data/**/seg*.ds from roms/
-make carve-check   # check the local data sources and link all versions
+make ms43-link          # link + published-hash check + relocatability tests
+make ms43-link-test     # same checks via tools/test_link.py, plus link-script tests
+make ms43-carve         # regenerate local src/ms43/data/**/seg*.ds from roms/
+make ms43-carve-check   # check the local data sources and link all versions
 ```
+
+These commands use `SW_VERSION` (default `430069`), for example `make SW_VERSION=430037 ms43-link`. `make ms43-carve-check` links all versions.
 
 Direct calls: `python3 tools/ms43_link.py {link|verify|all|selftest} [--no-images]`
 and `python3 tools/ms43_link.py boot --out FILE` (boot sector only).
@@ -25,7 +27,7 @@ and `python3 tools/ms43_link.py boot --out FILE` (boot sector only).
 Outputs (build output, not in the repository): `link/out/ms430069_code.bin`
 (0x70000 bytes), a zero-cal 512 KB image under `link/out/images/`,
 `link/reports/REPORT.md` and `link/reports/coverage.tsv|json`.
-Use `make merge DONOR=` to produce a 512 KB image with a calibration.
+Use `make ms43-merge DONOR=` to produce a 512 KB image with a calibration.
 
 ## Linker scripts
 
@@ -138,7 +140,7 @@ With `SW_VERSION=430037`, `c166cc` maps 430069 identities to 430037 addresses.
   Unchanged addresses are omitted.
 - A 430037 target may have several 430069 keys only where `shared` in
   `link/v37-addrs.json` lists it with evidence (430037 keeps one object where
-  430069 has two). `tools/ms43_mapchk.py`, run by `make link-test`, checks this.
+  430069 has two). `tools/ms43_mapchk.py`, run by `make ms43-link-test`, checks this.
 
 Hardware SFRs, vectors and fixed RAM stay as address symbols (`i_`, `x_`, `v_`).
 
@@ -154,15 +156,15 @@ objects not reached by the function walker. They are local and not in the reposi
   Addresses are symbolic (`@sym+k`, `calls @f_x`, `.dw @sym`, ...).
 - A data object is used only if its `.ds` file is present. Without it, those
   regions stay `0xFF`.
-- `make carve` runs `tools/ms43_carve.py`, which regenerates `seg1.ds`-`seg6.ds`
+- `make ms43-carve` runs `tools/ms43_carve.py`, which regenerates `seg1.ds`-`seg6.ds`
   (all versions) from the local dumps in `roms/` and the tracked layout lists
   `link/carve/<version>/segN.carve`. A list holds object headers, labels,
   directive kinds and counts, and symbolic operands, never byte values,
   instructions or strings.
-- `make carve-check` regenerates into a temporary directory, requires the result
+- `make ms43-carve-check` regenerates into a temporary directory, requires the result
   to match the local files, and links all versions from it (`stock_zerocal` YES).
 
-## Tests (`make link-test`)
+## Tests (`make ms43-link-test`)
 
 - Padding before a function, in boot and program areas, before loader services
   and RAM routines (routine table and module sum follow), and before each kind

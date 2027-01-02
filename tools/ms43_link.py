@@ -13,7 +13,7 @@ re-encoded with the assembler at the linked address.  ROM check values are recom
 Subcommands
   link        script + sources  ->  link/out/ms<version>_code.bin, coverage map, report
   verify      link and check the published sha256 in link/hashes.json
-  all         link + verify + relocatability tests  (`make link`)
+  all         link + verify + relocatability tests  (`make ms43-link`)
   selftest    link + relocatability tests (padding inserted before objects, negative controls, overflow, DPP pages)
 
 Verification is against published hashes, not against a stock image.  The default build does not read roms/ or any
@@ -442,7 +442,10 @@ def compile_sources(snap):
         pass
     res = _compile_sources(snap)
     os.makedirs(os.path.dirname(cpath), exist_ok=True)
-    pickle.dump((key, res), open(cpath, 'wb'))
+    tmp = '%s.tmp.%d' % (cpath, os.getpid())
+    with open(tmp, 'wb') as f:
+        pickle.dump((key, res), f)
+    os.replace(tmp, cpath)
     return res
 
 class SrcMap(OrderedDict):
@@ -1374,7 +1377,7 @@ def verify(res, outdir=OUT, build_images=True, log=print):
         os.makedirs(imgdir, exist_ok=True)
         _write_atomic(os.path.join(imgdir, 'ms43_%d_code.bin' % VER), img)
         _write_atomic(os.path.join(imgdir, 'ms43_%d_zerocal.bin' % VER), zc)
-        # also copy to repo images/ so `make` outputs and `make link` agree when run in sequence
+        # also copy to repo images/ so `make` outputs and `make ms43-link` agree when run in sequence
         dest = os.path.join(ROOT, 'images')
         os.makedirs(dest, exist_ok=True)
         _write_atomic(os.path.join(dest, 'ms43_%d_code.bin' % VER), img)
@@ -1825,7 +1828,7 @@ def build_report(S, doc, pack, res, tot, h, ver, st, selftests=None, boot=None):
             A('- %s **%s** %s' % (n, 'PASS' if ok else 'FAIL', d))
     A('')
     A('## Re-running')
-    A('`make link` (= link + verify + relocatability tests), `make link-test` (relocatability tests), `python3 tools/ms43_link.py {link|verify|all|selftest}`. '
+    A('`make ms43-link` (= link + verify + relocatability tests), `make ms43-link-test` (relocatability tests), `python3 tools/ms43_link.py {link|verify|all|selftest}`. '
       'Re-run after a source change. A new function in the sources has to be added to the link order; the linker refuses to link while a compiled object is unplaced. Default verification is the published sha256 in `link/hashes.json`.')
     return '\n'.join(L)
 

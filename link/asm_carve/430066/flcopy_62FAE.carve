@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/flcopy_62FAE.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x62FAE cal_pages_to_ram:    ; 430069: 0x62FAE
 I*8
 I 0=!M63018
