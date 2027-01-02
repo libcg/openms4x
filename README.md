@@ -96,6 +96,8 @@ To read stock dumps from another directory, pass `IMAGES=/path/to/dir` to `make`
 
 Use `make -jN` to run in parallel.
 
+Each source file is compiled by its own `c166cc` run. Its output is kept under `link/obj/<version>/` and rebuilt only when that file, a header it includes, the address bindings, the per-file flags or the compiler changed.
+
 ### Reference SHA-256 hashes
 
 `make ms430069-build` (and each version's `-build` target) builds the source-only image (`MS43_DATA=0`, leaving per-ECU and `src/ms43/data/` regions erased as `0xFF`) and checks `images/ms43_<ver>_zerocal.bin` against `source_zerocal`.
