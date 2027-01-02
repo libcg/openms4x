@@ -185,7 +185,7 @@ static void cache_const4(Gen *g, int r, int val) {
     cache_put(g, r, &c);
 }
 static void cache_zero_hi(Gen *g, int hi) {
-    cache_put_const(g, hi, 0, 2, NULL, 0, g->stmt_no);
+    cache_put_const(g, hi, 0, 2, F.CACHE_ZERO_HIGH_WORDS ? "lzhi" : NULL, F.CACHE_ZERO_HIGH_WORDS, g->stmt_no);
 }
 
 static char *amem(unsigned addr) {
@@ -436,9 +436,17 @@ static LVal lpair_call_restore(Gen *g, LVal p, int want) {
 
 static int is_mul16(Gen *g, Node *e) {
     long long c;
-    return F.LMUL && is_binop(e, "*") && g_is_long(g, e) &&
-           word_operand(g, e->left) && word_operand(g, e->right) &&
-           (!lcval(e->left, &c) || (F.LMULRT && (cast_is_long(e->left) || cast_is_long(e->right))));
+    Node *wa, *wb;
+    if (!(F.LMUL && is_binop(e, "*") && g_is_long(g, e))) return 0;
+    wa = word_operand(g, e->left);
+    wb = word_operand(g, e->right);
+    if (!wa || !wb) return 0;
+    if (F.MIXED_SIGN_WORD_MULTIPLIES && !lcval(e->left, &c) && !lcval(e->right, &c)) {
+        Type *ta = g_etype(g, wa), *tb = g_etype(g, wb);
+        if (ta && tb && ta->size <= 2 && tb->size <= 2 && ta->sign != tb->sign)
+            return 0;
+    }
+    return !lcval(e->left, &c) || (F.LMULRT && (cast_is_long(e->left) || cast_is_long(e->right)));
 }
 
 static LVal lmul16(Gen *g, Node *e, int want) {
@@ -489,7 +497,8 @@ static LVal lmul16(Gen *g, Node *e, int want) {
         took = 1;
     }
     if (!took && F.LMULADD && (want == 12 || want == 14) && strcmp(op.kind, "mem") == 0 &&
-        !busy_has(g, want) && !busy_has(g, want + 1)) {
+        ((!busy_has(g, want) && !busy_has(g, want + 1)) ||
+         (F.TARGET_LONG_REGISTER_PAIRS && reg_has(g, want) && reg_has(g, want + 1)))) {
         ra = want;
         g_free(g, op);
         g_to_reg(g, op, ra, 2, 0);
@@ -528,6 +537,15 @@ static LVal lmul16(Gen *g, Node *e, int want) {
         g_free(g, rb_op);
         rb = g_alloc(g, 2, avoid, 1);
         g_to_reg(g, rb_op, rb, 2, 0);
+        if (F.LMULBCACHE && !bconst && strcmp(rb_op.kind, "mem") == 0) {
+            Node *bn = b;
+            while (nk(bn, NK_Cast)) bn = bn->expr;
+            if (nk(bn, NK_ID)) {
+                Var *bv = g_lookup(g, bn->name);
+                if (bv && bv->ty && !bv->ty->is_vol && !bv->has_page && bv->ty->size == 2)
+                    g_setdesc(g, rb, bv->name, 2, "lmul", "var");
+            }
+        }
     }
     g_emitf(g, "%s r%d, r%d", sgn ? "mul" : "mulu", ra, rb);
     g_free(g, op_reg(rb, 2));
@@ -654,6 +672,21 @@ static LVal lexpr_widen(Gen *g, Node *x, int want) {
             }
         }
     }
+    if (F.EXTENDED_LONG_WIDENING && F.LWIDKEEP && sgn && is_unop(x, "-") && nk(x->expr, NK_ID)) {
+        Var *xv = g_lookup(g, x->expr->name);
+        int lo, hi;
+        if (xv && strcmp(xv->where, "mem") == 0 && xv->ty && xv->ty->size == 2 && !xv->ty->is_vol &&
+            candidate_pair(g, want, &lo, &hi)) {
+            Cache *c = cache_get(g, lo);
+            if (c && strcmp(c->kind, "var") == 0 && !c->key_int && c->size == 2 && strcmp(c->name, xv->name) == 0) {
+                busy_add(g, lo);
+                busy_add(g, hi);
+                g_emitf(g, "neg r%d", lo);
+                zero_or_sign(g, lo, hi, 1, 0);
+                return lv_pair(lo, hi, 1);
+            }
+        }
+    }
     {
         int idx = 0;
         LVal p;
@@ -661,8 +694,29 @@ static LVal lexpr_widen(Gen *g, Node *x, int want) {
         /* LSXSCR: a signed widening cast of a byte to a word, passed as a 32-bit argument in R13:R12 or R15:R14,
          * is extended into a scratch register first, not straight into the argument register */
         if (F.LSXSCR && (want == 12 || want == 14) && sgn && tx && tx->size == 2 && nk(x, NK_Cast) && g_etype(g, x->expr) && g_etype(g, x->expr)->size == 1) want = -1;
-        p = g_lalloc(g, want);
-        busy_del(g, p.lo);
+        if (F.EXTENDED_LONG_WIDENING && F.LWIDKEEP && want < 0 && sgn && nk(x, NK_ID) && tx && tx->size == 2 &&
+            !busy_has(g, 4) && !busy_has(g, 5) && !busy_has(g, 10) && !busy_has(g, 11) &&
+            cache_get(g, 4) && strcmp(cache_get(g, 4)->kind, "var") == 0 &&
+            cache_how_is(cache_get(g, 4), "ld") &&
+            strcmp(cache_get(g, 4)->name, x->name) != 0 &&
+            g_read_after(g, cache_get(g, 4)->name)) {
+            Var *xv = g_lookup(g, x->name);
+            if (xv && strcmp(xv->where, "mem") == 0 && xv->ty && xv->ty->size == 2 && !xv->has_page && !xv->frame) {
+                g_emitf(g, "mov r5, [0x%04X]", (unsigned)xv->addr & 0xFFFF);
+                g_clobber(g, 5);
+                p = g_lalloc(g, 10);
+                g_emitf(g, "mov r10, r5");
+                zero_or_sign(g, 10, 11, 1, 0);
+                cache_put_var(g, 10, xv->name, 2, "ld", NULL);
+                return p;
+            }
+        }
+        if (F.TARGET_LONG_REGISTER_PAIRS && want >= 6 && reg_has(g, want) && reg_has(g, want + 1) && tx && tx->size == 1 && !sgn) {
+            p = lv_pair(want, want + 1, 0);
+        } else {
+            p = g_lalloc(g, want);
+            busy_del(g, p.lo);
+        }
         if (F.LZHI && nk(x, NK_ArrayRef) && nk(x->name_n, NK_ID) && cval(x->subscript, &idx)) {
             Var *av = g_lookup(g, x->name_n->name);
             if (av && strcmp(av->where, "mem") == 0 && av->ty && strcmp(av->ty->kind, "array") == 0)
@@ -716,16 +770,34 @@ int g_is_boot_far_long_deref(Gen *g, Node *e) {
     return lcval(ae->expr, &kv);
 }
 
+int g_is_huge_long_deref(Gen *g, Node *e) {
+    Node *ae;
+    Type *at, *et;
+    if (!F.RTHELPER || !e || !cc_opt_far_long_helper()) return 0;
+    if (!(nk(e, NK_ArrayRef) || is_unop(e, "*"))) return 0;
+    ae = nk(e, NK_ArrayRef) ? n_binop("+", e->name_n, e->subscript) : e->expr;
+    at = g_etype(g, ae);
+    et = g_etype(g, e);
+    return at && ty_is_ptr(at) && at->is_huge && et && et->size == 4;
+}
+
 static LVal lexpr_indirect(Gen *g, Node *e, int want) {
     Node *ae;
-    if (g_is_boot_far_long_deref(g, e)) {
-        long long kv = 0;
+    if (g_is_boot_far_long_deref(g, e) || g_is_huge_long_deref(g, e)) {
         char buf[64];
-        lcval(e->expr->expr, &kv);
-        g_emitf(g, "mov r4, #0x%04X", (unsigned)(kv & 0xFFFF));
-        g_emitf(g, "mov r5, #0x%04X", (unsigned)((kv >> 16) & 0xFFFF));
-        g_clobber(g, 4);
-        g_clobber(g, 5);
+        if (g_is_boot_far_long_deref(g, e)) {
+            long long kv = 0;
+            lcval(e->expr->expr, &kv);
+            g_emitf(g, "mov r4, #0x%04X", (unsigned)(kv & 0xFFFF));
+            g_emitf(g, "mov r5, #0x%04X", (unsigned)((kv >> 16) & 0xFFFF));
+            g_clobber(g, 4);
+            g_clobber(g, 5);
+        } else {
+            LVal addr;
+            ae = nk(e, NK_ArrayRef) ? n_binop("+", e->name_n, e->subscript) : e->expr;
+            addr = g_lpair(g, ae, 4);
+            g_lfree(g, addr);
+        }
         busy_add(g, 4);
         busy_add(g, 5);
         { int h = cc_opt_far_long_helper(); snprintf(buf, sizeof buf, "%s", cc_helper_calls((h >> 16) & 0xFF, h & 0xFFFF)); }
@@ -818,7 +890,7 @@ static int hugemem_plus_breg(Gen *g, Node *e) {
     Node *l = e->left, *r = strip_cast(e->right);
     Type *lt;
     Var *rv;
-    if (!e->op || strcmp(e->op, "+") != 0 || !nk(r, NK_ID)) return 0;
+    if (!e->op || (strcmp(e->op, "+") != 0 && strcmp(e->op, "-") != 0) || !nk(r, NK_ID)) return 0;
     if (!(nk(l, NK_StructRef) || nk(l, NK_ID))) return 0;
     lt = g_etype(g, l);
     if (!lt || !ty_is_ptr(lt) || !lt->is_huge) return 0;
@@ -878,12 +950,14 @@ static LVal lexpr_arith(Gen *g, Node *e, int want) {
             int bsz = base ? base->size : 0;
             int esz = bsz ? bsz : 1;
             if (esz > 1) {
-                if (bsz != 2)
+                if (bsz != 2 && bsz != 4)
                     cc_raise("huge pointer arithmetic with element size %d", bsz);
-                if (lcval(e->right, &scale))
-                    cur = n_binop(e->op, e->left, n_const("int", cc_strf("%lld", scale * 2)));
-                else
-                    hsc = e->right;
+                if (lcval(e->right, &scale)) {
+                    if (scale == 0) return g_lpair(g, e->left, want);
+                    cur = n_binop(e->op, e->left, n_const("int", cc_strf("%lld", scale * bsz)));
+                } else {
+                    hsc = (bsz == 4) ? n_binop("*", e->right, n_int(2)) : e->right;
+                }
             }
         }
     }
@@ -922,7 +996,7 @@ static LVal lexpr_arith(Gen *g, Node *e, int want) {
         /* HUGEMIDX: a huge pointer read from memory plus a byte register variable loads the pointer first */
         p = g_lpair(g, cur->left, want);
         r = g_lpair(g, cur->right, -1);
-    } else if (rvx || (long_simple(g, cur->left) && !long_simple(g, cur->right) && !has_rc && !hadr) ||
+    } else if (rvx || (long_simple(g, cur->left) && !long_simple(g, cur->right) && !has_rc && !hadr && !(F.TARGETED_LONG_ARITHMETIC && want == 12 && cur->op && !strcmp(cur->op, "-") && nk(cur->left, NK_ID))) ||
                (F.LMULADD && (want == 12 || want == 14) && cur->op && !strcmp(cur->op, "+") &&
                 is_mul16(g, cur->left) && long_simple(g, cur->right) && !has_rc)) {
         r = g_lpair(g, cur->right, -1);
@@ -933,7 +1007,16 @@ static LVal lexpr_arith(Gen *g, Node *e, int want) {
         lsaved = lpair_call_save(g, p, cur->right);
         if (F.LPTRCPY && ptr_reg_cast(g, cur->right))
             r = g_lpair(g, cur->right, -1);   /* LPTRCPY: a pointer register pair cast to a long is copied first */
-        else
+        else if (F.TARGETED_LONG_ARITHMETIC && !lsaved && want >= 6 && p.lo != want &&
+                 cur->op && (!strcmp(cur->op, "|") || !strcmp(cur->op, "+") || !strcmp(cur->op, "&") || !strcmp(cur->op, "^")) &&
+                 reg_has(g, want) && reg_has(g, want + 1) && is_binop(cur->right, "<<")) {
+            r = g_lexpr(g, cur->right, want);
+            if (is_kind(r, "pair") && r.lo == want) {
+                LVal tmp = p;
+                p = r;
+                r = tmp;
+            }
+        } else
             r = g_lexpr(g, cur->right, -1);
         if (lsaved) {
             int w2 = want;
@@ -954,8 +1037,12 @@ static LVal lexpr_arith(Gen *g, Node *e, int want) {
         Type *plt = g_etype(g, cur->left);
         int far_ptr_add = F.FARADD && plt && ty_is_ptr(plt) && plt->is_far && !plt->is_huge &&
                           cur->op && (!strcmp(cur->op, "+") || !strcmp(cur->op, "-")) && !strcmp(hi, "#0");
-        if (!far_ptr_add) g_emitf(g, "%s r%d, %s", mhi, p.hi, hi);
+        if (!far_ptr_add) {
+            g_emitf(g, "%s r%d, %s", mhi, p.hi, hi);
+            g_clobber(g, p.hi);
+        }
     }
+    g_clobber(g, p.lo);
     g_lfree(g, r);
     return p;
 }
@@ -1057,6 +1144,7 @@ static LVal lpair_make(Gen *g, Node *lo_e, Node *hi_e, int want) {
     return p;
 }
 
+static int lreg_view(Gen *g, Node *e, LVal *out);
 LVal g_lexpr(Gen *g, Node *e, int want) {
     long long cv = 0;
     int sh = 0;
@@ -1082,12 +1170,29 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
             g_emitf(g, "mov r%d, [r0+#0x%04X]", p.hi, (unsigned)(v->addr + 2) & 0xFFFF);
             return p;
         }
-        if (strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && v->has_page)
+        if (strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && v->has_page) {
+            if (F.PTRKEEP && ty_is_ptr(v->ty) && !v->frame && !v->ty->is_vol) {
+                int rl = g_find_cached(g, "var", 0, 0, cc_strf("%s#plo", v->name), 2, NULL);
+                int rh = g_find_cached(g, "var", 0, 0, cc_strf("%s#phi", v->name), 2, NULL);
+                if (rl >= 0 && rh == rl + 1 && !busy_has(g, rl) && !busy_has(g, rh)) { busy_add(g, rl); busy_add(g, rh); return lv_pair(rl, rh, 1); }
+            }
             return lv_far(v->page, v->addr);
-        if (F.LCALLST && strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && ty_is_ptr(v->ty) && !v->has_page && !v->frame) {
+        }
+        if (F.LCALLST && strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && !v->has_page && !v->frame) {
             int rl = g_find_cached(g, "var", 0, 0, cc_strf("%s#clo", v->name), 2, NULL);
             int rh = g_find_cached(g, "var", 0, 0, cc_strf("%s#chi", v->name), 2, NULL);
-            if (rl >= 0 && rh == rl + 1) return lv_pair(rl, rh, 0);
+            if (rl >= 0 && rh == rl + 1 && !busy_has(g, rl) && !busy_has(g, rh)) {
+                if (rl == 10) { busy_add(g, rl); busy_add(g, rh); return lv_pair(rl, rh, 1); }
+                if (ty_is_ptr(v->ty)) return lv_pair(rl, rh, 0);
+            }
+        }
+        if (F.PTRKEEP && strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 && ty_is_ptr(v->ty) && !v->frame &&
+            !(v->ty->is_vol)) {
+            /* PTRKEEP: a memory pointer loaded into a register pair stays there, and a later read of the
+             * same pointer reuses the pair while both registers are unchanged */
+            int rl = g_find_cached(g, "var", 0, 0, cc_strf("%s#plo", v->name), 2, NULL);
+            int rh = g_find_cached(g, "var", 0, 0, cc_strf("%s#phi", v->name), 2, NULL);
+            if (rl >= 0 && rh == rl + 1 && !busy_has(g, rl) && !busy_has(g, rh)) { busy_add(g, rl); busy_add(g, rh); return lv_pair(rl, rh, 1); }
         }
         if (strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4) return lv_mem(v->addr);
     }
@@ -1139,13 +1244,13 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
             if (!id) cc_raise("unsupported long expression");
             v = g_lookup(g, id->name);
             lin = v->has_page ? (((unsigned)v->page << 14) | (unsigned)v->addr) : (unsigned)v->addr;
-            if (F.HUGEADR && ty_is_ptr(to) && to->is_huge && is_unop(e->expr, "&")) {
+            if (F.HUGEADR && ((ty_is_ptr(to) && to->is_huge) || (v->ty && v->ty->is_huge)) && is_unop(e->expr, "&")) {
                 int phys = 0, bit = 0, hb = 0;
                 cc_phys_of_name(v->name, &phys, &bit, &hb);
                 lin = (unsigned)phys;
             }
             int near = F.NEARADR && !v->has_page && strcmp(v->where, "mem") == 0 && v->addr >= 0xC000 &&
-                       (lin >> 16) == 0;
+                       (lin >> 16) == 0 && !(v->ty && v->ty->is_huge) && !to->is_huge;
             int hi0 = 0;
             if (near) {
                 int ph = lalloc_peek_hi(g, want);
@@ -1267,7 +1372,10 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
         if (lsaved) pa = lpair_call_restore(g, pa, 4);
         if (pa.lo != 4 || pa.hi != 5 || pb.lo != 10 || pb.hi != 11)
             cc_raise("long divide pair shape");
-        emit_helper(g, 0x0B, 0xFC48);
+        if (F.SEGMENT6_ARITHMETIC_HELPERS)
+            emit_helper(g, 0x06, 0x00A4);
+        else
+            emit_helper(g, 0x0B, 0xFC48);
         clobber_caller(g);
         busy_del(g, 10);
         busy_del(g, 11);
@@ -1277,31 +1385,83 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
     }
     if (F.LMULH && nk(e, NK_BinaryOp) && e->op &&
         (strcmp(e->op, "*") == 0 || (strcmp(e->op, "/") == 0 && g_etype(g, e)->sign))) {
-        LVal pa = g_lpair(g, e->left, 4);
+        int is_mul = (strcmp(e->op, "*") == 0);
+        int inl = is_mul && F.LMULINL;
+        int rv_tgt = (inl && F.TARGET_LONG_REGISTER_PAIRS && (want == 12 || want == 14) &&
+                      reg_has(g, want) && reg_has(g, want + 1) && !busy_has(g, want) && !busy_has(g, want + 1));
+        int awant = rv_tgt ? ((nk(e->left, NK_Cast) && !g_etype(g, e->left)->sign) ? want : -1) : (inl ? want : 4);
+        LVal pa = g_lpair(g, e->left, awant);
         LVal pb;
         long long rcv = 0;
+        int rconst = 0;
         int lsaved = lpair_call_save(g, pa, e->right);
-        if (lcval(e->right, &rcv) && !busy_has(g, 10) && !busy_has(g, 11)) {
+        int bwant = (rv_tgt && pa.lo != want) ? want : ((rv_tgt && pa.lo == want) ? 4 : ((inl && pa.lo == 10) ? 4 : 10));
+        if (lcval(e->right, &rcv) && !busy_has(g, bwant) && !busy_has(g, bwant + 1)) {
             unsigned rc = (unsigned)(rcv & 0xFFFFFFFFLL);
             Cache *h;
-            busy_add(g, 10);
-            busy_add(g, 11);
-            h = cache_get(g, 11);
-            g_emitf(g, "mov r10, %s", g_src_text(g, op_imm((int)(rc & 0xFFFF), 2, NULL), 2, 1, 1));
+            rconst = 1;
+            busy_add(g, bwant);
+            busy_add(g, bwant + 1);
+            h = cache_get(g, bwant + 1);
+            g_emitf(g, "mov r%d, %s", bwant, g_src_text(g, op_imm((int)(rc & 0xFFFF), 2, NULL), 2, 1, 1));
             if (!(h && strcmp(h->kind, "const") == 0 && h->ival == (int)(rc >> 16) && h->size == 2))
-                g_emitf(g, "mov r11, %s", g_src_text(g, op_imm((int)((rc >> 16) & 0xFFFF), 2, NULL), 2, 1, 1));
-            g_clobber(g, 10);
-            g_clobber(g, 11);
-            pb = lv_pair(10, 11, 1);
-        } else if (F.LMULSVW && lsaved && !strcmp(e->op, "*") && word_operand(g, e->right)) {
+                g_emitf(g, "mov r%d, %s", bwant + 1, g_src_text(g, op_imm((int)((rc >> 16) & 0xFFFF), 2, NULL), 2, 1, 1));
+            g_clobber(g, bwant);
+            g_clobber(g, bwant + 1);
+            pb = lv_pair(bwant, bwant + 1, 1);
+        } else if (F.LMULSVW && lsaved && is_mul && word_operand(g, e->right)) {
             Op rw = g_expr(g, word_operand(g, e->right), 2, 4, 0);
             if (strcmp(rw.kind, "reg") == 0 && rw.size == 1) rw = g_widen(g, rw, 2, 0);
             g_to_reg(g, rw, 4, 2, 0);
             pb = lv_pair(4, 5, 0);
+        } else if (inl && lreg_view(g, e->right, &pb)) {
+            /* keep 32-bit reg-var operand directly in its pair */
+        } else if (inl && F.REORDER_LONG_MULTIPLY_OPERANDS && pa.lo == 4 && pa.hi == 5 &&
+                   !busy_has(g, 10) && !busy_has(g, 11) && !g_is_long(g, e->right) &&
+                   g_etype(g, e->right)->sign && g_etype(g, e->right)->size == 2 &&
+                   nk(e->right, NK_BinaryOp)) {
+            Op op = g_expr(g, e->right, 2, -1, 0);
+            int r = g_to_some_reg(g, op, 2, 0);
+            if (strcmp(op.kind, "reg") != 0 || op.val != r) g_free(g, op);
+            busy_add(g, r);
+            if (pair_is(r, r + 1) && !busy_has(g, r + 1)) {
+                busy_add(g, r + 1);
+                g_emitf(g, "mov r%d, r%d", r + 1, r);
+                g_emitf(g, "ashr r%d, #15", r + 1);
+                g_clobber(g, r);
+                g_clobber(g, r + 1);
+                busy_add(g, 10);
+                busy_add(g, 11);
+                g_emitf(g, "mov r10, r4");
+                g_emitf(g, "mov r11, r5");
+                g_clobber(g, 10);
+                g_clobber(g, 11);
+                g_emitf(g, "mov r4, r%d", r);
+                g_emitf(g, "mov r5, r%d", r + 1);
+                g_clobber(g, 4);
+                g_clobber(g, 5);
+                busy_del(g, r);
+                busy_del(g, r + 1);
+            } else {
+                busy_add(g, 10);
+                busy_add(g, 11);
+                g_emitf(g, "mov r10, r4");
+                g_emitf(g, "mov r11, r5");
+                g_clobber(g, 10);
+                g_clobber(g, 11);
+                g_emitf(g, "mov r4, r%d", r);
+                g_emitf(g, "mov r5, r4");
+                g_emitf(g, "ashr r5, #15");
+                g_clobber(g, 4);
+                g_clobber(g, 5);
+                busy_del(g, r);
+            }
+            pa = lv_pair(10, 11, 1);
+            pb = lv_pair(4, 5, 1);
         } else {
-            pb = g_lpair(g, e->right, 10);
+            pb = g_lpair(g, e->right, bwant);
         }
-        if (F.LMULSVW && lsaved && !strcmp(e->op, "*") && word_operand(g, e->right) &&
+        if (F.LMULSVW && lsaved && is_mul && word_operand(g, e->right) &&
             is_kind(pb, "pair") && pb.lo == 4 && pb.hi == 5) {
             /* LMULSVW: a 32-bit left value saved on the stack across the call in a word right side is popped
                into r10/r11 and multiplied by the right value still in r4: mulu r10, r4 */
@@ -1320,10 +1480,68 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
             g->has_flags = 0;
             return lv_pair(10, 11, 1);
         }
-        if (lsaved) pa = lpair_call_restore(g, pa, 4);
+        if (lsaved) pa = lpair_call_restore(g, pa, awant);
+        if (inl) {
+            int bhi_nz = rconst && (((unsigned)(rcv >> 16) & 0xFFFFu) != 0);
+            char *l1;
+            if (rv_tgt && pa.lo == want) pa.owned = 1;
+            if (rv_tgt && pb.lo == want) pb.owned = 1;
+            if (F.REORDER_LONG_MULTIPLY_OPERANDS && pa.owned && pb.owned && !rconst && !(rv_tgt && pa.lo == want)) {
+                LVal tmp = pa;
+                pa = pb;
+                pb = tmp;
+            }
+            if (!pa.owned) {
+                if (pb.owned) {
+                    LVal tmp = pa;
+                    pa = pb;
+                    pb = tmp;
+                    bhi_nz = 0;
+                } else {
+                    LVal q = lalloc_pick(g, want, 1);
+                    g_emitf(g, "mov r%d, r%d", q.lo, pa.lo);
+                    g_emitf(g, "mov r%d, r%d", q.hi, pa.hi);
+                    pa = q;
+                }
+            }
+            l1 = g_newlab(g);
+            g_emitf(g, "or r%d, r%d", pa.hi, pa.hi);
+            g_emitf(g, "jmpr cc_EQ, %s", l1);
+            g_emitf(g, "mulu r%d, r%d", pa.hi, pb.lo);
+            g_emitf(g, "mov r%d, [0xFE0E]", pa.hi);
+            g_soft_label(g, l1);
+            if (bhi_nz) {
+                g_emitf(g, "mulu r%d, r%d", pb.hi, pa.lo);
+                g_emitf(g, "add r%d, [0xFE0E]", pa.hi);
+            } else {
+                char *l2 = g_newlab(g);
+                g_emitf(g, "or r%d, r%d", pb.hi, pb.hi);
+                g_emitf(g, "jmpr cc_EQ, %s", l2);
+                g_emitf(g, "mulu r%d, r%d", pb.hi, pa.lo);
+                g_emitf(g, "add r%d, [0xFE0E]", pa.hi);
+                g_soft_label(g, l2);
+            }
+            g_emitf(g, "mulu r%d, r%d", pa.lo, pb.lo);
+            g_emitf(g, "add r%d, [0xFE0C]", pa.hi);
+            g_emitf(g, "mov r%d, [0xFE0E]", pa.lo);
+            if (F.LMDPROT && F.REORDER_LONG_MULTIPLY_OPERANDS && pa.lo == 4) {
+                g->has_lmd = 1; g->lmd_lo = 4; g->lmd_hi = -1; g->lmd_svw = 0;
+                g->lmd_line = g->nout; g->lmd_stmt = g->stmt_no;
+            }
+            g_clobber(g, pa.lo);
+            g_clobber(g, pa.hi);
+            g_lfree(g, pb);
+            g->has_flags = 0;
+            return pa;
+        }
         if (pa.lo != 4 || pa.hi != 5 || pb.lo != 10 || pb.hi != 11)
             cc_raise("long multiply/divide pair shape");
-        emit_helper(g, 0x0B, strcmp(e->op, "*") == 0 ? 0xFBC2 : 0xFBE2);
+        if (is_mul)
+            emit_helper(g, 0x0B, 0xFBC2);
+        else if (F.SEGMENT6_ARITHMETIC_HELPERS)
+            emit_helper(g, 0x06, 0x003E);
+        else
+            emit_helper(g, 0x0B, 0xFBE2);
         clobber_caller(g);
         busy_del(g, 10);
         busy_del(g, 11);
@@ -1382,6 +1600,12 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
     }
     if (F.LSHRN && is_binop(e, ">>") && cval(e->right, &sh) && sh >= 1 && sh <= 15) {
         LVal p = g_lpair(g, e->left, want);
+        if (F.BYTE_MOVES_FOR_LONG_SHIFT8 && sh == 8 && p.lo < 8 && p.hi < 8) {
+            g_emitf(g, "movb rl%d, rh%d", p.lo, p.lo);
+            g_emitf(g, "movb rh%d, rl%d", p.lo, p.hi);
+            g_emitf(g, "%s r%d, #8", g_etype(g, e->left)->sign ? "ashr" : "shr", p.hi);
+            return p;
+        }
         if (F.LSHR1 && sh == 1) {
             /* LSHR1: 32-bit >> 1 shifts low word, carries bit 0 of high word via bmov, shifts high word
                (census: 069/037 have 3 bmov-shr1 sites each, 0 shl #15 + or sites; only C site is f_45474/f37_49BBE). */
@@ -1393,6 +1617,18 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
         /* LSHRTMP: the carry temp is R4 when the pair is outside R4/R5 (r7:r8, r12:r13), R2 when it is R4:R5
            (lshr_census: 9 r2/r4:r5, 3 r4/other in each image) */
         int t = (F.LSHRTMP && p.lo != 4 && p.lo != 5 && p.hi != 4 && p.hi != 5 && !busy_has(g, 4)) ? 4 : 2;
+        if (F.ORDERED_LONG_SHIFT_SCRATCH) {
+            static const int ord[5] = {4, 5, 2, 3, 1};
+            int k;
+            for (k = 0; k < 5; k++) {
+                int cand = ord[k];
+                Cache *cc = cache_get(g, cand);
+                if (cand == p.lo || cand == p.hi || busy_has(g, cand)) continue;
+                if (cc && strcmp(cc->kind, "var") == 0) continue;
+                t = cand;
+                break;
+            }
+        }
         g_emitf(g, "mov r%d, r%d", t, p.hi);
         g_emitf(g, "shr r%d, #%d", p.lo, sh);
         g_emitf(g, "%s r%d, #%d", g_etype(g, e->left)->sign ? "ashr" : "shr", p.hi, sh);
@@ -1431,7 +1667,8 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
     }
     if (nk(e, NK_BinaryOp) && e->op && (!strcmp(e->op, ">>") || !strcmp(e->op, "<<")) &&
         cval(e->right, &sh) && sh == 16) {
-        LVal p = g_lpair(g, e->left, want);
+        LVal p = (F.TARGET_LONG_REGISTER_PAIRS && e->op[0] == '<' && want >= 6 && reg_has(g, want) && reg_has(g, want + 1))
+                 ? g_lexpr(g, e->left, want) : g_lpair(g, e->left, want);
         if (e->op[0] == '>') {
             g_emitf(g, "mov r%d, r%d", p.lo, p.hi);
             if (g_etype(g, e->left)->sign)
@@ -1440,7 +1677,7 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
                 g_emitf(g, F.LSHR16Z ? "mov r%d, [0xFF1C]" : "mov r%d, #0", p.hi);
         } else {
             g_emitf(g, "mov r%d, r%d", p.hi, p.lo);
-            g_emitf(g, "mov r%d, #0", p.lo);
+            g_emitf(g, F.LOAD_ZERO_FROM_ZEROS_REGISTER ? "mov r%d, [0xFF1C]" : "mov r%d, #0", p.lo);
         }
         return p;
     }
@@ -1448,9 +1685,25 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
         !cval(e->right, &sh)) {
         int is_l = e->op[0] == '<';
         int is_s = !is_l && g_etype(g, e->left)->sign;
-        LVal p = g_lpair(g, e->left, want);
-        Op cop = g_expr(g, e->right, 2, -1, 0);
-        int cr = g_to_some_reg(g, cop, 2, (1u << p.lo) | (1u << p.hi));
+        LVal p;
+        int cr;
+        if (F.ORDERED_LONG_SHIFT_SCRATCH && is_l && nk(e->right, NK_BinaryOp)) {
+            int b4 = busy_has(g, 4), b5 = busy_has(g, 5);
+            Op cop;
+            if (!b4) busy_add(g, 4);
+            if (!b5) busy_add(g, 5);
+            cop = g_expr(g, e->right, 2, -1, 0);
+            cr = g_to_some_reg(g, cop, 2, (1u << 4) | (1u << 5));
+            if (!b4) busy_del(g, 4);
+            if (!b5) busy_del(g, 5);
+            busy_add(g, cr);
+            p = g_lpair(g, e->left, want);
+        } else {
+            Op cop;
+            p = g_lpair(g, e->left, want);
+            cop = g_expr(g, e->right, 2, -1, 0);
+            cr = g_to_some_reg(g, cop, 2, (1u << p.lo) | (1u << p.hi));
+        }
         int tmp = g_alloc(g, 2, (1u << p.lo) | (1u << p.hi) | (1u << cr), 1);
         char *l_lt = g_newlab(g);
         char *l_done = g_newlab(g);
@@ -1505,8 +1758,13 @@ LVal g_lexpr(Gen *g, Node *e, int want) {
         Op a = g_addr_operand(g, ae);
         if (strcmp(a.kind, "ind") == 0 && a.seg < 0) {
             Op a2 = op_ind(a.val, a.disp + 2, 2);
-            g_emitf(g, "mov %s, r%d", g_ind_text(g, a), p.lo);
-            g_emitf(g, "mov %s, r%d", g_ind_text(g, a2), p.hi);
+            if (F.HIGH_WORD_FIRST_LONG_STORES && a.disp == 0 && a.val < 6) {
+                g_emitf(g, "mov %s, r%d", g_ind_text(g, a2), p.hi);
+                g_emitf(g, "mov %s, r%d", g_ind_text(g, a), p.lo);
+            } else {
+                g_emitf(g, "mov %s, r%d", g_ind_text(g, a), p.lo);
+                g_emitf(g, "mov %s, r%d", g_ind_text(g, a2), p.hi);
+            }
             g_free(g, a);
             return p;
         }
@@ -1522,6 +1780,10 @@ LVal g_lpair(Gen *g, Node *e, int want) {
     LVal p;
     char lo[48], hi[48];
     int i;
+    if (F.TARGET_LONG_REGISTER_PAIRS && is_kind(x, "pair") && !x.owned &&
+        want >= 6 && x.lo == want && reg_has(g, want) && reg_has(g, want + 1)) {
+        return x;
+    }
     if (is_kind(x, "pair") && x.owned) {
         if (want >= 0 && x.lo != want) {
             int slo = x.lo, shi = x.hi;
@@ -1561,6 +1823,18 @@ LVal g_lpair(Gen *g, Node *e, int want) {
         g_emitf(g, "extp #0x%03X, #2", x.lo & 0xFFF);
         g_emitf(g, "mov r%d, [0x%04X]", p.lo, (unsigned)x.addr & 0xFFFF);
         g_emitf(g, "mov r%d, [0x%04X]", p.hi, (unsigned)(x.addr + 2) & 0xFFFF);
+        if (F.PTRKEEP && (want < 0 || (p.lo == 10 && p.hi == 11))) {
+            Node *id = e;
+            while (id && nk(id, NK_Cast)) id = id->expr;
+            if (id && nk(id, NK_ID)) {
+                Var *pv = g_lookup(g, id->name);
+                if (pv && strcmp(pv->where, "mem") == 0 && pv->ty && pv->ty->size == 4 && ty_is_ptr(pv->ty) &&
+                    !pv->frame && !pv->ty->is_vol) {
+                    g_setdesc(g, p.lo, cc_strf("%s#plo", pv->name), 2, "ld", NULL);
+                    g_setdesc(g, p.hi, cc_strf("%s#phi", pv->name), 2, "ld", NULL);
+                }
+            }
+        }
         return p;
     }
     if (is_kind(x, "imm")) {
@@ -1588,6 +1862,18 @@ LVal g_lpair(Gen *g, Node *e, int want) {
     if (is_kind(x, "imm")) {
         cache_const4(g, p.lo, (int)(x.imm & 0xFFFF));
         cache_const4(g, p.hi, (int)((x.imm >> 16) & 0xFFFF));
+    }
+    if (F.PTRKEEP && (is_kind(x, "mem") || is_kind(x, "far")) && (want < 0 || (p.lo == 10 && p.hi == 11))) {
+        Node *id = e;
+        while (id && nk(id, NK_Cast)) id = id->expr;
+        if (id && nk(id, NK_ID)) {
+            Var *pv = g_lookup(g, id->name);
+            if (pv && strcmp(pv->where, "mem") == 0 && pv->ty && pv->ty->size == 4 && ty_is_ptr(pv->ty) &&
+                !pv->frame && !pv->ty->is_vol) {
+                g_setdesc(g, p.lo, cc_strf("%s#plo", pv->name), 2, "ld", NULL);
+                g_setdesc(g, p.hi, cc_strf("%s#phi", pv->name), 2, "ld", NULL);
+            }
+        }
     }
     return p;
 }
@@ -1804,6 +2090,39 @@ void g_lassign(Gen *g, Var *v, Node *e) {
             return;
         }
     }
+    if (F.TARGET_LONG_REGISTER_PAIRS && strcmp(v->where, "reg") == 0 && F.LMULINL && !lmentions(e, v->name)) {
+        Node *me = e;
+        while (nk(me, NK_Cast) && g_is_long(g, me->expr)) me = me->expr;
+        if (is_binop(me, "*") && !is_mul16(g, me)) {
+        busy_del(g, v->reg);
+        busy_del(g, v->reg + 1);
+        x = g_lexpr(g, me, v->reg);
+        busy_add(g, v->reg);
+        busy_add(g, v->reg + 1);
+        if (is_kind(x, "pair") && x.lo == v->reg) return;
+        g_emitf(g, "mov r%d, r%d", v->reg, x.lo);
+        g_emitf(g, "mov r%d, r%d", v->reg + 1, x.hi);
+        g_clobber(g, v->reg);
+        g_clobber(g, v->reg + 1);
+        g_lfree(g, x);
+        return;
+        }
+    }
+    if (F.FARADD && strcmp(v->where, "reg") == 0 && v->ty && ty_is_ptr(v->ty) && v->ty->is_far && !v->ty->is_huge &&
+        nk(e, NK_BinaryOp) && e->op && (!strcmp(e->op, "+") || !strcmp(e->op, "-")) && !lmentions(e, v->name)) {
+        busy_del(g, v->reg);
+        busy_del(g, v->reg + 1);
+        x = g_lexpr(g, e, v->reg);
+        busy_add(g, v->reg);
+        busy_add(g, v->reg + 1);
+        if (is_kind(x, "pair") && x.lo == v->reg) return;
+        g_emitf(g, "mov r%d, r%d", v->reg, x.lo);
+        g_emitf(g, "mov r%d, r%d", v->reg + 1, x.hi);
+        g_clobber(g, v->reg);
+        g_clobber(g, v->reg + 1);
+        g_lfree(g, x);
+        return;
+    }
     if (F.LDESTIND && strcmp(v->where, "reg") == 0 && (is_unop(e, "*") || nk(e, NK_ArrayRef)) &&
         !lmentions(e, v->name)) {
         /* LDESTIND: a long read through a pointer into a register variable is loaded into its pair */
@@ -1827,17 +2146,31 @@ void g_lassign(Gen *g, Var *v, Node *e) {
         return;
     }
     if (F.HADRK && strcmp(v->where, "reg") == 0 && v->ty && ty_is_ptr(v->ty) && v->ty->is_huge && nk(e, NK_Cast) &&
-        lcval(e, &k) && ((k >> 16) & 0xFFFF) == 0) {
+        lcval(e, &k) && (((k >> 16) & 0xFFFF) == 0 || F.EXTENDED_HUGE_POINTER_CONSTANTS)) {
         /* HADRK: a huge pointer set to a constant address is loaded with its segment word as a 16-bit immediate
            (an address, like the array of HADRDEST); the offset word takes the short form when it fits */
         if ((k & 0xFFFF) <= 15) g_emitf(g, "mov r%d, #%u", v->reg, (unsigned)(k & 0xFFFF));
         else g_emitf(g, "mov r%d, #0x%04X", v->reg, (unsigned)(k & 0xFFFF));
-        g_emitf(g, "mov r%d, #0x%04X", v->reg + 1, (unsigned)((k >> 16) & 0xFFFF));
+        if (F.EXTENDED_HUGE_POINTER_CONSTANTS && (k & 0xFFFF) == 0 && ((k >> 16) & 0xFFFF) <= 15) g_emitf(g, "mov r%d, #%u", v->reg + 1, (unsigned)((k >> 16) & 0xFFFF));
+        else g_emitf(g, "mov r%d, #0x%04X", v->reg + 1, (unsigned)((k >> 16) & 0xFFFF));
         g_clobber(g, v->reg);
         g_clobber(g, v->reg + 1);
         return;
     }
     if (strcmp(v->where, "reg") == 0) {
+        if (F.WIDEN_WORD_INTO_LONG_ASSIGNMENT && nk(e, NK_ID) && g_etype(g, e) && g_etype(g, e)->size == 2 &&
+            strcmp(e->name, v->name) != 0) {
+            busy_del(g, v->reg);
+            busy_del(g, v->reg + 1);
+            x = g_lexpr(g, e, v->reg);
+            busy_add(g, v->reg);
+            busy_add(g, v->reg + 1);
+            if (is_kind(x, "pair") && x.lo == v->reg) return;
+            g_emitf(g, "mov r%d, r%d", v->reg, x.lo);
+            g_emitf(g, "mov r%d, r%d", v->reg + 1, x.hi);
+            g_lfree(g, x);
+            return;
+        }
         x = g_lexpr(g, e, v->reg);
         if (!(is_kind(x, "pair") && x.lo == v->reg)) {
             busy_del(g, v->reg);
@@ -1875,7 +2208,19 @@ void g_lassign(Gen *g, Var *v, Node *e) {
         x = g_lpair(g, e, -1);
         from_imm = 1;
     }
-    if (is_kind(x, "imm")) {
+    if (is_kind(x, "imm") && F.SEPARATE_FAR_NULL_ASSIGNMENT && F.PTRNULL &&
+        v->ty && v->ty->is_far && x.imm == 0) {
+        LVal p = g_lalloc(g, -1);
+        g_emitf(g, "mov r%d, #0", p.lo);
+        g_emitf(g, "mov r%d, #0", p.hi);
+        g_emitf(g, "mov [0x%04X], r%d", (unsigned)v->addr, p.lo);
+        g_emitf(g, "mov [0x%04X], r%d", (unsigned)(v->addr + 2), p.hi);
+        g_clobber(g, p.lo);
+        g_clobber(g, p.hi);
+        g_setdesc(g, p.lo, cc_strf("%s#plo", v->name), 2, "st", NULL);
+        g_setdesc(g, p.hi, cc_strf("%s#phi", v->name), 2, "st", NULL);
+        g_lfree(g, p);
+    } else if (is_kind(x, "imm")) {
         int step;
         for (step = 0; step < 2; step++) {
             int off = step ? 2 : 0;
@@ -1941,7 +2286,12 @@ void g_lassign(Gen *g, Var *v, Node *e) {
              * variable as a pair reuses */
             g_setdesc(g, x.lo, cc_strf("%s#clo", v->name), 2, "st", NULL);
             g_setdesc(g, x.hi, cc_strf("%s#chi", v->name), 2, "st", NULL);
-        } else if (F.LSTPROT && x.lo < 8 && x.hi < 8 && !nk(e, NK_FuncCall)) {
+        } else if (F.LCALLST && (prot || nk(e, NK_Assignment)) && x.lo == 10 && x.hi == 11 &&
+                   strcmp(v->where, "mem") == 0 && v->ty && v->ty->size == 4 &&
+                   !v->ty->is_vol && !v->has_page && !v->frame) {
+            g_setdesc(g, x.lo, cc_strf("%s#clo", v->name), 2, "st", NULL);
+            g_setdesc(g, x.hi, cc_strf("%s#chi", v->name), 2, "st", NULL);
+        } else if (F.LSTPROT && x.lo < 8 && x.hi < 8 && g_is_long(g, e) && ((!nk(e, NK_FuncCall) && !(F.LCALLADD && nk(e, NK_BinaryOp) && nk(e->left, NK_FuncCall))) || (F.LCALLPROT && !v->ty->is_vol && !v->has_page && !v->frame && g->next_stmt && ((nk(g->next_stmt, NK_FuncCall) && g->next_stmt->args && g->next_stmt->args->exprs && g->next_stmt->args->exprs->next && g->next_stmt->args->exprs->next->next) || (nk(g->next_stmt, NK_Assignment) && nk(g->next_stmt->rvalue, NK_FuncCall) && g->next_stmt->rvalue->args && g->next_stmt->rvalue->args->exprs && g->next_stmt->rvalue->args->exprs->next && g->next_stmt->rvalue->args->exprs->next->next))))) {
             g_setdesc(g, x.lo, cc_strf("%s#lo", v->name), 2, "st", NULL);
             g_setdesc(g, x.hi, cc_strf("%s#hi", v->name), 2, "st", NULL);
         }
@@ -1955,6 +2305,24 @@ LVal g_ltrunc(Gen *g, Node *e, int want) {
     long long c = 0;
     if (!e) cc_raise("unsupported long expression null");
     if (F.LMUL && is_binop(e, ">>") && cval(e->right, &sh) && sh == 16 && is_mul16(g, e->left)) {
+        int w = (want >= 0 && reg_has(g, want)) ? want : (g->has_cur_rv_target && reg_has(g, g->cur_rv_target) ? g->cur_rv_target : -1);
+        if (F.TARGETED_LONG_TRUNCATION && w >= 0) {
+            Node *la = e->left->left, *lb = e->left->right;
+            int lk = 0;
+            while (nk(la, NK_Cast) && g_is_long(g, la)) la = la->expr;
+            while (nk(lb, NK_Cast) && g_is_long(g, lb)) lb = lb->expr;
+            if (cval(la, &lk) && lk >= 0 && lk <= 0xFFFF && nk(lb, NK_ID) && g_lookup(g, lb->name) &&
+                !strcmp(g_lookup(g, lb->name)->where, "reg")) {
+                g_emitf(g, "mov r%d, #0x%04X", w, lk & 0xFFFF);
+                g_emitf(g, "mulu r%d, r%d", w, g_lookup(g, lb->name)->reg);
+                g_emitf(g, "mov r%d, [0xFE0E]", w);
+                g_emitf(g, "mov r%d, [0xFE0C]", w);
+                g_clobber(g, w);
+                g->has_flags = 1;
+                g->flags_reg = w;
+                return lv_wreg(w);
+            }
+        }
         LVal p = lmul16(g, e->left, -1);
         g_lfree(g, p);
         return lv_mem(0xFE0C);
@@ -1993,6 +2361,66 @@ LVal g_ltrunc(Gen *g, Node *e, int want) {
             g_clobber(g, 10);
             busy_add(g, 10);
             return lv_wreg(10);
+        }
+        if (F.TARGETED_LONG_TRUNCATION && word_operand(g, e->right)) {
+            Node *dw = word_operand(g, e->right);
+            Node *la = e->left->left, *lb = e->left->right;
+            int lk = 0;
+            while (nk(la, NK_Cast) && g_is_long(g, la)) la = la->expr;
+            while (nk(lb, NK_Cast) && g_is_long(g, lb)) lb = lb->expr;
+            if (cval(la, &lk) && lk >= 0 && lk <= 0xFFFF && nk(lb, NK_ID) && g_lookup(g, lb->name) &&
+                !strcmp(g_lookup(g, lb->name)->where, "reg")) {
+                Op dv = g_expr(g, dw, 2, -1, 0);
+                int rdiv = g_to_some_reg(g, dv, 2, 0);
+                int rk, rb = g_lookup(g, lb->name)->reg;
+                busy_add(g, rdiv);
+                rk = g_alloc(g, 2, 0, 1);
+                g_emitf(g, "mov r%d, #0x%04X", rk, lk & 0xFFFF);
+                g_clobber(g, rk);
+                g_emitf(g, "mov r10, r%d", rdiv);
+                busy_del(g, rdiv);
+                g_free(g, op_reg(rdiv, 2));
+                g_emitf(g, "mulu r%d, r%d", rk, rb);
+                g_free(g, op_reg(rk, 2));
+                g_emitf(g, "mov r5, [0xFE0C]");
+                g_emitf(g, "mov r4, [0xFE0E]");
+                g_emitf(g, "mov [0xFE0C], r5");
+                g_emitf(g, "mov [0xFE0E], r4");
+                g_emitf(g, "divlu r10");
+                g_emitf(g, "mov r10, [0xFE0E]");
+                g_clobber(g, 4);
+                g_clobber(g, 5);
+                g_clobber(g, 10);
+                busy_add(g, 10);
+                return lv_wreg(10);
+            }
+            if (cval(dw, &dk) && dk > 0 && dk <= 0xFFFF && nk(lb, NK_ID) && g_lookup(g, lb->name) &&
+                !strcmp(g_lookup(g, lb->name)->where, "reg")) {
+                int rdiv = g_alloc(g, 2, 0, 1);
+                Op a;
+                int ra, rb = g_lookup(g, lb->name)->reg;
+                LVal tmp;
+                g_emitf(g, "mov r%d, #0x%04X", rdiv, dk & 0xFFFF);
+                busy_add(g, rdiv);
+                g_clobber(g, rdiv);
+                a = g_expr(g, la, 2, -1, 0);
+                if (strcmp(a.kind, "reg") == 0 && a.size == 1) a = g_widen(g, a, 2, -1);
+                ra = g_to_some_reg(g, a, 2, 0);
+                g_emitf(g, "mulu r%d, r%d", ra, rb);
+                g_free(g, op_reg(ra, 2));
+                tmp = g_lalloc(g, (F.TARGETED_LONG_TRUNCATION && ra == 2) ? 2 : -1);
+                g_emitf(g, "mov r%d, [0xFE0C]", tmp.hi);
+                g_emitf(g, "mov r%d, [0xFE0E]", tmp.lo);
+                g_emitf(g, "mov [0xFE0C], r%d", tmp.hi);
+                g_emitf(g, "mov [0xFE0E], r%d", tmp.lo);
+                g_clobber(g, tmp.lo);
+                g_clobber(g, tmp.hi);
+                g_lfree(g, tmp);
+                g_emitf(g, "divlu r%d", rdiv);
+                g_emitf(g, "mov r%d, [0xFE0E]", rdiv);
+                g_clobber(g, rdiv);
+                return lv_wreg(rdiv);
+            }
         }
     }
         if (F.LMUL && nk(e, NK_BinaryOp) && e->op && (!strcmp(e->op, "/") || !strcmp(e->op, "%")) &&
@@ -2034,7 +2462,7 @@ LVal g_ltrunc(Gen *g, Node *e, int want) {
     }
     if (is_binop(e, ">>") && cval(e->right, &sh) && sh == 16 && nk(e->left, NK_ID)) {
         Var *v = g_lookup(g, e->left->name);
-        if (v && strcmp(v->where, "mem") == 0) return lv_mem(v->addr + 2);
+        if (v && strcmp(v->where, "mem") == 0 && !(F.LOAD_SIGNED_LONG_MEMORY_SHIFTS && v->ty && v->ty->sign)) return lv_mem(v->addr + 2);
         if (v && strcmp(v->where, "reg") == 0) return lv_wreg(v->reg + 1);
     }
     if (nk(e, NK_Cast) && g_is_long(g, e->expr)) return g_ltrunc(g, e->expr, want);
@@ -2067,6 +2495,16 @@ LVal g_ltrunc(Gen *g, Node *e, int want) {
     }
     {
         LVal p = g_lpair(g, e, want);
+        if (nk(e, NK_Cast) && g_is_address(g, e->expr) && p.lo == 10 && p.hi == 11 &&
+            !busy_has(g, 2) && !busy_has(g, 3) && !reg_has(g, 2) && !reg_has(g, 3)) {
+            g_emitf(g, "mov r2, r%d", p.lo);
+            g_emitf(g, "mov r3, r%d", p.lo);
+            g_lfree(g, p);
+            busy_add(g, 2);
+            g_clobber(g, 2);
+            g_clobber(g, 3);
+            return lv_wreg(2);
+        }
         busy_del(g, p.hi);
         return lv_wreg(p.lo);
     }
@@ -2136,7 +2574,7 @@ int g_lcompare(Gen *g, Node *e, const char *lab, int when) {
         g_emitf(g, "jmpr %s, %s", cc_ccmap(op, signed_), lab);
         return 0;
     }
-    if (F.LCMPCALL && !has_rc && finder_any(e->right, NK_FuncCall) && !finder_any(e->left, NK_FuncCall)) {
+    if (F.LCMPCALL && !has_rc && (finder_any(e->right, NK_FuncCall) || g_is_huge_long_deref(g, e->right)) && !finder_any(e->left, NK_FuncCall)) {
         /* LCMPCALL: a call on the right side of a long compare runs first (its result stays in r4/r5), then the
          * left side is loaded into another pair and subtracted; loading the left first lost it to the call */
         r = g_lpair(g, e->right, -1);

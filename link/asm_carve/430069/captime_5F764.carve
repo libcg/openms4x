@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/captime_5F764.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x5F764 cap_time32_t1:    ; 430069: 0x5F764
 I
 I 1=!captime_5F776

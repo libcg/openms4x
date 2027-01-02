@@ -3,7 +3,7 @@
 case, with its evidence, under `shared`. Checked: the code map (v37-addrs `code` over v37-derived `code`, as c166cc
 reads them), the bit map and the data map. Two different 430069 addresses are normally two different 430037
 addresses; a shared target is either a wrong entry or a place where 430037 keeps one object for two 430069 ones,
-which needs stock evidence. Used by tools/test_link.py (make link-test)."""
+which needs stock evidence. Used by tools/test_link.py (make ms43-link-test)."""
 import json, os, sys, collections
 LINK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'link')
 def norm(x): return x.lstrip('0') or '0'

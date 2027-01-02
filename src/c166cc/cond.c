@@ -97,7 +97,8 @@ BitLeaf g_bit_leaf(Gen *g, Node *e) {
         if (v && v->ty && ty_is_bit(v->ty))
             return bit_var_pos(v, !neg);
     }
-    if (F.BFPTR && nk(e, NK_FuncCall) && nk(e->name_n, NK_ID) && e->name_n->name && !strcmp(e->name_n->name, "_bfrp") &&
+    if (F.BFPTR && nk(e, NK_FuncCall) && nk(e->name_n, NK_ID) && e->name_n->name &&
+        (!strcmp(e->name_n->name, "_bfrp") || !strcmp(e->name_n->name, "_bfr")) &&
         e->args && e->args->exprs && e->args->exprs->next && e->args->exprs->next->next) {
         int pos = 0, w = 0;
         Node *a0 = e->args->exprs;
@@ -145,6 +146,8 @@ char *g_bit_addr(Gen *g, BitLeaf b) {
     op = g_expr(g, b.mask_expr, 2, -1, 0);
     if (strcmp(op.kind, "reg") == 0 && op.size == 1) op = g_widen(g, op, 2, -1);
     r = g_to_some_reg(g, op, 2, 0);
+    if (F.CACHE_BITFIELD_MASK_REGISTERS && F.BFPTR && !nk(b.mask_expr, NK_ID) && !cache_get(g, r))
+        cache_put_var(g, r, "@bf", 2, "pst", NULL);
     g_free(g, op_reg(r, 2));
     return cc_strf("r%d.%d", r, b.mask_bit);
 }
@@ -621,6 +624,16 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
         Var *lv = g_lookup(g, e->left->name);
         if (lv && lv->frame && lv->ty && lv->ty->size == 2) computed = 1;
     }
+    if (!computed && F.EXTENDED_COMPUTED_COMPARISONS && size == 2 && !rc_set &&
+        nk(e->left, NK_BinaryOp) && e->left->op && !strcmp(e->left->op, "+") &&
+        nk(e->left->left, NK_ArrayRef) && cval(e->left->right, &dummy) &&
+        nk(e->right, NK_ArrayRef))
+        computed = 1;
+    if (!computed && F.EXTENDED_COMPUTED_COMPARISONS && size == 2 && !rc_set &&
+        nk(e->left, NK_BinaryOp) && nk(e->right, NK_BinaryOp) &&
+        !finder_any(e->left, NK_FuncCall) && !finder_any(e->right, NK_FuncCall) &&
+        !finder_any(e->left, NK_ArrayRef) && finder_any(e->right, NK_ArrayRef))
+        computed = 1;
     if (F.WRBCMP && !strcmp(e->op, ">") && size == 1 && !rc_set && nk(e->left, NK_Cast) && nk(e->left->expr, NK_ID) && nk(e->right, NK_ID)) {
         Var *lv = g_lookup(g, e->left->expr->name);
         Var *rv = g_lookup(g, e->right->name);
@@ -642,12 +655,17 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
     /* MBRFIRST: so is a byte memory variable compared, as a word, with a computed right side (no call): the right
      * side first, then the byte is extended, and the compare is signed (both promote to int); 069 5E578, 2E572,
      * 5297C, 2C7E0. Not when the byte is still in a register from an earlier read (f_433D8 0x43542) */
-    if (!computed && F.MBRFIRST && size == 2 && !rc_set && nk(e->left, NK_ID) &&
+    if (!computed && F.EXTENDED_COMPUTED_COMPARISONS && size == 2 && !rc_set &&
+        is_unop(e->left, "-") && nk(e->left->expr, NK_ID) && is_binop(e->right, "*"))
+        computed = 1;
+    if (!computed && F.MBRFIRST && size == 2 && !rc_set &&
+        (nk(e->left, NK_ID) || (nk(e->left, NK_Cast) && nk(e->left->expr, NK_ID))) &&
         (nk(e->right, NK_BinaryOp) || (nk(e->right, NK_UnaryOp) && e->right->op && !strcmp(e->right->op, "-"))) &&
         !cval(e->right, &dummy) && !finder_any(e->right, NK_FuncCall)) {
-        Var *mv = g_lookup(g, e->left->name);
+        Node *lid = nk(e->left, NK_Cast) ? e->left->expr : e->left;
+        Var *mv = g_lookup(g, lid->name);
         if (mv && strcmp(mv->where, "mem") == 0 && mv->ty && mv->ty->size == 1 && !ty_is_bit(mv->ty) && !mv->frame &&
-            g_find_cached(g, "var", 0, 0, e->left->name, 1, NULL) < 0)
+            ((nk(e->left, NK_Cast) && nk(e->right, NK_UnaryOp) && e->right->op && !strcmp(e->right->op, "-")) || g_find_cached(g, "var", 0, 0, lid->name, 1, NULL) < 0))
             computed = 1;
     }
     if (size == 1 && !rc_set && F.BYTE8SR && byte8_var(g, e->left) &&
@@ -691,6 +709,8 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
     }
     if (rcall || rsr || computed) {
         Op rhs = g_expr(g, e->right, 2, -1, 0);
+        if (F.WIDEN_COMPARISON_BYTE_REGISTERS && strcmp(rhs.kind, "reg") == 0 && rhs.size == 1)
+            rhs = g_widen(g, rhs, 2, -1);
         int rr = g_to_some_reg(g, rhs, 2, 0);
         Op l;
         int sg;
@@ -783,6 +803,13 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
         nk(e->left->expr, NK_ID) && nk(e->right->expr, NK_ID) &&
         !strcmp(e->left->expr->name, e->right->expr->name))
         huge = 2;
+    if (!asg && !asgc && !blr && !huge && F.HUGEKRF && size == 2 && !rc_set &&
+        (is_unop(e->left, "++") || is_unop(e->left, "--")) &&
+        (nk(e->right, NK_ArrayRef) || is_unop(e->right, "*"))) {
+        Node *ra = nk(e->right, NK_ArrayRef) ? e->right->name_n : e->right->expr;
+        Type *pt = g_etype(g, ra);
+        if (pt && ty_is_ptr(pt) && pt->is_huge) huge = 1;
+    }
     /* HUGEKRF: and a word compare of a non-register variable with a read through a constant huge pointer (*(huge T *)K) */
     if (!asg && !asgc && !blr && !huge && F.HUGEKRF && size == 2 && !rc_set && nk(e->left, NK_ID) &&
         is_unop(e->right, "*") && nk(e->right->expr, NK_Cast) && cval(e->right->expr->expr, &dummy)) {
@@ -852,6 +879,10 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
             *l_out = l;
             return NULL;
         }
+    }
+    if (asg && F.ASGCOPY && size == 1 && !rc_set && nk(e->left->rvalue, NK_FuncCall)) {
+        asgc = 1;
+        asg = 0;
     }
     if (asg) {
         int vr, src;
@@ -958,7 +989,9 @@ static char *cmp_order(Gen *g, Node *e, int size, int rc_set, Type *lt, Type *rt
         if (strcmp(rhs.kind, "reg") != 0 || reg_has(g, rhs.val)) rr = g_to_some_reg(g, rhs, 2, 0);
         else rr = rhs.val;
         busy_add(g, rr);
-        l = cmp_own(g, g_expr(g, e->left, 2, -1, 0), 0);
+        l = g_expr(g, e->left, 2, -1, 0);
+        if (l.size == 1) l = g_widen(g, l, 2, -1);
+        l = cmp_own(g, l, 0);
         g_emitf(g, "cmp r%d, r%d", l.val, rr);
         g_free(g, l);
         g_free(g, op_reg(rr, 2));
@@ -1013,7 +1046,8 @@ int pdcmp_ok(Gen *g, Node *r, int size) {
     pt = g_etype(g, x);
     et = g_etype(g, r);
     if (!pt || !ty_is_ptr(pt) || pt->is_far || pt->is_huge) return 0;
-    if (!et || et->size != size || ty_is_bit(et)) return 0;
+    if (!et || ty_is_bit(et)) return 0;
+    if (et->size != size && !(F.PROMOTE_MIXED_BYTE_POINTER_COMPARE && size == 2 && et->size == 1)) return 0;
     return 1;
 }
 
@@ -1023,6 +1057,24 @@ static int have_pre;
 static Node *strip_casts(Node *n) {
     while (nk(n, NK_Cast) && n->expr) n = n->expr;
     return n;
+}
+static int aref_nonzero_off(Gen *g, Node *x) {
+    int c = 0, i;
+    Node *b;
+    x = strip_casts(x);
+    if (nk(x, NK_StructRef) && x->field && x->field->name) {
+        Type *bt = g_etype(g, x->name_n);
+        Type *st = (bt && ty_is_ptr(bt)) ? bt->base : bt;
+        if (st && strcmp(st->kind, "struct") == 0)
+            for (i = 0; i < st->nfields; i++)
+                if (st->fields[i].name && strcmp(st->fields[i].name, x->field->name) == 0)
+                    return st->fields[i].off != 0;
+    }
+    if (!nk(x, NK_ArrayRef)) return 0;
+    if (cval(x->subscript, &c) && c != 0) return 1;
+    b = strip_casts(x->name_n);
+    if (g_is_op(b, "+") && cval(b->right, &c) && c != 0) return 1;
+    return 0;
 }
 /* PDCMPL: a plain operand that needs no scratch register: a frame variable, or a member read through a register pointer variable (p->m, desugared to ((T *)p)[k] or
  * ((T *)((uint8 *)p + d))[0]) */
@@ -1232,9 +1284,40 @@ char *g_cond_leaf(Gen *g, Node *e) {
             have_pre = 0;
             if (have_l) l = held;
             else {
-                if (F.PDCMPL && !rc_set && F.PDCMP && pdcmp_ok(g, e->right, size) && pdcmpl_left(g, e->left)) {
+                if (F.PRELOAD_SPECIAL_COMPARISON_RHS && !rc_set && size == 2 &&
+                    nk(e->left, NK_ID) && lt && lt->size == 1 && lt->sign &&
+                    is_unop(e->right, "-") && nk(e->right->expr, NK_ID)) {
+                    Op rr = g_expr(g, e->right, 2, -1, 0);
+                    int r_reg = g_to_some_reg(g, rr, 2, 0);
+                    Op ll = g_expr(g, e->left, 2, -1, 0);
+                    int l_reg = g_alloc(g, 2, 1u << r_reg, 1);
+                    if (strcmp(ll.kind, "mem") == 0 && ll.size == 1)
+                        g_emitf(g, "movbs r%d, [0x%04X]", l_reg, (unsigned)ll.val & 0xFFFF);
+                    else
+                        g_to_reg(g, ll, l_reg, 2, 0);
+                    g_clobber(g, l_reg);
+                    g_emitf(g, "cmp r%d, r%d", l_reg, r_reg);
+                    g_free(g, ll);
+                    g_free(g, op_reg(l_reg, 2));
+                    g_free(g, op_reg(r_reg, 2));
+                    g->has_flags = 0;
+                    return cc_strdup(cc_ccmap(e->op, signed_));
+                }
+                if (!rc_set && F.PDCMP && pdcmp_ok(g, e->right, size) &&
+                    ((F.PDCMPL && pdcmpl_left(g, e->left)) ||
+                     (F.PRELOAD_SPECIAL_COMPARISON_RHS && size == 2 && g_etype(g, e->right)->size == 1 &&
+                      g_is_op(strip_casts(e->left), ">>") && aref_nonzero_off(g, e->right->expr)))) {
                     /* PDCMPL: the pointer of a `*x` right operand is loaded before a plain variable on the left */
                     pre_rhs = pdcmp_rhs(g, e->right->expr, -1, size);
+                    if (g_etype(g, e->right)->size == 1 && size == 2 && strcmp(pre_rhs.kind, "ind") == 0) {
+                        int pr = pre_rhs.val, t = g_alloc(g, 2, 1u << pr, 1), sg = g_etype(g, e->right)->sign;
+                        g_emitf(g, "movb rl%d, [r%d]", t, pr);
+                        g_emitf(g, "%s r%d, rl%d", sg ? "movbs" : "movbz", t, t);
+                        g_free(g, pre_rhs);
+                        g_clobber(g, t);
+                        pre_rhs = op_reg(t, 2);
+                        pre_rhs.sign = sg;
+                    }
                     have_pre = 1;
                 }
                 l = g_expr(g, e->left, size, -1, 0);
@@ -1277,7 +1360,8 @@ char *g_cond_leaf(Gen *g, Node *e) {
             l.sign = lt->sign;
         }
         if (rc_set && rc == 0 && (!strcmp(e->op, "==") || !strcmp(e->op, "!=")) &&
-            g->has_flags && g->flags_reg == l.val) {
+            g->has_flags && g->flags_reg == l.val &&
+            !(F.FNOPFL && g->nout > 0 && strcmp(g->out[g->nout - 1], "    nop") == 0)) {
             Cache *c = cache_get(g, l.val);
             if (F.CMPZPROT && c && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") && !reg_has(g, l.val) &&
                 !c->key_int && map_has(g->globals, c->name)) {
@@ -1285,11 +1369,14 @@ char *g_cond_leaf(Gen *g, Node *e) {
                 /* CMPZONCEI: only an internal-RAM byte read once is not held; an ext-RAM one still is */
                 int once = F.CMPZONCE && map_int(&g->id_count, c->name, 2) == 1 &&
                            (!F.CMPZONCEI || (gv && gv->has_addr && !gv->has_page && gv->addr >= 0xF600 && gv->addr < 0xFE00));
-                int keep = gv && (size == 1 || (F.CMPZW && 0) ||
-                                   (F.CMPZD2 && gv->addr >= 0x8000 && gv->addr < 0xC000));
+                int ext_ram = gv && ((F.DPP3_EXTERNAL_RAM ? cc_layout_ext_ram(gv->addr)
+                                                          : (gv->addr >= 0x8000 && gv->addr < 0xC000)) ||
+                                     (F.HOLD_LOW_RAM_ZERO_COMPARISONS && !gv->has_page && gv->addr < 0x4000 &&
+                                      !(gv->ty && gv->ty->is_const)));
+                int keep = gv && (size == 1 || (F.CMPZW && 0) || (F.CMPZD2 && ext_ram));
                 if (keep && !once) {
                     cache_set_how(g, l.val, "st");
-                    if (F.CMPZD2 && size == 2 && gv->addr >= 0x8000 && gv->addr < 0xC000) {
+                    if (F.CMPZD2 && size == 2 && ext_ram) {
                         g->cmpz_on[l.val] = 1;
                         g->cmpz_line[l.val] = g->nout;
                         g->cmpz_has_n[l.val] = 0;
@@ -1340,7 +1427,20 @@ char *g_cond_leaf(Gen *g, Node *e) {
                     /* PCMPR2: in a do-while test, a computed pointer on the right of a compare is formed in R2 */
                     rhs = g_expr(g, e->right, size, 2, 0);
                 } else if (F.PDCMP && pdcmp_ok(g, e->right, size)) {
-                    rhs = have_pre ? pre_rhs : pdcmp_rhs(g, e->right->expr, l.val, size);
+                    if (have_pre) {
+                        rhs = pre_rhs;
+                    } else {
+                        rhs = pdcmp_rhs(g, e->right->expr, l.val, size);
+                        if (g_etype(g, e->right)->size == 1 && size == 2 && strcmp(rhs.kind, "ind") == 0) {
+                            int pr = rhs.val, t = g_alloc(g, 2, (1u << pr) | (1u << l.val), 1), sg = g_etype(g, e->right)->sign;
+                            g_emitf(g, "movb rl%d, [r%d]", t, pr);
+                            g_emitf(g, "%s r%d, rl%d", sg ? "movbs" : "movbz", t, t);
+                            g_free(g, rhs);
+                            g_clobber(g, t);
+                            rhs = op_reg(t, 2);
+                            rhs.sign = sg;
+                        }
+                    }
                 } else {
                     rhs = g_expr(g, e->right, size, -1, 0);
                 }
@@ -1385,6 +1485,13 @@ char *g_cond_leaf(Gen *g, Node *e) {
                  * mov r5, [0x067E]; cmp r4, r5) */
                 int t = g_alloc(g, size, 0, 1);
                 g_to_reg(g, rhs, t, size, 0);
+                g_free(g, rhs);
+                rhs = op_reg(t, size);
+            }
+            if (F.REGISTER_HIGH_ADDRESS_COMPARE && size == 2 && farcmp < 0 && strcmp(rhs.kind, "imm") == 0 && rhs.val >= 0xF000 && e->op && !strcmp(e->op, "<") && is_unop(e->right, "&") && nk(e->right->expr, NK_ArrayRef)) {
+                int t = g_alloc(g, size, 0, 1);
+                g_to_reg(g, rhs, t, size, 0);
+                g_setdesc(g, t, "@imm", 2, "st", "const");
                 g_free(g, rhs);
                 rhs = op_reg(t, size);
             }
@@ -1465,7 +1572,8 @@ char *g_cond_leaf(Gen *g, Node *e) {
             g_free(g, op);
             op = op_reg(t, 1);
         }
-        if (strcmp(op.kind, "reg") != 0 || !g->has_flags || g->flags_reg != op.val)
+        if (strcmp(op.kind, "reg") != 0 || !g->has_flags || g->flags_reg != op.val ||
+            (F.FNOPFL && g->nout > 0 && strcmp(g->out[g->nout - 1], "    nop") == 0))
             g_emitf(g, "cmp%s %s, #0", op.size == 1 ? "b" : "", cc_rname(op.val, op.size ? op.size : 2));
         g_free(g, op);
         return cc_strdup("cc_NE");
@@ -1674,7 +1782,7 @@ static void huge_cmp(Gen *g, Node *e, const char *lab, int when) {
             nvec_init(&unops);
             finder_collect(e->right, NK_UnaryOp, &unops);
             for (ui = 0; ui < unops.n; ui++) {
-                if (g_is_boot_far_long_deref(g, unops.p[ui])) { has_call = 1; break; }
+                if (g_is_boot_far_long_deref(g, unops.p[ui]) || g_is_huge_long_deref(g, unops.p[ui])) { has_call = 1; break; }
             }
         }
         if (F.LCMPCALLRF && has_call && nk(e->left, NK_ID) && g_lookup(g, e->left->name) &&
@@ -1733,7 +1841,7 @@ static void huge_cmp(Gen *g, Node *e, const char *lab, int when) {
                 g_clobber(g, y.lo);
                 g_clobber(g, y.hi);
                 g_lfree(g, y);
-                g_emitf(g, "jmpr %s, %s", cc_ccmap(op, 0), lab);
+                g_emitf(g, "jmpr %s, %s", cc_ccmap(op, F.SIGNED_HUGE_POINTER_COMPARE && (!strcmp(op, "<=") || !strcmp(op, ">"))), lab);
                 return;
             }
         }
@@ -1773,11 +1881,23 @@ static int cmpv01(Gen *g, Node *e) {
 
 static int bfrp_under(Node *e) {
     while (g_is_not(e)) e = e->expr;
-    return nk(e, NK_FuncCall) && nk(e->name_n, NK_ID) && e->name_n->name && !strcmp(e->name_n->name, "_bfrp");
+    return nk(e, NK_FuncCall) && nk(e->name_n, NK_ID) && e->name_n->name &&
+           (!strcmp(e->name_n->name, "_bfrp") || !strcmp(e->name_n->name, "_bfr"));
 }
 
 static void leaf_body(Gen *g, Node *e, const char *lab, int when) {
     BitLeaf b;
+    if (F.TEST_STORED_FRAME_SIGN && nk(e, NK_BinaryOp) && e->op && !strcmp(e->op, "<") &&
+        nk(e->left, NK_ID)) {
+        int cv = 0;
+        Var *fv = g_lookup(g, e->left->name);
+        if (cval(e->right, &cv) && cv == 0 && fv && fv->frame && fv->addr == 0x10000 &&
+            fv->ty && fv->ty->size == 2 && fv->ty->sign && g->nout > 0 &&
+            strncmp(lstrip(g->out[g->nout - 1]), "mov [r0], r", 11) == 0) {
+            g_emitf(g, "%s PSW.0, %s", when ? "jb" : "jnb", lab);
+            return;
+        }
+    }
     if (F.CMPVAL && !g->cmpval_in && nk(e, NK_BinaryOp) && e->op && (!strcmp(e->op, "==") || !strcmp(e->op, "!=")) &&
         cmpv01(g, e->left) && cmpv01(g, e->right) && (cmpv01(g, e->left) == 2 || cmpv01(g, e->right) == 2)) {
         /* CMPVAL (support): == / != of two 0/1 operands (a compare and a bit or compare) compares them as words */
@@ -1931,7 +2051,10 @@ static void leaf_body(Gen *g, Node *e, const char *lab, int when) {
             /* BASGV (support): a bit assignment used as a condition is the assignment (its BMOV leaves the bit in
              * N), then jmpr cc_N / cc_NN */
             (void)g_assignment(g, e);
-            g_emitf(g, "jmpr %s, %s", when ? "cc_N" : "cc_NN", lab);
+            if (F.EQUALITY_TEST_AFTER_BMOVN && g->nout > 0 && cstarts(lstrip(g->out[g->nout - 1]), "bmovn "))
+                g_emitf(g, "jmpr %s, %s", when ? "cc_EQ" : "cc_NE", lab);
+            else
+                g_emitf(g, "jmpr %s, %s", when ? "cc_N" : "cc_NN", lab);
             return;
         }
     }
@@ -1957,7 +2080,15 @@ static void leaf_body(Gen *g, Node *e, const char *lab, int when) {
             else if (!strcmp(e->op, "==")) { yes = "cc_NN"; no = "cc_N"; }
             else if (!strcmp(e->op, "&")) { yes = "cc_ULT"; no = "cc_UGE"; }
             else { yes = "cc_V"; no = "cc_NV"; }
-            g_emitf(g, "jmpr %s, %s", when ? yes : no, lab);
+            {
+                const char *cc = when ? yes : no;
+                if (F.ALTERNATE_NEGATIVE_BIT_BRANCH && strcmp(cc, "cc_N") == 0) {
+                    g_emitf(g, "bmovn PSW.6, PSW.0");
+                    g_emitf(g, "jnb PSW.6, %s", lab);
+                    return;
+                }
+                g_emitf(g, "jmpr %s, %s", cc, lab);
+            }
             return;
         }
     }
@@ -2068,7 +2199,7 @@ static void leaf_body(Gen *g, Node *e, const char *lab, int when) {
         g_emitf(g, "%s %s, %s", (b.positive == when) ? "jb" : "jnb", b.addr, lab);
         return;
     }
-    if (F.BFPTR && b.ok && b.is_mask && nk(b.mask_expr, NK_ArrayRef) && bfrp_under(e)) {
+    if (F.BFPTR && b.ok && b.is_mask && (nk(b.mask_expr, NK_ArrayRef) || nk(b.mask_expr, NK_ID)) && bfrp_under(e)) {
         char *addr = g_bit_addr(g, b);
         g_emitf(g, "%s %s, %s", (b.positive == when) ? "jb" : "jnb", addr, lab);
         return;

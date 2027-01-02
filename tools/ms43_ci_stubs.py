@@ -176,7 +176,7 @@ def gen_boot():
 
 def main():
     if glob.glob(os.path.join(ROOT, 'roms', '*.bin')) and '--force' not in sys.argv[1:]:
-        sys.stderr.write('ms43_ci_stubs: roms/ holds stock dumps; use make extract for the real local files\n')
+        sys.stderr.write('ms43_ci_stubs: roms/ holds stock dumps; use make ms43-extract for the real local files\n')
         return 1
     t, a, b = gen_tables(), gen_app(), gen_boot()
     if a < 0:

@@ -13,7 +13,7 @@ re-encoded with the assembler at the linked address.  ROM check values are recom
 Subcommands
   link        script + sources  ->  link/out/ms<version>_code.bin, coverage map, report
   verify      link and check the published sha256 in link/hashes.json
-  all         link + verify + relocatability tests  (`make link`)
+  all         link + verify + relocatability tests  (`make ms43-link`)
   selftest    link + relocatability tests (padding inserted before objects, negative controls, overflow, DPP pages)
 
 Verification is against published hashes, not against a stock image.  The default build does not read roms/ or any
@@ -442,7 +442,10 @@ def compile_sources(snap):
         pass
     res = _compile_sources(snap)
     os.makedirs(os.path.dirname(cpath), exist_ok=True)
-    pickle.dump((key, res), open(cpath, 'wb'))
+    tmp = '%s.tmp.%d' % (cpath, os.getpid())
+    with open(tmp, 'wb') as f:
+        pickle.dump((key, res), f)
+    os.replace(tmp, cpath)
     return res
 
 class SrcMap(OrderedDict):
@@ -1205,7 +1208,7 @@ def reloc_stats(res):
     return dict(kinds)
 
 def unrelocated_scan(res):
-    """Where absolute references can hide that the link does not relocate (honest known-unknowns)."""
+    """Where absolute references can hide that the link does not relocate (known unresolved cases)."""
     out = {}
     objs = res['objs']
     lookup = lookup_factory(res['doc'])
@@ -1374,7 +1377,7 @@ def verify(res, outdir=OUT, build_images=True, log=print):
         os.makedirs(imgdir, exist_ok=True)
         _write_atomic(os.path.join(imgdir, 'ms43_%d_code.bin' % VER), img)
         _write_atomic(os.path.join(imgdir, 'ms43_%d_zerocal.bin' % VER), zc)
-        # also copy to repo images/ so `make` outputs and `make link` agree when run in sequence
+        # also copy to repo images/ so `make` outputs and `make ms43-link` agree when run in sequence
         dest = os.path.join(ROOT, 'images')
         os.makedirs(dest, exist_ok=True)
         _write_atomic(os.path.join(dest, 'ms43_%d_code.bin' % VER), img)
@@ -1799,7 +1802,7 @@ def build_report(S, doc, pack, res, tot, h, ver, st, selftests=None, boot=None):
     A('')
     A('## Known unresolved absolute references (not relocated)')
     ur = unrelocated_scan(res)
-    A('What would still break if code moved (honest residue after the data conversion):')
+    A('What would still break if code moved (remaining cases after the data conversion):')
     A('- **Constant-table objects** that might hide pointers or code (`calls/jmps seg:off` -> known object start inside `data_src:const_*` objects): ' +
       (', '.join('%s (%d B): %d' % x for x in ur['opaque_blob_far_call_candidates'][:12]) or 'none') + ('; ... (%d objects)' % len(ur['opaque_blob_far_call_candidates']) if len(ur['opaque_blob_far_call_candidates']) > 12 else ''))
     A('- **Address-valued immediates** (`mov rN,#0xNNNN` loading a table address that is then used through EXTP/EXTS/[rN]): plain numbers in the compiler output and in the disassembly. Immediates in 0x4000-0x7FFF: compiled functions %d in %d functions; carved code %d in %d objects. '
@@ -1825,7 +1828,7 @@ def build_report(S, doc, pack, res, tot, h, ver, st, selftests=None, boot=None):
             A('- %s **%s** %s' % (n, 'PASS' if ok else 'FAIL', d))
     A('')
     A('## Re-running')
-    A('`make link` (= link + verify + relocatability tests), `make link-test` (relocatability tests), `python3 tools/ms43_link.py {link|verify|all|selftest}`. '
+    A('`make ms43-link` (= link + verify + relocatability tests), `make ms43-link-test` (relocatability tests), `python3 tools/ms43_link.py {link|verify|all|selftest}`. '
       'Re-run after a source change. A new function in the sources has to be added to the link order; the linker refuses to link while a compiled object is unplaced. Default verification is the published sha256 in `link/hashes.json`.')
     return '\n'.join(L)
 

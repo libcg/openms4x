@@ -79,11 +79,16 @@ static void drop_vars(Gen *g, int incl_at) {
         c = cache_get(g, r);
         if (!c || strcmp(c->kind, "var") != 0) continue;
         if (!incl_at && c->name[0] == '@') continue;
+        if (F.HOMEPTRC && !c->key_int && c->name[0] != '@') {
+            Var *hv = map_get(&g->vars, c->name);
+            if (hv && (strcmp(hv->where, "home") == 0 || hv->frame) && hv->ty && ty_is_ptr(hv->ty))
+                continue;
+        }
         cache_del(g, r);
     }
 }
 
-static void drop_alias(Gen *g) {
+static void drop_alias_keep(Gen *g, const char *keep_name) {
     int prev = -1;
     for (;;) {
         int r = cache_iter(g, prev);
@@ -92,7 +97,14 @@ static void drop_alias(Gen *g) {
         prev = r;
         c = cache_get(g, r);
         if (!c || strcmp(c->kind, "var") != 0 || c->name[0] == '@') continue;
+        if (keep_name && strcmp(c->name, keep_name) == 0) continue;
         if (F.ROMKEEP && cache_how_is(c, "rom")) continue;
+        if (F.PTRSTKEEP && cache_how_is(c, "pst")) continue;
+        if (F.HOMEPTRC && !c->key_int) {
+            Var *hv = map_get(&g->vars, c->name);
+            if (hv && (strcmp(hv->where, "home") == 0 || hv->frame) && hv->ty && ty_is_ptr(hv->ty))
+                continue;
+        }
         /* COPYKEEP units: a store into a frame local keeps the cache entry of a byte scratch register that
          * still holds a byte variable loaded from memory, across a run of such copies (069 f_45D28 0x45E26) */
         if (F.COPYKEEP && r >= 1 && r <= 5 && c->size == 1 && cache_how_is(c, "ld") &&
@@ -448,7 +460,8 @@ void g_incdec(Gen *g, Node *lv, int d) {
     if (v->frame) {
         int sz = v->ty->size;
         int step = ty_is_ptr(v->ty) ? base_or_1(v->ty) : 1;
-        int r = g_to_some_reg(g, g_expr(g, lv, sz, -1, 0), sz, 0);
+        int cr = F.REUSE_CACHED_INCREMENT_VALUES ? g_find_cached(g, "var", 0, 0, v->name, sz, NULL) : -1;
+        int r = cr >= 0 ? cr : g_to_some_reg(g, g_expr(g, lv, sz, -1, 0), sz, 0);
         char rn[16];
         copy_txt(rn, sizeof rn, cc_rname(r, sz == 1 ? 1 : 2));
         emit_step(g, d, sz, rn, step);
@@ -741,6 +754,17 @@ static int sfr_nearfar(Gen *g, Node *a) {
             return 1;
         }
     }
+    if (F.ARRAY_ELEMENT_SFR_INDIRECT_STORES && nk(lv, NK_ArrayRef) && near_sfr_dest(d.addr) &&
+        is_unop(rv, "*") && nk(rv->expr, NK_ID)) {
+        Var *sv = g_lookup(g, rv->expr->name);
+        if (sv && !strcmp(sv->where, "reg") && sv->reg >= 12 && sv->ty &&
+            !strcmp(sv->ty->kind, "ptr") && sv->ty->base && sv->ty->base->size == 2) {
+            g_emitf(g, "mov [0x%04X], [r%d]", (unsigned)d.addr, sv->reg);
+            g_invalidate_var(g, d.name);
+            clr_flags(g);
+            return 1;
+        }
+    }
     if (F.SFRMVL && nk(lv, NK_ID) && d.addr >= 0xFE00 && d.addr <= 0xFFDF && d.v->ty &&
         d.v->ty->size == 2 && d.v->ty->is_vol) {
         if (direct_word(g, rv, &s) && s.v->ty && s.v->ty->size == 2 &&
@@ -823,10 +847,16 @@ static void pofpag(Gen *g, Node *a) {
     if (F.POFRV && tgt >= 0) Q = pof_q(g);
     else Q = g_alloc(g, 2, 0, 1);
     busy_add(g, Q);
-    if (g_is_address(g, arg)) {
+    int is_addr = g_is_address(g, arg);
+    if (is_addr) {
         const char *nm = nk(arg, NK_ID) ? arg->name : arg->expr->name;
         Var *n = g_lookup(g, nm);
         g_emitf(g, "mov r%d, #0x%04X", Q, (unsigned)n->addr);
+        if (F.CACHE_PAGE_ADDRESS_CONSTANTS) {
+            g_clobber(g, Q);
+            cache_put_const(g, Q, n->addr & 0xFFFF, 2, NULL, 0, g->stmt_no);
+            { int sk = n->addr & 0xFFFF, si; for (si = 0; si < g->nsymk && g->symk[si] != sk; si++); if (si == g->nsymk && g->nsymk < 16) g->symk[g->nsymk++] = sk; }
+        }
     } else {
         Op op = g_expr(g, arg, 2, -1, 0);
         g_to_reg(g, op, Q, 2, 0);
@@ -839,7 +869,7 @@ static void pofpag(Gen *g, Node *a) {
         g_emitf(g, "shl r%d, #1", R);
         g_emitf(g, "mov r%d, [r%d+#0xFE00]", R, R);
     }
-    g_clobber(g, Q);
+    if (!(F.CACHE_PAGE_ADDRESS_CONSTANTS && is_addr)) g_clobber(g, Q);
     g_clobber(g, R);
     if (tgt < 0) {
         st_word(g, lv, R);
@@ -1466,9 +1496,22 @@ static int elem_size(Gen *g, Node *addr) {
 
 static int fixst_keep(Gen *g, Node *addr) {
     Var *gv;
-    if (!F.FIXST || !is_binop(addr, "+") || !nk(addr->left, NK_ID) || !nk(addr->right, NK_Constant))
+    if (!F.FIXST || !is_binop(addr, "+") || !nk(addr->left, NK_ID))
         return 0;
-    if (!map_has(g->globals, addr->left->name) || map_has(&g->vars, addr->left->name)) return 0;
+    if (!nk(addr->right, NK_Constant)) {
+        Var *iv;
+        if (!F.VARIABLE_FRAME_STORE_INDICES) return 0;
+        if (!nk(addr->right, NK_ArrayRef)) {
+            if (!nk(addr->right, NK_ID)) return 0;
+            iv = map_get(&g->vars, addr->right->name);
+            if (!iv || (!iv->frame && strcmp(iv->where, "reg") != 0)) return 0;
+        }
+    }
+    if (map_has(&g->vars, addr->left->name)) {
+        Var *lv = map_get(&g->vars, addr->left->name);
+        return lv && lv->frame && lv->ty && strcmp(lv->ty->kind, "array") == 0;
+    }
+    if (!map_has(g->globals, addr->left->name)) return 0;
     gv = map_get(g->globals, addr->left->name);
     return gv && gv->ty && strcmp(gv->ty->kind, "array") == 0;
 }
@@ -1619,6 +1662,8 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
             g_clobber(g, r);
             g_free(g, op_reg(r, 2));
             drop_vars(g, 1);
+            if (F.PTRSTKEEP && !pv->ty->is_vol)
+                g_setdesc(g, r, pv->name, 2, "pst", "var");
             return;
         }
     }
@@ -1701,7 +1746,7 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
                 pb = ptr_base0(g, addr->left);
                 pd = pb != NULL;
             }
-            if (pd && F.CPZO && only_amp(g, pb->name) && set_has(&g->const_ptrs, pb->name)) {
+            if (pd && F.CPZO && !F.RETAIN_CONSTANT_POINTER_DISPLACEMENT && only_amp(g, pb->name) && set_has(&g->const_ptrs, pb->name)) {
                 pd = 0;
                 cpz = 1;
             }
@@ -1709,7 +1754,7 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
                 Type *rt = g_etype(g, addr->right);
                 Var *av = g_lookup(g, addr->left->name);
                 int aa = (av && av->has_addr) ? av->addr : 0;
-                if (rt && rt->size == 1 && av && strcmp(av->where, "mem") == 0 && aa >= 0x8000 && aa < 0xC000)
+                if (rt && rt->size == 1 && av && strcmp(av->where, "mem") == 0 && (F.DPP3_EXTERNAL_RAM ? cc_layout_ext_ram(aa) : (aa >= 0x8000 && aa < 0xC000)))
                     bix = 1;
             }
             bix = bix || cpz;
@@ -1763,7 +1808,10 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
                         map_has(&g->params, addr->left->expr->name) && cval(addr->right, &c0) && c0 == 0;
             /* ELEM0IMM: element 0 of an indexed pointer parameter (`p[0]`, the first member of `p->s`, p in
              * R12-R15) takes the constant as an immediate, as a displaced store does (R8.3b) */
-            if (!a.disp && !elem0 && (a.val >= 12 || !F.R83_NARROW)) {
+            Type *aty_z = g_etype(g, addr);
+            int volatile_null_store = F.VOLATILE_INDIRECT_ZERO_STORES && (rhs.val & 0xFFFF) == 0 &&
+                            aty_z && !strcmp(aty_z->kind, "ptr") && aty_z->base && aty_z->base->is_vol;
+            if (!a.disp && !elem0 && !volatile_null_store && (a.val >= 12 || !F.R83_NARROW)) {
                 char ind[80];
                 copy_txt(ind, sizeof ind, g_ind_text(g, a));
                 g_emitf(g, "mov %s, [0x%04X]", ind, (rhs.val & 0xFFFF) == 0 ? 0xFF1C : 0xFF1E);
@@ -1771,7 +1819,7 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
                 return;
             }
             {
-                int zo = !(F.R83_NARROW && kind_is(a, "ind") && a.val < 12) && !elem0;
+                int zo = !(F.R83_NARROW && kind_is(a, "ind") && a.val < 12) && !elem0 && !volatile_null_store;
                 int r = g_to_some_reg(g, rhs, size, zo);
                 char ind[80], rn[16], nm[16];
                 copy_txt(ind, sizeof ind, g_ind_text(g, a));
@@ -1793,8 +1841,17 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
         Var *bv;
         while (nk(base, NK_Cast)) base = base->expr;
         bv = nk(base, NK_ID) ? g_lookup(g, base->name) : NULL;
-        if (bv && strcmp(bv->where, "reg") == 0 && !set_has(&g->const_ptrs, bv->name) && (bv->reg >= 10 || (bv->reg == 9 && size == 2))) {
+        if (bv && strcmp(bv->where, "reg") == 0 && !set_has(&g->const_ptrs, bv->name) &&
+            (bv->reg >= 10 || (bv->reg == 9 && (size == 2 || (F.EXTENDED_INDIRECT_MEMORY_COPIES && rhs.val < 0xF000))))) {
             g_emitf(g, "%s [r%d], [0x%04X]", size == 1 ? "movb" : "mov", bv->reg, (unsigned)rhs.val);
+            return;
+        }
+        if (F.RELOAD_MEMORY_POINTER_FOR_STORE && bv && strcmp(bv->where, "mem") == 0 && !bv->has_page && bv->has_addr) {
+            int t = g_alloc(g, 2, 0, 1);
+            g_emitf(g, "mov r%d, [0x%04X]", t, (unsigned)bv->addr & 0xFFFF);
+            g_emitf(g, "%s [r%d], [0x%04X]", size == 1 ? "movb" : "mov", t, (unsigned)rhs.val);
+            g_clobber(g, t);
+            g_free(g, op_reg(t, 2));
             return;
         }
         if (bv && strcmp(bv->where, "reg") == 0 && set_has(&g->const_ptrs, bv->name)) {
@@ -1872,6 +1929,10 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
                 g->last_assign_src = r;
                 if (F.IDXCB && kind_is(rhs, "imm") && size == 1 && kind_is(a, "ind") && a.disp && !reg_has(g, r))
                     g_setdesc(g, r, "@idx", size, "st", "const");
+                else if (F.EXTENDED_INDIRECT_MEMORY_COPIES && kind_is(rhs, "mem") && (size == 1 || size == 2) && kind_is(a, "ind") &&
+                         a.disp >= 0x8000 && !reg_has(g, r) && g->cache[r].on && g->cache[r].how_set &&
+                         !strcmp(g->cache[r].how, "ld"))
+                    g_setdesc(g, r, g->cache[r].name, size, "st", g->cache[r].cls_set ? g->cache[r].cls : NULL);
                 g_free(g, op_reg(r, size));
                 g_free(g, a);
             }
@@ -1879,10 +1940,28 @@ static void store_indirect_body(Gen *g, Node *addr, Node *rhs_e) {
     }
 }
 
+static const char *ptr_self_copy_base(Gen *g, Node *addr, Node *rhs) {
+    Node *b;
+    Var *gv;
+    int c = 0, rc = 0;
+    while (nk(addr, NK_Cast)) addr = addr->expr;
+    if (!is_binop(addr, "+") || !cval(addr->right, &c)) return NULL;
+    b = addr->left;
+    while (nk(b, NK_Cast)) b = b->expr;
+    if (!nk(b, NK_ID) || !map_has(g->globals, b->name) || map_has(&g->vars, b->name)) return NULL;
+    if (set_has(&g->addr_taken, b->name)) return NULL;
+    gv = map_get(g->globals, b->name);
+    if (!gv || !gv->ty || !ty_is_ptr(gv->ty) || gv->ty->is_vol) return NULL;
+    if (F.TRACK_SELF_REFERENCING_STRUCT_STORES && gv->ty->base && !strcmp(gv->ty->base->kind, "struct") && cval(rhs, &rc)) return b->name;
+    if (!g->next_stmt || !name_in(g->next_stmt, b->name)) return NULL;
+    if (elem_size(g, addr) != 1 || !name_in(rhs, b->name)) return NULL;
+    return b->name;
+}
+
 static void store_indirect(Gen *g, Node *addr, Node *rhs) {
     store_indirect_body(g, addr, rhs);
     if (fixst_keep(g, addr)) return;
-    drop_alias(g);
+    drop_alias_keep(g, ptr_self_copy_base(g, addr, rhs));
 }
 
 static void binop_into(Gen *g, Var *v, const char *op, Node *rhs_e) {
@@ -1948,6 +2027,17 @@ static void binop_into(Gen *g, Var *v, const char *op, Node *rhs_e) {
         g_alu(g, op, op_reg(v->reg, size), rhs, size, v->ty->sign);
         g_free(g, rhs);
     }
+}
+
+static int stmt_uses_id(Node *n, const char *name) {
+    NVec ids;
+    int i;
+    if (!n || !name) return 0;
+    nvec_init(&ids);
+    finder_collect(n, NK_ID, &ids);
+    for (i = 0; i < ids.n; i++)
+        if (ids.p[i]->name && !strcmp(ids.p[i]->name, name)) return 1;
+    return 0;
 }
 
 static int muldiv_line(const char *s) {
@@ -2018,6 +2108,16 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
             g_emitf(g, "mov 0x%04X, %s", v->addr & 0xFFFF, cc_h16(c));
         return -1;
     }
+    if (F.DIRECT_MEMORY_TO_TOP_OF_STACK && v->frame && v->addr == 0x10000 && size == 2 && nk(rhs, NK_ID)) {
+        Var *sv = g_lookup(g, rhs->name);
+        if (sv && strcmp(sv->where, "mem") == 0 && !sv->frame && !sv->has_page && sv->ty &&
+            strcmp(sv->ty->kind, "array") != 0 && sv->ty->size == 2 &&
+            !sv->ty->is_vol && ((unsigned)sv->addr & 0xFFFF) < 0x8000 && !cached_name(g, rhs->name)) {
+            g_emitf(g, "mov [r0], [0x%04X]", (unsigned)sv->addr & 0xFFFF);
+            g_invalidate_var(g, v->name);
+            return -1;
+        }
+    }
     if (cval(rhs, &c) && !v->has_page && !v->frame &&
         !(F.PTRNULL && v->ty && ty_is_ptr(v->ty) && c == 0) &&
         ((c & mask) == 0 || (c & mask) == mask) &&
@@ -2040,7 +2140,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         if (gv && strcmp(gv->where, "mem") == 0 && gv->ty && ty_is_ptr(gv->ty) && !gv->frame && !gv->has_page) {
             int pr = g_to_some_reg(g, g_expr(g, pg, 2, -1, 0), 2, 0);
             g_emitf(g, "%s [0x%04X], [r%d]", size == 1 ? "movb" : "mov", v->addr & 0xFFFF, pr);
-            if (gv->addr < 0x8000) g_setdesc(g, pr, gv->name, 2, "rom", NULL);
+            if (gv->addr < 0x8000 && !(F.VOLATILE_LOW_ADDRESS_NOT_ROM && gv->ty->is_vol)) g_setdesc(g, pr, gv->name, 2, "rom", NULL);
             g_free(g, op_reg(pr, 2));
             g_invalidate_var(g, v->name);
             return -1;
@@ -2095,12 +2195,16 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         else
             g_emitf(g, "mov %s, %s", slot, op.mdsrc);
         if (F.MDHPROT && F.LMDPROT && strcmp(op.mdsrc, "MDH") == 0) {
-            g->has_lmd = 1;
-            g->lmd_svw = 0;
-            g->lmd_lo = 4;
-            g->lmd_hi = 5;
-            g->lmd_line = g->nout;
-            g->lmd_stmt = g->stmt_no;
+            if (g->nmd_pair >= 2 && g->md_pair[0] != 4) {
+                g->has_lmd = 0;
+            } else {
+                g->has_lmd = 1;
+                g->lmd_svw = 0;
+                g->lmd_lo = 4;
+                g->lmd_hi = 5;
+                g->lmd_line = g->nout;
+                g->lmd_stmt = g->stmt_no;
+            }
         }
         g_invalidate_var(g, v->name);
         return -1;
@@ -2156,12 +2260,25 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
         !(F.LMULDIV && r == 10 && !strncmp(lstrip(g->out[g->nout - 2]), "divlu r10", 9))) {
         char which = 0;
         if (muldiv_line(g->out[g->nout - 2]) && md_mov_line(g->out[g->nout - 1], r, &which)) {
+            const char *op_line = lstrip(g->out[g->nout - 2]);
+            int is_div = !strncmp(op_line, "div ", 4) || !strncmp(op_line, "divu ", 5);
+            int next_div = F.LOOKAHEAD_DIVISION_STORES && is_div && g->next_stmt &&
+                           nk(g->next_stmt, NK_Assignment) &&
+                           nk(g->next_stmt->rvalue, NK_BinaryOp) && g->next_stmt->rvalue->op &&
+                           !strcmp(g->next_stmt->rvalue->op, "/") &&
+                           !stmt_uses_id(g->next_stmt, v->name);
             char *ld = g_out_pop(g);
             const char *md = which == 'E' ? "MDL" : "MDH";
             g_emitf(g, "mov [0x%04X], %s", v->addr & 0xFFFF, md);
-            g_out_raw(g, ld);
             g_invalidate_var(g, v->name);
-            if (F.MDDESC) g_setdesc(g, r, v->name, 2, "st", NULL);
+            if (next_div) {
+                g->has_mdl = 0;
+                g->has_lastalloc = 1;
+                g->lastalloc = r;
+            } else {
+                g_out_raw(g, ld);
+                if (F.MDDESC) g_setdesc(g, r, v->name, 2, "st", NULL);
+            }
             g_free(g, op_reg(r, size));
             return r;
         }
@@ -2190,10 +2307,10 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
     }
     /* STCMPB: a byte store does not leave the source's flags for a following zero test (stock keeps
        cmpb after every byte store; hs is empty in both images) */
-    if (F.STCMPB && size == 1) clr_flags(g);
+    if ((F.STCMPB && size == 1) || (F.STCMPW && size == 2)) clr_flags(g);
     g_invalidate_var(g, v->name);
     if (v->ty && v->ty->is_vol && kind_is(op, "reg") && !(F.NOVOLB && size == 1 && v->addr >= 0xE000 && v->addr < 0xFE00 && (nk(rhs, NK_BinaryOp) || (nk(rhs, NK_Cast) && nk(rhs->expr, NK_BinaryOp)))) && !(F.VOLCALL && nk(rhs, NK_FuncCall)) &&
-        !(F.VOLCALLW && size == 2 && ((v->addr >= 0xE000 && v->addr < 0xE800) || (v->addr >= 0x8000 && v->addr < 0xC000)) && nk(rhs, NK_FuncCall))) {
+        !(F.VOLCALLW && size == 2 && ((v->addr >= 0xE000 && v->addr < 0xE800) || (v->addr >= 0x8000 && v->addr < 0xC000) || (F.VOLCALLWI && v->addr >= 0xC000 && v->addr < 0xFE00)) && nk(rhs, NK_FuncCall))) {
         g_setdesc(g, r, "@vol", size, "st", NULL);
         g->vol_at_on[r] = 1;
         g->vol_at[r] = g->nout;
@@ -2209,16 +2326,20 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
     if (!(v->ty && v->ty->is_vol)) {
         int vol_src = kind_is(op, "mem") && op.ty && op.ty->is_vol && !v->has_page;
         int fr, cr_call, pst = 0;
-        if (F.VOLSRC && vol_src && ((op.val >= 0x8000 && op.val < 0xC000) || (op.val >= 0xE000 && op.val < 0xE800 && g->loopdepth > 0)) && v->addr >= 0x8000 && v->addr < 0xC000 &&
+        if (F.VOLSRC && vol_src &&
+            (F.DPP3_EXTERNAL_RAM
+                 ? (cc_layout_ext_ram(op.val) && cc_layout_ext_ram(v->addr))
+                 : (((op.val >= 0x8000 && op.val < 0xC000) || (op.val >= 0xE000 && op.val < 0xE800 && g->loopdepth > 0)) &&
+                    v->addr >= 0x8000 && v->addr < 0xC000)) &&
             size == 2)
             vol_src = 0;
         fr = F.FRST && v->frame && !(F.FRPACKB && size == 1) &&
              !(F.FRWORD && size == 2 && !(v->ty && ty_is_ptr(v->ty)));
-        if (F.KEEPCONST2 && kind_is(op, "imm") && size == 2 && v->addr >= 0x8000 && v->addr < 0xC000 &&
+        if (F.KEEPCONST2 && kind_is(op, "imm") && size == 2 && (F.DPP3_EXTERNAL_RAM ? cc_layout_ext_ram(v->addr) : (v->addr >= 0x8000 && v->addr < 0xC000)) &&
             !v->has_page) {
             g_setdesc(g, r, v->name, size, "st", "const");
             cache_add_extra(g, r, op.val & 0xFFFF);
-        } else if ((F.XRNP && !cc_opt_no_xrnp() && v->addr >= 0xE000 && v->addr < 0xE800 &&
+        } else if ((F.XRNP && !cc_opt_no_xrnp() && (F.DPP3_EXTERNAL_RAM ? cc_layout_xram(v->addr) : (v->addr >= 0xE000 && v->addr < 0xE800)) &&
                     (size == 1 || F.XRNPW || (F.XRNPD && size == 2 && xrnp_deref(g, rhs))) &&
                     (!F.XRNPC || xrnp_src(g, rhs, v))) ||
                    (F.IRNP && v->addr >= 0xF600 && v->addr < 0xFE00 && size == 1 && kind_is(op, "imm") &&
@@ -2231,6 +2352,12 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
                    kind_is(op, "reg") && bwrnp_src(g, rhs)) {
             /* BWRNP: a word read through a pointer and stored to a bit-addressable RAM word leaves no descriptor:
              * the register is free for the next load (i_FDAE = p->m_40C6E; i_FDB0 = p->m_40C70) */
+            cache_del(g, r);
+        } else if (F.CACHE_INTERNAL_RAM_BITWISE_STORES && size == 2 && v->addr >= 0xF600 && v->addr < 0xFE00 &&
+                   !v->frame && !v->has_page && kind_is(op, "reg") && nk(rhs, NK_BinaryOp) &&
+                   (!strcmp(rhs->op, "|") || !strcmp(rhs->op, "&")) &&
+                   ((rhs->left && nk(rhs->left, NK_UnaryOp) && !strcmp(rhs->left->op, "~")) ||
+                    (rhs->right && nk(rhs->right, NK_UnaryOp) && !strcmp(rhs->right->op, "~")))) {
             cache_del(g, r);
         } else if (F.ALIASST && set_has(&g->addr_taken, v->name) && kind_is(op, "reg") &&
                    !(F.ALIASB && (size == 1 || F.ALIASPW) && set_has(&g->plain_aliased, v->name)) &&
@@ -2261,7 +2388,7 @@ static int assign_mem(Gen *g, Var *v, Node *rhs, int size) {
             while (nk(pb, NK_Cast)) pb = pb->expr;
             if (F.PSTNP && nk(pb, NK_ID) && map_has(g->globals, pb->name) && cval(rhs->subscript, &subc)) {
                 Var *pv = g_lookup(g, pb->name);
-                if (pv && strcmp(pv->where, "mem") == 0 && pv->ty && ty_is_ptr(pv->ty)) {
+                if (pv && strcmp(pv->where, "mem") == 0 && pv->ty && ty_is_ptr(pv->ty) && !pv->ty->is_far && !pv->ty->is_huge) {
                     g_setdesc(g, r, v->name, size, "ld", NULL);
                     pst = 1;
                 }
@@ -2598,7 +2725,7 @@ static int assign_value(Gen *g, Var *v, Node *rhs) {
             return -1;
         }
     }
-    if (F.FRMEM && size == 1 && !strcmp(v->where, "mem") && !v->has_page && !v->frame && v->ty && !v->ty->is_vol &&
+    if ((F.FRMEM || F.ALWAYS_TRACK_ARRAY_BYTE_CONSTANTS) && size == 1 && !strcmp(v->where, "mem") && !v->has_page && !v->frame && v->ty && !v->ty->is_vol &&
         nk(rhs, NK_ArrayRef) && nk(rhs->name_n, NK_Cast) && is_unop(rhs->name_n->expr, "&") &&
         nk(rhs->name_n->expr->expr, NK_ID) && cval(rhs->subscript, &fc) && fc == 0) {
         /* FRMEM refinement (load): a plain memory byte set from byte 0 of a byte-indexed view of a frame local at
@@ -3116,6 +3243,34 @@ static int compound(Gen *g, Node *a) {
                 prew = 1;
             }
         }
+        if (F.RHSPRE && F.PRELOAD_COMPOUND_INDIRECT_RHS && pre < 0 && sz == 2 && alu_mem_op(opn) &&
+            (is_unop(lv, "*") || nk(lv, NK_ArrayRef))) {
+            int ok = 0;
+            Node *re = strip_casts(rv);
+            if (is_unop(lv, "*")) {
+                Node *le = strip_casts(lv->expr);
+                Var *lvv = nk(le, NK_ID) ? g_lookup(g, le->name) : NULL;
+                if ((nk(le, NK_StructRef) || is_unop(le, "*") || nk(le, NK_ArrayRef) || (lvv && strcmp(lvv->where, "mem") == 0)) &&
+                    (nk(re, NK_UnaryOp) || nk(re, NK_StructRef) || is_unop(re, "*") || nk(re, NK_ArrayRef) || (nk(re, NK_BinaryOp) && !cval(re, &pv_c))))
+                    ok = 1;
+                else if (nk(lv->expr, NK_ID) && nk(rv, NK_BinaryOp) && !cval(rv, &pv_c)) {
+                    Var *pv = g_lookup(g, lv->expr->name);
+                    if (pv && strcmp(pv->where, "reg") == 0 && pv->ty && ty_is_ptr(pv->ty) && !pv->ty->is_far && !pv->ty->is_huge)
+                        ok = 1;
+                }
+            } else if (nk(lv, NK_ArrayRef) && nk(lv->subscript, NK_Constant) &&
+                       nk(re, NK_ArrayRef) && nk(re->subscript, NK_Constant) &&
+                       g_etype(g, re)->size == 1) {
+                ok = 1;
+            }
+            if (ok) {
+                Op po = g_expr(g, a->rvalue, 2, -1, 0);
+                if (kind_is(po, "reg") && po.size == 1) po = g_widen(g, po, 2, -1);
+                pre = g_to_some_reg(g, po, 2, 0);
+                busy_add(g, pre);
+                prew = 1;
+            }
+        }
         /* RHSCALL: `*p op= f(...)` through a register pointer: the call's value comes first, then the read-modify-write */
         if (F.RHSCALL && pre < 0 && sz == 2 && alu_mem_op(opn) && is_unop(lv, "*") && nk(lv->expr, NK_ID) &&
             nk(rv, NK_FuncCall)) {
@@ -3233,6 +3388,7 @@ static int compound(Gen *g, Node *a) {
             g_emitf(g, "%s %s, %s", sz == 1 ? "movb" : "mov", ind, rn);
             g_free(g, op_reg(r, sz));
             g_free(g, ad);
+            if (F.CLEAR_CACHE_AFTER_COMPOUND_STORE) cache_clear(g);
             return -1;
         }
     }
@@ -3384,6 +3540,45 @@ static int compound(Gen *g, Node *a) {
                 clr_flags(g);
                 return -1;
             }
+            if (F.SPECIALIZED_COMPOUND_LONG_OPS && !strcmp(opn, ">>") && !cval(a->rvalue, &c)) {
+                unsigned av = (1u << v->reg) | (1u << (v->reg + 1));
+                Op cop;
+                int cr, tmp;
+                if (F.LMDPROT && g->has_lmd && g->lmd_lo == 4 && g->lmd_stmt + 1 >= g->stmt_no)
+                    av |= (1u << 4);
+                cop = g_expr(g, a->rvalue, 2, -1, 0);
+                cr = g_to_some_reg(g, cop, 2, av);
+                tmp = g_alloc(g, 2, av | (1u << cr), 1);
+                char *l_lt = g_newlab(g), *l_done = g_newlab(g);
+                int is_s = v->ty->sign;
+                g_emitf(g, "or r%d, r%d", cr, cr);
+                g_emitf(g, "jmpr cc_EQ, %s", l_done);
+                g_emitf(g, "cmp r%d, #0x0010", cr);
+                g_emitf(g, "jmpr cc_ULT, %s", l_lt);
+                g_emitf(g, "sub r%d, #0x0010", cr);
+                g_emitf(g, "mov r%d, r%d", v->reg, v->reg + 1);
+                g_emitf(g, "%s r%d, r%d", is_s ? "ashr" : "shr", v->reg, cr);
+                if (is_s) g_emitf(g, "ashr r%d, #15", v->reg + 1);
+                else g_emitf(g, "mov r%d, [0xFF1C]", v->reg + 1);
+                g_emitf(g, "jmpr cc_UC, %s", l_done);
+                g_soft_label(g, l_lt);
+                g_emitf(g, "mov r%d, r%d", tmp, v->reg + 1);
+                g_emitf(g, "shr r%d, r%d", v->reg, cr);
+                g_emitf(g, "%s r%d, r%d", is_s ? "ashr" : "shr", v->reg + 1, cr);
+                g_emitf(g, "neg r%d", cr);
+                g_emitf(g, "add r%d, #0x0010", cr);
+                g_emitf(g, "shl r%d, r%d", tmp, cr);
+                g_emitf(g, "or r%d, r%d", v->reg, tmp);
+                g_soft_label(g, l_done);
+                g_free(g, op_reg(tmp, 2));
+                g_free(g, op_reg(cr, 2));
+                g_clobber(g, cr);
+                g_clobber(g, tmp);
+                g_clobber(g, v->reg);
+                g_clobber(g, v->reg + 1);
+                clr_flags(g);
+                return -1;
+            }
             (void)assign_value(g, v, n_binop(opn, lv, a->rvalue));
             return -1;
         }
@@ -3404,6 +3599,18 @@ static int compound(Gen *g, Node *a) {
                 g_clobber(g, v->reg + 1);
                 clr_flags(g);
                 return -1;
+            }
+            if (F.SPECIALIZED_COMPOUND_LONG_OPS && nk(a->rvalue, NK_ID)) {
+                Var *rv = g_lookup(g, a->rvalue->name);
+                if (rv && strcmp(rv->where, "mem") == 0 && !rv->frame && !rv->has_page &&
+                    rv->ty && rv->ty->size == 4 && !ty_is_ptr(rv->ty)) {
+                    g_emitf(g, "%s r%d, [0x%04X]", opn[0] == '+' ? "add" : "sub", v->reg, rv->addr & 0xFFFF);
+                    g_emitf(g, "%s r%d, [0x%04X]", opn[0] == '+' ? "addc" : "subc", v->reg + 1, (rv->addr + 2) & 0xFFFF);
+                    g_clobber(g, v->reg);
+                    g_clobber(g, v->reg + 1);
+                    clr_flags(g);
+                    return -1;
+                }
             }
         }
         if (F.HIBOP && strcmp(v->where, "reg") == 0 && v->ty->size == 1 && !byte_ok(v->reg) && alu_mem_op(opn)) {

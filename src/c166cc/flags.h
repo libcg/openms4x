@@ -264,6 +264,7 @@ typedef struct Flags {
     int EXTSMERGE;
     int HUGERFDD;
     int LCALLST;
+    int PTRKEEP;
     int CONTSTMT;
     int EXTRBITJ;
     int ASGMOVFL;
@@ -417,6 +418,11 @@ typedef struct Flags {
     int ANDLDW;
     int ORLDW;
     int MULK2;
+    int MULK3;
+    int FNOPFL;
+    int FARLDNB; /* MS42: far-indexed byte load avoids overwriting its base/page register */
+    int DIVFIRSTK; /* MS42: DIVFIRSTR also applies to integer constant dividends */
+    int ASGCOPY; /* MS42: byte (r = expr) op mem copies r into a scratch register */
     int SHLMERGE;
     int LZOR;
     int ADDRNL;
@@ -480,6 +486,16 @@ typedef struct Flags {
     int NEXTFITK;
     int CZNOREQ;
     int VOLCALLW;
+    int VOLCALLWI;
+    int HOMEPTRC;
+    int LMULBCACHE;
+    int NEGRVBIN;
+    int PTRSTKEEP;
+    int LCALLPROT;
+    int DIVMPROT;
+    int LCALLADD;
+    int STCMPW;
+    int BITKILLNF;
     int CTRB80;
     int ARGLD3V;
     int CS2RVT;
@@ -618,7 +634,8 @@ typedef struct Flags {
     int PIDXBASE;/* word array member through a pointer indexed by a byte reg var: base before index */
     int ADDIND;  /* indirect word += indexed array member through pointer: rhs address first, add r, [r] */
     int LTRARG;  /* (uint16)long_reg_var in a word call-argument expression keeps the argument register as target */
-    int PSTOREMEM;/* *p = x (p near pointer in memory, x byte in memory): mov r, [p]; movb [r], [x] */
+    int PSTOREMEM;
+    int BOOLNOTHR;/* *p = x (p near pointer in memory, x byte in memory): mov r, [p]; movb [r], [x] */
     int SW_VERSION;
     int CHAINBK;
     int BYTE8SR;
@@ -641,7 +658,99 @@ typedef struct Flags {
     int LMULDIV;
     int MEMSETLEAF;
     int TERN0CALL;
+    int LMULINL; /* MS42: inline 32x32 multiply instead of 0x0B:0xFBC2 helper */
+    int DIRECT_FLASH_ADDRESSES; /* Map flash, function, and helper addresses to their direct file offsets */
+    int LOW_CALIBRATION_SYMBOLS; /* Name bound addresses in 0x48000-0x7FFFF as calibration or flash symbols */
+    int CALIBRATION_DATA_PAGES; /* Reset DPP0-DPP3 to data pages 0x12, 0x14, 0x13, and 0x03 */
+    int DPP3_EXTERNAL_RAM; /* Use the external RAM window 0xC000-0xEFFF, XRAM 0xE000-0xE7FF, and mapped aliases */
+    int NATIVE_ASM_LABEL_ADDRESSES; /* Place native assembly labels at the address encoded in their names */
+    int CANONICAL_IMAGE_NAMES; /* Keep original function names in the emitted image */
+    int CALLS_KILL_ARGUMENT_BYTES; /* Treat byte registers R1-R5 as dead after calls */
+    int EXCLUDE_SMALL_ALU_CONSTANTS; /* Do not track small constants (0-15) as external-RAM ALU operands */
+    int SCAN_ASSIGNMENT_NODE_FIELDS; /* Scan assignment lvalue and rvalue nodes when tracking read operands */
+    int PROTECT_FAR_AND_VOLATILE_CACHES; /* Protect cached far-address, far-load, and volatile external-RAM registers */
+    int RELEASE_R2_FOR_BYTE_OPERANDS; /* Allow a requested byte operand to reuse R2 holding an external-RAM ALU constant */
+    int PROTECT_CACHES_FOR_CONST_AND_INDIRECT; /* Keep cached registers protected for constant and indirect requested operands */
+    int TRACK_MULTIPLY_REGISTER_LIFETIMES; /* Protect zero high halves and release multiply/divide register halves after their last byte use */
+    int NEXTFIT_AFTER_MDL_STORE; /* Advance next-fit allocation after storing MDL to memory */
+    int RETAIN_SCRATCH_ALU_CONSTANTS; /* Retain aged external-RAM ALU constants cached in the first scratch register */
+    int COMPARE_PRESERVES_MDL; /* Treat compare instructions as preserving the MDL register */
+    int CONSECUTIVE_LEAF_LONG_PAIRS; /* Allow leaf long locals to use any two consecutive registers */
+    int CACHE_MEMSET_ZERO; /* Cache the zero value written by an inline constant-size memset */
+    int LONG_RESET_BRANCHES_IN_LOOPS; /* Use long branches over software-reset paths involving loop breaks or watchdog sequences */
+    int CACHE_ZERO_HIGH_WORDS; /* Mark cached zero high words of long values as zero extensions */
+    int MIXED_SIGN_WORD_MULTIPLIES; /* Recognize mixed-sign variable word multiplications as 16-bit multiplies */
+    int TARGET_LONG_REGISTER_PAIRS; /* Evaluate long multiplies, shifts, and conversions directly into requested register pairs */
+    int EXTENDED_LONG_WIDENING; /* Use additional widening sequences for negated and sign-extended values */
+    int TARGETED_LONG_ARITHMETIC; /* Change evaluation order and targeting for long arithmetic expressions */
+    int SEGMENT6_ARITHMETIC_HELPERS; /* Call long division and multiplication helpers in segment 6 */
+    int REORDER_LONG_MULTIPLY_OPERANDS; /* Reorder inline long-multiply operands and protect the low product in R4 */
+    int BYTE_MOVES_FOR_LONG_SHIFT8; /* Shift a long right by eight bits using byte moves */
+    int ORDERED_LONG_SHIFT_SCRATCH; /* Choose and allocate additional temporaries for long shifts */
+    int LOAD_ZERO_FROM_ZEROS_REGISTER; /* Load zero from the ZEROS special-function register after a long left shift by 16 */
+    int HIGH_WORD_FIRST_LONG_STORES; /* Store the high word first for zero-displacement indirect long stores through low registers */
+    int EXTENDED_HUGE_POINTER_CONSTANTS; /* Load nonzero segmented huge-pointer constants and use short immediate forms */
+    int WIDEN_WORD_INTO_LONG_ASSIGNMENT; /* Use specialized widening when assigning a word variable to a long register */
+    int SEPARATE_FAR_NULL_ASSIGNMENT; /* Assign far null pointer constants through a temporary pair */
+    int TARGETED_LONG_TRUNCATION; /* Use additional targeted sequences when truncating long expressions */
+    int LOAD_SIGNED_LONG_MEMORY_SHIFTS; /* Load signed long memory values before truncating their right shifts */
+    int CACHE_BITFIELD_MASK_REGISTERS; /* Cache computed bit-field mask registers */
+    int EXTENDED_COMPUTED_COMPARISONS; /* Treat additional arithmetic comparison operands as computed values */
+    int WIDEN_COMPARISON_BYTE_REGISTERS; /* Widen byte registers evaluated on the right side of word comparisons */
+    int PRELOAD_SPECIAL_COMPARISON_RHS; /* Evaluate certain negation and indirect comparison operands first */
+    int PROMOTE_MIXED_BYTE_POINTER_COMPARE; /* Allow byte pointer operands in word pointer-dereference comparisons */
+    int HOLD_LOW_RAM_ZERO_COMPARISONS; /* Treat low near-RAM variables like external RAM when retaining zero-comparison operands */
+    int REGISTER_HIGH_ADDRESS_COMPARE; /* Load high array addresses into a register before a less-than comparison */
+    int SIGNED_HUGE_POINTER_COMPARE; /* Use signed branches for huge-pointer <= and > comparisons */
+    int TEST_STORED_FRAME_SIGN; /* Branch directly on the sign flag after storing a signed frame word */
+    int EQUALITY_TEST_AFTER_BMOVN; /* Use equality branches after an inverted bit move */
+    int ALTERNATE_NEGATIVE_BIT_BRANCH; /* Copy the negative flag to another PSW bit for certain conditional branches */
+    int IMMEDIATE_ZERO_INTO_R4; /* Load zero into R4 directly instead of copying it from R10 */
+    int DESCRIBE_VOLATILE_EXTERNAL_READS; /* Record repeated volatile word reads from the DPP3 external-RAM area */
+    int AVOID_RECENT_EXTP_REGISTERS; /* Avoid registers used by a recent extended-page instruction when widening */
+    int CACHE_FAR_INDEX_PAGES; /* Cache the high word of far indexed addresses and preserve it during widening */
+    int FAR_COMPUTED_BYTE_INDEX; /* Use specialized far addressing for computed byte indices */
+    int REUSE_INDIRECT_ADDRESS_REGISTERS; /* Reuse existing registers for indirect address operands */
+    int EXTEND_CALL_ARGUMENT_TEMPORARIES; /* Sign- or zero-extend byte temporaries used as call arguments in place */
+    int COPY_HUGE_POSTINCREMENT_POINTERS; /* Copy huge post-increment pointers before dereferencing them through EXTS */
+    int CACHE_LOW_FAR_WORD_READS; /* Record far word reads from the 0x10000-0x1FFFF range in the cache */
+    int EXTENDED_RIGHT_FIRST_EVALUATION; /* Evaluate the right operand first for additional division, addition, and subtraction patterns */
+    int SKIP_DIVISOR_FIRST_FOR_CONSTANTS; /* Skip the divisor-first path when the divisor of a variable is constant */
+    int PROTECT_DIVISION_REMAINDER_BASE; /* Mark the division result register as a live MDL value */
+    int PROTECT_CACHED_MULTIPLIERS; /* Keep cached variables used as word multipliers from being overwritten */
+    int CACHE_LOADED_BYTE_VARIABLES; /* Record byte variables loaded into low registers */
+    int REUSE_CACHED_INCREMENT_VALUES; /* Reuse cached variable values for increment and decrement */
+    int ARRAY_ELEMENT_SFR_INDIRECT_STORES; /* Support array-element forms when storing indirect values into special-function registers */
+    int CACHE_PAGE_ADDRESS_CONSTANTS; /* Track constant offsets when extracting address offsets and pages */
+    int VARIABLE_FRAME_STORE_INDICES; /* Keep stores through frame arrays indexed by variables or other array elements */
+    int RETAIN_CONSTANT_POINTER_DISPLACEMENT; /* Retain displacement when storing through a constant pointer */
+    int VOLATILE_INDIRECT_ZERO_STORES; /* Use specialized indirect stores for zero assigned through volatile pointers */
+    int EXTENDED_INDIRECT_MEMORY_COPIES; /* Allow additional memory-to-memory copies through indirect pointers */
+    int RELOAD_MEMORY_POINTER_FOR_STORE; /* Load a pointer from memory into a temporary before an indirect store */
+    int TRACK_SELF_REFERENCING_STRUCT_STORES; /* Track successive stores through the same structure pointer */
+    int DIRECT_MEMORY_TO_TOP_OF_STACK; /* Copy memory words directly to the top-of-stack frame location */
+    int VOLATILE_LOW_ADDRESS_NOT_ROM; /* Do not describe volatile low-address values as ROM constants */
+    int LOOKAHEAD_DIVISION_STORES; /* Look ahead to a following division when storing a division result */
+    int CACHE_INTERNAL_RAM_BITWISE_STORES; /* Track bitwise word results stored into internal RAM */
+    int ALWAYS_TRACK_ARRAY_BYTE_CONSTANTS; /* Enable the additional byte-array constant assignment path independently of frame-byte moves */
+    int PRELOAD_COMPOUND_INDIRECT_RHS; /* Preload right operands for compound word assignments through pointers and arrays */
+    int CLEAR_CACHE_AFTER_COMPOUND_STORE; /* Clear the value cache after an indirect compound store */
+    int SPECIALIZED_COMPOUND_LONG_OPS; /* Use specialized compound long right-shift and memory-operand sequences */
+    int DEFAULT_DPP0;
+    int DEFAULT_DPP1;
+    int DEFAULT_DPP2;
+    int DEFAULT_DPP3;
+    int EXTERNAL_RAM_START;
+    int EXTERNAL_RAM_END;
+    int XRAM_START;
+    int XRAM_END;
+    int DEFAULT_INDIRECT_CALL_ADDRESS;
+    int BACKWARD_CALL_LIMIT;
 } Flags;
 extern Flags F;
 void flags_load(void);
+int flags_option_is_known(const char *arg);
+int flags_option_record(int argc, char **argv, int a, const char *file);
+void flags_apply_file(const char *path);
+extern char *flags_address_map;
 #endif

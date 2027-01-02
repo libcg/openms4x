@@ -77,6 +77,11 @@ static Var *ensure_mem(Gen *g, const Var *of, const char *nm, Type *ft, int addr
 static Type *uint_n(int size) { return type_new("int", size, 0); }
 
 static Node *byte_ptr_plus_q(Node *p, int off, int is_far, int is_huge) {
+    if (is_huge && nk(p, NK_Cast) && is_binop(p->expr, "+")) {
+        int c1 = 0;
+        if (cval(p->expr->right, &c1))
+            return n_binop("+", p->expr->left, n_int(c1 + off));
+    }
     return n_binop("+", n_cast_t(type_ptr(uint_n(1), is_far, is_huge), p), n_int(off));
 }
 static Node *byte_ptr_plus(Node *p, int off) {
@@ -236,8 +241,13 @@ static Node *rewrite(Ds *d, Node *e) {
                 return n_index(n_id(nm), idx);
             }
             {
-                Node *base = n_cast_t(type_ptr(m.ft, 0, 0), byte_ptr_plus(visit(d, a), m.off));
-                return n_index(base, idx);
+                Node *va = visit(d, a);
+                Type *at = ty(d, va);
+                int af = (at && ty_is_ptr(at)) ? at->is_far : 0;
+                int ah = (at && ty_is_ptr(at)) ? at->is_huge : 0;
+                Node *bp = m.off ? byte_ptr_plus_q(va, m.off, af, ah) : va;
+                Node *base = n_cast_t(type_ptr(m.ft, af, ah), bp);
+                return n_index(base, have_ci ? n_int(ci * (ssz / m.ft->size)) : idx);
             }
         }
     }

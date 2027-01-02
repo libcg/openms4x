@@ -30,6 +30,14 @@ int main(int argc, char **argv) {
             cc_opt_set_no_fark2(NULL);
         } else if (strcmp(argv[a], "--no-xrnp") == 0) {
             cc_opt_set_no_xrnp(NULL);
+        } else if (strcmp(argv[a], "--no-uclim2") == 0) {
+            cc_opt_set_no_uclim2(NULL);
+        } else if (strcmp(argv[a], "--no-bytezext") == 0) {
+            cc_opt_set_no_bytezext(NULL);
+        } else if (strcmp(argv[a], "--mulk3") == 0) {
+            F.MULK3 = 1;
+        } else if (flags_option_is_known(argv[a])) {
+            a += flags_option_record(argc, argv, a, NULL) - 1;
         } else if (strcmp(argv[a], "--run") == 0 && a + 1 < argc) {
             cc_opt_add_run(NULL, argv[++a]);
         } else if (strcmp(argv[a], "--file-flags") == 0 && a + 1 < argc) {
@@ -86,7 +94,8 @@ int main(int argc, char **argv) {
             continue;
         }
         for (k = 0; k < fr.fn[i].nlines; k++)
-            printf("%s\n", fr.fn[i].lines[k]);
+            if (strcmp(fr.fn[i].lines[k], "; voidret"))
+                printf("%s\n", fr.fn[i].lines[k]);
     }
     return 0;
 }

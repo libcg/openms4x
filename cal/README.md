@@ -8,17 +8,20 @@ standard library and do not read a stock dump. Run them from the repository root
 
 | Command | What it does |
 |---|---|
-| `make` | Build the images and check their hashes (430069) |
-| `make merge DONOR=dump.bin` | Write `images/ms43_430069_merged.bin` = zero-cal image + calibration of DONOR |
-| `make test` | Run `tools/test_cal.py` (synthetic donors, checksums, refusals, all versions) |
-| `make SW_VERSION=430037 ...` | Same for 430037 |
+| `make ms430069-build` | Build the images and check their hashes (430069) |
+| `make ms43-merge DONOR=dump.bin` | Write `images/ms43_430069_merged.bin` = zero-cal image + calibration of DONOR |
+| `make ms43-test` | Run `tools/test_cal.py` (synthetic donors, checksums, refusals, all versions) |
+| `make ms430037-build` | Build the images and check their hashes (430037) |
+| `make SW_VERSION=430037 ms43-merge DONOR=dump.bin` | Merge a calibration into 430037 |
+
+The merge and test commands use `SW_VERSION` (default `430069`).
 
 Add `MERGE_FLAGS=--fix-checksums` to fix donor checksums while merging.
 Underlying tools: `tools/ms43_build.py`, `tools/ms43_merge_cal.py`
 (`--check-only`, `--fix-checksums`, `--copy-tail`, `--force`, `--strict`),
 library `tools/ms43cal.py`.
 
-A complete local link that includes `src/ms43/data/` matches the published
+A local link that includes `src/ms43/data/` matches the published
 `stock_zerocal` hash in `link/hashes.json`.
 
 ## Image layout

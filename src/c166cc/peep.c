@@ -217,7 +217,7 @@ static void scoped_markers(Lines *L) {
                 }
             }
         }
-        if (F.BYTEZEXT && i + 1 < L->n) {
+        if (F.BYTEZEXT && !cc_opt_no_bytezext() && i + 1 < L->n) {
             char c[512];
             int dd = -1, e1 = 0, d2 = -1, ss = -1, e2 = 0, hit = 0;
             sscanf(t, "movbz r%d, [0x%*x]%n", &dd, &e1);
@@ -248,12 +248,137 @@ static void scoped_markers(Lines *L) {
     }
 }
 
+
+/* SFRBMOV: a byte loaded from an SFR (0xFE00-0xFFFF, or an ESFR 0xF000-0xF1FF)
+ * and stored to an absolute memory byte, with the byte register dead after the
+ * store, is one move movb [mem], [sfr] (MS42 boot 0110C6 n_09272: movb [0xD000], CC24).
+ * Indexed stores and RAM sources keep the register copy. */
+static int reg_token_at(const char *s, const char *rn) {
+    size_t n = strlen(rn);
+    const char *p = s;
+    while ((p = strstr(p, rn)) != NULL) {
+        char b = p == s ? ' ' : p[-1];
+        char a = p[n];
+        if (!isalnum((unsigned char)b) && b != '_' && !isalnum((unsigned char)a)) return 1;
+        p += n;
+    }
+    return 0;
+}
+/* `; voidret` right before a return marks a function that returns no value,
+ * so rl4 is dead there. The marker starts in column 0, like other comments. */
+static int void_ret_before(Lines *L, int i) {
+    int j;
+    for (j = i - 1; j >= 0; j--) {
+        if (!L->s[j][0]) continue;
+        return !strcmp(L->s[j], "; voidret");
+    }
+    return 0;
+}
+static int byte_dead_after(Lines *L, int from, const char *rn) {
+    int i;
+    char word[8];
+    snprintf(word, sizeof word, "r%c", rn[2]);
+    for (i = from; i < L->n; i++) {
+        char t[512];
+        strip_copy(L->s[i], t, sizeof t);
+        if (!t[0] || t[0] == ';' || t[strlen(t)-1] == ':') continue;
+        if (!strncmp(t, "ret", 3)) return strcmp(rn, "rl4") != 0 || void_ret_before(L, i);
+        if (F.CALLS_KILL_ARGUMENT_BYTES && (!strncmp(t, "calla ", 6) || !strncmp(t, "callr ", 6) || !strncmp(t, "calls ", 6)) && rn[2] >= '1' && rn[2] <= '5') return 1;
+        if (reg_token_at(t, rn)) {
+            /* destination of a plain load/move into that byte register kills it if not also a source */
+            char dst[16];
+            const char *comma = strchr(t, ',');
+            if (comma) {
+                const char *sp = strchr(t, ' ');
+                if (sp && sp < comma) {
+                    size_t n = (size_t)(comma - sp - 1);
+                    if (n < sizeof dst) {
+                        memcpy(dst, sp + 1, n); dst[n] = 0;
+                        if ((!strcmp(dst, rn) || !strcmp(dst, word)) && !reg_token_at(comma, rn) && !reg_token_at(comma, word))
+                            return 1;
+                    }
+                }
+            }
+            return 0;
+        }
+        if (reg_token_at(t, word)) {
+            const char *comma = strchr(t, ',');
+            const char *sp = strchr(t, ' ');
+            if (comma && sp && sp < comma) {
+                char dst[16];
+                size_t n = (size_t)(comma - sp - 1);
+                if (n < sizeof dst) {
+                    memcpy(dst, sp + 1, n); dst[n] = 0;
+                    if (!strcmp(dst, word) && !reg_token_at(comma, word))
+                        return 1;
+                }
+            }
+            return 0;
+        }
+    }
+    return strcmp(rn, "rl4") != 0;
+}
+static void sfr_byte_move(Lines *L) {
+    int i;
+    for (i = 0; i + 1 < L->n; i++) {
+        char a[512], b[512], rn[8], src[16], dst[64];
+        unsigned sa = 0;
+        strip_copy(L->s[i], a, sizeof a);
+        strip_copy(L->s[i+1], b, sizeof b);
+        if (sscanf(a, "movb %7[^,], [0x%15[^]]]", rn, src) != 2) continue;
+        /* sscanf with space in format is loose; check exact */
+        {
+            char want[64];
+            snprintf(want, sizeof want, "movb %s, [0x%s]", rn, src);
+            if (strcmp(a, want)) continue;
+        }
+        if (strncmp(rn, "rl", 2) && strncmp(rn, "rh", 2)) continue;
+        if (strlen(src) != 4 || sscanf(src, "%x", &sa) != 1) continue;
+        /* ZEROS (0xFF1C) and ONES (0xFF1E) are constant SFRs; direct zero/ones
+         * stores are already emitted in asg.c, so a register load from them
+         * is intentional and must not be folded into movb [mem], ZEROS/ONES. */
+        if (sa == 0xFF1C || sa == 0xFF1E) continue;
+        if (!(sa >= 0xFE00 || (sa >= 0xF000 && sa < 0xF200))) continue;
+        if (strncmp(b, "movb [0x", 8)) continue;
+        {
+            const char *rb = strchr(b + 8, ']');
+            if (!rb || strncmp(rb, "], ", 3) || strcmp(rb + 3, rn)) continue;
+            if ((size_t)(rb - (b + 8)) >= sizeof dst) continue;
+            memcpy(dst, b + 8, (size_t)(rb - (b + 8)));
+            dst[rb - (b + 8)] = 0;
+        }
+        if (!byte_dead_after(L, i + 2, rn)) continue;
+        {
+            char nl[128];
+            snprintf(nl, sizeof nl, "    movb [0x%s], 0x%s", dst, src);
+            free(L->s[i]);
+            L->s[i] = sdup(nl);
+            lines_del(L, i + 1);
+            /* The folded form names the source by its short SFR number, so an
+             * ESFR source (0xF000-0xF1FF) needs extr #1 before the move. */
+            if (sa >= 0xF000 && sa < 0xF200) {
+                char pv[64];
+                int j = i - 1;
+                while (j >= 0 && !L->s[j][0]) j--;
+                if (j < 0 || strcmp(strip_copy(L->s[j], pv, sizeof pv), "extr #1"))
+                    lines_ins(L, i, sdup("    extr #1"));
+            }
+        }
+    }
+}
+
 char **cc_peephole(char **lines, int *n) {
 
     Lines L;
     int guard = 0;
     lines_copy(&L, lines, *n);
     scoped_markers(&L);
+    sfr_byte_move(&L);
+    {
+        int k;
+        for (k = 0; k < L.n; k++)
+            if (!strcmp(L.s[k], "; voidret")) lines_del(&L, k--);
+    }
     for (;;) {
         int changed = 0, i;
         if (++guard > 5000) {
@@ -364,8 +489,9 @@ char **cc_peephole(char **lines, int *n) {
                     int k = L.n - 1, j = k - 1, nf = 0, seen = 0;
                     char fls[16][64], fl0[64];
                     fl0[0] = 0;
-                    while (j >= 0 && ends_colon(L.s[j]) && !is_comment(L.s[j])) {
+                    while (j >= 0 && ((ends_colon(L.s[j]) && !is_comment(L.s[j])) || !strcmp(L.s[j], "; voidret"))) {
                         size_t len = strlen(L.s[j]);
+                        if (!strcmp(L.s[j], "; voidret")) { j--; continue; }
                         if (nf < 16 && len > 0 && len < 64) {
                             memcpy(fls[nf], L.s[j], len - 1);
                             fls[nf][len - 1] = 0;
@@ -397,6 +523,19 @@ char **cc_peephole(char **lines, int *n) {
                                        (lab[0] == '_' && (lab[1] == 'K' || lab[1] == 'E'));
                         /* LSWITCH: a case test of a 32-bit switch keeps its target (the default jump) */
                         if (F.LSWITCH && lab[0] == '_' && lab[1] == 'N') suppress = 1;
+                        /* Do not thread the merge jump of a boolean value materialization (mov rX,#1; jmpr L; Lf: mov rX,#0; L:) */
+                        if (!suppress && F.BOOLNOTHR && !strcmp(kind, "jmpr") && !strcmp(op, "cc_UC") && i >= 1 && i + 3 < L.n) {
+                            char p1[128], n2[128], n3[128];
+                            int r1 = -1, r2 = -1, e1 = 0, e2 = 0;
+                            strip_copy(L.s[i - 1], p1, sizeof p1);
+                            strip_copy(L.s[i + 2], n2, sizeof n2);
+                            strip_copy(L.s[i + 3], n3, sizeof n3);
+                            if (sscanf(p1, "mov r%d, #1%n", &r1, &e1) == 1 && p1[e1] == 0 &&
+                                sscanf(n2, "mov r%d, #0%n", &r2, &e2) == 1 && n2[e2] == 0 && r1 == r2 &&
+                                !strncmp(n3, lab, strlen(lab)) && n3[strlen(lab)] == ':') {
+                                suppress = 1;
+                            }
+                        }
                         if (!suppress && strcmp(lab2, lab) != 0) {
                             char head[96], dst[64];
                             snprintf(dst, sizeof dst, "%s", lab2);
@@ -477,6 +616,15 @@ char **cc_peephole(char **lines, int *n) {
                         changed = 1;
                         break;
                     }
+                }
+            }
+            if (!strncmp(t, "mov DPP0, #", 11) && i + 1 < L.n) {
+                char nb[512];
+                strip_copy(L.s[i + 1], nb, sizeof nb);
+                if (strstr(nb, "[0x") != NULL) {
+                    lines_ins(&L, i + 1, sdup("    nop"));
+                    changed = 1;
+                    break;
                 }
             }
             if ((!strncmp(t, "jmpr cc_UC", 10) || !strcmp(t, "rets") || !strcmp(t, "ret")) && i + 1 < L.n) {
@@ -813,7 +961,7 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
             char cb[128];
             unsigned sg = 0, of = 0;
             strip_copy(LONG.s[i], cb, sizeof cb);
-            if (sscanf(cb, "calls 0x%x:0x%x", &sg, &of) == 2 && sg == 0 && of >= 0xE000) {
+            if (sscanf(cb, "calls 0x%x:0x%x", &sg, &of) == 2 && sg == 0 && of >= 0xC000) {
                 int *nw = realloc(dppw, ((size_t)LONG.n + 1) * sizeof(int));
                 if (!nw) cc_raise("out of memory");
                 dppw = nw;
@@ -830,7 +978,7 @@ char **cc_relax(char **lines, int n, int org, int *nout) {
         e = tpc > a ? tpc - (a + ls) : (a + ss) - tpc;
         lim = !strcmp(brs[i].kind, "jmpr") ? (tpc > a ? 246 : 248) : 240;
         if (uclim && !strcmp(brs[i].kind, "jmpr") && !strcmp(brs[i].op, "cc_UC") && tpc > a)
-            lim = F.UCLIM2 ? 246 : 242;
+            lim = (F.UCLIM2 && !cc_opt_no_uclim2()) ? 246 : 242;
         /* BITLIM2: a forward JB/JNB keeps its short form up to E = 242 */
         if (F.BITLIM2 && strcmp(brs[i].kind, "jmpr") && tpc > a)
             lim = 242;

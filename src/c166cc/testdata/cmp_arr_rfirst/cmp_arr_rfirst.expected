@@ -1,0 +1,17 @@
+mov r4, r12
+movbz r4, rl4
+mov r5, r4
+shl r5, #2
+sub r5, r4
+shl r5, #1
+movb rl4, [r5+#0xD504]
+movbz r4, rl4
+and r4, #0x0030
+movbz r5, [0xD4E3]
+and r5, #0x0030
+cmp r5, r4
+jmpr cc_NE, _L1
+movb rl4, #1
+movb [0xD4FE], rl4
+_L1:
+rets

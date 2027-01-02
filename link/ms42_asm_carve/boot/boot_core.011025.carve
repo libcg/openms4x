@@ -1,0 +1,42 @@
+; Structural layout for src/ms42/boot/asm/boot_core.asm (011025) (zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make ms42-extract
+O 0x00660 1118 n_00660 code asm    ; 011025: 0x00660
+I*414
+O 0x00ABE 4 n_00ABE code asm    ; 011025: 0x00ABE
+I*2
+O 0x010B0 58 n_010B0 code asm    ; 011025: 0x010B0
+I*19
+O 0x01330 56 n_01330 code asm    ; 011025: 0x01330
+I*26
+O 0x013C6 48 n_013C6 code asm    ; 011025: 0x013C6
+I*17
+O 0x0195C 34 n_0195C code asm    ; 011025: 0x0195C
+I*11
+O 0x0197E 32 n_0197E code asm    ; 011025: 0x0197E
+I*11
+O 0x02ED8 336 n_02ED8 code asm    ; 011025: 0x02ED8
+I*122
+O 0x0302A 336 n_0302A code asm    ; 011025: 0x0302A
+I*112
+O 0x0317C 14 n_0317C code asm    ; 011025: 0x0317C
+I*7
+O 0x0318A 28 n_0318A code asm    ; 011025: 0x0318A
+I*14
+O 0x031A6 6 n_031A6 code asm    ; 011025: 0x031A6
+I*3
+O 0x031AC 14 n_031AC code asm    ; 011025: 0x031AC
+I*7
+O 0x031BA 14 n_031BA code asm    ; 011025: 0x031BA
+I*7
+O 0x031C8 102 n_031C8 code asm    ; 011025: 0x031C8
+I*38
+O 0x0322E 26 n_0322E code asm    ; 011025: 0x0322E
+I*9
+O 0x03248 130 n_03248 code asm    ; 011025: 0x03248
+I*46
+O 0x032CC 42 n_032CC code asm    ; 011025: 0x032CC
+I*11
+O 0x032F8 42 n_032F8 code asm    ; 011025: 0x032F8
+I*11
+O 0x03324 42 n_03324 code asm    ; 011025: 0x03324
+I*11

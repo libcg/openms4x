@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/pswflg_61412.s (SW_VERSION 430064; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x5DC96 f_61412:    ; 430069: 0x61412
 I
 I 1=![ZEROS]

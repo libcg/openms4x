@@ -10,7 +10,7 @@
 
 static int on;
 static int ready;
-static Map code_m, data_m, imm_m, bits_m, native_m, none_m;
+static Map code_m, data_m, imm_m, bits_m, native_m, none_m, ext_ram_m, xram_m;
 
 static void maps_reset(void) {
     if (!ready) {
@@ -20,6 +20,8 @@ static void maps_reset(void) {
         map_init(&bits_m);
         map_init(&native_m);
         map_init(&none_m);
+        map_init(&ext_ram_m);
+        map_init(&xram_m);
         ready = 1;
     } else {
         map_clear(&code_m);
@@ -28,6 +30,8 @@ static void maps_reset(void) {
         map_clear(&bits_m);
         map_clear(&native_m);
         map_clear(&none_m);
+        map_clear(&ext_ram_m);
+        map_clear(&xram_m);
     }
 }
 
@@ -120,6 +124,12 @@ static void put_hex(Map *m, const char *ks, const char *vs) {
     int v = (int)strtol(vs, NULL, 16);
     snprintf(key, sizeof key, "%X", k);
     map_put_int(m, key, v);
+    if (m == &data_m && k >= 0xC000 && k < 0xF000 && v >= 0xF600 && v < 0xFE00) {
+        char vkey[16];
+        snprintf(vkey, sizeof vkey, "%X", v);
+        set_add(&ext_ram_m, vkey);
+        if (k >= 0xE000 && k < 0xE800) set_add(&xram_m, vkey);
+    }
 }
 
 static void parse_hex_obj(const char **p, Map *m) {
@@ -287,6 +297,11 @@ void cc_vmap_boot_source(int is_boot) { boot_src = is_boot; }
 void cc_vmap_load(int ver) {
     maps_reset();
     on = 0;
+    if (flags_address_map) {
+        load_one(flags_address_map, 0, 1);
+        on = 1;
+        return;
+    }
     if (ver == 430069) return;
     if (ver == 430070 && boot_src) ver = 430037;
     if (ver == 430037) {
@@ -307,6 +322,9 @@ void cc_vmap_load(int ver) {
     } else if (ver == 430070) {
         load_one("link/v70-addrs.json", 0, 1);
         load_one("link/v70-derived.json", 1, 0);
+    } else if (F.DIRECT_FLASH_ADDRESSES || F.DPP3_EXTERNAL_RAM || F.CALIBRATION_DATA_PAGES ||
+               F.LOW_CALIBRATION_SYMBOLS || F.NATIVE_ASM_LABEL_ADDRESSES || F.CANONICAL_IMAGE_NAMES) {
+        return; /* Explicit memory layout; no address map was supplied. */
     } else {
         cc_raise("unsupported SW_VERSION %d (expected 430069, 430066, 430064, 430056, 430055, 430070 or 430037)", ver);
     }
@@ -355,8 +373,33 @@ void cc_vmap_data(int ph, int bit, int has_bit, const char *name, int *oph, int 
 char *cc_vmap_helper(int seg, int off16) {
     int f, ph;
     if (!on) return cc_strf("calls 0x%02X:0x%04X", seg & 0xFF, off16 & 0xFFFF);
-    f = cc_vmap_code(((seg << 16) | (off16 & 0xFFFF)) - (seg >= 8 ? 0x80000 : 0), "helper");
-    ph = f < 0x10000 ? f : f + 0x80000;
+    if (F.DIRECT_FLASH_ADDRESSES) {
+        f = cc_vmap_code((seg << 16) | (off16 & 0xFFFF), "helper");
+        ph = f;
+    } else {
+        f = cc_vmap_code(((seg << 16) | (off16 & 0xFFFF)) - (seg >= 8 ? 0x80000 : 0), "helper");
+        ph = f < 0x10000 ? f : f + 0x80000;
+    }
     return cc_strf("calls 0x%02X:0x%04X", (ph >> 16) & 0xFF, ph & 0xFFFF);
+}
+
+int cc_layout_ext_ram(int addr) {
+    if (addr >= F.EXTERNAL_RAM_START && addr < F.EXTERNAL_RAM_END) return 1;
+    if (on && addr >= 0xF600 && addr < 0xFE00) {
+        char key[16];
+        key_of(addr, key, sizeof key);
+        if (set_has(&ext_ram_m, key)) return 1;
+    }
+    return 0;
+}
+
+int cc_layout_xram(int addr) {
+    if (addr >= F.XRAM_START && addr < F.XRAM_END) return 1;
+    if (on && addr >= 0xF600 && addr < 0xFE00) {
+        char key[16];
+        key_of(addr, key, sizeof key);
+        if (set_has(&xram_m, key)) return 1;
+    }
+    return 0;
 }
 

@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/pswmix_6128A.s (SW_VERSION 430055; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x594D8 f_6128A:    ; 430069: 0x6128A
 I*3
 I 1=!pswmix_start

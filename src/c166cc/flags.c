@@ -1,3 +1,4 @@
+#include "c166cc.h"
 #include "flags.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,6 +16,9 @@ static int env_int(const char *n, int def) {
     const char *v = getenv(n);
     return v ? atoi(v) : def;
 }
+static void flags_apply_global(void);
+char *flags_address_map;
+
 void flags_load(void) {
     F.RVLEFT = env_on("RVLEFT", 1);
     F.INCPTR = env_on("INCPTR", 1);
@@ -292,6 +296,7 @@ void flags_load(void) {
     F.EXTSMERGE = env_on("C166CC_EXTSMERGE", 1);
     F.HUGERFDD = env_on("C166CC_HUGERFDD", 1);
     F.LCALLST = env_on("C166CC_LCALLST", 1);
+    F.PTRKEEP = env_on("C166CC_PTRKEEP", 1);
     F.CONTSTMT = env_on("C166CC_CONTSTMT", 1);
     F.EXTRBITJ = env_on("C166CC_EXTRBITJ", 1);
     F.ASGMOVFL = env_on("C166CC_ASGMOVFL", 1);
@@ -445,6 +450,11 @@ void flags_load(void) {
     F.ANDLDW = env_on("C166CC_ANDLDW", 0);
     F.ORLDW = env_on("C166CC_ORLDW", 1);
     F.MULK2 = env_on("C166CC_MULK2", 1);
+    F.MULK3 = env_on("C166CC_MULK3", 0);
+    F.FNOPFL = env_on("C166CC_FNOPFL", 0);
+    F.FARLDNB = env_on("C166CC_FARLDNB", 0);
+    F.DIVFIRSTK = env_on("C166CC_DIVFIRSTK", 0);
+    F.ASGCOPY = env_on("C166CC_ASGCOPY", 0);
     F.SHLMERGE = env_on("C166CC_SHLMERGE", 1);
     F.LZOR = env_on("C166CC_LZOR", 1);
     F.ADDRNL = env_on("C166CC_ADDRNL", 1);
@@ -508,6 +518,14 @@ void flags_load(void) {
     F.NEXTFITK = env_on("C166CC_NEXTFITK", 1);
     F.CZNOREQ = env_on("C166CC_CZNOREQ", 1);
     F.VOLCALLW = env_on("C166CC_VOLCALLW", 1);
+    F.VOLCALLWI = env_on("C166CC_VOLCALLWI", 0);
+    F.HOMEPTRC = env_on("C166CC_HOMEPTRC", 0);
+    F.LMULBCACHE = env_on("C166CC_LMULBCACHE", 0);
+    F.NEGRVBIN = env_on("C166CC_NEGRVBIN", 0);
+    F.PTRSTKEEP = env_on("C166CC_PTRSTKEEP", 0);
+    F.LCALLPROT = env_on("C166CC_LCALLPROT", 0);
+    F.DIVMPROT = env_on("C166CC_DIVMPROT", 0);
+    F.LCALLADD = env_on("C166CC_LCALLADD", 0);
     F.CTRB80 = env_on("C166CC_CTRB80", 1);
     F.CALLSAVE2 = env_on("C166CC_CALLSAVE2", 1);
     F.ARGLD3V = env_on("C166CC_ARGLD3V", 1);
@@ -658,11 +676,105 @@ void flags_load(void) {
         else if (strcmp(v, "430064") == 0) F.SW_VERSION = 430064;
         else if (strcmp(v, "430055") == 0) F.SW_VERSION = 430055;
         else if (strcmp(v, "430070") == 0) F.SW_VERSION = 430070;
+        else if (strcmp(v, "0110C6") == 0 || strcmp(v, "0x0110C6") == 0) F.SW_VERSION = 0x0110C6;
+        else if (strcmp(v, "0110AD") == 0 || strcmp(v, "0x0110AD") == 0) F.SW_VERSION = 0x0110AD;
+        else if (strcmp(v, "0110AB") == 0 || strcmp(v, "0x0110AB") == 0) F.SW_VERSION = 0x0110AB;
+        else if (strcmp(v, "011025") == 0 || strcmp(v, "0x011025") == 0) F.SW_VERSION = 0x011025;
         else {
-            fprintf(stderr, "c166cc: invalid SW_VERSION=%s (expected 430069, 430066, 430064, 430056, 430055, 430070 or 430037)\n", v);
+            fprintf(stderr, "c166cc: invalid SW_VERSION=%s (expected MS43 430037..430070 or MS42 011025/0110AB/0110AD/0110C6)\n", v);
             exit(2);
         }
     }
+    F.STCMPW = 0;
+    F.BITKILLNF = 0;
+    F.LMULINL = 0;
+    F.DIRECT_FLASH_ADDRESSES = 0;
+    F.LOW_CALIBRATION_SYMBOLS = 0;
+    F.CALIBRATION_DATA_PAGES = 0;
+    F.DPP3_EXTERNAL_RAM = 0;
+    F.NATIVE_ASM_LABEL_ADDRESSES = 0;
+    F.CANONICAL_IMAGE_NAMES = 0;
+    F.CALLS_KILL_ARGUMENT_BYTES = 0;
+    F.EXCLUDE_SMALL_ALU_CONSTANTS = 0;
+    F.SCAN_ASSIGNMENT_NODE_FIELDS = 0;
+    F.PROTECT_FAR_AND_VOLATILE_CACHES = 0;
+    F.RELEASE_R2_FOR_BYTE_OPERANDS = 0;
+    F.PROTECT_CACHES_FOR_CONST_AND_INDIRECT = 0;
+    F.TRACK_MULTIPLY_REGISTER_LIFETIMES = 0;
+    F.NEXTFIT_AFTER_MDL_STORE = 0;
+    F.RETAIN_SCRATCH_ALU_CONSTANTS = 0;
+    F.COMPARE_PRESERVES_MDL = 0;
+    F.CONSECUTIVE_LEAF_LONG_PAIRS = 0;
+    F.CACHE_MEMSET_ZERO = 0;
+    F.LONG_RESET_BRANCHES_IN_LOOPS = 0;
+    F.CACHE_ZERO_HIGH_WORDS = 0;
+    F.MIXED_SIGN_WORD_MULTIPLIES = 0;
+    F.TARGET_LONG_REGISTER_PAIRS = 0;
+    F.EXTENDED_LONG_WIDENING = 0;
+    F.TARGETED_LONG_ARITHMETIC = 0;
+    F.SEGMENT6_ARITHMETIC_HELPERS = 0;
+    F.REORDER_LONG_MULTIPLY_OPERANDS = 0;
+    F.BYTE_MOVES_FOR_LONG_SHIFT8 = 0;
+    F.ORDERED_LONG_SHIFT_SCRATCH = 0;
+    F.LOAD_ZERO_FROM_ZEROS_REGISTER = 0;
+    F.HIGH_WORD_FIRST_LONG_STORES = 0;
+    F.EXTENDED_HUGE_POINTER_CONSTANTS = 0;
+    F.WIDEN_WORD_INTO_LONG_ASSIGNMENT = 0;
+    F.SEPARATE_FAR_NULL_ASSIGNMENT = 0;
+    F.TARGETED_LONG_TRUNCATION = 0;
+    F.LOAD_SIGNED_LONG_MEMORY_SHIFTS = 0;
+    F.CACHE_BITFIELD_MASK_REGISTERS = 0;
+    F.EXTENDED_COMPUTED_COMPARISONS = 0;
+    F.WIDEN_COMPARISON_BYTE_REGISTERS = 0;
+    F.PRELOAD_SPECIAL_COMPARISON_RHS = 0;
+    F.PROMOTE_MIXED_BYTE_POINTER_COMPARE = 0;
+    F.HOLD_LOW_RAM_ZERO_COMPARISONS = 0;
+    F.REGISTER_HIGH_ADDRESS_COMPARE = 0;
+    F.SIGNED_HUGE_POINTER_COMPARE = 0;
+    F.TEST_STORED_FRAME_SIGN = 0;
+    F.EQUALITY_TEST_AFTER_BMOVN = 0;
+    F.ALTERNATE_NEGATIVE_BIT_BRANCH = 0;
+    F.IMMEDIATE_ZERO_INTO_R4 = 0;
+    F.DESCRIBE_VOLATILE_EXTERNAL_READS = 0;
+    F.AVOID_RECENT_EXTP_REGISTERS = 0;
+    F.CACHE_FAR_INDEX_PAGES = 0;
+    F.FAR_COMPUTED_BYTE_INDEX = 0;
+    F.REUSE_INDIRECT_ADDRESS_REGISTERS = 0;
+    F.EXTEND_CALL_ARGUMENT_TEMPORARIES = 0;
+    F.COPY_HUGE_POSTINCREMENT_POINTERS = 0;
+    F.CACHE_LOW_FAR_WORD_READS = 0;
+    F.EXTENDED_RIGHT_FIRST_EVALUATION = 0;
+    F.SKIP_DIVISOR_FIRST_FOR_CONSTANTS = 0;
+    F.PROTECT_DIVISION_REMAINDER_BASE = 0;
+    F.PROTECT_CACHED_MULTIPLIERS = 0;
+    F.CACHE_LOADED_BYTE_VARIABLES = 0;
+    F.REUSE_CACHED_INCREMENT_VALUES = 0;
+    F.ARRAY_ELEMENT_SFR_INDIRECT_STORES = 0;
+    F.CACHE_PAGE_ADDRESS_CONSTANTS = 0;
+    F.VARIABLE_FRAME_STORE_INDICES = 0;
+    F.RETAIN_CONSTANT_POINTER_DISPLACEMENT = 0;
+    F.VOLATILE_INDIRECT_ZERO_STORES = 0;
+    F.EXTENDED_INDIRECT_MEMORY_COPIES = 0;
+    F.RELOAD_MEMORY_POINTER_FOR_STORE = 0;
+    F.TRACK_SELF_REFERENCING_STRUCT_STORES = 0;
+    F.DIRECT_MEMORY_TO_TOP_OF_STACK = 0;
+    F.VOLATILE_LOW_ADDRESS_NOT_ROM = 0;
+    F.LOOKAHEAD_DIVISION_STORES = 0;
+    F.CACHE_INTERNAL_RAM_BITWISE_STORES = 0;
+    F.ALWAYS_TRACK_ARRAY_BYTE_CONSTANTS = 0;
+    F.PRELOAD_COMPOUND_INDIRECT_RHS = 0;
+    F.CLEAR_CACHE_AFTER_COMPOUND_STORE = 0;
+    F.SPECIALIZED_COMPOUND_LONG_OPS = 0;
+    F.DEFAULT_DPP0 = 0;
+    F.DEFAULT_DPP1 = 0;
+    F.DEFAULT_DPP2 = 0;
+    F.DEFAULT_DPP3 = 0;
+    F.EXTERNAL_RAM_START = 0;
+    F.EXTERNAL_RAM_END = 0;
+    F.XRAM_START = 0;
+    F.XRAM_END = 0;
+    F.DEFAULT_INDIRECT_CALL_ADDRESS = 0;
+    F.BACKWARD_CALL_LIMIT = 0;
     F.CHAINBK = env_on("C166CC_CHAINBK", 1);
     F.BYTE8SR = env_on("C166CC_BYTE8SR", 1);
     F.LIRAMK = env_on("C166CC_LIRAMK", 1);
@@ -684,4 +796,325 @@ void flags_load(void) {
     F.LMULDIV = env_on("C166CC_LMULDIV", 1);
     F.MEMSETLEAF = env_on("C166CC_MEMSETLEAF", 1);
     F.TERN0CALL = env_on("C166CC_TERN0CALL", 1);
+
+    /* Preserve the merge jump when materializing a boolean value only if requested. */
+    F.BOOLNOTHR = env_on("C166CC_BOOLNOTHR", 0);
+    flags_apply_global();
+}
+
+typedef struct {
+    const char *option;
+    int *value;
+    int enabled_value;
+    int group;
+} FeatureOption;
+
+enum { GROUP_NONE, GROUP_CODEGEN, GROUP_LAYOUT };
+typedef struct {
+    char *file;
+    char *name;
+    char *value;
+} RecordedOption;
+static RecordedOption *recorded;
+static int nrecorded;
+
+static void option_error(const char *name, const char *value) {
+    fprintf(stderr, "c166cc: invalid value %s for %s\n", value ? value : "(missing)", name);
+    exit(2);
+}
+
+static int parse_number(const char *s, const char *name) {
+    char *end;
+    long n;
+    if (!s || !*s) { option_error(name, s); return 0; }
+    n = strtol(s, &end, 0);
+    if (*end || n <= 0 || n > 0xFFFFFF) option_error(name, s);
+    return (int)n;
+}
+
+static FeatureOption features[] = {
+    {"--direct-flash-addresses", &F.DIRECT_FLASH_ADDRESSES, 1, GROUP_LAYOUT},
+    {"--low-calibration-symbols", &F.LOW_CALIBRATION_SYMBOLS, 1, GROUP_LAYOUT},
+    {"--calibration-data-pages", &F.CALIBRATION_DATA_PAGES, 1, GROUP_LAYOUT},
+    {"--dpp3-external-ram", &F.DPP3_EXTERNAL_RAM, 1, GROUP_LAYOUT},
+    {"--native-asm-label-addresses", &F.NATIVE_ASM_LABEL_ADDRESSES, 1, GROUP_LAYOUT},
+    {"--canonical-image-names", &F.CANONICAL_IMAGE_NAMES, 1, GROUP_NONE},
+    {"--calls-kill-argument-bytes", &F.CALLS_KILL_ARGUMENT_BYTES, 1, GROUP_CODEGEN},
+    {"--exclude-small-alu-constants", &F.EXCLUDE_SMALL_ALU_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--scan-assignment-node-fields", &F.SCAN_ASSIGNMENT_NODE_FIELDS, 1, GROUP_CODEGEN},
+    {"--protect-far-and-volatile-caches", &F.PROTECT_FAR_AND_VOLATILE_CACHES, 1, GROUP_CODEGEN},
+    {"--release-r2-for-byte-operands", &F.RELEASE_R2_FOR_BYTE_OPERANDS, 1, GROUP_CODEGEN},
+    {"--protect-caches-for-const-and-indirect", &F.PROTECT_CACHES_FOR_CONST_AND_INDIRECT, 1, GROUP_CODEGEN},
+    {"--track-multiply-register-lifetimes", &F.TRACK_MULTIPLY_REGISTER_LIFETIMES, 1, GROUP_CODEGEN},
+    {"--nextfit-after-mdl-store", &F.NEXTFIT_AFTER_MDL_STORE, 1, GROUP_CODEGEN},
+    {"--retain-scratch-alu-constants", &F.RETAIN_SCRATCH_ALU_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--compare-preserves-mdl", &F.COMPARE_PRESERVES_MDL, 1, GROUP_CODEGEN},
+    {"--consecutive-leaf-long-pairs", &F.CONSECUTIVE_LEAF_LONG_PAIRS, 1, GROUP_CODEGEN},
+    {"--cache-memset-zero", &F.CACHE_MEMSET_ZERO, 1, GROUP_CODEGEN},
+    {"--long-reset-branches-in-loops", &F.LONG_RESET_BRANCHES_IN_LOOPS, 1, GROUP_CODEGEN},
+    {"--cache-zero-high-words", &F.CACHE_ZERO_HIGH_WORDS, 1, GROUP_CODEGEN},
+    {"--mixed-sign-word-multiplies", &F.MIXED_SIGN_WORD_MULTIPLIES, 1, GROUP_CODEGEN},
+    {"--target-long-register-pairs", &F.TARGET_LONG_REGISTER_PAIRS, 1, GROUP_CODEGEN},
+    {"--extended-long-widening", &F.EXTENDED_LONG_WIDENING, 1, GROUP_CODEGEN},
+    {"--targeted-long-arithmetic", &F.TARGETED_LONG_ARITHMETIC, 1, GROUP_CODEGEN},
+    {"--segment6-arithmetic-helpers", &F.SEGMENT6_ARITHMETIC_HELPERS, 1, GROUP_CODEGEN},
+    {"--reorder-long-multiply-operands", &F.REORDER_LONG_MULTIPLY_OPERANDS, 1, GROUP_CODEGEN},
+    {"--byte-moves-for-long-shift8", &F.BYTE_MOVES_FOR_LONG_SHIFT8, 1, GROUP_CODEGEN},
+    {"--ordered-long-shift-scratch", &F.ORDERED_LONG_SHIFT_SCRATCH, 1, GROUP_CODEGEN},
+    {"--load-zero-from-zeros-register", &F.LOAD_ZERO_FROM_ZEROS_REGISTER, 1, GROUP_CODEGEN},
+    {"--high-word-first-long-stores", &F.HIGH_WORD_FIRST_LONG_STORES, 1, GROUP_CODEGEN},
+    {"--extended-huge-pointer-constants", &F.EXTENDED_HUGE_POINTER_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--widen-word-into-long-assignment", &F.WIDEN_WORD_INTO_LONG_ASSIGNMENT, 1, GROUP_CODEGEN},
+    {"--separate-far-null-assignment", &F.SEPARATE_FAR_NULL_ASSIGNMENT, 1, GROUP_CODEGEN},
+    {"--targeted-long-truncation", &F.TARGETED_LONG_TRUNCATION, 1, GROUP_CODEGEN},
+    {"--load-signed-long-memory-shifts", &F.LOAD_SIGNED_LONG_MEMORY_SHIFTS, 1, GROUP_CODEGEN},
+    {"--cache-bitfield-mask-registers", &F.CACHE_BITFIELD_MASK_REGISTERS, 1, GROUP_CODEGEN},
+    {"--extended-computed-comparisons", &F.EXTENDED_COMPUTED_COMPARISONS, 1, GROUP_CODEGEN},
+    {"--widen-comparison-byte-registers", &F.WIDEN_COMPARISON_BYTE_REGISTERS, 1, GROUP_CODEGEN},
+    {"--preload-special-comparison-rhs", &F.PRELOAD_SPECIAL_COMPARISON_RHS, 1, GROUP_CODEGEN},
+    {"--promote-mixed-byte-pointer-compare", &F.PROMOTE_MIXED_BYTE_POINTER_COMPARE, 1, GROUP_CODEGEN},
+    {"--hold-low-ram-zero-comparisons", &F.HOLD_LOW_RAM_ZERO_COMPARISONS, 1, GROUP_CODEGEN},
+    {"--register-high-address-compare", &F.REGISTER_HIGH_ADDRESS_COMPARE, 1, GROUP_CODEGEN},
+    {"--signed-huge-pointer-compare", &F.SIGNED_HUGE_POINTER_COMPARE, 1, GROUP_CODEGEN},
+    {"--test-stored-frame-sign", &F.TEST_STORED_FRAME_SIGN, 1, GROUP_CODEGEN},
+    {"--equality-test-after-bmovn", &F.EQUALITY_TEST_AFTER_BMOVN, 1, GROUP_CODEGEN},
+    {"--alternate-negative-bit-branch", &F.ALTERNATE_NEGATIVE_BIT_BRANCH, 1, GROUP_CODEGEN},
+    {"--immediate-zero-into-r4", &F.IMMEDIATE_ZERO_INTO_R4, 1, GROUP_CODEGEN},
+    {"--describe-volatile-external-reads", &F.DESCRIBE_VOLATILE_EXTERNAL_READS, 1, GROUP_CODEGEN},
+    {"--avoid-recent-extp-registers", &F.AVOID_RECENT_EXTP_REGISTERS, 1, GROUP_CODEGEN},
+    {"--cache-far-index-pages", &F.CACHE_FAR_INDEX_PAGES, 1, GROUP_CODEGEN},
+    {"--far-computed-byte-index", &F.FAR_COMPUTED_BYTE_INDEX, 1, GROUP_CODEGEN},
+    {"--reuse-indirect-address-registers", &F.REUSE_INDIRECT_ADDRESS_REGISTERS, 1, GROUP_CODEGEN},
+    {"--extend-call-argument-temporaries", &F.EXTEND_CALL_ARGUMENT_TEMPORARIES, 1, GROUP_CODEGEN},
+    {"--copy-huge-postincrement-pointers", &F.COPY_HUGE_POSTINCREMENT_POINTERS, 1, GROUP_CODEGEN},
+    {"--cache-low-far-word-reads", &F.CACHE_LOW_FAR_WORD_READS, 1, GROUP_CODEGEN},
+    {"--extended-right-first-evaluation", &F.EXTENDED_RIGHT_FIRST_EVALUATION, 1, GROUP_CODEGEN},
+    {"--skip-divisor-first-for-constants", &F.SKIP_DIVISOR_FIRST_FOR_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--protect-division-remainder-base", &F.PROTECT_DIVISION_REMAINDER_BASE, 1, GROUP_CODEGEN},
+    {"--protect-cached-multipliers", &F.PROTECT_CACHED_MULTIPLIERS, 1, GROUP_CODEGEN},
+    {"--cache-loaded-byte-variables", &F.CACHE_LOADED_BYTE_VARIABLES, 1, GROUP_CODEGEN},
+    {"--reuse-cached-increment-values", &F.REUSE_CACHED_INCREMENT_VALUES, 1, GROUP_CODEGEN},
+    {"--array-element-sfr-indirect-stores", &F.ARRAY_ELEMENT_SFR_INDIRECT_STORES, 1, GROUP_CODEGEN},
+    {"--cache-page-address-constants", &F.CACHE_PAGE_ADDRESS_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--variable-frame-store-indices", &F.VARIABLE_FRAME_STORE_INDICES, 1, GROUP_CODEGEN},
+    {"--retain-constant-pointer-displacement", &F.RETAIN_CONSTANT_POINTER_DISPLACEMENT, 1, GROUP_CODEGEN},
+    {"--volatile-indirect-zero-stores", &F.VOLATILE_INDIRECT_ZERO_STORES, 1, GROUP_CODEGEN},
+    {"--extended-indirect-memory-copies", &F.EXTENDED_INDIRECT_MEMORY_COPIES, 1, GROUP_CODEGEN},
+    {"--reload-memory-pointer-for-store", &F.RELOAD_MEMORY_POINTER_FOR_STORE, 1, GROUP_CODEGEN},
+    {"--track-self-referencing-struct-stores", &F.TRACK_SELF_REFERENCING_STRUCT_STORES, 1, GROUP_CODEGEN},
+    {"--direct-memory-to-top-of-stack", &F.DIRECT_MEMORY_TO_TOP_OF_STACK, 1, GROUP_CODEGEN},
+    {"--volatile-low-address-not-rom", &F.VOLATILE_LOW_ADDRESS_NOT_ROM, 1, GROUP_CODEGEN},
+    {"--lookahead-division-stores", &F.LOOKAHEAD_DIVISION_STORES, 1, GROUP_CODEGEN},
+    {"--cache-internal-ram-bitwise-stores", &F.CACHE_INTERNAL_RAM_BITWISE_STORES, 1, GROUP_CODEGEN},
+    {"--always-track-array-byte-constants", &F.ALWAYS_TRACK_ARRAY_BYTE_CONSTANTS, 1, GROUP_CODEGEN},
+    {"--preload-compound-indirect-rhs", &F.PRELOAD_COMPOUND_INDIRECT_RHS, 1, GROUP_CODEGEN},
+    {"--clear-cache-after-compound-store", &F.CLEAR_CACHE_AFTER_COMPOUND_STORE, 1, GROUP_CODEGEN},
+    {"--specialized-compound-long-ops", &F.SPECIALIZED_COMPOUND_LONG_OPS, 1, GROUP_CODEGEN},
+    {"--copy-frame-bytes-via-register", &F.FRMEM, 0, GROUP_CODEGEN},
+    {"--short-reset-branches", &F.SRSTLONG, 0, GROUP_CODEGEN},
+    {"--direct-r6-r7-byte-narrowing", &F.WNARROW67, 0, GROUP_CODEGEN},
+    {"--three-term-constant-multiply", &F.MULK3, 1, GROUP_CODEGEN},
+    {"--keep-compare-after-far-load", &F.FNOPFL, 1, GROUP_CODEGEN},
+    {"--preserve-far-byte-load-base", &F.FARLDNB, 1, GROUP_CODEGEN},
+    {"--divisor-before-constant-dividend", &F.DIVFIRSTK, 1, GROUP_CODEGEN},
+    {"--copy-assigned-byte-to-scratch", &F.ASGCOPY, 1, GROUP_CODEGEN},
+    {"--release-volatile-call-result", &F.VOLCALLWI, 1, GROUP_CODEGEN},
+    {"--compare-after-word-store", &F.STCMPW, 1, GROUP_CODEGEN},
+    {"--nextfit-after-bit-kill", &F.BITKILLNF, 1, GROUP_CODEGEN},
+    {"--extend-mdl-readback-protection", &F.MDLINDST, 0, GROUP_CODEGEN},
+    {"--extend-mdl-indirect-protection", &F.MDLIND, 0, GROUP_CODEGEN},
+    {"--cache-stack-pointer-parameters", &F.HOMEPTRC, 1, GROUP_CODEGEN},
+    {"--cache-long-multiply-operands", &F.LMULBCACHE, 1, GROUP_CODEGEN},
+    {"--negate-register-binary-operands", &F.NEGRVBIN, 1, GROUP_CODEGEN},
+    {"--protect-stored-pointers", &F.PTRSTKEEP, 1, GROUP_CODEGEN},
+    {"--cache-long-call-results", &F.LCALLPROT, 1, GROUP_CODEGEN},
+    {"--inline-long-multiply", &F.LMULINL, 1, GROUP_CODEGEN},
+    {"--protect-division-registers", &F.DIVMPROT, 1, GROUP_CODEGEN},
+    {"--skip-long-call-addition-cache", &F.LCALLADD, 1, GROUP_CODEGEN},
+    {"--skip-pointer-preload-across-left", &F.PDCMPL, 0, GROUP_CODEGEN},
+    {"--preserve-boolean-merge-jumps", &F.BOOLNOTHR, 1, GROUP_NONE},
+    {NULL, NULL, 0, 0}
+};
+
+static void set_layout_defaults(void) {
+    F.DEFAULT_DPP0 = 0x12;
+    F.DEFAULT_DPP1 = 0x14;
+    F.DEFAULT_DPP2 = 0x13;
+    F.DEFAULT_DPP3 = 0x03;
+    F.EXTERNAL_RAM_START = 0xC000;
+    F.EXTERNAL_RAM_END = 0xF000;
+    F.XRAM_START = 0xE000;
+    F.XRAM_END = 0xE800;
+}
+
+static int takes_value(const char *name) {
+    return !strcmp(name, "--codegen-profile") || !strcmp(name, "--memory-layout") ||
+           !strcmp(name, "--address-map") || !strcmp(name, "--default-indirect-call") ||
+           !strcmp(name, "--default-data-pages") || !strcmp(name, "--external-ram-range") ||
+           !strcmp(name, "--xram-range") ||
+           !strcmp(name, "--backward-call-limit");
+}
+
+static int find_feature(const char *name, int *disable) {
+    int i;
+    for (i = 0; features[i].option; i++) {
+        if (!strcmp(name, features[i].option)) { *disable = 0; return i; }
+    }
+    if (!strncmp(name, "--no-", 5)) {
+        for (i = 0; features[i].option; i++)
+            if (!strcmp(name + 5, features[i].option + 2)) { *disable = 1; return i; }
+    }
+    return -1;
+}
+
+int flags_option_is_known(const char *arg) {
+    char name[128];
+    const char *eq = strchr(arg, '=');
+    size_t n = eq ? (size_t)(eq - arg) : strlen(arg);
+    int dis;
+    if (n >= sizeof name) return 0;
+    memcpy(name, arg, n);
+    name[n] = 0;
+    if (takes_value(name)) return 1;
+    return !eq && find_feature(name, &dis) >= 0;
+}
+
+static char *copy_option(const char *s) {
+    char *p;
+    if (!s) return NULL;
+    p = malloc(strlen(s) + 1);
+    if (!p) { fprintf(stderr, "c166cc: out of memory\n"); exit(2); }
+    strcpy(p, s);
+    return p;
+}
+
+static void apply_feature(int i, int disable) {
+    FeatureOption *o = &features[i];
+    int enabled = !disable;
+    *o->value = enabled ? o->enabled_value : !o->enabled_value;
+    if (enabled && o->value == &F.CALIBRATION_DATA_PAGES) {
+        F.DEFAULT_DPP0 = 0x12; F.DEFAULT_DPP1 = 0x14;
+        F.DEFAULT_DPP2 = 0x13; F.DEFAULT_DPP3 = 0x03;
+    }
+    if (enabled && o->value == &F.DPP3_EXTERNAL_RAM) {
+        F.EXTERNAL_RAM_START = 0xC000; F.EXTERNAL_RAM_END = 0xF000;
+        F.XRAM_START = 0xE000; F.XRAM_END = 0xE800;
+    }
+}
+
+static void apply_recorded(const RecordedOption *r) {
+    const char *n = r->name, *v = r->value;
+    int i, dis;
+    if (!strcmp(n, "--codegen-profile")) {
+        if (strcmp(v, "tasking-inline-mul")) option_error(n, v);
+        for (i = 0; features[i].option; i++)
+            if (features[i].group == GROUP_CODEGEN) apply_feature(i, 0);
+        F.DEFAULT_INDIRECT_CALL_ADDRESS = 0x06002A;
+        F.BACKWARD_CALL_LIMIT = 0x80;
+        return;
+    }
+    if (!strcmp(n, "--memory-layout")) {
+        if (strcmp(v, "direct-512k")) option_error(n, v);
+        for (i = 0; features[i].option; i++)
+            if (features[i].group == GROUP_LAYOUT) apply_feature(i, 0);
+        set_layout_defaults();
+        return;
+    }
+    if (!strcmp(n, "--address-map")) {
+        if (!*v) option_error(n, v);
+        free(flags_address_map);
+        flags_address_map = copy_option(v);
+        return;
+    }
+    if (!strcmp(n, "--default-indirect-call")) {
+        F.DEFAULT_INDIRECT_CALL_ADDRESS = parse_number(v, n);
+        return;
+    }
+    if (!strcmp(n, "--backward-call-limit")) {
+        F.BACKWARD_CALL_LIMIT = parse_number(v, n);
+        return;
+    }
+    if (!strcmp(n, "--default-data-pages")) {
+        int pages[4], k = 0;
+        const char *p = v;
+        for (k = 0; k < 4; k++) {
+            char *end;
+            long q = strtol(p, &end, 0);
+            if (end == p || q < 0 || q > 1023) option_error(n, v);
+            pages[k] = (int)q;
+            if (k < 3) {
+                if (*end != ':') option_error(n, v);
+                p = end + 1;
+            } else if (*end) option_error(n, v);
+        }
+        F.CALIBRATION_DATA_PAGES = 1;
+        F.DEFAULT_DPP0 = pages[0]; F.DEFAULT_DPP1 = pages[1];
+        F.DEFAULT_DPP2 = pages[2]; F.DEFAULT_DPP3 = pages[3];
+        return;
+    }
+    if (!strcmp(n, "--external-ram-range") || !strcmp(n, "--xram-range")) {
+        char *end;
+        long lo, hi;
+        lo = strtol(v, &end, 0);
+        if (end == v || *end != ':') { option_error(n, v); return; }
+        v = end + 1;
+        hi = strtol(v, &end, 0);
+        if (end == v || *end || lo < 0 || hi > 0x10000 || lo >= hi) option_error(n, v);
+        if (!F.DPP3_EXTERNAL_RAM) {
+            F.DPP3_EXTERNAL_RAM = 1;
+            F.EXTERNAL_RAM_START = 0xC000; F.EXTERNAL_RAM_END = 0xF000;
+            F.XRAM_START = 0xE000; F.XRAM_END = 0xE800;
+        }
+        if (!strcmp(n, "--external-ram-range")) {
+            F.EXTERNAL_RAM_START = (int)lo; F.EXTERNAL_RAM_END = (int)hi;
+        } else {
+            F.XRAM_START = (int)lo; F.XRAM_END = (int)hi;
+        }
+        return;
+    }
+    i = find_feature(n, &dis);
+    if (i >= 0) { apply_feature(i, dis); return; }
+    option_error(n, v);
+}
+
+int flags_option_record(int argc, char **argv, int a, const char *file) {
+    char *name = copy_option(argv[a]), *eq = strchr(name, '=');
+    const char *value = NULL;
+    int used = 1;
+    RecordedOption *r;
+    if (eq) {
+        *eq = 0;
+        value = eq + 1;
+    } else if (takes_value(name)) {
+        if (a + 1 >= argc) option_error(name, NULL);
+        value = argv[a + 1];
+        used = 2;
+    }
+    if (value && !takes_value(name)) option_error(name, value);
+    if (file && takes_value(name)) {
+        fprintf(stderr, "c166cc: %s is a global option; use * in --file-flags\n", name);
+        exit(2);
+    }
+    recorded = realloc(recorded, sizeof *recorded * (size_t)(nrecorded + 1));
+    if (!recorded) { fprintf(stderr, "c166cc: out of memory\n"); exit(2); }
+    r = &recorded[nrecorded++];
+    r->file = copy_option(file);
+    r->name = name;
+    r->value = copy_option(value);
+    if (!file) apply_recorded(r);
+    return used;
+}
+
+static void flags_apply_global(void) {
+    int i;
+    for (i = 0; i < nrecorded; i++)
+        if (!recorded[i].file) apply_recorded(&recorded[i]);
+}
+
+void flags_apply_file(const char *path) {
+    const char *sl = strrchr(path, '/');
+    const char *base = sl ? sl + 1 : path;
+    int i;
+    for (i = 0; i < nrecorded; i++)
+        if (recorded[i].file && !strcmp(recorded[i].file, base)) apply_recorded(&recorded[i]);
 }

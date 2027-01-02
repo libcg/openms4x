@@ -1,0 +1,20 @@
+; Structural layout for src/ms42/boot/asm/loader_asm.asm (0110C6) (zero stock opcodes or ROM bytes).
+; Regenerate locally from your stock .bin with: make ms42-extract
+O 0x080CC 32 n_080CC code asm    ; 0110C6: 0x080CC
+I*11
+O 0x08144 80 n_08144 code asm    ; 0110C6: 0x08144
+I*25
+O 0x08194 4 n_08194 code asm    ; 0110C6: 0x08194
+I
+O 0x0819A 4 n_0819A code asm    ; 0110C6: 0x0819A
+I
+O 0x081A0 4 n_081A0 code asm    ; 0110C6: 0x081A0
+I
+O 0x083C0 66 n_083C0 code asm    ; 0110C6: 0x083C0
+I*26
+O 0x085C4 60 n_085C4 code asm    ; 0110C6: 0x085C4
+I*19
+O 0x090A6 202 n_090A6 code asm    ; 0110C6: 0x090A6
+I*74
+O 0x09B06 74 n_09B06 code asm    ; 0110C6: 0x09B06
+I*24

@@ -434,3 +434,13 @@ diff	testdata/cptrone_sym_addr	testdata/cptrone_sym_addr/cptrone_sym_addr.expect
 diff	testdata/xrnpshr_rom	testdata/xrnpshr_rom/xrnpshr_rom.expected	bar,drop
 diff	testdata/alurmem_load	testdata/alurmem_load/alurmem_load.expected	bar,drop
 diff	testdata/swsrc_empty_dflt	testdata/swsrc_empty_dflt/swsrc_empty_dflt.expected	bar,drop
+diff	testdata/sfrbmov_const	testdata/sfrbmov_const/sfrbmov_const.expected	bar,drop
+diff	testdata/cmp_arr_end_cache	testdata/cmp_arr_end_cache/cmp_arr_end_cache.expected	bar,drop,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul
+diff	testdata/struct_ptr_const_store	testdata/struct_ptr_const_store/struct_ptr_const_store.expected	bar,drop,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul
+diff	testdata/boolval_nothr	testdata/boolval_nothr/v25.expected	bar,drop,sw=011025,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul --address-map=link/ms42-v25-addrs.json --backward-call-limit=0x88 --preserve-boolean-merge-jumps
+diff	testdata/boolval_nothr	testdata/boolval_nothr/c6.expected	bar,drop,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul
+diff	testdata/f25_native	testdata/f25_native/f25_native.expected	bar,drop,sw=011025,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul --address-map=link/ms42-v25-addrs.json --backward-call-limit=0x88 --preserve-boolean-merge-jumps
+diff	testdata/cmp_arr_rfirst	testdata/cmp_arr_rfirst/cmp_arr_rfirst.expected	bar,drop,sw=011025,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul --address-map=link/ms42-v25-addrs.json --backward-call-limit=0x88 --preserve-boolean-merge-jumps
+diff	testdata/cmpromx_asg_ind	testdata/cmpromx_asg_ind/cmpromx_asg_ind.expected	bar,drop,sw=011025,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul --address-map=link/ms42-v25-addrs.json --backward-call-limit=0x88 --preserve-boolean-merge-jumps
+diff	testdata/boolval_nothr	testdata/boolval_nothr/v25.expected	bar,drop,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul --preserve-boolean-merge-jumps
+diff	testdata/boolval_nothr	testdata/boolval_nothr/c6.expected	bar,drop,sw=011025,flags=--units --memory-layout=direct-512k --codegen-profile=tasking-inline-mul --address-map=link/ms42-v25-addrs.json --backward-call-limit=0x88

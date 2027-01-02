@@ -160,6 +160,11 @@ void cache_drop_vars(Gen *g) {
                 cache_how_is(kc, "ld") && !kc->key_int && ck_run(g) &&
                 ck_holds_var(g, best, kc->name))
                 continue;
+            if (F.HOMEPTRC && !kc->key_int) {
+                Var *hv = map_get(&g->vars, kc->name);
+                if (hv && (strcmp(hv->where, "home") == 0 || hv->frame) && hv->ty && ty_is_ptr(hv->ty))
+                    continue;
+            }
             cache_del(g, best);
         }
     }
@@ -316,14 +321,15 @@ void g_emit(Gen *g, const char *s) {
                 int r = 0;
                 p += strlen(ops[i]);
                 /* word ALU into ext-RAM: mnemonic [0xHHHH], rN with HHHH in 8000-BFFF */
-                if (starts(p, "[0x") && hex4(p + 3, &a) && a >= 0x8000 && a < 0xC000 &&
+                if (starts(p, "[0x") && hex4(p + 3, &a) && (F.DPP3_EXTERNAL_RAM ? cc_layout_ext_ram(a) : (a >= 0x8000 && a < 0xC000)) &&
                     starts(p + 7, "], r")) {
                     q = p + 11;
                     if (isdigit((unsigned char)*q)) {
                         while (isdigit((unsigned char)*q)) r = r * 10 + (*q++ - '0');
                         if (*q == 0 && r < 16) {
                             Cache *c = cache_get(g, r);
-                            if (c && strcmp(c->kind, "const") == 0 && c->size == 2) {
+                            if (c && strcmp(c->kind, "const") == 0 && c->size == 2 &&
+                                !(F.EXCLUDE_SMALL_ALU_CONSTANTS && c->key_int && (c->ival & 0xFFFF) <= 15)) {
                                 g->alukx_on[r] = 1;
                                 g->alukx_id[r] = c->genid;
                             }
@@ -352,8 +358,10 @@ void g_emit(Gen *g, const char *s) {
                 Var *gv;
                 if (strcmp(c->kind, "var") == 0 && cache_how_is(c, "st") && c->size == 2 &&
                     map_has(g->globals, c->name) && (gv = map_get(g->globals, c->name)) &&
-                    gv->has_addr && gv->addr >= 0xFD00 && gv->addr < 0xFE00)
+                    gv->has_addr && gv->addr >= 0xFD00 && gv->addr < 0xFE00) {
+                    if (F.BITKILLNF) { g->has_bitkill = 1; g->bitkill_reg = best; }
                     cache_del(g, best);
+                }
             }
         }
     }
@@ -433,6 +441,12 @@ static void live_note(Node *s, int q);
 static void live_note_tree(Node *s, int q);
 static void ro_scan(Node *e, int rd) {
     if (!e) return;
+    if (F.SCAN_ASSIGNMENT_NODE_FIELDS && nk(e, NK_Assignment)) {
+        if (!(e->op && !strcmp(e->op, "=") && nk(e->lvalue, NK_ID)))
+            ro_scan(e->lvalue, rd);
+        ro_scan(e->rvalue, rd);
+        return;
+    }
     if (nk(e, NK_Assignment) && e->op && !strcmp(e->op, "=") && nk(e->left, NK_ID)) {
         ro_scan(e->right, rd);
         return;
@@ -719,6 +733,10 @@ int g_protected(Gen *g, int r, int size) {
     Cache *c = cache_get(g, r);
     /* LHIMARK: the "lhi" zero high word of a 32-bit memory operation stays out of word allocation */
     if (F.LHIMARK && c && size == 2 && strcmp(c->kind, "const") == 0 && c->how_set && !strcmp(c->how, "lhi")) return 1;
+    if (F.LMULBCACHE && c && size == 2 && strcmp(c->kind, "var") == 0 && cache_how_is(c, "lmul")) return 1;
+    if (F.PTRSTKEEP && c && (size == 2 || (F.PROTECT_FAR_AND_VOLATILE_CACHES && !strcmp(c->name, "@fhi"))) && strcmp(c->kind, "var") == 0 && cache_how_is(c, "pst")) return 1;
+    if (F.PROTECT_FAR_AND_VOLATILE_CACHES && c && size == 2 && strcmp(c->kind, "var") == 0 && !strcmp(c->name, "@vol") && g->vol_of_on[r] && g->vol_of_addr[r] >= 0xC000 && g->vol_of_addr[r] < 0xE000) return 1;
+    if (F.PROTECT_FAR_AND_VOLATILE_CACHES && c && size == 2 && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") && !strncmp(c->name, "@f", 2)) return 1;
     /* CACHEPREF: a word temporary passes over a register holding a cached constant during ptr-ptr
      * subtraction, or a non-volatile 16-bit variable loaded from memory that is read again later
      * (except immediately after a var == 0 test where the fall-through value is known zero) */
@@ -780,7 +798,8 @@ int g_protected(Gen *g, int r, int size) {
         snprintf(pp_, sizeof pp_, ", r%d", r);
         if (starts(lt_, "prior ") && strstr(lt_, pp_)) return 1;
     }
-    if (F.ALUKX && c && size == 2 && r != SCRATCH[0] && alukx_is(g, r, c))
+    if (F.ALUKX && c && size == 2 && r != SCRATCH[0] && alukx_is(g, r, c) &&
+        !(F.RELEASE_R2_FOR_BYTE_OPERANDS && r == 2 && g->has_req_op && g->req_op.size == 1))
         return 1;
     if (c && c->nfields > 5 && c->cls_set && strcmp(c->cls, "const") == 0 &&
         g->has_req_class && strcmp(g->req_class, "rom") == 0 && F.R12B &&
@@ -788,7 +807,7 @@ int g_protected(Gen *g, int r, int size) {
         int block = 0;
         if (F.EXTKROM && !c->key_int) {
             Var *gv = map_get(g->globals, c->name);
-            if (gv && gv->has_addr && ((gv->addr >= 0x8000 && gv->addr < 0xC000) || (gv->addr >= 0xE000 && gv->addr < 0xE800 && g->live_ready && map_int(&g->live_rd, c->name, -1) > 2 * g->stmt_no + 1))) block = 1;
+            if (gv && gv->has_addr && (F.DPP3_EXTERNAL_RAM ? cc_layout_ext_ram(gv->addr) : ((gv->addr >= 0x8000 && gv->addr < 0xC000) || (gv->addr >= 0xE000 && gv->addr < 0xE800 && g->live_ready && map_int(&g->live_rd, c->name, -1) > 2 * g->stmt_no + 1)))) block = 1;
         }
         if (!block) return 0;
     }
@@ -796,6 +815,7 @@ int g_protected(Gen *g, int r, int size) {
         !c->key_int) {
         Var *gv = map_get(g->globals, c->name);
         if (gv && gv->ty && ty_is_ptr(gv->ty)) return 1;
+        if (F.PTRKEEP && (strstr(c->name, "#plo") || strstr(c->name, "#phi"))) return 1;
     }
     if (F.HOMEPW && c && strcmp(c->kind, "var") == 0 && cache_how_is(c, "ld") && c->size == size && size == 2 &&
         !c->key_int && strs_has(&g->ovf_homes, c->name)) {
@@ -838,10 +858,10 @@ int g_protected(Gen *g, int r, int size) {
         if (g->has_req_op && strcmp(g->req_op.kind, "mem") == 0 &&
             g->req_op.val >= 0x8000 && g->req_op.val < 0xC000)
             return 0;
-        if (g->has_req_class && !strcmp(g->req_class, "const") &&
+        if (!F.PROTECT_CACHES_FOR_CONST_AND_INDIRECT && g->has_req_class && !strcmp(g->req_class, "const") &&
             !(cache_how_is(c, "st") && st_cur_node && nk(st_cur_node, NK_Assignment) && st_cur_node->op && !strcmp(st_cur_node->op, "=")))
             return 0;
-        if (g->has_req_op && strcmp(g->req_op.kind, "ind") == 0)
+        if (g->has_req_op && strcmp(g->req_op.kind, "ind") == 0 && !(F.PROTECT_CACHES_FOR_CONST_AND_INDIRECT && (size == 2 || (st_cur_node && nk(st_cur_node, NK_Assignment) && st_cur_node->op && !strcmp(st_cur_node->op, "=")))))
             return 0;
     }
     if ((F.CMPZD2 || F.WIDNP) && g->cmpz_on[r] && c &&
@@ -870,7 +890,7 @@ int g_protected(Gen *g, int r, int size) {
     /* REGCOPYV: a byte stored to a volatile in memory from a scratch copy of a byte register variable in R8/R9 is not
      * kept for it against the copy of the same variable for its complement (`vol2 = ~v`, the mirror store) */
     if (g->regcopyv && size == 1 && c && !c->key_int && strcmp(c->name, "@vol") == 0 && c->how_set &&
-        !strcmp(c->how, "st") && c->size == 1 && g->vol_of_on[r] && g->vol_of_addr[r] < 0xF000 &&
+        !strcmp(c->how, "st") && c->size == 1 && g->vol_of_on[r] && g->vol_of_addr[r] < 0xE000 &&
         parcopy_def(g, r, 1))
         return 0;
     /* VOLONE: only the latest value stored to a volatile variable is kept */
@@ -982,7 +1002,7 @@ int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
             }
             nu = w;
         }
-        if (F.DIVK && g->has_div_k && g->stmt_no == g->div_k_stmt + 1 && stmt_divs_has(g, g->div_k_v)) {
+        if (F.DIVK && g->has_div_k && ((g->stmt_no == g->div_k_stmt + 1 && stmt_divs_has(g, g->div_k_v)) || (F.DIVMPROT && size == 2 && g->div_k_r == 5 && g->stmt_no >= g->div_k_stmt && g->stmt_no <= g->div_k_stmt + 2))) {
             Cache *c = cache_get(g, g->div_k_r);
             if (c && strcmp(c->kind, "const") == 0 && c->key_int && c->ival == (g->div_k_v & 0xFFFF)) {
                 int w = 0;
@@ -992,12 +1012,27 @@ int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
         }
         if (F.MDL_PROT && g->has_mdl && g_mdl_live(g, g->mdl_r) && !(F.MDLWORD && size == 1)) {
             int w = 0;
-            for (i = 0; i < nu; i++) if (unprot[i] != g->mdl_r) unprot[w++] = unprot[i];
+            Cache *chi = (F.TRACK_MULTIPLY_REGISTER_LIFETIMES && size == 2 && (g->mdl_r & 1) == 0) ? cache_get(g, g->mdl_r + 1) : NULL;
+            int keep_hi = chi && strcmp(chi->kind, "const") == 0 && chi->how_set && strcmp(chi->how, "lzhi") == 0;
+            for (i = 0; i < nu; i++)
+                if (unprot[i] != g->mdl_r && !(keep_hi && unprot[i] == g->mdl_r + 1)) unprot[w++] = unprot[i];
             nu = w;
         }
         if (F.LMDPROT && g->has_lmd && size == 2 && g_lmd_live(g)) {
-            int w = 0;
-            for (i = 0; i < nu; i++) if (unprot[i] != g->lmd_lo && unprot[i] != g->lmd_hi) unprot[w++] = unprot[i];
+            int w = 0, lo_live = 1, hi_live = 1;
+            if (F.TRACK_MULTIPLY_REGISTER_LIFETIMES) {
+                char blo[16], bhi[16];
+                int k;
+                snprintf(blo, sizeof blo, " rl%d,", g->lmd_lo);
+                snprintf(bhi, sizeof bhi, " rl%d,", g->lmd_hi);
+                for (k = g->lmd_line; k < g->nout; k++) {
+                    if (strstr(g->out[k], blo)) lo_live = 0;
+                    if (strstr(g->out[k], bhi)) hi_live = 0;
+                }
+            }
+            for (i = 0; i < nu; i++)
+                if (!(lo_live && unprot[i] == g->lmd_lo) && !(hi_live && unprot[i] == g->lmd_hi))
+                    unprot[w++] = unprot[i];
             nu = w;
         }
         if (F.WFALL && size == 2 && nu && unprot[0] >= 10) {
@@ -1044,17 +1079,28 @@ int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
         }
         /* NEXTFITK: only while that register still holds a known constant (the mask of the op) */
         Cache *nfc = g->has_lastalloc ? cache_get(g, g->lastalloc) : NULL;
-        if (F.NEXTFIT && size == 2 && nu && in_list(free_r, nf, order[0]) && !in_list(unprot, nu, order[0]) &&
+        int mdlnf = F.NEXTFIT_AFTER_MDL_STORE && size == 2 && nu && g->has_lastalloc && g->lastalloc == r &&
+                    in_list(order, norder, g->lastalloc) && g->nout && !nfc &&
+                    starts(lstrip(g->out[g->nout - 1]), "mov [0x") && strstr(g->out[g->nout - 1], ", MDL");
+        if (mdlnf || (F.NEXTFIT && size == 2 && nu && in_list(free_r, nf, order[0]) && !in_list(unprot, nu, order[0]) &&
+            in_list(unprot, nu, order[1]) &&
             g->has_lastalloc && g->lastalloc == r && in_list(order, norder, g->lastalloc) && g->nout &&
-            (!F.NEXTFITK || (nfc && strcmp(nfc->kind, "const") == 0))) {
+            (!F.NEXTFITK || (nfc && strcmp(nfc->kind, "const") == 0) || (F.BITKILLNF && !nfc)))) {
             const char *prev = lstrip(g->out[g->nout - 1]);
             char tail[16];
-            int okm = 0;
+            int okm = mdlnf;
             const char *ops[] = {"and ", "or ", "xor ", "add ", "sub ", NULL};
             snprintf(tail, sizeof tail, ", r%d", g->lastalloc);
-            for (i = 0; ops[i]; i++)
-                if (starts(prev, ops[i]) && strstr(prev, "[0x") && strlen(prev) >= strlen(tail) &&
-                    strcmp(prev + strlen(prev) - strlen(tail), tail) == 0) okm = 1;
+            if (!F.NEXTFITK || (nfc && strcmp(nfc->kind, "const") == 0)) {
+                for (i = 0; ops[i]; i++)
+                    if (starts(prev, ops[i]) && strstr(prev, "[0x") && strlen(prev) >= strlen(tail) &&
+                        strcmp(prev + strlen(prev) - strlen(tail), tail) == 0) okm = 1;
+            }
+            if (F.BITKILLNF && !nfc && g->has_bitkill && g->bitkill_reg == r &&
+                (starts(prev, "bset 0xFD") || starts(prev, "bclr 0xFD"))) {
+                okm = 1;
+                g->has_bitkill = 0;
+            }
             if (okm) {
                 int la_i = -1, nxt = -1;
                 for (i = 0; i < norder; i++) if (order[i] == g->lastalloc) la_i = i;
@@ -1072,7 +1118,10 @@ int g_alloc(Gen *g, int size, unsigned avoid, int protect) {
         if (run) {
             int pick = -1;
             for (i = 0; i < nf; i++)
-                if (!(run & (1u << free_r[i])) && !ck_held(g, free_r[i])) { pick = free_r[i]; break; }
+                if (!(run & (1u << free_r[i])) && !ck_held(g, free_r[i]) && !g_protected(g, free_r[i], size)) { pick = free_r[i]; break; }
+            if (pick < 0)
+                for (i = 0; i < nf; i++)
+                    if (!(run & (1u << free_r[i])) && !ck_held(g, free_r[i])) { pick = free_r[i]; break; }
             if (pick < 0)
                 for (i = 0; i < nf; i++)
                     if (!(run & (1u << free_r[i]))) { pick = free_r[i]; break; }
@@ -1170,10 +1219,10 @@ int g_find_cached(Gen *g, const char *kind, int key_int, int ival, const char *s
         if (strcmp(c->kind, kind) == 0 && cache_key_eq(c, key_int, ival, sval) && c->size >= size) {
             if (F.CONSTW2B && strcmp(kind, "const") == 0 && size == 1 && c->size == 2) continue;
             if (strcmp(kind, "const") == 0 && c->nfields > 4 && g->stmt_no - c->tick > F.CONST_AGE &&
-                !(F.ALUKXAGE && r != SCRATCH[0] && alukx_is(g, r, c)))
+                !(F.ALUKXAGE && (r != SCRATCH[0] || F.RETAIN_SCRATCH_ALU_CONSTANTS) && alukx_is(g, r, c)))
                 continue;
             if (spell && c->nfields > 3 && c->how_set && strcmp(c->how, spell) != 0) continue;
-            if (strcmp(kind, "const") == 0 && c->how_set && !strcmp(c->how, "lhi") && g->kc_zero_store) continue;
+            if (strcmp(kind, "const") == 0 && c->how_set && (!strcmp(c->how, "lhi") || !strcmp(c->how, "lzhi")) && g->kc_zero_store) continue;
             return r;
         }
     }
@@ -1361,6 +1410,13 @@ int g_mdl_live(Gen *g, int r) {
             const char *t = lstrip(g->out[i]);
             if (starts(t, "mov [r") || starts(t, "movb [r")) return 0;
         }
+    } else if (F.DIVMPROT && g->mdl_is_div) {
+        if (g->stmt_no > g->mdl_stmt + 1) {
+            for (i = g->mdl_line; i < g->nout; i++) {
+                const char *t = lstrip(g->out[i]);
+                if (starts(t, "mov [r") || starts(t, "movb [r")) return 0;
+            }
+        }
     } else if (F.MDL_STMT && g->stmt_no > g->mdl_stmt + 1)
         return 0;
     snprintf(pat, sizeof pat, " rl%d,", r);
@@ -1387,6 +1443,7 @@ int g_mdl_live(Gen *g, int r) {
     snprintf(pat, sizeof pat, " r%d,", r);
     for (i = g->mdl_line; i < g->nout - 1; i++) {
         const char *t = lstrip(g->out[i]);
+        if (F.COMPARE_PRESERVES_MDL && starts(t, "cmp ")) continue;
         if (strstr(t, pat)) return 0;
     }
     return 1;
@@ -1617,6 +1674,7 @@ static void epilogue(Gen *g) {
         g_emit(g, "reti");
         return;
     }
+    if (g->rettype && !strcmp(g->rettype->kind, "void")) g_out_raw(g, "; voidret");
     g_emit(g, g->fn_far ? "rets" : "ret");
 }
 
@@ -2229,7 +2287,7 @@ char **g_function(Gen *g, Node *fd, int *nlines) {
                 int x;
                 /* LEAFHP: a huge pointer takes the next two consecutive free registers (r13:r14 in loader routine
                  * 112, 0A9D4); a long the next even pair */
-                int anyp = F.LEAFHP && ty_is_ptr(ln.ty);
+                int anyp = F.LEAFHP && (ty_is_ptr(ln.ty) || F.CONSECUTIVE_LEAF_LONG_PAIRS);
                 for (x = 0; x < nfree; x++)
                     if ((anyp || (free_par[x] % 2) == 0) && in_list(free_par, nfree, free_par[x] + 1)) {
                         r = free_par[x];

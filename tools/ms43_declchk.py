@@ -6,7 +6,7 @@ declarations and definitions of all C files and headers and compares the return 
   width  - the return width or void-ness differs;
   sign   - only the signedness differs.
 Either is an error unless the name is in KNOWN below (with the reason it cannot agree).
-Used by tools/test_link.py (make link-test)."""
+Used by tools/test_link.py (make ms43-link-test)."""
 import re, glob, os, sys, collections
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'ms43')
 files=sorted(glob.glob(ROOT+'/*.c')+glob.glob(ROOT+'/*.h')+glob.glob(ROOT+'/boot/*.c')+glob.glob(ROOT+'/boot/*.h'))

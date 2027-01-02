@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/isr_bank_F7FA.s (SW_VERSION 430070; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x5FEA4 f_6B52C:    ; 430069: 0x6B52C
 I 1=!#i_F7FA
 I

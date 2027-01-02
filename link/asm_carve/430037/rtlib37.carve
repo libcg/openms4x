@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/rtlib37.s (SW_VERSION 430037; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x1F852 add_u32_sat_v37:    ; 430037: 0x1F852
 I*2
 I 1=!M1F85E

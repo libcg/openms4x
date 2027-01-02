@@ -261,6 +261,10 @@ typedef struct {
     int no_fark2;
     int has_no_xrnp;
     int no_xrnp;
+    int has_no_uclim2;
+    int no_uclim2;
+    int has_no_bytezext;
+    int no_bytezext;
 } TargetOpts;
 
 typedef struct {
@@ -331,6 +335,18 @@ void cc_opt_set_no_xrnp(const char *file) {
     o->no_xrnp = 1;
 }
 
+void cc_opt_set_no_uclim2(const char *file) {
+    TargetOpts *o = get_opts(file);
+    o->has_no_uclim2 = 1;
+    o->no_uclim2 = 1;
+}
+
+void cc_opt_set_no_bytezext(const char *file) {
+    TargetOpts *o = get_opts(file);
+    o->has_no_bytezext = 1;
+    o->no_bytezext = 1;
+}
+
 void cc_opt_add_run(const char *file, const char *spec) {
     const char *colon = strchr(spec, ':');
     const char *p;
@@ -395,7 +411,22 @@ void cc_opt_load_file_flags(const char *path) {
         else if (strcmp(flag, "--far-long-helper") == 0 && arg) cc_opt_set_far_long_helper(file, (int)strtol(arg, NULL, 0));
         else if (strcmp(flag, "--no-fark2") == 0) cc_opt_set_no_fark2(file);
         else if (strcmp(flag, "--no-xrnp") == 0) cc_opt_set_no_xrnp(file);
+        else if (strcmp(flag, "--no-uclim2") == 0) cc_opt_set_no_uclim2(file);
+        else if (strcmp(flag, "--no-bytezext") == 0) cc_opt_set_no_bytezext(file);
         else if (strcmp(flag, "--run") == 0 && arg) cc_opt_add_run(file, arg);
+        else if (flags_option_is_known(flag)) {
+            if (arg) {
+                size_t al = strlen(arg);
+                while (al && (arg[al - 1] == ' ' || arg[al - 1] == '\t')) arg[--al] = 0;
+            }
+            {
+                char *av[2];
+                int used;
+                av[0] = flag; av[1] = arg;
+                used = flags_option_record(arg ? 2 : 1, av, 0, file);
+                if (used != (arg ? 2 : 1)) cc_raise("invalid flag %s in %s", flag, path);
+            }
+        }
         else cc_raise("unknown flag %s in %s", flag, path);
     }
     fclose(fp);
@@ -419,15 +450,19 @@ static void activate_target_opts(const char *path) {
             if (g_file_opts[i].has_flh) { g_active_opts.has_flh = 1; g_active_opts.flh = g_file_opts[i].flh; }
             if (g_file_opts[i].has_no_fark2) { g_active_opts.has_no_fark2 = 1; g_active_opts.no_fark2 = g_file_opts[i].no_fark2; }
             if (g_file_opts[i].has_no_xrnp) { g_active_opts.has_no_xrnp = 1; g_active_opts.no_xrnp = g_file_opts[i].no_xrnp; }
+            if (g_file_opts[i].has_no_uclim2) { g_active_opts.has_no_uclim2 = 1; g_active_opts.no_uclim2 = g_file_opts[i].no_uclim2; }
+            if (g_file_opts[i].has_no_bytezext) { g_active_opts.has_no_bytezext = 1; g_active_opts.no_bytezext = g_file_opts[i].no_bytezext; }
             break;
         }
     }
 }
 
-int cc_opt_icall(void) { return g_active_opts.has_icall ? g_active_opts.icall : 0x0BFBAE; }
+int cc_opt_icall(void) { return g_active_opts.has_icall ? g_active_opts.icall : (F.DEFAULT_INDIRECT_CALL_ADDRESS ? F.DEFAULT_INDIRECT_CALL_ADDRESS : 0x0BFBAE); }
 int cc_opt_far_long_helper(void) { return g_active_opts.has_flh ? g_active_opts.flh : 0; }
 int cc_opt_no_fark2(void) { return g_active_opts.has_no_fark2 ? g_active_opts.no_fark2 : 0; }
 int cc_opt_no_xrnp(void) { return g_active_opts.has_no_xrnp ? g_active_opts.no_xrnp : 0; }
+int cc_opt_no_uclim2(void) { return g_active_opts.has_no_uclim2 ? g_active_opts.no_uclim2 : 0; }
+int cc_opt_no_bytezext(void) { return g_active_opts.has_no_bytezext ? g_active_opts.no_bytezext : 0; }
 
 FileResult cc_compile_file(const char *path, const char *only) {
     FileResult fr;
@@ -450,7 +485,8 @@ FileResult cc_compile_file(const char *path, const char *only) {
             size_t dl = strlen(dir);
             cc_vmap_boot_source(dl >= 4 && strcmp(dir + dl - 4, "boot") == 0 && (dl == 4 || dir[dl - 5] == '/'));
         }
-        cc_vmap_load(F.SW_VERSION);
+        flags_apply_file(path);
+    cc_vmap_load(F.SW_VERSION);
         cc_dpp_reset();
         activate_target_opts(path);
         {

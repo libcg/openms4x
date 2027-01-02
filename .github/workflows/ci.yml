@@ -22,7 +22,7 @@ jobs:
           python3 tools/ms43_declchk.py
 
       - name: ROM-free stubs (no stock bytes)
-        run: python3 tools/ms43_ci_stubs.py
+        run: make ci-stubs
 
       - name: C function digests and source-only image hashes (all versions)
         run: |

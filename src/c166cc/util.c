@@ -88,7 +88,11 @@ void cc_arena_reset(void) {
     }
 }
 void cc_dpp_reset(void) {
-    memcpy(DPP, DPP0_SAVE, sizeof DPP);
+    if (F.CALIBRATION_DATA_PAGES) {
+        DPP[0] = F.DEFAULT_DPP0; DPP[1] = F.DEFAULT_DPP1;
+        DPP[2] = F.DEFAULT_DPP2; DPP[3] = F.DEFAULT_DPP3;
+    }
+    else memcpy(DPP, DPP0_SAVE, sizeof DPP);
 }
 
 void map_init(Map *m) { memset(m, 0, sizeof *m); }

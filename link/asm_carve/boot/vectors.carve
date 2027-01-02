@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/boot/asm/vectors.asm (zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 INC boot.inc
 O 0x00000 .vectors code vectors    ; 430069: 0x00000
 I 0=!@boot_reset

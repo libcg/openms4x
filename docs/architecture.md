@@ -1,4 +1,6 @@
-# Siemens MS43 (MS430037, MS430055, MS430056, MS430064, MS430066, MS430069, MS430070) firmware architecture
+# MS43 firmware architecture
+
+See [MS43 firmware](ms43.md) for setup and build commands.
 
 Overview of the firmware as reconstructed in this repository, for all seven versions:
 **430037**, **430055**, **430056**, **430064**, **430066**, **430069** (default build), and **430070**. Names are the
@@ -11,12 +13,12 @@ names used in the sources; 430069 addresses are in parentheses.
 |---|---|
 | CPU | Infineon C167-class (C166 core): CAPCOM1/2, GPT1/GPT2, ADC, ASC0, SSC, CAN, PWM |
 | Flash | 512 KiB external flash (AM29F400BB), image `0x00000-0x7FFFF` |
-| Original compiler | TASKING C166 "classic", small memory model (parameters in R12-R15, `bit` results in PSW.6) |
+| Original compiler | Likely TASKING C166 "classic", small memory model (parameters in R12-R15, `bit` results in PSW.6) |
 | Calls | Almost all calls are far (`calls seg:off` / `rets`) |
 | Hand-written assembly | Math and runtime library, CRC helpers, flash copy, DS2 fault memory reply, fault-list delete, immobilizer code step, PWM period/duty write (`src/ms43/asm/`) |
 | Boot assembly | Vectors, reset/trap stubs, flash routines, loader module header and entry (`src/ms43/boot/asm/`) |
 
-Assembly files are extracted locally from your stock dump by `make extract`.
+Assembly files are extracted locally from your MS43 stock dump by `make ms43-extract`.
 
 ## 2. Memory map
 
@@ -31,7 +33,7 @@ The flash has three parts ([ms4x.net, Memory Layout](https://www.ms4x.net/index.
 | `0x70000-0x7FFFF` | Calibration | `cal/layout`, `tools/ms43cal.py` |
 
 The boot sector is the same across the versions except for three loader routines
-(`#if SW_VERSION`). Everything except erased flash and the reserved per-ECU
+(`SW_BOOT_GEN`). Everything except erased flash and the reserved per-ECU
 area is built from source.
 
 | Range | Content |
@@ -42,7 +44,7 @@ area is built from source.
 | `0x03C24-0x03FFF` | Boot ROM check table, boot identification, per-ECU area `ecu_ident` (`0x03C40-0x03FD9`, reserved), part and software numbers |
 | `0x04000-0x07FFF`, `0x0C000-0x0FFFF` | Erased |
 | `0x08000-0x0BFFF` | Serial loader module (§5), routine table at `0x0BDF8`, module sum at `0x0BFF8` |
-| `0x10000-0x6EFFF` | Program: 639 functions in 430069 (603 in 430037), constant tables, far-pointer tables |
+| `0x10000-0x6EFFF` | Program: 603 functions in 430037 (639 in 430069), constant tables, far-pointer tables |
 | `0x50002-0x51C5x` | Interpolation and saturating-math library (`src/ms43/asm/mathlib_50002.s`) |
 | `0x60000-0x609BC` | Task queues and background dispatcher (§4.1) |
 | `0x63918-0x6BE82` | Most interrupt service routines (a few more at `0x5FE42-0x5FFEE`) |
@@ -322,7 +324,7 @@ The EWS exchange protocol is not decoded.
 - 287 far table descriptors (`src/ms43/calobj.h`) and about 550 scalars use the
   MS4x calibration names; 284 descriptor addresses map between the versions
   (defined per version in `src/ms43/ver/<SW_VERSION>/cal.h`).
-- `make` builds the code region and a zero-cal image; `make merge DONOR=...`
+- `make ms430069-build` produces the code region and a zero-cal image; `make ms43-merge DONOR=...`
   adds a calibration ([cal/README.md](../cal/README.md)).
 
 ## 8. Data flow
@@ -345,22 +347,22 @@ diagnosis:   component checks -> fmon_report -> FMON(n) -> fmon_confirm
 persistence: adaptations and counters -> ee_store_* -> ee_write_block -> EEPROM
 ```
 
-## 9. 430069 vs 430037
+## 9. 430037 vs 430069
 
-| Aspect | 430069 | 430037 |
-|---|---|---|
-| Source functions (C + assembly) | 1,420 | 1,358 |
-| Functions only in this version | 34 | 34 (`native_code` in `link/v37-addrs.json`) |
-| Fault numbers | Reference | Reordered below 12; 4 lower for 21-74; 6 lower from 83 up |
-| 430069-only faults | FLT_007, 009, 036, 037, 092, 093, 157, 161 | none |
-| Intake-air plausibility | `tia_plaus_diag` reports FLT_009; extra freeze-frame value `ff_tia` | Without these |
-| Division/interpolation helpers | Round to nearest | Truncate |
-| Table library | `EXTP` page access | Older code with `DPP0` loads in about 12 routines |
-| Runtime library | One copy of each helper | Extra older copies with `_v37` suffix (`rtlib37.s`) |
-| Per-bank RAM blocks | Copy 2 at +0x16E | Block A +0x16E, block B +0x15E |
-| RAM layout | Reference | Different addresses for many data symbols and bits |
-| Calibration | CRC range to `0x7EE17`, seed `0x3936` | To `0x7E0CB`, seed `0x3733` |
-| 430069-only features | Cam sync lock, mileage-counter suppression, ambient-pressure reference, ignition-coil voltage check, cruise monitor, extra EEPROM records | none |
+| Aspect | 430037 | 430069 |
+| --- | --- | --- |
+| Source functions (C + assembly) | 1,358 | 1,420 |
+| Functions only in this version | 34 (`native_code` in `link/v37-addrs.json`) | 34 |
+| Fault numbers | Reordered below 12; 4 lower for 21-74; 6 lower from 83 up | Reference |
+| 430069-only faults | none | FLT_007, 009, 036, 037, 092, 093, 157, 161 |
+| Intake-air plausibility | Without these | `tia_plaus_diag` reports FLT_009; extra freeze-frame value `ff_tia` |
+| Division/interpolation helpers | Truncate | Round to nearest |
+| Table library | Older code with `DPP0` loads in about 12 routines | `EXTP` page access |
+| Runtime library | Extra older copies with `_v37` suffix (`rtlib37.s`) | One copy of each helper |
+| Per-bank RAM blocks | Block A +0x16E, block B +0x15E | Copy 2 at +0x16E |
+| RAM layout | Different addresses for many data symbols and bits | Reference |
+| Calibration | To `0x7E0CB`, seed `0x3733` | CRC range to `0x7EE17`, seed `0x3936` |
+| 430069-only features | none | Cam sync lock, mileage-counter suppression, ambient-pressure reference, ignition-coil voltage check, cruise monitor, extra EEPROM records |
 
 ## 10. Unnamed items
 
@@ -373,11 +375,14 @@ persistence: adaptations and counters -> ee_store_* -> ee_write_block -> EEPROM
   interrupt service routine bodies (`src/ms43/asm/isr_bank_*.s`).
 - EEPROM records with unknown content are named by slot (`ee_load_rec_v...`).
 
-## 11. Verify
+## 11. Verify MS43
 
+```bash
+make ms430037-build
+make SW_VERSION=430037 ms43-link-test
+make ms430037-check
+make ms430069-check
+make ms43-link ms43-link-test ms43-test
 ```
-make harness
-make SW_VERSION=430037 harness
-make link link-test test
-make SW_VERSION=430037 build link-test
-```
+
+See [MS43 commands](ms43.md#ms43-commands) for the meaning of each target.

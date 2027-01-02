@@ -1,0 +1,6 @@
+movb [0xE002], 0xFE60
+movb rl4, [0xFF1C]
+movb [0xE000], rl4
+movb rl4, [0xFF1E]
+movb [0xE001], rl4
+rets

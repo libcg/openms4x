@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/isr_bank_F922.s (SW_VERSION 430064; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x5FFC2 f_5FFCC:    ; 430069: 0x5FFCC
 I 1=!#i_F922
 I*9

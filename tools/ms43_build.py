@@ -84,19 +84,17 @@ def main(argv=None):
     code_path = os.path.join(outdir, 'ms43_%d_code.bin' % version)
     zero_path = os.path.join(outdir, 'ms43_%d_zerocal.bin' % version)
     import ccunits
-    raw_tmp = '%s.cc.tmp.%d' % (code_path, os.getpid())
-    ff = ccunits.write_target_flags(ROOT)
-    try:
-        cmd = [CC] + (['--file-flags', ff] if ff else []) + ['--image', raw_tmp, SRC]
-        r = subprocess.run(cmd, cwd=ROOT)
-        if r.returncode != 0:
-            return r.returncode
-        code = open(raw_tmp, 'rb').read()
-    finally:
-        if ff and os.path.exists(ff):
-            os.unlink(ff)
-        if os.path.exists(raw_tmp):
-            os.unlink(raw_tmp)
+    obj = ccunits.make_outputs('cc-image', version)
+    rc = int(open(os.path.join(obj, 'image.rc')).read().strip())
+    out = open(os.path.join(obj, 'image.out'), 'rb').read()
+    err = open(os.path.join(obj, 'image.err'), 'rb').read()
+    sys.stdout.buffer.write(out)
+    sys.stdout.buffer.flush()
+    sys.stderr.buffer.write(err)
+    sys.stderr.buffer.flush()
+    if rc != 0:
+        return rc
+    code = open(os.path.join(obj, 'image.bin'), 'rb').read()
     # the source-only link of this SW_VERSION (no local data sources): boot sector, program-area C tables and every
     # compiled function in place.  c166cc --image must agree with it wherever the image has a byte.
     import json

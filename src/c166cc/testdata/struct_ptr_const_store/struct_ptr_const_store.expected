@@ -1,0 +1,7 @@
+movb rl4, #0
+mov r5, [0xE50E]
+movb [r5+#0x002E], rl4
+mov r4, #0
+mov [r5+#0x002C], r4
+mov [r5+#0x002A], r4
+rets

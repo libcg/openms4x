@@ -305,6 +305,7 @@ struct Gen {
     char *fshold[16];
     int tick;
     int has_lastalloc, lastalloc;
+    int has_bitkill, bitkill_reg;
     Node *scrdead_if; int scrdead_r[24], scrdead_n; /* SCRCMPDEAD: if whose compare frees its scratch locals */
     int regcopyv; /* REGCOPYV: evaluating `vol = ~v`, v a byte register variable in R8/R9 */
     int andr, andw, logr;
@@ -317,7 +318,7 @@ struct Gen {
     int lastv_on[16]; int lastv_addr[16];
     int in_ptrdiff;    /* CACHEPREF: inside ptr-ptr subtraction operand allocation */
     int stmt_divs[40], nstmt_divs;
-    int has_mdl, mdl_r, mdl_line, mdl_stmt;
+    int has_mdl, mdl_r, mdl_line, mdl_stmt, mdl_is_div;
     int has_lmd, lmd_lo, lmd_hi, lmd_line, lmd_stmt, lmd_svw;   /* LMDPROT */
     unsigned st_gid[16]; int st_lseq[16], st_stmt[16], st_call[16];   /* BSTEND: cache generation, statement position, call-result flag of a byte store */
     int cmpromx_on[16], cmpromx_int[16], cmpromx_ival[16];
@@ -501,6 +502,7 @@ typedef struct LVal {
 } LVal;
 int g_is_long(Gen *g, Node *e);
 int g_is_boot_far_long_deref(Gen *g, Node *e);
+int g_is_huge_long_deref(Gen *g, Node *e);
 int g_is_address(Gen *g, Node *e);
 LVal g_lalloc(Gen *g, int want);
 void g_lfree(Gen *g, LVal x);
@@ -536,11 +538,15 @@ int cc_opt_icall(void);
 int cc_opt_far_long_helper(void);
 int cc_opt_no_fark2(void);
 int cc_opt_no_xrnp(void);
+int cc_opt_no_uclim2(void);
+int cc_opt_no_bytezext(void);
 void cc_opt_add_dpp(const char *file, const char *spec);
 void cc_opt_set_icall(const char *file, int addr);
 void cc_opt_set_far_long_helper(const char *file, int addr);
 void cc_opt_set_no_fark2(const char *file);
 void cc_opt_set_no_xrnp(const char *file);
+void cc_opt_set_no_uclim2(const char *file);
+void cc_opt_set_no_bytezext(const char *file);
 void cc_opt_add_run(const char *file, const char *spec);
 void cc_opt_load_file_flags(const char *path);
 void cc_func_target(const char *name, int *off, int *seg, int *off16);
@@ -551,6 +557,8 @@ int cc_vmap_active(void);
 int cc_vmap_code(int off, const char *name);
 void cc_vmap_data(int ph, int bit, int has_bit, const char *name, int *oph, int *obit);
 char *cc_vmap_helper(int seg, int off16);
+int cc_layout_ext_ram(int addr);
+int cc_layout_xram(int addr);
 char **cc_prepared_lines(int *n);
 
 typedef struct FnResult {
