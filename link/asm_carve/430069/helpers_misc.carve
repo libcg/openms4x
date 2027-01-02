@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/helpers_misc.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x58B1A mul_ss16_q15_sat:    ; 430069: 0x58B1A
 I
 I 1=!L58B24

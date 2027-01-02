@@ -16,7 +16,7 @@ names used in the sources; 430069 addresses are in parentheses.
 | Hand-written assembly | Math and runtime library, CRC helpers, flash copy, DS2 fault memory reply, fault-list delete, immobilizer code step, PWM period/duty write (`src/ms43/asm/`) |
 | Boot assembly | Vectors, reset/trap stubs, flash routines, loader module header and entry (`src/ms43/boot/asm/`) |
 
-Assembly files are extracted locally from your stock dump by `make extract`.
+Assembly files are extracted locally from your stock dump by `make ms43-extract`.
 
 ## 2. Memory map
 
@@ -322,7 +322,7 @@ The EWS exchange protocol is not decoded.
 - 287 far table descriptors (`src/ms43/calobj.h`) and about 550 scalars use the
   MS4x calibration names; 284 descriptor addresses map between the versions
   (defined per version in `src/ms43/ver/<SW_VERSION>/cal.h`).
-- `make` builds the code region and a zero-cal image; `make merge DONOR=...`
+- `make ms430069-build` builds the code region and a zero-cal image; `make ms43-merge DONOR=...`
   adds a calibration ([cal/README.md](../cal/README.md)).
 
 ## 8. Data flow
@@ -376,8 +376,9 @@ persistence: adaptations and counters -> ee_store_* -> ee_write_block -> EEPROM
 ## 11. Verify
 
 ```
-make harness
-make SW_VERSION=430037 harness
-make link link-test test
-make SW_VERSION=430037 build link-test
+make ms430069-check
+make ms430037-check
+make ms43-link ms43-link-test ms43-test
+make ms430037-build
+make SW_VERSION=430037 ms43-link-test
 ```

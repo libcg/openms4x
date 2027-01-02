@@ -1,5 +1,5 @@
 /* R6.1e (UCLIM2): the jump over the else part is a forward unconditional jmpr whose estimated distance E is
-   244 in f_3D6B0 (stays short) and 246 in f_244C0 (becomes jmpa). Checked by `make test`. */
+   244 in f_3D6B0 (stays short) and 246 in f_244C0 (becomes jmpa). Checked by `make -C src/c166cc check`. */
 typedef unsigned char uint8;
 typedef unsigned int uint16;
 typedef int bit;

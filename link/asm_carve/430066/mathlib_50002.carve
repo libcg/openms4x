@@ -1,5 +1,5 @@
 ; Structural layout for src/ms43/asm/mathlib_50002.s (SW_VERSION 430069; zero stock opcodes or ROM bytes).
-; Regenerate locally from your stock .bin with: make extract
+; Regenerate locally from your stock .bin with: make ms43-extract
 F 0x50002 tab_axis_y_u8:    ; 430069: 0x50002
 I 0=![DPP0]
 I*7
